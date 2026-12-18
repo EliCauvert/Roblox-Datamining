@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "f0f1c622-447d-3e44-e33d-b43636522ea4")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "0d947aa4-e1f4-ee3f-57d6-81fc9e2f2ebb")
     } catch (e) {}
 }();
 (() => {
@@ -2014,7 +2014,7 @@
                 experiences: [c.f.Place, c.f.MyExperiences, c.f.SharedExperiences],
                 "share-links": [c.f.ShareLink],
                 "avatar-items": [c.f.TShirt, c.f.Hat, c.f.HairAccessory, c.f.TShirtAccessory, c.f.EyeMakeup, c.f.AvatarBackground, c.f.AvatarLooks, c.f.Showcase, c.f.EmoteAnimation, c.f.AllCatalogAsset],
-                "development-items": [c.f.Decal, c.f.Image, c.f.Audio, c.f.Model, c.f.Mesh, c.f.MeshPart, c.f.Plugin, c.f.Animation, c.f.Video, c.f.TextDocument],
+                "development-items": [c.f.Decal, c.f.Image, c.f.Audio, c.f.Model, c.f.Mesh, c.f.MeshPart, c.f.Plugin, c.f.Animation, c.f.Video, c.f.TextDocument, c.f.Voice],
                 moments: [c.f.Moments],
                 requests: [c.f.AssetPermissionRequests]
             },
@@ -2416,5 +2416,5 @@
     }]);
 })()
 
-//# debugId=f0f1c622-447d-3e44-e33d-b43636522ea4
-//# sourceMappingURL=3t3y_4h_qrse8.js.map
+//# debugId=0d947aa4-e1f4-ee3f-57d6-81fc9e2f2ebb
+//# sourceMappingURL=3o28l968v453-.js.map

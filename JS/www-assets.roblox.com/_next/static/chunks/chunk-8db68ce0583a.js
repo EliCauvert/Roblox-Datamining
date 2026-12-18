@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "7fd207c6-a82c-aa84-8469-00b6338d2c39")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "2b5eb24f-2132-82d2-df66-b67cb2bfac33")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 603134, e => {
@@ -606,14 +606,14 @@
         V = "RemoveTrustedConnection",
         x = "AddTrustedConnectionViaLink",
         S = "AddTrustedFriendDoubleOptin",
-        I = "AddTrustedFriendWithVpc",
-        E = "AcceptTrustedFriendViaLinkWithVpcRecipient",
+        E = "AddTrustedFriendWithVpc",
+        I = "AcceptTrustedFriendViaLinkWithVpcRecipient",
         B = "AcceptTrustedFriendWithVpcRecipient",
         X = "AcceptTrustedFriendViaLink",
-        W = "AcceptTrustedFriend",
-        G = "PendingTrustedConnection",
-        R = "PendingIncomingTrustedConnection",
-        F = {
+        G = "AcceptTrustedFriend",
+        W = "PendingTrustedConnection",
+        T = "PendingIncomingTrustedConnection",
+        R = {
             connectedOneYear: "Label.ConnectedOneYear",
             connectedNumYears: "Label.ConnectedNumYears",
             connectedOneMonth: "Label.ConnectedOneMonth",
@@ -635,27 +635,27 @@
             trustedFriendRequestSent: "TrustedFriend.Toast.TrustedFriendRequestSent",
             trustedFriendLinkCopied: "TrustedFriend.Toast.LinkCopied"
         },
-        T = "Friends",
+        F = "Friends",
         L = "RequestReceived",
         j = "TrustedFriends",
         Y = "NotFriends",
         k = {
             [V]: j,
             [x]: Y,
-            [S]: T,
-            [I]: T,
-            [G]: T,
-            [E]: L,
+            [S]: F,
+            [E]: F,
+            [W]: F,
+            [I]: L,
             [B]: L,
             [X]: L,
-            [W]: L,
-            [R]: L
+            [G]: L,
+            [T]: L
         },
         P = "trustedFriendsOk",
         U = "sendTrustedFriendRequest",
         J = "acceptTrustedFriend",
-        z = "acceptTrustedFriendViaLink",
-        D = "vpcUpsell",
+        D = "acceptTrustedFriendViaLink",
+        z = "vpcUpsell",
         M = "vpcLinkRecipientUpsell",
         _ = "noop",
         H = "addViaLinkEmpty",
@@ -684,7 +684,7 @@
                 },
                 handler: U
             },
-            [I]: {
+            [E]: {
                 primary: {
                     textKey: "Action.Add",
                     showVpcIcon: !0
@@ -692,7 +692,7 @@
                 secondary: {
                     textKey: "Button.DontAdd"
                 },
-                handler: D
+                handler: z
             },
             [B]: {
                 primary: {
@@ -702,7 +702,7 @@
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: D
+                handler: z
             },
             [X]: {
                 primary: {
@@ -711,9 +711,9 @@
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: z
+                handler: D
             },
-            [W]: {
+            [G]: {
                 primary: {
                     textKey: "Action.Accept"
                 },
@@ -722,7 +722,7 @@
                 },
                 handler: J
             },
-            [E]: {
+            [I]: {
                 primary: {
                     textKey: "Action.Accept",
                     showVpcIcon: !0
@@ -732,7 +732,7 @@
                 },
                 handler: M
             },
-            [G]: {
+            [W]: {
                 primary: {
                     textKey: "Action.Add",
                     isDisabled: !0
@@ -742,7 +742,7 @@
                 },
                 handler: _
             },
-            [R]: {
+            [T]: {
                 primary: {
                     textKey: "Action.Accept",
                     isDisabled: !0
@@ -754,7 +754,7 @@
             }
         },
         O = {
-            [T]: {
+            [F]: {
                 title: "TrustedFriend.Label.AddTrustedFriend",
                 description: "Description.DoMoreWithTrustedFriends"
             },
@@ -900,15 +900,15 @@
     let ep = {
             [em.QrCode]: {
                 iconName: "icon-filled-squares-grid-qr",
-                translationKey: F.friendRequestOriginQrCode
+                translationKey: R.friendRequestOriginQrCode
             },
             [em.PhoneContactImporter]: {
                 iconName: "icon-filled-smartphone-portrait",
-                translationKey: F.friendRequestOriginPhoneContactImporter
+                translationKey: R.friendRequestOriginPhoneContactImporter
             },
             [em.PlayerSearch]: {
                 iconName: "icon-filled-magnifying-glass",
-                translationKey: F.friendRequestOriginPlayerSearch
+                translationKey: R.friendRequestOriginPlayerSearch
             }
         },
         eb = {
@@ -1000,7 +1000,7 @@
                 return 1 === a ? t(n.connectedOneDay) : a > 1 ? t(n.connectedNumDays, {
                     num: a
                 }) : t(n.newFriend)
-            })(p, n, F), [p, n]), v = h ?? "", Z = v ? n(v) : "", N = Z ? `${n(F.ageGroupLabel)} ${Z}` : "", V = (0, l.useMemo)(() => [{
+            })(p, n, R), [p, n]), v = h ?? "", Z = v ? n(v) : "", N = Z ? `${n(R.ageGroupLabel)} ${Z}` : "", V = (0, l.useMemo)(() => [{
                 id: "age-group",
                 iconName: "icon-filled-shield-check",
                 label: N
@@ -1011,17 +1011,17 @@
             } : {
                 id: "not-a-friend",
                 iconName: "icon-filled-triangle-exclamation",
-                label: n(F.notAFriend)
+                label: n(R.notAFriend)
             }, g > 0 ? {
                 id: "mutual-friends",
                 iconName: "icon-filled-two-people",
-                label: n(F.mutualFriends, {
+                label: n(R.mutualFriends, {
                     numConnections: g
                 })
             } : {
                 id: "no-mutual-friends",
                 iconName: "icon-filled-triangle-exclamation",
-                label: n(F.noMutualFriends)
+                label: n(R.noMutualFriends)
             }, ...A ? [{
                 id: "friend-request-origin",
                 iconName: A.iconName,
@@ -1029,7 +1029,7 @@
             }] : [], {
                 id: "joined-year",
                 iconName: "icon-filled-circle-i",
-                label: n(F.joinedInYear, {
+                label: n(R.joinedInYear, {
                     year: b ?? ""
                 })
             }].filter(e => {
@@ -1137,11 +1137,11 @@
                                 link: t
                             } = e;
                             return t
-                        })), i(o(F.trustedFriendLinkCopied)), await l(), await s?.(), r(!0)
+                        })), i(o(R.trustedFriendLinkCopied)), await l(), await s?.(), r(!0)
                     }, b = async () => {
-                        i(o(F.trustedFriendRequestSent)), await l(), await s?.(), r(!0)
+                        i(o(R.trustedFriendRequestSent)), await l(), await s?.(), r(!0)
                     }, h = async () => {
-                        i(o(F.acceptedTrustedFriend, {
+                        i(o(R.acceptedTrustedFriend, {
                             username: a
                         })), await l(), await s?.(), r(!0)
                     }, A = async e => {
@@ -1155,10 +1155,10 @@
                             case J:
                                 await er(t), await h();
                                 break;
-                            case z:
+                            case D:
                                 await d(), await h();
                                 break;
-                            case D:
+                            case z:
                                 r(!1), await ed(u, t), await s?.();
                                 break;
                             case M:
@@ -1171,7 +1171,7 @@
                     try {
                         i(null), await A(e)
                     } catch {
-                        i(o(F.genericError))
+                        i(o(R.genericError))
                     }
                 }, [t, n, o, r, m, i, c, s, g, u]);
                 return {
@@ -1210,7 +1210,7 @@
                                 target: "_blank",
                                 rel: "noreferrer",
                                 className: "trusted-friends-modal-learn-more-link text-body-medium content-default",
-                                children: d(F.learnMore)
+                                children: d(R.learnMore)
                             })]
                         }), (0, a.jsx)(eA, {
                             userId: r
@@ -1295,7 +1295,7 @@
             (0, l.useEffect)(() => {
                 if ("pending" !== A) {
                     if ("UnlockTrustedFriendByFAE" === d) return void f().catch(() => void 0);
-                    "invalid" === A && (b(c(F.genericError)), n(!1))
+                    "invalid" === A && (b(c(R.genericError)), n(!1))
                 }
             }, [A, d, c, n, f]);
             let y = !(!t || "pending" === A || "invalid" === A);
@@ -1324,12 +1324,58 @@
         eV = e.i(100266),
         ex = e.i(355448),
         eS = e.i(958663),
-        eI = e.i(341332),
-        eE = e.i(778579),
+        eE = e.i(341332),
+        eI = e.i(778579),
         eB = e.i(817396),
         eX = e.i(82927),
-        eW = e.i(347330);
-    let eG = {
+        eG = e.i(347330),
+        eW = e.i(423517),
+        eT = e.i(257771);
+    let eR = "Notifications.StreamCTA";
+    var eF = e.i(270784),
+        eL = e.i(889375);
+    let ej = o.object({
+            experimentName: o.nullish(o.string()),
+            experimentVariant: o.nullish(o.string()),
+            primaryUnit: o.nullish(o.string()),
+            primaryUnitValue: o.nullish(o.union([o.number(), o.string()])),
+            parameters: o.nullish(o.record(o.string(), o.unknown())),
+            isAudienceSpecified: o.nullish(o.boolean()),
+            isAudienceMember: o.nullish(o.boolean()),
+            segment: o.nullish(o.number()),
+            holdoutGroupExperimentName: o.nullish(o.string())
+        }),
+        eY = o.object({
+            projectId: o.literal(1),
+            version: o.nullish(o.number()),
+            userAgent: o.nullish(o.string()),
+            platformType: o.nullish(o.string()),
+            platformTypeId: o.nullish(o.number()),
+            layers: o.object({
+                [eR]: o.optional(ej)
+            })
+        }),
+        ek = async e => {
+            let t = (0, A.parseInt)(e);
+            if (null == t) return;
+            let n = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+                    layers: {
+                        [eR]: {}
+                    }
+                }, eY, {
+                    credentials: "include"
+                }).getOrThrow(),
+                a = ((e, t) => {
+                    let n = e?.parameters?.FFlagStreamNotifCTARevamp;
+                    if ("boolean" == typeof n && e?.experimentName === "Notifications.StreamCTA.Experiment" && e.experimentVariant && e.primaryUnit?.toLowerCase() === "userid" && (e.primaryUnitValue === t || e.primaryUnitValue === Number(t))) return n
+                })(n.layers[eR], e);
+            if (void 0 !== a) return {
+                treatment: a,
+                logExposure: () => {
+                    (0, eL.sendEvent)(eW.EXPOSED_EVENT_NAME, eW.EXPERIMENTATION_TARGET_NAME, (0, eT.buildLayerExposureEvent)(n, eR, t, (0, eF.getBrowserTrackerId)() || "0"))
+                }
+            }
+        }, eP = {
             subscribe: (e, t, n) => {
                 let a, r = !0;
                 return (0, b.getRealtimeClient)().then(l => {
@@ -1347,17 +1393,14 @@
                 if (null == r) return Promise.reject(Error("The realtime client did not load"));
                 r.SubscribeToConnectionEvents(e, t, n, a)
             })
-        },
-        eR = {
+        }, eU = {
             avatarHeadshot: "AvatarHeadShot",
             gameIcon: "GameIcon",
             groupIcon: "GroupIcon",
             assetThumbnail: "Asset",
             bundleThumbnail: "BundleThumbnail",
             gamePassIcon: "GamePass"
-        },
-        eF = ["names.combinedName", "names.username"],
-        eT = {
+        }, eJ = ["names.combinedName", "names.username"], eD = {
             startAccessManagementUpsell: e => (0, ev.startAccessManagementUpsell)(e),
             AvatarHeadshot: e => {
                 let {
@@ -1373,25 +1416,21 @@
                     includeProfileFrame: !0
                 })
             },
-            useUserNames: e => (0, eV.useUserProfiles)([e], eF).data[e]?.names ?? void 0
-        },
-        eL = (e, t) => c.postUntyped(d.Url.parse(e).getOrThrow(), t, {
+            useUserNames: e => (0, eV.useUserProfiles)([e], eJ).data[e]?.names ?? void 0
+        }, ez = (e, t) => c.postUntyped(d.Url.parse(e).getOrThrow(), t, {
             credentials: "include"
         }).getOrThrow().then(e => ({
             data: e
-        })),
-        ej = (e, t) => c.get(d.Url.parse(`${ee.default.gamesApi}${e}`).getOrThrow(), t, {
+        })), eM = (e, t) => c.get(d.Url.parse(`${ee.default.gamesApi}${e}`).getOrThrow(), t, {
             credentials: "include"
-        }),
-        eY = e => {
+        }), e_ = e => {
             let t = (0, ew.getGameLauncher)();
             return null != t && (t.joinMultiplayerGame((0, eN.withJoinAttemptId)({
                 placeId: e,
                 isPlayTogetherGame: !1
             })), !0)
-        },
-        ek = (0, ex.createDeepLinkNavigator)({
-            getDeviceMeta: () => (0, eI.getDeviceMeta)(),
+        }, eH = (0, ex.createDeepLinkNavigator)({
+            getDeviceMeta: () => (0, eE.getDeviceMeta)(),
             get navigateToHybridFeature() {
                 let e = window.Roblox?.Hybrid?.Navigation;
                 return e ? t => {
@@ -1399,19 +1438,19 @@
                 } : void 0
             },
             sendEvent: (e, t, n) => {
-                (0, eE.sendEventWithTarget)(e, t, n)
+                (0, eI.sendEventWithTarget)(e, t, n)
             },
             fireCounter: e => {
                 (0, eZ.fireEvent)(e)
             },
-            resolveShareLinks: (e, t) => eL(`${ee.default.shareLinksApi}/v1/resolve-link`, {
+            resolveShareLinks: (e, t) => ez(`${ee.default.shareLinksApi}/v1/resolve-link`, {
                 linkId: e,
                 linkType: t
             }),
-            resolveShareLinksV2: e => eL(`${ee.default.shareLinksApiV2}/v2/resolve`, {
+            resolveShareLinksV2: e => ez(`${ee.default.shareLinksApiV2}/v2/resolve`, {
                 linkId: e
             }),
-            getPlaceIdFromUniverseId: e => ej(`/v1/games?universeIds[]=${e}`, o.object({
+            getPlaceIdFromUniverseId: e => eM(`/v1/games?universeIds[]=${e}`, o.object({
                 data: o.array(o.object({
                     rootPlaceId: o.optional(o.number())
                 }))
@@ -1421,7 +1460,7 @@
                 } = t, a = n[0]?.rootPlaceId;
                 return a ? (0, h.ok)(a) : (0, h.err)(Error(`Root place ID not found for universe ID: ${e}`))
             }).getOrThrow(),
-            getUniverseIdFromPlaceId: e => ej(`/v1/games/multiget-place-details?placeIds=${String((0,A.parseInt)(e))}`, o.array(o.object({
+            getUniverseIdFromPlaceId: e => eM(`/v1/games/multiget-place-details?placeIds=${String((0,A.parseInt)(e))}`, o.array(o.object({
                 universeId: o.optional(o.number())
             }))).andThen(t => {
                 let n = t[0]?.universeId;
@@ -1449,10 +1488,10 @@
                     } = r;
                 if (null == d) return;
                 let A = (e, t) => {
-                    (0, eE.sendEventWithTarget)(l.eventName, l.ctx, {
+                    (0, eI.sendEventWithTarget)(l.eventName, l.ctx, {
                         ...c,
                         ...e
-                    }), (0, eE.sendGamePlayEvent)(o, t, void 0, s)
+                    }), (0, eI.sendGamePlayEvent)(o, t, void 0, s)
                 };
                 return d === u && m ? (A({
                     gameInstanceId: m
@@ -1477,7 +1516,7 @@
                     referredByPlayerId: h
                 }, s, o))), e
             },
-            joinMultiplayerGame: eY,
+            joinMultiplayerGame: e_,
             startGameWithDeepLinkUrl: (e, t) => {
                 let n = (0, ew.getGameLauncher)();
                 return null != n && (n.startGameWithDeepLinkUrl(e, t), !0)
@@ -1504,23 +1543,23 @@
             },
             startAccessManagementUpsell: e => (0, ev.startAccessManagementUpsell)(e),
             startChat: e => {
-                (0, eI.getDeviceMeta)().isInApp ? window.location.href = `roblox://navigation/chat?userId=${e}&entryPoint=AppShellWebView` : document.dispatchEvent(new CustomEvent("Roblox.Chat.StartChat", {
+                (0, eE.getDeviceMeta)().isInApp ? window.location.href = `roblox://navigation/chat?userId=${e}&entryPoint=AppShellWebView` : document.dispatchEvent(new CustomEvent("Roblox.Chat.StartChat", {
                     detail: {
                         userId: (0, A.parseInt)(e)
                     }
-                })), (0, eE.sendEventWithTarget)("startChatByUser", "click", {
+                })), (0, eI.sendEventWithTarget)("startChatByUser", "click", {
                     userId: e
                 })
             },
             getQueryParam: e => (0, eX.getQueryParam)(e),
             getHelpDeskUrl: (e, t) => (0, eB.getHelpDeskUrl)(e, t)
         });
-    (0, eS.setDeepLinkNavigator)(ek);
+    (0, eS.setDeepLinkNavigator)(eH);
     let {
-        navigateToDeepLink: eP
-    } = ek, eU = e => c.getUntyped((0, g.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
+        navigateToDeepLink: eQ
+    } = eH, eO = e => c.getUntyped((0, g.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
         credentials: "include"
-    }).getOrThrow(), eJ = {
+    }).getOrThrow(), eK = {
         Thumbnail: e => {
             let {
                 type: t,
@@ -1529,7 +1568,7 @@
                 includeProfileFrame: l
             } = e;
             return (0, a.jsx)(m.Thumbnail2d, {
-                type: eR[t],
+                type: eU[t],
                 size: "150x150",
                 format: "webp",
                 targetId: n,
@@ -1552,14 +1591,15 @@
             return `${n.format(e)} | ${a.format(e)}`
         },
         get joinMultiplayerGame() {
-            return null == (0, ew.getGameLauncher)() ? null : eY
+            return null == (0, ew.getGameLauncher)() ? null : e_
         },
         parseDeepLink: e => (0, ex.parseDeepLink)(e),
-        navigateToDeepLink: e => eP(e),
-        getReportAbuseConfig: () => eU("report-abuse-ui"),
-        callGuacBehaviour: eU,
-        getDeviceMeta: () => (0, eI.getDeviceMeta)(),
-        getCurrentUserId: () => String((0, eW.getCurrentUser)()?.id ?? ""),
+        navigateToDeepLink: e => eQ(e),
+        getReportAbuseConfig: () => eO("report-abuse-ui"),
+        callGuacBehaviour: eO,
+        getDeviceMeta: () => (0, eE.getDeviceMeta)(),
+        getCurrentUserId: () => String((0, eG.getCurrentUser)()?.id ?? ""),
+        getStreamCtaAssignment: ek,
         hashStringWithSha256: e => (0, eC.hashStringWithSha256)(e),
         TrustedFriendsModal: e => {
             let {
@@ -1568,7 +1608,7 @@
                 onClose: r
             } = e;
             return (0, a.jsx)(q.Provider, {
-                value: eT,
+                value: eD,
                 children: (0, a.jsx)(ey, {
                     open: !0,
                     userId: t,
@@ -1585,82 +1625,57 @@
         },
         LegacyNotificationTemplate: null
     };
-    var ez = e.i(981498),
-        eD = e.i(423517),
-        eM = e.i(257771),
-        e_ = e.i(270784),
-        eH = e.i(792519),
-        eQ = e.i(889375);
-    let eO = "User.Communication.Inbox",
-        eK = o.looseObject({
+    var eq = e.i(981498),
+        e$ = e.i(792519);
+    let e0 = "User.Communication.Inbox",
+        e2 = o.looseObject({
             layers: o.record(o.string(), o.looseObject({
                 experimentName: o.optional(o.string())
             }))
         }),
-        eq = !1,
-        e$ = async () => {
-            if (eq) return;
-            eq = !0;
+        e5 = !1,
+        e1 = async () => {
+            if (e5) return;
+            e5 = !0;
             let e = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                 layers: {
-                    [eO]: {}
+                    [e0]: {}
                 }
-            }, eK, {
+            }, e2, {
                 credentials: "include"
             });
             if (e.isErr()) {
-                eq = !1;
+                e5 = !1;
                 return
             }
-            if (!e.value.layers[eO]?.experimentName) return;
-            let t = (0, eW.getCurrentUser)()?.id;
-            (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, eO, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
-        }, e0 = "Website.Navigation", e2 = o.looseObject({
-            layers: o.record(o.string(), o.looseObject({
-                experimentName: o.optional(o.string())
-            }))
-        }), e5 = !1, e1 = async () => {
-            if (!e5) {
-                e5 = !0;
-                try {
-                    let e = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
-                        layers: {
-                            [e0]: {}
-                        }
-                    }, e2, {
-                        credentials: "include"
-                    }).getOrThrow();
-                    if (!e.layers[e0]?.experimentName) return;
-                    let t = (0, eW.getCurrentUser)()?.id;
-                    (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e, e0, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
-                } catch {
-                    e5 = !1
-                }
-            }
-        }, e3 = "Website.DownloadFunnel", e9 = o.looseObject({
+            if (!e.value.layers[e0]?.experimentName) return;
+            let t = (0, eG.getCurrentUser)()?.id;
+            (0, eL.sendEvent)(eW.EXPOSED_EVENT_NAME, eW.EXPERIMENTATION_TARGET_NAME, (0, eT.buildLayerExposureEvent)(e.value, e0, null == t ? 0 : (0, e$.userIdToNumber)(t), (0, eF.getBrowserTrackerId)() || "0"))
+        }, e3 = "Website.Navigation", e9 = o.looseObject({
             layers: o.record(o.string(), o.looseObject({
                 experimentName: o.optional(o.string())
             }))
         }), e8 = !1, e4 = async () => {
-            if (e8) return;
-            e8 = !0;
-            let e = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
-                layers: {
-                    [e3]: {}
+            if (!e8) {
+                e8 = !0;
+                try {
+                    let e = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+                        layers: {
+                            [e3]: {}
+                        }
+                    }, e9, {
+                        credentials: "include"
+                    }).getOrThrow();
+                    if (!e.layers[e3]?.experimentName) return;
+                    let t = (0, eG.getCurrentUser)()?.id;
+                    (0, eL.sendEvent)(eW.EXPOSED_EVENT_NAME, eW.EXPERIMENTATION_TARGET_NAME, (0, eT.buildLayerExposureEvent)(e, e3, null == t ? 0 : (0, e$.userIdToNumber)(t), (0, eF.getBrowserTrackerId)() || "0"))
+                } catch {
+                    e8 = !1
                 }
-            }, e9, {
-                credentials: "include"
-            });
-            if (e.isErr()) {
-                e8 = !1;
-                return
             }
-            if (!e.value.layers[e3]?.experimentName) return;
-            let t = (0, eW.getCurrentUser)()?.id;
-            (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, e3, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
-        }, e7 = "Website.TopSearchResultsPage.Exposure", e6 = o.looseObject({
+        }, e7 = "Website.DownloadFunnel", e6 = o.looseObject({
             layers: o.record(o.string(), o.looseObject({
-                parameters: o.nullish(o.record(o.string(), o.unknown()))
+                experimentName: o.optional(o.string())
             }))
         }), te = !1, tt = async () => {
             if (te) return;
@@ -1676,15 +1691,36 @@
                 te = !1;
                 return
             }
-            let t = e.value.layers[e7]?.parameters;
+            if (!e.value.layers[e7]?.experimentName) return;
+            let t = (0, eG.getCurrentUser)()?.id;
+            (0, eL.sendEvent)(eW.EXPOSED_EVENT_NAME, eW.EXPERIMENTATION_TARGET_NAME, (0, eT.buildLayerExposureEvent)(e.value, e7, null == t ? 0 : (0, e$.userIdToNumber)(t), (0, eF.getBrowserTrackerId)() || "0"))
+        }, tn = "Website.TopSearchResultsPage.Exposure", ta = o.looseObject({
+            layers: o.record(o.string(), o.looseObject({
+                parameters: o.nullish(o.record(o.string(), o.unknown()))
+            }))
+        }), tr = !1, tl = async () => {
+            if (tr) return;
+            tr = !0;
+            let e = await c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+                layers: {
+                    [tn]: {}
+                }
+            }, ta, {
+                credentials: "include"
+            });
+            if (e.isErr()) {
+                tr = !1;
+                return
+            }
+            let t = e.value.layers[tn]?.parameters;
             if (null == t || !("shouldShowTopResults" in t)) return;
-            let n = (0, eW.getCurrentUser)()?.id;
-            (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, e7, null == n ? 0 : (0, eH.userIdToNumber)(n), (0, e_.getBrowserTrackerId)() || "0"))
-        }, tn = o.object({
+            let n = (0, eG.getCurrentUser)()?.id;
+            (0, eL.sendEvent)(eW.EXPOSED_EVENT_NAME, eW.EXPERIMENTATION_TARGET_NAME, (0, eT.buildLayerExposureEvent)(e.value, tn, null == n ? 0 : (0, e$.userIdToNumber)(n), (0, eF.getBrowserTrackerId)() || "0"))
+        }, ti = o.object({
             plusIdentityBadgeEnabled: o.optional(o.boolean())
-        }), ta = {
+        }), ts = {
             queryKey: ["guac/web-plus-identity-badge"],
-            queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), tn, {
+            queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), ti, {
                 credentials: "include"
             }).getOrThrow(),
             select: e => {
@@ -1695,11 +1731,11 @@
             },
             staleTime: 1 / 0
         };
-    var tr = e.i(115718);
-    let tl = (0, r.default)(() => e.A(957562).then(e => ((0, ez.trackAppShellCounter)("NavLoad", {
+    var to = e.i(115718);
+    let tc = (0, r.default)(() => e.A(957562).then(e => ((0, eq.trackAppShellCounter)("NavLoad", {
             outcome: "loaded"
         }), e), e => {
-            throw (0, ez.trackAppShellCounter)("NavLoad", {
+            throw (0, eq.trackAppShellCounter)("NavLoad", {
                 outcome: "failed"
             }), e
         }), {
@@ -1711,16 +1747,16 @@
                 "aria-hidden": "true"
             })
         }),
-        ti = o.object({
+        tu = o.object({
             isVNGComplianceEnabled: o.optional(o.boolean())
         }),
-        ts = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), ti, {
+        td = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), tu, {
             credentials: "include"
         }).getOrThrow(),
-        to = o.object({
+        tm = o.object({
             notificationsCanAccessStream: o.optional(o.boolean())
         }),
-        tc = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), to, {
+        tg = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), tm, {
             credentials: "include"
         }).map(e => {
             let {
@@ -1731,10 +1767,10 @@
                 notificationsCanAccessStream: t ?? !1
             }
         }).getOrThrow(),
-        tu = o.object({
+        tp = o.object({
             count: o.number()
         }),
-        td = (e, t) => c.get(d.Url.parse(`https://${e}.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tu, {
+        tb = (e, t) => c.get(d.Url.parse(`https://${e}.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tp, {
             credentials: "include"
         }).map(e => {
             let {
@@ -1742,21 +1778,21 @@
             } = e;
             return t
         }).getOrThrow(),
-        tm = () => td("friends", "/v1/user/friend-requests/count"),
-        tg = () => td("privatemessages", "/v1/messages/unread/count"),
-        tp = () => td("trades", "/v1/trades/inbound/count"),
-        tb = e => c.get(d.Url.parse(`https://economy.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), o.object({
+        th = () => tb("friends", "/v1/user/friend-requests/count"),
+        tA = () => tb("privatemessages", "/v1/messages/unread/count"),
+        tf = () => tb("trades", "/v1/trades/inbound/count"),
+        ty = e => c.get(d.Url.parse(`https://economy.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), o.object({
             robux: o.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
-        th = ["control", "hideCreditAndRobux", "showCreditAndRobux"],
-        tA = o.object({
+        tv = ["control", "hideCreditAndRobux", "showCreditAndRobux"],
+        tC = o.object({
             creditDisplayConfig: o.nullable(o.string()),
             creditBalance: o.nullable(o.number()),
             currencyCode: o.nullable(o.string())
         }),
-        tf = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), tA, {
+        tZ = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), tC, {
             credentials: "include"
         }).map(e => {
             let {
@@ -1765,78 +1801,78 @@
             } = e;
             return {
                 ...n,
-                creditDisplayConfig: th.find(e => e === t) ?? null
+                creditDisplayConfig: tv.find(e => e === t) ?? null
             }
         }).getOrThrow(),
-        ty = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), o.object({
+        tw = () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), o.object({
             is_virtual_item_available: o.boolean(),
             active_virtual_item_start_time_seconds_utc: o.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
-        tv = () => c.postUntyped((0, g.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
+        tN = () => c.postUntyped((0, g.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
             credentials: "include"
         }).map(() => void 0).getOrThrow(),
-        tC = "Accounts.AccountSwitcher",
-        tZ = "Website.LogoutUpsell",
-        tw = o.object({
+        tV = "Accounts.AccountSwitcher",
+        tx = "Website.LogoutUpsell",
+        tS = o.object({
             layers: o.object({
-                [tC]: o.object({
+                [tV]: o.object({
                     parameters: o.object({
                         isAccountSwitcherEnabled: o.optional(o.unknown())
                     })
                 })
             })
         }),
-        tN = o.object({
+        tE = o.object({
             layers: o.object({
-                [tZ]: o.object({
+                [tx]: o.object({
                     parameters: o.object({
                         IsPromptsServiceEnabled: o.optional(o.unknown())
                     })
                 })
             })
         }),
-        tV = () => t ??= c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        tI = () => t ??= c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
-                [tC]: {}
+                [tV]: {}
             }
-        }, tw, {
+        }, tS, {
             credentials: "include"
         }).map(e => {
             let {
                 layers: t
             } = e;
-            return !0 === t[tC].parameters.isAccountSwitcherEnabled
+            return !0 === t[tV].parameters.isAccountSwitcherEnabled
         }).getOrDefault(!1),
-        tx = () => c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        tB = () => c.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
-                [tZ]: {}
+                [tx]: {}
             }
-        }, tN, {
+        }, tE, {
             credentials: "include"
         }).map(e => {
             let {
                 layers: t
             } = e;
-            return !0 === t[tZ].parameters.IsPromptsServiceEnabled
+            return !0 === t[tx].parameters.IsPromptsServiceEnabled
         }).getOrDefault(!1),
-        tS = o.object({
+        tX = o.object({
             IsEmailUpsellAtLogoutEnabled: o.optional(o.boolean())
         }),
-        tI = o.object({
+        tG = o.object({
             emailAddress: o.optional(o.nullable(o.string()))
         }),
-        tE = async () => {
-            let e = await c.get((0, g.getPageBaseUrls)().authApi.withPath("/v2/metadata"), tS, {
+        tW = async () => {
+            let e = await c.get((0, g.getPageBaseUrls)().authApi.withPath("/v2/metadata"), tX, {
                 credentials: "include"
             }).getOrNull();
             if (e?.IsEmailUpsellAtLogoutEnabled !== !0) return !1;
-            let t = await c.get(d.Url.parse(`https://accountsettings.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), tI, {
+            let t = await c.get(d.Url.parse(`https://accountsettings.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), tG, {
                 credentials: "include"
             }).getOrNull();
             return null != t && !t.emailAddress
-        }, tB = e => d.Url.parse(`https://notifications.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), tX = () => c.get(tB("/v2/stream-notifications/unread-count"), o.object({
+        }, tT = e => d.Url.parse(`https://notifications.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), tR = () => c.get(tT("/v2/stream-notifications/unread-count"), o.object({
             unreadNotifications: o.number()
         }), {
             credentials: "include"
@@ -1845,9 +1881,9 @@
                 unreadNotifications: t
             } = e;
             return t
-        }).getOrThrow(), tW = () => c.postUntyped(tB("/v2/stream-notifications/clear-unread"), {}, {
+        }).getOrThrow(), tF = () => c.postUntyped(tT("/v2/stream-notifications/clear-unread"), {}, {
             credentials: "include"
-        }).map(() => void 0).getOrThrow(), tG = (e, t) => {
+        }).map(() => void 0).getOrThrow(), tL = (e, t) => {
             let n, a = !0,
                 r = () => {
                     t()
@@ -1859,19 +1895,19 @@
             }), () => {
                 a = !1, n?.()
             }
-        }, tR = o.object({
+        }, tj = o.object({
             displayName: o.string(),
             hasVerifiedBadge: o.boolean()
-        }), tF = e => (0, s.useQuery)({
+        }), tY = e => (0, s.useQuery)({
             queryKey: ["navigation-user", e],
-            queryFn: () => c.get(d.Url.parse(`https://users.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), tR, {
+            queryFn: () => c.get(d.Url.parse(`https://users.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), tj, {
                 credentials: "include"
             }).getOrThrow(),
             enabled: null != e,
             staleTime: 1 / 0
-        }).data, tT = e => tF(e.id)?.displayName ?? e.displayName ?? "", tL = e => tF(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, tj = o.object({
+        }).data, tk = e => tY(e.id)?.displayName ?? e.displayName ?? "", tP = e => tY(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, tU = o.object({
             access: o.string()
-        }), tY = o.object({
+        }), tJ = o.object({
             prefix: o.string(),
             algorithmName: o.string(),
             entries: o.array(o.object({
@@ -1883,7 +1919,7 @@
                 searchQuery: o.string(),
                 trendingSearchStartDateTime: o.nullable(o.string())
             }))
-        }), tk = o.object({
+        }), tD = o.object({
             Args: o.object({
                 Prefix: o.string(),
                 Limit: o.number(),
@@ -1893,10 +1929,10 @@
                 Query: o.string(),
                 Score: o.number()
             }))
-        }), tP = new AbortController, tU = () => (tP.abort(), (tP = new AbortController).signal), tJ = e => c.get((0, g.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), tY, {
+        }), tz = new AbortController, tM = () => (tz.abort(), (tz = new AbortController).signal), t_ = e => c.get((0, g.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), tJ, {
             credentials: "include",
-            signal: tU()
-        }).getOrThrow(), tz = (e, t, n, a, r) => {
+            signal: tM()
+        }).getOrThrow(), tH = (e, t, n, a, r) => {
             var l;
             let i, s;
             return c.get((r ? (0, g.getPageBaseUrls)().apiGateway : (0, g.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
@@ -1904,9 +1940,9 @@
                 limit: String(n),
                 lang: t,
                 q: a
-            }), tk, {
+            }), tD, {
                 credentials: "include",
-                signal: (l = tU(), i = new AbortController, s = setTimeout(() => {
+                signal: (l = tM(), i = new AbortController, s = setTimeout(() => {
                     i.abort(new DOMException("The request timed out.", "TimeoutError"))
                 }, 5e3), l.addEventListener("abort", () => {
                     clearTimeout(s), i.abort(l.reason)
@@ -1914,7 +1950,7 @@
                     once: !0
                 }), i.signal)
             }).getOrThrow()
-        }, tD = e => e instanceof u.AbortError && "Abort" === e.cause.code, tM = e => {
+        }, tQ = e => e instanceof u.AbortError && "Abort" === e.cause.code, tO = e => {
             let {
                 universeId: t,
                 onLoad: n
@@ -1927,7 +1963,7 @@
                 containerClassName: "thumbnail-icon",
                 onLoad: n
             })
-        }, t_ = e => {
+        }, tK = e => {
             let {
                 userId: t,
                 altName: n,
@@ -1940,10 +1976,10 @@
                 containerClassName: r,
                 includeProfileFrame: !0
             })
-        }, tH = () => {
+        }, tq = () => {
             let {
                 data: e = !1
-            } = (0, s.useQuery)(ta);
+            } = (0, s.useQuery)(ts);
             return e
         };
     e.s(["default", 0, function(e) {
@@ -1958,38 +1994,38 @@
             isTopSearchResultsEnabled: b,
             serverHints: h
         } = e;
-        return (0, a.jsx)(tl, {
+        return (0, a.jsx)(tc, {
             user: t,
             location: n,
             serverHints: h,
             ageBadgeControl: o,
             showUncheckedBadge: u,
-            getIntAuthCompliancePolicy: ts,
-            getNavigationHeaderBehavior: tc,
-            getFriendRequestCount: tm,
-            getMessageUnreadCount: tg,
-            logLeftNavExposure: e1,
-            logTopNavDownloadExposure: e4,
-            logInboxNameExposure: e$,
-            getTradeInboundCount: tp,
-            getUserCurrency: tb,
-            getCreditBalanceForNavigation: tf,
-            getRobuxBadge: ty,
+            getIntAuthCompliancePolicy: td,
+            getNavigationHeaderBehavior: tg,
+            getFriendRequestCount: th,
+            getMessageUnreadCount: tA,
+            logLeftNavExposure: e4,
+            logTopNavDownloadExposure: tt,
+            logInboxNameExposure: e1,
+            getTradeInboundCount: tf,
+            getUserCurrency: ty,
+            getCreditBalanceForNavigation: tZ,
+            getRobuxBadge: tw,
             isTopNavDownloadEnabled: () => m,
             getIsTopSearchResultsEnabled: () => b,
-            logTopSearchResultsExposure: tt,
-            logout: tv,
-            getAccountSwitcherEnabled: tV,
-            getLogoutPromptsServiceEnabled: tx,
-            shouldShowLegacyEmailUpsell: tE,
-            getNotificationUnreadCount: tX,
-            clearNotificationUnread: tW,
-            subscribeRealTime: tG,
-            AvatarHeadshot: t_,
-            useLiveUserNameForDisplay: tT,
-            useHasVerifiedBadge: tL,
+            logTopSearchResultsExposure: tl,
+            logout: tN,
+            getAccountSwitcherEnabled: tI,
+            getLogoutPromptsServiceEnabled: tB,
+            shouldShowLegacyEmailUpsell: tW,
+            getNotificationUnreadCount: tR,
+            clearNotificationUnread: tF,
+            subscribeRealTime: tL,
+            AvatarHeadshot: tK,
+            useLiveUserNameForDisplay: tk,
+            useHasVerifiedBadge: tP,
             useStreamedValue: l.use,
-            useIsPlusBadgeEnabled: tH,
+            useIsPlusBadgeEnabled: tq,
             useIsPlusSubscriber: () => ((e, t) => {
                 let {
                     data: n
@@ -1999,7 +2035,7 @@
                     queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
                         featureName: "IsRobloxPlusSubscribed",
                         namespace: "subscriptions/PlusSubscription"
-                    }), tj, {
+                    }), tU, {
                         credentials: "include"
                     }).map(e => {
                         let {
@@ -2011,18 +2047,18 @@
                 });
                 return t || !0 === n
             })(null != t, r),
-            getGamesAutocompleteSuggestions: tJ,
-            getAvatarAutocompleteSuggestions: tz,
-            isSearchRequestCancelled: tD,
+            getGamesAutocompleteSuggestions: t_,
+            getAvatarAutocompleteSuggestions: tH,
+            isSearchRequestCancelled: tQ,
             getInternalPageName: () => d,
             getLocale: p.getLocale,
-            GameIconThumbnail: tM,
-            notificationStreamTransport: eG,
-            notificationStreamHost: eJ,
+            GameIconThumbnail: tO,
+            notificationStreamTransport: eP,
+            notificationStreamHost: eK,
             captureNotificationStreamError: (e, t) => {
                 (0, i.captureException)(e, t)
             },
-            searchLanding: tr.searchLandingCapability
+            searchLanding: to.searchLandingCapability
         })
     }], 776771)
 }, 767970, e => {
@@ -2239,13 +2275,13 @@
             },
             ssr: !1
         }),
-        I = (0, a.default)(() => e.A(715216), {
+        E = (0, a.default)(() => e.A(715216), {
             loadableGenerated: {
                 modules: [142742]
             },
             ssr: !1
         }),
-        E = (0, a.default)(() => e.A(932954), {
+        I = (0, a.default)(() => e.A(932954), {
             loadableGenerated: {
                 modules: [233080]
             },
@@ -2258,7 +2294,7 @@
             userId: u,
             osName: d,
             isInApp: b
-        } = e, [f, Z] = (0, n.useState)(null), [x, X] = (0, n.useState)(!1), [W, G] = (0, n.useState)(!1), R = (0, n.useRef)(null), F = (0, n.useRef)(null);
+        } = e, [f, Z] = (0, n.useState)(null), [x, X] = (0, n.useState)(!1), [G, W] = (0, n.useState)(!1), T = (0, n.useRef)(null), R = (0, n.useRef)(null);
         (0, n.useEffect)(() => {
             let e, t, n, r, l = (C?.(), e = (0, g.createAppShellTracker)(p.observabilityRegistry, (0, m.createFireTelemetryCounter)(p.observabilityRegistry.featureName), "nextjs"), t = {
                     onClick: t => {
@@ -2306,7 +2342,8 @@
                             ...v(t)
                         }), e("InstallObservation", {
                             outcome: t.outcome,
-                            reason: t.noLabelReason ?? "none"
+                            reason: t.noLabelReason ?? "none",
+                            state: t.predictionAtClick ?? "unknown"
                         })
                     },
                     onAppRunningCheck: t => {
@@ -2370,19 +2407,19 @@
                         }), console.error(e), X(!0)
                     },
                     onGuestLaunch: () => {
-                        G(!0)
+                        W(!0)
                     },
                     ...b ? {
                         launchInApp: V
                     } : {}
                 });
-            return R.current = f, (0, c.setGameLauncher)(f), () => {
-                R.current = null, (0, c.setGameLauncher)(null), l()
+            return T.current = f, (0, c.setGameLauncher)(f), () => {
+                T.current = null, (0, c.setGameLauncher)(null), l()
             }
         }, [a, u, d, b]);
-        let T = async e => {
-            null != e.placeId && l.window?.localStorage.removeItem("ref_info"), R.current?.beginInstall(e);
-            let t = F.current;
+        let F = async e => {
+            null != e.placeId && l.window?.localStorage.removeItem("ref_info"), T.current?.beginInstall(e);
+            let t = R.current;
             if (null == t || null == l.window) return;
             if ("launchMode" in e && (0, o.isStudioLaunchMode)(e.launchMode)) {
                 t.src = B("/download/studio"), Z(null);
@@ -2395,22 +2432,22 @@
         };
         return (0, t.jsxs)(t.Fragment, {
             children: [(0, t.jsx)("iframe", {
-                ref: F,
+                ref: R,
                 hidden: !0,
                 title: "Roblox installer"
             }), null == f ? null : (0, t.jsx)(S, {
-                download: () => T(f.params),
+                download: () => F(f.params),
                 launchGame: f.launch,
                 unmount: () => {
                     Z(null)
                 }
-            }), x ? (0, t.jsx)(I, {
+            }), x ? (0, t.jsx)(E, {
                 unmount: () => {
                     X(!1)
                 }
-            }) : null, W ? (0, t.jsx)(E, {
+            }) : null, G ? (0, t.jsx)(I, {
                 unmount: () => {
-                    G(!1)
+                    W(!1)
                 }
             }) : null]
         })
@@ -2561,7 +2598,7 @@
         V = (0, c.messageDesc)(N, 2),
         x = (0, c.messageDesc)(N, 2, 0),
         S = (0, c.messageDesc)(N, 6);
-    var I = class {
+    var E = class {
             async sendEvent(e, t) {
                 try {
                     let n = (0, h.toBinary)(e, (0, A.create)(e, t), {
@@ -2638,10 +2675,10 @@
                 (0, b._)(this, "baseUrl", void 0), this.baseUrl = e.replace(/\/$/, "") + "/experience-signals-ingest/public"
             }
         },
-        E = e.i(559659),
+        I = e.i(559659),
         B = e.i(358239);
-    let X = (0, E.createFireTelemetryHistogram)("WWW_PageTelemetry", {}),
-        W = {
+    let X = (0, I.createFireTelemetryHistogram)("WWW_PageTelemetry", {}),
+        G = {
             ServerList: .001,
             Home: .003,
             Profile: .003,
@@ -2709,8 +2746,8 @@
             SduiLandingPage_survival: 1,
             SduiLandingPage_the_hunt_roblox_20: 1
         },
-        G = /[^A-Za-z0-9_]/g,
-        R = {
+        W = /[^A-Za-z0-9_]/g,
+        T = {
             ttfb: "TTFB",
             fcp: "FCP",
             lcp: "LCP",
@@ -2719,35 +2756,42 @@
             interactive: "Interactive",
             paintToInteractive: "PaintToInteractive"
         };
-    var F = e.i(245837);
-    let T = () => ({
+    var R = e.i(245837),
+        F = e.i(725397),
+        L = e.i(178841),
+        j = e.i(931070);
+    let Y = () => ({
             started: !1,
             pageName: void 0,
+            pageLabels: {},
             measurements: {},
             hydratedAt: void 0,
             sent: !1
         }),
-        L = T(),
-        j = e => t => {
-            L.measurements[e] = {
+        k = Y(),
+        P = e => t => {
+            k.measurements[e] = {
                 value: t.value
             }
         };
     e.s(["default", 0, function(e) {
         let {
             pageName: o
-        } = e;
+        } = e, c = (0, j.usePath)();
         return (0, a.useEffect)(() => {
-            L.started || (L.started = !0, L.pageName = o, L.hydratedAt = l.document?.visibilityState !== "hidden" || "prerendering" in l.document && !0 === l.document.prerendering ? performance.now() : void 0, (0, r.onLCP)(j("lcp")), (0, r.onFCP)(j("fcp")), (0, r.onTTFB)(j("ttfb")), (0, r.onCLS)(j("cls")), (0, r.onINP)(j("inp")))
+            k.started || (k.started = !0, k.pageName = o, k.pageLabels = {
+                route: (0, L.getPageRoute)(c),
+                domain: (0, F.getPageDomain)()
+            }, k.hydratedAt = l.document?.visibilityState !== "hidden" || "prerendering" in l.document && !0 === l.document.prerendering ? performance.now() : void 0, (0, r.onLCP)(P("lcp")), (0, r.onFCP)(P("fcp")), (0, r.onTTFB)(P("ttfb")), (0, r.onCLS)(P("cls")), (0, r.onINP)(P("inp")))
         }, []), (0, a.useEffect)(() => {
             let e = () => {
                 "hidden" === document.visibilityState && (() => {
-                    if (L.sent) return;
-                    L.sent = !0;
+                    if (k.sent) return;
+                    k.sent = !0;
                     let {
                         measurements: e,
                         hydratedAt: a
-                    } = L, r = function(e) {
+                    } = k, r = function(e) {
                         if (null != e.ttfb || 0 === Object.keys(e).length || "u" < typeof performance) return;
                         let [t] = performance.getEntriesByType("navigation");
                         if (t && t.responseStart > 0) {
@@ -2769,15 +2813,15 @@
                         }, l <= t && (e.paintToInteractive = {
                             value: t - l
                         })
-                    }! function(e, a, r, l, i, o) {
+                    }! function(e, a, r, l, i, o, c) {
                         if (!a) return;
-                        let c = a.lcp?.value,
-                            u = a.fcp?.value,
-                            d = a.ttfb?.value,
-                            m = a.cls?.value,
-                            g = a.inp?.value;
-                        if ([c, u, d, m, g].some(e => "number" == typeof e)) try {
-                            ((null == t || n !== e) && (t = new I({
+                        let u = a.lcp?.value,
+                            d = a.fcp?.value,
+                            m = a.ttfb?.value,
+                            g = a.cls?.value,
+                            b = a.inp?.value;
+                        if ([u, d, m, g, b].some(e => "number" == typeof e)) try {
+                            ((null == t || n !== e) && (t = new E({
                                 baseUrl: e
                             }), n = e), t).sendEvent(p, {
                                     localTimestamp: new Date().toISOString(),
@@ -2788,39 +2832,46 @@
                                     },
                                     page: l,
                                     url: window.location.href,
-                                    lcpMs: c,
-                                    fcpMs: u,
-                                    ttfbMs: d,
-                                    cls: m,
-                                    inpMs: g,
+                                    lcpMs: u,
+                                    fcpMs: d,
+                                    ttfbMs: m,
+                                    cls: g,
+                                    inpMs: b,
                                     renderPlatform: o
                                 }).catch(() => {}),
                                 function(e, t, n) {
+                                    let a = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                                     if (!e) return;
-                                    let a = (void 0 === t || "" === t ? "Unknown" : t).replace(G, "_");
-                                    if (Math.random() >= (W[a] ?? .05)) return;
+                                    let r = (void 0 === t || "" === t ? "Unknown" : t).replace(W, "_");
+                                    if (Math.random() >= (G[r] ?? .05)) return;
                                     let {
-                                        appType: r,
-                                        browser: l,
-                                        deviceType: i,
-                                        operatingSystem: s
-                                    } = (0, B.getDeviceClient)(), o = {
-                                        appType: r,
-                                        browser: l,
+                                        appType: l,
+                                        browser: i,
+                                        deviceType: s,
+                                        operatingSystem: o
+                                    } = (0, B.getDeviceClient)(), c = {
+                                        appType: l,
+                                        browser: i,
                                         host: n,
-                                        deviceType: i,
-                                        os: s
-                                    }, c = !1;
-                                    for (let [t, n] of Object.entries(R)) {
-                                        let r = e[t]?.value;
-                                        "number" == typeof r && (X(`PagePerf_${n}_${a}`, o, r), c = !0)
+                                        deviceType: s,
+                                        os: o,
+                                        ...null != a.route && {
+                                            route: a.route
+                                        },
+                                        ...null != a.domain && {
+                                            domain: a.domain
+                                        }
+                                    }, u = !1;
+                                    for (let [t, n] of Object.entries(T)) {
+                                        let a = e[t]?.value;
+                                        "number" == typeof a && (X(`PagePerf_${n}_${r}`, c, a), u = !0)
                                     }
-                                    c && (0, E.flushTelemetryHistograms)()
-                                }(a, i, o)
+                                    u && (0, I.flushTelemetryHistograms)()
+                                }(a, i, o, c)
                         } catch (e) {
                             console.error("[PERF] Failed to send web vitals:", e)
                         }
-                    }(F.default.apiGatewayUrl, e, (0, i.getCurrentUser)()?.id, o, L.pageName, "nextjs")
+                    }(R.default.apiGatewayUrl, e, (0, i.getCurrentUser)()?.id, o, k.pageName, "nextjs", k.pageLabels)
                 })()
             };
             return document.addEventListener("visibilitychange", e), () => {
@@ -2828,7 +2879,7 @@
             }
         }, [o]), null
     }, "resetDocumentLoadForTests", 0, () => {
-        L = T()
+        k = Y()
     }], 8888)
 }, 967069, e => {
     "use strict";
@@ -3008,5 +3059,5 @@
     }], 180158)
 }]);
 
-//# debugId=7fd207c6-a82c-aa84-8469-00b6338d2c39
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/02royymsaeuea.js.map
+//# debugId=2b5eb24f-2132-82d2-df66-b67cb2bfac33
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0pvte0ueynznf.js.map

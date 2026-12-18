@@ -42,6 +42,9 @@ Roblox.LangDynamic["Feature.PersonalizedBonus"] = {
     "Message.BonusRobux.InboxMessageReceiptSubject": "You got bonus Robux",
     "Message.BonusRobux.InboxMessageReceiptBody": "Your purchase included {bonusRobuxAmount} free bonus Robux.{lineBreak}Thank you and enjoy your Robux.",
     "Description.BonusRobuxIncluded": "Your purchase includes {amount} bonus Robux.",
-    "Label.BonusRobuxTag": "{amount} bonus"
+    "Label.BonusRobuxTag": "{amount} bonus",
+    "Message.OfferDiscountDescriptionWithoutCap": "Save on any item.",
+    "Label.OfferDiscountTitle": "Get {discountPercentage}% off 1 item",
+    "Message.OfferDiscountDescription": "Save up to {maxDiscountRobux} Robux on any item."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.PersonalizedBonus");

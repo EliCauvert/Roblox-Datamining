@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "f771e8cb-e711-cde2-b2b2-e0a9495f7e73")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "5a87bd9c-7475-8e01-7e7e-e898d223a779")
     } catch (e) {}
 }();
 (() => {
@@ -804,6 +804,9 @@
                 }, {
                     type: f.f.TextDocument,
                     nameKey: "Label.Text"
+                }, {
+                    type: f.f.Voice,
+                    nameKey: "Label.Voices"
                 }]
             }, {
                 type: f.f.Moments,
@@ -849,31 +852,31 @@
             k = c.f.AvatarBackground,
             l = c.f.Showcase;
         a.s(["f", 0, {
-            isMenuItemEnabled(a, d, f, g, h, m, n) {
-                var o, p;
-                return ((null == a ? void 0 : a.type) !== c.f.TextDocument || !!n) && ((null == a ? void 0 : a.type) === c.f.AllCatalogAsset || ((null == a ? void 0 : a.type) === c.f.SharedExperiences ? null == d : (null == a ? void 0 : a.type) === c.f.Moments ? null != h && h : (null == a ? void 0 : a.itemType) === e.f.Bundle || (null == a ? void 0 : a.type) === j || ((null == a ? void 0 : a.type) === k ? null != (o = null == g ? void 0 : g.has(a.type)) && o : (null == a ? void 0 : a.type) === l ? null != m && m : (null == a ? void 0 : a.type) === i ? null != (p = null == g ? void 0 : g.has(null == a ? void 0 : a.type)) && p : (null == a ? void 0 : a.type) === void 0 || !!(0, b.j)(null == a ? void 0 : a.type) || (null == a ? void 0 : a.type) !== void 0 && void 0 === f || null != f && f)))
+            isMenuItemEnabled(a, d, f, g, h, m, n, o) {
+                var p, q;
+                return ((null == a ? void 0 : a.type) !== c.f.TextDocument || !!n) && ((null == a ? void 0 : a.type) !== c.f.Voice || !!o) && ((null == a ? void 0 : a.type) === c.f.AllCatalogAsset || ((null == a ? void 0 : a.type) === c.f.SharedExperiences ? null == d : (null == a ? void 0 : a.type) === c.f.Moments ? null != h && h : (null == a ? void 0 : a.itemType) === e.f.Bundle || (null == a ? void 0 : a.type) === j || ((null == a ? void 0 : a.type) === k ? null != (p = null == g ? void 0 : g.has(a.type)) && p : (null == a ? void 0 : a.type) === l ? null != m && m : (null == a ? void 0 : a.type) === i ? null != (q = null == g ? void 0 : g.has(null == a ? void 0 : a.type)) && q : (null == a ? void 0 : a.type) === void 0 || !!(0, b.j)(null == a ? void 0 : a.type) || (null == a ? void 0 : a.type) !== void 0 && void 0 === f || null != f && f)))
             },
-            getValidMenuState(a, b, c, d, e, f, g, h) {
-                var j, l, m, n, o, p;
-                let q, r, s = (null == (j = b.submenuItem) ? void 0 : j.type) !== i && (null == (l = b.submenuItem) ? void 0 : l.type) !== k || void 0 !== e;
-                if (void 0 === b.menuItem || this.isMenuItemEnabled(b.menuItem, c, d, e, f, g, h)) {
-                    if (void 0 !== b.submenuItem && s && !this.isMenuItemEnabled(b.submenuItem, c, d, e, f, g, h))
+            getValidMenuState(a, b, c, d, e, f, g, h, j) {
+                var l, m, n, o, p, q;
+                let r, s, t = (null == (l = b.submenuItem) ? void 0 : l.type) !== i && (null == (m = b.submenuItem) ? void 0 : m.type) !== k || void 0 !== e;
+                if (void 0 === b.menuItem || this.isMenuItemEnabled(b.menuItem, c, d, e, f, g, h, j)) {
+                    if (void 0 !== b.submenuItem && t && !this.isMenuItemEnabled(b.submenuItem, c, d, e, f, g, h, j))
                         if (void 0 !== b.menuItem.submenuItems) {
                             let a = 0,
                                 i = 0;
-                            for (; i < (null == (n = b.menuItem.submenuItems) ? void 0 : n.length);) {
-                                if (this.isMenuItemEnabled(b.menuItem.submenuItems[i], c, d, e, f, g, h)) {
+                            for (; i < (null == (o = b.menuItem.submenuItems) ? void 0 : o.length);) {
+                                if (this.isMenuItemEnabled(b.menuItem.submenuItems[i], c, d, e, f, g, h, j)) {
                                     a = i;
                                     break
                                 }
                                 i += 1
                             }
-                            q = b.menuItem, r = null == (o = b.menuItem.submenuItems) ? void 0 : o[a]
-                        } else q = b.menuItem, r = null == (p = b.menuItem.submenuItems) ? void 0 : p[0]
-                } else [q] = a, r = null == (m = a[0].submenuItems) ? void 0 : m[0];
-                return q ? {
-                    menuItem: q,
-                    submenuItem: r
+                            r = b.menuItem, s = null == (p = b.menuItem.submenuItems) ? void 0 : p[a]
+                        } else r = b.menuItem, s = null == (q = b.menuItem.submenuItems) ? void 0 : q[0]
+                } else [r] = a, s = null == (n = a[0].submenuItems) ? void 0 : n[0];
+                return r ? {
+                    menuItem: r,
+                    submenuItem: s
                 } : b
             },
             isAssetTypeDirectlyArchivable: a => f.t.has(a),
@@ -1517,6 +1520,7 @@
                 onError: e
             })
         }, "U", 0, function(a) {
+            let b = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
             return (0, c.f)({
                 queryKey: ["metadata"],
                 queryFn: async () => {
@@ -1526,7 +1530,8 @@
                     } catch (a) {
                         return d
                     }
-                }
+                },
+                enabled: b
             })
         }, "o", 0, e, "s", 0, function(a, b) {
             let d = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
@@ -1549,5 +1554,5 @@
     }]);
 })()
 
-//# debugId=f771e8cb-e711-cde2-b2b2-e0a9495f7e73
-//# sourceMappingURL=1_pb3yr_vtcza.js.map
+//# debugId=5a87bd9c-7475-8e01-7e7e-e898d223a779
+//# sourceMappingURL=0ojcy1stwv-z1.js.map

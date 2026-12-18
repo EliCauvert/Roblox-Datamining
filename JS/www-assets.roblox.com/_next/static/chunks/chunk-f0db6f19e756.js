@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "bc0ba3c2-9e7f-4e4f-1b0a-c3d81506c772")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "20216d01-6152-9112-ab89-787fdaf995f7")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 596391, (e, t, n) => {
@@ -3384,7 +3384,7 @@
                     tracingResources: d,
                     getRoute: f
                 } = e,
-                p = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-845b4e397aa345f1b0a3e887486b59efc20b0941" ?? "unknown", a = eT(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = eT(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
+                p = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-724498b045b783155904db29915bbf2cd2cd45f5" ?? "unknown", a = eT(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = eT(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
                     dsn: t ?? void 0,
                     environment: n,
                     release: r,
@@ -9448,7 +9448,8 @@
             } = await aC();
             return t(e)
         };
-    if (globalThis._sentryRouteManifest = '{"dynamicRoutes":[{"path":"/:locale","regex":"^/([^/]+)$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/avatar","regex":"^/([^/]+)/my/avatar$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/messages","regex":"^/([^/]+)/my/messages$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/transactions","regex":"^/([^/]+)/transactions$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/wallet","regex":"^/([^/]+)/wallet$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/avatar-item/:referralCode","regex":"^/([^/]+)/avatar-item/([^/]+)$","paramNames":["locale","referralCode"],"hasOptionalPrefix":true},{"path":"/:locale/download","regex":"^/([^/]+)/download$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/download/@header","regex":"^/([^/]+)/download/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards","regex":"^/([^/]+)/giftcards$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards/@header","regex":"^/([^/]+)/giftcards/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/home","regex":"^/([^/]+)/home$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login","regex":"^/([^/]+)/login$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login-redirect/v2","regex":"^/([^/]+)/login-redirect/v2$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/plus-referral","regex":"^/([^/]+)/plus-referral$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/spotlight/:pageSlug","regex":"^/([^/]+)/spotlight/([^/]+)$","paramNames":["locale","pageSlug"],"hasOptionalPrefix":true},{"path":"/:locale/supported-browsers","regex":"^/([^/]+)/supported-browsers$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux","regex":"^/([^/]+)/upgrades/robux$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux/v2","regex":"^/([^/]+)/upgrades/robux/v2$","paramNames":["locale"],"hasOptionalPrefix":true}],"staticRoutes":[],"isrRoutes":[]}', globalThis._sentryNextJsVersion = "16.2.6", (e => {
+    var aP = e.i(178841);
+    if (globalThis._sentryRouteManifest = '{"dynamicRoutes":[{"path":"/:locale","regex":"^/([^/]+)$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/avatar","regex":"^/([^/]+)/my/avatar$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/messages","regex":"^/([^/]+)/my/messages$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/transactions","regex":"^/([^/]+)/transactions$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/wallet","regex":"^/([^/]+)/wallet$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/avatar-item/:referralCode","regex":"^/([^/]+)/avatar-item/([^/]+)$","paramNames":["locale","referralCode"],"hasOptionalPrefix":true},{"path":"/:locale/download","regex":"^/([^/]+)/download$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/download/@header","regex":"^/([^/]+)/download/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards","regex":"^/([^/]+)/giftcards$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards/@header","regex":"^/([^/]+)/giftcards/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/home","regex":"^/([^/]+)/home$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login","regex":"^/([^/]+)/login$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login-redirect/v2","regex":"^/([^/]+)/login-redirect/v2$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/plus-referral","regex":"^/([^/]+)/plus-referral$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/spotlight/:pageSlug","regex":"^/([^/]+)/spotlight/([^/]+)$","paramNames":["locale","pageSlug"],"hasOptionalPrefix":true},{"path":"/:locale/supported-browsers","regex":"^/([^/]+)/supported-browsers$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux","regex":"^/([^/]+)/upgrades/robux$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux/v2","regex":"^/([^/]+)/upgrades/robux/v2$","paramNames":["locale"],"hasOptionalPrefix":true}],"staticRoutes":[],"isrRoutes":[]}', globalThis._sentryNextJsVersion = "16.2.6", (0, aP.setPageRouteMatcher)(ez), (e => {
             let {
                 getUserId: t,
                 getLocale: n,
@@ -19951,5 +19952,5 @@
     }), Object.assign(n.default, n), t.exports = n.default)
 }]);
 
-//# debugId=bc0ba3c2-9e7f-4e4f-1b0a-c3d81506c772
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0ulu.y0oayu_p.js.map
+//# debugId=20216d01-6152-9112-ab89-787fdaf995f7
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/13nm_qwybbgb~.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "18f7a2e5-d9d1-b057-ebca-9fde1b0891bd")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "9b0cad36-bcca-4784-b283-67d64a45a6cd")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 869551, a => {
@@ -288,45 +288,47 @@
         $ = a.i(865811),
         _ = a.i(870999),
         aa = a.i(714039),
-        ab = a.i(71375),
-        ac = a.i(780880),
-        ad = a.i(881670),
-        ae = a.i(927868),
-        af = a.i(57798),
-        ag = a.i(845592),
-        ah = a.i(75325);
-    let ai = new Set(null != (d = null == (f = u.U.find(a => "Label.AvatarItems" === a.nameKey)) || null == (e = f.submenuItems) ? void 0 : e.map(a => a.type)) ? d : []);
+        ab = a.i(401263),
+        ac = a.i(730530),
+        ad = a.i(71375),
+        ae = a.i(780880),
+        af = a.i(881670),
+        ag = a.i(927868),
+        ah = a.i(57798),
+        ai = a.i(845592),
+        aj = a.i(75325);
+    let ak = new Set(null != (d = null == (f = u.U.find(a => "Label.AvatarItems" === a.nameKey)) || null == (e = f.submenuItems) ? void 0 : e.map(a => a.type)) ? d : []);
 
-    function aj(a) {
-        return ai.has(a)
+    function al(a) {
+        return ak.has(a)
     }
-    var ak = a.i(215742),
-        al = a.i(949599),
-        am = a.i(339544),
-        an = a.i(643093),
-        ao = a.i(130778);
-    let ap = a => void 0 === a.lookType ? void 0 : "look:".concat(a.lookType),
-        aq = a => (0, ak.T)({
+    var am = a.i(215742),
+        an = a.i(949599),
+        ao = a.i(339544),
+        ap = a.i(643093),
+        aq = a.i(130778);
+    let ar = a => void 0 === a.lookType ? void 0 : "look:".concat(a.lookType),
+        as = a => (0, am.T)({
             assetTypeIds: a.assetTypeIds,
             bundleTypeIds: a.bundleTypeIds
         }),
-        ar = {
-            activeTab: ao.a,
+        at = {
+            activeTab: aq.a,
             filterIndex: 0
         };
-    var as = a.i(475642),
-        at = a.i(211461),
-        au = a.i(239328),
-        av = a.i(418564);
-    let aw = () => {
+    var au = a.i(475642),
+        av = a.i(211461),
+        aw = a.i(239328),
+        ax = a.i(418564);
+    let ay = () => {
         let {
             translate: a
         } = (0, o.A)(), {
             value: b
-        } = (0, n.f)(au.y), [c, d] = (0, T.j)("hasDismissedTaxonomyAnnouncementBanner", null), e = (0, h.useCallback)(() => d(!0), [d]);
+        } = (0, n.f)(aw.y), [c, d] = (0, T.j)("hasDismissedTaxonomyAnnouncementBanner", null), e = (0, h.useCallback)(() => d(!0), [d]);
         return c || !b ? null : (0, g.jsx)("div", {
             className: "padding-top-small",
-            children: (0, g.jsx)(av.f, {
+            children: (0, g.jsx)(ax.f, {
                 allowCloseDialog: !0,
                 onDismiss: e,
                 linkLabel: a("Label.LearnMore"),
@@ -337,29 +339,29 @@
             })
         })
     };
-    var ax = a.i(903351),
-        ay = a.i(536382),
-        az = a.i(813428),
-        aA = a.i(211388);
-    let aB = "CreatorHub.MomentsCreations.local",
-        aC = a => "".concat(aB, ".").concat(a),
-        aD = "".concat(aB, ".__inactive__"),
-        aE = "active",
-        aF = "pending",
-        aG = "draft",
-        aH = "removed",
-        aI = [aE, aG],
-        aJ = [aE, aH, aG],
-        aK = a => new Date(a.modifiedAt).getTime(),
-        aL = "momentMedia",
-        aM = new Map,
-        aN = (a, b) => "".concat(a, ":").concat(b),
-        aO = (a, b, c) => new Promise((b, c) => {
+    var az = a.i(903351),
+        aA = a.i(536382),
+        aB = a.i(813428),
+        aC = a.i(211388);
+    let aD = "CreatorHub.MomentsCreations.local",
+        aE = a => "".concat(aD, ".").concat(a),
+        aF = "".concat(aD, ".__inactive__"),
+        aG = "active",
+        aH = "pending",
+        aI = "draft",
+        aJ = "removed",
+        aK = [aG, aI],
+        aL = [aG, aJ, aI],
+        aM = a => new Date(a.modifiedAt).getTime(),
+        aN = "momentMedia",
+        aO = new Map,
+        aP = (a, b) => "".concat(a, ":").concat(b),
+        aQ = (a, b, c) => new Promise((b, c) => {
             if ("u" < typeof indexedDB) return void c(Error("IndexedDB is unavailable"));
             let d = indexedDB.open("".concat("CreatorHub.MomentsVideoMedia", ".").concat(a), 1);
             d.addEventListener("upgradeneeded", () => {
                 let a = d.result;
-                a.objectStoreNames.contains(aL) || a.createObjectStore(aL, {
+                a.objectStoreNames.contains(aN) || a.createObjectStore(aN, {
                     keyPath: "momentId"
                 })
             }), d.addEventListener("success", () => b(d.result)), d.addEventListener("error", () => {
@@ -367,71 +369,71 @@
                 return c(null != (a = d.error) ? a : Error("Failed to open IndexedDB"))
             })
         }).then(a => new Promise((d, e) => {
-            let f = c(a.transaction(aL, b).objectStore(aL));
+            let f = c(a.transaction(aN, b).objectStore(aN));
             f.addEventListener("success", () => d(f.result)), f.addEventListener("error", () => {
                 var a;
                 return e(null != (a = f.error) ? a : Error("IndexedDB request failed"))
             })
         })),
-        aP = a => "object" == typeof a && null !== a && "momentId" in a && "string" == typeof a.momentId && "videoBlob" in a && a.videoBlob instanceof Blob && "thumbnailBlob" in a && a.thumbnailBlob instanceof Blob && "updatedAt" in a && "string" == typeof a.updatedAt,
-        aQ = (a, b) => {
-            let c = aN(a, b),
-                d = aM.get(c);
-            d && (URL.revokeObjectURL(d.thumbnailUrl), URL.revokeObjectURL(d.videoUrl), aM.delete(c))
+        aR = a => "object" == typeof a && null !== a && "momentId" in a && "string" == typeof a.momentId && "videoBlob" in a && a.videoBlob instanceof Blob && "thumbnailBlob" in a && a.thumbnailBlob instanceof Blob && "updatedAt" in a && "string" == typeof a.updatedAt,
+        aS = (a, b) => {
+            let c = aP(a, b),
+                d = aO.get(c);
+            d && (URL.revokeObjectURL(d.thumbnailUrl), URL.revokeObjectURL(d.videoUrl), aO.delete(c))
         },
-        aR = new Set(["QuotaExceededError", "NS_ERROR_DOM_QUOTA_REACHED"]),
-        aS = a => !!(a instanceof DOMException && aR.has(a.name)) || a instanceof Error && a.message.toLowerCase().includes("quota"),
-        aT = async (a, b) => {
+        aT = new Set(["QuotaExceededError", "NS_ERROR_DOM_QUOTA_REACHED"]),
+        aU = a => !!(a instanceof DOMException && aT.has(a.name)) || a instanceof Error && a.message.toLowerCase().includes("quota"),
+        aV = async (a, b) => {
             0 !== b.length && await Promise.all(b.map(async b => {
-                aQ(a, b), await aO(a, "readwrite", a => a.delete(b))
+                aS(a, b), await aQ(a, "readwrite", a => a.delete(b))
             }))
-        }, aU = {
+        }, aW = {
             version: "1",
             moments: []
-        }, aV = a => "object" == typeof a && null !== a && !Array.isArray(a), aW = a => aV(a) && "1" === a.version && Array.isArray(a.moments) ? a.moments : [], aX = a => "string" == typeof a ? a : void 0, aY = a => "number" == typeof a && Number.isFinite(a) ? a : void 0, aZ = new Set(Object.values(o.v)), a$ = a => aW(a).map(a => (a => {
+        }, aX = a => "object" == typeof a && null !== a && !Array.isArray(a), aY = a => aX(a) && "1" === a.version && Array.isArray(a.moments) ? a.moments : [], aZ = a => "string" == typeof a ? a : void 0, a$ = a => "number" == typeof a && Number.isFinite(a) ? a : void 0, a_ = new Set(Object.values(o.v)), a0 = a => aY(a).map(a => (a => {
             var b, c, d, e, f, g;
             let h;
-            if (!aV(a)) return null;
-            let i = null != (b = aX(a.draftId)) ? b : aX(a.id);
-            return null == i || "" === i || a.status !== aG ? null : {
+            if (!aX(a)) return null;
+            let i = null != (b = aZ(a.draftId)) ? b : aZ(a.id);
+            return null == i || "" === i || a.status !== aI ? null : {
                 draftId: i,
-                status: aG,
-                experienceId: null != (c = aY(a.experienceId)) ? c : 0,
-                rootPlaceId: aY(a.rootPlaceId),
-                experienceName: null != (d = aX(a.experienceName)) ? d : "",
-                description: null != (e = aX(a.description)) ? e : "",
-                modifiedAt: null != (f = aX(a.modifiedAt)) ? f : new Date(0).toISOString(),
-                assetId: aY(a.assetId),
-                thumbnailUrl: aX(a.thumbnailUrl),
-                videoUrl: aX(a.videoUrl),
-                universeId: aY(a.universeId),
-                locale: "string" == typeof(h = g = a.locale) && aZ.has(h) ? g : void 0,
+                status: aI,
+                experienceId: null != (c = a$(a.experienceId)) ? c : 0,
+                rootPlaceId: a$(a.rootPlaceId),
+                experienceName: null != (d = aZ(a.experienceName)) ? d : "",
+                description: null != (e = aZ(a.description)) ? e : "",
+                modifiedAt: null != (f = aZ(a.modifiedAt)) ? f : new Date(0).toISOString(),
+                assetId: a$(a.assetId),
+                thumbnailUrl: aZ(a.thumbnailUrl),
+                videoUrl: aZ(a.videoUrl),
+                universeId: a$(a.universeId),
+                locale: "string" == typeof(h = g = a.locale) && a_.has(h) ? g : void 0,
                 ..."boolean" == typeof a.hasLocalVideo ? {
                     hasLocalVideo: a.hasLocalVideo
                 } : {}
             }
-        })(a)).filter(a => null != a), a_ = a => {
+        })(a)).filter(a => null != a), a1 = a => {
             if (!a) return [];
             try {
                 let b = JSON.parse(a);
-                return a$(b)
+                return a0(b)
             } catch (a) {
                 return []
             }
-        }, a0 = a => ({
+        }, a2 = a => ({
             version: "1",
             moments: a
-        }), a1 = () => {
+        }), a3 = () => {
             let {
                 user: a
-            } = (0, R.f)(), b = null == a ? void 0 : a.id, c = null != b, d = c ? aC(b) : aD, [e, f] = (0, T.j)(d, aU), g = (0, h.useMemo)(() => c ? a$(e) : [], [c, e]);
+            } = (0, R.f)(), b = null == a ? void 0 : a.id, c = null != b, d = c ? aE(b) : aF, [e, f] = (0, T.j)(d, aW), g = (0, h.useMemo)(() => c ? a0(e) : [], [c, e]);
             (0, h.useEffect)(() => {
                 if (!c || null == b) return;
-                let a = aW(e).filter(a => aV(a) && a.status !== aG).map(a => {
+                let a = aY(e).filter(a => aX(a) && a.status !== aI).map(a => {
                     var b, c;
-                    return aV(a) && null != (b = null != (c = aX(a.draftId)) ? c : aX(a.id)) ? b : ""
+                    return aX(a) && null != (b = null != (c = aZ(a.draftId)) ? c : aZ(a.id)) ? b : ""
                 }).filter(a => "" !== a);
-                0 !== a.length && (f(a0(g)), aT(b, a))
+                0 !== a.length && (f(a2(g)), aV(b, a))
             }, [c, g, e, f, b]);
             let i = (0, h.useCallback)((a, e) => {
                     var g, h, i;
@@ -442,15 +444,15 @@
                     let {
                         moments: j,
                         evictedMediaDraftIds: k
-                    } = (i = a_(window.localStorage.getItem(d)), {
+                    } = (i = a1(window.localStorage.getItem(d)), {
                         moments: [...a.map(a => {
                             var b;
                             return {
                                 ...a,
-                                status: aG,
+                                status: aI,
                                 hasLocalVideo: null == (b = a.hasLocalVideo) || b
                             }
-                        }), ...i].sort((a, b) => aK(b) - aK(a)),
+                        }), ...i].sort((a, b) => aM(b) - aM(a)),
                         evictedMediaDraftIds: []
                     }), l = ((a, b) => {
                         if (0 === b.length) return [...a];
@@ -460,7 +462,7 @@
                             hasLocalVideo: !1
                         } : a)
                     })(j, null != (g = null == e ? void 0 : e.storageEvictedMediaDraftIds) ? g : []), m = [...new Set([...null != (h = null == e ? void 0 : e.storageEvictedMediaDraftIds) ? h : [], ...k])];
-                    return f(a0(l)), m.length > 0 && aT(b, m), {
+                    return f(a2(l)), m.length > 0 && aV(b, m), {
                         moments: l,
                         evictedMediaDraftIds: m
                     }
@@ -478,12 +480,12 @@
                             modifiedAt: new Date().toISOString()
                         }, e
                     })(g, a, d);
-                    return e ? (f(a0(e)), e) : null
+                    return e ? (f(a2(e)), e) : null
                 }, [c, g, f, b]),
                 l = (0, h.useCallback)(a => {
                     if (!c || null == b) return null;
                     let d = -1 === g.findIndex(b => b.draftId === a) ? null : g.filter(b => b.draftId !== a);
-                    return d ? (f(a0(d)), aT(b, [a]), d) : null
+                    return d ? (f(a2(d)), aV(b, [a]), d) : null
                 }, [c, g, f, b]),
                 m = (0, h.useCallback)(a => {
                     if (!c || null == b) return null;
@@ -496,7 +498,7 @@
                     if (!d) return null;
                     let e = new Set(a),
                         h = g.filter(a => e.has(a.draftId)).map(a => a.draftId);
-                    return f(a0(d)), aT(b, h), d
+                    return f(a2(d)), aV(b, h), d
                 }, [c, g, f, b]);
             return {
                 moments: g,
@@ -507,14 +509,14 @@
                 removeMoments: m
             }
         };
-    var a2 = a.i(228096),
-        a3 = a.i(463146),
-        a4 = a.i(900496),
-        a5 = a.i(60584),
-        a6 = a.i(910272),
-        a7 = a.i(415858),
-        a8 = function(a, b) {
-            return (a8 = Object.setPrototypeOf || ({
+    var a4 = a.i(228096),
+        a5 = a.i(463146),
+        a6 = a.i(900496),
+        a7 = a.i(60584),
+        a8 = a.i(910272),
+        a9 = a.i(415858),
+        ba = function(a, b) {
+            return (ba = Object.setPrototypeOf || ({
                 __proto__: []
             }) instanceof Array && function(a, b) {
                 a.__proto__ = b
@@ -523,16 +525,16 @@
             })(a, b)
         };
 
-    function a9(a, b) {
+    function bb(a, b) {
         if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
         function c() {
             this.constructor = a
         }
-        a8(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
+        ba(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
     }
 
-    function ba(a, b, c, d) {
+    function bc(a, b, c, d) {
         return new(c || (c = Promise))(function(e, f) {
             function g(a) {
                 try {
@@ -560,7 +562,7 @@
         })
     }
 
-    function bb(a, b) {
+    function bd(a, b) {
         var c, d, e, f = {
                 label: 0,
                 sent: function() {
@@ -632,22 +634,22 @@
         }
     }
 
-    function bc(a) {
+    function be(a) {
         if (void 0 !== a) return null === a ? null : {
             chunkNum: a.chunkNum,
             eTag: a.eTag
         }
     }
 
-    function bd(a) {
+    function bf(a) {
         if (void 0 !== a) return null === a ? null : {
             role: a.role,
             operationId: a.operationId,
-            parts: void 0 === a.parts ? void 0 : null === a.parts ? null : a.parts.map(bc)
+            parts: void 0 === a.parts ? void 0 : null === a.parts ? null : a.parts.map(be)
         }
     }
 
-    function be(a) {
+    function bg(a) {
         if (void 0 !== a) return null === a ? null : {
             encryptedCreationContext: a.encryptedCreationContext,
             file: function(a) {
@@ -663,14 +665,14 @@
         }
     }
 
-    function bf(a) {
+    function bh(a) {
         if (void 0 !== a) return null === a ? null : {
             startTime: a.startTime,
             endTime: a.endTime
         }
     }
 
-    function bg(a) {
+    function bi(a) {
         if (void 0 !== a) return null === a ? null : {
             position: a.position,
             rotation: a.rotation,
@@ -688,7 +690,7 @@
         }
     }
 
-    function bh(a) {
+    function bj(a) {
         if (void 0 !== a) return null === a ? null : {
             text: a.text,
             voiceId: a.voiceId,
@@ -698,7 +700,7 @@
         }
     }
 
-    function bi(a) {
+    function bk(a) {
         if (void 0 !== a) return null === a ? null : {
             assetId: a.assetId,
             text: a.text,
@@ -711,26 +713,26 @@
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function bj(a, b) {
+    function bl(a, b) {
         return null == a ? a : {
-            assetId: (0, a7.u)(a, "assetId") ? a.assetId : void 0,
-            startTime: (0, a7.u)(a, "startTime") ? a.startTime : void 0
+            assetId: (0, a9.u)(a, "assetId") ? a.assetId : void 0,
+            startTime: (0, a9.u)(a, "startTime") ? a.startTime : void 0
         }
     }
 
-    function bk(a) {
+    function bm(a) {
         var b;
         return null == (b = a) ? b : {
-            position: (0, a7.u)(b, "position") ? b.position : void 0,
-            rotation: (0, a7.u)(b, "rotation") ? b.rotation : void 0,
-            stickerSize: (0, a7.u)(b, "stickerSize") ? b.stickerSize : void 0,
-            scale: (0, a7.u)(b, "scale") ? b.scale : void 0,
-            stickerURI: (0, a7.u)(b, "stickerURI") ? b.stickerURI : void 0,
-            zIndex: (0, a7.u)(b, "zIndex") ? b.zIndex : void 0
+            position: (0, a9.u)(b, "position") ? b.position : void 0,
+            rotation: (0, a9.u)(b, "rotation") ? b.rotation : void 0,
+            stickerSize: (0, a9.u)(b, "stickerSize") ? b.stickerSize : void 0,
+            scale: (0, a9.u)(b, "scale") ? b.scale : void 0,
+            stickerURI: (0, a9.u)(b, "stickerURI") ? b.stickerURI : void 0,
+            zIndex: (0, a9.u)(b, "zIndex") ? b.zIndex : void 0
         }
     }
 
-    function bl(a) {
+    function bn(a) {
         if (void 0 !== a) return null === a ? null : {
             position: a.position,
             rotation: a.rotation,
@@ -741,24 +743,24 @@
         }
     }
 
-    function bm(a) {
+    function bo(a) {
         var b, c;
         return null == (b = a) ? b : {
-            position: (0, a7.u)(b, "position") ? b.position : void 0,
-            rotation: (0, a7.u)(b, "rotation") ? b.rotation : void 0,
-            scale: (0, a7.u)(b, "scale") ? b.scale : void 0,
-            text: (0, a7.u)(b, "text") ? b.text : void 0,
-            textOverlayStyle: (0, a7.u)(b, "textOverlayStyle") ? null == (c = b.textOverlayStyle) ? c : {
-                font: (0, a7.u)(c, "font") ? c.font : void 0,
-                fontColor: (0, a7.u)(c, "fontColor") ? c.fontColor : void 0,
-                fontSize: (0, a7.u)(c, "fontSize") ? c.fontSize : void 0,
-                textXAlignment: (0, a7.u)(c, "textXAlignment") ? c.textXAlignment : void 0
+            position: (0, a9.u)(b, "position") ? b.position : void 0,
+            rotation: (0, a9.u)(b, "rotation") ? b.rotation : void 0,
+            scale: (0, a9.u)(b, "scale") ? b.scale : void 0,
+            text: (0, a9.u)(b, "text") ? b.text : void 0,
+            textOverlayStyle: (0, a9.u)(b, "textOverlayStyle") ? null == (c = b.textOverlayStyle) ? c : {
+                font: (0, a9.u)(c, "font") ? c.font : void 0,
+                fontColor: (0, a9.u)(c, "fontColor") ? c.fontColor : void 0,
+                fontSize: (0, a9.u)(c, "fontSize") ? c.fontSize : void 0,
+                textXAlignment: (0, a9.u)(c, "textXAlignment") ? c.textXAlignment : void 0
             } : void 0,
-            zIndex: (0, a7.u)(b, "zIndex") ? b.zIndex : void 0
+            zIndex: (0, a9.u)(b, "zIndex") ? b.zIndex : void 0
         }
     }
 
-    function bn(a) {
+    function bp(a) {
         if (void 0 !== a) return null === a ? null : {
             position: a.position,
             rotation: a.rotation,
@@ -776,16 +778,16 @@
         }
     }
 
-    function bo(a) {
+    function bq(a) {
         var b;
         return null == (b = a) ? b : {
-            assetId: (0, a7.u)(b, "assetId") ? b.assetId : void 0,
-            startTime: (0, a7.u)(b, "startTime") ? b.startTime : void 0,
-            assetAccessContext: (0, a7.u)(b, "assetAccessContext") ? b.assetAccessContext : void 0
+            assetId: (0, a9.u)(b, "assetId") ? b.assetId : void 0,
+            startTime: (0, a9.u)(b, "startTime") ? b.startTime : void 0,
+            assetAccessContext: (0, a9.u)(b, "assetAccessContext") ? b.assetAccessContext : void 0
         }
     }
 
-    function bp(a) {
+    function br(a) {
         if (void 0 !== a) return null === a ? null : {
             assetId: a.assetId,
             startTime: a.startTime,
@@ -793,204 +795,204 @@
         }
     }
 
-    function bq(a) {
+    function bs(a) {
         var b;
         return null == (b = a) ? b : {
-            httpVerb: (0, a7.u)(b, "httpVerb") ? b.httpVerb : void 0,
-            url: (0, a7.u)(b, "url") ? b.url : void 0,
-            chunkNum: (0, a7.u)(b, "chunkNum") ? b.chunkNum : void 0,
-            contentStart: (0, a7.u)(b, "contentStart") ? b.contentStart : void 0,
-            contentLength: (0, a7.u)(b, "contentLength") ? b.contentLength : void 0,
-            expirationTimeMs: (0, a7.u)(b, "expirationTimeMs") ? b.expirationTimeMs : void 0
+            httpVerb: (0, a9.u)(b, "httpVerb") ? b.httpVerb : void 0,
+            url: (0, a9.u)(b, "url") ? b.url : void 0,
+            chunkNum: (0, a9.u)(b, "chunkNum") ? b.chunkNum : void 0,
+            contentStart: (0, a9.u)(b, "contentStart") ? b.contentStart : void 0,
+            contentLength: (0, a9.u)(b, "contentLength") ? b.contentLength : void 0,
+            expirationTimeMs: (0, a9.u)(b, "expirationTimeMs") ? b.expirationTimeMs : void 0
         }
     }
 
-    function br(a) {
+    function bt(a) {
         var b;
         return null == (b = a) ? b : {
-            role: (0, a7.u)(b, "role") ? b.role : void 0,
-            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0,
-            operationPath: (0, a7.u)(b, "operationPath") ? b.operationPath : void 0,
-            uploadUrls: (0, a7.u)(b, "uploadUrls") ? null === b.uploadUrls ? null : b.uploadUrls.map(bq) : void 0
+            role: (0, a9.u)(b, "role") ? b.role : void 0,
+            operationId: (0, a9.u)(b, "operationId") ? b.operationId : void 0,
+            operationPath: (0, a9.u)(b, "operationPath") ? b.operationPath : void 0,
+            uploadUrls: (0, a9.u)(b, "uploadUrls") ? null === b.uploadUrls ? null : b.uploadUrls.map(bs) : void 0
         }
     }
 
-    function bs(a, b) {
+    function bu(a, b) {
         var c, d, e;
         return null == a ? a : {
-            assetId: (0, a7.u)(a, "assetId") ? a.assetId : void 0,
-            assetAccessContext: (0, a7.u)(a, "assetAccessContext") ? a.assetAccessContext : void 0,
-            assetTotalDuration: (0, a7.u)(a, "assetTotalDuration") ? a.assetTotalDuration : void 0,
-            caption: (0, a7.u)(a, "caption") ? a.caption : void 0,
-            videoContentLanguage: (0, a7.u)(a, "videoContentLanguage") ? a.videoContentLanguage : void 0,
-            partnerUploadType: (0, a7.u)(a, "partnerUploadType") ? a.partnerUploadType : void 0,
-            captureType: (0, a7.u)(a, "captureType") ? a.captureType : void 0,
-            editsType: (0, a7.u)(a, "editsType") ? a.editsType : void 0,
-            videoCaptureEdits: (0, a7.u)(a, "videoCaptureEdits") ? null == (c = a.videoCaptureEdits) ? c : {
-                trim: (0, a7.u)(c, "trim") ? null == (d = c.trim) ? d : {
-                    startTime: (0, a7.u)(d, "startTime") ? d.startTime : void 0,
-                    endTime: (0, a7.u)(d, "endTime") ? d.endTime : void 0
+            assetId: (0, a9.u)(a, "assetId") ? a.assetId : void 0,
+            assetAccessContext: (0, a9.u)(a, "assetAccessContext") ? a.assetAccessContext : void 0,
+            assetTotalDuration: (0, a9.u)(a, "assetTotalDuration") ? a.assetTotalDuration : void 0,
+            caption: (0, a9.u)(a, "caption") ? a.caption : void 0,
+            videoContentLanguage: (0, a9.u)(a, "videoContentLanguage") ? a.videoContentLanguage : void 0,
+            partnerUploadType: (0, a9.u)(a, "partnerUploadType") ? a.partnerUploadType : void 0,
+            captureType: (0, a9.u)(a, "captureType") ? a.captureType : void 0,
+            editsType: (0, a9.u)(a, "editsType") ? a.editsType : void 0,
+            videoCaptureEdits: (0, a9.u)(a, "videoCaptureEdits") ? null == (c = a.videoCaptureEdits) ? c : {
+                trim: (0, a9.u)(c, "trim") ? null == (d = c.trim) ? d : {
+                    startTime: (0, a9.u)(d, "startTime") ? d.startTime : void 0,
+                    endTime: (0, a9.u)(d, "endTime") ? d.endTime : void 0
                 } : void 0,
-                music: (0, a7.u)(c, "music") ? bj(c.music) : void 0,
-                textOverlays: (0, a7.u)(c, "textOverlays") ? null === c.textOverlays ? null : c.textOverlays.map(bm) : void 0,
-                stickerOverlays: (0, a7.u)(c, "stickerOverlays") ? null === c.stickerOverlays ? null : c.stickerOverlays.map(bk) : void 0,
-                ttsAudios: (0, a7.u)(c, "ttsAudios") ? null === c.ttsAudios ? null : c.ttsAudios.map(bo) : void 0
+                music: (0, a9.u)(c, "music") ? bl(c.music) : void 0,
+                textOverlays: (0, a9.u)(c, "textOverlays") ? null === c.textOverlays ? null : c.textOverlays.map(bo) : void 0,
+                stickerOverlays: (0, a9.u)(c, "stickerOverlays") ? null === c.stickerOverlays ? null : c.stickerOverlays.map(bm) : void 0,
+                ttsAudios: (0, a9.u)(c, "ttsAudios") ? null === c.ttsAudios ? null : c.ttsAudios.map(bq) : void 0
             } : void 0,
-            screenshotCaptureEdits: (0, a7.u)(a, "screenshotCaptureEdits") ? null == (e = a.screenshotCaptureEdits) ? e : {
-                music: (0, a7.u)(e, "music") ? bj(e.music) : void 0,
-                textOverlays: (0, a7.u)(e, "textOverlays") ? null === e.textOverlays ? null : e.textOverlays.map(bm) : void 0,
-                ttsAudios: (0, a7.u)(e, "ttsAudios") ? null === e.ttsAudios ? null : e.ttsAudios.map(bo) : void 0
+            screenshotCaptureEdits: (0, a9.u)(a, "screenshotCaptureEdits") ? null == (e = a.screenshotCaptureEdits) ? e : {
+                music: (0, a9.u)(e, "music") ? bl(e.music) : void 0,
+                textOverlays: (0, a9.u)(e, "textOverlays") ? null === e.textOverlays ? null : e.textOverlays.map(bo) : void 0,
+                ttsAudios: (0, a9.u)(e, "ttsAudios") ? null === e.ttsAudios ? null : e.ttsAudios.map(bq) : void 0
             } : void 0
-        }
-    }
-
-    function bt(a, b) {
-        var c;
-        return null == a ? a : {
-            status: (0, a7.u)(a, "status") ? a.status : void 0,
-            result: (0, a7.u)(a, "result") ? null == (c = a.result) ? c : {
-                assetId: (0, a7.u)(c, "assetId") ? c.assetId : void 0,
-                isApproved: (0, a7.u)(c, "isApproved") ? c.isApproved : void 0,
-                operationError: (0, a7.u)(c, "operationError") ? c.operationError : void 0
-            } : void 0
-        }
-    }
-
-    function bu(a) {
-        var b;
-        return null == (b = a) ? b : {
-            role: (0, a7.u)(b, "role") ? b.role : void 0,
-            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0,
-            operationPath: (0, a7.u)(b, "operationPath") ? b.operationPath : void 0,
-            done: (0, a7.u)(b, "done") ? b.done : void 0
         }
     }
 
     function bv(a, b) {
+        var c;
         return null == a ? a : {
-            generationToken: (0, a7.u)(a, "generationToken") ? a.generationToken : void 0
+            status: (0, a9.u)(a, "status") ? a.status : void 0,
+            result: (0, a9.u)(a, "result") ? null == (c = a.result) ? c : {
+                assetId: (0, a9.u)(c, "assetId") ? c.assetId : void 0,
+                isApproved: (0, a9.u)(c, "isApproved") ? c.isApproved : void 0,
+                operationError: (0, a9.u)(c, "operationError") ? c.operationError : void 0
+            } : void 0
         }
     }
 
-    function bw(a, b) {
-        return null == a ? a : {
-            count: (0, a7.u)(a, "count") ? a.count : void 0,
-            countIsCapped: (0, a7.u)(a, "countIsCapped") ? a.countIsCapped : void 0,
-            creatorEnabled: (0, a7.u)(a, "creatorEnabled") ? a.creatorEnabled : void 0,
-            viewerCanRead: (0, a7.u)(a, "viewerCanRead") ? a.viewerCanRead : void 0,
-            viewerCanWrite: (0, a7.u)(a, "viewerCanWrite") ? a.viewerCanWrite : void 0
+    function bw(a) {
+        var b;
+        return null == (b = a) ? b : {
+            role: (0, a9.u)(b, "role") ? b.role : void 0,
+            operationId: (0, a9.u)(b, "operationId") ? b.operationId : void 0,
+            operationPath: (0, a9.u)(b, "operationPath") ? b.operationPath : void 0,
+            done: (0, a9.u)(b, "done") ? b.done : void 0
         }
     }
 
     function bx(a, b) {
         return null == a ? a : {
-            type: (0, a7.u)(a, "type") ? a.type : void 0,
-            id: (0, a7.u)(a, "id") ? a.id : void 0
+            generationToken: (0, a9.u)(a, "generationToken") ? a.generationToken : void 0
         }
     }
 
     function by(a, b) {
         return null == a ? a : {
-            counts: (0, a7.u)(a, "counts") ? a.counts : void 0,
-            userReaction: (0, a7.u)(a, "userReaction") ? a.userReaction : void 0
+            count: (0, a9.u)(a, "count") ? a.count : void 0,
+            countIsCapped: (0, a9.u)(a, "countIsCapped") ? a.countIsCapped : void 0,
+            creatorEnabled: (0, a9.u)(a, "creatorEnabled") ? a.creatorEnabled : void 0,
+            viewerCanRead: (0, a9.u)(a, "viewerCanRead") ? a.viewerCanRead : void 0,
+            viewerCanWrite: (0, a9.u)(a, "viewerCanWrite") ? a.viewerCanWrite : void 0
         }
     }
 
     function bz(a, b) {
         return null == a ? a : {
-            shareCount: (0, a7.u)(a, "shareCount") ? a.shareCount : void 0
+            type: (0, a9.u)(a, "type") ? a.type : void 0,
+            id: (0, a9.u)(a, "id") ? a.id : void 0
         }
     }
 
     function bA(a, b) {
-        var c;
         return null == a ? a : {
-            type: (0, a7.u)(a, "type") ? a.type : void 0,
-            experienceCta: (0, a7.u)(a, "experienceCta") ? null == (c = a.experienceCta) ? c : {
-                experienceId: (0, a7.u)(c, "experienceId") ? c.experienceId : void 0,
-                placeId: (0, a7.u)(c, "placeId") ? c.placeId : void 0
-            } : void 0
+            counts: (0, a9.u)(a, "counts") ? a.counts : void 0,
+            userReaction: (0, a9.u)(a, "userReaction") ? a.userReaction : void 0
         }
     }
 
-    function bB(a) {
-        var b;
-        return null == (b = a) ? b : {
-            feedSessionId: (0, a7.u)(b, "feedSessionId") ? b.feedSessionId : void 0,
-            entityId: (0, a7.u)(b, "entityId") ? b.entityId : void 0,
-            entityType: (0, a7.u)(b, "entityType") ? b.entityType : void 0,
-            id: (0, a7.u)(b, "id") ? b.id : void 0,
-            feedItemId: (0, a7.u)(b, "feedItemId") ? b.feedItemId : void 0,
-            channelId: (0, a7.u)(b, "channelId") ? b.channelId : void 0,
-            type: (0, a7.u)(b, "type") ? b.type : void 0,
-            captionedAssetMoment: (0, a7.u)(b, "captionedAssetMoment") ? bs(b.captionedAssetMoment) : void 0,
-            primaryCta: (0, a7.u)(b, "primaryCta") ? bA(b.primaryCta) : void 0,
-            owner: (0, a7.u)(b, "owner") ? bx(b.owner) : void 0,
-            visibilityStatus: (0, a7.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
-            reactions: (0, a7.u)(b, "reactions") ? by(b.reactions) : void 0,
-            comments: (0, a7.u)(b, "comments") ? bw(b.comments) : void 0,
-            stats: (0, a7.u)(b, "stats") ? bz(b.stats) : void 0
+    function bB(a, b) {
+        return null == a ? a : {
+            shareCount: (0, a9.u)(a, "shareCount") ? a.shareCount : void 0
         }
     }
 
     function bC(a, b) {
+        var c;
         return null == a ? a : {
-            feedItems: (0, a7.u)(a, "feedItems") ? a.feedItems : void 0,
-            loaded: (0, a7.u)(a, "loaded") ? a.loaded : void 0,
-            failed: (0, a7.u)(a, "failed") ? a.failed : void 0,
-            moderated: (0, a7.u)(a, "moderated") ? a.moderated : void 0
+            type: (0, a9.u)(a, "type") ? a.type : void 0,
+            experienceCta: (0, a9.u)(a, "experienceCta") ? null == (c = a.experienceCta) ? c : {
+                experienceId: (0, a9.u)(c, "experienceId") ? c.experienceId : void 0,
+                placeId: (0, a9.u)(c, "placeId") ? c.placeId : void 0
+            } : void 0
         }
     }
 
-    function bD(a, b) {
-        return null == a ? a : {
-            items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bB) : void 0,
-            paginationContext: (0, a7.u)(a, "paginationContext") ? a.paginationContext : void 0,
-            metadata: (0, a7.u)(a, "metadata") ? bC(a.metadata) : void 0
-        }
-    }
-
-    function bE(a) {
+    function bD(a) {
         var b;
         return null == (b = a) ? b : {
-            id: (0, a7.u)(b, "id") ? b.id : void 0,
-            feedItemId: (0, a7.u)(b, "feedItemId") ? b.feedItemId : void 0,
-            channelId: (0, a7.u)(b, "channelId") ? b.channelId : void 0,
-            type: (0, a7.u)(b, "type") ? b.type : void 0,
-            captionedAssetMoment: (0, a7.u)(b, "captionedAssetMoment") ? bs(b.captionedAssetMoment) : void 0,
-            primaryCta: (0, a7.u)(b, "primaryCta") ? bA(b.primaryCta) : void 0,
-            owner: (0, a7.u)(b, "owner") ? bx(b.owner) : void 0,
-            visibilityStatus: (0, a7.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
-            reactions: (0, a7.u)(b, "reactions") ? by(b.reactions) : void 0,
-            comments: (0, a7.u)(b, "comments") ? bw(b.comments) : void 0,
-            stats: (0, a7.u)(b, "stats") ? bz(b.stats) : void 0
+            feedSessionId: (0, a9.u)(b, "feedSessionId") ? b.feedSessionId : void 0,
+            entityId: (0, a9.u)(b, "entityId") ? b.entityId : void 0,
+            entityType: (0, a9.u)(b, "entityType") ? b.entityType : void 0,
+            id: (0, a9.u)(b, "id") ? b.id : void 0,
+            feedItemId: (0, a9.u)(b, "feedItemId") ? b.feedItemId : void 0,
+            channelId: (0, a9.u)(b, "channelId") ? b.channelId : void 0,
+            type: (0, a9.u)(b, "type") ? b.type : void 0,
+            captionedAssetMoment: (0, a9.u)(b, "captionedAssetMoment") ? bu(b.captionedAssetMoment) : void 0,
+            primaryCta: (0, a9.u)(b, "primaryCta") ? bC(b.primaryCta) : void 0,
+            owner: (0, a9.u)(b, "owner") ? bz(b.owner) : void 0,
+            visibilityStatus: (0, a9.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
+            reactions: (0, a9.u)(b, "reactions") ? bA(b.reactions) : void 0,
+            comments: (0, a9.u)(b, "comments") ? by(b.comments) : void 0,
+            stats: (0, a9.u)(b, "stats") ? bB(b.stats) : void 0
         }
     }
 
-    function bF(a) {
+    function bE(a, b) {
+        return null == a ? a : {
+            feedItems: (0, a9.u)(a, "feedItems") ? a.feedItems : void 0,
+            loaded: (0, a9.u)(a, "loaded") ? a.loaded : void 0,
+            failed: (0, a9.u)(a, "failed") ? a.failed : void 0,
+            moderated: (0, a9.u)(a, "moderated") ? a.moderated : void 0
+        }
+    }
+
+    function bF(a, b) {
+        return null == a ? a : {
+            items: (0, a9.u)(a, "items") ? null === a.items ? null : a.items.map(bD) : void 0,
+            paginationContext: (0, a9.u)(a, "paginationContext") ? a.paginationContext : void 0,
+            metadata: (0, a9.u)(a, "metadata") ? bE(a.metadata) : void 0
+        }
+    }
+
+    function bG(a) {
         var b;
         return null == (b = a) ? b : {
-            startSeconds: (0, a7.u)(b, "startSeconds") ? b.startSeconds : void 0,
-            endSeconds: (0, a7.u)(b, "endSeconds") ? b.endSeconds : void 0,
-            text: (0, a7.u)(b, "text") ? b.text : void 0
+            id: (0, a9.u)(b, "id") ? b.id : void 0,
+            feedItemId: (0, a9.u)(b, "feedItemId") ? b.feedItemId : void 0,
+            channelId: (0, a9.u)(b, "channelId") ? b.channelId : void 0,
+            type: (0, a9.u)(b, "type") ? b.type : void 0,
+            captionedAssetMoment: (0, a9.u)(b, "captionedAssetMoment") ? bu(b.captionedAssetMoment) : void 0,
+            primaryCta: (0, a9.u)(b, "primaryCta") ? bC(b.primaryCta) : void 0,
+            owner: (0, a9.u)(b, "owner") ? bz(b.owner) : void 0,
+            visibilityStatus: (0, a9.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
+            reactions: (0, a9.u)(b, "reactions") ? bA(b.reactions) : void 0,
+            comments: (0, a9.u)(b, "comments") ? by(b.comments) : void 0,
+            stats: (0, a9.u)(b, "stats") ? bB(b.stats) : void 0
         }
     }
 
-    function bG(a, b) {
+    function bH(a) {
+        var b;
+        return null == (b = a) ? b : {
+            startSeconds: (0, a9.u)(b, "startSeconds") ? b.startSeconds : void 0,
+            endSeconds: (0, a9.u)(b, "endSeconds") ? b.endSeconds : void 0,
+            text: (0, a9.u)(b, "text") ? b.text : void 0
+        }
+    }
+
+    function bI(a, b) {
         return null == a ? a : {
-            signingAlgorithmVersion: (0, a7.u)(a, "signingAlgorithmVersion") ? a.signingAlgorithmVersion : void 0,
-            signature: (0, a7.u)(a, "signature") ? a.signature : void 0
+            signingAlgorithmVersion: (0, a9.u)(a, "signingAlgorithmVersion") ? a.signingAlgorithmVersion : void 0,
+            signature: (0, a9.u)(a, "signature") ? a.signature : void 0
         }
     }
-    var bH = a7._;
+    var bJ = a9._;
 
-    function bI() {
-        return null !== bH && bH.apply(this, arguments) || this
+    function bK() {
+        return null !== bJ && bJ.apply(this, arguments) || this
     }
-    a9(bI, bH), bI.prototype.backfillTriggerB1Raw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    bb(bK, bJ), bK.prototype.backfillTriggerB1Raw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1007,13 +1009,13 @@
                             }(a.backfillTriggerB1Request)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bI.prototype.backfillTriggerB1 = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bK.prototype.backfillTriggerB1 = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.backfillTriggerB1Raw(a, b)];
@@ -1023,14 +1025,14 @@
             })
         })
     };
-    var bJ = function(a) {
+    var bL = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
-            return a9(b, a), b.prototype.contentCapturesBatchCheckExperienceUploadabilityRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+            return bb(b, a), b.prototype.contentCapturesBatchCheckExperienceUploadabilityRaw = function(a, b) {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.contentType && (c.contentType = a.contentType), void 0 !== a.experienceIds && (c.experienceIds = a.experienceIds), void 0 !== a.allowExternalExperiences && (c.allowExternalExperiences = a.allowExternalExperiences), d = {}, [4, this.request({
@@ -1041,13 +1043,13 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.contentCapturesBatchCheckExperienceUploadability = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesBatchCheckExperienceUploadabilityRaw(a, b)];
@@ -1057,9 +1059,9 @@
                     })
                 })
             }, b.prototype.contentCapturesCheckMomentsEligibilityRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.experienceId && (c.experienceId = a.experienceId), void 0 !== a.contentType && (c.contentType = a.contentType), d = {}, [4, this.request({
@@ -1070,17 +1072,17 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     return null == a ? a : {
-                                        isEligible: (0, a7.u)(a, "isEligible") ? a.isEligible : void 0
+                                        isEligible: (0, a9.u)(a, "isEligible") ? a.isEligible : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesCheckMomentsEligibility = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesCheckMomentsEligibilityRaw(a, b)];
@@ -1092,9 +1094,9 @@
                     })
                 })
             }, b.prototype.contentCapturesCheckUploadStatusRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
@@ -1105,15 +1107,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bt(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bv(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesCheckUploadStatus = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesCheckUploadStatusRaw(a, b)];
@@ -1125,9 +1127,9 @@
                     })
                 })
             }, b.prototype.contentCapturesCheckUploadStatusRccRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
@@ -1138,15 +1140,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bt(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bv(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesCheckUploadStatusRcc = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesCheckUploadStatusRccRaw(a, b)];
@@ -1158,12 +1160,12 @@
                     })
                 })
             }, b.prototype.contentCapturesCreateInfluencerMomentFromVideoRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e, f;
-                    return bb(this, function(g) {
+                    return bd(this, function(g) {
                         switch (g.label) {
                             case 0:
-                                return c = {}, d = {}, e = (0, a7.I)([{
+                                return c = {}, d = {}, e = (0, a9.I)([{
                                     contentType: "multipart/form-data"
                                 }]) ? new FormData : new URLSearchParams, a.files && a.files.forEach(function(a) {
                                     e.append("files", a)
@@ -1176,17 +1178,17 @@
                                     body: e
                                 }, b)];
                             case 1:
-                                return f = g.sent(), [2, new a7.H(f, function(a) {
+                                return f = g.sent(), [2, new a9.H(f, function(a) {
                                     return null == a ? a : {
-                                        operationId: (0, a7.u)(a, "operationId") ? a.operationId : void 0
+                                        operationId: (0, a9.u)(a, "operationId") ? a.operationId : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesCreateInfluencerMomentFromVideo = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesCreateInfluencerMomentFromVideoRaw(a, b)];
@@ -1198,9 +1200,9 @@
                     })
                 })
             }, b.prototype.contentCapturesGrantExperiencePermissionsRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1217,13 +1219,13 @@
                                     }(a.contentCapturesGrantExperiencePermissionsRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.contentCapturesGrantExperiencePermissions = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesGrantExperiencePermissionsRaw(a, b)];
@@ -1233,9 +1235,9 @@
                     })
                 })
             }, b.prototype.contentCapturesSignContentAndMetadataRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1255,15 +1257,15 @@
                                     }(a.contentCapturesSignContentAndMetadataRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bG(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bI(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesSignContentAndMetadata = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesSignContentAndMetadataRaw(a, b)];
@@ -1275,12 +1277,12 @@
                     })
                 })
             }, b.prototype.contentCapturesSignFileAndMetadataInternalRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e, f;
-                    return bb(this, function(g) {
+                    return bd(this, function(g) {
                         switch (g.label) {
                             case 0:
-                                return c = {}, d = {}, e = (0, a7.I)([{
+                                return c = {}, d = {}, e = (0, a9.I)([{
                                     contentType: "multipart/form-data"
                                 }]) ? new FormData : new URLSearchParams, a.files && a.files.forEach(function(a) {
                                     e.append("files", a)
@@ -1293,15 +1295,15 @@
                                     body: e
                                 }, b)];
                             case 1:
-                                return f = g.sent(), [2, new a7.H(f, function(a) {
-                                    return bG(a)
+                                return f = g.sent(), [2, new a9.H(f, function(a) {
+                                    return bI(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.contentCapturesSignFileAndMetadataInternal = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesSignFileAndMetadataInternalRaw(a, b)];
@@ -1313,9 +1315,9 @@
                     })
                 })
             }, b.prototype.contentCapturesUploadCaptureWithAssetRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1353,16 +1355,16 @@
                                                                             endTime: a.endTime
                                                                         }
                                                                     }(a.trim),
-                                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bn),
-                                                                    stickerOverlays: void 0 === a.stickerOverlays ? void 0 : null === a.stickerOverlays ? null : a.stickerOverlays.map(bl),
-                                                                    ttsAudios: void 0 === a.ttsAudios ? void 0 : null === a.ttsAudios ? null : a.ttsAudios.map(bp)
+                                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bp),
+                                                                    stickerOverlays: void 0 === a.stickerOverlays ? void 0 : null === a.stickerOverlays ? null : a.stickerOverlays.map(bn),
+                                                                    ttsAudios: void 0 === a.ttsAudios ? void 0 : null === a.ttsAudios ? null : a.ttsAudios.map(br)
                                                                 }
                                                             }(a.edits)
                                                         }
                                                     }(a.metadata),
                                                     feedRegistrationInfo: function(a) {
                                                         if (void 0 !== a) return null === a ? null : {
-                                                            attributes: void 0 === a.attributes ? void 0 : null === a.attributes ? null : a.attributes.map(bi),
+                                                            attributes: void 0 === a.attributes ? void 0 : null === a.attributes ? null : a.attributes.map(bk),
                                                             contentType: a.contentType,
                                                             customTags: a.customTags,
                                                             duration: a.duration
@@ -1374,13 +1376,13 @@
                                     }(a.contentCapturesUploadCaptureWithAssetRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.contentCapturesUploadCaptureWithAsset = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.contentCapturesUploadCaptureWithAssetRaw(a, b)];
@@ -1390,15 +1392,15 @@
                     })
                 })
             }, b
-        }(a7._),
-        bK = (function(a) {
+        }(a9._),
+        bM = (function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
-            a9(b, a), b.prototype.moderationApplyModerationDecisionRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+            bb(b, a), b.prototype.moderationApplyModerationDecisionRaw = function(a, b) {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (d["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
@@ -1420,13 +1422,13 @@
                                     }(a.moderationApplyModerationDecisionRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.moderationApplyModerationDecision = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.moderationApplyModerationDecisionRaw(a, b)];
@@ -1436,12 +1438,12 @@
                     })
                 })
             }, b.prototype.moderationReportMomentRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
-                                if (null === a.momentId || void 0 === a.momentId) throw new a7.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling moderationReportMoment.");
+                                if (null === a.momentId || void 0 === a.momentId) throw new a9.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling moderationReportMoment.");
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/moderate/report/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(a.momentId))),
                                     schemaPath: "/v1/moderate/report/{momentId}",
@@ -1457,13 +1459,13 @@
                                     }(a.moderationReportMomentRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.moderationReportMoment = function(a, b) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(c) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.moderationReportMomentRaw(a, b)];
@@ -1473,14 +1475,14 @@
                     })
                 })
             }
-        }(a7._), function(a) {
+        }(a9._), function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
-            a9(b, a), b.prototype.momentTextGenerationCreateMomentVideoUploadUrlRaw = function(a) {
-                return ba(this, void 0, void 0, function() {
+            bb(b, a), b.prototype.momentTextGenerationCreateMomentVideoUploadUrlRaw = function(a) {
+                return bc(this, void 0, void 0, function() {
                     var b, c, d;
-                    return bb(this, function(e) {
+                    return bd(this, function(e) {
                         switch (e.label) {
                             case 0:
                                 return b = {}, c = {}, [4, this.request({
@@ -1491,18 +1493,18 @@
                                     query: b
                                 }, a)];
                             case 1:
-                                return d = e.sent(), [2, new a7.H(d, function(a) {
+                                return d = e.sent(), [2, new a9.H(d, function(a) {
                                     return null == a ? a : {
-                                        uploadUrl: (0, a7.u)(a, "uploadUrl") ? a.uploadUrl : void 0,
-                                        videoObjectKey: (0, a7.u)(a, "videoObjectKey") ? a.videoObjectKey : void 0
+                                        uploadUrl: (0, a9.u)(a, "uploadUrl") ? a.uploadUrl : void 0,
+                                        videoObjectKey: (0, a9.u)(a, "videoObjectKey") ? a.videoObjectKey : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentTextGenerationCreateMomentVideoUploadUrl = function(a) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(b) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(b) {
                         switch (b.label) {
                             case 0:
                                 return [4, this.momentTextGenerationCreateMomentVideoUploadUrlRaw(a)];
@@ -1514,9 +1516,9 @@
                     })
                 })
             }, b.prototype.momentTextGenerationGenerateMomentTextRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1539,15 +1541,15 @@
                                     }(a.momentTextGenerationGenerateMomentTextRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bv(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bx(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentTextGenerationGenerateMomentText = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentTextGenerationGenerateMomentTextRaw(a, b)];
@@ -1559,9 +1561,9 @@
                     })
                 })
             }, b.prototype.momentTextGenerationGenerateMomentTextWithVideoRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.captureType && (c.captureType = a.captureType), d = {}, [4, this.request({
@@ -1572,15 +1574,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bv(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bx(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentTextGenerationGenerateMomentTextWithVideo = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentTextGenerationGenerateMomentTextWithVideoRaw(a, b)];
@@ -1592,9 +1594,9 @@
                     })
                 })
             }, b.prototype.momentTextGenerationGetMomentTextGenerationStatusRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
@@ -1605,15 +1607,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     var b;
                                     return null == a ? a : {
-                                        status: (0, a7.u)(a, "status") ? a.status : void 0,
-                                        result: (0, a7.u)(a, "result") ? null == (b = a.result) ? b : {
-                                            summary: (0, a7.u)(b, "summary") ? b.summary : void 0,
-                                            description: (0, a7.u)(b, "description") ? b.description : void 0,
-                                            error: (0, a7.u)(b, "error") ? b.error : void 0,
-                                            segments: (0, a7.u)(b, "segments") ? null === b.segments ? null : b.segments.map(bF) : void 0
+                                        status: (0, a9.u)(a, "status") ? a.status : void 0,
+                                        result: (0, a9.u)(a, "result") ? null == (b = a.result) ? b : {
+                                            summary: (0, a9.u)(b, "summary") ? b.summary : void 0,
+                                            description: (0, a9.u)(b, "description") ? b.description : void 0,
+                                            error: (0, a9.u)(b, "error") ? b.error : void 0,
+                                            segments: (0, a9.u)(b, "segments") ? null === b.segments ? null : b.segments.map(bH) : void 0
                                         } : void 0
                                     }
                                 })]
@@ -1621,8 +1623,8 @@
                     })
                 })
             }, b.prototype.momentTextGenerationGetMomentTextGenerationStatus = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentTextGenerationGetMomentTextGenerationStatusRaw(a, b)];
@@ -1634,9 +1636,9 @@
                     })
                 })
             }, b.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1653,13 +1655,13 @@
                                     }(a.momentTextGenerationSubmitMomentGeneratedTextFeedbackRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedback = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw(a, b)];
@@ -1669,14 +1671,14 @@
                     })
                 })
             }
-        }(a7._), function(a) {
+        }(a9._), function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
-            return a9(b, a), b.prototype.momentsCleanUserDataRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+            return bb(b, a), b.prototype.momentsCleanUserDataRaw = function(a, b) {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1700,15 +1702,15 @@
                                     }(a.momentsCleanUserDataRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     var b;
                                     return null == a ? a : {
-                                        notificationId: (0, a7.u)(a, "NotificationId") ? a.NotificationId : void 0,
-                                        eventType: (0, a7.u)(a, "EventType") ? a.EventType : void 0,
-                                        eventTime: (0, a7.u)(a, "EventTime") ? new Date(a.EventTime) : void 0,
-                                        eventPayload: (0, a7.u)(a, "EventPayload") ? null == (b = a.EventPayload) ? b : {
-                                            userId: (0, a7.u)(b, "UserId") ? b.UserId : void 0,
-                                            gameIds: (0, a7.u)(b, "GameIds") ? b.GameIds : void 0
+                                        notificationId: (0, a9.u)(a, "NotificationId") ? a.NotificationId : void 0,
+                                        eventType: (0, a9.u)(a, "EventType") ? a.EventType : void 0,
+                                        eventTime: (0, a9.u)(a, "EventTime") ? new Date(a.EventTime) : void 0,
+                                        eventPayload: (0, a9.u)(a, "EventPayload") ? null == (b = a.EventPayload) ? b : {
+                                            userId: (0, a9.u)(b, "UserId") ? b.UserId : void 0,
+                                            gameIds: (0, a9.u)(b, "GameIds") ? b.GameIds : void 0
                                         } : void 0
                                     }
                                 })]
@@ -1716,8 +1718,8 @@
                     })
                 })
             }, b.prototype.momentsCleanUserData = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsCleanUserDataRaw(a, b)];
@@ -1729,12 +1731,12 @@
                     })
                 })
             }, b.prototype.momentsDeleteMomentRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
-                                if (null === a.momentId || void 0 === a.momentId) throw new a7.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling momentsDeleteMoment.");
+                                if (null === a.momentId || void 0 === a.momentId) throw new a9.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling momentsDeleteMoment.");
                                 return c = {}, d = {}, [4, this.request({
                                     path: "/v2/moments/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(a.momentId))),
                                     schemaPath: "/v2/moments/{momentId}",
@@ -1743,13 +1745,13 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.momentsDeleteMoment = function(a, b) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(c) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsDeleteMomentRaw(a, b)];
@@ -1759,12 +1761,12 @@
                     })
                 })
             }, b.prototype.momentsDeleteMomentByFeedItemRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
-                                if (null === a.feedItemId || void 0 === a.feedItemId) throw new a7.w("feedItemId", "Required parameter requestParameters.feedItemId was null or undefined when calling momentsDeleteMomentByFeedItem.");
+                                if (null === a.feedItemId || void 0 === a.feedItemId) throw new a9.w("feedItemId", "Required parameter requestParameters.feedItemId was null or undefined when calling momentsDeleteMomentByFeedItem.");
                                 return c = {}, d = {}, [4, this.request({
                                     path: "/v2/moments/by-feed-item/{feedItemId}".replace("{".concat("feedItemId", "}"), encodeURIComponent(String(a.feedItemId))),
                                     schemaPath: "/v2/moments/by-feed-item/{feedItemId}",
@@ -1773,13 +1775,13 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.momentsDeleteMomentByFeedItem = function(a, b) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(c) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsDeleteMomentByFeedItemRaw(a, b)];
@@ -1789,9 +1791,9 @@
                     })
                 })
             }, b.prototype.momentsGetMomentRecommendationsRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.paginationContext && (c.PaginationContext = a.paginationContext), void 0 !== a.locationId && (c.LocationId = a.locationId), void 0 !== a.count && (c.Count = a.count), void 0 !== a.signals && (c.Signals = a.signals), d = {}, [4, this.request({
@@ -1802,15 +1804,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bD(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bF(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentsGetMomentRecommendations = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsGetMomentRecommendationsRaw(a, b)];
@@ -1822,9 +1824,9 @@
                     })
                 })
             }, b.prototype.momentsGetMomentsRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, a.ids && (c.Ids = a.ids), void 0 !== a.type && (c.type = a.type), d = {}, [4, this.request({
@@ -1835,19 +1837,19 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     return null == a ? a : {
-                                        items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bE) : void 0,
-                                        failedMomentIds: (0, a7.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
-                                        moderatedMomentIds: (0, a7.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0
+                                        items: (0, a9.u)(a, "items") ? null === a.items ? null : a.items.map(bG) : void 0,
+                                        failedMomentIds: (0, a9.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
+                                        moderatedMomentIds: (0, a9.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentsGetMoments = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsGetMomentsRaw(a, b)];
@@ -1859,9 +1861,9 @@
                     })
                 })
             }, b.prototype.momentsGetUsersMomentsRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.targetUserId && (c.TargetUserId = a.targetUserId), void 0 !== a.paginationContext && (c.PaginationContext = a.paginationContext), void 0 !== a.count && (c.Count = a.count), a.filterBy && (c.FilterBy = a.filterBy), d = {}, [4, this.request({
@@ -1872,21 +1874,21 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     return null == a ? a : {
-                                        items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bE) : void 0,
-                                        failedMomentIds: (0, a7.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
-                                        moderatedMomentIds: (0, a7.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0,
-                                        paginationContext: (0, a7.u)(a, "paginationContext") ? a.paginationContext : void 0,
-                                        metadata: (0, a7.u)(a, "metadata") ? bC(a.metadata) : void 0
+                                        items: (0, a9.u)(a, "items") ? null === a.items ? null : a.items.map(bG) : void 0,
+                                        failedMomentIds: (0, a9.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
+                                        moderatedMomentIds: (0, a9.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0,
+                                        paginationContext: (0, a9.u)(a, "paginationContext") ? a.paginationContext : void 0,
+                                        metadata: (0, a9.u)(a, "metadata") ? bE(a.metadata) : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentsGetUsersMoments = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsGetUsersMomentsRaw(a, b)];
@@ -1898,9 +1900,9 @@
                     })
                 })
             }, b.prototype.momentsReactToFeedItemRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1920,13 +1922,13 @@
                                     }(a.momentsReactToFeedItemRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.momentsReactToFeedItem = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsReactToFeedItemRaw(a, b)];
@@ -1936,9 +1938,9 @@
                     })
                 })
             }, b.prototype.momentsReactToFeedItemV2Raw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -1957,13 +1959,13 @@
                                     }(a.momentsReactToFeedItemV2Request)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.V(e)]
+                                return e = f.sent(), [2, new a9.V(e)]
                         }
                     })
                 })
             }, b.prototype.momentsReactToFeedItemV2 = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsReactToFeedItemV2Raw(a, b)];
@@ -1973,9 +1975,9 @@
                     })
                 })
             }, b.prototype.momentsSearchMomentsRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, void 0 !== a.q && (c.q = a.q), void 0 !== a.paginationContext && (c.paginationContext = a.paginationContext), void 0 !== a.locationId && (c.locationId = a.locationId), void 0 !== a.count && (c.count = a.count), d = {}, [4, this.request({
@@ -1986,15 +1988,15 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
-                                    return bD(a)
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
+                                    return bF(a)
                                 })]
                         }
                     })
                 })
             }, b.prototype.momentsSearchMoments = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.momentsSearchMomentsRaw(a, b)];
@@ -2006,9 +2008,9 @@
                     })
                 })
             }, b.prototype.momentsTestSuppressOwnedFeedItemsRaw = function(a) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var b, c, d;
-                    return bb(this, function(e) {
+                    return bd(this, function(e) {
                         switch (e.label) {
                             case 0:
                                 return b = {}, c = {}, [4, this.request({
@@ -2019,13 +2021,13 @@
                                     query: b
                                 }, a)];
                             case 1:
-                                return d = e.sent(), [2, new a7.V(d)]
+                                return d = e.sent(), [2, new a9.V(d)]
                         }
                     })
                 })
             }, b.prototype.momentsTestSuppressOwnedFeedItems = function(a) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(b) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(b) {
                         switch (b.label) {
                             case 0:
                                 return [4, this.momentsTestSuppressOwnedFeedItemsRaw(a)];
@@ -2035,15 +2037,15 @@
                     })
                 })
             }, b
-        }(a7._)),
-        bL = function(a) {
+        }(a9._)),
+        bN = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
-            return a9(b, a), b.prototype.postsCompletePostRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+            return bb(b, a), b.prototype.postsCompletePostRaw = function(a, b) {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2054,22 +2056,22 @@
                                     query: c,
                                     body: function(a) {
                                         if (void 0 !== a) return null === a ? null : {
-                                            uploads: void 0 === a.uploads ? void 0 : null === a.uploads ? null : a.uploads.map(bd)
+                                            uploads: void 0 === a.uploads ? void 0 : null === a.uploads ? null : a.uploads.map(bf)
                                         }
                                     }(a.postsCompletePostRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     return null == a ? a : {
-                                        uploads: (0, a7.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(bu) : void 0
+                                        uploads: (0, a9.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(bw) : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.postsCompletePost = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.postsCompletePostRaw(a, b)];
@@ -2081,9 +2083,9 @@
                     })
                 })
             }, b.prototype.postsCreatePostRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
                                 return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2114,51 +2116,51 @@
                                                             startTime: a.startTime
                                                         }
                                                     }(a.music),
-                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bg),
-                                                    textToSpeech: void 0 === a.textToSpeech ? void 0 : null === a.textToSpeech ? null : a.textToSpeech.map(bh),
+                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bi),
+                                                    textToSpeech: void 0 === a.textToSpeech ? void 0 : null === a.textToSpeech ? null : a.textToSpeech.map(bj),
                                                     contentLanguage: a.contentLanguage
                                                 }
                                             }(a.common),
                                             videoPost: function(a) {
                                                 if (void 0 !== a) return null === a ? null : {
-                                                    video: be(a.video),
+                                                    video: bg(a.video),
                                                     durationSeconds: a.durationSeconds,
-                                                    trim: bf(a.trim)
+                                                    trim: bh(a.trim)
                                                 }
                                             }(a.videoPost),
                                             screenshotPost: function(a) {
                                                 if (void 0 !== a) return null === a ? null : {
-                                                    screenshot: be(a.screenshot),
+                                                    screenshot: bg(a.screenshot),
                                                     widthPixels: a.widthPixels,
                                                     heightPixels: a.heightPixels
                                                 }
                                             }(a.screenshotPost),
                                             influencerVideoPost: function(a) {
                                                 if (void 0 !== a) return null === a ? null : {
-                                                    video: be(a.video),
+                                                    video: bg(a.video),
                                                     durationSeconds: a.durationSeconds,
-                                                    trim: bf(a.trim)
+                                                    trim: bh(a.trim)
                                                 }
                                             }(a.influencerVideoPost)
                                         }
                                     }(a.postsCreatePostRequest)
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     var b;
                                     return null == a ? a : {
-                                        post: (0, a7.u)(a, "post") ? null == (b = a.post) ? b : {
-                                            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0
+                                        post: (0, a9.u)(a, "post") ? null == (b = a.post) ? b : {
+                                            operationId: (0, a9.u)(b, "operationId") ? b.operationId : void 0
                                         } : void 0,
-                                        uploads: (0, a7.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(br) : void 0
+                                        uploads: (0, a9.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(bt) : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.postsCreatePost = function() {
-                return ba(this, arguments, void 0, function(a, b) {
-                    return void 0 === a && (a = {}), bb(this, function(c) {
+                return bc(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.postsCreatePostRaw(a, b)];
@@ -2170,12 +2172,12 @@
                     })
                 })
             }, b.prototype.postsGetPostOperationStatusRaw = function(a, b) {
-                return ba(this, void 0, void 0, function() {
+                return bc(this, void 0, void 0, function() {
                     var c, d, e;
-                    return bb(this, function(f) {
+                    return bd(this, function(f) {
                         switch (f.label) {
                             case 0:
-                                if (null === a.operationId || void 0 === a.operationId) throw new a7.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling postsGetPostOperationStatus.");
+                                if (null === a.operationId || void 0 === a.operationId) throw new a9.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling postsGetPostOperationStatus.");
                                 return c = {}, d = {}, [4, this.request({
                                     path: "/v1/operations/{operationId}".replace("{".concat("operationId", "}"), encodeURIComponent(String(a.operationId))),
                                     schemaPath: "/v1/operations/{operationId}",
@@ -2184,18 +2186,18 @@
                                     query: c
                                 }, b)];
                             case 1:
-                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return e = f.sent(), [2, new a9.H(e, function(a) {
                                     return null == a ? a : {
-                                        path: (0, a7.u)(a, "path") ? a.path : void 0,
-                                        done: (0, a7.u)(a, "done") ? a.done : void 0
+                                        path: (0, a9.u)(a, "path") ? a.path : void 0,
+                                        done: (0, a9.u)(a, "done") ? a.done : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, b.prototype.postsGetPostOperationStatus = function(a, b) {
-                return ba(this, void 0, void 0, function() {
-                    return bb(this, function(c) {
+                return bc(this, void 0, void 0, function() {
+                    return bd(this, function(c) {
                         switch (c.label) {
                             case 0:
                                 return [4, this.postsGetPostOperationStatusRaw(a, b)];
@@ -2207,16 +2209,16 @@
                     })
                 })
             }, b
-        }(a7._),
-        bM = a7._;
+        }(a9._),
+        bO = a9._;
 
-    function bN() {
-        return null !== bM && bM.apply(this, arguments) || this
+    function bP() {
+        return null !== bO && bO.apply(this, arguments) || this
     }
-    a9(bN, bM), bN.prototype.testSeedCreatePostAssetRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    bb(bP, bO), bP.prototype.testSeedCreatePostAssetRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2240,13 +2242,13 @@
                             }(a.testSeedCreatePostAssetRequest)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedCreatePostAsset = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedCreatePostAsset = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedCreatePostAssetRaw(a, b)];
@@ -2255,10 +2257,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedInspectPostRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedInspectPostRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, void 0 !== a.id && (c.id = a.id), void 0 !== a.type && (c.type = a.type), d = {}, [4, this.request({
@@ -2269,13 +2271,13 @@
                             query: c
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedInspectPost = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedInspectPost = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedInspectPostRaw(a, b)];
@@ -2284,10 +2286,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedListUserMomentsRaw = function(a) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedListUserMomentsRaw = function(a) {
+        return bc(this, void 0, void 0, function() {
             var b, c, d;
-            return bb(this, function(e) {
+            return bd(this, function(e) {
                 switch (e.label) {
                     case 0:
                         return b = {}, c = {}, [4, this.request({
@@ -2298,13 +2300,13 @@
                             query: b
                         }, a)];
                     case 1:
-                        return d = e.sent(), [2, new a7.V(d)]
+                        return d = e.sent(), [2, new a9.V(d)]
                 }
             })
         })
-    }, bN.prototype.testSeedListUserMoments = function(a) {
-        return ba(this, void 0, void 0, function() {
-            return bb(this, function(b) {
+    }, bP.prototype.testSeedListUserMoments = function(a) {
+        return bc(this, void 0, void 0, function() {
+            return bd(this, function(b) {
                 switch (b.label) {
                     case 0:
                         return [4, this.testSeedListUserMomentsRaw(a)];
@@ -2313,10 +2315,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedMomentToPostRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedMomentToPostRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2334,13 +2336,13 @@
                             }(a.testSeedMomentToPostRequest)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedMomentToPost = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedMomentToPost = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedMomentToPostRaw(a, b)];
@@ -2349,10 +2351,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedSeedBatchRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedSeedBatchRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2369,13 +2371,13 @@
                             }(a.testSeedSeedBatchRequest)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedSeedBatch = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedSeedBatch = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedSeedBatchRaw(a, b)];
@@ -2384,10 +2386,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedSeedMomentRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedSeedMomentRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2405,13 +2407,13 @@
                             }(a.testSeedSeedMomentRequest)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedSeedMoment = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedSeedMoment = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedSeedMomentRaw(a, b)];
@@ -2420,10 +2422,10 @@
                 }
             })
         })
-    }, bN.prototype.testSeedWirePostRaw = function(a, b) {
-        return ba(this, void 0, void 0, function() {
+    }, bP.prototype.testSeedWirePostRaw = function(a, b) {
+        return bc(this, void 0, void 0, function() {
             var c, d, e;
-            return bb(this, function(f) {
+            return bd(this, function(f) {
                 switch (f.label) {
                     case 0:
                         return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -2441,13 +2443,13 @@
                             }(a.testSeedWirePostRequest)
                         }, b)];
                     case 1:
-                        return e = f.sent(), [2, new a7.V(e)]
+                        return e = f.sent(), [2, new a9.V(e)]
                 }
             })
         })
-    }, bN.prototype.testSeedWirePost = function() {
-        return ba(this, arguments, void 0, function(a, b) {
-            return void 0 === a && (a = {}), bb(this, function(c) {
+    }, bP.prototype.testSeedWirePost = function() {
+        return bc(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bd(this, function(c) {
                 switch (c.label) {
                     case 0:
                         return [4, this.testSeedWirePostRaw(a, b)];
@@ -2457,32 +2459,32 @@
             })
         })
     };
-    var bO = a.i(272593);
-    let bP = (0, bO.f)("content-captures-api", "bedev2"),
-        bQ = new bJ(bP),
-        bR = new bK(bP),
-        bS = new bL(bP),
-        bT = Object.assign(bQ, {
-            momentsGetUsersMoments: a => bR.momentsGetUsersMoments(a),
-            momentsDeleteMoment: a => bR.momentsDeleteMoment(a),
-            momentsDeleteMomentByFeedItem: a => bR.momentsDeleteMomentByFeedItem(a),
-            postsCreatePost: a => bS.postsCreatePost(a),
-            postsCompletePost: a => bS.postsCompletePost(a)
+    var bQ = a.i(272593);
+    let bR = (0, bQ.f)("content-captures-api", "bedev2"),
+        bS = new bL(bR),
+        bT = new bM(bR),
+        bU = new bN(bR),
+        bV = Object.assign(bS, {
+            momentsGetUsersMoments: a => bT.momentsGetUsersMoments(a),
+            momentsDeleteMoment: a => bT.momentsDeleteMoment(a),
+            momentsDeleteMomentByFeedItem: a => bT.momentsDeleteMomentByFeedItem(a),
+            postsCreatePost: a => bU.postsCreatePost(a),
+            postsCompletePost: a => bU.postsCompletePost(a)
         });
-    var bU = a.i(773057),
-        bV = a.i(227987),
-        bW = a.i(889311),
-        bX = a.i(215955),
-        bY = ((b = {}).ListMoments = "listMoments", b.FetchNextPage = "fetchNextPage", b.UploadVideo = "uploadVideo", b.ValidateVideo = "validateVideo", b.PersistLocalVideo = "persistLocalVideo", b.PublishMoment = "publishMoment", b.DeleteMoment = "deleteMoment", b.ResolveExperience = "resolveExperience", b.LoadLocalVideoMedia = "loadLocalVideoMedia", b.EnrichExperienceNames = "enrichExperienceNames", b.CopyShareLink = "copyShareLink", b.ListViolations = "listViolations", b);
-    let bZ = (a, b) => {
+    var bW = a.i(773057),
+        bX = a.i(227987),
+        bY = a.i(889311),
+        bZ = a.i(215955),
+        b$ = ((b = {}).ListMoments = "listMoments", b.FetchNextPage = "fetchNextPage", b.UploadVideo = "uploadVideo", b.ValidateVideo = "validateVideo", b.PersistLocalVideo = "persistLocalVideo", b.PublishMoment = "publishMoment", b.DeleteMoment = "deleteMoment", b.ResolveExperience = "resolveExperience", b.LoadLocalVideoMedia = "loadLocalVideoMedia", b.EnrichExperienceNames = "enrichExperienceNames", b.CopyShareLink = "copyShareLink", b.ListViolations = "listViolations", b);
+    let b_ = (a, b) => {
             let c;
             return null != b.momentId && (a.momentId = b.momentId), null != b.feedItemId && (a.feedItemId = b.feedItemId), null != b.draftId && (a.draftId = b.draftId), null != b.experienceId && (a.experienceId = String(b.experienceId)), null != b.placeId && (a.placeId = String(b.placeId)), null != b.fileCount && (a.fileCount = String(b.fileCount)), null != b.fileSize && (a.fileSize = String(b.fileSize)), null != b.fileType && b.fileType.length > 0 && (a.fileType = b.fileType), null != b.locale && b.locale.length > 0 && (a.locale = b.locale), null != b.inputValue && b.inputValue.length > 0 && (a.inputValue = (c = b.inputValue).length <= 200 ? c : c.slice(0, 200)), null != b.idType && (a.idType = b.idType), null != b.matchedId && (a.matchedId = String(b.matchedId)), null != b.isAmbiguousId && (a.isAmbiguousId = String(b.isAmbiguousId)), null != b.userId && (a.userId = String(b.userId)), null != b.pageCount && (a.pageCount = String(b.pageCount)), null != b.momentCount && (a.momentCount = String(b.momentCount)), null != b.persistedVideoCount && (a.persistedVideoCount = String(b.persistedVideoCount)), null != b.isLocalMoment && (a.isLocalMoment = String(b.isLocalMoment)), null != b.universeIdCount && (a.universeIdCount = String(b.universeIdCount)), a
         },
-        b$ = function(a, b) {
+        b0 = function(a, b) {
             let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
             return {
-                eventName: bW.f.MomentsCreationsError,
-                parameters: bZ({
+                eventName: bY.f.MomentsCreationsError,
+                parameters: b_({
                     operation: a,
                     reason: b.reason,
                     ...null != b.httpStatus ? {
@@ -2494,12 +2496,12 @@
                 }, c)
             }
         },
-        b_ = async function(a, b) {
+        b1 = async function(a, b) {
             let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bX.f,
+                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bZ.f,
                 e = await (async (a, b) => {
                     var c;
-                    let d = await (0, bV.f)(a),
+                    let d = await (0, bX.f)(a),
                         e = a instanceof Error ? a.message : "string" == typeof a ? a : "Unknown error";
                     return d ? {
                         reason: null != (c = null != b ? b : d.message) ? c : e,
@@ -2509,54 +2511,54 @@
                         reason: null != b ? b : e
                     }
                 })(b, c.reason);
-            d.logErrorEvent(b$(a, e, c))
-        }, b0 = function(a, b) {
+            d.logErrorEvent(b0(a, e, c))
+        }, b2 = function(a, b) {
             let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bX.f;
-            b_(a, b, c, d)
-        }, b1 = function(a) {
-            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return {
-                eventName: bW.f.MomentsCreationsAttempt,
-                parameters: bZ({
-                    operation: a
-                }, b)
-            }
-        }, b2 = function(a) {
-            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return {
-                eventName: bW.f.MomentsCreationsSuccess,
-                parameters: bZ({
-                    operation: a
-                }, b)
-            }
+                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bZ.f;
+            b1(a, b, c, d)
         }, b3 = function(a) {
-            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bX.f;
-            c.logClickEvent(b1(a, b))
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return {
+                eventName: bY.f.MomentsCreationsAttempt,
+                parameters: b_({
+                    operation: a
+                }, b)
+            }
         }, b4 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return {
+                eventName: bY.f.MomentsCreationsSuccess,
+                parameters: b_({
+                    operation: a
+                }, b)
+            }
+        }, b5 = function(a) {
             let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bX.f;
-            c.logImpressionEvent(b2(a, b))
+                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bZ.f;
+            c.logClickEvent(b3(a, b))
+        }, b6 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bZ.f;
+            c.logImpressionEvent(b4(a, b))
         };
-    var b5 = a.i(773595);
-    let b6 = b5.W,
-        b7 = new Set(b6),
-        b8 = a => {
+    var b7 = a.i(773595);
+    let b8 = b7.W,
+        b9 = new Set(b8),
+        ca = a => {
             let b = a === o.v.SimplifiedChineseJV ? o.v.SimplifiedChinese : a;
-            return null != b && b7.has(b) ? b : o.v.English
+            return null != b && b9.has(b) ? b : o.v.English
         },
-        b9 = a => null != a ? (0, o.t)(a) : "-",
-        ca = {
-            active: aE,
-            captionedassetmoment: aE,
-            live: aE,
-            moderated: aH,
-            pending: aF,
-            published: aE
+        cb = a => null != a ? (0, o.t)(a) : "-",
+        cc = {
+            active: aG,
+            captionedassetmoment: aG,
+            live: aG,
+            moderated: aJ,
+            pending: aH,
+            published: aG
         },
-        cb = new Date(0).toISOString(),
-        cc = function(a) {
+        cd = new Date(0).toISOString(),
+        ce = function(a) {
             var b, c, d, e, f, g, h, i;
             let j = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                 k = null != (b = a.id) ? b : void 0,
@@ -2567,16 +2569,16 @@
             if ("draft" === n || n.includes("draft")) return null;
             let o = a.captionedAssetMoment,
                 p = (a => {
-                    if (!a) return aE;
-                    let b = ca[a.toLowerCase()];
+                    if (!a) return aG;
+                    let b = cc[a.toLowerCase()];
                     if (b) return b;
                     let c = a.toLowerCase();
-                    return c.includes("pending") ? aF : (c.includes("active") || c.includes("publish") || c.includes("live"), aE)
+                    return c.includes("pending") ? aH : (c.includes("active") || c.includes("publish") || c.includes("live"), aG)
                 })(a.type);
-            if (p === aE && (null == o || null == (g = o.partnerUploadType) ? void 0 : g.toLowerCase()) !== "influencer") return null;
+            if (p === aG && (null == o || null == (g = o.partnerUploadType) ? void 0 : g.toLowerCase()) !== "influencer") return null;
             let q = null == (i = a.primaryCta) || null == (h = i.experienceCta) ? void 0 : h.experienceId,
                 r = (a => {
-                    if (null != a && "" !== a) return b5.D.get(a.toLowerCase())
+                    if (null != a && "" !== a) return b7.D.get(a.toLowerCase())
                 })(null == o ? void 0 : o.videoContentLanguage);
             return {
                 momentId: k,
@@ -2584,7 +2586,7 @@
                 assetId: null == o ? void 0 : o.assetId,
                 description: null != (e = null == o ? void 0 : o.caption) ? e : "",
                 experienceName: "",
-                modifiedAt: cb,
+                modifiedAt: cd,
                 status: p,
                 universeId: q,
                 ...null != r ? {
@@ -2592,34 +2594,34 @@
                 } : {}
             }
         },
-        cd = function(a) {
+        cf = function(a) {
             var b;
             let c = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            return (null != (b = a.items) ? b : []).map(a => cc(a, c)).filter(a => null != a)
+            return (null != (b = a.items) ? b : []).map(a => ce(a, c)).filter(a => null != a)
         },
-        ce = async function(a, b) {
+        cg = async function(a, b) {
             var c, d;
             let e = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                f = (null == b ? void 0 : b.paginationContext) != null ? bY.FetchNextPage : bY.ListMoments;
-            b3(f, {
+                f = (null == b ? void 0 : b.paginationContext) != null ? b$.FetchNextPage : b$.ListMoments;
+            b5(f, {
                 userId: a
             });
-            let g = await (async (a, b) => bT.momentsGetUsersMoments({
+            let g = await (async (a, b) => bV.momentsGetUsersMoments({
                     targetUserId: a,
                     paginationContext: null == b ? void 0 : b.paginationContext,
                     count: 25
                 }))(a, b),
-                h = cd(g, e),
+                h = cf(g, e),
                 i = await (async a => {
                     let b = [...new Set(a.map(a => a.universeId).filter(a => null != a && a > 0))];
                     if (0 === b.length) return a;
                     try {
-                        b3(bY.EnrichExperienceNames, {
+                        b5(b$.EnrichExperienceNames, {
                             universeIdCount: b.length
                         });
                         let {
                             data: c = []
-                        } = await bU.f.getUniversesDetails(b), d = new Map(c.filter(a => null != a.id && "string" == typeof a.name && a.name.length > 0).map(a => [a.id, a.name])), e = a.map(a => {
+                        } = await bW.f.getUniversesDetails(b), d = new Map(c.filter(a => null != a.id && "string" == typeof a.name && a.name.length > 0).map(a => [a.id, a.name])), e = a.map(a => {
                             var b;
                             let c = null != a.universeId && null != (b = d.get(a.universeId)) ? b : "";
                             return c === a.experienceName ? a : {
@@ -2627,16 +2629,16 @@
                                 experienceName: c
                             }
                         });
-                        return b4(bY.EnrichExperienceNames, {
+                        return b6(b$.EnrichExperienceNames, {
                             universeIdCount: b.length
                         }), e
                     } catch (c) {
-                        return b0(bY.EnrichExperienceNames, c, {
+                        return b2(b$.EnrichExperienceNames, c, {
                             universeIdCount: b.length
                         }), a
                     }
                 })(h);
-            return b4(f, {
+            return b6(f, {
                 userId: a,
                 pageCount: null != (c = null == b ? void 0 : b.pageNumber) ? c : 1,
                 momentCount: i.length
@@ -2644,7 +2646,7 @@
                 moments: i,
                 paginationContext: null != (d = g.paginationContext) ? d : void 0
             }
-        }, cf = async a => {
+        }, ch = async a => {
             let {
                 experienceId: b,
                 experienceName: c,
@@ -2662,15 +2664,15 @@
                 experienceName: c,
                 description: "",
                 modifiedAt: new Date().toISOString(),
-                status: aG,
+                status: aI,
                 ...null != e ? {
                     locale: e
                 } : {}
             }
         };
-    var cg = a.i(776203),
-        ch = function(a, b) {
-            return (ch = Object.setPrototypeOf || ({
+    var ci = a.i(776203),
+        cj = function(a, b) {
+            return (cj = Object.setPrototypeOf || ({
                 __proto__: []
             }) instanceof Array && function(a, b) {
                 a.__proto__ = b
@@ -2678,15 +2680,15 @@
                 for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
             })(a, b)
         },
-        ci = function() {
-            return (ci = Object.assign || function(a) {
+        ck = function() {
+            return (ck = Object.assign || function(a) {
                 for (var b, c = 1, d = arguments.length; c < d; c++)
                     for (var e in b = arguments[c]) Object.prototype.hasOwnProperty.call(b, e) && (a[e] = b[e]);
                 return a
             }).apply(this, arguments)
         };
 
-    function cj(a, b, c, d) {
+    function cl(a, b, c, d) {
         return new(c || (c = Promise))(function(e, f) {
             function g(a) {
                 try {
@@ -2714,7 +2716,7 @@
         })
     }
 
-    function ck(a, b) {
+    function cm(a, b) {
         var c, d, e, f = {
                 label: 0,
                 sent: function() {
@@ -2786,12 +2788,12 @@
         }
     }
 
-    function cl(a) {
+    function cn(a) {
         return a
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function cm(a) {
+    function co(a) {
         var b;
         return null == (b = a) ? b : {
             uid: b.uid,
@@ -2800,12 +2802,12 @@
             name: b.name,
             state: b.state,
             abuse_type_keys: b.abuse_type_keys,
-            decision_time: (0, a7.u)(b, "decision_time") ? new Date(b.decision_time) : void 0,
+            decision_time: (0, a9.u)(b, "decision_time") ? new Date(b.decision_time) : void 0,
             message: b.message
         }
     }
 
-    function cn(a) {
+    function cp(a) {
         var b, c, d;
         return null == (b = a) ? b : {
             uid: b.uid,
@@ -2813,60 +2815,60 @@
             update_time: new Date(b.update_time),
             name: b.name,
             user: b.user,
-            content: (0, a7.u)(b, "content") ? function(a) {
+            content: (0, a9.u)(b, "content") ? function(a) {
                 var b, c, d, e, f, g;
                 if (null == a) return a;
                 switch (a.content_type) {
                     case "CONTENT_TYPE_ASSET":
-                        return ci(ci({}, null == (b = a) ? b : {
+                        return ck(ck({}, null == (b = a) ? b : {
                             content_type: b.content_type,
                             asset_id: b.asset_id,
                             name: b.name,
-                            display_name: (0, a7.u)(b, "display_name") ? b.display_name : void 0,
-                            description: (0, a7.u)(b, "description") ? b.description : void 0,
+                            display_name: (0, a9.u)(b, "display_name") ? b.display_name : void 0,
+                            description: (0, a9.u)(b, "description") ? b.description : void 0,
                             asset_type: b.asset_type
                         }), {
                             content_type: "CONTENT_TYPE_ASSET"
                         });
                     case "CONTENT_TYPE_AVATAR":
-                        return ci(ci({}, null == (c = a) ? c : {
+                        return ck(ck({}, null == (c = a) ? c : {
                             content_type: c.content_type
                         }), {
                             content_type: "CONTENT_TYPE_AVATAR"
                         });
                     case "CONTENT_TYPE_BUNDLE":
-                        return ci(ci({}, null == (d = a) ? d : {
+                        return ck(ck({}, null == (d = a) ? d : {
                             content_type: d.content_type,
                             bundle_id: d.bundle_id,
                             name: d.name,
-                            display_name: (0, a7.u)(d, "display_name") ? d.display_name : void 0,
-                            description: (0, a7.u)(d, "description") ? d.description : void 0,
+                            display_name: (0, a9.u)(d, "display_name") ? d.display_name : void 0,
+                            description: (0, a9.u)(d, "description") ? d.description : void 0,
                             bundle_type: d.bundle_type
                         }), {
                             content_type: "CONTENT_TYPE_BUNDLE"
                         });
                     case "CONTENT_TYPE_CHAT":
-                        return ci(ci({}, null == (e = a) ? e : {
+                        return ck(ck({}, null == (e = a) ? e : {
                             content_type: e.content_type,
                             chatlines: e.chatlines,
                             review_time: e.review_time,
                             is_in_app_chat: e.is_in_app_chat,
-                            experience_name: (0, a7.u)(e, "experience_name") ? e.experience_name : void 0,
+                            experience_name: (0, a9.u)(e, "experience_name") ? e.experience_name : void 0,
                             username: e.username
                         }), {
                             content_type: "CONTENT_TYPE_CHAT"
                         });
                     case "CONTENT_TYPE_LOOK":
-                        return ci(ci({}, null == (f = a) ? f : {
+                        return ck(ck({}, null == (f = a) ? f : {
                             content_type: f.content_type,
                             id: f.id,
-                            name: (0, a7.u)(f, "name") ? f.name : void 0,
-                            description: (0, a7.u)(f, "description") ? f.description : void 0
+                            name: (0, a9.u)(f, "name") ? f.name : void 0,
+                            description: (0, a9.u)(f, "description") ? f.description : void 0
                         }), {
                             content_type: "CONTENT_TYPE_LOOK"
                         });
                     case "CONTENT_TYPE_USER_PROFILE":
-                        return ci(ci({}, null == (g = a) ? g : {
+                        return ck(ck({}, null == (g = a) ? g : {
                             content_type: g.content_type
                         }), {
                             content_type: "CONTENT_TYPE_USER_PROFILE"
@@ -2879,22 +2881,22 @@
             appeal_by_time: new Date(b.appeal_by_time),
             remaining_appeal_attempts: b.remaining_appeal_attempts,
             state: b.state,
-            appeals: b.appeals.map(cm),
-            allowed_appeal_types: b.allowed_appeal_types.map(cl),
-            evidence: (0, a7.u)(b, "evidence") ? null == (c = b.evidence) ? c : {
+            appeals: b.appeals.map(co),
+            allowed_appeal_types: b.allowed_appeal_types.map(cn),
+            evidence: (0, a9.u)(b, "evidence") ? null == (c = b.evidence) ? c : {
                 type: c.type,
-                elements: (0, a7.u)(c, "elements") ? c.elements : void 0,
-                elementsObj: (0, a7.u)(c, "elementsObj") ? c.elementsObj : void 0,
+                elements: (0, a9.u)(c, "elements") ? c.elements : void 0,
+                elementsObj: (0, a9.u)(c, "elementsObj") ? c.elementsObj : void 0,
                 display_meta: null == (d = c.display_meta) ? d : {
-                    lowercase_key: (0, a7.u)(d, "lowercase_key") ? d.lowercase_key : void 0,
-                    capitalized_key: (0, a7.u)(d, "capitalized_key") ? d.capitalized_key : void 0,
-                    icon: (0, a7.u)(d, "icon") ? d.icon : void 0
+                    lowercase_key: (0, a9.u)(d, "lowercase_key") ? d.lowercase_key : void 0,
+                    capitalized_key: (0, a9.u)(d, "capitalized_key") ? d.capitalized_key : void 0,
+                    icon: (0, a9.u)(d, "icon") ? d.icon : void 0
                 }
             } : void 0,
-            user_note: (0, a7.u)(b, "user_note") ? b.user_note : void 0
+            user_note: (0, a9.u)(b, "user_note") ? b.user_note : void 0
         }
     }
-    var co = function(a) {
+    var cq = function(a) {
         function b() {
             return null !== a && a.apply(this, arguments) || this
         }
@@ -2904,14 +2906,14 @@
             function c() {
                 this.constructor = a
             }
-            ch(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
+            cj(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
         }(b, a), b.prototype.listViolationsRaw = function(a, b) {
-            return cj(this, void 0, void 0, function() {
+            return cl(this, void 0, void 0, function() {
                 var c, d, e;
-                return ck(this, function(f) {
+                return cm(this, function(f) {
                     switch (f.label) {
                         case 0:
-                            if (null === a.userId || void 0 === a.userId) throw new a7.w("userId", "Required parameter requestParameters.userId was null or undefined when calling listViolations.");
+                            if (null === a.userId || void 0 === a.userId) throw new a9.w("userId", "Required parameter requestParameters.userId was null or undefined when calling listViolations.");
                             return c = {}, void 0 !== a.pageSize && (c.page_size = a.pageSize), void 0 !== a.pageToken && (c.page_token = a.pageToken), d = {}, [4, this.request({
                                 path: "/v1/users/{user_id}/violations".replace("{".concat("user_id", "}"), encodeURIComponent(String(a.userId))),
                                 schemaPath: "/v1/users/{user_id}/violations",
@@ -2920,18 +2922,18 @@
                                 query: c
                             }, b)];
                         case 1:
-                            return e = f.sent(), [2, new a7.H(e, function(a) {
+                            return e = f.sent(), [2, new a9.H(e, function(a) {
                                 return null == a ? a : {
-                                    violations: a.violations.map(cn),
-                                    next_page_token: (0, a7.u)(a, "next_page_token") ? a.next_page_token : void 0
+                                    violations: a.violations.map(cp),
+                                    next_page_token: (0, a9.u)(a, "next_page_token") ? a.next_page_token : void 0
                                 }
                             })]
                     }
                 })
             })
         }, b.prototype.listViolations = function(a, b) {
-            return cj(this, void 0, void 0, function() {
-                return ck(this, function(c) {
+            return cl(this, void 0, void 0, function() {
+                return cm(this, function(c) {
                     switch (c.label) {
                         case 0:
                             return [4, this.listViolationsRaw(a, b)];
@@ -2943,72 +2945,72 @@
                 })
             })
         }, b
-    }(a7._);
-    let cp = new class {
+    }(a9._);
+    let cr = new class {
             listViolationsRaw(a) {
                 return this.violationsApi.listViolationsRaw(a)
             }
             constructor() {
-                (0, cg._)(this, "violationsApi", void 0), this.violationsApi = new co((0, bO.f)("moderation-appeal-service", "bedev2"))
+                (0, ci._)(this, "violationsApi", void 0), this.violationsApi = new cq((0, bQ.f)("moderation-appeal-service", "bedev2"))
             }
         },
-        cq = new Set(["VIOLATION_STATE_UNSPECIFIED", "VIOLATION_STATE_INITIATED", "VIOLATION_STATE_APPEAL_ACTIVE", "VIOLATION_STATE_APPEAL_ACCEPTED", "VIOLATION_STATE_APPEAL_DENIED", "VIOLATION_STATE_EDUCATIONAL_PASS", "VIOLATION_STATE_INACTIVE"]),
-        cr = a => "object" == typeof a && null !== a && !Array.isArray(a),
-        cs = function(a) {
+        cs = new Set(["VIOLATION_STATE_UNSPECIFIED", "VIOLATION_STATE_INITIATED", "VIOLATION_STATE_APPEAL_ACTIVE", "VIOLATION_STATE_APPEAL_ACCEPTED", "VIOLATION_STATE_APPEAL_DENIED", "VIOLATION_STATE_EDUCATIONAL_PASS", "VIOLATION_STATE_INACTIVE"]),
+        ct = a => "object" == typeof a && null !== a && !Array.isArray(a),
+        cu = function(a) {
             for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
             for (let b of c) {
                 let c = a[b];
                 if ("string" == typeof c && "" !== c) return c
             }
         },
-        ct = function(a) {
+        cv = function(a) {
             for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
             for (let b of c) {
                 let c = a[b];
-                if (cr(c)) return c
+                if (ct(c)) return c
             }
         },
-        cu = a => {
+        cw = a => {
             var b;
-            if (!cr(a)) return !1;
-            let c = null != (b = ct(a, "evidence")) ? b : {},
-                d = ct(c, "display_meta", "displayMeta");
-            return null != d && ("Label.Type.Post" === cs(d, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === cs(d, "lowercase_key", "lowercaseKey"))
+            if (!ct(a)) return !1;
+            let c = null != (b = cv(a, "evidence")) ? b : {},
+                d = cv(c, "display_meta", "displayMeta");
+            return null != d && ("Label.Type.Post" === cu(d, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === cu(d, "lowercase_key", "lowercaseKey"))
         },
-        cv = a => {
+        cx = a => {
             var b, c;
-            if (!cr(a)) return null;
-            let d = cs(a, "uid");
+            if (!ct(a)) return null;
+            let d = cu(a, "uid");
             if (null == d) return null;
             let e = null != (b = (a => {
-                    let b = cs(a, "create_time", "createTime");
+                    let b = cu(a, "create_time", "createTime");
                     if (null == b) return;
                     let c = new Date(b).getTime();
                     return Number.isNaN(c) ? void 0 : new Date(c).toISOString()
                 })(a)) ? b : (a => {
                     var b;
-                    let c = null == (b = ct(a, "evidence")) ? void 0 : b.elements;
+                    let c = null == (b = cv(a, "evidence")) ? void 0 : b.elements;
                     if (Array.isArray(c)) {
                         for (let a of c)
-                            if (cr(a) && "Label.UploadTime" === a.labelKey && "number" == typeof a.unix && Number.isFinite(a.unix) && a.unix > 0) return new Date(1e3 * a.unix).toISOString()
+                            if (ct(a) && "Label.UploadTime" === a.labelKey && "number" == typeof a.unix && Number.isFinite(a.unix) && a.unix > 0) return new Date(1e3 * a.unix).toISOString()
                     }
                 })(a),
                 f = (a => {
                     var b, c, d;
-                    let e = null == (b = ct(a, "evidence")) ? void 0 : b.elements;
+                    let e = null == (b = cv(a, "evidence")) ? void 0 : b.elements;
                     if (Array.isArray(e)) {
                         for (let a of e)
-                            if (cr(a) && "Label.MomentDescription" === a.labelKey) {
-                                let b = null != (c = null == (d = cs(a, "text")) ? void 0 : d.trim()) ? c : "";
+                            if (ct(a) && "Label.MomentDescription" === a.labelKey) {
+                                let b = null != (c = null == (d = cu(a, "text")) ? void 0 : d.trim()) ? c : "";
                                 return b.length > 0 ? b : void 0
                             }
                     }
                 })(a),
-                g = cs(a, "state"),
-                h = null != g && cq.has(g) ? g : void 0;
+                g = cu(a, "state"),
+                h = null != g && cs.has(g) ? g : void 0;
             return {
                 uid: d,
-                abuseTypeLabelKeys: Object.values(null != (c = ct(a, "abuse_type_keys", "abuseTypeKeys")) ? c : {}).filter(a => "string" == typeof a && "" !== a),
+                abuseTypeLabelKeys: Object.values(null != (c = cv(a, "abuse_type_keys", "abuseTypeKeys")) ? c : {}).filter(a => "string" == typeof a && "" !== a),
                 ...null != e ? {
                     uploadedAt: e
                 } : {},
@@ -3020,18 +3022,18 @@
                 } : {}
             }
         };
-    var cw = a.i(11682);
-    let cx = "influencerVideo";
-    var cy = a7;
-    let cz = "/v2/get-or-create-static";
-    class cA extends cy._ {
+    var cy = a.i(11682);
+    let cz = "influencerVideo";
+    var cA = a9;
+    let cB = "/v2/get-or-create-static";
+    class cC extends cA._ {
         async createStaticLink(a) {
             let b;
             if ("" === a.feedItemId) throw Error("Moment feed item id is required before creating a share link");
             let c = await this.request({
                     method: "POST",
-                    path: cz,
-                    schemaPath: cz,
+                    path: cB,
+                    schemaPath: cB,
                     headers: {
                         "Content-Type": "application/json"
                     },
@@ -3046,7 +3048,7 @@
                         })
                     }
                 }),
-                d = await new cy.H(c).value();
+                d = await new cA.H(c).value();
             if ("string" != typeof d.link || 0 === d.link.length) throw Error("Moments share-link response did not contain a link");
             try {
                 b = new URL(d.link)
@@ -3057,65 +3059,65 @@
             return d.link
         }
     }
-    let cB = new cA((0, bO.f)("deeplinks", "bedev2")),
-        cC = () => {
+    let cD = new cC((0, bQ.f)("deeplinks", "bedev2")),
+        cE = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.h);
             return a && null != b && b
         },
-        cD = () => {
+        cF = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.M);
             return a && null != b && b
         },
-        cE = a => {
+        cG = a => {
             var b, c;
-            return a.status === aG ? a.draftId : null != (b = null != (c = a.feedItemId) ? c : a.momentId) ? b : ""
+            return a.status === aI ? a.draftId : null != (b = null != (c = a.feedItemId) ? c : a.momentId) ? b : ""
         },
-        cF = a => ["momentsCreations", a],
-        cG = function(a) {
+        cH = a => ["momentsCreations", a],
+        cI = function(a) {
             let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            return [...cF(a), b]
+            return [...cH(a), b]
         },
-        cH = () => {
+        cJ = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.q);
             return a && null != b && b
         },
-        cI = () => {
+        cK = () => {
             let a, b, c, [{
                     momentStatus: d
-                }, e] = (0, ac.f)(["momentStatus"]),
-                f = (0, a2.d)(),
+                }, e] = (0, ae.f)(["momentStatus"]),
+                f = (0, a4.d)(),
                 {
                     user: g
                 } = (0, R.f)(),
-                i = cH() ? aJ : aI;
+                i = cJ() ? aL : aK;
             return {
-                statusTab: (b = "moderated" === (a = null == d ? void 0 : Array.isArray(d) ? d[0] : d) ? aH : a, (c = i.find(a => a === b)) || aG),
+                statusTab: (b = "moderated" === (a = null == d ? void 0 : Array.isArray(d) ? d[0] : d) ? aJ : a, (c = i.find(a => a === b)) || aI),
                 statusTabs: i,
                 setStatusTab: (0, h.useCallback)(a => {
                     e({
                         momentStatus: a
-                    }), a === aE && f.invalidateQueries({
-                        queryKey: cF(null == g ? void 0 : g.id)
+                    }), a === aG && f.invalidateQueries({
+                        queryKey: cH(null == g ? void 0 : g.id)
                     })
                 }, [f, e, null == g ? void 0 : g.id])
             }
         },
-        cJ = async (a, b, c, d) => {
+        cL = async (a, b, c, d) => {
             let e = {
                 draftId: b,
                 fileSize: c.size,
                 fileType: c.type
             };
-            b3(bY.PersistLocalVideo, e);
+            b5(b$.PersistLocalVideo, e);
             try {
                 let f, g, {
                     evictedMediaDraftIds: h
@@ -3160,7 +3162,7 @@
                                         fileName: c.name,
                                         updatedAt: new Date().toISOString()
                                     };
-                                aQ(a, b), await aO(a, "readwrite", a => a.put(e))
+                                aS(a, b), await aQ(a, "readwrite", a => a.put(e))
                             })(a, b, c)
                         };
                     try {
@@ -3168,26 +3170,26 @@
                             evictedMediaDraftIds: e
                         }
                     } catch (a) {
-                        if (!aS(a)) throw a
+                        if (!aU(a)) throw a
                     }
-                    for (let c of [...d.filter(a => a.draftId !== b && !1 !== a.hasLocalVideo)].sort((a, b) => aK(a) - aK(b))) {
-                        await aT(a, [c.draftId]), e.includes(c.draftId) || e.push(c.draftId);
+                    for (let c of [...d.filter(a => a.draftId !== b && !1 !== a.hasLocalVideo)].sort((a, b) => aM(a) - aM(b))) {
+                        await aV(a, [c.draftId]), e.includes(c.draftId) || e.push(c.draftId);
                         try {
                             return await f(), {
                                 evictedMediaDraftIds: e
                             }
                         } catch (a) {
-                            if (!aS(a)) throw a
+                            if (!aU(a)) throw a
                         }
                     }
                     throw Error("Failed to store moment video locally")
-                })(a, b, c, (f = a_(window.localStorage.getItem(aC(a))), g = new Set(d.map(a => a.draftId)), [...d, ...f.filter(a => !g.has(a.draftId))]));
-                return b4(bY.PersistLocalVideo, e), {
+                })(a, b, c, (f = a1(window.localStorage.getItem(aE(a))), g = new Set(d.map(a => a.draftId)), [...d, ...f.filter(a => !g.has(a.draftId))]));
+                return b6(b$.PersistLocalVideo, e), {
                     hasLocalVideo: !0,
                     storageEvictedMediaDraftIds: h
                 }
             } catch (a) {
-                return b0(bY.PersistLocalVideo, a, {
+                return b2(b$.PersistLocalVideo, a, {
                     draftId: b,
                     fileSize: c.size,
                     fileType: c.type
@@ -3197,8 +3199,8 @@
                 }
             }
         };
-    var cK = a.i(137785);
-    let cL = (0, o.K)(a => {
+    var cM = a.i(137785);
+    let cN = (0, o.K)(a => {
         let {
             experience: b,
             hideTitle: c = !1,
@@ -3213,7 +3215,7 @@
                 children: [(0, g.jsx)("span", {
                     className: "text-body-small content-muted",
                     children: e("CreateMomentModal.Preview.Title")
-                }), d && (0, g.jsx)(ax.f, {
+                }), d && (0, g.jsx)(az.f, {
                     variant: "Link",
                     size: "Small",
                     onClick: d,
@@ -3221,7 +3223,7 @@
                 })]
             }), (0, g.jsx)("div", {
                 className: "padding-medium radius-medium bg-surface-200 width-full",
-                children: (0, g.jsx)(cK.f, {
+                children: (0, g.jsx)(cM.f, {
                     disableLink: !0,
                     target: b,
                     targetType: "Experience",
@@ -3229,29 +3231,29 @@
                 })
             })]
         })
-    }, [ad.f.Creations]);
-    var cM = a.i(151841),
-        cN = a.i(392782);
-    let cO = "UniverseId",
-        cP = "PlaceId",
-        cQ = "UniverseOrPlaceId",
-        cR = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
-        cS = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-        cT = /^(\d+)$/,
-        cU = [{
+    }, [af.f.Creations]);
+    var cO = a.i(151841),
+        cP = a.i(392782);
+    let cQ = "UniverseId",
+        cR = "PlaceId",
+        cS = "UniverseOrPlaceId",
+        cT = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
+        cU = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
+        cV = /^(\d+)$/,
+        cW = [{
             regex: /(?:https?:\/\/)?create\.sitetest\d\.robloxlabs\.com\/dashboard\/creations\/experiences\/(\d+)/,
-            idType: cO
+            idType: cQ
         }, {
             regex: /(?:https?:\/\/)?(?:www\.)?sitetest\d\.robloxlabs\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-            idType: cP
+            idType: cR
         }],
-        cV = async a => {
+        cX = async a => {
             var b;
-            return null == (b = (await cN.f.multigetPlaceDetails([a]))[0]) ? void 0 : b.universeId
-        }, cW = async a => {
+            return null == (b = (await cP.f.multigetPlaceDetails([a]))[0]) ? void 0 : b.universeId
+        }, cY = async a => {
             var b;
-            return null == (b = (await cN.f.getDetails([a])).data) ? void 0 : b.find(b => b.id === a)
-        }, cX = (0, o.K)(a => {
+            return null == (b = (await cP.f.getDetails([a])).data) ? void 0 : b.find(b => b.id === a)
+        }, cZ = (0, o.K)(a => {
             let {
                 onExperienceResolved: b,
                 isDisabled: c = !1
@@ -3261,14 +3263,14 @@
                 ready: e,
                 value: f
             } = (0, n.f)(w.G), [i, j] = (0, h.useState)(""), [k, l] = (0, h.useState)(!1), [m, p] = (0, h.useState)(), q = (0, h.useMemo)(() => [{
-                regex: cR,
-                idType: cO
-            }, {
-                regex: cS,
-                idType: cP
-            }, ...e && null != f && f ? cU : [], {
                 regex: cT,
                 idType: cQ
+            }, {
+                regex: cU,
+                idType: cR
+            }, ...e && null != f && f ? cW : [], {
+                regex: cV,
+                idType: cS
             }], [f, e]), r = (0, h.useMemo)(() => i.trim().length > 0 && q.some(a => {
                 let {
                     regex: b
@@ -3291,30 +3293,30 @@
                     idType: k.idType,
                     matchedId: m
                 };
-                l(!0), p(void 0), b3(bY.ResolveExperience, n);
+                l(!0), p(void 0), b5(b$.ResolveExperience, n);
                 try {
                     let a, h;
-                    if (k.idType === cP) {
-                        if (!(g = await cV(m))) {
-                            b0(bY.ResolveExperience, "Experience not found", {
+                    if (k.idType === cR) {
+                        if (!(g = await cX(m))) {
+                            b2(b$.ResolveExperience, "Experience not found", {
                                 ...n,
                                 placeId: m,
                                 reason: "ExperienceNotFound"
                             }), p(d("Error.ExperienceNotFound")), l(!1);
                             return
                         }
-                        a = await cW(g)
-                    } else if (k.idType === cQ) {
-                        let [b, c] = await Promise.allSettled([cW(m), cV(m)]);
+                        a = await cY(g)
+                    } else if (k.idType === cS) {
+                        let [b, c] = await Promise.allSettled([cY(m), cX(m)]);
                         if ("rejected" === b.status) throw b.reason;
                         if (b.value) a = b.value, "fulfilled" === c.status && (h = null != c.value && c.value !== m);
                         else {
                             if ("rejected" === c.status) throw c.reason;
-                            (g = c.value) && g !== m && (a = await cW(g))
+                            (g = c.value) && g !== m && (a = await cY(g))
                         }
-                    } else a = await cW(m);
+                    } else a = await cY(m);
                     if (!(null == a ? void 0 : a.id)) {
-                        b0(bY.ResolveExperience, "Experience not found", {
+                        b2(b$.ResolveExperience, "Experience not found", {
                             ...n,
                             experienceId: null != g ? g : m,
                             placeId: null != g ? m : void 0,
@@ -3327,17 +3329,17 @@
                         name: null != (c = a.name) ? c : void 0,
                         description: null != (e = a.description) ? e : void 0,
                         rootPlaceId: null != (f = a.rootPlaceId) ? f : void 0
-                    }), b4(bY.ResolveExperience, {
+                    }), b6(b$.ResolveExperience, {
                         ...n,
                         experienceId: a.id,
                         placeId: a.id === g ? m : void 0,
                         isAmbiguousId: h
                     }), j("")
                 } catch (a) {
-                    b0(bY.ResolveExperience, a, {
+                    b2(b$.ResolveExperience, a, {
                         ...n,
-                        experienceId: null != g ? g : k.idType !== cP ? m : void 0,
-                        placeId: null != g || k.idType === cP ? m : void 0
+                        experienceId: null != g ? g : k.idType !== cR ? m : void 0,
+                        placeId: null != g || k.idType === cR ? m : void 0
                     }), p(d("Error.ExperienceNotFound"))
                 } finally {
                     l(!1)
@@ -3349,7 +3351,7 @@
                 className: "flex flex-row gap-x-medium items-end width-full",
                 children: [(0, g.jsx)("div", {
                     className: "grow-1 min-width-0",
-                    children: (0, g.jsx)(cM.f, {
+                    children: (0, g.jsx)(cO.f, {
                         label: d("CreateMomentModal.ExperienceInput.Label"),
                         placeholder: d("CreateMomentModal.ExperienceInput.Placeholder"),
                         value: i,
@@ -3362,7 +3364,7 @@
                         isDisabled: c || k,
                         size: "Medium"
                     })
-                }), (0, g.jsx)(ax.f, {
+                }), (0, g.jsx)(az.f, {
                     variant: "Emphasis",
                     size: "Medium",
                     className: m ? "margin-bottom-[22px]" : void 0,
@@ -3374,10 +3376,10 @@
                     children: d("Action.Add")
                 })]
             })
-        }, [ad.f.Creations, ad.f.Controls]);
-    var cY = a.i(92578),
-        cZ = a.i(296699);
-    let c$ = (0, o.K)(a => {
+        }, [af.f.Creations, af.f.Controls]);
+    var c$ = a.i(92578),
+        c_ = a.i(296699);
+    let c0 = (0, o.K)(a => {
         let {
             value: b,
             onChange: c,
@@ -3385,12 +3387,12 @@
         } = a, {
             translate: e
         } = (0, o.A)(), f = e("CreateMomentModal.LanguageInput.Label"), i = e("CreateMomentModal.LanguageInput.Placeholder"), j = (0, h.useCallback)(a => {
-            b7.has(a) && c(a)
+            b9.has(a) && c(a)
         }, [c]);
         return (0, g.jsx)("div", {
             className: "width-full",
             "data-testid": "moments-language-select",
-            children: (0, g.jsx)(cY.x, {
+            children: (0, g.jsx)(c$.x, {
                 className: "width-full [&_.content-system-alert]:text-caption-medium",
                 size: "Medium",
                 label: f,
@@ -3399,9 +3401,9 @@
                 value: b,
                 isDisabled: d,
                 onValueChange: j,
-                children: (0, g.jsx)(cZ.k, {
-                    children: (0, g.jsx)(cZ.T, {
-                        children: b6.map(a => (0, g.jsx)(cZ.d, {
+                children: (0, g.jsx)(c_.k, {
+                    children: (0, g.jsx)(c_.T, {
+                        children: b8.map(a => (0, g.jsx)(c_.d, {
                             value: a,
                             title: (0, o.t)(a)
                         }, a))
@@ -3409,17 +3411,17 @@
                 })
             })
         })
-    }, [ad.f.Creations]);
-    var c_ = a.i(321211);
-    let c0 = ["mp4", "mov"],
-        c1 = ["video/mp4", "video/quicktime"];
-    var c2 = ((c = {}).FileTooBig = "FileTooBig", c.FileWrongType = "FileWrongType", c.DurationExceeded = "DurationExceeded", c.ResolutionExceeded = "ResolutionExceeded", c.MetadataUnavailable = "MetadataUnavailable", c);
-    let c3 = a => {
+    }, [af.f.Creations]);
+    var c1 = a.i(321211);
+    let c2 = ["mp4", "mov"],
+        c3 = ["video/mp4", "video/quicktime"];
+    var c4 = ((c = {}).FileTooBig = "FileTooBig", c.FileWrongType = "FileWrongType", c.DurationExceeded = "DurationExceeded", c.ResolutionExceeded = "ResolutionExceeded", c.MetadataUnavailable = "MetadataUnavailable", c);
+    let c5 = a => {
             var b, c;
             let d;
-            return a.size > 0xc800000 ? "FileTooBig" : null != (d = null == (c = (b = a).name.split(".").pop()) ? void 0 : c.toLowerCase()) && c0.some(a => a === d) && ("" === b.type || c1.includes(b.type)) ? null : "FileWrongType"
+            return a.size > 0xc800000 ? "FileTooBig" : null != (d = null == (c = (b = a).name.split(".").pop()) ? void 0 : c.toLowerCase()) && c2.some(a => a === d) && ("" === b.type || c3.includes(b.type)) ? null : "FileWrongType"
         },
-        c4 = async a => {
+        c6 = async a => {
             try {
                 let b = await new Promise((b, c) => {
                     let d = document.createElement("video");
@@ -3452,7 +3454,7 @@
             } catch (a) {
                 return "MetadataUnavailable"
             }
-        }, c5 = c0.map(a => a.toUpperCase()).join("/"), c6 = (0, o.K)(a => {
+        }, c7 = c2.map(a => a.toUpperCase()).join("/"), c8 = (0, o.K)(a => {
             let {
                 hasSelectedExperience: b,
                 hasSelectedLanguage: c,
@@ -3478,7 +3480,7 @@
                                 let b = [],
                                     c = [];
                                 for (let d of a) {
-                                    let a = c3(d);
+                                    let a = c5(d);
                                     if (null != a) {
                                         c.push({
                                             file: d,
@@ -3486,7 +3488,7 @@
                                         });
                                         continue
                                     }
-                                    let e = await c4(d);
+                                    let e = await c6(d);
                                     if (null != e) {
                                         c.push({
                                             file: d,
@@ -3506,7 +3508,7 @@
                                         file: a,
                                         reason: c
                                     }
-                                    of b) b0(bY.ValidateVideo, c, {
+                                    of b) b2(b$.ValidateVideo, c, {
                                     fileSize: a.size,
                                     fileType: a.type,
                                     reason: c
@@ -3518,24 +3520,24 @@
                                     return b
                                 }), [...new Set(f)].map(a => ((a, b) => {
                                     switch (b) {
-                                        case c2.FileTooBig:
+                                        case c4.FileTooBig:
                                             return a("CreateMomentModal.Error.FileTooBigMegabytes", {
                                                 maxFileSizeMB: new Intl.NumberFormat().format(200)
                                             });
-                                        case c2.FileWrongType:
+                                        case c4.FileWrongType:
                                             return a("CreateMomentModal.Error.FileWrongType", {
-                                                formats: c5
+                                                formats: c7
                                             });
-                                        case c2.DurationExceeded:
+                                        case c4.DurationExceeded:
                                             return a("CreateMomentModal.Error.DurationExceeded", {
                                                 maxDurationMinutes: String(3)
                                             });
-                                        case c2.ResolutionExceeded:
+                                        case c4.ResolutionExceeded:
                                             return a("CreateMomentModal.Error.ResolutionExceeded", {
                                                 maxWidth: String(4096),
                                                 maxHeight: String(2160)
                                             });
-                                        case c2.MetadataUnavailable:
+                                        case c4.MetadataUnavailable:
                                             return a("CreateMomentModal.Error.MetadataUnavailable");
                                         default:
                                             throw Error("Unhandled Moments video reject reason: ".concat(String(b)))
@@ -3557,7 +3559,7 @@
                 A = !s || e || k;
             return (0, g.jsx)("div", {
                 className: "flex flex-col gap-y-small width-full",
-                children: (0, g.jsx)(c_.f, {
+                children: (0, g.jsx)(c1.f, {
                     accept: "video/mp4,video/quicktime,.mp4,.mov",
                     multiple: !0,
                     size: 0xc800000,
@@ -3572,7 +3574,7 @@
                         onDragOver: f,
                         onDragLeave: h,
                         className: "flex flex-col items-center justify-center gap-y-small padding-xlarge radius-medium stroke-standard width-full min-height-250 ".concat(q ? "bg-shift-200" : "bg-surface-100"),
-                        children: [(0, g.jsx)(ax.f, {
+                        children: [(0, g.jsx)(az.f, {
                             variant: "Standard",
                             size: "Medium",
                             type: "button",
@@ -3597,20 +3599,20 @@
                     })
                 })
             })
-        }, [ad.f.Creations]), c7 = (0, o.K)(a => {
+        }, [af.f.Creations]), c9 = (0, o.K)(a => {
             let {
                 open: b,
                 onOpenChange: c,
                 onMomentUploaded: d
             } = a, {
                 addMoments: e
-            } = a1(), {
+            } = a3(), {
                 setStatusTab: f
-            } = cI(), i = cD(), {
+            } = cK(), i = cF(), {
                 translate: j
             } = (0, o.A)(), {
                 locale: k
-            } = (0, o.z)(), l = b8(k), [m, n] = (0, h.useState)(), [p, q] = (0, h.useState)(), r = null != p ? p : l, [s, t] = (0, h.useState)([]), [u, v] = (0, h.useState)([]), w = (0, h.useRef)(0), {
+            } = (0, o.z)(), l = ca(k), [m, n] = (0, h.useState)(), [p, q] = (0, h.useState)(), r = null != p ? p : l, [s, t] = (0, h.useState)([]), [u, v] = (0, h.useState)([]), w = (0, h.useRef)(0), {
                 uploadVideos: x,
                 isUploading: y
             } = (() => {
@@ -3628,7 +3630,7 @@
                         c(!0), e(0);
                         try {
                             var i;
-                            let a = await cf({
+                            let a = await ch({
                                     experienceId: d.id,
                                     experienceName: null != (i = d.name) ? i : "",
                                     rootPlaceId: d.rootPlaceId,
@@ -3640,7 +3642,7 @@
                                 }),
                                 {
                                     hasLocalVideo: b
-                                } = await cJ(h, a.draftId, g, []);
+                                } = await cL(h, a.draftId, g, []);
                             return {
                                 ...a,
                                 hasLocalVideo: b
@@ -3666,7 +3668,7 @@
                                 b = [];
                             for (let c of g) {
                                 var i;
-                                let g = await cf({
+                                let g = await ch({
                                         experienceId: d.id,
                                         experienceName: null != (i = d.name) ? i : "",
                                         rootPlaceId: d.rootPlaceId,
@@ -3679,7 +3681,7 @@
                                     {
                                         hasLocalVideo: j,
                                         storageEvictedMediaDraftIds: k
-                                    } = await cJ(h, g.draftId, c, a);
+                                    } = await cL(h, g.draftId, c, a);
                                 b.push(...k), a.push({
                                     ...g,
                                     hasLocalVideo: j
@@ -3716,7 +3718,7 @@
                 var b, c, g;
                 if (0 === a.length || (null == m ? void 0 : m.id) == null || i && null == r || y) return void t(a);
                 let h = w.current + 1;
-                w.current = h, t(a), b3(bY.UploadVideo, {
+                w.current = h, t(a), b5(b$.UploadVideo, {
                     experienceId: m.id,
                     fileCount: a.length,
                     fileSize: a.reduce((a, b) => a + b.size, 0),
@@ -3741,7 +3743,7 @@
                         d(a)
                     }) : e(b, {
                         storageEvictedMediaDraftIds: g
-                    }), b4(bY.UploadVideo, {
+                    }), b6(b$.UploadVideo, {
                         experienceId: m.id,
                         fileCount: b.length,
                         persistedVideoCount: b.filter(a => a.hasLocalVideo).length,
@@ -3750,10 +3752,10 @@
                         ...i ? {
                             locale: r
                         } : {}
-                    }), f(aG), A()
+                    }), f(aI), A()
                 } catch (b) {
                     if (w.current !== h) return;
-                    b0(bY.UploadVideo, b, {
+                    b2(b$.UploadVideo, b, {
                         experienceId: m.id,
                         fileCount: a.length,
                         fileSize: a.reduce((a, b) => a + b.size, 0),
@@ -3764,23 +3766,23 @@
                     }), t([])
                 }
             }, [e, A, i, y, d, m, r, f, x]), I = j("CreateMomentModal.Title"), J = u[0], K = u.length > 1 ? u.slice(1).join(" ") : void 0;
-            return (0, g.jsx)(az.N, {
+            return (0, g.jsx)(aB.N, {
                 open: b,
                 onOpenChange: E,
                 size: "Large",
                 isModal: !0,
                 hasCloseAffordance: !0,
                 closeLabel: j("Action.Close"),
-                children: (0, g.jsx)(az.d, {
+                children: (0, g.jsx)(aB.d, {
                     className: "flex flex-col min-width-0 width-[min(720px,95vw)] !max-width-[min(720px,95vw)]",
-                    children: (0, g.jsxs)(az.K, {
+                    children: (0, g.jsxs)(aB.K, {
                         className: "flex flex-col gap-y-medium",
-                        children: [(0, g.jsx)(az.F, {
+                        children: [(0, g.jsx)(aB.F, {
                             className: "text-heading-small content-emphasis margin-none",
                             children: I
                         }), null != J ? (0, g.jsx)("div", {
                             className: "width-full margin-top-small padding-bottom-small",
-                            children: (0, g.jsx)(ay.f, {
+                            children: (0, g.jsx)(aA.f, {
                                 className: "width-full",
                                 variant: "Feedback",
                                 severity: "Error",
@@ -3799,17 +3801,17 @@
                                     }) : null]
                                 })
                             })
-                        }) : null, m ? (0, g.jsx)(cL, {
+                        }) : null, m ? (0, g.jsx)(cN, {
                             experience: m,
                             onChangeExperience: D
-                        }) : (0, g.jsx)(cX, {
+                        }) : (0, g.jsx)(cZ, {
                             onExperienceResolved: B,
                             isDisabled: y
-                        }), i ? (0, g.jsx)(c$, {
+                        }), i ? (0, g.jsx)(c0, {
                             value: r,
                             onChange: C,
                             isDisabled: y
-                        }) : null, (0, g.jsx)(c6, {
+                        }) : null, (0, g.jsx)(c8, {
                             hasSelectedExperience: (null == m ? void 0 : m.id) != null,
                             hasSelectedLanguage: !i || null != r,
                             selectedFiles: s,
@@ -3820,38 +3822,38 @@
                     })
                 })
             })
-        }, [ad.f.Creations, ad.f.Controls]);
+        }, [af.f.Creations, af.f.Controls]);
 
-    function c8() {
+    function da() {
         let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-        (0, aA.G)({
-            component: c7,
+        (0, aC.G)({
+            component: c9,
             props: a,
             options: {
                 mode: "standalone"
             }
         })
     }
-    let c9 = () => c8(),
-        da = () => {
+    let db = () => da(),
+        dc = () => {
             let {
                 translate: a
             } = (0, o.A)();
             return (0, g.jsx)("div", {
                 className: "flex max-width-full relative max-large:padding-top-[24px]",
-                children: (0, g.jsx)(ax.f, {
+                children: (0, g.jsx)(az.f, {
                     variant: "Emphasis",
                     size: "Large",
                     type: "button",
-                    onClick: c9,
+                    onClick: db,
                     children: a("Action.CreateMoments")
                 })
             })
         };
-    var db = a.i(345187);
-    let dc = a => {
+    var dd = a.i(345187);
+    let de = a => {
             let {
-                tabs: b = aI,
+                tabs: b = aK,
                 selected: c,
                 onChange: d,
                 labels: e,
@@ -3862,7 +3864,7 @@
                 "data-testid": "moments-status-filter-pills",
                 role: "radiogroup",
                 "aria-label": f,
-                children: b.map(a => (0, g.jsx)(db.f, {
+                children: b.map(a => (0, g.jsx)(dd.f, {
                     "data-testid": "moments-status-pill-".concat(a),
                     isChecked: c === a,
                     size: "Medium",
@@ -3873,21 +3875,21 @@
                 }, a))
             })
         },
-        dd = () => {
+        df = () => {
             let {
                 translate: a
             } = (0, o.A)(), {
                 statusTab: b,
                 statusTabs: c,
                 setStatusTab: d
-            } = cI(), e = (0, h.useMemo)(() => ({
-                [aE]: a("MomentsTable.Pills.Active"),
-                [aG]: a("MomentsTable.Pills.Draft"),
-                [aH]: a("MomentsTable.Pills.Removed")
+            } = cK(), e = (0, h.useMemo)(() => ({
+                [aG]: a("MomentsTable.Pills.Active"),
+                [aI]: a("MomentsTable.Pills.Draft"),
+                [aJ]: a("MomentsTable.Pills.Removed")
             }), [a]);
             return (0, g.jsx)("div", {
                 className: "flex max-width-full relative max-large:padding-top-[24px]",
-                children: (0, g.jsx)(dc, {
+                children: (0, g.jsx)(de, {
                     groupLabel: a("MomentsTable.Header.Status"),
                     tabs: c,
                     labels: e,
@@ -3896,9 +3898,9 @@
                 })
             })
         };
-    var de = a.i(28918),
-        df = a.i(253536);
-    let dg = a => {
+    var dg = a.i(28918),
+        dh = a.i(253536);
+    let di = a => {
             var b;
             let {
                 data: c
@@ -3908,18 +3910,18 @@
             if (!e) return null;
             let f = null != (b = null == c ? void 0 : c.daysToUnblock) ? b : 0,
                 h = e && -1 === f;
-            return (0, g.jsx)(av.f, {
+            return (0, g.jsx)(ax.f, {
                 alertTitle: h ? d("Heading.PermanentlyCreationBanned") : d("Heading.TemporaryCreationBanned", {
                     days: f.toString()
                 }),
                 alertDescription: d(h ? "Description.PermanentlyCreationBanned" : "Description.TemporaryCreationBanned"),
                 severity: "warning",
-                externalLink: df.P,
+                externalLink: dh.P,
                 linkLabel: d("Label.MarketplacePolicy"),
                 allowCloseDialog: !1
             })
         },
-        dh = () => {
+        dj = () => {
             let {
                 data: a,
                 isPending: b,
@@ -3929,19 +3931,19 @@
                     status: a,
                     user: b
                 } = (0, R.f)(), c = "success" === a ? null == b ? void 0 : b.id : void 0;
-                return (0, a6.f)({
+                return (0, a8.f)({
                     queryKey: ["creations", "creationAccess", c],
-                    queryFn: () => de.f.checkCreationAccess(),
+                    queryFn: () => dg.f.checkCreationAccess(),
                     enabled: null != c,
                     staleTime: 3e5
                 })
             })();
-            return b || c && void 0 === a ? null : (0, g.jsx)(dg, {
+            return b || c && void 0 === a ? null : (0, g.jsx)(di, {
                 data: a
             })
         };
-    var di = a.i(131385);
-    let dj = a => {
+    var dk = a.i(131385);
+    let dl = a => {
         var b;
         let {
             showcases: c
@@ -3949,23 +3951,23 @@
             translate: d
         } = (0, o.A)(), [{
             activeTab: e
-        }, f] = (0, ac.f)(["activeTab", "filterIndex"]), {
+        }, f] = (0, ae.f)(["activeTab", "filterIndex"]), {
             l1Options: i,
             activeL1Key: j,
             isLoading: k
-        } = (0, di.f)(!0), l = (0, ao.Y)(e), m = (0, ao.Z)(e), n = (0, h.useCallback)(a => {
+        } = (0, dk.f)(!0), l = (0, aq.Y)(e), m = (0, aq.Z)(e), n = (0, h.useCallback)(a => {
             a && f({
-                activeTab: (0, ao.c)(a),
+                activeTab: (0, aq.c)(a),
                 filterIndex: 0
             })
         }, [f]), p = (0, h.useCallback)(() => {
             f({
-                activeTab: (0, ao.c)(ao.X),
+                activeTab: (0, aq.c)(aq.X),
                 filterIndex: 0
             })
         }, [f]), q = (0, h.useCallback)(() => {
             f({
-                activeTab: (0, ao.c)(ao.w),
+                activeTab: (0, aq.c)(aq.w),
                 filterIndex: 0
             })
         }, [f]), r = null != (b = null == c ? void 0 : c.isSelected) && b, s = null == c ? void 0 : c.onSelect, t = (0, h.useCallback)(() => {
@@ -3974,13 +3976,13 @@
         return !k || l || r ? (0, g.jsxs)("fieldset", {
             className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
             "aria-label": u,
-            children: [(0, g.jsx)(db.f, {
+            children: [(0, g.jsx)(dd.f, {
                 text: d("Label.AllAssetTypes"),
                 size: "Medium",
                 variant: "Standard",
                 isChecked: l,
                 onCheckedChange: p
-            }), (0, g.jsx)(db.f, {
+            }), (0, g.jsx)(dd.f, {
                 text: d("Label.Avatars"),
                 size: "Medium",
                 variant: "Standard",
@@ -3988,14 +3990,14 @@
                 onCheckedChange: q
             }), i.map(a => {
                 var b;
-                return (0, g.jsx)(db.f, {
-                    text: (0, an.s)(a, d),
+                return (0, g.jsx)(dd.f, {
+                    text: (0, ap.s)(a, d),
                     size: "Medium",
                     variant: "Standard",
                     isChecked: a.taxonomyKey === j,
                     onCheckedChange: () => n(a.taxonomyKey)
                 }, null != (b = a.taxonomyKey) ? b : a.nameKey)
-            }), c && (0, g.jsx)(db.f, {
+            }), c && (0, g.jsx)(dd.f, {
                 text: c.text,
                 size: "Medium",
                 variant: "Standard",
@@ -4004,27 +4006,30 @@
             })]
         }) : null
     };
-    var dk = a.i(348558),
-        dl = a.i(100226);
-    let dm = a => {
+    var dm = a.i(348558),
+        dn = a.i(927150),
+        dp = a.i(100226);
+    let dq = a => {
             let {
                 submenuItem: b,
                 isSelected: c,
                 onSelect: d
-            } = a, {
-                translate: e
-            } = (0, o.A)(), f = (0, h.useCallback)(() => {
+            } = a, e = (0, o.A)(), {
+                translate: f
+            } = e, {
+                tPendingTranslation: i
+            } = (0, ab.f)(e), j = (0, h.useCallback)(() => {
                 c || d(b)
-            }, [c, d, b]);
-            return (0, g.jsx)(db.f, {
-                text: e(b.nameKey),
+            }, [c, d, b]), k = b.type === q.f.Voice ? i("Voices", "Plural label for Voice assets in Development Items.", (0, ac.Q)("Label.Voices", af.f.AssetTypes)) : f(b.nameKey);
+            return (0, g.jsx)(dd.f, {
+                text: k,
                 size: "Medium",
                 variant: "Standard",
                 isChecked: c,
-                onCheckedChange: f
+                onCheckedChange: j
             })
         },
-        dn = a => {
+        dr = a => {
             let {
                 menuState: b,
                 onMenuStateChange: c,
@@ -4041,32 +4046,33 @@
                 })
             }, [f, c]), k = ((a, b) => {
                 let c = x(),
-                    d = (0, dl.f)(),
-                    e = (0, dk.f)(),
+                    d = (0, dp.f)(),
+                    e = (0, dm.f)(),
+                    f = (0, dn.f)(),
                     {
-                        data: f
-                    } = (0, a6.f)({
+                        data: g
+                    } = (0, a8.f)({
                         queryKey: ["avatar-items-entry-point-asset-types"],
                         queryFn: u.X,
                         staleTime: 3e5
                     });
                 return (0, h.useMemo)(() => {
-                    var g, h;
-                    return null != (g = null == (h = a.menuItem.submenuItems) ? void 0 : h.filter(g => v.f.isMenuItemEnabled(g, b, "Label.AvatarItems" === a.menuItem.nameKey ? null == f ? void 0 : f.has(g.type) : void 0, f, c, d, e))) ? g : []
-                }, [a.menuItem.submenuItems, a.menuItem.nameKey, b, f, c, d, e])
-            })(b, d), l = aj(v.f.getAssetType(b)), m = k.find(a => a.type === q.f.Showcase), n = (0, h.useMemo)(() => m && {
+                    var h, i;
+                    return null != (h = null == (i = a.menuItem.submenuItems) ? void 0 : i.filter(h => v.f.isMenuItemEnabled(h, b, "Label.AvatarItems" === a.menuItem.nameKey ? null == g ? void 0 : g.has(h.type) : void 0, g, c, d, e, f))) ? h : []
+                }, [a.menuItem.submenuItems, a.menuItem.nameKey, b, g, c, d, e, f])
+            })(b, d), l = al(v.f.getAssetType(b)), m = k.find(a => a.type === q.f.Showcase), n = (0, h.useMemo)(() => m && {
                 text: e(m.nameKey),
                 isSelected: i === m,
                 onSelect: () => j(m)
             }, [m, i, j, e]);
             return (0, g.jsx)("div", {
                 className: "max-width-full max-large:padding-top-[24px]",
-                children: l ? (0, g.jsx)(dj, {
+                children: l ? (0, g.jsx)(dl, {
                     showcases: n
                 }) : (0, g.jsx)("fieldset", {
                     className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
                     "aria-label": e(f.nameKey),
-                    children: k.map(a => (0, g.jsx)(dm, {
+                    children: k.map(a => (0, g.jsx)(dq, {
                         submenuItem: a,
                         isSelected: i === a,
                         onSelect: j
@@ -4074,40 +4080,40 @@
                 })
             })
         };
-    var dp = a.i(482979),
-        dq = a.i(437987),
-        dr = a.i(962310),
-        ds = a.i(943222),
-        dt = a.i(823062),
-        du = a.i(198528),
-        dv = a.i(638016),
-        dw = a.i(704443),
-        dx = a.i(433285),
-        dy = a.i(148792),
-        dz = a.i(8994),
-        dA = a.i(402976),
-        dB = a.i(563947),
-        dC = a.i(397407),
-        dD = a.i(215680),
-        dE = a.i(828200),
-        dF = a.i(144512),
-        dG = a.i(391864),
-        dH = a.i(328678),
-        dI = a.i(455158),
-        dJ = a.i(626890),
-        dK = a.i(779767),
-        dL = a.i(47277),
-        dM = a.i(12246),
-        dN = a.i(913893),
-        dO = a.i(185915);
+    var ds = a.i(482979),
+        dt = a.i(437987),
+        du = a.i(962310),
+        dv = a.i(943222),
+        dw = a.i(823062),
+        dx = a.i(198528),
+        dy = a.i(638016),
+        dz = a.i(704443),
+        dA = a.i(433285),
+        dB = a.i(148792),
+        dC = a.i(8994),
+        dD = a.i(402976),
+        dE = a.i(563947),
+        dF = a.i(397407),
+        dG = a.i(215680),
+        dH = a.i(828200),
+        dI = a.i(144512),
+        dJ = a.i(391864),
+        dK = a.i(328678),
+        dL = a.i(455158),
+        dM = a.i(626890),
+        dN = a.i(779767),
+        dO = a.i(47277),
+        dP = a.i(12246),
+        dQ = a.i(913893),
+        dR = a.i(185915);
 
-    function dP(a) {
+    function dS(a) {
         if (void 0 === a.id || void 0 === a.autoPublishEnabled) throw Error("Publishing preferences response was malformed");
         return a
     }
-    var dQ = a.i(812141),
-        dR = a.i(696564);
-    let dS = a => {
+    var dT = a.i(812141),
+        dU = a.i(696564);
+    let dV = a => {
         let {
             label: b,
             children: c,
@@ -4124,18 +4130,18 @@
                     className: "[display:contents]",
                     children: c
                 })]
-            }), (0, g.jsx)(dB.f, {})]
+            }), (0, g.jsx)(dE.f, {})]
         })
     };
 
-    function dT(a) {
+    function dW(a) {
         return 4 === a || 2 === a
     }
 
-    function dU(a, b, c) {
+    function dX(a, b, c) {
         return a && b && "all" === c ? 1 : a && b && "specific" === c ? 4 : a && !b ? 3 : !a && b ? 2 : 0
     }
-    let dV = a => {
+    let dY = a => {
             var b;
             let {
                 open: c,
@@ -4144,16 +4150,17 @@
                 translate: e
             } = (0, o.A)(), {
                 enqueue: f
-            } = (0, dM.J)(), {
+            } = (0, dP.J)(), {
                 user: i
             } = (0, R.f)(), j = (0, t.W)(), k = null == j ? void 0 : j.id, {
-                data: l
-            } = (0, dQ.U)(dN.f), m = null != (b = null == l ? void 0 : l.maxCollectiblePrice) ? b : dR.N, [n, p] = (0, h.useState)(!0), [q, r] = (0, h.useState)(!1), [s, u] = (0, h.useState)(""), [v, w] = (0, h.useState)(""), [x, y] = (0, h.useState)(!0), [z, A] = (0, h.useState)(!0), [B, C] = (0, h.useState)(!0), [D, E] = (0, h.useState)("all"), [F, G] = (0, h.useState)(""), [H, I] = (0, h.useState)(!1);
+                data: l,
+                isPending: m
+            } = (0, dT.U)(dQ.f, c), n = null != (b = null == l ? void 0 : l.maxCollectiblePrice) ? b : dU.N, [p, q] = (0, h.useState)(!0), [r, s] = (0, h.useState)(!1), [u, v] = (0, h.useState)(""), [w, x] = (0, h.useState)(""), [y, z] = (0, h.useState)(!0), [A, B] = (0, h.useState)(!0), [C, D] = (0, h.useState)(!0), [E, F] = (0, h.useState)("all"), [G, H] = (0, h.useState)(""), [I, J] = (0, h.useState)(!1);
             (0, h.useEffect)(() => {
                 c && (async function(a) {
-                    return dP(await dN.f.getPublishingPreferences(a))
+                    return dS(await dQ.f.getPublishingPreferences(a))
                 })(k).then(a => {
-                    u(String(a.priceOffset)), w(a.priceInRobux > 0 ? String(a.priceInRobux) : ""), y(a.enableRegionalPricing);
+                    v(String(a.priceOffset)), x(a.priceInRobux > 0 ? String(a.priceInRobux) : ""), z(a.enableRegionalPricing);
                     let b = function(a) {
                         switch (a) {
                             case 3:
@@ -4174,10 +4181,10 @@
                                 }
                         }
                     }(a.saleLocationType);
-                    A(b.sellInMarketplace), C(b.sellInExperiences), E(b.experienceLocationMode), a.places.length > 0 && G(a.places.join(","))
+                    B(b.sellInMarketplace), D(b.sellInExperiences), F(b.experienceLocationMode), a.places.length > 0 && H(a.places.join(","))
                 }).catch(a => {
                     var b;
-                    (null == (b = (0, dO.f)(a)) ? void 0 : b.status) !== 404 && (I(!0), f({
+                    (null == (b = (0, dR.f)(a)) ? void 0 : b.status) !== 404 && (J(!0), f({
                         message: e("Message.ErrorProcessingRequest"),
                         autoHide: !0,
                         autoHideDuration: 3e3,
@@ -4186,26 +4193,26 @@
                             horizontal: "left"
                         }
                     }))
-                }).finally(() => p(!1))
+                }).finally(() => q(!1))
             }, [c, k, f, e]);
-            let J = (0, h.useCallback)(async () => {
+            let K = (0, h.useCallback)(async () => {
                     if (null == i ? void 0 : i.id) {
-                        r(!0);
+                        s(!0);
                         try {
-                            let a = dU(z, B, D),
-                                b = dT(a) ? F.split(",").filter(Boolean).map(a => Number(a)) : [];
+                            let a = dX(A, C, E),
+                                b = dW(a) ? G.split(",").filter(Boolean).map(a => Number(a)) : [];
                             await async function(a) {
-                                return dP(await dN.f.createPublishingPreferences(a))
+                                return dS(await dQ.f.createPublishingPreferences(a))
                             }({
                                 creatorUserId: i.id,
                                 creatorGroupId: k,
                                 publishingType: 2,
                                 saleLocationType: a,
                                 places: b,
-                                priceInRobux: Number(v) || 0,
-                                priceOffset: Number(s),
+                                priceInRobux: Number(w) || 0,
+                                priceOffset: Number(u),
                                 isFree: !1,
-                                enableRegionalPricing: x,
+                                enableRegionalPricing: y,
                                 isRentalOptIn: !1,
                                 autoPublishEnabled: !0
                             }), f({
@@ -4218,7 +4225,7 @@
                                 }
                             }), d()
                         } catch (b) {
-                            let a = await (0, bV.f)(b);
+                            let a = await (0, bX.f)(b);
                             f({
                                 message: e((null == a ? void 0 : a.code) === 9 ? "Message.UserMissingGroupPermissions" : "Message.PublishingUnsuccessful"),
                                 autoHide: !0,
@@ -4229,31 +4236,31 @@
                                 }
                             })
                         } finally {
-                            r(!1)
+                            s(!1)
                         }
                     }
-                }, [i, k, z, B, D, F, v, s, x, f, d, e]),
-                K = (0, h.useCallback)(() => {
-                    J()
-                }, [J]),
-                L = (0, h.useCallback)(a => {
-                    let b = a.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
-                    ("" === b || +b <= m) && u(b)
-                }, [m]),
+                }, [i, k, A, C, E, G, w, u, y, f, d, e]),
+                L = (0, h.useCallback)(() => {
+                    K()
+                }, [K]),
                 M = (0, h.useCallback)(a => {
                     let b = a.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
-                    ("" === b || +b <= m) && w(b)
-                }, [m]),
+                    ("" === b || +b <= n) && v(b)
+                }, [n]),
                 N = (0, h.useCallback)(a => {
+                    let b = a.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
+                    ("" === b || +b <= n) && x(b)
+                }, [n]),
+                O = (0, h.useCallback)(a => {
                     let b = a.target.value.replaceAll(/[^0-9,]/g, "").replaceAll(/,{2,}/g, ",").replace(/^,/, "").split(",").map(a => a.replace(/^0+(\d)/, "$1")).filter(a => "0" !== a).join(","),
                         c = b.split(",").filter(Boolean);
                     if (!(c.length > 5)) {
-                        if (5 === c.length && b.endsWith(",")) return void G(b.slice(0, -1));
-                        G(b)
+                        if (5 === c.length && b.endsWith(",")) return void H(b.slice(0, -1));
+                        H(b)
                     }
                 }, []),
-                O = n || q || H || !z && !B || "" === s || "" === v || 0 >= Number(v) || dT(dU(z, B, D)) && 0 === F.split(",").filter(Boolean).length;
-            return (0, g.jsxs)(dy.f, {
+                P = p || r || m || Number(u) > n || Number(w) > n || I || !A && !C || "" === u || "" === w || 0 >= Number(w) || dW(dX(A, C, E)) && 0 === G.split(",").filter(Boolean).length;
+            return (0, g.jsxs)(dB.f, {
                 open: c,
                 onClose: d,
                 maxWidth: "Medium",
@@ -4261,34 +4268,34 @@
                 PaperProps: {
                     className: "[width:580px]"
                 },
-                children: [(0, g.jsx)(dA.f, {
+                children: [(0, g.jsx)(dD.f, {
                     className: "padding-bottom-none",
                     children: (0, g.jsxs)("div", {
                         className: "flex justify-between items-start",
                         children: [(0, g.jsx)("span", {
                             className: "text-heading-small",
                             children: e("Heading.StudioPublishSettings")
-                        }), (0, g.jsx)(dD.f, {
+                        }), (0, g.jsx)(dG.f, {
                             "aria-label": "Close",
                             onClick: d,
                             size: "small",
                             color: "inherit",
-                            children: (0, g.jsx)(dE.f, {})
+                            children: (0, g.jsx)(dH.f, {})
                         })]
                     })
-                }), (0, g.jsxs)(dz.f, {
+                }), (0, g.jsxs)(dC.f, {
                     className: "padding-top-small",
-                    children: [(0, g.jsx)(dL.f, {
+                    children: [(0, g.jsx)(dO.f, {
                         variant: "body2",
                         className: "[opacity:0.7] padding-bottom-medium",
                         children: e("Description.StudioPublishSettingsSubtitle")
-                    }), (0, g.jsx)(dS, {
+                    }), (0, g.jsx)(dV, {
                         label: e("Label.Availability"),
                         children: (0, g.jsx)("span", {
                             className: "text-label-large [margin-left:12px]",
                             children: e("Label.NonLimited")
                         })
-                    }), (0, g.jsx)(dS, {
+                    }), (0, g.jsx)(dV, {
                         label: e("Label.PriceConfigurations"),
                         className: "grid [grid-template-columns:175px_1fr] padding-y-large gap-xsmall",
                         labelClassName: "padding-top-small",
@@ -4296,118 +4303,118 @@
                             className: "flex flex-col [flex:1] gap-xsmall",
                             children: [(0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, g.jsx)(dJ.f, {
+                                children: [(0, g.jsx)(dM.f, {
                                     id: "price-offset",
                                     label: "",
                                     placeholder: e("Placeholder.AmountAbovePriceFloor"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: s,
-                                    onChange: L,
+                                    value: u,
+                                    onChange: M,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dK.f, {
+                                }), (0, g.jsx)(dN.f, {
                                     title: e("Tooltip.AmountAbovePriceFloor"),
-                                    children: (0, g.jsx)(dD.f, {
+                                    children: (0, g.jsx)(dG.f, {
                                         "aria-label": "price offset info",
                                         size: "small",
-                                        children: (0, g.jsx)(dF.f, {})
+                                        children: (0, g.jsx)(dI.f, {})
                                     })
                                 })]
                             }), (0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, g.jsx)(dJ.f, {
+                                children: [(0, g.jsx)(dM.f, {
                                     id: "price-floor-minimum",
                                     label: "",
                                     placeholder: e("Placeholder.DoNotPriceBelow"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: v,
-                                    onChange: M,
+                                    value: w,
+                                    onChange: N,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dK.f, {
+                                }), (0, g.jsx)(dN.f, {
                                     title: e("Tooltip.MinimumPriceFloor"),
-                                    children: (0, g.jsx)(dD.f, {
+                                    children: (0, g.jsx)(dG.f, {
                                         "aria-label": "minimum price info",
                                         size: "small",
-                                        children: (0, g.jsx)(dF.f, {})
+                                        children: (0, g.jsx)(dI.f, {})
                                     })
                                 })]
                             })]
                         })
-                    }), (0, g.jsx)(dS, {
+                    }), (0, g.jsx)(dV, {
                         label: e("Label.RegionalPricing"),
-                        children: (0, g.jsx)(dI.f, {
-                            checked: x,
-                            onChange: () => y(a => !a),
+                        children: (0, g.jsx)(dL.f, {
+                            checked: y,
+                            onChange: () => z(a => !a),
                             "aria-label": "Regional Pricing"
                         })
-                    }), (0, g.jsx)(dS, {
+                    }), (0, g.jsx)(dV, {
                         label: e("Label.SellInMarketplace"),
-                        children: (0, g.jsx)(dI.f, {
-                            checked: z,
+                        children: (0, g.jsx)(dL.f, {
+                            checked: A,
                             onChange: () => {
-                                let a = !z;
-                                a || E("specific"), A(a)
+                                let a = !A;
+                                a || F("specific"), B(a)
                             },
                             "aria-label": "Sell in Marketplace"
                         })
-                    }), (0, g.jsx)(dS, {
+                    }), (0, g.jsx)(dV, {
                         label: e("Label.SellInExperiences"),
-                        children: (0, g.jsx)(dI.f, {
-                            checked: B,
-                            onChange: () => C(a => !a),
+                        children: (0, g.jsx)(dL.f, {
+                            checked: C,
+                            onChange: () => D(a => !a),
                             "aria-label": "Sell in experiences"
                         })
-                    }), B && (0, g.jsxs)(g.Fragment, {
-                        children: [(0, g.jsx)(dB.f, {}), (0, g.jsxs)("div", {
+                    }), C && (0, g.jsxs)(g.Fragment, {
+                        children: [(0, g.jsx)(dE.f, {}), (0, g.jsxs)("div", {
                             className: "padding-y-large",
                             children: [(0, g.jsxs)("div", {
                                 className: "grid [grid-template-columns:175px_1fr] items-center",
                                 children: [(0, g.jsx)("span", {
                                     className: "text-label-large",
                                     children: e("Label.ExperienceLocations")
-                                }), (0, g.jsxs)(dH.f, {
+                                }), (0, g.jsxs)(dK.f, {
                                     row: !0,
-                                    value: D,
+                                    value: E,
                                     onChange: a => {
                                         let b = a.target.value;
-                                        ("all" === b || "specific" === b) && E(b)
+                                        ("all" === b || "specific" === b) && F(b)
                                     },
                                     className: "flex flex-row no-wrap gap-xsmall [margin-left:12px]",
-                                    children: [(0, g.jsx)(dC.f, {
+                                    children: [(0, g.jsx)(dF.f, {
                                         value: "all",
-                                        disabled: !z,
-                                        control: (0, g.jsx)(dG.f, {
+                                        disabled: !A,
+                                        control: (0, g.jsx)(dJ.f, {
                                             "aria-label": e("Label.AllGames"),
                                             size: "small"
                                         }),
                                         label: e("Label.AllGames"),
                                         className: "margin-right-medium"
-                                    }), (0, g.jsx)(dC.f, {
+                                    }), (0, g.jsx)(dF.f, {
                                         value: "specific",
-                                        control: (0, g.jsx)(dG.f, {
+                                        control: (0, g.jsx)(dJ.f, {
                                             "aria-label": e("Label.SpecificExperiences"),
                                             size: "small"
                                         }),
                                         label: e("Label.SpecificExperiences")
                                     })]
                                 })]
-                            }), "specific" === D && (0, g.jsxs)("div", {
+                            }), "specific" === E && (0, g.jsxs)("div", {
                                 className: "[margin-left:187px] [margin-top:10px]",
-                                children: [(0, g.jsx)(dJ.f, {
+                                children: [(0, g.jsx)(dM.f, {
                                     id: "place-ids",
                                     label: "",
                                     placeholder: e("Placeholder.EnterExperienceIDs"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: F,
-                                    onChange: N,
+                                    value: G,
+                                    onChange: O,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dL.f, {
+                                }), (0, g.jsx)(dO.f, {
                                     variant: "caption",
                                     className: "[opacity:0.6] block [margin-top:4px]",
                                     children: (0, g.jsx)("span", {
-                                        children: "".concat(F ? F.split(",").filter(Boolean).length : 0, "/").concat(5, " ").concat(e("Label.ExperiencesCount"))
+                                        children: "".concat(G ? G.split(",").filter(Boolean).length : 0, "/").concat(5, " ").concat(e("Label.ExperiencesCount"))
                                     })
                                 })]
                             })]
@@ -4415,15 +4422,15 @@
                     })]
                 }), (0, g.jsxs)("div", {
                     className: "flex padding-x-large padding-y-medium gap-small",
-                    children: [(0, g.jsx)(dx.f, {
+                    children: [(0, g.jsx)(dA.f, {
                         variant: "contained",
                         color: "primaryBrand",
-                        onClick: K,
-                        disabled: O,
+                        onClick: L,
+                        disabled: P,
                         size: "large",
                         className: "[flex:1] radius-medium",
                         children: e("Action.Save")
-                    }), (0, g.jsx)(dx.f, {
+                    }), (0, g.jsx)(dA.f, {
                         variant: "contained",
                         color: "secondary",
                         onClick: d,
@@ -4434,20 +4441,20 @@
                 })]
             })
         },
-        dW = Object.values(Y.V),
-        dX = Object.values(dp.W),
-        dY = ["publishSettings"],
-        dZ = a => {
+        dZ = Object.values(Y.V),
+        d$ = Object.values(ds.W),
+        d_ = ["publishSettings"],
+        d0 = a => {
             let {
                 menuState: b
             } = a, {
                 translate: c
             } = (0, o.A)(), {
                 unifiedLogger: d
-            } = (0, dt.X)(), {
+            } = (0, dw.X)(), {
                 ready: e,
                 value: f
-            } = (0, n.f)(au.D), {
+            } = (0, n.f)(aw.D), {
                 isFetched: i
             } = (0, t._)(), [j, k] = (0, h.useState)(!1), [l, m] = (0, h.useState)(0), [p, r] = (0, h.useState)(!1), [s, w] = (0, h.useState)(!1), {
                 sort: x,
@@ -4462,13 +4469,13 @@
                 setIsPublicOnly: H,
                 isOnMarketplace: I,
                 setIsOnMarketplace: J
-            } = (0, as.f)(), [{
+            } = (0, au.f)(), [{
                 filterIndex: K,
                 publishSettings: L
-            }] = (0, ac.f)(["filterIndex", "publishSettings"]), M = (0, h.useContext)(Q).isResolving, [, N] = (0, ac.f)(dY), O = (0, h.useMemo)(() => {
+            }] = (0, ae.f)(["filterIndex", "publishSettings"]), M = (0, h.useContext)(Q).isResolving, [, N] = (0, ae.f)(d_), O = (0, h.useMemo)(() => {
                 let a = v.f.getAssetType(b);
-                return a !== q.f.AllCatalogAsset || Number(K) > 0 ? a : ao.K
-            }, [b, K]), P = aj(v.f.getAssetType(b)), R = P && f, T = (0, du.j)(L), U = !!R && i && !M && !p && ("true" === T || "1" === T);
+                return a !== q.f.AllCatalogAsset || Number(K) > 0 ? a : aq.K
+            }, [b, K]), P = al(v.f.getAssetType(b)), R = P && f, T = (0, dx.j)(L), U = !!R && i && !M && !p && ("true" === T || "1" === T);
             (0, h.useEffect)(() => {
                 e && i && !M && void 0 !== T && (U || N({
                     publishSettings: null
@@ -4486,10 +4493,10 @@
                 {
                     isTaxonomyView: W,
                     isAvatarLooksView: X
-                } = (0, dv.f)(),
+                } = (0, dy.f)(),
                 {
                     selection: Z
-                } = (0, di.f)(W),
+                } = (0, dk.f)(W),
                 $ = X || (null == Z ? void 0 : Z.lookType) !== void 0,
                 {
                     isSortable: _,
@@ -4502,13 +4509,13 @@
             (0, h.useEffect)(() => {
                 P && !aa && B && C(!1)
             }, [P, aa, B, C]);
-            let ad = !_ && !ab && O !== q.f.MyExperiences && O !== q.f.SharedExperiences,
-                ae = (0, h.useCallback)(a => {
-                    if (O === q.f.MyExperiences || O === q.f.SharedExperiences) dW.includes(a) && y(b => ({
+            let ac = !_ && !ab && O !== q.f.MyExperiences && O !== q.f.SharedExperiences,
+                ad = (0, h.useCallback)(a => {
+                    if (O === q.f.MyExperiences || O === q.f.SharedExperiences) dZ.includes(a) && y(b => ({
                         ...b,
                         [q.f.Place]: a
                     }));
-                    else dX.includes(a) && y(b => ({
+                    else d$.includes(a) && y(b => ({
                         ...b,
                         [O]: a
                     }))
@@ -4519,7 +4526,7 @@
                 ag = (0, h.useCallback)(() => {
                     let a = !D;
                     d.logClickEvent({
-                        eventName: bW.f.ImpactedExperiencesFilterClick,
+                        eventName: bY.f.ImpactedExperiencesFilterClick,
                         parameters: {
                             page: "creations",
                             action: a ? "enable" : "disable",
@@ -4531,53 +4538,53 @@
                 ai = (0, h.useMemo)(() => ah ? Object.values(Y.V).map(a => ({
                     value: a,
                     labelKey: u.s[a]
-                })) : Object.values(dp.W).map(a => ({
+                })) : Object.values(ds.W).map(a => ({
                     value: a,
                     labelKey: u.R[a]
                 })), [ah]),
-                ak = (0, h.useMemo)(() => ah ? x[q.f.Place] : (0, dw.f)(O, x), [ah, x, O]);
-            if (ad) return null;
-            let al = O === q.f.MyExperiences || O === q.f.SharedExperiences || ab || O === q.f.MeshPart,
+                aj = (0, h.useMemo)(() => ah ? x[q.f.Place] : (0, dz.f)(O, x), [ah, x, O]);
+            if (ac) return null;
+            let ak = O === q.f.MyExperiences || O === q.f.SharedExperiences || ab || O === q.f.MeshPart,
                 am = O === q.f.MyExperiences || O === q.f.SharedExperiences,
                 an = O === q.f.Decal || O === q.f.MeshPart,
-                ap = !!R,
-                aq = !ap && !!(O === q.f.MyExperiences || am || ab && O);
+                ao = !!R,
+                ap = !ao && !!(O === q.f.MyExperiences || am || ab && O);
             return (0, g.jsxs)("div", {
                 className: "flex flex-row justify-start items-center gap-large [flex-wrap:wrap] padding-left-medium max-large:[flex-grow:1] max-large:justify-between",
-                children: [al && (0, g.jsxs)("div", {
+                children: [ak && (0, g.jsxs)("div", {
                     className: "flex flex-row items-center gap-medium",
-                    children: [aq && (0, g.jsx)("span", {
+                    children: [ap && (0, g.jsx)("span", {
                         className: "text-body-large margin-right-[16px]",
                         children: c("Label.ShowPrefix")
-                    }), O === q.f.MyExperiences && (0, g.jsx)(ds.f, {
+                    }), O === q.f.MyExperiences && (0, g.jsx)(dv.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.Public"),
                         isChecked: G,
                         onCheckedChange: () => H(a => !a)
-                    }), am && (0, g.jsx)(ds.f, {
+                    }), am && (0, g.jsx)(dv.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.Impacted"),
                         isChecked: D,
                         onCheckedChange: ag
-                    }), ab && O && (0, g.jsx)(ds.f, {
+                    }), ab && O && (0, g.jsx)(dv.f, {
                         size: "Large",
                         placement: "Start",
                         label: R ? c("Action.ShowArchived") : c("Label.Archived"),
                         isChecked: aa && B,
                         isDisabled: !aa,
                         onCheckedChange: () => C(a => !a)
-                    }), ap && (0, g.jsxs)(g.Fragment, {
+                    }), ao && (0, g.jsxs)(g.Fragment, {
                         children: [(0, g.jsx)("span", {
                             className: "flex [height:20px] margin-x-[12px]",
-                            children: (0, g.jsx)(dq.f, {
+                            children: (0, g.jsx)(dt.f, {
                                 orientation: "vertical"
                             })
-                        }), (0, g.jsxs)(dr.V, {
+                        }), (0, g.jsxs)(du.V, {
                             open: s,
                             onOpenChange: w,
-                            children: [(0, g.jsx)(dr.J, {
+                            children: [(0, g.jsx)(du.J, {
                                 asChild: !0,
                                 children: (0, g.jsx)(F.f, {
                                     as: "button",
@@ -4587,14 +4594,14 @@
                                     isCircular: !0,
                                     ariaLabel: c("Label.Settings")
                                 })
-                            }), (0, g.jsx)(dr.T, {
+                            }), (0, g.jsx)(du.T, {
                                 side: "bottom",
                                 align: "end",
                                 ariaLabel: c("Label.Settings"),
-                                children: (0, g.jsx)(cZ.k, {
+                                children: (0, g.jsx)(c_.k, {
                                     size: "Medium",
-                                    children: (0, g.jsx)(cZ.T, {
-                                        children: R && (0, g.jsx)(cZ.d, {
+                                    children: (0, g.jsx)(c_.T, {
+                                        children: R && (0, g.jsx)(c_.d, {
                                             value: "publish-settings",
                                             title: c("Action.StudioPublishSettings"),
                                             onSelect: () => {
@@ -4605,7 +4612,7 @@
                                 })
                             })]
                         })]
-                    }), an && (0, g.jsx)(ds.f, {
+                    }), an && (0, g.jsx)(dv.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.OnCreatorStore"),
@@ -4614,14 +4621,14 @@
                     })]
                 }), _ && (0, g.jsxs)("div", {
                     className: "flex flex-row items-center gap-xsmall [flex-wrap:nowrap]",
-                    children: [(0, g.jsx)(cY.x, {
+                    children: [(0, g.jsx)(c$.x, {
                         size: "Medium",
                         ariaLabel: c("Label.SortBy"),
                         placeholder: c("Label.SortBy"),
-                        value: ak,
-                        onValueChange: ae,
-                        children: (0, g.jsx)(cZ.k, {
-                            children: ai.map(a => (0, g.jsx)(cZ.d, {
+                        value: aj,
+                        onValueChange: ad,
+                        children: (0, g.jsx)(c_.k, {
+                            children: ai.map(a => (0, g.jsx)(c_.d, {
                                 value: a.value,
                                 title: c("Label.SortByOption", {
                                     sortOption: c(a.labelKey)
@@ -4636,31 +4643,31 @@
                         ariaLabel: c("Heading.SortOrder"),
                         onClick: af
                     })]
-                }), (0, g.jsx)(dV, {
+                }), (0, g.jsx)(dY, {
                     open: j || U,
                     onClose: V
                 }, l)]
             })
         },
-        d$ = a => {
+        d1 = a => {
             let {
                 menuState: b,
                 onMenuStateChange: c,
                 group: d
             } = a, e = [q.f.UpcomingEvent, q.f.PastEvent, q.f.DraftEvent], f = !!b.submenuItem && e.includes(b.submenuItem.type);
             return (0, g.jsxs)(g.Fragment, {
-                children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(aw, {}), (0, g.jsxs)("div", {
+                children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(ay, {}), (0, g.jsxs)("div", {
                     className: "flex justify-between padding-top-small",
-                    children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(dh, {}), !f && (0, g.jsx)("div", {
+                    children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(dj, {}), !f && (0, g.jsx)("div", {
                         className: "flex width-full padding-bottom-large [align-content:flex-start] [row-gap:12px] justify-between flex-row items-center wrap",
                         children: b.menuItem.type === q.f.Moments ? (0, g.jsxs)(g.Fragment, {
-                            children: [(0, g.jsx)(dd, {}), (0, g.jsx)(da, {})]
+                            children: [(0, g.jsx)(df, {}), (0, g.jsx)(dc, {})]
                         }) : (0, g.jsxs)(g.Fragment, {
-                            children: [b.submenuItem && (0, g.jsx)(dn, {
+                            children: [b.submenuItem && (0, g.jsx)(dr, {
                                 menuState: b,
                                 onMenuStateChange: c,
                                 group: d
-                            }), (0, g.jsx)(dZ, {
+                            }), (0, g.jsx)(d0, {
                                 menuState: b
                             })]
                         })
@@ -4668,21 +4675,21 @@
                 })]
             })
         };
-    var d_ = a.i(396875),
-        d0 = a.i(83560),
-        d1 = a.i(576069),
-        d2 = a.i(134817);
-    let d3 = [],
-        d4 = new Date(0).toISOString(),
-        d5 = a => a.startsWith("Label.AbuseType."),
-        d6 = a => {
+    var d2 = a.i(396875),
+        d3 = a.i(83560),
+        d4 = a.i(576069),
+        d5 = a.i(134817);
+    let d6 = [],
+        d7 = new Date(0).toISOString(),
+        d8 = a => a.startsWith("Label.AbuseType."),
+        d9 = a => {
             var b, c;
             return {
                 momentId: a.uid,
                 description: null != (b = a.description) ? b : "",
                 experienceName: "",
-                modifiedAt: null != (c = a.uploadedAt) ? c : d4,
-                status: aH,
+                modifiedAt: null != (c = a.uploadedAt) ? c : d7,
+                status: aJ,
                 moderation: {
                     violationUid: a.uid,
                     abuseTypeLabelKeys: a.abuseTypeLabelKeys,
@@ -4695,7 +4702,7 @@
                 }
             }
         },
-        d7 = {
+        ea = {
             VIOLATION_STATE_INITIATED: "VIOLATION_STATE_INITIATED",
             VIOLATION_STATE_APPEAL_ACTIVE: "VIOLATION_STATE_APPEAL_ACTIVE",
             VIOLATION_STATE_APPEAL_ACCEPTED: "VIOLATION_STATE_APPEAL_ACCEPTED",
@@ -4705,12 +4712,12 @@
             VIOLATION_STATE_INACTIVE: "VIOLATION_STATE_INITIATED"
         };
 
-    function d8(a) {
+    function eb(a) {
         return null != a.universeId ? a.universeId : "experienceId" in a && "number" == typeof a.experienceId ? a.experienceId : void 0
     }
-    var d9 = a.i(423357),
-        ea = a.i(613632);
-    let eb = (a, b) => {
+    var ec = a.i(423357),
+        ed = a.i(613632);
+    let ee = (a, b) => {
             let {
                 user: c
             } = (0, R.f)(), {
@@ -4729,23 +4736,23 @@
                         draftId: a,
                         userId: g
                     };
-                    b3(bY.LoadLocalVideoMedia, c);
+                    b5(b$.LoadLocalVideoMedia, c);
                     try {
                         let d = await (async (a, b) => {
-                            let c = aN(a, b),
-                                d = aM.get(c);
+                            let c = aP(a, b),
+                                d = aO.get(c);
                             if (d) return d;
-                            let e = await aO(a, "readonly", a => a.get(b));
-                            if (!aP(e)) return null;
+                            let e = await aQ(a, "readonly", a => a.get(b));
+                            if (!aR(e)) return null;
                             let f = {
                                 thumbnailUrl: URL.createObjectURL(e.thumbnailBlob),
                                 videoUrl: URL.createObjectURL(e.videoBlob)
                             };
-                            return aM.set(c, f), f
+                            return aO.set(c, f), f
                         })(g, a);
-                        b || (k(d), null != d && b4(bY.LoadLocalVideoMedia, c))
+                        b || (k(d), null != d && b6(b$.LoadLocalVideoMedia, c))
                     } catch (c) {
-                        b0(bY.LoadLocalVideoMedia, c, {
+                        b2(b$.LoadLocalVideoMedia, c, {
                             draftId: a
                         }), b || k(null)
                     }
@@ -4754,8 +4761,8 @@
                 }
             }, [a, d, i, g]), i) ? i : d ? j : null
         },
-        ec = "block width-full height-full max-w-full max-h-full object-contain",
-        ed = a => {
+        ef = "block width-full height-full max-w-full max-h-full object-contain",
+        eg = a => {
             let {
                 children: b
             } = a;
@@ -4765,15 +4772,15 @@
                 children: b
             })
         },
-        ee = a => {
+        eh = a => {
             let {
                 thumbnailUrl: b,
                 videoUrl: c
             } = a;
-            return c ? (0, g.jsx)(ed, {
+            return c ? (0, g.jsx)(eg, {
                 children: (0, g.jsx)("video", {
                     "aria-label": "Moment video preview",
-                    className: "radius-medium ".concat(ec),
+                    className: "radius-medium ".concat(ef),
                     controls: !0,
                     playsInline: !0,
                     poster: b,
@@ -4782,15 +4789,15 @@
                         kind: "captions"
                     })
                 })
-            }) : b ? (0, g.jsx)(ed, {
+            }) : b ? (0, g.jsx)(eg, {
                 children: (0, g.jsx)("img", {
                     alt: "Moment thumbnail preview",
-                    className: "radius-medium ".concat(ec),
+                    className: "radius-medium ".concat(ef),
                     src: b
                 })
-            }) : (0, g.jsx)(ed, {})
+            }) : (0, g.jsx)(eg, {})
         },
-        ef = (0, o.K)(a => {
+        ei = (0, o.K)(a => {
             var b, c, d;
             let {
                 moment: e,
@@ -4806,24 +4813,24 @@
                 translate: q
             } = (0, o.A)(), {
                 locale: r
-            } = (0, o.z)(), s = cD(), t = b8(r), [u, v] = (0, h.useState)(() => {
+            } = (0, o.z)(), s = cF(), t = ca(r), [u, v] = (0, h.useState)(() => {
                 var a, b, c, d;
                 let f;
                 return e && ((f = {
-                    id: null != (d = d8(c = e)) ? d : 0,
+                    id: null != (d = eb(c = e)) ? d : 0,
                     name: c.experienceName
                 }).id > 0 || (null != (a = null == (b = f.name) ? void 0 : b.length) ? a : 0) > 0) ? f : void 0
             }), [w, x] = (0, h.useState)(() => {
                 var a;
                 return null != (a = null == e ? void 0 : e.description) ? a : ""
-            }), [y, z] = (0, h.useState)(), A = null != (b = null != y ? y : null == e ? void 0 : e.locale) ? b : t, B = (null == e ? void 0 : e.status) === aG && !0 === e.hasLocalVideo, C = eb((null == e ? void 0 : e.status) === aG ? e.draftId : null, {
+            }), [y, z] = (0, h.useState)(), A = null != (b = null != y ? y : null == e ? void 0 : e.locale) ? b : t, B = (null == e ? void 0 : e.status) === aI && !0 === e.hasLocalVideo, C = ee((null == e ? void 0 : e.status) === aI ? e.draftId : null, {
                 enabled: f && B,
                 thumbnailUrl: null == e ? void 0 : e.thumbnailUrl,
                 videoUrl: null == e ? void 0 : e.videoUrl
             }), D = (0, h.useCallback)(() => {
                 e && !p && null == m && (null == k || k(e))
             }, [p, e, k, m]), E = (0, h.useCallback)(() => {
-                e && n !== cE(e) && (null == l || l(e))
+                e && n !== cG(e) && (null == l || l(e))
             }, [n, e, l]), F = (0, h.useCallback)(a => {
                 e && a.id && a.name && (v(a), null == j || j(e, {
                     experienceId: a.id,
@@ -4846,34 +4853,34 @@
                 a || I(), i(a)
             }, [I, i]);
             if (!e) return null;
-            let L = cE(e),
+            let L = cG(e),
                 M = null != m && m === L,
                 N = null != m,
                 O = null != n && n === L,
-                P = e.status === aE,
-                Q = e.status === aG,
+                P = e.status === aG,
+                Q = e.status === aI,
                 R = Q && !M,
                 S = !P && null != k && (Q && B || M),
                 T = null != l,
                 U = w.length >= 140;
-            return (0, g.jsx)(d9.q, {
+            return (0, g.jsx)(ec.q, {
                 open: f,
                 onOpenChange: K,
-                children: (0, g.jsxs)(d9.U, {
+                children: (0, g.jsxs)(ec.U, {
                     closeLabel: q("Action.Close"),
                     largeScreenVariant: "side",
-                    children: [(0, g.jsx)(d9.L, {
+                    children: [(0, g.jsx)(ec.L, {
                         children: q("Heading.EditMoment")
-                    }), (0, g.jsxs)(d9.O, {
+                    }), (0, g.jsxs)(ec.O, {
                         className: "flex flex-col gap-y-medium padding-top-small padding-bottom-large",
-                        children: [(0, g.jsx)(ee, {
+                        children: [(0, g.jsx)(eh, {
                             thumbnailUrl: null != (c = null == C ? void 0 : C.thumbnailUrl) ? c : e.thumbnailUrl,
                             videoUrl: null != (d = null == C ? void 0 : C.videoUrl) ? d : e.videoUrl
                         }), R ? (0, g.jsx)(g.Fragment, {
-                            children: u ? (0, g.jsx)(cL, {
+                            children: u ? (0, g.jsx)(cN, {
                                 experience: u,
                                 onChangeExperience: () => v(void 0)
-                            }) : (0, g.jsx)(cX, {
+                            }) : (0, g.jsx)(cZ, {
                                 onExperienceResolved: F
                             })
                         }) : u ? (0, g.jsxs)("div", {
@@ -4881,13 +4888,13 @@
                             children: [(0, g.jsx)("span", {
                                 className: "text-body-small content-muted",
                                 children: q("CreateMomentModal.ExperienceInput.Label")
-                            }), (0, g.jsx)(cL, {
+                            }), (0, g.jsx)(cN, {
                                 experience: u,
                                 hideTitle: !0
                             })]
                         }) : null, s ? (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
-                            children: R ? (0, g.jsx)(c$, {
+                            children: R ? (0, g.jsx)(c0, {
                                 value: A,
                                 onChange: H,
                                 isDisabled: M
@@ -4897,13 +4904,13 @@
                                     children: q("CreateMomentModal.LanguageInput.Label")
                                 }), (0, g.jsx)("span", {
                                     "data-testid": "edit-moment-content-language-readonly",
-                                    children: b9(e.locale)
+                                    children: cb(e.locale)
                                 })]
                             })
                         }) : null, (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
                             children: R ? (0, g.jsxs)(g.Fragment, {
-                                children: [(0, g.jsx)(ea.f, {
+                                children: [(0, g.jsx)(ed.f, {
                                     id: "edit-moment-description-".concat(L),
                                     label: q("MomentsTable.Header.Description"),
                                     rows: 3,
@@ -4929,11 +4936,11 @@
                                 })]
                             })
                         })]
-                    }), (0, g.jsx)(d9.$, {
+                    }), (0, g.jsx)(ec.$, {
                         className: "width-full",
                         children: (0, g.jsxs)("div", {
                             className: "flex gap-small width-full",
-                            children: [S ? (0, g.jsx)(ax.f, {
+                            children: [S ? (0, g.jsx)(az.f, {
                                 variant: "Emphasis",
                                 size: "Medium",
                                 type: "button",
@@ -4942,7 +4949,7 @@
                                 isLoading: M,
                                 onClick: D,
                                 children: q("Action.Publish")
-                            }) : null, T ? (0, g.jsx)(ax.f, {
+                            }) : null, T ? (0, g.jsx)(az.f, {
                                 variant: "Standard",
                                 size: "Medium",
                                 type: "button",
@@ -4959,23 +4966,23 @@
                     })]
                 })
             })
-        }, [ad.f.Creations, ad.f.Controls]);
-    var eg = a.i(953271),
-        eh = a.i(493924);
-    let ei = a => {
+        }, [af.f.Creations, af.f.Controls]);
+    var ej = a.i(953271),
+        ek = a.i(493924);
+    let el = a => {
         let {
             onCreateClick: b
         } = a, {
             translate: c
         } = (0, o.A)();
-        return (0, g.jsx)(eh.U, {
+        return (0, g.jsx)(ek.U, {
             title: c("Heading.ReachPlayersDirectlyInMoments"),
             size: "large",
             illustration: "videos",
             description: (0, g.jsxs)(g.Fragment, {
-                children: [c("Description.UploadExternalVideosToMoments"), " ", (0, g.jsx)(eg.f, {
+                children: [c("Description.UploadExternalVideosToMoments"), " ", (0, g.jsx)(ej.f, {
                     "aria-label": c("Label.LearnMore"),
-                    href: df.T,
+                    href: dh.T,
                     target: "_blank",
                     rel: "noopener noreferrer",
                     variant: "Inline",
@@ -4984,7 +4991,7 @@
                     children: c("Label.LearnMore")
                 })]
             }),
-            children: (0, g.jsx)(ax.f, {
+            children: (0, g.jsx)(az.f, {
                 variant: "Emphasis",
                 size: "Large",
                 type: "button",
@@ -4993,25 +5000,25 @@
             })
         })
     };
-    var ej = a.i(260022),
-        ek = a.i(829238),
-        el = a.i(590404),
-        em = a.i(125677),
-        en = a.i(20227),
-        eo = a.i(494601);
-    let ep = {
-            [aE]: "bg-system-success",
-            [aF]: "bg-system-warning",
-            [aG]: "bg-surface-300"
+    var em = a.i(260022),
+        en = a.i(829238),
+        eo = a.i(590404),
+        ep = a.i(125677),
+        eq = a.i(20227),
+        er = a.i(494601);
+    let es = {
+            [aG]: "bg-system-success",
+            [aH]: "bg-system-warning",
+            [aI]: "bg-surface-300"
         },
-        eq = {
+        et = {
             VIOLATION_STATE_INITIATED: "bg-system-alert",
             VIOLATION_STATE_APPEAL_ACTIVE: "bg-system-warning",
             VIOLATION_STATE_APPEAL_ACCEPTED: "bg-system-success",
             VIOLATION_STATE_APPEAL_DENIED: "bg-system-alert"
         },
-        er = "text/plain",
-        es = a => {
+        eu = "text/plain",
+        ev = a => {
             let {
                 moment: b
             } = a, c = (() => {
@@ -5029,21 +5036,21 @@
                 let {
                     mutateAsync: a,
                     isPending: b
-                } = (0, a5.f)({
-                    mutationFn: a => cB.createStaticLink(a)
+                } = (0, a7.f)({
+                    mutationFn: a => cD.createStaticLink(a)
                 });
                 return {
                     createMomentShareLink: (0, h.useCallback)(b => a(b), [a]),
                     isCreatingMomentShareLink: b
                 }
             }(), i = (0, h.useRef)(!1), j = d("Action.CopyMomentLink"), k = d("Message.MomentLinkCopied"), l = d("Message.MomentLinkCopyFailed"), m = (0, h.useCallback)(async () => {
-                if (i.current || b.status !== aE || !b.feedItemId) return;
+                if (i.current || b.status !== aG || !b.feedItemId) return;
                 i.current = !0;
                 let a = {
                     momentId: b.momentId,
                     feedItemId: b.feedItemId
                 };
-                b3(bY.CopyShareLink, a);
+                b5(b$.CopyShareLink, a);
                 try {
                     if (!("clipboard" in navigator)) throw Error("Clipboard API is unavailable");
                     let c = e({
@@ -5053,26 +5060,26 @@
                     await Promise.all([c, (async a => {
                         if ("u" < typeof ClipboardItem || "function" != typeof navigator.clipboard.write) return a.then(a => navigator.clipboard.writeText(a));
                         let b = a.then(a => new Blob([a], {
-                            type: er
+                            type: eu
                         }));
                         return b.catch(() => {}), navigator.clipboard.write([new ClipboardItem({
-                            [er]: b
+                            [eu]: b
                         })])
-                    })(c)]), b4(bY.CopyShareLink, a), (0, d0.c)({
+                    })(c)]), b6(b$.CopyShareLink, a), (0, d3.c)({
                         title: k
                     })
                 } catch (b) {
-                    b0(bY.CopyShareLink, b, a), (0, d0.c)({
+                    b2(b$.CopyShareLink, b, a), (0, d3.c)({
                         title: l
                     })
                 } finally {
                     i.current = !1
                 }
             }, [e, k, l, b]);
-            return c && b.status === aE && b.feedItemId ? (0, g.jsx)(el.W, {
+            return c && b.status === aG && b.feedItemId ? (0, g.jsx)(eo.W, {
                 position: "top-center",
                 title: j,
-                children: (0, g.jsx)(el.y, {
+                children: (0, g.jsx)(eo.y, {
                     asChild: !0,
                     children: (0, g.jsx)(F.f, {
                         ariaLabel: j,
@@ -5086,7 +5093,7 @@
                 })
             }) : null
         },
-        et = a => {
+        ew = a => {
             let {
                 label: b,
                 dotClassName: c
@@ -5102,10 +5109,10 @@
                 })]
             })
         };
-    var eu = a.i(458451),
-        ev = a.i(532362),
-        ew = a.i(363717);
-    let ex = (0, o.K)(a => {
+    var ex = a.i(458451),
+        ey = a.i(532362),
+        ez = a.i(363717);
+    let eA = (0, o.K)(a => {
             let b, {
                     moment: c
                 } = a,
@@ -5114,10 +5121,10 @@
                 } = (0, o.A)(),
                 {
                     user: e
-                } = (0, eu.s)(),
-                f = c.status === aG,
+                } = (0, ex.s)(),
+                f = c.status === aI,
                 i = f && !0 === c.hasLocalVideo,
-                j = eb(f ? c.draftId : null, {
+                j = ee(f ? c.draftId : null, {
                     enabled: i,
                     thumbnailUrl: c.thumbnailUrl,
                     videoUrl: c.videoUrl
@@ -5144,13 +5151,13 @@
             }) : null != k ? (0, g.jsx)("div", {
                 className: "radius-small clip size-[48px]",
                 "data-testid": "moment-video-thumbnail-image",
-                children: (0, g.jsx)(ev.x, {
+                children: (0, g.jsx)(ey.x, {
                     alt: "",
                     containerClass: "block",
                     imgClassName: "[object-fit:cover]",
-                    returnPolicy: ev.X.PlaceHolder,
+                    returnPolicy: ey.X.PlaceHolder,
                     targetId: k,
-                    type: ev.V.assetThumbnail
+                    type: ey.V.assetThumbnail
                 })
             }) : (0, g.jsx)("div", {
                 "aria-hidden": !0,
@@ -5168,8 +5175,8 @@
             }) : null != k && (s = (0, g.jsx)("div", {
                 "aria-label": n,
                 className: "radius-medium clip max-width-[500px] max-height-[500px] bg-surface-200",
-                children: (0, g.jsx)(ew.g, {
-                    cmcdInstanceType: ew.Q.CreatorDashboard,
+                children: (0, g.jsx)(ez.g, {
+                    cmcdInstanceType: ez.Q.CreatorDashboard,
                     cmcdUserId: null == e ? void 0 : e.id,
                     videoAssetId: String(k),
                     environment: "production",
@@ -5179,10 +5186,10 @@
                     loop: !0,
                     muted: !0
                 })
-            })), p) ? (0, g.jsxs)(dr.V, {
+            })), p) ? (0, g.jsxs)(du.V, {
                 open: l,
                 onOpenChange: m,
-                children: [(0, g.jsx)(dr.r, {
+                children: [(0, g.jsx)(du.r, {
                     asChild: !0,
                     children: (0, g.jsx)("button", {
                         "aria-label": n,
@@ -5194,7 +5201,7 @@
                         onBlur: r,
                         children: b
                     })
-                }), (0, g.jsx)(dr.T, {
+                }), (0, g.jsx)(du.T, {
                     align: "start",
                     ariaLabel: n,
                     className: "outline-none",
@@ -5202,39 +5209,39 @@
                     children: s
                 })]
             }) : b
-        }, [ad.f.Creations]),
-        ey = [10, 25, 50],
-        ez = {
-            [aE]: "MomentsTable.Pills.Active",
-            [aF]: "MomentsTable.Pills.Pending",
-            [aG]: "MomentsTable.Pills.Draft"
+        }, [af.f.Creations]),
+        eB = [10, 25, 50],
+        eC = {
+            [aG]: "MomentsTable.Pills.Active",
+            [aH]: "MomentsTable.Pills.Pending",
+            [aI]: "MomentsTable.Pills.Draft"
         },
-        eA = {
+        eD = {
             VIOLATION_STATE_INITIATED: "MomentsTable.Status.Removed",
             VIOLATION_STATE_APPEAL_ACTIVE: "MomentsTable.Status.AppealReceived",
             VIOLATION_STATE_APPEAL_ACCEPTED: "MomentsTable.Status.AppealAccepted",
             VIOLATION_STATE_APPEAL_DENIED: "MomentsTable.Status.AppealDenied"
         },
-        eB = {
-            [aE]: "MomentsTable.NoActiveMoments",
-            [aG]: "MomentsTable.NoDraftMoments",
-            [aH]: "MomentsTable.NoRemovedMoments"
+        eE = {
+            [aG]: "MomentsTable.NoActiveMoments",
+            [aI]: "MomentsTable.NoDraftMoments",
+            [aJ]: "MomentsTable.NoRemovedMoments"
         },
-        eC = a => {
+        eF = a => {
             let {
                 moment: b,
                 disabled: c,
                 onBlur: d
             } = a, {
                 translate: e
-            } = (0, o.A)(), f = cE(b), [i, j] = (0, h.useState)(b.description), k = i.length >= 140, l = (0, h.useCallback)(a => {
+            } = (0, o.A)(), f = cG(b), [i, j] = (0, h.useState)(b.description), k = i.length >= 140, l = (0, h.useCallback)(a => {
                 j(a.target.value)
             }, []), m = (0, h.useCallback)(a => {
                 d(b, a)
             }, [b, d]);
             return (0, g.jsxs)("div", {
                 className: "flex width-full flex-col gap-y-xsmall",
-                children: [(0, g.jsx)(cM.f, {
+                children: [(0, g.jsx)(cO.f, {
                     id: "moment-description-".concat(f),
                     "aria-label": e("MomentsTable.Header.Description"),
                     value: i,
@@ -5252,7 +5259,7 @@
                 })]
             })
         },
-        eD = a => {
+        eG = a => {
             let b, c, {
                     moment: d,
                     editLabel: e,
@@ -5274,63 +5281,63 @@
                 {
                     locale: u
                 } = (0, o.z)(),
-                v = cE(d),
-                w = d.status === aG,
-                x = d.status === aH ? d.moderation : void 0,
+                v = cG(d),
+                w = d.status === aI,
+                x = d.status === aJ ? d.moderation : void 0,
                 y = (0, h.useCallback)(() => {
                     p(d)
                 }, [d, p]),
                 z = (0, h.useCallback)(() => {
-                    d.status === aG && (null == r || r(d.draftId))
+                    d.status === aI && (null == r || r(d.draftId))
                 }, [d, r]),
                 A = (0, h.useMemo)(() => {
                     var a;
                     if (!l) return null;
-                    let b = (null != (a = null == x ? void 0 : x.abuseTypeLabelKeys) ? a : []).filter(d5);
-                    return (b.length > 0 ? b : ["Label.AbuseType.Other"]).map(a => t(ad.f.NotApproved, a)).join(", ")
+                    let b = (null != (a = null == x ? void 0 : x.abuseTypeLabelKeys) ? a : []).filter(d8);
+                    return (b.length > 0 ? b : ["Label.AbuseType.Other"]).map(a => t(af.f.NotApproved, a)).join(", ")
                 }, [x, l, t]),
                 B = null != x ? (b = x.violationUid, n ? "".concat(n, "#/v/").concat(encodeURIComponent(b)) : null) : null,
-                C = null != (c = null == x ? void 0 : x.state) ? d7[c] : "VIOLATION_STATE_INITIATED",
-                D = d.status === aH ? eA[C] : ez[d.status],
-                E = d.status === aH ? eq[C] : ep[d.status],
-                G = (0, g.jsx)(ek.d, {
-                    children: (0, g.jsx)(et, {
+                C = null != (c = null == x ? void 0 : x.state) ? ea[c] : "VIOLATION_STATE_INITIATED",
+                D = d.status === aJ ? eD[C] : eC[d.status],
+                E = d.status === aJ ? et[C] : es[d.status],
+                G = (0, g.jsx)(en.d, {
+                    children: (0, g.jsx)(ew, {
                         label: s(D),
                         dotClassName: E
                     })
                 });
-            return (0, g.jsxs)(ek.N, {
+            return (0, g.jsxs)(en.N, {
                 isHoverable: !0,
                 "data-testid": "moment-row-".concat(v),
-                children: [(0, g.jsx)(ek.d, {
-                    children: (0, g.jsx)(ex, {
+                children: [(0, g.jsx)(en.d, {
+                    children: (0, g.jsx)(eA, {
                         moment: d
                     })
                 }), j ? (0, g.jsxs)(g.Fragment, {
-                    children: [(0, g.jsx)(ek.d, {
+                    children: [(0, g.jsx)(en.d, {
                         children: d.experienceName
-                    }), (0, g.jsx)(ek.d, {
-                        children: d.status === aE ? (0, g.jsx)("span", {
+                    }), (0, g.jsx)(en.d, {
+                        children: d.status === aG ? (0, g.jsx)("span", {
                             "data-testid": "moment-description-".concat(v),
                             children: d.description || "-"
-                        }) : (0, g.jsx)(eC, {
+                        }) : (0, g.jsx)(eF, {
                             moment: d,
                             disabled: null != f && f === v,
                             onBlur: q
                         }, "moment-description-".concat(v, "-").concat(d.modifiedAt))
                     })]
-                }) : null, k ? (0, g.jsx)(ek.d, {
+                }) : null, k ? (0, g.jsx)(en.d, {
                     children: (0, g.jsx)("span", {
                         "data-testid": "moment-content-language-".concat(v),
-                        children: b9(d.locale)
+                        children: cb(d.locale)
                     })
                 }) : null, l ? (0, g.jsxs)(g.Fragment, {
-                    children: [(0, g.jsx)(ek.d, {
+                    children: [(0, g.jsx)(en.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-description-".concat(v),
                             children: d.description || "-"
                         })
-                    }), (0, g.jsx)(ek.d, {
+                    }), (0, g.jsx)(en.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-upload-time-".concat(v),
                             children: (null == x ? void 0 : x.uploadedAt) != null && ((a, b) => {
@@ -5355,17 +5362,17 @@
                                 return "".concat(g("weekday"), ", ").concat(g("month"), " ").concat(g("day"), ", ").concat(g("hour"), ":").concat(g("minute")).concat(h)
                             })(x.uploadedAt, null != u ? u : o.v.English) || "-"
                         })
-                    }), (0, g.jsx)(ek.d, {
+                    }), (0, g.jsx)(en.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-moderation-reason-".concat(v),
                             children: A
                         })
-                    }), G, (0, g.jsx)(ek.d, {
+                    }), G, (0, g.jsx)(en.d, {
                         align: "end",
-                        children: null != B ? (0, g.jsx)(el.W, {
+                        children: null != B ? (0, g.jsx)(eo.W, {
                             position: "top-center",
                             title: m,
-                            children: (0, g.jsx)(el.y, {
+                            children: (0, g.jsx)(eo.y, {
                                 asChild: !0,
                                 children: (0, g.jsx)(F.f, {
                                     as: "a",
@@ -5382,16 +5389,16 @@
                         }) : null
                     })]
                 }) : (0, g.jsxs)(g.Fragment, {
-                    children: [G, (0, g.jsx)(ek.d, {
+                    children: [G, (0, g.jsx)(en.d, {
                         align: "end",
                         children: (0, g.jsxs)("div", {
                             className: "inline-flex items-center gap-xsmall",
-                            children: [(0, g.jsx)(es, {
+                            children: [(0, g.jsx)(ev, {
                                 moment: d
-                            }), (0, g.jsx)(el.W, {
+                            }), (0, g.jsx)(eo.W, {
                                 position: "top-center",
                                 title: e,
-                                children: (0, g.jsx)(el.y, {
+                                children: (0, g.jsx)(eo.y, {
                                     asChild: !0,
                                     children: (0, g.jsx)(F.f, {
                                         ariaLabel: e,
@@ -5402,7 +5409,7 @@
                                         onClick: y
                                     })
                                 })
-                            }), w && !0 === d.hasLocalVideo && r ? (0, g.jsx)(ax.f, {
+                            }), w && !0 === d.hasLocalVideo && r ? (0, g.jsx)(az.f, {
                                 size: "Small",
                                 type: "button",
                                 variant: "Standard",
@@ -5415,7 +5422,7 @@
                 })]
             })
         },
-        eE = (0, o.K)(a => {
+        eH = (0, o.K)(a => {
             let {
                 moments: b,
                 onEditMoment: c,
@@ -5435,20 +5442,20 @@
                     gridContainer: q,
                     createButtonContainer: r
                 }
-            } = (0, eo.f)(), {
+            } = (0, er.f)(), {
                 statusTab: s
-            } = cI(), t = cD(), u = s === aE, v = s === aH, w = !v, x = t && !v, y = (0, h.useMemo)(() => s === aG ? b.filter(a => a.status === aG || a.status === aF) : b.filter(a => a.status === s), [b, s]), {
+            } = cK(), t = cF(), u = s === aG, v = s === aJ, w = !v, x = t && !v, y = (0, h.useMemo)(() => s === aI ? b.filter(a => a.status === aI || a.status === aH) : b.filter(a => a.status === s), [b, s]), {
                 page: z,
                 rowsPerPage: A,
                 onPageChange: B,
                 onRowsPerPageChange: C
-            } = (0, en.f)({
+            } = (0, eq.f)({
                 count: y.length,
                 initialRowsPerPage: 10,
                 resetKey: s
             }), {
                 currentPage: D
-            } = (0, em.f)(y, {
+            } = (0, ep.f)(y, {
                 page: z,
                 rowsPerPage: A,
                 hasNextPage: !!u && k,
@@ -5461,7 +5468,7 @@
                 })
             }, [d]), F = (0, h.useCallback)(a => {
                 B(void 0, a)
-            }, [B]), G = n("Action.Edit"), I = p(ad.f.OAuth, "Label.OAuthMoreDetails"), J = (0, ej.h)("reportAppealsUrl", "production", "global"), K = (0, g.jsx)(ek.U, {
+            }, [B]), G = n("Action.Edit"), I = p(af.f.OAuth, "Label.OAuthMoreDetails"), J = (0, em.h)("reportAppealsUrl", "production", "global"), K = (0, g.jsx)(en.U, {
                 children: n("MomentsTable.Header.Status")
             }), L = 3 + 2 * !!w + +!!x + 3 * !!v;
             return (0, g.jsx)("div", {
@@ -5470,56 +5477,56 @@
                     className: (0, H.q)(r, "flex flex-col gap-xlarge width-full self-stretch"),
                     children: (0, g.jsxs)("div", {
                         className: "flex flex-col gap-y-medium width-full",
-                        children: [(0, g.jsxs)(ek.s, {
+                        children: [(0, g.jsxs)(en.s, {
                             className: "width-full",
                             variant: "Framed",
-                            children: [(0, g.jsx)(ek.E, {
-                                children: (0, g.jsxs)(ek.N, {
-                                    children: [(0, g.jsx)(ek.U, {
+                            children: [(0, g.jsx)(en.E, {
+                                children: (0, g.jsxs)(en.N, {
+                                    children: [(0, g.jsx)(en.U, {
                                         children: n("MomentsTable.Header.Moments")
                                     }), w ? (0, g.jsxs)(g.Fragment, {
-                                        children: [(0, g.jsx)(ek.U, {
+                                        children: [(0, g.jsx)(en.U, {
                                             children: n("MomentsTable.Header.ExperienceName")
-                                        }), (0, g.jsx)(ek.U, {
+                                        }), (0, g.jsx)(en.U, {
                                             children: n("MomentsTable.Header.Description")
                                         })]
-                                    }) : null, x ? (0, g.jsx)(ek.U, {
+                                    }) : null, x ? (0, g.jsx)(en.U, {
                                         children: n("CreateMomentModal.LanguageInput.Label")
                                     }) : null, v ? (0, g.jsxs)(g.Fragment, {
-                                        children: [(0, g.jsx)(ek.U, {
+                                        children: [(0, g.jsx)(en.U, {
                                             children: n("MomentsTable.Header.Description")
-                                        }), (0, g.jsx)(ek.U, {
-                                            children: p(ad.f.AppealsPortal, "Label.UploadTime")
-                                        }), (0, g.jsx)(ek.U, {
+                                        }), (0, g.jsx)(en.U, {
+                                            children: p(af.f.AppealsPortal, "Label.UploadTime")
+                                        }), (0, g.jsx)(en.U, {
                                             children: n("TableHeader.Reason")
-                                        }), K, (0, g.jsx)(ek.U, {
+                                        }), K, (0, g.jsx)(en.U, {
                                             align: "end",
                                             children: " "
                                         })]
                                     }) : (0, g.jsxs)(g.Fragment, {
-                                        children: [K, (0, g.jsx)(ek.U, {
+                                        children: [K, (0, g.jsx)(en.U, {
                                             align: "end",
                                             children: " "
                                         })]
                                     })]
                                 })
-                            }), (0, g.jsx)(ek.z, {
-                                children: 0 === y.length ? (0, g.jsx)(ek.N, {
-                                    children: (0, g.jsx)(ek.d, {
+                            }), (0, g.jsx)(en.z, {
+                                children: 0 === y.length ? (0, g.jsx)(en.N, {
+                                    children: (0, g.jsx)(en.d, {
                                         colSpan: L,
                                         align: "center",
                                         className: "padding-y-xxlarge",
-                                        children: j && s !== aH ? (0, g.jsx)($.f, {
+                                        children: j && s !== aJ ? (0, g.jsx)($.f, {
                                             ariaLabel: n("Label.Loading"),
                                             size: "Medium",
                                             variant: "Indeterminate"
                                         }) : (0, g.jsx)("span", {
                                             className: "text-body-medium content-muted block padding-y-xxlarge",
                                             "data-testid": "moments-table-empty-filter-message",
-                                            children: n(eB[s])
+                                            children: n(eE[s])
                                         })
                                     })
-                                }) : D.map(a => (0, g.jsx)(eD, {
+                                }) : D.map(a => (0, g.jsx)(eG, {
                                     moment: a,
                                     editLabel: G,
                                     publishingDraftId: f,
@@ -5532,28 +5539,28 @@
                                     onEditMoment: c,
                                     onDescriptionBlur: E,
                                     onPublishMoment: e
-                                }, cE(a)))
+                                }, cG(a)))
                             })]
-                        }), y.length > 0 ? (0, g.jsx)(ek.c, {
+                        }), y.length > 0 ? (0, g.jsx)(en.c, {
                             paginationAriaLabel: "Pagination",
                             page: z,
                             rowsPerPage: A,
                             totalRows: y.length,
-                            rowsPerPageOptions: ey,
+                            rowsPerPageOptions: eB,
                             onPageChange: F,
                             onRowsPerPageChange: C
                         }) : null]
                     })
                 })
             })
-        }, [ad.f.Creations, ad.f.Controls, ad.f.NotApproved, ad.f.AppealsPortal, ad.f.OAuth]),
-        eF = (0, o.K)(a => {
+        }, [af.f.Creations, af.f.Controls, af.f.NotApproved, af.f.AppealsPortal, af.f.OAuth]),
+        eI = (0, o.K)(a => {
             let {
                 onRetry: b
             } = a, {
                 translate: c
             } = (0, o.A)();
-            return (0, g.jsx)(ay.f, {
+            return (0, g.jsx)(aA.f, {
                 className: "width-full",
                 variant: "Feedback",
                 severity: "Error",
@@ -5572,22 +5579,22 @@
                     })]
                 })
             })
-        }, [ad.f.Error]);
-    var eG = a.i(917852);
-    let eH = () => {
-            window.open(eG.Y, "_blank", "noopener,noreferrer")
+        }, [af.f.Error]);
+    var eJ = a.i(917852);
+    let eK = () => {
+            window.open(eJ.Y, "_blank", "noopener,noreferrer")
         },
-        eI = (0, o.K)(() => {
+        eL = (0, o.K)(() => {
             let {
                 translate: a
             } = (0, o.A)();
-            return (0, g.jsx)(ay.f, {
+            return (0, g.jsx)(aA.f, {
                 className: "width-full",
                 variant: "Feedback",
                 severity: "Warning",
                 hasCloseAffordance: !1,
                 primaryActionLabel: a("Label.VerifyId"),
-                onPrimaryAction: eH,
+                onPrimaryAction: eK,
                 "data-testid": "moments-id-verification-banner",
                 children: (0, g.jsxs)("div", {
                     className: "flex flex-col gap-xsmall",
@@ -5600,8 +5607,8 @@
                     })]
                 })
             })
-        }, [ad.f.Creations]),
-        eJ = () => {
+        }, [af.f.Creations]),
+        eM = () => {
             var a;
             (() => {
                 let {
@@ -5609,9 +5616,9 @@
                 } = (0, R.f)(), b = null == a ? void 0 : a.id;
                 (0, h.useEffect)(() => () => {
                     void 0 !== b && (() => {
-                        for (let a of aM.keys()) {
-                            let b = aM.get(a);
-                            b && (URL.revokeObjectURL(b.thumbnailUrl), URL.revokeObjectURL(b.videoUrl), aM.delete(a))
+                        for (let a of aO.keys()) {
+                            let b = aO.get(a);
+                            b && (URL.revokeObjectURL(b.thumbnailUrl), URL.revokeObjectURL(b.videoUrl), aO.delete(a))
                         }
                     })()
                 }, [b])
@@ -5625,13 +5632,13 @@
                 isLoading: f,
                 isError: i,
                 refetch: j
-            } = (0, d1.C)(), k = null != (a = null == e ? void 0 : e.creatorEligibility.includes(d_._.IdVerified)) && a, l = f || i || !k, m = !f && !i && !k, n = (0, h.useCallback)(() => {
+            } = (0, d4.C)(), k = null != (a = null == e ? void 0 : e.creatorEligibility.includes(d2._.IdVerified)) && a, l = f || i || !k, m = !f && !i && !k, n = (0, h.useCallback)(() => {
                 j()
             }, [j]), [p, q] = (0, h.useState)(!1), [r, s] = (0, h.useState)(null), [t, u] = (0, h.useState)({}), {
                 moments: v,
                 updateMoment: w,
                 removeMoment: x
-            } = a1(), {
+            } = a3(), {
                 publishMoment: y,
                 publishingDraftId: z,
                 isPublishing: A
@@ -5641,13 +5648,13 @@
                     translate: b
                 } = (0, o.A)(), {
                     locale: c
-                } = (0, o.z)(), d = cD(), {
+                } = (0, o.z)(), d = cF(), {
                     user: e
                 } = (0, R.f)(), f = null == e ? void 0 : e.id, {
                     mutateAsync: g,
                     isPending: i,
                     variables: j
-                } = (0, a5.f)({
+                } = (0, a7.f)({
                     mutationFn: async a => {
                         let {
                             moment: e
@@ -5655,8 +5662,8 @@
                         if (null == f) throw Error("Authenticated user is required to publish a moment");
                         let g = await async function(a, b) {
                             var c, d;
-                            let e, f = await aO(a, "readonly", a => a.get(b));
-                            if (!aP(f)) return null;
+                            let e, f = await aQ(a, "readonly", a => a.get(b));
+                            if (!aR(f)) return null;
                             let {
                                 videoBlob: g
                             } = f;
@@ -5696,7 +5703,7 @@
                                         URL.revokeObjectURL(b), c.removeAttribute("src"), c.load()
                                     }
                                 }(i), n = await async function(a) {
-                                    let b = cw.md5.create();
+                                    let b = cy.md5.create();
                                     for (let c = 0; c < a.size; c += 5242880) {
                                         let d = Math.min(c + 5242880, a.size);
                                         b.update(await a.slice(c, d).arrayBuffer())
@@ -5705,7 +5712,7 @@
                                 }(i), o = {
                                     caption: h.description,
                                     ...l ? {
-                                        contentLanguage: (null != (g = h.locale) ? g : b8(k)).toLowerCase()
+                                        contentLanguage: (null != (g = h.locale) ? g : ca(k)).toLowerCase()
                                     } : {},
                                     primaryCta: {
                                         experience: {
@@ -5713,7 +5720,7 @@
                                             placeId: h.rootPlaceId
                                         }
                                     }
-                                }, p = await bT.postsCreatePost({
+                                }, p = await bV.postsCreatePost({
                                     postsCreatePostRequest: {
                                         common: o,
                                         influencerVideoPost: {
@@ -5737,7 +5744,7 @@
                                     }
                                 }), q = null == (d = p.post) ? void 0 : d.operationId;
                                 if (null == q || "" === q) throw Error("Publish operation id is missing from the response");
-                                let r = null != (b = null == (e = p.uploads) ? void 0 : e.find(a => a.role === cx)) ? b : null == (f = p.uploads) ? void 0 : f[0];
+                                let r = null != (b = null == (e = p.uploads) ? void 0 : e.find(a => a.role === cz)) ? b : null == (f = p.uploads) ? void 0 : f[0];
                                 if (!(null == r ? void 0 : r.operationId)) throw Error("Create post response is missing the video upload target");
                                 let s = null != (c = r.uploadUrls) ? c : [];
                                 if (0 === s.length) throw Error("Create post response did not return any upload URLs");
@@ -5765,10 +5772,10 @@
                                     }
                                     return c
                                 }(s, i);
-                                return await bT.postsCompletePost({
+                                return await bV.postsCompletePost({
                                     postsCompletePostRequest: {
                                         uploads: [{
-                                            role: cx,
+                                            role: cz,
                                             operationId: r.operationId,
                                             parts: t
                                         }]
@@ -5800,11 +5807,11 @@
             } = function() {
                 let {
                     user: a
-                } = (0, R.f)(), b = (0, a2.d)(), c = null == a ? void 0 : a.id, d = cC(), {
+                } = (0, R.f)(), b = (0, a4.d)(), c = null == a ? void 0 : a.id, d = cE(), {
                     mutateAsync: e,
                     isPending: f,
                     variables: g
-                } = (0, a5.f)({
+                } = (0, a7.f)({
                     mutationFn: a => {
                         let {
                             moment: b
@@ -5817,13 +5824,13 @@
                             } = a;
                             if (d) {
                                 if (null == b || "" === b) throw Error("Moment feed item id is required before deleting");
-                                await bT.momentsDeleteMomentByFeedItem({
+                                await bV.momentsDeleteMomentByFeedItem({
                                     feedItemId: b
                                 });
                                 return
                             }
                             if (null == c || "" === c) throw Error("Moment id is required before deleting");
-                            await bT.momentsDeleteMoment({
+                            await bV.momentsDeleteMoment({
                                 momentId: c
                             })
                         }({
@@ -5838,26 +5845,26 @@
                         } = e;
                         null != c && function(a, b, c) {
                             let d = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                            a.setQueryData(cG(b, d), a => (null == a ? void 0 : a.pages.length) ? {
+                            a.setQueryData(cI(b, d), a => (null == a ? void 0 : a.pages.length) ? {
                                 ...a,
                                 pages: a.pages.map(a => ({
                                     ...a,
-                                    moments: a.moments.filter(a => cE(a) !== c)
+                                    moments: a.moments.filter(a => cG(a) !== c)
                                 }))
                             } : a)
-                        }(b, c, cE(f), d)
+                        }(b, c, cG(f), d)
                     }
                 });
                 return {
                     deleteMoment: (0, h.useCallback)(a => e({
                         moment: a
                     }), [e]),
-                    deletingMomentKey: f && null != g ? cE(g.moment) : null,
+                    deletingMomentKey: f && null != g ? cG(g.moment) : null,
                     isDeleting: f
                 }
             }(), {
                 statusTab: E
-            } = cI(), F = cH(), {
+            } = cK(), F = cJ(), {
                 serverMoments: G,
                 isAllServerMomentsLoaded: H,
                 hasNextPage: I,
@@ -5886,15 +5893,15 @@
                     } = function() {
                         let {
                             user: a
-                        } = (0, R.f)(), b = null == a ? void 0 : a.id, c = cC();
-                        return (0, a4.f)({
-                            queryKey: cG(b, c),
+                        } = (0, R.f)(), b = null == a ? void 0 : a.id, c = cE();
+                        return (0, a6.f)({
+                            queryKey: cI(b, c),
                             queryFn: null != b ? a => {
                                 let {
                                     pageParam: d
                                 } = a;
-                                return ce(b, d, c)
-                            } : a3.V,
+                                return cg(b, d, c)
+                            } : a5.V,
                             initialPageParam: {
                                 pageNumber: 1
                             },
@@ -5908,9 +5915,9 @@
                     m = (0, h.useMemo)(() => c ? function(a) {
                         let b = new Map;
                         for (let c of a)
-                            for (let a of c.moments) b.set(cE(a), a);
+                            for (let a of c.moments) b.set(cG(a), a);
                         return [...b.values()]
-                    }(c.pages) : d3, [c]),
+                    }(c.pages) : d6, [c]),
                     n = null != (a = null == c ? void 0 : c.pages.length) ? a : 0,
                     o = (0, h.useCallback)(() => {
                         g({
@@ -5919,7 +5926,7 @@
                         })
                     }, [g]),
                     p = i && !k;
-                (0, d2.f)({
+                (0, d5.f)({
                     hasNextPage: p,
                     fetchNextPage: o,
                     disabled: e
@@ -5939,7 +5946,7 @@
                     refetch: f,
                     serverPageSize: b
                 }), [p, d, o, q, k, j, e, l, n, f, m, b])
-            }(), T = F && E === aH, {
+            }(), T = F && E === aJ, {
                 data: U,
                 isPending: V,
                 error: W,
@@ -5950,44 +5957,44 @@
                 } = a, {
                     user: c
                 } = (0, R.f)(), d = null == c ? void 0 : c.id;
-                return (0, a6.f)({
+                return (0, a8.f)({
                     queryKey: ["userViolations", d],
                     queryFn: null != d && b ? () => (async a => {
                         let b, c = [];
                         for (let d = 0; d < 20; d += 1) {
-                            let d = await cp.listViolationsRaw({
+                            let d = await cr.listViolationsRaw({
                                     userId: String(a),
                                     pageSize: 10,
                                     pageToken: b
                                 }),
                                 e = await d.raw.json();
-                            if (!cr(e)) break;
+                            if (!ct(e)) break;
                             for (let a of Array.isArray(e.violations) ? e.violations : []) {
-                                if (!cu(a)) continue;
-                                let b = cv(a);
+                                if (!cw(a)) continue;
+                                let b = cx(a);
                                 null != b && c.push(b)
                             }
-                            if (null == (b = cs(e, "next_page_token", "nextPageToken"))) break
+                            if (null == (b = cu(e, "next_page_token", "nextPageToken"))) break
                         }
                         return c
-                    })(d) : a3.V,
+                    })(d) : a5.V,
                     staleTime: 1 / 0,
                     retry: !1
                 })
             }({
                 enabled: T
-            }), Y = (0, h.useMemo)(() => (null != U ? U : []).map(d6), [U]), Z = (0, h.useCallback)(() => {
+            }), Y = (0, h.useMemo)(() => (null != U ? U : []).map(d9), [U]), Z = (0, h.useCallback)(() => {
                 X()
             }, [X]);
             (0, h.useEffect)(() => {
-                W && b0(bY.ListViolations, W, {
+                W && b2(b$.ListViolations, W, {
                     userId: d
                 })
             }, [d, W]);
             let _ = (0, h.useMemo)(() => {
                     var a;
                     return a = [...G, ...v], a.map(a => {
-                        let b = t[cE(a)];
+                        let b = t[cG(a)];
                         return b ? {
                             ...a,
                             ...b
@@ -5995,13 +6002,13 @@
                     })
                 }, [v, t, G]),
                 aa = (0, h.useMemo)(() => {
-                    let a = _.filter(a => a.status !== aH);
+                    let a = _.filter(a => a.status !== aJ);
                     return T ? [...a, ...Y] : a
                 }, [T, Y, _]),
-                ac = aa.length > 0,
-                ad = (0, h.useRef)(0);
+                ab = aa.length > 0,
+                ac = (0, h.useRef)(0);
             (0, h.useEffect)(() => {
-                !K || L || N || O <= ad.current || (ad.current = O, b0(bY.ListMoments, K, {
+                !K || L || N || O <= ac.current || (ac.current = O, b2(b$.ListMoments, K, {
                     userId: d,
                     pageCount: P
                 }))
@@ -6012,7 +6019,7 @@
                     ae.current = !1;
                     return
                 }
-                K && !ae.current && (ae.current = !0, b0(bY.FetchNextPage, K, {
+                K && !ae.current && (ae.current = !0, b2(b$.FetchNextPage, K, {
                     userId: d,
                     pageCount: P
                 }))
@@ -6020,8 +6027,8 @@
             let af = (0, h.useMemo)(() => {
                     var a;
                     if (!r) return null;
-                    let b = cE(r);
-                    return null != (a = _.find(a => cE(a) === b)) ? a : r
+                    let b = cG(r);
+                    return null != (a = _.find(a => cG(a) === b)) ? a : r
                 }, [r, _]),
                 ag = (0, h.useCallback)(a => {
                     s(a), q(!0)
@@ -6033,28 +6040,28 @@
                     Q()
                 }, [Q]),
                 aj = (0, h.useCallback)(() => {
-                    (0, d0.c)({
+                    (0, d3.c)({
                         title: b("Message.MomentPublishedError")
                     })
                 }, [b]),
                 ak = (0, h.useCallback)(() => {
-                    (0, d0.c)({
+                    (0, d3.c)({
                         title: b("Message.MomentUploading")
                     })
                 }, [b]),
                 al = (0, h.useCallback)(() => {
-                    (0, d0.c)({
+                    (0, d3.c)({
                         title: b("Message.MomentProcessing")
                     })
                 }, [b]),
                 am = (0, h.useCallback)(() => {
-                    (0, d0.c)({
+                    (0, d3.c)({
                         title: b("Message.MomentDeletedError")
                     })
                 }, [b]),
                 an = (0, h.useCallback)(async a => {
-                    let b = a.status === aG,
-                        c = cE(a),
+                    let b = a.status === aI,
+                        c = cG(a),
                         e = {
                             ...b ? {
                                 draftId: a.draftId
@@ -6062,26 +6069,26 @@
                                 momentId: a.momentId,
                                 feedItemId: a.feedItemId
                             },
-                            experienceId: d8(a),
+                            experienceId: eb(a),
                             isLocalMoment: b,
                             userId: d
                         };
-                    b3(bY.DeleteMoment, e);
+                    b5(b$.DeleteMoment, e);
                     try {
-                        a.status === aG ? x(a.draftId) : await C(a), u(a => {
+                        a.status === aI ? x(a.draftId) : await C(a), u(a => {
                             if (!(c in a)) return a;
                             let {
                                 [c]: b, ...d
                             } = a;
                             return d
-                        }), q(!1), s(null), b4(bY.DeleteMoment, e)
+                        }), q(!1), s(null), b6(b$.DeleteMoment, e)
                     } catch (a) {
-                        b0(bY.DeleteMoment, a, e), am()
+                        b2(b$.DeleteMoment, a, e), am()
                     }
                 }, [C, x, am, d]),
                 ao = (0, h.useCallback)((a, b) => {
-                    if (a.status === aG) return void w(a.draftId, b);
-                    let c = cE(a),
+                    if (a.status === aI) return void w(a.draftId, b);
+                    let c = cG(a),
                         d = new Date().toISOString();
                     u(a => ({
                         ...a,
@@ -6107,23 +6114,23 @@
                     B.current = !0;
                     let c = {
                         draftId: a,
-                        experienceId: d8(b),
+                        experienceId: eb(b),
                         isLocalMoment: !0,
                         userId: d
                     };
-                    b3(bY.PublishMoment, c), ak();
+                    b5(b$.PublishMoment, c), ak();
                     try {
-                        await y(b), x(a), q(!1), s(null), b4(bY.PublishMoment, c), al()
+                        await y(b), x(a), q(!1), s(null), b6(b$.PublishMoment, c), al()
                     } catch (a) {
-                        b0(bY.PublishMoment, a, c), aj()
+                        b2(b$.PublishMoment, a, c), aj()
                     } finally {
                         B.current = !1
                     }
                 }, [l, A, v, y, x, aj, ak, al, d]),
                 aq = (0, h.useCallback)(a => {
-                    a.status === aG && ap(a.draftId)
+                    a.status === aI && ap(a.draftId)
                 }, [ap]);
-            return T && W ? (0, g.jsx)(ab.f, {
+            return T && W ? (0, g.jsx)(ad.f, {
                 onReload: Z
             }) : T && V ? (0, g.jsx)("div", {
                 className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
@@ -6132,11 +6139,11 @@
                     size: "Large",
                     variant: "Indeterminate"
                 })
-            }) : !K || E === aG || T || ac ? !L || T || ac ? (0, g.jsxs)("div", {
+            }) : !K || E === aI || T || ab ? !L || T || ab ? (0, g.jsxs)("div", {
                 className: "flex grow-1 flex-col gap-medium self-stretch width-full",
-                children: [i ? (0, g.jsx)(eF, {
+                children: [i ? (0, g.jsx)(eI, {
                     onRetry: n
-                }) : null, m ? (0, g.jsx)(eI, {}) : null, ac || T || !H ? (0, g.jsx)(eE, {
+                }) : null, m ? (0, g.jsx)(eL, {}) : null, ab || T || !H ? (0, g.jsx)(eH, {
                     moments: aa,
                     isLoadingMoreMoments: !H,
                     hasNextPage: I,
@@ -6149,20 +6156,20 @@
                     isPublishDisabled: l
                 }) : (0, g.jsx)("div", {
                     className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
-                    children: (0, g.jsx)(ei, {
-                        onCreateClick: c8
+                    children: (0, g.jsx)(el, {
+                        onCreateClick: da
                     })
-                }), (0, g.jsx)(ef, {
+                }), (0, g.jsx)(ei, {
                     moment: af,
                     open: p,
                     onOpenChange: ah,
                     onMomentMetadataChange: ao,
                     onDelete: af ? an : void 0,
-                    onPublish: (null == af ? void 0 : af.status) === aG ? aq : void 0,
+                    onPublish: (null == af ? void 0 : af.status) === aI ? aq : void 0,
                     publishingDraftId: z,
                     deletingMomentKey: D,
                     isPublishDisabled: l
-                }, af ? cE(af) : void 0)]
+                }, af ? cG(af) : void 0)]
             }) : (0, g.jsx)("div", {
                 className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
                 children: (0, g.jsx)($.f, {
@@ -6170,21 +6177,21 @@
                     size: "Large",
                     variant: "Indeterminate"
                 })
-            }) : (0, g.jsx)(ab.f, {
+            }) : (0, g.jsx)(ad.f, {
                 onReload: ai
             })
         };
-    var eK = a.i(67243);
-    let eL = {
+    var eN = a.i(67243);
+    let eO = {
             width: "100%",
             height: "100%"
         },
-        eM = (0, eK.f)()(a => ({
+        eP = (0, eN.f)()(a => ({
             section: {
-                ...eL
+                ...eO
             },
             container: {
-                ...eL
+                ...eO
             },
             title: {
                 marginBottom: a.spacing(1),
@@ -6198,105 +6205,114 @@
                 padding: 0
             }
         })),
-        eN = (0, X.default)(() => a.A(202045), {
+        eQ = (0, X.default)(() => a.A(202045), {
             loadableGenerated: {
                 modules: [623728]
             },
             ssr: !1
         }),
-        eO = (0, X.default)(() => a.A(378869), {
+        eR = (0, X.default)(() => a.A(378869), {
             loadableGenerated: {
                 modules: [518808]
             },
             ssr: !1
         }),
-        eP = (0, X.default)(() => a.A(580854), {
+        eS = (0, X.default)(() => a.A(580854), {
             loadableGenerated: {
                 modules: [427685]
             },
             ssr: !1
         }),
-        eQ = (0, X.default)(() => a.A(378864), {
+        eT = (0, X.default)(() => a.A(378864), {
             loadableGenerated: {
                 modules: [48220]
             },
             ssr: !1
         }),
-        eR = (0, X.default)(() => a.A(114198), {
+        eU = (0, X.default)(() => a.A(114198), {
             loadableGenerated: {
                 modules: [595604]
             },
             ssr: !1
         }),
-        eS = (0, X.default)(() => a.A(558217), {
+        eV = (0, X.default)(() => a.A(558217), {
             loadableGenerated: {
                 modules: [333771]
             },
             ssr: !1
         }),
-        eT = (0, X.default)(() => a.A(546234), {
+        eW = (0, X.default)(() => a.A(546234), {
             loadableGenerated: {
                 modules: [82873]
             },
             ssr: !1
         }),
-        eU = (0, X.default)(() => a.A(85397), {
+        eX = (0, X.default)(() => a.A(85397), {
             loadableGenerated: {
                 modules: [973472]
             },
             ssr: !1
         }),
-        eV = (0, X.default)(() => a.A(890748), {
+        eY = (0, X.default)(() => a.A(890748), {
             loadableGenerated: {
                 modules: [835459]
             },
             ssr: !1
         }),
-        eW = (0, X.default)(() => a.A(68996), {
+        eZ = (0, X.default)(() => a.A(68996), {
             loadableGenerated: {
                 modules: [565869]
             },
             ssr: !1
         }),
-        eX = (0, X.default)(() => a.A(441969), {
+        e$ = (0, X.default)(() => a.A(441969), {
             loadableGenerated: {
                 modules: [415945]
             },
             ssr: !1
         }),
-        eY = (0, X.default)(() => a.A(481709), {
+        e_ = (0, X.default)(() => a.A(481709), {
             loadableGenerated: {
                 modules: [947274]
             },
             ssr: !1
         }),
-        eZ = (0, X.default)(() => a.A(272047), {
+        e0 = (0, X.default)(() => a.A(272047), {
             loadableGenerated: {
                 modules: [616027]
             },
             ssr: !1
         });
 
-    function e$(a) {
+    function e1(a) {
         let b = (0, r.d)(a);
-        return void 0 === b ? q.f.MyExperiences : (0, ae.s)(q.f, b) ? b : q.f.MyExperiences
+        return void 0 === b ? q.f.MyExperiences : (0, ag.s)(q.f, b) ? b : q.f.MyExperiences
     }
-    let e_ = (0, o.K)(a => {
+    let e2 = (0, o.K)(a => {
             let {
                 creationsSection: b = y.R.Experiences,
                 currentGroup: c,
                 currentUser: d
-            } = a, e = (0, m.useRouter)(), [f, i] = (0, ac.f)(["activeTab", "filterIndex"]), j = (0, h.useMemo)(() => {
+            } = a, e = (0, m.useRouter)(), [f, i] = (0, ae.f)(["activeTab", "filterIndex"]), j = (0, dn.f)(), k = (0, h.useMemo)(() => {
                 var a;
                 return {
                     ...f,
                     activeTab: null != (a = f.activeTab) ? a : (0, y.O)(b)
                 }
-            }, [f, b]), k = (0, y.n)(f.activeTab), l = (0, h.useMemo)(() => {
-                if (void 0 !== k && k !== b) return {
-                    pathname: y.b[k],
+            }, [f, b]), l = (0, y.n)(f.activeTab), n = (0, h.useMemo)(() => {
+                if (void 0 !== l && l !== b) return {
+                    pathname: y.b[l],
                     query: e.query
                 };
+                if ((0, r.d)(f.activeTab) === q.f.Voice && !1 === j) {
+                    let a = {
+                        ...e.query
+                    };
+                    return a.activeTab = (0, y.O)(b), delete a.filterIndex, delete a.inventoryPage, delete a.inventoryPageToken, {
+                        pathname: y.b[b],
+                        query: a
+                    }
+                }
                 let a = (0, y.f)(b);
                 if (null == f.activeTab && void 0 !== a.activeTab) return {
                     pathname: y.b[b],
@@ -6305,11 +6321,11 @@
                         ...e.query
                     }
                 }
-            }, [k, f.activeTab, e.query, b]), n = void 0 !== l;
+            }, [l, f.activeTab, e.query, b, j]), p = void 0 !== n;
             (0, h.useEffect)(() => {
-                l && e.replace(l)
-            }, [l, e]);
-            let p = (0, h.useCallback)(a => {
+                n && e.replace(n)
+            }, [n, e]);
+            let s = (0, h.useCallback)(a => {
                     var c;
                     if ((null != (c = (0, y.n)(a.activeTab)) ? c : b) === b) return void i(a);
                     let d = (0, r.d)(e.query.groupId);
@@ -6319,220 +6335,227 @@
                     }))
                 }, [e, b, i]),
                 {
-                    resetAllFilters: s
-                } = (0, as.f)(),
+                    resetAllFilters: w
+                } = (0, au.f)(),
                 {
-                    isFetched: w
+                    isFetched: z
                 } = (0, t._)(),
                 {
-                    isResolving: z
+                    isResolving: A
                 } = (0, h.useContext)(Q),
-                A = x(),
-                B = (0, dk.f)(),
-                C = (0, dl.f)(),
+                B = x(),
+                C = (0, dm.f)(),
+                D = (0, dp.f)(),
+                E = (0, o.A)(),
                 {
-                    translate: D,
-                    ready: E
-                } = (0, o.A)(),
-                F = (0, h.useRef)(void 0),
-                G = (0, h.useMemo)(() => [], []),
-                H = (0, ao.z)(j.activeTab),
-                I = function(a) {
+                    translate: F,
+                    ready: G
+                } = E,
+                {
+                    tPendingTranslation: H
+                } = (0, ab.f)(E),
+                I = (0, h.useRef)(void 0),
+                J = (0, h.useMemo)(() => [], []),
+                K = (0, aq.z)(k.activeTab),
+                L = function(a) {
                     let b = (0, r.d)(a);
-                    if (void 0 !== b && (0, ae.s)(q.f, b)) return b !== q.f.Showcase && aj(b) ? b : void 0
-                }(j.activeTab),
-                J = H || (0, ao.q)(j.activeTab) || void 0 !== I,
-                K = (0, h.useMemo)(() => v.f.getMenuState(J ? (0, ao.e)(j.activeTab) : e$(j.activeTab), G), [j.activeTab, G, J]);
+                    if (void 0 !== b && (0, ag.s)(q.f, b)) return b !== q.f.Showcase && al(b) ? b : void 0
+                }(k.activeTab),
+                M = K || (0, aq.q)(k.activeTab) || void 0 !== L,
+                N = (0, h.useMemo)(() => v.f.getMenuState(M ? (0, aq.e)(k.activeTab) : e1(k.activeTab), J), [k.activeTab, J, M]);
             (0, h.useEffect)(() => {
-                !n && (0, ao.q)(j.activeTab) && i({
-                    activeTab: (0, ao.c)(ao.X),
+                !p && (0, aq.q)(k.activeTab) && i({
+                    activeTab: (0, aq.c)(aq.X),
                     filterIndex: 0
                 })
-            }, [n, j.activeTab, i]);
+            }, [p, k.activeTab, i]);
             let {
-                categories: L,
-                isLoading: M,
-                isError: N,
-                refetch: O
-            } = (0, ah.U)(void 0 !== I);
+                categories: O,
+                isLoading: P,
+                isError: R,
+                refetch: S
+            } = (0, aj.U)(void 0 !== L);
             (0, h.useEffect)(() => {
-                if (n || void 0 === I || M || N) return;
-                let a = (0, r.d)(j.filterIndex);
+                if (p || void 0 === L || P || R) return;
+                let a = (0, r.d)(k.filterIndex);
                 i(function(a, b, c) {
                     var d;
                     if (a === q.f.AvatarLooks) return {
-                        activeTab: (0, ao.c)(ao.w),
+                        activeTab: (0, aq.c)(aq.w),
                         filterIndex: 0
                     };
                     if (a === q.f.AllCatalogAsset) return {
-                        activeTab: (0, ao.c)(ao.X),
+                        activeTab: (0, aq.c)(aq.X),
                         filterIndex: void 0 !== b && Number.isInteger(b) && b > 0 ? b : 0
                     };
-                    let e = null != (d = al.w[a]) ? d : [],
-                        f = e[(0, am.f)(b, e) && null != b ? b : 0],
-                        g = f ? void 0 !== f.lookType ? ap(f) : void 0 !== f.assetType ? f.assetType : void 0 !== f.bundleType ? (0, ak.L)(f.bundleType) : void 0 : void 0;
-                    if (void 0 === g) return ar;
+                    let e = null != (d = an.w[a]) ? d : [],
+                        f = e[(0, ao.f)(b, e) && null != b ? b : 0],
+                        g = f ? void 0 !== f.lookType ? ar(f) : void 0 !== f.assetType ? f.assetType : void 0 !== f.bundleType ? (0, am.L)(f.bundleType) : void 0 : void 0;
+                    if (void 0 === g) return at;
                     for (let a of c) {
-                        let b = (0, an.R)(a);
+                        let b = (0, ap.R)(a);
                         if (0 === b.length) {
-                            if (aq(a) === g) return {
-                                activeTab: (0, ao.c)(a.key),
+                            if (as(a) === g) return {
+                                activeTab: (0, aq.c)(a.key),
                                 filterIndex: 0
                             }
                         } else {
                             let c = b.findIndex(b => (function(a, b) {
-                                if (void 0 !== b.lookType) return ap(b);
+                                if (void 0 !== b.lookType) return ar(b);
                                 let c = a.children.find(a => a.webStableId === b.taxonomy);
-                                return c ? (0, ak.T)(c) : void 0
+                                return c ? (0, am.T)(c) : void 0
                             })(a, b) === g);
                             if (c >= 0) return {
-                                activeTab: (0, ao.c)(a.key),
+                                activeTab: (0, aq.c)(a.key),
                                 filterIndex: c
                             }
                         }
                     }
-                    return ar
-                }(I, void 0 === a ? void 0 : Number(a), L), {
+                    return at
+                }(L, void 0 === a ? void 0 : Number(a), O), {
                     skipHistory: !0
                 })
-            }, [I, M, N, L, j.filterIndex, n, i]);
-            let P = (0, h.useMemo)(() => u.U.filter(a => !G.includes(a.type)), [G]),
+            }, [L, P, R, O, k.filterIndex, p, i]);
+            let T = (0, h.useMemo)(() => u.U.filter(a => !J.includes(a.type)), [J]),
                 {
                     classes: {
-                        section: R,
-                        container: S
+                        section: U,
+                        container: V
                     }
-                } = eM(),
-                T = (0, h.useCallback)(a => {
-                    if (K.menuItem === a.menuItem && K.submenuItem === a.submenuItem) return;
+                } = eP(),
+                W = (0, h.useCallback)(a => {
+                    if (N.menuItem === a.menuItem && N.submenuItem === a.submenuItem) return;
                     let b = v.f.getAssetType(a);
-                    K.menuItem !== a.menuItem && aj(b) ? p({
-                        activeTab: ao.a,
+                    N.menuItem !== a.menuItem && al(b) ? s({
+                        activeTab: aq.a,
                         filterIndex: 0
-                    }) : p({
+                    }) : s({
                         activeTab: b,
                         filterIndex: void 0
                     })
-                }, [K.menuItem, K.submenuItem, p]),
-                U = (0, h.useMemo)(() => {
-                    let a = e$(j.activeTab);
-                    if (void 0 === A && a === q.f.Moments || void 0 === C && a === q.f.Showcase || n) return K;
-                    let b = e$(j.activeTab) === q.f.TextDocument;
-                    if (void 0 === B && b) return K;
-                    let d = v.f.getValidMenuState(P, K, c, void 0, void 0, A, C, B);
-                    if (d !== K) {
-                        if (!H) {
-                            let a = v.f.getAssetType(d);
-                            p(aj(a) ? {
-                                activeTab: ao.a,
+                }, [N.menuItem, N.submenuItem, s]),
+                X = (0, h.useMemo)(() => {
+                    let a = e1(k.activeTab);
+                    if (void 0 === B && a === q.f.Moments || void 0 === D && a === q.f.Showcase || p) return N;
+                    let b = a === q.f.TextDocument;
+                    if (void 0 === C && b) return N;
+                    let d = a === q.f.Voice;
+                    if (void 0 === j && d) return N;
+                    let e = v.f.getValidMenuState(T, N, c, void 0, void 0, B, D, C, j);
+                    if (e !== N) {
+                        if (!K) {
+                            let a = v.f.getAssetType(e);
+                            s(al(a) ? {
+                                activeTab: aq.a,
                                 filterIndex: 0
                             } : {
                                 activeTab: a,
                                 filterIndex: void 0
                             })
                         }
-                        return d
+                        return e
                     }
-                    return K
-                }, [P, K, H, j.activeTab, c, A, B, C, n, p]),
-                V = (0, h.useMemo)(() => v.f.getAssetType(U), [U]);
+                    return N
+                }, [T, N, K, k.activeTab, c, B, C, j, D, p, s]),
+                ak = (0, h.useMemo)(() => v.f.getAssetType(X), [X]);
             (0, h.useEffect)(() => {
-                if (void 0 === F.current) {
-                    F.current = V;
+                if (void 0 === I.current) {
+                    I.current = ak;
                     return
                 }
-                let a = F.current;
-                a !== V && (F.current = V, (0, at.c)(a, B) && (0, at.c)(V, B) || s())
-            }, [V, B, s]);
-            let W = (0, at.c)(V, B),
-                X = (0, h.useMemo)(() => {
+                let a = I.current;
+                a !== ak && (I.current = ak, (0, av.c)(a, C, j) && (0, av.c)(ak, C, j) || w())
+            }, [ak, C, j, w]);
+            let aw = (0, av.c)(ak, C, j),
+                ax = (0, h.useMemo)(() => {
                     var a, b;
-                    return W ? (0, g.jsx)(eY, {
+                    return aw ? (0, g.jsx)(e_, {
                         groupId: null == c ? void 0 : c.id,
                         useTabNavigationSpacing: !1,
                         userId: null == d ? void 0 : d.id
-                    }) : V === q.f.Decal ? (0, g.jsx)(eP, {
+                    }) : ak === q.f.Decal ? (0, g.jsx)(eS, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Animation ? (0, g.jsx)(eO, {
+                    }) : ak === q.f.Animation ? (0, g.jsx)(eR, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Audio || V === q.f.Video ? (0, g.jsx)(eQ, {
-                        mediaAssetType: V,
+                    }) : ak === q.f.Audio || ak === q.f.Video ? (0, g.jsx)(eT, {
+                        mediaAssetType: ak,
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Plugin ? (0, g.jsx)(eT, {
+                    }) : ak === q.f.Plugin ? (0, g.jsx)(eW, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Model ? (0, g.jsx)(eS, {
+                    }) : ak === q.f.Model ? (0, g.jsx)(eV, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.MeshPart ? (0, g.jsx)(eR, {
+                    }) : ak === q.f.MeshPart ? (0, g.jsx)(eU, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.TextDocument ? (0, g.jsx)("div", {
+                    }) : ak === q.f.TextDocument || ak === q.f.Voice ? (0, g.jsx)("div", {
                         className: "flex justify-center items-center padding-y-xxlarge",
                         children: (0, g.jsx)($.f, {
-                            ariaLabel: D("Label.Loading"),
+                            ariaLabel: F("Label.Loading"),
                             size: "Large",
                             variant: "Indeterminate"
                         })
-                    }) : V === q.f.ShareLink ? (0, g.jsx)(eW, {}) : V === q.f.Moments ? (0, g.jsx)(eJ, {}) : V === q.f.AssetPermissionRequests ? (0, g.jsx)(eZ, {}) : V === q.f.Showcase ? (0, g.jsx)(eU, {
+                    }) : ak === q.f.ShareLink ? (0, g.jsx)(eZ, {}) : ak === q.f.Moments ? (0, g.jsx)(eM, {}) : ak === q.f.AssetPermissionRequests ? (0, g.jsx)(e0, {}) : ak === q.f.Showcase ? (0, g.jsx)(eX, {
                         groupId: null == c ? void 0 : c.id
-                    }) : aj(V) ? (0, g.jsx)(eN, {
-                        assetType: V,
+                    }) : al(ak) ? (0, g.jsx)(eQ, {
+                        assetType: ak,
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Image || V === q.f.Mesh ? (0, g.jsx)(eV, {
-                        primitiveAssetType: V,
+                    }) : ak === q.f.Image || ak === q.f.Mesh ? (0, g.jsx)(eY, {
+                        primitiveAssetType: ak,
                         groupId: null == c ? void 0 : c.id
-                    }) : (0, g.jsx)(eX, {
-                        assetType: V,
+                    }) : (0, g.jsx)(e$, {
+                        assetType: ak,
                         creatorType: (null == c ? void 0 : c.id) ? Y.W.Group : Y.W.User,
                         creatorTargetId: null != (a = null != (b = null == c ? void 0 : c.id) ? b : null == d ? void 0 : d.id) ? a : 0,
-                        isTelemetryReady: w && E && !z && (null == d ? void 0 : d.id) !== void 0 && e$(j.activeTab) === V
+                        isTelemetryReady: z && G && !A && (null == d ? void 0 : d.id) !== void 0 && e1(k.activeTab) === ak
                     })
-                }, [V, null == c ? void 0 : c.id, null == d ? void 0 : d.id, W, D, w, E, z, j.activeTab]);
-            return (0, g.jsxs)(ag.U, {
+                }, [ak, null == c ? void 0 : c.id, null == d ? void 0 : d.id, aw, F, z, G, A, k.activeTab]),
+                ay = X.submenuItem ? X.submenuItem.type === q.f.Voice ? H("Voices", "Plural label for Voice assets in Development Items.", (0, ac.Q)("Label.Voices", af.f.AssetTypes)) : F(X.submenuItem.nameKey) : void 0;
+            return (0, g.jsxs)(ai.U, {
                 children: [(0, g.jsx)(Z.i, {
-                    title: (0, Z.t)(U.submenuItem ? D(U.submenuItem.nameKey) : D(U.menuItem.nameKey)),
-                    breadcrumb: (0, Z.A)(D("Heading.Creations"), D(U.menuItem.nameKey), U.submenuItem ? D(U.submenuItem.nameKey) : void 0)
+                    title: (0, Z.t)(null != ay ? ay : F(X.menuItem.nameKey)),
+                    breadcrumb: (0, Z.A)(F("Heading.Creations"), F(X.menuItem.nameKey), ay)
                 }), (0, g.jsx)("section", {
-                    className: R,
+                    className: U,
                     children: (0, g.jsxs)(_.f, {
                         container: !0,
                         direction: "column",
-                        className: S,
-                        children: [(0, g.jsx)(af.f, {}), (0, g.jsx)(aa.J, {
+                        className: V,
+                        children: [(0, g.jsx)(ah.f, {}), (0, g.jsx)(aa.J, {
                             trackingPage: aa.e.Creations
-                        }), void 0 !== I && N && !n ? (0, g.jsx)(ab.f, {
-                            onReload: O
-                        }) : void 0 !== I || n ? (0, g.jsx)("div", {
+                        }), void 0 !== L && R && !p ? (0, g.jsx)(ad.f, {
+                            onReload: S
+                        }) : void 0 !== L || p ? (0, g.jsx)("div", {
                             className: "flex justify-center items-center padding-y-xxlarge",
                             children: (0, g.jsx)($.f, {
-                                ariaLabel: D("Label.Loading"),
+                                ariaLabel: F("Label.Loading"),
                                 size: "Large",
                                 variant: "Indeterminate"
                             })
                         }) : (0, g.jsxs)(g.Fragment, {
-                            children: [!W && (0, g.jsx)(d$, {
-                                menuState: U,
-                                onMenuStateChange: T,
+                            children: [!aw && (0, g.jsx)(d1, {
+                                menuState: X,
+                                onMenuStateChange: W,
                                 group: c
-                            }), X]
+                            }), ax]
                         })]
                     })
                 })]
             })
-        }, [ad.f.AssetTypes, ad.f.Controls, ad.f.Creations, ad.f.Error, ad.f.Home, ad.f.Navigation, ad.f.ShareLinksManagement, ad.f.ExperienceReleases, ad.f.Taxonomy]),
-        e0 = a => {
+        }, [af.f.AssetTypes, af.f.Controls, af.f.Creations, af.f.Error, af.f.Home, af.f.Navigation, af.f.ShareLinksManagement, af.f.ExperienceReleases, af.f.Taxonomy]),
+        e3 = a => {
             let {
                 creationsSection: b
             } = a, c = (0, t.W)(), {
                 user: d
             } = (0, R.f)();
             return (0, g.jsx)(W, {
-                children: (0, g.jsx)(e_, {
+                children: (0, g.jsx)(e2, {
                     creationsSection: b,
                     currentGroup: c,
                     currentUser: d
                 })
             })
         },
-        e1 = a => {
+        e4 = a => {
             let {
                 children: b
             } = a;
@@ -6556,16 +6579,16 @@
             children: (0, g.jsx)(i.U, {
                 children: (0, g.jsx)(Q.Provider, {
                     value: d,
-                    children: (0, g.jsx)(e0, {
+                    children: (0, g.jsx)(e3, {
                         creationsSection: b
                     })
                 })
             })
         })
-    }, "g", 0, a => (0, g.jsx)(e1, {
+    }, "g", 0, a => (0, g.jsx)(e4, {
         children: a
     })], 869551)
 }]);
 
-//# debugId=18f7a2e5-d9d1-b057-ebca-9fde1b0891bd
-//# sourceMappingURL=2ewmp9ro9vwp6.js.map
+//# debugId=9b0cad36-bcca-4784-b283-67d64a45a6cd
+//# sourceMappingURL=0zjtspbamfufh.js.map

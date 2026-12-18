@@ -440,11 +440,6 @@
     color: var(--color-extended-blue-500)
 }
 
-#notifications-bell-badge.bell-red-badge {
-    background-color: var(--color-extended-red-800);
-    color: var(--color-extended-white-100)
-}
-
 @keyframes hideItems {
     0% {
         margin-top: 0
@@ -614,6 +609,11 @@
 
 .notification-card-tight>.gap-large {
     row-gap: var(--gap-small, 8px)
+}
+
+.sendr-notification-button-placeholder {
+    height: var(--size-800, 32px);
+    display: block
 }
 
 button.sendr-notification-button {

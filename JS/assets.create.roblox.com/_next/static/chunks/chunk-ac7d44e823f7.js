@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8c3b0db3-dd7e-419a-751a-62cc58b0ec7f")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "c21a1c3d-66f2-f32a-e8f5-ae107763759e")
     } catch (e) {}
 }();
 (() => {
@@ -1400,12 +1400,7 @@
                 "Message.CheckingStudio": p("Message.CheckingStudio"),
                 "Message.OpenStudioError": p("Message.OpenStudioError"),
                 "Message.StartYourCreation": p("Message.DownloadStudioModalBody") || p("Message.StartYourCreation")
-            }, {
-                isCompatible: w,
-                open: x,
-                dialog: y,
-                getStudioDownloadUrlAsync: z
-            } = (0, g.T)(null != a ? a : v, {
+            }, w = (0, g.T)(null != a ? a : v, {
                 startAttempt: a => t.sendEvent((0, j.x)(a.task)),
                 startSuccess: (a, b) => t.sendEvent((0, j.c)(a.task, null == b ? void 0 : b.hasAuthCode, null == b ? void 0 : b.authCodeHash)),
                 download: (a, b) => {
@@ -1416,11 +1411,15 @@
                     }): t.sendEvent((0, j.V)())
                 },
                 close: () => null == u ? void 0 : u()
-            }), [A, B] = (0, c.useState)(!1), C = (0, c.useCallback)(() => {
-                B(!1), null == u || u()
-            }, [u]), D = (0, c.useCallback)((a, b) => x(a, b), [x]);
+            }), {
+                isCompatible: x,
+                open: y,
+                getStudioDownloadUrlAsync: z
+            } = w, A = w.dialog, [B, C] = (0, c.useState)(!1), D = (0, c.useCallback)(() => {
+                C(!1), null == u || u()
+            }, [u]), E = (0, c.useCallback)((a, b) => y(a, b), [y]);
             return {
-                isCompatible: w,
+                isCompatible: x,
                 open: (0, c.useCallback)(a => {
                     let b = {
                         userId: null == f ? void 0 : f.id,
@@ -1449,15 +1448,15 @@
                                         var b;
                                         return (null == (b = (await n.f.getPlaceSafetyStatusById(a)).placeSafetyStatus) ? void 0 : b.userPlayabilityRestrictions) !== "RestrictedForAll"
                                     }))).every(Boolean)
-                                }(a.universeId, a.placeId)) return void B(!0)
+                                }(a.universeId, a.placeId)) return void C(!0)
                         } catch (a) {}
-                        D(a, b)
+                        E(a, b)
                     })().catch(() => {})
-                }, [null == f ? void 0 : f.id, i, D]),
+                }, [null == f ? void 0 : f.id, i, E]),
                 dialog: (0, b.jsxs)(b.Fragment, {
-                    children: [y, (0, b.jsx)(l.f, {
-                        open: A,
-                        onClose: C
+                    children: [A, (0, b.jsx)(l.f, {
+                        open: B,
+                        onClose: D
                     })]
                 }),
                 getStudioDownloadUrlAsync: z
@@ -1466,5 +1465,5 @@
     }]);
 })()
 
-//# debugId=8c3b0db3-dd7e-419a-751a-62cc58b0ec7f
-//# sourceMappingURL=2gr20xc84fl76.js.map
+//# debugId=c21a1c3d-66f2-f32a-e8f5-ae107763759e
+//# sourceMappingURL=1r-nvbr4in4qb.js.map

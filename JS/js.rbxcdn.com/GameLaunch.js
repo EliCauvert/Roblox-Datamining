@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "3d702414866676d96cf449ded9208e279b8ed64d"
+            id: "2f5585d4ce8469ce4ac53ccef0476959e97c9e3c"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "62585bd3-0831-4a0d-a8a9-17750f7ff6bb", e._sentryDebugIdIdentifier = "sentry-dbid-62585bd3-0831-4a0d-a8a9-17750f7ff6bb")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "35606dee-e0ba-4b6d-9f93-e871c4812a88", e._sentryDebugIdIdentifier = "sentry-dbid-35606dee-e0ba-4b6d-9f93-e871c4812a88")
     } catch (e) {}
 }(),
 function() {
@@ -331,11 +331,11 @@ function() {
                     if (n + r > e.length || n < 0) throw RangeError("Index out of range")
                 }
 
-                function A(e, t, n, r, i) {
+                function x(e, t, n, r, i) {
                     return t *= 1, n >>>= 0, i || P(e, t, n, 4, 34028234663852886e22, -34028234663852886e22), a.write(e, t, n, r, 23, 4), n + 4
                 }
 
-                function x(e, t, n, r, i) {
+                function A(e, t, n, r, i) {
                     return t *= 1, n >>>= 0, i || P(e, t, n, 8, 17976931348623157e292, -17976931348623157e292), a.write(e, t, n, r, 52, 8), n + 8
                 }
                 t.Buffer = s, t.SlowBuffer = function(e) {
@@ -619,13 +619,13 @@ function() {
                 }, s.prototype.writeInt32BE = function(e, t, n) {
                     return e *= 1, t >>>= 0, n || S(this, e, t, 4, 0x7fffffff, -0x80000000), e < 0 && (e = 0xffffffff + e + 1), this[t] = e >>> 24, this[t + 1] = e >>> 16, this[t + 2] = e >>> 8, this[t + 3] = 255 & e, t + 4
                 }, s.prototype.writeFloatLE = function(e, t, n) {
-                    return A(this, e, t, !0, n)
-                }, s.prototype.writeFloatBE = function(e, t, n) {
-                    return A(this, e, t, !1, n)
-                }, s.prototype.writeDoubleLE = function(e, t, n) {
                     return x(this, e, t, !0, n)
-                }, s.prototype.writeDoubleBE = function(e, t, n) {
+                }, s.prototype.writeFloatBE = function(e, t, n) {
                     return x(this, e, t, !1, n)
+                }, s.prototype.writeDoubleLE = function(e, t, n) {
+                    return A(this, e, t, !0, n)
+                }, s.prototype.writeDoubleBE = function(e, t, n) {
+                    return A(this, e, t, !1, n)
                 }, s.prototype.copy = function(e, t, n, r) {
                     if (!s.isBuffer(e)) throw TypeError("argument should be a Buffer");
                     if (n || (n = 0), r || 0 === r || (r = this.length), t >= e.length && (t = e.length), t || (t = 0), r > 0 && r < n && (r = n), r === n || 0 === e.length || 0 === this.length) return 0;
@@ -1290,7 +1290,7 @@ function() {
                     I = "browser",
                     S = "browser",
                     P = [],
-                    A = {
+                    x = {
                         nextTick: o.exports.nextTick,
                         title: o.exports.title,
                         browser: g,
@@ -1326,7 +1326,7 @@ function() {
                         execPath: S,
                         execArgv: P
                     };
-                t.addListener = o.exports.addListener, t.arch = I, t.argv = o.exports.argv, t.binding = b, t.browser = g, t.chdir = o.exports.chdir, t.cwd = o.exports.cwd, t.default = A, t.dlopen = y, t.emit = o.exports.emit, t.emitWarning = y, t.env = o.exports.env, t.execArgv = P, t.execPath = S, t.exit = y, t.features = w, t.kill = y, t.listeners = o.exports.listeners, t.memoryUsage = y, t.nextTick = o.exports.nextTick, t.off = o.exports.off, t.on = o.exports.on, t.once = o.exports.once, t.pid = 1, t.platform = E, t.prependListener = o.exports.prependListener, t.prependOnceListener = o.exports.prependOnceListener, t.removeAllListeners = o.exports.removeAllListeners, t.removeListener = o.exports.removeListener, t.title = o.exports.title, t.umask = o.exports.umask, t.uptime = y, t.uvCounters = y, t.version = o.exports.version, t.versions = o.exports.versions, e.exports = A
+                t.addListener = o.exports.addListener, t.arch = I, t.argv = o.exports.argv, t.binding = b, t.browser = g, t.chdir = o.exports.chdir, t.cwd = o.exports.cwd, t.default = x, t.dlopen = y, t.emit = o.exports.emit, t.emitWarning = y, t.env = o.exports.env, t.execArgv = P, t.execPath = S, t.exit = y, t.features = w, t.kill = y, t.listeners = o.exports.listeners, t.memoryUsage = y, t.nextTick = o.exports.nextTick, t.off = o.exports.off, t.on = o.exports.on, t.once = o.exports.once, t.pid = 1, t.platform = E, t.prependListener = o.exports.prependListener, t.prependOnceListener = o.exports.prependOnceListener, t.removeAllListeners = o.exports.removeAllListeners, t.removeListener = o.exports.removeListener, t.title = o.exports.title, t.umask = o.exports.umask, t.uptime = y, t.uvCounters = y, t.version = o.exports.version, t.versions = o.exports.versions, e.exports = x
             },
             848: function(e, t, n) {
                 "use strict";
@@ -1461,7 +1461,7 @@ function() {
         }, n.ruid = "bundler=rspack@1.7.12",
         function() {
             "use strict";
-            var e, t, r, i, o, a, l, u, s, c, d, f, h, p, m, v, y, g, b, w, E, I, S, P, A, x, C, T, k, _, O, R, N, L, B, U, D, M, j, F, H, G, z, W, V, q, K, Z, J, Y, X, $, Q, ee, et, en, er, ei, eo, ea, el, eu, es, ec, ed, ef, eh, ep, em, ev, ey, eg, eb, ew, eE, eI, eS, eP, eA, ex, eC, eT, ek, e_, eO, eR, eN, eL, eB, eU, eD, eM, ej, eF, eH, eG, ez, eW = window.jQuery,
+            var e, t, r, i, o, a, l, u, s, c, d, f, h, p, m, v, y, g, b, w, E, I, S, P, x, A, C, T, k, _, O, R, N, L, B, U, D, M, j, F, H, G, z, W, V, q, K, Z, J, Y, X, $, Q, ee, et, en, er, ei, eo, ea, el, eu, es, ec, ed, ef, eh, ep, em, ev, ey, eg, eb, ew, eE, eI, eS, eP, ex, eA, eC, eT, ek, e_, eO, eR, eN, eL, eB, eU, eD, eM, ej, eF, eH, eG, ez, eW = window.jQuery,
                 eV = n.n(eW),
                 eq = window.Roblox;
 
@@ -1603,9 +1603,9 @@ function() {
             var e1 = window.Roblox["core-scripts"].environmentUrls,
                 e2 = n.n(e1),
                 e3 = window.Roblox["core-lib"].http.index,
-                e4 = window.Roblox["core-lib"].url.index,
-                e5 = function() {
-                    return e4.Url.parse(e2().metricsApi).getOrThrow().withPath("/v1/games/report-event")
+                e5 = window.Roblox["core-lib"].url.index,
+                e4 = function() {
+                    return e5.Url.parse(e2().metricsApi).getOrThrow().withPath("/v1/games/report-event")
                 },
                 e6 = function(e, t, n) {
                     try {
@@ -1621,7 +1621,7 @@ function() {
                 e8 = function() {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                     t.forEach(function(e) {
-                        e6(e5, e)
+                        e6(e4, e)
                     })
                 },
                 e7 = window.Roblox["core-scripts"].http.http,
@@ -1901,8 +1901,8 @@ function() {
             var tI = window.Roblox["core-scripts"].endpoints,
                 tS = window.Roblox["core-scripts"].game,
                 tP = window.Roblox["core-scripts"].eventStream,
-                tA = window.Roblox["core-scripts"].util.url,
-                tx = "function" == typeof crypto.randomUUID,
+                tx = window.Roblox["core-scripts"].util.url,
+                tA = "function" == typeof crypto.randomUUID,
                 tC = function() {
                     var e = new Uint8Array(16);
                     crypto.getRandomValues(e);
@@ -1912,7 +1912,7 @@ function() {
                     return "".concat(t.slice(0, 4).join(""), "-").concat(t.slice(4, 6).join(""), "-").concat(t.slice(6, 8).join(""), "-") + "".concat(t.slice(8, 10).join(""), "-").concat(t.slice(10, 16).join(""))
                 },
                 tT = function() {
-                    return tx ? crypto.randomUUID() : tC()
+                    return tA ? crypto.randomUUID() : tC()
                 },
                 tk = window.Roblox["core-scripts"].meta.device,
                 t_ = function(e, t, n) {
@@ -2067,9 +2067,9 @@ function() {
                 }).apply(null, arguments)
             }
 
-            function t4(e) {
+            function t5(e) {
                 var t = "function" == typeof Map ? new Map : void 0;
-                return (t4 = function(e) {
+                return (t5 = function(e) {
                     if (null === e || -1 === Function.toString.call(e).indexOf("[native code]")) return e;
                     if ("function" != typeof e) throw TypeError("Super expression must either be null or a function");
                     if (void 0 !== t) {
@@ -2090,7 +2090,7 @@ function() {
                     }), t1(n, e)
                 })(e)
             }
-            var t5 = function(e) {
+            var t4 = function(e) {
                 function t(e) {
                     var n;
                     return t$(this, t), eQ(n = tY(this, t, ["Reason" === e.code ? void 0 : e.message, {
@@ -2120,7 +2120,7 @@ function() {
                         return e.aborted ? t.fromSignal(e) : null
                     }
                 }]), t
-            }(t4(Error));
+            }(t5(Error));
 
             function t6(e) {
                 if ("u" > typeof Symbol && null != e[Symbol.iterator] || null != e["@@iterator"]) return Array.from(e)
@@ -2561,14 +2561,14 @@ function() {
                         return t$(this, t), tY(this, t, ["Encountered Promise during synchronous parse. Use .parseAsync() instead."])
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 no = function(e) {
                     function t(e) {
                         var n;
                         return t$(this, t), (n = tY(this, t, ["Encountered unidirectional transform during encode: ".concat(e)])).name = "ZodEncodeError", n
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 na = {};
 
             function nl(e) {
@@ -2733,7 +2733,7 @@ function() {
                         })
                     })()
                 }),
-                nA = (r = nI, function(e, t, n) {
+                nx = (r = nI, function(e, t, n) {
                     var i = n ? tl(e0({}, n), {
                             async: !1
                         }) : {
@@ -2754,7 +2754,7 @@ function() {
                         data: o.value
                     }
                 }),
-                nx = (i = nI, function(e, t, n) {
+                nA = (i = nI, function(e, t, n) {
                     return eZ(function() {
                         var r, o;
                         return eJ(this, function(a) {
@@ -2925,14 +2925,14 @@ function() {
                     e["~standard"] = {
                         validate: function(t) {
                             try {
-                                var n, r = nA(e, t);
+                                var n, r = nx(e, t);
                                 return r.success ? {
                                     value: r.data
                                 } : {
                                     issues: null == (n = r.error) ? void 0 : n.issues
                                 }
                             } catch (n) {
-                                return nx(e, t).then(function(e) {
+                                return nA(e, t).then(function(e) {
                                     var t;
                                     return e.success ? {
                                         value: e.data
@@ -3477,7 +3477,7 @@ function() {
                             callee: e.parse
                         })
                     }, e.safeParse = function(t, n) {
-                        return nA(e, t, n)
+                        return nx(e, t, n)
                     }, e.parseAsync = function(t, n) {
                         return eZ(function() {
                             return eJ(this, function(r) {
@@ -3489,7 +3489,7 @@ function() {
                     }, e.safeParseAsync = function(t, n) {
                         return eZ(function() {
                             return eJ(this, function(r) {
-                                return [2, nx(e, t, n)]
+                                return [2, nA(e, t, n)]
                             })
                         })()
                     }, e.check = function() {
@@ -3531,14 +3531,14 @@ function() {
                 n3 = nr("ZodMiniArray", function(e, t) {
                     nU.init(e, t), nQ.init(e, t)
                 }),
-                n4 = nr("ZodMiniObject", function(e, t) {
+                n5 = nr("ZodMiniObject", function(e, t) {
                     nM.init(e, t), nQ.init(e, t), nf(e, "shape", function() {
                         return t.shape
                     })
                 });
 
-            function n5(e, t) {
-                return new n4(e0({
+            function n4(e, t) {
+                return new n5(e0({
                     type: "object",
                     shape: null != e ? e : {}
                 }, nm(t)))
@@ -3602,7 +3602,7 @@ function() {
                         }]), "cause", void 0), n.cause = e, n
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 rc = function(e) {
                     function t(e) {
                         var n;
@@ -3611,7 +3611,7 @@ function() {
                         }]), "cause", void 0), n.cause = e, n
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 rd = function(e) {
                     var t;
                     try {
@@ -3640,9 +3640,9 @@ function() {
                     }
                 },
                 rh = function(e, t) {
-                    return e4.Url.parse("".concat(e.replace(/\/+$/, "")).concat(t)).getOrThrow()
+                    return e5.Url.parse("".concat(e.replace(/\/+$/, "")).concat(t)).getOrThrow()
                 },
-                rp = n5({
+                rp = n4({
                     status: n1()
                 }),
                 rm = ["Unknown", "BootstrapperInstalling", "AppStarted", "AcquiringGame", "JoiningGame", "InGame", "LeftGame"],
@@ -3729,7 +3729,7 @@ function() {
                     isUwpApp: "isUWPApp",
                     isPcgdkApp: "isPcGdkApp"
                 },
-                rP = n5({
+                rP = n4({
                     browser: rI(["chrome", "edge", "firefox", "safari", "unknown"], "unknown"),
                     operatingSystem: rI(["ios", "android", "osx", "windows", "windowsPhone", "xboxOne", "xboxOneSTx", "playStation", "chromeOS", "unknown"], "unknown"),
                     deviceType: rI(["computer", "tablet", "phone", "console", "vr", "unknown"], "unknown"),
@@ -3755,7 +3755,7 @@ function() {
                     isMac: rE,
                     isWindows: rE
                 }),
-                rA = Object.assign(ro(n9(function(e) {
+                rx = Object.assign(ro(n9(function(e) {
                     if (!((void 0 === e ? "undefined" : (0, tK._)(e)) === "object" && null != e && !Array.isArray(e))) return e;
                     var t = e0({}, e),
                         n = !0,
@@ -3781,7 +3781,7 @@ function() {
                 }), rP), {
                     shape: rP.shape
                 }),
-                rx = {
+                rA = {
                     browser: "unknown",
                     deviceType: "unknown",
                     operatingSystem: "unknown",
@@ -3808,15 +3808,15 @@ function() {
                     isWindows: !1
                 },
                 rC = function() {
-                    if (null == tB) return rx;
+                    if (null == tB) return rA;
                     var e = tB.querySelector('meta[name="device-meta"]');
                     if (null != e) {
-                        var t, n, r = rA.safeParse(e.dataset);
+                        var t, n, r = rx.safeParse(e.dataset);
                         if (r.success) return tl(e0({}, r.data), {
                             browser: "unknown" === r.data.browser ? (t = null != (n = null == tU ? void 0 : tU.userAgent) ? n : "", /Firefox\/|FxiOS\//i.test(t) ? "firefox" : /Edg(?:e|A|iOS)?\//i.test(t) ? "edge" : /Chrome\/|CriOS\//i.test(t) ? "chrome" : /Safari\//i.test(t) ? "safari" : "unknown") : r.data.browser
                         })
                     }
-                    return rx
+                    return rA
                 },
                 rT = function() {
                     try {
@@ -4060,8 +4060,8 @@ function() {
                     })
                 },
                 r3 = 0,
-                r4 = null,
-                r5 = function(e) {
+                r5 = null,
+                r4 = function(e) {
                     return null != e && !e.finished.aborted
                 },
                 r6 = function(e) {
@@ -4081,7 +4081,7 @@ function() {
                 },
                 r9 = function(e) {
                     var t;
-                    (void 0 === (t = e.data) ? "undefined" : (0, tK._)(t)) === "object" && null != t && "type" in t && ("launch" === t.type || "webPlay" === t.type) && r5(r4) && r7(r4, "webPlay" === e.data.type ? "webPlay" : "otherTab")
+                    (void 0 === (t = e.data) ? "undefined" : (0, tK._)(t)) === "object" && null != t && "type" in t && ("launch" === t.type || "webPlay" === t.type) && r4(r5) && r7(r5, "webPlay" === e.data.type ? "webPlay" : "otherTab")
                 },
                 ie = function() {
                     if (void 0 === eS) try {
@@ -4099,12 +4099,12 @@ function() {
                     } catch (e) {}
                 },
                 ir = function(e) {
-                    return r3 += 1, r5(r4) && r4.stop("deepLink" === e ? "deepLink" : "superseded"), it({
+                    return r3 += 1, r4(r5) && r5.stop("deepLink" === e ? "deepLink" : "superseded"), it({
                         type: "launch"
                     }), r3
                 },
                 ii = function() {
-                    r5(r4) && r7(r4, "webPlay"), it({
+                    r4(r5) && r7(r5, "webPlay"), it({
                         type: "webPlay"
                     })
                 },
@@ -4185,12 +4185,12 @@ function() {
                             g = function(e) {
                                 var t;
                                 return (t = i.signal, ne.fromExecutor(function(n) {
-                                    if (t.aborted) return void n(nn(t5.fromSignal(t)));
+                                    if (t.aborted) return void n(nn(t4.fromSignal(t)));
                                     var r = setTimeout(function() {
                                         n(nt(null))
                                     }, e);
                                     t.addEventListener("abort", function() {
-                                        clearTimeout(r), n(nn(t5.fromSignal(t)))
+                                        clearTimeout(r), n(nn(t4.fromSignal(t)))
                                     }, {
                                         once: !0
                                     })
@@ -4202,7 +4202,7 @@ function() {
                         }) : (null == r ? void 0 : r.aborted) === !0 ? v({
                             outcome: "no-label",
                             noLabelReason: "aborted"
-                        }) : (r4 = a, null == tL || tL.addEventListener("pagehide", p), null == r || r.addEventListener("abort", m), eZ(function() {
+                        }) : (r5 = a, null == tL || tL.addEventListener("pagehide", p), null == r || r.addEventListener("abort", m), eZ(function() {
                             var e, t, n, r, l;
                             return eJ(this, function(u) {
                                 switch (u.label) {
@@ -4254,10 +4254,10 @@ function() {
                     })
                 },
                 ia = function(e, t) {
-                    return r5(e) && e.hasDialog && (null == e.watch || e.watch.watcher === t && null == e.watch.listener && "loading" === e.dialogStatus)
+                    return r4(e) && e.hasDialog && (null == e.watch || e.watch.watcher === t && null == e.watch.listener && "loading" === e.dialogStatus)
                 },
                 il = function(e, t) {
-                    var n = r4;
+                    var n = r5;
                     if (!ia(n, t)) return null;
                     var r = {
                         watcher: t,
@@ -4288,7 +4288,7 @@ function() {
                     })), o.state
                 },
                 is = function(e) {
-                    var t = (null == r4 ? void 0 : r4.watch) == null ? null : r4;
+                    var t = (null == r5 ? void 0 : r5.watch) == null ? null : r5;
                     r2.onFallbackDialogAction(e0({
                         action: e
                     }, null == t ? {} : {
@@ -4437,7 +4437,7 @@ function() {
                 }
             }
 
-            function iA(e, t, n, r) {
+            function ix(e, t, n, r) {
                 var i = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "click";
                 n.getPlayOnWeb, n.offersDownload;
                 var o = tE(n, ["getPlayOnWeb", "offersDownload"]),
@@ -4449,7 +4449,7 @@ function() {
                 return (0, tP.sendEventWithTarget)("playGameClicked", i, a), a
             }
 
-            function ix(e) {
+            function iA(e) {
                 var t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                     n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                     r = "";
@@ -4468,14 +4468,14 @@ function() {
                 var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                     r = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                return encodeURIComponent("".concat(e2().websiteUrl, "/games/start?placeid=").concat(e).concat(ix(t, n, r)))
+                return encodeURIComponent("".concat(e2().websiteUrl, "/games/start?placeid=").concat(e).concat(iA(t, n, r)))
             }
 
             function iT(e) {
                 var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                     r = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                return encodeURIComponent("roblox://experiences/start?placeId=".concat(e).concat(ix(t, n, r)))
+                return encodeURIComponent("roblox://experiences/start?placeId=".concat(e).concat(iA(t, n, r)))
             }
             var ik = function(e, t, n, r) {
                     var i = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
@@ -4486,10 +4486,10 @@ function() {
                         s = arguments.length > 9 && void 0 !== arguments[9] && arguments[9],
                         c = (0, tk.getDeviceMeta)();
                     if ((null == c ? void 0 : c.isIosDevice) || (null == c ? void 0 : c.isAndroidDevice) || (0, tk.isIos13Ipad)() || (null == c ? void 0 : c.isChromeOs)) {
-                        var d = iA(i, e, o, l),
+                        var d = ix(i, e, o, l),
                             f = iC(e, d, u, s),
                             h = iT(e, d, u, s),
-                            p = (0, tA.composeQueryString)(e0({}, iS, a));
+                            p = (0, tx.composeQueryString)(e0({}, iS, a));
                         window.open("https://ro.blox.com/Ebh5?".concat(p, "&af_dp=").concat(h, "&af_web_dp=").concat(f, "&deep_link_value=").concat(f), "_self")
                     } else {
                         var m = "0";
@@ -4509,18 +4509,18 @@ function() {
                         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                         r = (0, tk.getDeviceMeta)();
                     if ((null == r ? void 0 : r.isIosDevice) || (null == r ? void 0 : r.isAndroidDevice) || (0, tk.isIos13Ipad)() || (null == r ? void 0 : r.isChromeOs)) {
-                        var i = iA({}, e, {}),
+                        var i = ix({}, e, {}),
                             o = iC(e, i, !1, n),
                             a = iT(e, i, !1, n),
-                            l = (0, tA.composeQueryString)(e0({}, iS, t));
+                            l = (0, tx.composeQueryString)(e0({}, iS, t));
                         window.open("https://ro.blox.com/Ebh5?".concat(l, "&af_dp=").concat(a, "&af_web_dp=").concat(o, "&deep_link_value=").concat(o), "_self")
                     } else iy((0, tS.buildPlayGameProperties)(void 0, e, void 0, void 0, void 0, void 0, void 0, !1, n), th(e, {}))
                 },
                 iO = /^(\/[a-z]{2}(-[a-z]{2})?)?\/games\/[0-9]+(\/|$)/i,
                 iR = function(e) {
-                    iA({}, e, {});
+                    ix({}, e, {});
                     var t = iO.test(window.location.pathname) ? window.location.href : (0, tI.getAbsoluteUrl)("/games/".concat(e)),
-                        n = (0, tA.composeQueryString)(eQ({
+                        n = (0, tx.composeQueryString)(eQ({
                             returnUrl: t
                         }, "signupEntry", "play"));
                     window.location.assign("".concat((0, tI.getAbsoluteUrl)("/CreateAccount"), "?").concat(n))
@@ -4558,7 +4558,7 @@ function() {
                 },
                 iB = function(e, t) {
                     try {
-                        var n = e4.UrlSearchParams.parse(window.location.search).get("shareLinkSourceType");
+                        var n = e5.UrlSearchParams.parse(window.location.search).get("shareLinkSourceType");
                         if ((null == n ? void 0 : n.toLowerCase()) !== "experiencedetails") return;
                         (0, tP.sendEventWithTarget)("shareLinkGameJoin", "GamePlayButtonWeb", {
                             placeId: e,
@@ -4602,7 +4602,7 @@ function() {
                         r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
                         i = arguments.length > 4 ? arguments[4] : void 0;
                     iB(e, t);
-                    var o = iA(n, e, r, "PlayOnWebButtonClick", i),
+                    var o = ix(n, e, r, "PlayOnWebButtonClick", i),
                         a = o.joinAttemptId,
                         l = o.joinAttemptOrigin;
                     return tj() && "string" == typeof a && "" !== a ? {
@@ -4702,7 +4702,7 @@ function() {
                         d: "M10 2.75C8.56609 2.75 7.16438 3.1752 5.97212 3.97185C4.77986 4.76849 3.85061 5.90078 3.30188 7.22554C2.75314 8.55031 2.60957 10.008 2.88931 11.4144C3.16905 12.8208 3.85955 14.1126 4.87348 15.1265C5.88741 16.1405 7.17924 16.831 8.5856 17.1107C9.99196 17.3904 11.4497 17.2469 12.7745 16.6981C14.0992 16.1494 15.2315 15.2201 16.0282 14.0279C16.8248 12.8356 17.25 11.4339 17.25 10C17.25 9.58579 17.5858 9.25 18 9.25C18.4142 9.25 18.75 9.58579 18.75 10C18.75 11.7306 18.2368 13.4223 17.2754 14.8612C16.3139 16.3002 14.9473 17.4217 13.3485 18.0839C11.7496 18.7462 9.9903 18.9195 8.29296 18.5819C6.59563 18.2443 5.03653 17.4109 3.81282 16.1872C2.58911 14.9635 1.75575 13.4044 1.41813 11.707C1.08051 10.0097 1.25379 8.25037 1.91606 6.65152C2.57832 5.05267 3.69983 3.6861 5.13876 2.72464C6.57769 1.76318 8.26942 1.25 10 1.25C10.4142 1.25 10.75 1.58579 10.75 2C10.75 2.41421 10.4142 2.75 10 2.75Z"
                     }))
                 },
-                i4 = {
+                i5 = {
                     XSmall: "size-[var(--icon-size-xsmall)]",
                     Small: "size-[var(--icon-size-small)]",
                     Medium: "size-[var(--icon-size-medium)]",
@@ -4710,7 +4710,7 @@ function() {
                     XLarge: "size-[var(--icon-size-xlarge)]",
                     XXLarge: "size-[var(--icon-size-xxlarge)]"
                 },
-                i5 = eX().forwardRef(function(e, t) {
+                i4 = eX().forwardRef(function(e, t) {
                     var n = iQ([e, t]),
                         r = n[0],
                         i = n.slice(1),
@@ -4723,10 +4723,10 @@ function() {
                         ref: s,
                         "aria-hidden": "true",
                         "data-testid": "foundation-web-icon",
-                        className: i0("grow-0 shrink-0 basis-auto icon", o, i4[void 0 === a ? "Medium" : a], l)
+                        className: i0("grow-0 shrink-0 basis-auto icon", o, i5[void 0 === a ? "Medium" : a], l)
                     }, u))
                 });
-            i5.displayName = "Icon";
+            i4.displayName = "Icon";
             var i6 = (0, eY.createContext)(null);
 
             function i8(e, t) {
@@ -4891,7 +4891,7 @@ function() {
                         P = e0({
                             textDecoration: "none"
                         }, s),
-                        A = function(e) {
+                        x = function(e) {
                             return eX().createElement(eX().Fragment, null, eX().createElement(i2, null), h && eX().createElement("div", {
                                 "aria-hidden": "true",
                                 className: "absolute flex"
@@ -4900,7 +4900,7 @@ function() {
                                 height: oa[I]
                             })), eX().createElement("span", {
                                 className: i0("flex items-center min-width-0", "Large" === I || "Medium" === I ? "gap-small" : "gap-xsmall", h && "invisible")
-                            }, p && eX().createElement(i5, {
+                            }, p && eX().createElement(i4, {
                                 name: p,
                                 size: I
                             }), eX().createElement("span", {
@@ -4909,15 +4909,15 @@ function() {
                         };
                     if (g) {
                         b.as;
-                        var x = tE(b, ["as"]),
+                        var A = tE(b, ["as"]),
                             C = eX().Children.only(l);
                         return eX().createElement(or, tl(e0({
                             ref: w
-                        }, x), {
+                        }, A), {
                             className: S,
                             style: P,
                             "aria-disabled": d || void 0
-                        }), eX().cloneElement(C, {}, A(C.props.children)))
+                        }), eX().cloneElement(C, {}, x(C.props.children)))
                     }
                     if ("a" === b.as) {
                         b.as;
@@ -4930,7 +4930,7 @@ function() {
                             href: d ? void 0 : T,
                             className: S,
                             style: P
-                        }), A(l))
+                        }), x(l))
                     }
                     b.as;
                     var _ = tE(b, ["as"]);
@@ -4941,7 +4941,7 @@ function() {
                         disabled: d,
                         className: S,
                         style: P
-                    }), A(l))
+                    }), x(l))
                 }),
                 od = window.Roblox.NavigationService,
                 of = window.Roblox.ExperimentationService,
@@ -5004,7 +5004,7 @@ function() {
                         return new oS
                     }
                 },
-                oA = {
+                ox = {
                     variadic: function(e, t) {
                         var n, r;
                         return n = t.cache.create(), r = t.serializer, oE.bind(this, e, n, r)
@@ -5014,14 +5014,14 @@ function() {
                         return n = t.cache.create(), r = t.serializer, ow.bind(this, e, n, r)
                     }
                 },
-                ox = function(e) {
+                oA = function(e) {
                     function t(e, n) {
                         t$(this, t);
                         var r, i = e;
                         return n && (i += ": " + n), (r = tY(this, t, [i])).code = e, n && (r.originalMessage = n), r
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 oC = ((L = oC || {}).MISSING_MESSAGE = "MISSING_MESSAGE", L.MISSING_FORMAT = "MISSING_FORMAT", L.ENVIRONMENT_FALLBACK = "ENVIRONMENT_FALLBACK", L.INSUFFICIENT_PATH = "INSUFFICIENT_PATH", L.INVALID_MESSAGE = "INVALID_MESSAGE", L.INVALID_KEY = "INVALID_KEY", L.FORMATTING_ERROR = "FORMATTING_ERROR", L);
 
             function oT(e, t) {
@@ -5038,7 +5038,7 @@ function() {
                             }
                         }
                     },
-                    strategy: oA.variadic
+                    strategy: ox.variadic
                 })
             }
 
@@ -6320,14 +6320,14 @@ function() {
                             return "[formatjs Error: ".concat(this.code, "] ").concat(this.message)
                         }
                     }]), t
-                }(t4(Error)),
-                o4 = function(e) {
+                }(t5(Error)),
+                o5 = function(e) {
                     function t(e, n, r, i) {
                         return t$(this, t), tY(this, t, ['Invalid values for "'.concat(e, '": "').concat(n, '". Options are "').concat(Object.keys(r).join('", "'), '"'), "INVALID_VALUE", i])
                     }
                     return t2(t, e), t
                 }(o3),
-                o5 = function(e) {
+                o4 = function(e) {
                     function t(e, n, r) {
                         return t$(this, t), tY(this, t, ['Value for "'.concat(e, '" must be of type ').concat(n), "INVALID_VALUE", r])
                     }
@@ -6354,7 +6354,7 @@ function() {
                     }
                 }
             }
-            var o7 = ((eA = function() {
+            var o7 = ((ex = function() {
                 function e(t) {
                     var n, r = this,
                         i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e.defaultLocale,
@@ -6443,7 +6443,7 @@ function() {
                                             var E = p.children,
                                                 I = p.value,
                                                 S = o[I];
-                                            if ("function" != typeof S) throw new o5(I, "function", l);
+                                            if ("function" != typeof S) throw new o4(I, "function", l);
                                             var P = S(e(E, n, r, i, o, a).map(function(e) {
                                                 return e.value
                                             }));
@@ -6455,10 +6455,10 @@ function() {
                                             })))
                                         }
                                         if (5 === p.type) {
-                                            var A = v,
-                                                x = (Object.prototype.hasOwnProperty.call(p.options, A) ? p.options[A] : void 0) || p.options.other;
-                                            if (!x) throw new o4(p.value, v, Object.keys(p.options), l);
-                                            u.push.apply(u, t8(e(x.value, n, r, i, o)));
+                                            var x = v,
+                                                A = (Object.prototype.hasOwnProperty.call(p.options, x) ? p.options[x] : void 0) || p.options.other;
+                                            if (!A) throw new o5(p.value, v, Object.keys(p.options), l);
+                                            u.push.apply(u, t8(e(A.value, n, r, i, o)));
                                             continue
                                         }
                                         if (6 === p.type) {
@@ -6472,7 +6472,7 @@ function() {
                                                     }).select(k - (p.offset || 0));
                                                 T = (Object.prototype.hasOwnProperty.call(p.options, _) ? p.options[_] : void 0) || p.options.other
                                             }
-                                            if (!T) throw new o4(p.value, v, Object.keys(p.options), l);
+                                            if (!T) throw new o5(p.value, v, Object.keys(p.options), l);
                                             var O = (void 0 === v ? "undefined" : (0, tK._)(v)) === "bigint" ? Number(v) : v;
                                             u.push.apply(u, t8(e(T.value, n, r, i, o, O - (p.offset || 0))));
                                             continue
@@ -6527,21 +6527,21 @@ function() {
                                 return t3(Intl.NumberFormat, t8(t))
                             }, {
                                 cache: o8(e.number),
-                                strategy: oA.variadic
+                                strategy: ox.variadic
                             }),
                             getDateTimeFormat: ob(function() {
                                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                                 return t3(Intl.DateTimeFormat, t8(t))
                             }, {
                                 cache: o8(e.dateTime),
-                                strategy: oA.variadic
+                                strategy: ox.variadic
                             }),
                             getPluralRules: ob(function() {
                                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                                 return t3(Intl.PluralRules, t8(t))
                             }, {
                                 cache: o8(e.pluralRules),
-                                strategy: oA.variadic
+                                strategy: ox.variadic
                             })
                         }
                     }(this.formatterCache)
@@ -6552,12 +6552,12 @@ function() {
                         return e.memoizedDefaultLocale || (e.memoizedDefaultLocale = new Intl.NumberFormat().resolvedOptions().locale), e.memoizedDefaultLocale
                     }
                 }]), e
-            }()).memoizedDefaultLocale = null, eA.resolveLocale = function(e) {
+            }()).memoizedDefaultLocale = null, ex.resolveLocale = function(e) {
                 if (void 0 !== Intl.Locale) {
                     var t = Intl.NumberFormat.supportedLocalesOf(e);
                     return new Intl.Locale(t.length > 0 ? t[0] : "string" == typeof e ? e : e[0])
                 }
-            }, eA.__parse = function(e) {
+            }, ex.__parse = function(e) {
                 var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     n = new o1(e, t = e0({
                         shouldParseSkeletons: !0,
@@ -6574,7 +6574,7 @@ function() {
                         else 2 === t.type && oH(t.style) || (3 === t.type || 4 === t.type) && oG(t.style) ? delete t.style.location : 8 === t.type && e(t.children)
                     })
                 }(n.val), n.val
-            }, eA.formats = {
+            }, ex.formats = {
                 number: {
                     integer: {
                         maximumFractionDigits: 0
@@ -6632,7 +6632,7 @@ function() {
                         timeZoneName: "short"
                     }
                 }
-            }, eA);
+            }, ex);
 
             function o9() {
                 for (var e, t, n, r, i, o = arguments.length, a = Array(o), l = 0; l < o; l++) a[l] = arguments[l];
@@ -6640,8 +6640,8 @@ function() {
                     s = (u[0], u[1]),
                     c = u[2],
                     d = u[3];
-                if (Array.isArray(s)) throw new ox(oC.INVALID_MESSAGE, void 0);
-                if ("object" == (void 0 === s ? "undefined" : (0, tK._)(s))) throw new ox(oC.INSUFFICIENT_PATH, void 0);
+                if (Array.isArray(s)) throw new oA(oC.INVALID_MESSAGE, void 0);
+                if ("object" == (void 0 === s ? "undefined" : (0, tK._)(s))) throw new oA(oC.INSUFFICIENT_PATH, void 0);
                 if ("string" == typeof s) {
                     var f = c || /'[{}<#|']/.test(s) ? void 0 : s;
                     if (f) return f
@@ -6697,7 +6697,7 @@ function() {
                         })
                     })
                 } catch (e) {
-                    throw new ox(oC.INVALID_MESSAGE, void 0)
+                    throw new oA(oC.INVALID_MESSAGE, void 0)
                 }
                 var b = i.format(c);
                 return (0, eY.isValidElement)(b) || Array.isArray(b) || "string" == typeof b ? b : String(b)
@@ -6856,7 +6856,7 @@ function() {
             }
 
             function av() {
-                return null != ex || (ex = "".concat(e2().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), ex
+                return null != eA || (eA = "".concat(e2().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), eA
             }
             var ay = function() {},
                 ag = function(e, t) {
@@ -6868,8 +6868,8 @@ function() {
                 aI = ag(6, 2),
                 aS = ag(8, 2),
                 aP = ag(1, 2),
-                aA = ag(2, 1),
-                ax = ag(3, 0),
+                ax = ag(2, 1),
+                aA = ag(3, 0),
                 aC = ag(5, 2);
             ag(1, 2), ag(2, 1), ag(3, 0), ag(4, 2), ag(5, 2), ag(6, 0), ag(8, 2);
             var aT = ag(4, 0),
@@ -6966,7 +6966,7 @@ function() {
 
             function aD(e) {
                 var t = new aB;
-                if (t.writeVarint(aP), t.writeString(e.name), t.writeVarint(aA), t.writeDouble(e.value), t.writeVarint(ax), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+                if (t.writeVarint(aP), t.writeString(e.name), t.writeVarint(ax), t.writeDouble(e.value), t.writeVarint(aA), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
                     var n = function(e) {
                         var t = new aB,
                             n = !0,
@@ -7346,7 +7346,7 @@ function() {
                 a0 = function(e) {
                     var t, n, r, i, o, a, l, u, s, c, d, f, h, p = (t = ap(e), n = {
                         "!": aa().messages
-                    }, r = t ? "!.".concat(t) : "!", o = (i = aa()).cache, a = i.formats, l = i.formatters, u = i.getMessageFallback, s = i.locale, c = i.onError, d = i.timeZone, f = n["!"], h = "!" === r ? void 0 : r.slice(2), d || al || !au || (al = !0, c(new ox(oC.ENVIRONMENT_FALLBACK, void 0))), (0, eY.useMemo)(function() {
+                    }, r = t ? "!.".concat(t) : "!", o = (i = aa()).cache, a = i.formats, l = i.formatters, u = i.getMessageFallback, s = i.locale, c = i.onError, d = i.timeZone, f = n["!"], h = "!" === r ? void 0 : r.slice(2), d || al || !au || (al = !0, c(new oA(oC.ENVIRONMENT_FALLBACK, void 0))), (0, eY.useMemo)(function() {
                         var e, t;
                         return t = function(e, t, n) {
                                 try {
@@ -7355,7 +7355,7 @@ function() {
                                     if (!r) throw Error(n);
                                     return r
                                 } catch (e) {
-                                    return new ox(oC.MISSING_MESSAGE, e.message)
+                                    return new oA(oC.MISSING_MESSAGE, e.message)
                                 }
                             }((e = {
                                 cache: o,
@@ -7379,10 +7379,10 @@ function() {
                                     u = e.namespace,
                                     s = e.onError,
                                     c = e.timeZone,
-                                    d = (0, tX._)(l, ox);
+                                    d = (0, tX._)(l, oA);
 
                                 function f(e, t, n, r) {
-                                    var i = new ox(t, n);
+                                    var i = new oA(t, n);
                                     return s(i), null != r ? r : o({
                                         error: i,
                                         key: e,
@@ -7425,7 +7425,7 @@ function() {
                                             timeZone: c
                                         })
                                     } catch (t) {
-                                        return (0, tX._)(t, ox) ? (v = t.code, y = t.originalMessage) : (v = oC.FORMATTING_ERROR, y = t.message), f(e, v, y, p)
+                                        return (0, tX._)(t, oA) ? (v = t.code, y = t.originalMessage) : (v = oC.FORMATTING_ERROR, y = t.message), f(e, v, y, p)
                                     }
                                 }
 
@@ -7519,7 +7519,7 @@ function() {
                         return a1([p, h, f, d, c, s, u])
                     }, [u, s, c, d, f, h, p])
                 },
-                a4 = function(e) {
+                a5 = function(e) {
                     var t = e.onButtonClick,
                         n = e.buttonWidth,
                         r = e.buttonClassName,
@@ -7537,7 +7537,7 @@ function() {
                         })]
                     })
                 },
-                a5 = function(e) {
+                a4 = function(e) {
                     var t = e.universeId,
                         n = e.buttonClassName,
                         r = e.pageContext,
@@ -7557,12 +7557,12 @@ function() {
                                 e8(tp.PlayButtonUpsellExperienceApprovalError)
                             }) : e8(tp.PlayButtonUpsellExperienceApprovalError)
                         }, [t, r]);
-                    return (0, iz.jsx)(a4, {
+                    return (0, iz.jsx)(a5, {
                         onButtonClick: i,
                         buttonClassName: n
                     })
                 };
-            a5.defaultProps = {
+            a4.defaultProps = {
                 buttonClassName: void 0
             };
             var a6 = function(e) {
@@ -7595,7 +7595,7 @@ function() {
                     return eX().createElement("button", e0({
                         type: "button",
                         className: i0("foundation-web-close-affordance flex stroke-none bg-none cursor-pointer", i1, a7[t], a8[n], r && "radius-circle", i)
-                    }, o), eX().createElement(i2, null), eX().createElement(i5, {
+                    }, o), eX().createElement(i2, null), eX().createElement(i4, {
                         name: "icon-regular-x",
                         size: n
                     }))
@@ -7833,8 +7833,8 @@ function() {
                 return "function" == typeof e ? e(t) : e && (e.current = t), e
             }
             var lP = "u" > typeof window ? eY.useLayoutEffect : eY.useEffect,
-                lA = new WeakMap,
-                lx = (void 0 === U && (U = {}), (void 0 === D && (D = function(e) {
+                lx = new WeakMap,
+                lA = (void 0 === U && (U = {}), (void 0 === D && (D = function(e) {
                     return e
                 }), M = [], j = !1, F = {
                     read: function() {
@@ -7934,7 +7934,7 @@ function() {
                                 }
                             }
                         })[0]).callback = r, o = i.facade, lP(function() {
-                            var e = lA.get(o);
+                            var e = lx.get(o);
                             if (e) {
                                 var t = new Set(e),
                                     r = new Set(n),
@@ -7945,11 +7945,11 @@ function() {
                                     t.has(e) || lS(e, i)
                                 })
                             }
-                            lA.set(o, n)
+                            lx.set(o, n)
                         }, [n]), o),
-                        A = lb(lb({}, S), u);
+                        x = lb(lb({}, S), u);
                     return eY.createElement(eY.Fragment, null, p && eY.createElement(v, {
-                        sideCar: lx,
+                        sideCar: lA,
                         removeScrollBar: h,
                         shards: m,
                         noRelative: y,
@@ -7959,9 +7959,9 @@ function() {
                         allowPinchZoom: !!w,
                         lockRef: a,
                         gapMode: I
-                    }), c ? eY.cloneElement(eY.Children.only(d), lb(lb({}, A), {
+                    }), c ? eY.cloneElement(eY.Children.only(d), lb(lb({}, x), {
                         ref: P
-                    })) : eY.createElement(void 0 === E ? "div" : E, lb({}, A, {
+                    })) : eY.createElement(void 0 === E ? "div" : E, lb({}, x, {
                         className: f,
                         ref: P
                     }), d))
@@ -8261,7 +8261,7 @@ function() {
                         noRelative: e.noRelative,
                         gapMode: e.gapMode
                     }) : null)
-                }, lx.useMedium(H), lk),
+                }, lA.useMedium(H), lk),
                 l3 = eY.forwardRef(function(e, t) {
                     return eY.createElement(lT, lb({}, e, {
                         ref: t,
@@ -8269,8 +8269,8 @@ function() {
                     }))
                 });
             l3.classNames = lT.classNames;
-            var l4 = new WeakMap,
-                l5 = new WeakMap,
+            var l5 = new WeakMap,
+                l4 = new WeakMap,
                 l6 = {},
                 l8 = 0,
                 l7 = function(e) {
@@ -8299,9 +8299,9 @@ function() {
                             else try {
                                 var t = e.getAttribute(r),
                                     i = null !== t && "false" !== t,
-                                    u = (l4.get(e) || 0) + 1,
+                                    u = (l5.get(e) || 0) + 1,
                                     s = (o.get(e) || 0) + 1;
-                                l4.set(e, u), o.set(e, s), a.push(e), 1 === u && i && l5.set(e, !0), 1 === s && e.setAttribute(n, "true"), i || e.setAttribute(r, "true")
+                                l5.set(e, u), o.set(e, s), a.push(e), 1 === u && i && l4.set(e, !0), 1 === s && e.setAttribute(n, "true"), i || e.setAttribute(r, "true")
                             } catch (t) {
                                 console.error("aria-hidden: cannot operate on ", e, t)
                             }
@@ -8310,10 +8310,10 @@ function() {
                     return c(t), l.clear(), l8++,
                         function() {
                             a.forEach(function(e) {
-                                var t = l4.get(e) - 1,
+                                var t = l5.get(e) - 1,
                                     i = o.get(e) - 1;
-                                l4.set(e, t), o.set(e, i), t || (l5.has(e) || e.removeAttribute(r), l5.delete(e)), i || e.removeAttribute(n)
-                            }), --l8 || (l4 = new WeakMap, l4 = new WeakMap, l5 = new WeakMap, l6 = {})
+                                l5.set(e, t), o.set(e, i), t || (l4.has(e) || e.removeAttribute(r), l4.delete(e)), i || e.removeAttribute(n)
+                            }), --l8 || (l5 = new WeakMap, l5 = new WeakMap, l4 = new WeakMap, l6 = {})
                         }
                 },
                 ue = function(e, t, n) {
@@ -8378,8 +8378,8 @@ function() {
                         I = e.onOpenChange,
                         S = e.modal,
                         P = eY.useRef(null),
-                        A = eY.useRef(null),
-                        x = tW((s = (u = {
+                        x = eY.useRef(null),
+                        A = tW((s = (u = {
                             prop: w,
                             defaultProp: E,
                             onChange: I
@@ -8394,12 +8394,12 @@ function() {
                                 t !== s && y(t)
                             } else p(e)
                         }, [m, s, p, y])]), 2),
-                        C = x[0],
-                        T = x[1];
+                        C = A[0],
+                        T = A[1];
                     return (0, iz.jsx)(uo, {
                         scope: g,
                         triggerRef: P,
-                        contentRef: A,
+                        contentRef: x,
                         contentId: lo(),
                         titleId: lo(),
                         descriptionId: lo(),
@@ -8605,22 +8605,22 @@ function() {
                     }))
                 });
             uP.displayName = uS;
-            var uA = "DialogDescription";
+            var ux = "DialogDescription";
             eY.forwardRef(function(e, t) {
                 var n = e.__scopeDialog,
                     r = tE(e, ["__scopeDialog"]),
-                    i = ua(uA, n);
+                    i = ua(ux, n);
                 return (0, iz.jsx)(lp.p, tl(e0({
                     id: i.descriptionId
                 }, r), {
                     ref: t
                 }))
-            }).displayName = uA;
-            var ux = "DialogClose",
+            }).displayName = ux;
+            var uA = "DialogClose",
                 uC = eY.forwardRef(function(e, t) {
                     var n = e.__scopeDialog,
                         r = tE(e, ["__scopeDialog"]),
-                        i = ua(ux, n);
+                        i = ua(uA, n);
                     return (0, iz.jsx)(lp.button, tl(e0({
                         type: "button"
                     }, r), {
@@ -8634,7 +8634,7 @@ function() {
             function uT(e) {
                 return e ? "open" : "closed"
             }
-            uC.displayName = ux;
+            uC.displayName = uA;
             var uk = "DialogTitleWarning",
                 u_ = tW((G = {
                     contentName: ug,
@@ -8966,14 +8966,14 @@ function() {
                 u1 = Object.getPrototypeOf,
                 u2 = Object.getOwnPropertyDescriptor,
                 u3 = Object.freeze,
-                u4 = Object.seal,
-                u5 = Object.create,
+                u5 = Object.seal,
+                u4 = Object.create,
                 u6 = "u" > typeof Reflect && Reflect,
                 u8 = u6.apply,
                 u7 = u6.construct;
             u3 || (u3 = function(e) {
                 return e
-            }), u4 || (u4 = function(e) {
+            }), u5 || (u5 = function(e) {
                 return e
             }), u8 || (u8 = function(e, t) {
                 for (var n = arguments.length, r = Array(n > 2 ? n - 2 : 0), i = 2; i < n; i++) r[i - 2] = arguments[i];
@@ -9023,7 +9023,7 @@ function() {
                 }
             }
 
-            function sA(e, t) {
+            function sx(e, t) {
                 var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ss;
                 if (uQ && uQ(e, null), !so(t)) return e;
                 for (var r = t.length; r--;) {
@@ -9037,8 +9037,8 @@ function() {
                 return e
             }
 
-            function sx(e) {
-                var t = u5(null),
+            function sA(e) {
+                var t = u4(null),
                     n = !0,
                     r = !1,
                     i = void 0;
@@ -9080,7 +9080,7 @@ function() {
                         sb(e, s) && (so(c) ? t[s] = function(e) {
                             for (var t = 0; t < e.length; t++) sb(e, t) || (e[t] = null);
                             return e
-                        }(c) : c && (void 0 === c ? "undefined" : (0, tK._)(c)) === "object" && c.constructor === Object ? t[s] = sx(c) : t[s] = c)
+                        }(c) : c && (void 0 === c ? "undefined" : (0, tK._)(c)) === "object" && c.constructor === Object ? t[s] = sA(c) : t[s] = c)
                     }
                 } catch (e) {
                     r = !0, i = e
@@ -9118,21 +9118,21 @@ function() {
                 sU = u3(["accent-height", "accumulate", "additive", "alignment-baseline", "amplitude", "ascent", "attributename", "attributetype", "azimuth", "basefrequency", "baseline-shift", "begin", "bias", "by", "class", "clip", "clippathunits", "clip-path", "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering", "cx", "cy", "d", "dx", "dy", "diffuseconstant", "direction", "display", "divisor", "dominant-baseline", "dur", "edgemode", "elevation", "end", "exponent", "fill", "fill-opacity", "fill-rule", "filter", "filterunits", "flood-color", "flood-opacity", "font-family", "font-size", "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-weight", "fx", "fy", "g1", "g2", "glyph-name", "glyphref", "gradientunits", "gradienttransform", "height", "href", "id", "image-rendering", "in", "in2", "intercept", "k", "k1", "k2", "k3", "k4", "kerning", "keypoints", "keysplines", "keytimes", "lang", "lengthadjust", "letter-spacing", "kernelmatrix", "kernelunitlength", "lighting-color", "local", "marker-end", "marker-mid", "marker-start", "markerheight", "markerunits", "markerwidth", "maskcontentunits", "maskunits", "max", "mask", "mask-type", "media", "method", "mode", "min", "name", "numoctaves", "offset", "operator", "opacity", "order", "orient", "orientation", "origin", "overflow", "paint-order", "path", "pathlength", "patterncontentunits", "patterntransform", "patternunits", "pointer-events", "points", "preservealpha", "preserveaspectratio", "primitiveunits", "r", "rx", "ry", "radius", "refx", "refy", "repeatcount", "repeatdur", "restart", "result", "rotate", "scale", "seed", "shape-rendering", "slope", "specularconstant", "specularexponent", "spreadmethod", "startoffset", "stddeviation", "stitchtiles", "stop-color", "stop-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke", "stroke-width", "style", "surfacescale", "systemlanguage", "tabindex", "tablevalues", "targetx", "targety", "transform", "transform-origin", "text-anchor", "text-decoration", "text-orientation", "text-rendering", "textlength", "type", "u1", "u2", "unicode", "values", "vector-effect", "viewbox", "visibility", "version", "vert-adv-y", "vert-origin-x", "vert-origin-y", "width", "word-spacing", "wrap", "writing-mode", "xchannelselector", "ychannelselector", "x", "x1", "x2", "xmlns", "y", "y1", "y2", "z", "zoomandpan"]),
                 sD = u3(["accent", "accentunder", "align", "bevelled", "close", "columnalign", "columnlines", "columnspacing", "columnspan", "denomalign", "depth", "dir", "display", "displaystyle", "encoding", "fence", "frame", "height", "href", "id", "largeop", "length", "linethickness", "lquote", "lspace", "mathbackground", "mathcolor", "mathsize", "mathvariant", "maxsize", "minsize", "movablelimits", "notation", "numalign", "open", "rowalign", "rowlines", "rowspacing", "rowspan", "rspace", "rquote", "scriptlevel", "scriptminsize", "scriptsizemultiplier", "selection", "separator", "separators", "stretchy", "subscriptshift", "supscriptshift", "symmetric", "voffset", "width", "xmlns"]),
                 sM = u3(["xlink:href", "xml:id", "xlink:title", "xml:space", "xmlns:xlink"]),
-                sj = u4(/{{[\w\W]*|^[\w\W]*}}/g),
-                sF = u4(/<%[\w\W]*|^[\w\W]*%>/g),
-                sH = u4(/\${[\w\W]*/g),
-                sG = u4(/^data-[\-\w.\u00B7-\uFFFF]+$/),
-                sz = u4(/^aria-[\-\w]+$/),
-                sW = u4(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),
-                sV = u4(/^(?:\w+script|data):/i),
-                sq = u4(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),
-                sK = u4(/^html$/i),
-                sZ = u4(/^[a-z][.\w]*(-[.\w]+)+$/i),
-                sJ = u4(/<[/\w!]/g),
-                sY = u4(/<[/\w]/g),
-                sX = u4(/<\/no(script|embed|frames)/i),
-                s$ = u4(/\/>/i),
-                sQ = u3(sA({}, ["style", "script", "xmp", "iframe", "noembed", "noframes", "plaintext", "noscript"])),
+                sj = u5(/{{[\w\W]*|^[\w\W]*}}/g),
+                sF = u5(/<%[\w\W]*|^[\w\W]*%>/g),
+                sH = u5(/\${[\w\W]*/g),
+                sG = u5(/^data-[\-\w.\u00B7-\uFFFF]+$/),
+                sz = u5(/^aria-[\-\w]+$/),
+                sW = u5(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),
+                sV = u5(/^(?:\w+script|data):/i),
+                sq = u5(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),
+                sK = u5(/^html$/i),
+                sZ = u5(/^[a-z][.\w]*(-[.\w]+)+$/i),
+                sJ = u5(/<[/\w!]/g),
+                sY = u5(/<[/\w]/g),
+                sX = u5(/<\/no(script|embed|frames)/i),
+                s$ = u5(/\/>/i),
+                sQ = u3(sx({}, ["style", "script", "xmp", "iframe", "noembed", "noframes", "plaintext", "noscript"])),
                 s0 = function(e, t) {
                     if ((void 0 === e ? "undefined" : (0, tK._)(e)) !== "object" || "function" != typeof e.createPolicy) return null;
                     var n = null,
@@ -9166,13 +9166,13 @@ function() {
                     }
                 },
                 s2 = function(e, t, n, r) {
-                    return sb(e, t) && so(e[t]) ? sA(r.base ? sx(r.base) : {}, e[t], r.transform) : n
+                    return sb(e, t) && so(e[t]) ? sx(r.base ? sA(r.base) : {}, e[t], r.transform) : n
                 },
                 s3 = function(e, t, n) {
                     var r = sb(e, t) ? e[t] : void 0;
-                    return r && (void 0 === r ? "undefined" : (0, tK._)(r)) === "object" ? sx(r) : n()
+                    return r && (void 0 === r ? "undefined" : (0, tK._)(r)) === "object" ? sA(r) : n()
                 },
-                s4 = function e() {
+                s5 = function e() {
                     var t, n, r = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "u" < typeof window ? null : window,
                         i = function(t) {
                             return e(t)
@@ -9200,8 +9200,8 @@ function() {
                         I = sC(p, "attributes"),
                         S = s && s.prototype ? sC(s.prototype, "nodeType") : null,
                         P = s && s.prototype ? sC(s.prototype, "nodeName") : null,
-                        A = s && s.prototype ? sC(s.prototype, "ownerDocument") : null,
-                        x = function(e) {
+                        x = s && s.prototype ? sC(s.prototype, "ownerDocument") : null,
+                        A = function(e) {
                             return S ? S(e) : e.nodeType
                         },
                         C = function(e) {
@@ -9254,10 +9254,10 @@ function() {
                     i.isSupported = "function" == typeof u$ && "function" == typeof w && M && void 0 !== M.createHTMLDocument;
                     var W = sW,
                         V = null,
-                        q = sA({}, t8(sT).concat(t8(sk), t8(s_), t8(sR), t8(sL))),
+                        q = sx({}, t8(sT).concat(t8(sk), t8(s_), t8(sR), t8(sL))),
                         K = null,
-                        Z = sA({}, t8(sB).concat(t8(sU), t8(sD), t8(sM))),
-                        J = Object.seal(u5(null, {
+                        Z = sx({}, t8(sB).concat(t8(sU), t8(sD), t8(sM))),
+                        J = Object.seal(u4(null, {
                             tagNameCheck: {
                                 writable: !0,
                                 configurable: !1,
@@ -9279,7 +9279,7 @@ function() {
                         })),
                         Y = null,
                         X = null,
-                        $ = Object.seal(u5(null, {
+                        $ = Object.seal(u4(null, {
                             tagCheck: {
                                 writable: !0,
                                 configurable: !1,
@@ -9315,23 +9315,23 @@ function() {
                         eg = null,
                         eb = {},
                         ew = null,
-                        eE = sA({}, ["annotation-xml", "audio", "colgroup", "desc", "foreignobject", "head", "iframe", "math", "mi", "mn", "mo", "ms", "mtext", "noembed", "noframes", "noscript", "plaintext", "script", "selectedcontent", "style", "svg", "template", "thead", "title", "video", "xmp"]),
+                        eE = sx({}, ["annotation-xml", "audio", "colgroup", "desc", "foreignobject", "head", "iframe", "math", "mi", "mn", "mo", "ms", "mtext", "noembed", "noframes", "noscript", "plaintext", "script", "selectedcontent", "style", "svg", "template", "thead", "title", "video", "xmp"]),
                         eI = null,
-                        eS = sA({}, ["audio", "video", "img", "source", "image", "track"]),
+                        eS = sx({}, ["audio", "video", "img", "source", "image", "track"]),
                         eP = null,
-                        eA = sA({}, ["alt", "class", "for", "id", "label", "name", "pattern", "placeholder", "role", "summary", "title", "value", "style", "xmlns"]),
-                        ex = "http://www.w3.org/1998/Math/MathML",
+                        ex = sx({}, ["alt", "class", "for", "id", "label", "name", "pattern", "placeholder", "role", "summary", "title", "value", "style", "xmlns"]),
+                        eA = "http://www.w3.org/1998/Math/MathML",
                         eC = "http://www.w3.org/2000/svg",
                         eT = "http://www.w3.org/1999/xhtml",
                         ek = eT,
                         e_ = !1,
                         eO = null,
-                        eR = sA({}, [ex, eC, eT], sc),
+                        eR = sx({}, [eA, eC, eT], sc),
                         eN = u3(["mi", "mo", "mn", "ms", "mtext"]),
-                        eL = sA({}, eN),
+                        eL = sx({}, eN),
                         eB = u3(["annotation-xml"]),
-                        eU = sA({}, eB),
-                        eD = sA({}, ["title", "style", "font", "a", "script"]),
+                        eU = sx({}, eB),
+                        eD = sx({}, ["title", "style", "font", "a", "script"]),
                         eM = null,
                         ej = ["application/xhtml+xml", "text/html"],
                         eF = null,
@@ -9343,39 +9343,39 @@ function() {
                         eW = function() {
                             var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                             if (!eH || eH !== e) {
-                                e && (void 0 === e ? "undefined" : (0, tK._)(e)) === "object" || (e = {}), e = sx(e), eF = "application/xhtml+xml" === (eM = -1 === ej.indexOf(e.PARSER_MEDIA_TYPE) ? "text/html" : e.PARSER_MEDIA_TYPE) ? sc : ss, V = s2(e, "ALLOWED_TAGS", q, {
+                                e && (void 0 === e ? "undefined" : (0, tK._)(e)) === "object" || (e = {}), e = sA(e), eF = "application/xhtml+xml" === (eM = -1 === ej.indexOf(e.PARSER_MEDIA_TYPE) ? "text/html" : e.PARSER_MEDIA_TYPE) ? sc : ss, V = s2(e, "ALLOWED_TAGS", q, {
                                     transform: eF
                                 }), K = s2(e, "ALLOWED_ATTR", Z, {
                                     transform: eF
                                 }), eO = s2(e, "ALLOWED_NAMESPACES", eR, {
                                     transform: sc
-                                }), eP = s2(e, "ADD_URI_SAFE_ATTR", eA, {
+                                }), eP = s2(e, "ADD_URI_SAFE_ATTR", ex, {
                                     transform: eF,
-                                    base: eA
+                                    base: ex
                                 }), eI = s2(e, "ADD_DATA_URI_TAGS", eS, {
                                     transform: eF,
                                     base: eS
                                 }), ew = s2(e, "FORBID_CONTENTS", eE, {
                                     transform: eF
-                                }), Y = s2(e, "FORBID_TAGS", sx({}), {
+                                }), Y = s2(e, "FORBID_TAGS", sA({}), {
                                     transform: eF
-                                }), X = s2(e, "FORBID_ATTR", sx({}), {
+                                }), X = s2(e, "FORBID_ATTR", sA({}), {
                                     transform: eF
-                                }), eb = !!sb(e, "USE_PROFILES") && (e.USE_PROFILES && "object" === (0, tK._)(e.USE_PROFILES) ? sx(e.USE_PROFILES) : e.USE_PROFILES), Q = !1 !== e.ALLOW_ARIA_ATTR, ee = !1 !== e.ALLOW_DATA_ATTR, et = e.ALLOW_UNKNOWN_PROTOCOLS || !1, en = !1 !== e.ALLOW_SELF_CLOSE_IN_ATTR, er = e.SAFE_FOR_TEMPLATES || !1, ei = !1 !== e.SAFE_FOR_XML, eo = e.WHOLE_DOCUMENT || !1, ec = e.RETURN_DOM || !1, ed = e.RETURN_DOM_FRAGMENT || !1, ef = e.RETURN_TRUSTED_TYPE || !1, es = e.FORCE_BODY || !1, eh = !1 !== e.SANITIZE_DOM, ep = e.SANITIZE_NAMED_PROPS || !1, ev = !1 !== e.KEEP_CONTENT, ey = e.IN_PLACE || !1, W = ! function(e) {
+                                }), eb = !!sb(e, "USE_PROFILES") && (e.USE_PROFILES && "object" === (0, tK._)(e.USE_PROFILES) ? sA(e.USE_PROFILES) : e.USE_PROFILES), Q = !1 !== e.ALLOW_ARIA_ATTR, ee = !1 !== e.ALLOW_DATA_ATTR, et = e.ALLOW_UNKNOWN_PROTOCOLS || !1, en = !1 !== e.ALLOW_SELF_CLOSE_IN_ATTR, er = e.SAFE_FOR_TEMPLATES || !1, ei = !1 !== e.SAFE_FOR_XML, eo = e.WHOLE_DOCUMENT || !1, ec = e.RETURN_DOM || !1, ed = e.RETURN_DOM_FRAGMENT || !1, ef = e.RETURN_TRUSTED_TYPE || !1, es = e.FORCE_BODY || !1, eh = !1 !== e.SANITIZE_DOM, ep = e.SANITIZE_NAMED_PROPS || !1, ev = !1 !== e.KEEP_CONTENT, ey = e.IN_PLACE || !1, W = ! function(e) {
                                     try {
                                         return sE(e, ""), !0
                                     } catch (e) {
                                         return !1
                                     }
                                 }(e.ALLOWED_URI_REGEXP) ? sW : e.ALLOWED_URI_REGEXP, ek = "string" == typeof e.NAMESPACE ? e.NAMESPACE : eT, eL = s3(e, "MATHML_TEXT_INTEGRATION_POINTS", function() {
-                                    return sA({}, eN)
+                                    return sx({}, eN)
                                 }), eU = s3(e, "HTML_INTEGRATION_POINTS", function() {
-                                    return sA({}, eB)
+                                    return sx({}, eB)
                                 });
                                 var r = s3(e, "CUSTOM_ELEMENT_HANDLING", function() {
-                                    return u5(null)
+                                    return u4(null)
                                 });
-                                if (J = u5(null), sb(r, "tagNameCheck") && ez(r.tagNameCheck) && (J.tagNameCheck = r.tagNameCheck), sb(r, "attributeNameCheck") && ez(r.attributeNameCheck) && (J.attributeNameCheck = r.attributeNameCheck), sb(r, "allowCustomizedBuiltInElements") && "boolean" == typeof r.allowCustomizedBuiltInElements && (J.allowCustomizedBuiltInElements = r.allowCustomizedBuiltInElements), u4(J), er && (ee = !1), ed && (ec = !0), eb && (V = sA({}, sL), K = u5(null), !0 === eb.html && (sA(V, sT), sA(K, sB)), !0 === eb.svg && (sA(V, sk), sA(K, sU), sA(K, sM)), !0 === eb.svgFilters && (sA(V, s_), sA(K, sU), sA(K, sM)), !0 === eb.mathMl && (sA(V, sR), sA(K, sD), sA(K, sM))), $.tagCheck = null, $.attributeCheck = null, sb(e, "ADD_TAGS") && ("function" == typeof e.ADD_TAGS ? $.tagCheck = e.ADD_TAGS : so(e.ADD_TAGS) && (V === q && (V = sx(V)), sA(V, e.ADD_TAGS, eF))), sb(e, "ADD_ATTR") && ("function" == typeof e.ADD_ATTR ? $.attributeCheck = e.ADD_ATTR : so(e.ADD_ATTR) && (K === Z && (K = sx(K)), sA(K, e.ADD_ATTR, eF))), sb(e, "ADD_FORBID_CONTENTS") && so(e.ADD_FORBID_CONTENTS) && (ew === eE && (ew = sx(ew)), sA(ew, e.ADD_FORBID_CONTENTS, eF)), ev && (V["#text"] = !0), eo && sA(V, ["html", "head", "body"]), V.table && (sA(V, ["tbody"]), delete Y.tbody), e.TRUSTED_TYPES_POLICY) {
+                                if (J = u4(null), sb(r, "tagNameCheck") && ez(r.tagNameCheck) && (J.tagNameCheck = r.tagNameCheck), sb(r, "attributeNameCheck") && ez(r.attributeNameCheck) && (J.attributeNameCheck = r.attributeNameCheck), sb(r, "allowCustomizedBuiltInElements") && "boolean" == typeof r.allowCustomizedBuiltInElements && (J.allowCustomizedBuiltInElements = r.allowCustomizedBuiltInElements), u5(J), er && (ee = !1), ed && (ec = !0), eb && (V = sx({}, sL), K = u4(null), !0 === eb.html && (sx(V, sT), sx(K, sB)), !0 === eb.svg && (sx(V, sk), sx(K, sU), sx(K, sM)), !0 === eb.svgFilters && (sx(V, s_), sx(K, sU), sx(K, sM)), !0 === eb.mathMl && (sx(V, sR), sx(K, sD), sx(K, sM))), $.tagCheck = null, $.attributeCheck = null, sb(e, "ADD_TAGS") && ("function" == typeof e.ADD_TAGS ? $.tagCheck = e.ADD_TAGS : so(e.ADD_TAGS) && (V === q && (V = sA(V)), sx(V, e.ADD_TAGS, eF))), sb(e, "ADD_ATTR") && ("function" == typeof e.ADD_ATTR ? $.attributeCheck = e.ADD_ATTR : so(e.ADD_ATTR) && (K === Z && (K = sA(K)), sx(K, e.ADD_ATTR, eF))), sb(e, "ADD_FORBID_CONTENTS") && so(e.ADD_FORBID_CONTENTS) && (ew === eE && (ew = sA(ew)), sx(ew, e.ADD_FORBID_CONTENTS, eF)), ev && (V["#text"] = !0), eo && sx(V, ["html", "head", "body"]), V.table && (sx(V, ["tbody"]), delete Y.tbody), e.TRUSTED_TYPES_POLICY) {
                                     if ("function" != typeof e.TRUSTED_TYPES_POLICY.createHTML) throw sI('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
                                     if ("function" != typeof e.TRUSTED_TYPES_POLICY.createScriptURL) throw sI('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
                                     var i = t;
@@ -9389,17 +9389,17 @@ function() {
                                 u3 && u3(e), eH = e
                             }
                         },
-                        eV = sA({}, t8(sk).concat(t8(s_), t8(sO))),
-                        eq = sA({}, t8(sR).concat(t8(sN))),
+                        eV = sx({}, t8(sk).concat(t8(s_), t8(sO))),
+                        eq = sx({}, t8(sR).concat(t8(sN))),
                         eK = function(e) {
                             var t, n, r, i, o, a, l, u, s = k(e),
                                 c = ss(C(e)),
                                 d = w(e);
-                            return d && 1 === x(d) ? (l = {
+                            return d && 1 === A(d) ? (l = {
                                 namespaceURI: k(d)
                             }, u = ss(C(d))) : (l = {
                                 namespaceURI: ek
-                            }, u = "template"), !!eO[s] && (s === eC ? (t = l, n = u, t.namespaceURI === eT ? "svg" === c : t.namespaceURI === ex ? "svg" === c && ("annotation-xml" === n || eL[n]) : !!eV[c]) : s === ex ? (r = l, i = u, r.namespaceURI === eT ? "math" === c : r.namespaceURI === eC ? "math" === c && eU[i] : !!eq[c]) : s === eT ? (o = l, a = u, (o.namespaceURI !== eC || !!eU[a]) && (o.namespaceURI !== ex || !!eL[a]) && !eq[c] && (eD[c] || !eV[c])) : "application/xhtml+xml" === eM && !!eO[s])
+                            }, u = "template"), !!eO[s] && (s === eC ? (t = l, n = u, t.namespaceURI === eT ? "svg" === c : t.namespaceURI === eA ? "svg" === c && ("annotation-xml" === n || eL[n]) : !!eV[c]) : s === eA ? (r = l, i = u, r.namespaceURI === eT ? "math" === c : r.namespaceURI === eC ? "math" === c && eU[i] : !!eq[c]) : s === eT ? (o = l, a = u, (o.namespaceURI !== eC || !!eU[a]) && (o.namespaceURI !== eA || !!eL[a]) && !eq[c] && (eD[c] || !eV[c])) : "application/xhtml+xml" === eM && !!eO[s])
                         },
                         eZ = function(e) {
                             sn(i.removed, {
@@ -9428,7 +9428,7 @@ function() {
                                     v(e)
                                 } catch (e) {}
                             });
-                            var n = 1 === x(e) ? I(e) : null;
+                            var n = 1 === A(e) ? I(e) : null;
                             if (n)
                                 for (var r = n.length - 1; r >= 0; --r) {
                                     var i = n[r],
@@ -9473,7 +9473,7 @@ function() {
                             for (var n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], r = [e]; r.length > 0;) {
                                 var i = r.pop();
                                 if (!1 !== t(i)) {
-                                    if (n && 1 === x(i)) {
+                                    if (n && 1 === A(i)) {
                                         var o = E(i);
                                         to(o) && r.push(o)
                                     }
@@ -9485,7 +9485,7 @@ function() {
                         },
                         e0 = function(e) {
                             eQ(e, function(e) {
-                                1 === x(e) && e$(e)
+                                1 === A(e) && e$(e)
                             })
                         },
                         e1 = function(e) {
@@ -9497,9 +9497,9 @@ function() {
                         e2 = function(e, t) {
                             var n = sa();
                             u9(e1(e), function(e) {
-                                1 === x(e) && sl(n, e)
+                                1 === A(e) && sl(n, e)
                             }), u9(t, function(e) {
-                                1 !== x(e) || su(n, e) || e$(e)
+                                1 !== A(e) || su(n, e) || e$(e)
                             })
                         },
                         e3 = function(e, t) {
@@ -9508,7 +9508,7 @@ function() {
                                 t.element && (n = n || t.element === e, e0(t.element))
                             }), e2(e, t), n
                         },
-                        e4 = function(e, t) {
+                        e5 = function(e, t) {
                             for (var n = eg, r = null, i = function() {
                                     return r || (r = sa(), u9(t, function(e) {
                                         sl(r, e)
@@ -9519,19 +9519,19 @@ function() {
                                         o = [e],
                                         a = !1;
                                     if (u9(r, function(e) {
-                                            11 === x(e) ? sn(o, e) : a || su(n, e) || (a = su(i(), e))
+                                            11 === A(e) ? sn(o, e) : a || su(n, e) || (a = su(i(), e))
                                         }), !a) return {
                                         v: void 0
                                     };
                                     if (t >= 8) throw sI("the tree kept changing during in-place sanitization; refusing to return it");
                                     u9(o, function(t, n) {
-                                        e5(t, n > 0, e, i())
+                                        e4(t, n > 0, e, i())
                                     })
                                 }(o);
                                 if ("object" === (0, tK._)(a)) return a.v
                             }
                         },
-                        e5 = function(e, t, n, r) {
+                        e4 = function(e, t, n, r) {
                             for (var i, o = te(e); i = o.nextNode();) !(!su(r, i) || su(eg, i)) && (t && tl(z.uponSanitizeShadowNode, i, null), tf(i, n), tb(i, n), to(i.content) && tw(i.content))
                         },
                         e6 = function(e) {
@@ -9542,7 +9542,7 @@ function() {
                         },
                         e7 = function(e) {
                             ei && eQ(e, function(e) {
-                                var t = x(e);
+                                var t = A(e);
                                 if (7 === t || 8 === t && sE(sY, e.data)) {
                                     try {
                                         v(e)
@@ -9581,7 +9581,7 @@ function() {
                             return (e && r && l.insertBefore(o.createTextNode(r), l.childNodes[0] || null), ek === eT) ? H.call(n, eo ? "html" : "body")[0] : eo ? n.documentElement : l
                         },
                         te = function(e) {
-                            var t = A ? A(e) : e.ownerDocument;
+                            var t = x ? x(e) : e.ownerDocument;
                             return j.call(t || e, e, d.SHOW_ELEMENT | d.SHOW_COMMENT | d.SHOW_TEXT | d.SHOW_PROCESSING_INSTRUCTION | d.SHOW_CDATA_SECTION, null)
                         },
                         tt = function(e) {
@@ -9596,7 +9596,7 @@ function() {
                         },
                         tr = function(e) {
                             e.normalize();
-                            for (var t = A ? A(e) : e.ownerDocument, n = j.call(t || e, e, d.SHOW_TEXT | d.SHOW_COMMENT | d.SHOW_CDATA_SECTION | d.SHOW_PROCESSING_INSTRUCTION, null), r = n.nextNode(); r;) r.data = tt(r.data), r = n.nextNode()
+                            for (var t = x ? x(e) : e.ownerDocument, n = j.call(t || e, e, d.SHOW_TEXT | d.SHOW_COMMENT | d.SHOW_CDATA_SECTION | d.SHOW_PROCESSING_INSTRUCTION, null), r = n.nextNode(); r;) r.data = tt(r.data), r = n.nextNode()
                         },
                         ti = function(e) {
                             var t = P ? P(e) : null;
@@ -9646,7 +9646,7 @@ function() {
                             return eZ(e), !0
                         },
                         tc = function(e, t, n, r) {
-                            return 0 === e.length ? t : t === n || t === r ? sx(t) : t
+                            return 0 === e.length ? t : t === n || t === r ? sA(t) : t
                         },
                         td = function(e, t) {
                             return e !== t && null === w(e) && (ey && e0(e), !0)
@@ -9659,12 +9659,12 @@ function() {
                                     tagName: n,
                                     allowedTags: V
                                 }), td(e, t)) return !0;
-                            if (ei && e.hasChildNodes() && !ta(e.firstElementChild) && sE(sJ, e.textContent) && sE(sJ, e.innerHTML) || ei && sQ[n] && 1 === x(e) && k(e) === eT && (ta(e.firstElementChild) || "string" == typeof e.textContent && sE(sJ, e.textContent)) || 7 === e.nodeType || ei && 8 === e.nodeType && sE(sY, e.data)) return eZ(e), !0;
+                            if (ei && e.hasChildNodes() && !ta(e.firstElementChild) && sE(sJ, e.textContent) && sE(sJ, e.innerHTML) || ei && sQ[n] && 1 === A(e) && k(e) === eT && (ta(e.firstElementChild) || "string" == typeof e.textContent && sE(sJ, e.textContent)) || 7 === e.nodeType || ei && 8 === e.nodeType && sE(sY, e.data)) return eZ(e), !0;
                             if (Y[n] || !((0, tX._)($.tagCheck, Function) && $.tagCheck(n)) && !V[n]) {
                                 var r = ts(e, n, t);
                                 return !!(!1 === r && (tl(z.afterSanitizeElements, e, null), td(e, t))) || r
                             }
-                            if (1 === x(e) && !eK(e) || ("noscript" === n || "noembed" === n || "noframes" === n) && sE(sX, e.innerHTML)) return eZ(e), !0;
+                            if (1 === A(e) && !eK(e) || ("noscript" === n || "noembed" === n || "noframes" === n) && sE(sX, e.innerHTML)) return eZ(e), !0;
                             if (er && 3 === e.nodeType) {
                                 var o = tt(e.textContent);
                                 e.textContent !== o && (sn(i.removed, {
@@ -9678,7 +9678,7 @@ function() {
                             var r = K[t] || (0, tX._)($.attributeCheck, Function) && $.attributeCheck(t, e);
                             return !!(ee && sE(sG, t) || Q && sE(sz, t)) || (r ? !(!(eP[t] || sE(W, sf(n, sq, ""))) && ("src" !== t && "xlink:href" !== t && "href" !== t || "script" === e || 0 !== sh(n, "data:") || !eI[e]) && (!et || sE(sV, sf(n, sq, "")))) || !n : tm(e) && tu(J.tagNameCheck, e) && tu(J.attributeNameCheck, t, e) || "is" === t && J.allowCustomizedBuiltInElements && tu(J.tagNameCheck, n))
                         },
-                        tp = sA({}, ["annotation-xml", "color-profile", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "missing-glyph"]),
+                        tp = sx({}, ["annotation-xml", "color-profile", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "missing-glyph"]),
                         tm = function(e) {
                             return !tp[ss(e)] && sE(sZ, e)
                         },
@@ -9739,7 +9739,7 @@ function() {
                             var t = null,
                                 n = te(e);
                             for (tl(z.beforeSanitizeShadowDOM, e, null); t = n.nextNode();)
-                                if (tl(z.uponSanitizeShadowNode, t, null), tf(t, e), tb(t, e), to(t.content) && tw(t.content), 1 === x(t)) {
+                                if (tl(z.uponSanitizeShadowNode, t, null), tf(t, e), tb(t, e), to(t.content) && tw(t.content), 1 === A(t)) {
                                     var r = E(t);
                                     to(r) && (tE(r), tw(r))
                                 } er && tr(e), tl(z.afterSanitizeShadowDOM, e, null)
@@ -9755,7 +9755,7 @@ function() {
                                     continue
                                 }
                                 var r = n.node,
-                                    i = 1 === x(r),
+                                    i = 1 === A(r),
                                     o = b(r);
                                 if (o)
                                     for (var a = o.length - 1; a >= 0; --a) t.push({
@@ -9817,7 +9817,7 @@ function() {
                                 }
                             }(e))) throw sI("dirty is not a string, aborting");
                         if (!i.isSupported) return e;
-                        ea ? (V = el, K = eu) : eW(n), (z.uponSanitizeElement.length > 0 || z.uponSanitizeAttribute.length > 0) && (V = sx(V)), z.uponSanitizeAttribute.length > 0 && (K = sx(K)), i.removed = [];
+                        ea ? (V = el, K = eu) : eW(n), (z.uponSanitizeElement.length > 0 || z.uponSanitizeAttribute.length > 0) && (V = sA(V)), z.uponSanitizeAttribute.length > 0 && (K = sA(K)), i.removed = [];
                         var s = ey && "string" != typeof e && ta(e),
                             c = [],
                             d = eg;
@@ -9840,7 +9840,7 @@ function() {
                         try {
                             s && tE(e);
                             for (var m = te(p); l = m.nextNode();) tf(l, p), tb(l, p), to(l.content) && tw(l.content);
-                            s && e4(e, c)
+                            s && e5(e, c)
                         } catch (t) {
                             throw s && (eY(e), e3(e, c)), t
                         } finally {
@@ -9884,9 +9884,9 @@ function() {
                         z = s1()
                     }, i
                 }(),
-                s5 = s4.sanitize.bind(s4),
-                s6 = s4.isSupported;
-            s4.addHook.bind(s4), s4.removeHook.bind(s4), s4.removeHooks.bind(s4), s4.removeAllHooks.bind(s4), s4.setConfig.bind(s4), s4.clearConfig.bind(s4), s4.isValidAttribute.bind(s4), s4.version, s4.removed;
+                s4 = s5.sanitize.bind(s5),
+                s6 = s5.isSupported;
+            s5.addHook.bind(s5), s5.removeHook.bind(s5), s5.removeHooks.bind(s5), s5.removeAllHooks.bind(s5), s5.setConfig.bind(s5), s5.clearConfig.bind(s5), s5.isValidAttribute.bind(s5), s5.version, s5.removed;
             var s8 = {
                     ADD_ATTR: ["target"]
                 },
@@ -9897,8 +9897,8 @@ function() {
                     e.setAttribute("target", "_blank"), e.setAttribute("rel", "noopener noreferrer")
                 },
                 ce = function(e, t) {
-                    if (!t || !s6) return s5(e, s8);
-                    var n = s5(e, s7);
+                    if (!t || !s6) return s4(e, s8);
+                    var n = s4(e, s7);
                     if ("string" == typeof n) return n;
                     n.querySelectorAll("a").forEach(s9);
                     var r = n.ownerDocument.createElement("div");
@@ -10198,7 +10198,7 @@ function() {
                     return !v && m ? (0, iz.jsx)(a6, {
                         buttonClassName: null != n ? n : "game-play-button-action-needed-lg"
                     }) : (0, iz.jsxs)(eX().Fragment, {
-                        children: [(0, iz.jsx)(a4, {
+                        children: [(0, iz.jsx)(a5, {
                             onButtonClick: P,
                             buttonClassName: n
                         }), b && (0, iz.jsx)(cr, {
@@ -10360,7 +10360,7 @@ function() {
                                         case 1:
                                             return l.trys.push([1, 3, 4, 5]), iD(r, tm.fiatPurchaseUpsellName, tu.FiatPurchaseRequired, h), [4, ta(i, n)];
                                         case 2:
-                                            return (a = l.sent()) && (0, tA.isValidStripeCheckoutUrl)(a) && (window.location.href = a), [3, 5];
+                                            return (a = l.sent()) && (0, tx.isValidStripeCheckoutUrl)(a) && (window.location.href = a), [3, 5];
                                         case 3:
                                             return l.sent(), e8(tp.PreparePurchaseUrlError), console.error("Error preparing purchase url"), [3, 5];
                                         case 4:
@@ -10442,7 +10442,7 @@ function() {
                         var e = cb;
                         cb = [];
                         try {
-                            e3.postUntyped(e4.Url.parse("".concat(e2().beaconApi, "/v1/measurements")).getOrThrow(), e, {
+                            e3.postUntyped(e5.Url.parse("".concat(e2().beaconApi, "/v1/measurements")).getOrThrow(), e, {
                                 credentials: "include",
                                 keepalive: !0,
                                 signal: AbortSignal.timeout(3e3)
@@ -10469,7 +10469,7 @@ function() {
                         o = r.waitMs;
                     cb.length >= i ? cE() : cw || (cw = !0, setTimeout(cE, o))
                 },
-                cA = function() {
+                cx = function() {
                     var e, t;
                     return {
                         promise: new Promise(function(n, r) {
@@ -10479,14 +10479,14 @@ function() {
                         reject: t
                     }
                 },
-                cx = "150x150",
+                cA = "150x150",
                 cC = "webp",
                 cT = function(e) {
                     var t, n, r, i;
-                    return "".concat(e.type, ":").concat(e.targetId, ":").concat(null != (t = e.size) ? t : cx, ":").concat(null != (n = e.format) ? n : cC, ":").concat(null != (r = e.version) ? r : "", ":").concat(null != (i = e.headShape) ? i : "", ":").concat(e.includeBackground ? "bg" : "", ":").concat(e.includeProfileFrame ? "frame" : "")
+                    return "".concat(e.type, ":").concat(e.targetId, ":").concat(null != (t = e.size) ? t : cA, ":").concat(null != (n = e.format) ? n : cC, ":").concat(null != (r = e.version) ? r : "", ":").concat(null != (i = e.headShape) ? i : "", ":").concat(e.includeBackground ? "bg" : "", ":").concat(e.includeProfileFrame ? "frame" : "")
                 },
-                ck = n5({
-                    data: (q = n5({
+                ck = n4({
+                    data: (q = n4({
                         requestId: n1(),
                         state: new n8(e0({
                             type: "literal",
@@ -10536,13 +10536,13 @@ function() {
                         return eJ(this, function(i) {
                             switch (i.label) {
                                 case 0:
-                                    return t = e4.Url.parse(e2().thumbnailsApi).getOrThrow().withPath("/v1/batch"), n = e.map(function(e) {
+                                    return t = e5.Url.parse(e2().thumbnailsApi).getOrThrow().withPath("/v1/batch"), n = e.map(function(e) {
                                         var t, n;
                                         return e0({
                                             requestId: cT(e),
                                             type: e.type,
                                             targetId: e.targetId,
-                                            size: null != (t = e.size) ? t : cx,
+                                            size: null != (t = e.size) ? t : cA,
                                             format: null != (n = e.format) ? n : cC
                                         }, null != e.version ? {
                                             version: e.version
@@ -10573,11 +10573,11 @@ function() {
                     return null != (n = e.get(cT(t))) ? n : {
                         state: "Error"
                     }
-                }, a = K, l = Z, s = a.delay, c = a.maxSize, d = [], f = cA(), h = function() {
+                }, a = K, l = Z, s = a.delay, c = a.maxSize, d = [], f = cx(), h = function() {
                     var e = f.resolve,
                         t = f.reject,
                         n = d;
-                    d = [], f = cA(), l(n).then(e).catch(t)
+                    d = [], f = cx(), l(n).then(e).catch(t)
                 }, Y = function(e) {
                     0 === d.length && (u = setTimeout(h, s)), d.push(e);
                     var t = f.promise;
@@ -10702,8 +10702,8 @@ function() {
                         I = E.data,
                         S = E.isError,
                         P = E.error,
-                        A = E.isPending,
-                        x = E.isLoading,
+                        x = E.isPending,
+                        A = E.isLoading,
                         C = E.failureCount,
                         T = void 0 !== I;
                     (0, eY.useEffect)(function() {
@@ -10719,7 +10719,7 @@ function() {
                     }, [S, P, r]);
                     var k = null != (t = null == I ? void 0 : I.imageUrl) ? t : null,
                         _ = (null == I ? void 0 : I.state) === "Blocked" ? "icon-blocked" : (null == I ? void 0 : I.state) === "InReview" ? "icon-in-review" : (null == I ? void 0 : I.state) === "Error" ? "icon-broken" : S ? P === cm ? "icon-pending" : "icon-broken" : "",
-                        O = null != A ? A : x,
+                        O = null != x ? x : A,
                         R = ["thumbnail-2d-container float-left overflow-hidden", void 0 === f ? "" : f, _, O && "thumbnail-2d-loading"].filter(Boolean).join(" ");
                     return (0, iz.jsxs)("span", {
                         className: R,
@@ -10894,31 +10894,20 @@ function() {
                     } catch (e) {}
                     return function() {}
                 },
-                cF = aK("PlayButton"),
-                cH = function(e) {
-                    cF("PlayOnWebImpression", {
-                        source: e
-                    })
-                },
-                cG = function(e) {
-                    cF("PlayOnWebClick", {
-                        source: e
-                    })
-                },
-                cz = function(e, t, n) {
+                cF = function(e, t, n) {
                     var r = (0, eY.useRef)(!1);
                     (0, eY.useEffect)(function() {
                         r.current = !1
                     }, [t]), (0, eY.useEffect)(function() {
-                        if (n && e.current && !r.current) return cj({
-                            element: e.current,
+                        if (e && !r.current) return cj({
+                            element: e,
                             threshold: .5
                         }, function(e, t) {
-                            e && !r.current && (r.current = !0, cH("playOnWebButton"), t.disconnect())
+                            e && !r.current && (r.current = !0, n(), t.disconnect())
                         })
                     }, [e, t, n])
                 },
-                cW = {
+                cH = {
                     create: function(e) {
                         var t = e.userId;
                         return eZ(function() {
@@ -10950,7 +10939,7 @@ function() {
                             return eJ(this, function(n) {
                                 switch (n.label) {
                                     case 0:
-                                        return [4, cW.create(t)];
+                                        return [4, cH.create(t)];
                                     case 1:
                                         return [2, e === n.sent()]
                                 }
@@ -10958,9 +10947,20 @@ function() {
                         })()
                     }
                 },
-                cV = new Map([
-                    ["3f", cW]
+                cG = new Map([
+                    ["3f", cH]
                 ]),
+                cz = aK("PlayButton"),
+                cW = function(e) {
+                    cz("PlayOnWebImpression", {
+                        source: e
+                    })
+                },
+                cV = function(e) {
+                    cz("PlayOnWebClick", {
+                        source: e
+                    })
+                },
                 cq = function(e) {
                     var t = e.placeId,
                         n = e.rootPlaceId,
@@ -10975,7 +10975,7 @@ function() {
                         d = e.source,
                         f = e.onOpened,
                         h = e.showedMaturityRating;
-                    cG(d), ii();
+                    cV(d), ii();
                     var p = iG(t, r, a, s, c),
                         m = p.joinAttemptId,
                         v = p.joinAttemptOrigin,
@@ -11062,7 +11062,9 @@ function() {
                         d = e.source,
                         f = e.onOpened,
                         h = e.showedMaturityRating,
-                        p = (0, eY.useCallback)(function() {
+                        p = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+                        m = p.skipPlayabilityFetch,
+                        v = (0, eY.useCallback)(function() {
                             cq({
                                 placeId: n,
                                 rootPlaceId: r,
@@ -11078,10 +11080,13 @@ function() {
                                 showedMaturityRating: h
                             })
                         }, [n, r, i, o, a, l, u, s, c, d, f, h]),
-                        m = cJ(i, p, t);
+                        y = cJ(i, v, t, void 0 !== m && m);
                     return {
-                        playOnWeb: m.doGameLaunchWithPlayableUxTreatment,
-                        playableUxTreatmentModal: m.playableUxTreatmentModal
+                        playOnWeb: y.doGameLaunchWithPlayableUxTreatment,
+                        playableUxTreatmentModal: y.playableUxTreatmentModal,
+                        reportImpression: (0, eY.useCallback)(function() {
+                            cW(d)
+                        }, [d])
                     }
                 },
                 cX = function(e) {
@@ -11096,10 +11101,11 @@ function() {
                         s = e.pageContext,
                         c = e.hasShownCompleteIarcRating,
                         d = a0("Feature.ExperienceDetails"),
-                        f = (0, eY.useRef)(null),
-                        h = !!l;
-                    cz(f, r, h);
-                    var p = cY({
+                        f = tW((0, eY.useState)(null), 2),
+                        h = f[0],
+                        p = f[1],
+                        m = !!l,
+                        v = cY({
                             placeId: t,
                             rootPlaceId: n,
                             universeId: r,
@@ -11110,33 +11116,34 @@ function() {
                             source: "playOnWebButton",
                             showedMaturityRating: void 0 !== c && c
                         }, s),
-                        m = p.playOnWeb,
-                        v = p.playableUxTreatmentModal,
-                        y = (0, eY.useCallback)(function(e) {
-                            e.preventDefault(), e.stopPropagation(), m()
-                        }, [m]);
-                    if (!h) return null;
-                    var g = d.dynamic(tf.PlayOnWeb, void 0, "Play in browser"),
-                        b = u === oy;
+                        y = v.playOnWeb,
+                        g = v.playableUxTreatmentModal;
+                    cF(h, r, v.reportImpression);
+                    var b = (0, eY.useCallback)(function(e) {
+                        e.preventDefault(), e.stopPropagation(), y()
+                    }, [y]);
+                    if (!m) return null;
+                    var w = d.dynamic(tf.PlayOnWeb, void 0, "Play in browser"),
+                        E = u === oy;
                     return (0, iz.jsxs)("div", {
                         className: "play-on-web-button-container",
                         children: [(0, iz.jsx)(oc, {
-                            ref: f,
+                            ref: p,
                             "data-testid": "play-on-web-button",
-                            variant: b ? "Emphasis" : "Standard",
+                            variant: E ? "Emphasis" : "Standard",
                             size: "Large",
                             style: ov,
-                            className: iV()("btn-full-width play-on-web-button", b ? "game-play-button-lg" : "btn-control-lg"),
-                            "aria-label": b ? g : void 0,
-                            onClick: y,
-                            children: b ? (0, iz.jsx)("span", {
+                            className: iV()("btn-full-width play-on-web-button", E ? "game-play-button-lg" : "btn-control-lg"),
+                            "aria-label": E ? w : void 0,
+                            onClick: b,
+                            children: E ? (0, iz.jsx)("span", {
                                 className: "icon icon-filled-play-large size-700"
-                            }) : g
+                            }) : w
                         }), (0, iz.jsx)("span", {
                             "data-testid": "play-on-web-beta-notice",
                             className: "text-caption-medium content-muted play-on-web-beta-notice",
                             children: d.dynamic(tf.PlayOnWebBetaNotice, void 0, "Play in browser is in beta")
-                        }), v]
+                        }), g]
                     })
                 },
                 c$ = function(e) {
@@ -11292,7 +11299,7 @@ function() {
                         }), !(void 0 !== r && r) && n]
                     }) : t
                 },
-                c4 = function(e) {
+                c5 = function(e) {
                     var t = e.iconClassName,
                         n = e.buttonWidth,
                         r = e.buttonClassName,
@@ -11317,7 +11324,7 @@ function() {
                 };
             n(977), n(818);
             (X = e_ || (e_ = {})).ItemImpressions = "itemImpressions", X.ItemAction = "itemAction", ($ = eO || (eO = {})).Games = "Games", $.Home = "Home", $.SearchLanding = "SearchLanding", $.Spotlight = "Spotlight", $.UserProfile = "UserProfile", $.GameDetail = "GameDetail", $.SongList = "SongList", $.SearchPage = "SearchPage", $.PreAuthLanding = "PreAuthLanding", (Q = eR || (eR = {})).HomePageSessionInfo = "homePageSessionInfo", Q.DiscoverPageSessionInfo = "discoverPageSessionInfo", Q.GameSearchSessionInfo = "gameSearchSessionInfo", Q.SpotlightPageSessionInfo = "spotlightPageSessionInfo", Q.PreAuthLandingPageSessionInfo = "preAuthLandingPageSessionInfo", (ee = eN || (eN = {})).ContentType = "contentType", ee.Context = "context", ee.CollectionId = "collectionId", ee.CollectionPosition = "collectionPosition", ee.CollectionComponentType = "collectionComponentType", ee.InteractionUuid = "interactionUuid", (et = eL || (eL = {})).User = "User", et.Game = "Game", et.Song = "Song", et.Look = "Look", et.Description = "Description", (en = eB || (eB = {})).Online = "online", en.InGame = "inGame", en.InStudio = "inStudio", en.Offline = "offline", (er = eU || (eU = {})).Friend = "friend", er.NotFriend = "notFriend", (ei = eD || (eD = {})).ItemIds = "itemIds", ei.ItemPositions = "itemPositions", ei.RowNumbers = "rowNumbers", ei.FeedRowNumbers = "feedRowNumbers", ei.PositionsInRow = "positionsInRow", ei.PositionsInTopic = "positionsInTopic", ei.TotalNumberOfItems = "totalNumberOfItems", (eo = eM || (eM = {})).Presences = "presences", eo.PresenceUniverseIds = "presenceUniverseIds", eo.FriendStatuses = "friendStatuses", eo.SourceCarousel = "sourceCarousel", (ea = ej || (ej = {})).ItemId = "itemId", ea.ItemPosition = "itemPosition", ea.ItemComponentType = "itemComponentType", ea.RowNumber = "rowNumber", ea.FeedRowNumber = "feedRowNumber", ea.PositionInRow = "positionInRow", ea.PositionInTopic = "positionInTopic", ea.TotalNumberOfItems = "totalNumberOfItems", ea.ActionType = "actionType", (el = eF || (eF = {})).Presence = "presence", el.PresenceUniverseId = "presenceUniverseId", el.FriendStatus = "friendStatus", el.SourceCarousel = "sourceCarousel";
-            var c5 = function(e) {
+            var c4 = function(e) {
                     try {
                         localStorage.removeItem(e)
                     } catch (e) {}
@@ -11337,7 +11344,7 @@ function() {
                         }]), "cause", void 0), n.cause = e, n
                     }
                     return t2(t, e), t
-                }(t4(Error)),
+                }(t5(Error)),
                 c7 = function(e, t) {
                     var n = rf(t);
                     if (n.isErr()) return nn(new c8({
@@ -11376,7 +11383,7 @@ function() {
                                     var p = n + h;
                                     c9 = Math.min(c9, p), r[d] = p
                                 }
-                            } else n >= f ? c5(d) : (c9 = Math.min(c9, f), r[d] = f)
+                            } else n >= f ? c4(d) : (c9 = Math.min(c9, f), r[d] = f)
                         }
                     } catch (e) {
                         o = !0, a = e
@@ -11598,7 +11605,7 @@ function() {
                         }, [a])
                     }
                 },
-                dA = function() {
+                dx = function() {
                     var e, t = null == (e = i$()) ? void 0 : e.id,
                         n = (0, e$.useQuery)({
                             queryKey: ["wasmJoinId", t],
@@ -11611,7 +11618,7 @@ function() {
                                     return eJ(this, function(i) {
                                         switch (i.label) {
                                             case 0:
-                                                if (!(t = cV.get("3f"))) throw Error("No scheme registered for CURRENT_SCHEME_ID 3f");
+                                                if (!(t = cG.get("3f"))) throw Error("No scheme registered for CURRENT_SCHEME_ID 3f");
                                                 return r = (n = "3f").concat, [4, t.create(e)];
                                             case 1:
                                                 return [2, r.apply(n, [i.sent()])]
@@ -11629,12 +11636,12 @@ function() {
                         isLoading: n.isInitialLoading
                     }
                 },
-                dx = function(e) {
+                dA = function(e) {
                     var t = e.universeId,
                         n = e.buttonClassName,
                         r = e.playabilityStatus,
                         i = e.pageContext;
-                    return (0, iz.jsx)(a4, {
+                    return (0, iz.jsx)(a5, {
                         onButtonClick: function(e) {
                             return eZ(function() {
                                 return eJ(this, function(n) {
@@ -11690,8 +11697,8 @@ function() {
                         I = void 0 === E ? void 0 : E,
                         S = e.pageContext,
                         P = e.getPlayOnWeb,
-                        A = e.offersDownload,
-                        x = void 0 !== A && A,
+                        x = e.offersDownload,
+                        A = void 0 !== x && x,
                         C = e.playOnWebInstead,
                         T = e.hasShownCompleteIarcRating,
                         k = void 0 !== T && T,
@@ -11810,11 +11817,11 @@ function() {
                             iB(n, t);
                             var e = e0({}, iH(null != u.launchData ? String(u.launchData) : void 0), null == P ? {} : e0({
                                 getPlayOnWeb: P
-                            }, x ? {
-                                offersDownload: x
+                            }, A ? {
+                                offersDownload: A
                             } : {}));
                             ik(n, r, i, o, u, e, c, void 0, !1, k)
-                        }, [n, t, u, c, r, i, o, P, x, k]),
+                        }, [n, t, u, c, r, i, o, P, A, k]),
                         en = cJ(t, et, S, void 0 !== y && y),
                         er = en.doGameLaunchWithPlayableUxTreatment,
                         ei = en.playableUxTreatmentModal,
@@ -11938,28 +11945,29 @@ function() {
                         u = r.gameInstanceId,
                         s = r.eventProperties,
                         c = r.hasShownCompleteIarcRating,
-                        d = (0, eY.useRef)(void 0);
+                        d = cY({
+                            placeId: i,
+                            rootPlaceId: o,
+                            universeId: a,
+                            privateServerLinkCode: l,
+                            gameInstanceId: u,
+                            eventProperties: s,
+                            wasmJoinId: t,
+                            eventContext: "playOnWebFallbackDialogClick",
+                            source: "playOnWebFallbackDialog",
+                            showedMaturityRating: c
+                        }, r.pageContext, {
+                            skipPlayabilityFetch: !0
+                        }).playOnWeb,
+                        f = (0, eY.useRef)(void 0);
                     (0, eY.useEffect)(function() {
-                        d.current = t ? function() {
-                            cq({
-                                placeId: i,
-                                rootPlaceId: o,
-                                universeId: a,
-                                privateServerLinkCode: l,
-                                gameInstanceId: u,
-                                eventProperties: s,
-                                wasmJoinId: t,
-                                eventContext: "playOnWebFallbackDialogClick",
-                                source: "playOnWebFallbackDialog",
-                                showedMaturityRating: c
-                            })
-                        } : void 0
-                    }, [t, i, o, a, l, u, s, c]);
-                    var f = (0, eY.useCallback)(function() {
-                            return d.current
+                        f.current = t ? d : void 0
+                    }, [t, d]);
+                    var h = (0, eY.useCallback)(function() {
+                            return f.current
                         }, []),
-                        h = (0, eY.useRef)(null),
-                        p = cY({
+                        p = (0, eY.useRef)(null),
+                        m = cY({
                             placeId: i,
                             rootPlaceId: o,
                             universeId: a,
@@ -11969,8 +11977,8 @@ function() {
                             wasmJoinId: t,
                             onOpened: (0, eY.useCallback)(function(e) {
                                 var t = e.joinAttemptId,
-                                    n = h.current;
-                                null != n && (h.current = null, r2.onClick(e0({
+                                    n = p.current;
+                                null != n && (p.current = null, r2.onClick(e0({
                                     prediction: n,
                                     routed: "wasm",
                                     surface: ts,
@@ -11982,14 +11990,14 @@ function() {
                             source: "magicPlayButton",
                             showedMaturityRating: c
                         }, r.pageContext),
-                        m = p.playOnWeb,
-                        v = p.playableUxTreatmentModal,
-                        y = (0, eY.useCallback)(function() {
+                        v = m.playOnWeb,
+                        y = m.playableUxTreatmentModal,
+                        g = (0, eY.useCallback)(function() {
                             if (!t) return !1;
                             var e = rV();
-                            return "not-installed" === e.state && (h.current = e, m(), !0)
-                        }, [t, m]),
-                        g = cY({
+                            return "not-installed" === e.state && (p.current = e, v(), !0)
+                        }, [t, v]),
+                        b = cY({
                             placeId: i,
                             rootPlaceId: o,
                             universeId: a,
@@ -12001,17 +12009,19 @@ function() {
                             source: "playOnWebOverflowMenu",
                             showedMaturityRating: c
                         }, r.pageContext),
-                        b = g.playOnWeb,
-                        w = g.playableUxTreatmentModal;
+                        w = b.playOnWeb,
+                        E = b.playableUxTreatmentModal,
+                        I = b.reportImpression;
                     return (0, iz.jsxs)(eX().Fragment, {
                         children: [(0, iz.jsx)(dO, tl(e0({}, r), {
                             status: tu.Playable,
-                            getPlayOnWeb: f,
+                            getPlayOnWeb: h,
                             offersDownload: !0,
-                            playOnWebInstead: y
-                        })), v, w, t && (null == n ? void 0 : n({
+                            playOnWebInstead: g
+                        })), y, E, t && (null == n ? void 0 : n({
                             universeId: a,
-                            onPlayOnWeb: b
+                            onPlayOnWeb: w,
+                            onPlayOnWebImpression: I
                         }))]
                     })
                 },
@@ -12391,8 +12401,8 @@ function() {
                 },
                 d2 = window.Roblox["core-scripts"].react,
                 d3 = "u" > typeof window ? window.navigator.userAgent : "",
-                d4 = /Mac OS X/i.test(d3),
-                d5 = /Windows NT/i.test(d3);
+                d5 = /Mac OS X/i.test(d3),
+                d4 = /Windows NT/i.test(d3);
             /Linux/i.test(d3) && /Android/i.test(d3);
             var d6 = /Android/i.test(d3),
                 d8 = /iPhone|iPad|iPod/i.test(d3),
@@ -12403,7 +12413,7 @@ function() {
                         i = e.title,
                         o = e.style;
                     return eX().createElement("div", {
-                        className: "app-icon-bluebg app-icon-".concat(d4 ? "mac" : d5 ? "windows" : d8 ? "ios" : d6 ? "android" : "windows", " ").concat(void 0 === r ? "" : r),
+                        className: "app-icon-bluebg app-icon-".concat(d5 ? "mac" : d4 ? "windows" : d8 ? "ios" : d6 ? "android" : "windows", " ").concat(void 0 === r ? "" : r),
                         role: "img",
                         "aria-label": n,
                         title: (void 0 === i ? "" : i) || n,
@@ -12476,7 +12486,27 @@ function() {
                     legacyIcon: "icon-logo-apple",
                     isDirectDownload: !1
                 }), ez),
-                fi = function(e) {
+                fi = window.Roblox["core-scripts"].meta.user,
+                fo = function() {
+                    var e, t, n;
+                    return null != (e = null == (n = rR("RBXEventTrackerV2")) || null == (t = n.value.match(/browserid=([^&]*)/i)) ? void 0 : t[1]) && e
+                },
+                fa = function() {
+                    var e, t, n;
+                    return null != (e = null == (n = rR("RBXSessionTracker")) || null == (t = n.value.match(/sessionid=([^&]*)/i)) ? void 0 : t[1]) && e
+                },
+                fl = function() {
+                    var e, t, n;
+                    return null != (e = null == (n = rR("GuestData")) || null == (t = n.value.match(/userid=([^&]*)/i)) ? void 0 : t[1]) && e
+                };
+            ["/games/{placeId}/{placeName}", "/share-links?code={linkId}&type=ExperienceInvite"].map(function(e) {
+                return new RegExp(e.replace(/\{.*?\}/g, "([^/]+)"))
+            });
+            var fu = function(e) {
+                    var t = new URLSearchParams(e).get("token");
+                    return t ? "RobloxPlayerInstaller-".concat(t, ".exe") : "RobloxPlayerInstaller.exe"
+                },
+                fs = function(e) {
                     var t, n = e.translate;
                     return (0, iz.jsxs)(eX().Fragment, {
                         children: [(0, iz.jsxs)("div", {
@@ -12501,7 +12531,7 @@ function() {
                         })]
                     })
                 },
-                fo = function() {
+                fc = function() {
                     function e(t, n) {
                         t$(this, e), eQ(this, "url", void 0), eQ(this, "searchParams", void 0), this.url = t, this.searchParams = n
                     }
@@ -12562,25 +12592,25 @@ function() {
                         }
                     }]), e
                 }(),
-                fa = function(e) {
+                fd = function(e) {
                     return iq(new URLSearchParams(e))
                 },
-                fl = function(e) {
+                ff = function(e) {
                     return Array.isArray(e)
                 },
-                fu = function(e) {
+                fh = function(e) {
                     return String(e)
                 },
-                fs = ["__proto__", "prototype", "constructor"],
-                fc = function(e) {
-                    return fa(t8(e.entries()).filter(function(e) {
+                fp = ["__proto__", "prototype", "constructor"],
+                fm = function(e) {
+                    return fd(t8(e.entries()).filter(function(e) {
                         var t = tW(e, 2),
                             n = t[0],
                             r = t[1];
-                        return !fs.includes(n) && !fs.includes(r)
+                        return !fp.includes(n) && !fp.includes(r)
                     }))
                 },
-                fd = function() {
+                fv = function() {
                     function e(t) {
                         t$(this, e), eQ(this, "searchParams", void 0), this.searchParams = t
                     }
@@ -12635,18 +12665,18 @@ function() {
                         key: "has",
                         value: function(e, t) {
                             var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "caseInsensitive";
-                            return this.searchParams.has(this.resolveName(e, n), void 0 === t ? void 0 : fu(t))
+                            return this.searchParams.has(this.resolveName(e, n), void 0 === t ? void 0 : fh(t))
                         }
                     }, {
                         key: "copyAndAppend",
                         value: function(t, n) {
-                            var r = fa(this.searchParams);
-                            return r.append(t, fu(n)), e.fromUnique(r)
+                            var r = fd(this.searchParams);
+                            return r.append(t, fh(n)), e.fromUnique(r)
                         }
                     }, {
                         key: "copyAndAppendAll",
                         value: function(t) {
-                            var n = (0, tX._)(t, URLSearchParams) || (0, tX._)(t, e) || fl(t) ? t : Object.entries(t);
+                            var n = (0, tX._)(t, URLSearchParams) || (0, tX._)(t, e) || ff(t) ? t : Object.entries(t);
                             return e.new(t8(this.searchParams).concat(t8(n)))
                         }
                     }, {
@@ -12654,8 +12684,8 @@ function() {
                         value: function(t, n) {
                             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "caseInsensitive";
                             if ("caseSensitive" === r) {
-                                var i = fa(this.searchParams);
-                                return i.set(t, fu(n)), e.fromUnique(i)
+                                var i = fd(this.searchParams);
+                                return i.set(t, fh(n)), e.fromUnique(i)
                             }
                             var o = t.toLowerCase(),
                                 a = [],
@@ -12668,7 +12698,7 @@ function() {
                                     var h = tW(d.value, 2),
                                         p = h[0],
                                         m = h[1];
-                                    p.toLowerCase() !== o ? a.push([p, m]) : l || (a.push([t, fu(n)]), l = !0)
+                                    p.toLowerCase() !== o ? a.push([p, m]) : l || (a.push([t, fh(n)]), l = !0)
                                 }
                             } catch (e) {
                                 s = !0, c = e
@@ -12679,14 +12709,14 @@ function() {
                                     if (s) throw c
                                 }
                             }
-                            return l || a.push([t, fu(n)]), e.fromUnique(fa(a))
+                            return l || a.push([t, fh(n)]), e.fromUnique(fd(a))
                         }
                     }, {
                         key: "copyAndDelete",
                         value: function(t, n) {
                             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "caseInsensitive",
                                 i = t.toLowerCase(),
-                                o = void 0 === n ? void 0 : fu(n),
+                                o = void 0 === n ? void 0 : fh(n),
                                 a = function(e) {
                                     var n = tW(e, 2),
                                         a = n[0],
@@ -12694,14 +12724,14 @@ function() {
                                     return ("caseSensitive" === r ? a === t : a.toLowerCase() === i) && (void 0 === o || l === o)
                                 },
                                 l = t8(this.searchParams.entries());
-                            return l.some(a) ? e.fromUnique(fa(l.filter(function(e) {
+                            return l.some(a) ? e.fromUnique(fd(l.filter(function(e) {
                                 return !a(e)
                             }))) : this
                         }
                     }, {
                         key: "toSorted",
                         value: function() {
-                            var t = fa(this.searchParams);
+                            var t = fd(this.searchParams);
                             return t.sort(), e.fromUnique(t)
                         }
                     }, {
@@ -12749,32 +12779,32 @@ function() {
                         value: function(t) {
                             var n = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
                             if ((0, tX._)(t, e)) return t;
-                            var r = fa((fl(t) ? t : Object.entries(t)).map(function(e) {
+                            var r = fd((ff(t) ? t : Object.entries(t)).map(function(e) {
                                 var t = tW(e, 2);
-                                return [t[0], fu(t[1])]
+                                return [t[0], fh(t[1])]
                             }));
-                            return e.fromUnique(n ? fc(r) : r)
+                            return e.fromUnique(n ? fm(r) : r)
                         }
                     }, {
                         key: "fromURLSearchParams",
                         value: function(t) {
                             var n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-                            return e.fromUnique(n ? fc(t) : fa(t))
+                            return e.fromUnique(n ? fm(t) : fd(t))
                         }
                     }, {
                         key: "parse",
                         value: function(t) {
                             var n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                                r = fa(t);
-                            return e.fromUnique(n ? fc(r) : r)
+                                r = fd(t);
+                            return e.fromUnique(n ? fm(r) : r)
                         }
                     }]), e
                 }();
-            eQ(fd, "empty", fd.fromUnique(fa(""))), t4(Error), t4(Error);
-            var ff = function(e) {
+            eQ(fv, "empty", fv.fromUnique(fd(""))), t5(Error), t5(Error);
+            var fy = function(e) {
                     return iq(new URL(e))
                 },
-                fh = function(e) {
+                fg = function(e) {
                     function t(e, n) {
                         return t$(this, t), tY(this, t, [e, n])
                     }
@@ -12788,9 +12818,9 @@ function() {
                                 a = e.searchParams,
                                 l = e.fragment;
                             if (null == n && null == r && null == i && null == o && null == a && null == l) return this;
-                            var u = ff(this.url);
+                            var u = fy(this.url);
                             if (null != n && (u.protocol = n), null != r && (u.hostname = r), null != i && (u.port = "number" == typeof i ? i.toString() : i), null != o && (u.pathname = o), null != l && (u.hash = l), null != a) {
-                                var s = fd.new(a);
+                                var s = fv.new(a);
                                 return u.search = s.toString(), new t(u, s)
                             }
                             return new t(u, this.searchParams)
@@ -12798,58 +12828,58 @@ function() {
                     }, {
                         key: "withScheme",
                         value: function(e) {
-                            var n = ff(this.url);
+                            var n = fy(this.url);
                             return n.protocol = e, new t(n, this.searchParams)
                         }
                     }, {
                         key: "withHost",
                         value: function(e) {
-                            var n = ff(this.url);
+                            var n = fy(this.url);
                             return n.hostname = e, new t(n, this.searchParams)
                         }
                     }, {
                         key: "withPort",
                         value: function(e) {
-                            var n = ff(this.url);
+                            var n = fy(this.url);
                             return n.port = "number" == typeof e ? e.toString() : e, new t(n, this.searchParams)
                         }
                     }, {
                         key: "withPath",
                         value: function(e) {
-                            var n = ff(this.url);
+                            var n = fy(this.url);
                             return n.pathname = e, new t(n, this.searchParams)
                         }
                     }, {
                         key: "withSearchParams",
                         value: function(e) {
-                            var n = fd.new(e),
-                                r = ff(this.url);
+                            var n = fv.new(e),
+                                r = fy(this.url);
                             return r.search = n.toString(), new t(r, n)
                         }
                     }, {
                         key: "withSearchParamsAppended",
                         value: function(e) {
                             var n = this.searchParams.copyAndAppendAll(e),
-                                r = ff(this.url);
+                                r = fy(this.url);
                             return r.search = n.toString(), new t(r, n)
                         }
                     }, {
                         key: "withFragment",
                         value: function(e) {
-                            var n = ff(this.url);
+                            var n = fy(this.url);
                             return n.hash = e, new t(n, this.searchParams)
                         }
                     }], [{
                         key: "new",
                         value: function(e) {
                             e.password = "", e.username = "";
-                            var n = fd.internalFromUniqueURLSearchParams(iq(e.searchParams));
+                            var n = fv.internalFromUniqueURLSearchParams(iq(e.searchParams));
                             return new t(e, n)
                         }
                     }, {
                         key: "fromURL",
                         value: function(e) {
-                            return t.new(ff(e))
+                            return t.new(fy(e))
                         }
                     }, {
                         key: "parse",
@@ -12861,8 +12891,8 @@ function() {
                             }
                         }
                     }]), t
-                }(fo),
-                fp = function(e) {
+                }(fc),
+                fb = function(e) {
                     var t, n = new URLSearchParams(document.location.search).get("downloadType");
                     if (null != n) {
                         var r = ft[n];
@@ -12872,7 +12902,7 @@ function() {
                     var i = tk.getDeviceMeta();
                     return (null == i ? void 0 : i.isIosDevice) ? ft.AppleAppStore : (t = e, /Kindle|Silk|KFAPW|KFARWI|KFASWI|KFFOWI|KFJW|KFMEWI|KFOT|KFSAW|KFSOWI|KFTBW|KFTHW|KFTT|WFFOWI|KFAPWI/i.test(t)) ? ft.AmazonAppStore : (null == i ? void 0 : i.isAndroidDevice) ? ft.GooglePlayStore : tk.isMac() ? ft.MacDirectDownload : tk.isWindows() ? ft.WindowsDirectDownload : ft.Unknown
                 },
-                fm = function(e, t) {
+                fw = function(e, t) {
                     (0, tP.sendEventWithTarget)(tP.eventTypes.formInteraction, "downloadV2", e0({
                         field: "".concat(e, "DownloadLink"),
                         aType: "click"
@@ -12880,33 +12910,33 @@ function() {
                         source: t
                     } : {}))
                 },
-                fv = function(e) {
+                fE = function(e) {
                     return Object.values(ft).some(function(t) {
                         return t === e
                     })
                 },
-                fy = function(e) {
+                fI = function(e) {
                     if (null != e) {
-                        if ("number" == typeof e) return fv(e) && fr[e] ? e : void 0;
+                        if ("number" == typeof e) return fE(e) && fr[e] ? e : void 0;
                         var t = ft[e];
                         if (null != t && fr[t]) return t;
                         var n = Number(e);
-                        if (Number.isInteger(n) && fv(n) && fr[n]) return n
+                        if (Number.isInteger(n) && fE(n) && fr[n]) return n
                     }
                 },
-                fg = function(e) {
+                fS = function(e) {
                     var t;
-                    return null != (t = fy(e)) ? t : fp(navigator.userAgent)
+                    return null != (t = fI(e)) ? t : fb(navigator.userAgent)
                 },
-                fb = function() {
+                fP = function() {
                     var e, t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         n = t.downloadTypeOverride,
                         r = t.translate,
-                        i = fg(n),
+                        i = fS(n),
                         o = fr[i];
                     if (o) {
                         var a = o.isDirectDownload ? o.href : null != (e = null == r ? void 0 : r(o.href)) ? e : o.href,
-                            l = fh.parse(a);
+                            l = fg.parse(a);
                         if (!l.isErr()) return {
                             downloadType: i,
                             link: o,
@@ -12917,7 +12947,7 @@ function() {
                         }
                     }
                 },
-                fw = function(e) {
+                fx = function(e) {
                     var t = e.indexOf(".");
                     return t >= 0 ? (0, iz.jsxs)(eX().Fragment, {
                         children: [(0, iz.jsx)("span", {
@@ -12927,10 +12957,10 @@ function() {
                         })]
                     }) : e
                 },
-                fE = "\x01LINK_START\x01",
-                fI = "\x01LINK_END\x01",
-                fS = new RegExp("".concat(fE, "|").concat(fI)),
-                fP = function() {
+                fA = "\x01LINK_START\x01",
+                fC = "\x01LINK_END\x01",
+                fT = new RegExp("".concat(fA, "|").concat(fC)),
+                fk = function() {
                     var e = tW(d9, 5),
                         t = e[0],
                         n = e[1],
@@ -12946,16 +12976,16 @@ function() {
                         return a1([c, s, u, l, a])
                     }, [c, s, u, l, a])
                 },
-                fA = Error("client not started"),
-                fx = 0,
-                fC = function(e) {
+                f_ = Error("client not started"),
+                fO = 0,
+                fR = function(e) {
                     var t = tW((0, eY.useState)(function() {
-                            return fx += 1
+                            return fO += 1
                         }), 1)[0],
                         n = (0, eY.useRef)(e);
                     n.current = e;
                     var r = tW((0, eY.useState)(function() {
-                            return ia(r4, t)
+                            return ia(r5, t)
                         }), 2),
                         i = r[0],
                         o = r[1],
@@ -12979,7 +13009,7 @@ function() {
                                             case 0:
                                                 return [4, rv().getOrThrow()];
                                             case 1:
-                                                if ("Unknown" === t.sent()) throw fA;
+                                                if ("Unknown" === t.sent()) throw f_;
                                                 return e(), [2, !0]
                                         }
                                     })
@@ -12993,7 +13023,7 @@ function() {
                         d = s.isError;
                     return i ? "loading" === l : void 0 === c && !d
                 },
-                fT = function(e) {
+                fN = function(e) {
                     var t = e.closeLabel,
                         n = e.title,
                         r = e.description,
@@ -13026,7 +13056,7 @@ function() {
                         })
                     })
                 },
-                fk = function(e) {
+                fL = function(e) {
                     var t = e.download,
                         n = e.launchGame,
                         r = e.getPlayOnWeb,
@@ -13036,39 +13066,51 @@ function() {
                         l = tW((0, eY.useState)(!1), 2),
                         u = l[0],
                         s = l[1],
-                        c = fP(),
-                        d = fC(a),
-                        f = function() {
-                            return eZ(function() {
-                                var e;
-                                return eJ(this, function(n) {
-                                    switch (n.label) {
-                                        case 0:
-                                            try {
-                                                (e = fb()) && fm(e.link.name)
-                                            } catch (e) {}
-                                            return s(!0), [4, t()];
-                                        case 1:
-                                            return n.sent(), [2]
-                                    }
-                                })
-                            })()
-                        };
+                        c = tW((0, eY.useState)(function() {
+                            return fu("")
+                        }), 2),
+                        d = c[0],
+                        f = c[1],
+                        h = fk(),
+                        p = a0("Common.VisitGame"),
+                        m = fR(a),
+                        v = u || m || null == r ? void 0 : r(),
+                        y = "function" == typeof v ? v : null == v ? void 0 : v.playOnWeb,
+                        g = (0, eY.useRef)(!1);
+                    (0, eY.useEffect)(function() {
+                        v && !g.current && (g.current = !0, "function" != typeof v && v.reportImpression())
+                    }, [v]);
+                    var b = function() {
+                        return eZ(function() {
+                            var e, n;
+                            return eJ(this, function(r) {
+                                switch (r.label) {
+                                    case 0:
+                                        try {
+                                            (e = fP()) && fw(e.link.name)
+                                        } catch (e) {}
+                                        return s(!0), [4, t()];
+                                    case 1:
+                                        return (n = r.sent()) && f(n), [2]
+                                }
+                            })
+                        })()
+                    };
                     if (!u) {
-                        var h = !d && o ? null == r ? void 0 : r() : void 0;
-                        if (h) return (0, iz.jsx)(fT, {
-                            closeLabel: c("Action.Close"),
-                            title: c("PlayOnWebModal.Label.RobloxDidNotOpen", void 0, "Roblox didn't open?"),
-                            description: c("PlayOnWebModal.Label.PlayInBrowserInstead", void 0, "You can play this game in your browser instead."),
+                        var w = o ? y : void 0;
+                        if (w) return (0, iz.jsx)(fN, {
+                            closeLabel: h("Action.Close"),
+                            title: h("PlayOnWebModal.Label.RobloxDidNotOpen", void 0, "Roblox didn't open?"),
+                            description: h("PlayOnWebModal.Label.PlayInBrowserInstead", void 0, "You can play this game in your browser instead."),
                             button: (0, iz.jsxs)("div", {
                                 className: "flex flex-col gap-medium grow",
                                 children: [(0, iz.jsx)(oc, {
                                     variant: "Emphasis",
                                     size: "Medium",
                                     onClick: function() {
-                                        is("playInBrowser"), h(), a()
+                                        is("playInBrowser"), w(), a()
                                     },
-                                    children: c("PlayButtonText.PlayOnWeb")
+                                    children: h("PlayButtonText.PlayOnWeb")
                                 }), (0, iz.jsx)(oc, {
                                     variant: "Standard",
                                     size: "Medium",
@@ -13077,14 +13119,14 @@ function() {
                                             return eJ(this, function(e) {
                                                 switch (e.label) {
                                                     case 0:
-                                                        return is("download"), [4, f()];
+                                                        return is("download"), [4, b()];
                                                     case 1:
                                                         return e.sent(), [2]
                                                 }
                                             })
                                         })()
                                     },
-                                    children: c("Title.DownloadPage")
+                                    children: h("Title.DownloadPage")
                                 })]
                             }),
                             unmount: function() {
@@ -13092,10 +13134,10 @@ function() {
                             }
                         });
                         if (r && !o) {
-                            var p = c("Action.Close");
-                            if (d) return (0, iz.jsx)(fT, {
-                                closeLabel: p,
-                                title: c("PlayOnWebModal.Label.CheckingForRoblox", void 0, "Checking for Roblox..."),
+                            var E = h("Action.Close");
+                            return m ? (0, iz.jsx)(fN, {
+                                closeLabel: E,
+                                title: h("PlayOnWebModal.Label.CheckingForRoblox", void 0, "Checking for Roblox..."),
                                 button: (0, iz.jsx)(oc, {
                                     variant: "Emphasis",
                                     size: "Medium",
@@ -13103,39 +13145,37 @@ function() {
                                     isLoading: !0
                                 }),
                                 unmount: a
-                            });
-                            var m = r();
-                            return m ? (0, iz.jsx)(fT, {
-                                closeLabel: p,
-                                title: c("PlayOnWebModal.Label.RobloxDidNotOpen", void 0, "Roblox didn't open?"),
-                                description: c("PlayOnWebModal.Label.PlayInBrowserInstead", void 0, "You can play this game in your browser instead."),
+                            }) : y ? (0, iz.jsx)(fN, {
+                                closeLabel: E,
+                                title: h("PlayOnWebModal.Label.RobloxDidNotOpen", void 0, "Roblox didn't open?"),
+                                description: h("PlayOnWebModal.Label.PlayInBrowserInstead", void 0, "You can play this game in your browser instead."),
                                 button: (0, iz.jsx)(oc, {
                                     variant: "Emphasis",
                                     size: "Medium",
                                     className: "grow",
                                     onClick: function() {
-                                        m(), a()
+                                        y(), a()
                                     },
-                                    children: c("PlayButtonText.PlayOnWeb")
+                                    children: h("PlayButtonText.PlayOnWeb")
                                 }),
                                 unmount: a
-                            }) : (0, iz.jsx)(fT, {
-                                closeLabel: p,
-                                title: c("Label.RobloxExciteToDownload"),
+                            }) : (0, iz.jsx)(fN, {
+                                closeLabel: E,
+                                title: h("Label.RobloxExciteToDownload"),
                                 button: (0, iz.jsx)(oc, {
                                     variant: "Emphasis",
                                     size: "Medium",
                                     className: "grow",
-                                    onClick: f,
-                                    children: c("PlayOnWebModal.Action.Get", void 0, "Get")
+                                    onClick: b,
+                                    children: h("PlayOnWebModal.Action.Get", void 0, "Get")
                                 }),
                                 unmount: a
                             })
                         }
-                        var v = c(d ? "Label.RobloxLoadingToPlay" : "Label.RobloxExciteToDownload");
+                        var I = h(m ? "Label.RobloxLoadingToPlay" : "Label.RobloxExciteToDownload");
                         return (0, iz.jsx)(uW, {
                             hasCloseAffordance: !0,
-                            closeLabel: c("Action.Close"),
+                            closeLabel: h("Action.Close"),
                             isModal: !0,
                             open: !0,
                             size: "Medium",
@@ -13149,11 +13189,11 @@ function() {
                                     }), (0, iz.jsx)(uK, {
                                         className: "text-heading-small padding-x-xxlarge padding-y-none text-align-x-center flex flex-col",
                                         "aria-hidden": !0,
-                                        children: d ? fw(v) : v
+                                        children: m ? fx(I) : I
                                     })]
                                 }), (0, iz.jsx)(uZ, {
                                     className: "flex",
-                                    children: d ? (0, iz.jsx)(oc, {
+                                    children: m ? (0, iz.jsx)(oc, {
                                         variant: "Emphasis",
                                         size: "Medium",
                                         className: "grow",
@@ -13162,18 +13202,18 @@ function() {
                                         variant: "Emphasis",
                                         size: "Medium",
                                         className: "grow",
-                                        onClick: f,
-                                        children: c("Title.DownloadPage")
+                                        onClick: b,
+                                        children: h("Title.DownloadPage")
                                     })
                                 })]
                             })
                         })
                     }
-                    var y = (0, tk.isMac)(),
-                        g = y ? (0, tI.getAbsoluteUrl)("/download/client?os=mac") : (0, tI.getAbsoluteUrl)("/download/client?os=win");
+                    var S = (0, tk.isMac)(),
+                        P = S ? (0, tI.getAbsoluteUrl)("/download/client?os=mac") : (0, tI.getAbsoluteUrl)("/download/client?os=win");
                     return (0, iz.jsx)(uW, {
                         hasCloseAffordance: !0,
-                        closeLabel: c("Action.Close"),
+                        closeLabel: h("Action.Close"),
                         isModal: !0,
                         open: !0,
                         size: "Large",
@@ -13188,12 +13228,12 @@ function() {
                                         className: "flex flex-col gap-xsmall",
                                         children: [(0, iz.jsx)(uK, {
                                             className: "text-heading-medium content-emphasis padding-none",
-                                            children: c("Heading.DownloadConfirmation")
+                                            children: h("Heading.DownloadConfirmation")
                                         }), (0, iz.jsx)("p", {
                                             className: "text-body-large",
                                             dangerouslySetInnerHTML: {
-                                                __html: "".concat(c("Label.FollowInstallSteps"), " ").concat(c("Label.RetryDownload", {
-                                                    startLink: '<a href="'.concat(g, '" class="download-link-underline">'),
+                                                __html: "".concat(h("Label.FollowInstallSteps"), " ").concat(h("Label.RetryDownload", {
+                                                    startLink: '<a href="'.concat(P, '" class="download-link-underline">'),
                                                     endLink: "</a>"
                                                 }))
                                             }
@@ -13204,36 +13244,41 @@ function() {
                                             className: "flex flex-col fill basis-0 gap-large",
                                             children: [(0, iz.jsx)("h3", {
                                                 className: "text-title-large content-emphasis padding-none",
-                                                children: c("Heading.InstallInstructions")
+                                                children: h("Heading.InstallInstructions")
                                             }), (0, iz.jsxs)("ol", {
                                                 className: "download-instructions-list flex flex-col gap-xlarge margin-none padding-left-large text-body-medium",
                                                 children: [(0, iz.jsx)("li", {
                                                     className: "padding-left-medium",
+                                                    children: p.html(S ? "Response.Dialog.MacFirstInstruction" : "Response.Dialog.WindowsFirstInstructionV2", [{
+                                                        opening: "startBold",
+                                                        closing: "endBold",
+                                                        render: function(e) {
+                                                            return (0, iz.jsx)("b", {
+                                                                children: e
+                                                            })
+                                                        }
+                                                    }], {
+                                                        installerFileName: d
+                                                    })
+                                                }), (0, iz.jsx)("li", {
+                                                    className: "padding-left-medium",
                                                     dangerouslySetInnerHTML: {
-                                                        __html: c(y ? "Response.Dialog.MacFirstInstruction" : "Response.Dialog.WindowsFirstInstruction", {
+                                                        __html: h("Response.Dialog.SecondInstruction", {
                                                             startBold: "<b>",
                                                             endBold: "</b>"
                                                         })
                                                     }
                                                 }), (0, iz.jsx)("li", {
                                                     className: "padding-left-medium",
-                                                    dangerouslySetInnerHTML: {
-                                                        __html: c("Response.Dialog.SecondInstruction", {
-                                                            startBold: "<b>",
-                                                            endBold: "</b>"
-                                                        })
-                                                    }
-                                                }), (0, iz.jsx)("li", {
-                                                    className: "padding-left-medium",
-                                                    children: c("Response.Dialog.ThirdInstruction")
+                                                    children: h("Response.Dialog.ThirdInstruction")
                                                 }), (0, iz.jsx)("li", {
                                                     className: "padding-left-medium",
                                                     children: function() {
-                                                        var e = c("Response.Dialog.FourthInstruction", {
-                                                                startLink: fE,
-                                                                endLink: fI
+                                                        var e = h("Response.Dialog.FourthInstruction", {
+                                                                startLink: fA,
+                                                                endLink: fC
                                                             }),
-                                                            t = e.split(fS);
+                                                            t = e.split(fT);
                                                         if (t.length < 3) return e;
                                                         var r = tW(t, 3),
                                                             i = r[0],
@@ -13256,8 +13301,8 @@ function() {
                                             className: "stroke-standard stroke-default"
                                         }), (0, iz.jsx)("div", {}), " ", (0, iz.jsx)("section", {
                                             className: "flex flex-col fill basis-0 gap-xxlarge",
-                                            children: (0, iz.jsx)(fi, {
-                                                translate: c
+                                            children: (0, iz.jsx)(fs, {
+                                                translate: h
                                             })
                                         })]
                                     })]
@@ -13266,7 +13311,7 @@ function() {
                         })
                     })
                 },
-                f_ = function(e) {
+                fB = function(e) {
                     var t = e.unmount,
                         n = tW(fe, 2),
                         r = n[0],
@@ -13305,23 +13350,23 @@ function() {
                     })
                 };
             t8(["ar-001", "de-de", "en-us", "es-es", "fr-fr", "hi-in", "id-id", "it-it", "ja-jp", "ko-kr", "nl-nl", "pl-pl", "pt-br", "th-th", "tr-tr", "vi-vn", "zh-cn", "zh-tw"]).concat(t8(["bg-bg", "bn-bd", "bs-ba", "cs-cz", "da-dk", "el-gr", "en-gb", "es-mx", "et-ee", "fi-fi", "fil-ph", "fr-ca", "hr-hr", "hu-hu", "ka-ge", "kk-kz", "km-kh", "lt-lt", "lv-lv", "ms-my", "my-mm", "nb-no", "pt-pt", "ro-ro", "ru-ru", "si-lk", "sk-sk", "sl-sl", "sq-al", "sr-rs", "sv-se", "uk-ua"]));
-            var fO = t8(["ar_001", "de_de", "en_us", "es_es", "fr_fr", "hi_in", "id_id", "it_it", "ja_jp", "ko_kr", "nl_nl", "pl_pl", "pt_br", "th_th", "tr_tr", "vi_vn", "zh_cn", "zh_tw"]).concat(t8(["bg_bg", "bn_bd", "bs_ba", "cs_cz", "da_dk", "el_gr", "en_gb", "es_mx", "et_ee", "fi_fi", "fil_ph", "fr_ca", "hr_hr", "hu_hu", "ka_ge", "kk_kz", "km_kh", "lt_lt", "lv_lv", "ms_my", "my_mm", "nb_no", "pt_pt", "ro_ro", "ru_ru", "si_lk", "sk_sk", "sl_sl", "sq_al", "sr_rs", "sv_se", "uk_ua"])),
-                fR = t8(["ar-001", "de-DE", "en-US", "es-ES", "fr-FR", "hi-IN", "id-ID", "it-IT", "ja-JP", "ko-KR", "nl-NL", "pl-PL", "pt-BR", "th-TH", "tr-TR", "vi-VN", "zh-CN", "zh-TW"]).concat(t8(["bg-BG", "bn-BD", "bs-BA", "cs-CZ", "da-DK", "el-GR", "en-GB", "es-MX", "et-EE", "fi-FI", "fil-PH", "fr-CA", "hr-HR", "hu-HU", "ka-GE", "kk-KZ", "km-KH", "lt-LT", "lv-LV", "ms-MY", "my-MM", "nb-NO", "pt-PT", "ro-RO", "ru-RU", "si-LK", "sk-SK", "sl-SL", "sq-AL", "sr-RS", "sv-SE", "uk-UA"]));
+            var fU = t8(["ar_001", "de_de", "en_us", "es_es", "fr_fr", "hi_in", "id_id", "it_it", "ja_jp", "ko_kr", "nl_nl", "pl_pl", "pt_br", "th_th", "tr_tr", "vi_vn", "zh_cn", "zh_tw"]).concat(t8(["bg_bg", "bn_bd", "bs_ba", "cs_cz", "da_dk", "el_gr", "en_gb", "es_mx", "et_ee", "fi_fi", "fil_ph", "fr_ca", "hr_hr", "hu_hu", "ka_ge", "kk_kz", "km_kh", "lt_lt", "lv_lv", "ms_my", "my_mm", "nb_no", "pt_pt", "ro_ro", "ru_ru", "si_lk", "sk_sk", "sl_sl", "sq_al", "sr_rs", "sv_se", "uk_ua"])),
+                fD = t8(["ar-001", "de-DE", "en-US", "es-ES", "fr-FR", "hi-IN", "id-ID", "it-IT", "ja-JP", "ko-KR", "nl-NL", "pl-PL", "pt-BR", "th-TH", "tr-TR", "vi-VN", "zh-CN", "zh-TW"]).concat(t8(["bg-BG", "bn-BD", "bs-BA", "cs-CZ", "da-DK", "el-GR", "en-GB", "es-MX", "et-EE", "fi-FI", "fil-PH", "fr-CA", "hr-HR", "hu-HU", "ka-GE", "kk-KZ", "km-KH", "lt-LT", "lv-LV", "ms-MY", "my-MM", "nb-NO", "pt-PT", "ro-RO", "ru-RU", "si-LK", "sk-SK", "sl-SL", "sq-AL", "sr-RS", "sv-SE", "uk-UA"]));
             t8(["ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "th", "tr", "vi"]).concat(t8(["ar-001", "de-de", "es-es", "fr-fr", "hi-in", "id-id", "it-it", "ja-jp", "ko-kr", "nl-nl", "pl-pl", "pt-br", "th-th", "tr-tr", "vi-vn"]));
-            var fN = new Map([
+            var fM = new Map([
                     ["zh_cjv", "zh_cn"]
                 ]),
-                fL = function(e) {
+                fj = function(e) {
                     var t = e.charCodeAt(0);
                     return "" !== e && t > 31 && 127 !== t && !" {}\\".includes(e)
                 },
-                fB = function(e) {
+                fF = function(e) {
                     return e >= "0" && e <= "9"
                 },
-                fU = /^[0-9a-f]{4}$/i,
-                fD = ["number", "date", "time"],
-                fM = ["plural", "selectordinal"],
-                fj = function() {
+                fH = /^[0-9a-f]{4}$/i,
+                fG = ["number", "date", "time"],
+                fz = ["plural", "selectordinal"],
+                fW = function() {
                     function e(t) {
                         t$(this, e), eQ(this, "source", void 0), eQ(this, "position", void 0), this.source = t, this.position = 0
                     }
@@ -13356,10 +13401,10 @@ function() {
                                 if ("\\" === t || "{" === t || "}" === t) return this.position += 2, t;
                                 if ("#" === t) return this.position += 2, "\\#";
                                 var n = "u" === t ? this.source.slice(this.position + 2, this.position + 6) : "",
-                                    r = fU.test(n) ? rB(n, 16) : null;
+                                    r = fH.test(n) ? rB(n, 16) : null;
                                 return null != r ? (this.position += 6, String.fromCharCode(r)) : null
                             }
-                            return fL(e) ? (this.position += 1, e) : null
+                            return fj(e) ? (this.position += 1, e) : null
                         }
                     }, {
                         key: "chars",
@@ -13373,7 +13418,7 @@ function() {
                             var e = this.position;
                             if ("0" === this.peek()) this.position += 1;
                             else
-                                for (; fB(this.peek());) this.position += 1;
+                                for (; fF(this.peek());) this.position += 1;
                             return this.position === e ? null : this.source.slice(e, this.position)
                         }
                     }, {
@@ -13403,7 +13448,7 @@ function() {
                         key: "format",
                         value: function(e) {
                             var t, n = this,
-                                r = fD.find(function(e) {
+                                r = fG.find(function(e) {
                                     return n.consume(e)
                                 });
                             if (null != r) {
@@ -13420,7 +13465,7 @@ function() {
                                     format: "".concat(r, ", ").concat(i)
                                 }
                             }
-                            var o = fM.find(function(e) {
+                            var o = fz.find(function(e) {
                                     return n.consume(e)
                                 }),
                                 a = null != o ? o : this.consume("select") ? "select" : null;
@@ -13443,7 +13488,7 @@ function() {
                     }, {
                         key: "argument",
                         value: function() {
-                            if (this.consume("{"), this.whitespace(), fB(this.peek())) t = this.number();
+                            if (this.consume("{"), this.whitespace(), fF(this.peek())) t = this.number();
                             else {
                                 for (var e, t, n = this.position;
                                     "" !== (e = this.peek()) && !" 	\n\r,.+={}#".includes(e);) this.position += 1;
@@ -13486,7 +13531,7 @@ function() {
                         }
                     }]), e
                 }(),
-                fF = function(e, t) {
+                fV = function(e, t) {
                     var n = "",
                         r = !1,
                         i = !0,
@@ -13508,7 +13553,7 @@ function() {
                     }
                     return r ? "".concat(n, "'") : n
                 },
-                fH = function(e, t) {
+                fq = function(e, t) {
                     return (t ? e.flatMap(function(e) {
                         if ("text" !== e.type) return [e];
                         for (var t = [], n = "", r = -2, i = 0; i < e.value.length; i += 1) {
@@ -13525,7 +13570,7 @@ function() {
                             value: n
                         }), t
                     }) : e).map(function(e) {
-                        if ("text" === e.type) return fF(e.value.replaceAll("\\#", "#"), t);
+                        if ("text" === e.type) return fV(e.value.replaceAll("\\#", "#"), t);
                         if ("pound" === e.type) return "#";
                         if (null == e.format) return "{".concat(e.id, "}");
                         if (null == e.options) return "{".concat(e.id, ", ").concat(e.format, "}");
@@ -13536,55 +13581,55 @@ function() {
                                 var t = tW(e, 2),
                                     r = t[0],
                                     i = t[1];
-                                return "".concat(r, " {").concat(fH(i, n), "}")
+                                return "".concat(r, " {").concat(fq(i, n), "}")
                             }).join(" "),
                             i = null == e.offset ? "" : "offset:".concat(e.offset, " ");
                         return "{".concat(e.id, ", ").concat(e.format, ", ").concat(i).concat(r, "}")
                     }).join("")
                 },
-                fG = function(e) {
-                    var t = new fj(e).parse();
+                fK = function(e) {
+                    var t = new fW(e).parse();
                     return null == t || t.every(function(e) {
                         return "text" === e.type
-                    }) ? fF(e, !1) : fH(t, !1)
+                    }) ? fV(e, !1) : fq(t, !1)
                 },
-                fz = function() {
+                fZ = function() {
                     if ("u" < typeof window) return {};
                     var e = window.Roblox;
                     return null != e ? e : {}
                 },
-                fW = function(e) {
+                fJ = function(e) {
                     return Object.fromEntries(Object.entries(null != e ? e : {}).flatMap(function(e) {
                         var t = tW(e, 2),
                             n = t[0],
                             r = t[1];
                         return null == r ? [] : [
-                            [ap(n), fG(r)]
+                            [ap(n), fK(r)]
                         ]
                     }))
                 },
-                fV = function(e) {
-                    var t = fz(),
+                fY = function(e) {
+                    var t = fZ(),
                         n = t.Lang,
                         r = t.LangDynamic,
                         i = t.LangDynamicDefault;
                     return Object.fromEntries(e.map(function(e) {
-                        return [ap(e), e0({}, fW(null == i ? void 0 : i[e]), fW(null == n ? void 0 : n[e]), fW(null == r ? void 0 : r[e]))]
+                        return [ap(e), e0({}, fJ(null == i ? void 0 : i[e]), fJ(null == n ? void 0 : n[e]), fJ(null == r ? void 0 : r[e]))]
                     }))
                 },
-                fq = function(e) {
+                fX = function(e) {
                     var t, n, r = e.namespaces,
                         i = e.locale,
                         o = e.children,
                         a = r.join(","),
                         l = (0, eY.useMemo)(function() {
-                            return fV(r)
+                            return fY(r)
                         }, [a]);
                     return (0, iz.jsx)(ao, {
                         locale: null != i ? i : null != (t = null != (n = function() {
                             if (!("u" < typeof document)) {
                                 var e = document.documentElement.lang;
-                                if (e) return (0, rl.arrayIncludes)(fR, e) ? e.toLowerCase() : void 0
+                                if (e) return (0, rl.arrayIncludes)(fD, e) ? e.toLowerCase() : void 0
                             }
                         }()) ? n : function() {
                             if ("u" < typeof document) return;
@@ -13592,8 +13637,8 @@ function() {
                             if ((0, tX._)(t, HTMLMetaElement)) {
                                 var n = t.dataset.languageCode;
                                 if (n) {
-                                    var r = null != (e = fN.get(n)) ? e : n;
-                                    if ((0, rl.arrayIncludes)(fO, r)) return r.replace("_", "-")
+                                    var r = null != (e = fM.get(n)) ? e : n;
+                                    if ((0, rl.arrayIncludes)(fU, r)) return r.replace("_", "-")
                                 }
                             }
                         }()) ? t : "en-us",
@@ -13601,59 +13646,43 @@ function() {
                         children: o
                     })
                 },
-                fK = JSON.parse('{"P":["Feature.GameLaunchGuestMode","Common.VisitGame","CommonUI.Controls","Feature.ExperienceDetails","Feature.DownloadLanding"]}'),
-                fZ = window.Roblox["core-scripts"].meta.user,
-                fJ = function() {
-                    var e, t, n;
-                    return null != (e = null == (n = rR("RBXEventTrackerV2")) || null == (t = n.value.match(/browserid=([^&]*)/i)) ? void 0 : t[1]) && e
-                },
-                fY = function() {
-                    var e, t, n;
-                    return null != (e = null == (n = rR("RBXSessionTracker")) || null == (t = n.value.match(/sessionid=([^&]*)/i)) ? void 0 : t[1]) && e
-                },
-                fX = function() {
-                    var e, t, n;
-                    return null != (e = null == (n = rR("GuestData")) || null == (t = n.value.match(/userid=([^&]*)/i)) ? void 0 : t[1]) && e
-                };
-            ["/games/{placeId}/{placeName}", "/share-links?code={linkId}&type=ExperienceInvite"].map(function(e) {
-                return new RegExp(e.replace(/\{.*?\}/g, "([^/]+)"))
-            });
-            var f$ = "Website.DownloadFunnel",
-                fQ = "deeplink",
-                f0 = ["/games/{placeId}/{placeName}", "/share-links?code={linkId}&type=ExperienceInvite"].map(function(e) {
+                f$ = JSON.parse('{"P":["Feature.GameLaunchGuestMode","Common.VisitGame","CommonUI.Controls","Feature.ExperienceDetails","Feature.DownloadLanding"]}'),
+                fQ = "Website.DownloadFunnel",
+                f0 = "deeplink",
+                f1 = ["/games/{placeId}/{placeName}", "/share-links?code={linkId}&type=ExperienceInvite"].map(function(e) {
                     return new RegExp(e.replace(/\{.*?\}/g, "([^/]+)"))
                 }),
-                f1 = ["/share-links"],
-                f2 = ["ExperienceAffiliate"],
-                f3 = function(e) {
+                f2 = ["/share-links"],
+                f3 = ["ExperienceAffiliate"],
+                f5 = function(e) {
                     var t;
-                    return f1.includes(e.pathname) && f2.includes(null != (t = e.searchParams.get("type")) ? t : "")
+                    return f2.includes(e.pathname) && f3.includes(null != (t = e.searchParams.get("type")) ? t : "")
                 },
                 f4 = function(e) {
                     try {
                         var t = new URL(e).searchParams.get("referralUrl");
                         if (!t) return null;
                         var n = new URL(decodeURIComponent(t));
-                        if (f3(n)) return n.href;
+                        if (f5(n)) return n.href;
                         return null
                     } catch (e) {
                         return null
                     }
                 },
-                f5 = function(e, t, n) {
+                f6 = function(e, t, n) {
                     var r;
                     try {
                         null == (r = window.Roblox.EventStream) || r.SendEventWithTarget("tokenAction", "EdpDownloadRobloxInstaller", {
                             link_url: t,
-                            group: fQ,
+                            group: f0,
                             action: "create-token-attempt",
                             status_code: n,
                             token: null != e ? e : ""
                         }, window.Roblox.EventStream.TargetTypes.WWW)
                     } catch (e) {}
                 },
-                f6 = "".concat(e2().apiGatewayUrl, "/deferred-deep-link/token-api"),
-                f8 = function(e) {
+                f8 = "".concat(e2().apiGatewayUrl, "/deferred-deep-link/token-api"),
+                f7 = function(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
                     return eZ(function() {
                         var n, r, i, o, a, l, u, s, c;
@@ -13662,15 +13691,15 @@ function() {
                                 case 0:
                                     n = t.authTicket, r = t.btId, i = t.downloadSource, o = t.launchContext, a = {
                                         linkId: e,
-                                        group: fQ
+                                        group: f0
                                     }, n && (a.authTicket = n), r && (a.btId = r), i && (a.downloadSource = i), o && (a.launchContext = o), l = {
                                         withCredentials: !0,
-                                        url: "".concat(f6, "/create-token")
+                                        url: "".concat(f8, "/create-token")
                                     }, d.label = 1;
                                 case 1:
                                     return d.trys.push([1, 3, , 4]), [4, e7.post(l, a)];
                                 case 2:
-                                    return f5(c = null != (u = (s = d.sent()).data.token) ? u : null, e, s.status), [2, c];
+                                    return f6(c = null != (u = (s = d.sent()).data.token) ? u : null, e, s.status), [2, c];
                                 case 3:
                                     return d.sent(), [2, null];
                                 case 4:
@@ -13679,23 +13708,23 @@ function() {
                         })
                     })()
                 },
-                f7 = aK("Download"),
-                f9 = function(e) {
-                    f7("GameJoinDeeplinkToken", {
+                f9 = aK("Download"),
+                he = function(e) {
+                    f9("GameJoinDeeplinkToken", {
                         outcome: e
                     })
                 },
-                he = new TextEncoder,
-                ht = function(e) {
+                ht = new TextEncoder,
+                hn = function(e) {
                     var t;
-                    return iq((t = e, iq(btoa(Array.from(he.encode(t), function(e) {
+                    return iq((t = e, iq(btoa(Array.from(ht.encode(t), function(e) {
                         return String.fromCodePoint(e)
                     }).join("")))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, ""))
                 };
             new TextDecoder;
-            var hn = ["joinAttemptOrigin", "accessCode", "linkCode", "gameId", "launchData", "eventId", "conversationId"],
-                hr = function(e, t, n) {
-                    var r = null == (p = fh.parse(e).getOrNull()) ? void 0 : p.searchParams;
+            var hr = ["joinAttemptOrigin", "accessCode", "linkCode", "gameId", "launchData", "eventId", "conversationId"],
+                hi = function(e, t, n) {
+                    var r = null == (p = fg.parse(e).getOrNull()) ? void 0 : p.searchParams;
                     if (null == r) return null;
                     var i = rB(null != (d = r.get("placeId")) ? d : "");
                     if (null == i || i <= 0) return null;
@@ -13713,7 +13742,7 @@ function() {
                         s = !1,
                         c = void 0;
                     try {
-                        for (var d, f, h, p, m, v = hn[Symbol.iterator](); !(u = (m = v.next()).done); u = !0) {
+                        for (var d, f, h, p, m, v = hr[Symbol.iterator](); !(u = (m = v.next()).done); u = !0) {
                             var y = m.value,
                                 g = r.get(y);
                             g && (a[y] = g)
@@ -13727,20 +13756,20 @@ function() {
                             if (s) throw c
                         }
                     }
-                    return t && (a.launchExp = t), ht(rf(a).value)
+                    return t && (a.launchExp = t), hn(rf(a).value)
                 },
-                hi = ["Messages", "Avatar"],
-                ho = function(e) {
+                ho = ["Messages", "Avatar"],
+                ha = function(e) {
                     var t;
-                    return null != (t = hi.find(function(t) {
+                    return null != (t = ho.find(function(t) {
                         return t === e
                     })) ? t : "other"
                 },
-                ha = function() {
+                hl = function() {
                     var e;
                     return rw(null == tB || null == (e = tB.querySelector('meta[name="device-meta"]')) ? void 0 : e.dataset.appType)
                 },
-                hl = function(e, t, n) {
+                hu = function(e, t, n) {
                     var r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
                         i = r.appType,
                         o = void 0 !== i && i;
@@ -13753,15 +13782,15 @@ function() {
                             })
                         });
                         t(r, e0(tl(e0({}, a && null == i.page ? {
-                            page: ho(aX())
+                            page: ha(aX())
                         } : {}, i), {
                             host: n
                         }), o ? {
-                            appType: ha()
+                            appType: hl()
                         } : {}))
                     }
                 },
-                hu = {
+                hs = {
                     featureName: "AppShell",
                     team: "User > Consumer Apps > Platforms - Web & Backend",
                     features: {
@@ -13812,7 +13841,7 @@ function() {
                             }, {
                                 name: "InstallObservation",
                                 title: "Observation outcome",
-                                dimensions: ["host", "outcome", "reason"]
+                                dimensions: ["host", "outcome", "reason", "state"]
                             }, {
                                 name: "InstallWrite",
                                 title: "Cookie writes",
@@ -13825,18 +13854,18 @@ function() {
                         }
                     }
                 },
-                hs = hl(hu, aK(hu.featureName), "dotnet", {
+                hc = hu(hs, aK(hs.featureName), "dotnet", {
                     appType: !0
                 }),
-                hc = function e() {
+                hd = function e() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {
                         baseUrl: ""
                     };
                     t$(this, e), eQ(this, "configuration", void 0), eQ(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                 },
-                hd = function() {
+                hf = function() {
                     function e() {
-                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new hc;
+                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new hd;
                         t$(this, e), eQ(this, "configuration", void 0), eQ(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                     }
                     return t0(e, [{
@@ -13913,14 +13942,14 @@ function() {
                         }
                     }]), e
                 }(),
-                hf = null,
-                hh = function(e) {
-                    var t = fJ();
+                hh = null,
+                hp = function(e) {
+                    var t = fo();
                     return !1 === t ? e : tl(e0({}, e), {
                         btid: t
                     })
                 },
-                hp = function(e) {
+                hm = function(e) {
                     try {
                         var t = rC(),
                             n = t.operatingSystem,
@@ -13933,14 +13962,14 @@ function() {
                         return e
                     }
                 },
-                hm = function(e, t) {
+                hv = function(e, t) {
                     try {
                         if (null == tL) return;
-                        var n = fX(),
-                            r = fY();
-                        (null != hf || (hf = new hd(new hc({
+                        var n = fl(),
+                            r = fa();
+                        (null != hh || (hh = new hf(new hd({
                             baseUrl: "https://ecsv2.".concat(e2().domain, "/www")
-                        }))), hf).sendEventViaFetch(tl(e0({
+                        }))), hh).sendEventViaFetch(tl(e0({
                             target: "www",
                             localTime: new Date,
                             eventType: e,
@@ -13950,11 +13979,11 @@ function() {
                         }, !1 === r ? {} : {
                             sessionId: r
                         }), {
-                            additionalProperties: hp(hh(t))
+                            additionalProperties: hm(hp(t))
                         })).catch(function() {})
                     } catch (e) {}
                 },
-                hv = function(e) {
+                hy = function(e) {
                     var t = e.generation,
                         n = e.joinAttemptId;
                     return e0({}, null == t ? {} : {
@@ -13963,8 +13992,8 @@ function() {
                         joinAttemptId: n
                     })
                 },
-                hy = null,
-                hg = {
+                hg = null,
+                hb = {
                     isInstalling: !1,
                     robloxLocale: "",
                     gameLocale: "",
@@ -13972,20 +14001,20 @@ function() {
                     isDuarOptOutDisabled: !1,
                     isJoinAttemptIdEnabled: !1
                 },
-                hb = ["edit", "plugin", "asset"];
+                hw = ["edit", "plugin", "asset"];
 
-            function hw() {
+            function hE() {
                 var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "react-dialog-container",
                     t = document.getElementById(e);
                 return t ? (lc().unmountComponentAtNode(t), t.innerHTML = "") : ((t = document.createElement("div")).id = e, document.body.appendChild(t)), t
             }
 
-            function hE() {
+            function hI() {
                 eV().modal.close();
-                var e = hw("react-launch-failure-dialog-container");
-                (0, d2.renderWithErrorBoundary)((0, iz.jsx)(fq, {
-                    namespaces: fK.P,
-                    children: (0, iz.jsx)(f_, {
+                var e = hE("react-launch-failure-dialog-container");
+                (0, d2.renderWithErrorBoundary)((0, iz.jsx)(fX, {
+                    namespaces: f$.P,
+                    children: (0, iz.jsx)(fB, {
                         unmount: function() {
                             return lc().unmountComponentAtNode(e)
                         }
@@ -13993,14 +14022,14 @@ function() {
                 }), e)
             }
 
-            function hI(e) {
+            function hS(e) {
                 var t = eV()("iframe#gamelaunch");
                 t.length > 0 && t.remove(), t = eV()("<iframe id='gamelaunch' class='hidden'></iframe>").attr("src", e), eV()("body").append(t);
                 var n = new Event("ProtocolLaunchStartSelenium");
                 window.dispatchEvent(n)
             }
 
-            function hS(e) {
+            function hP(e) {
                 return eZ(function() {
                     var t, n, r;
                     return eJ(this, function(i) {
@@ -14016,16 +14045,16 @@ function() {
                                                         var t = f4(e);
                                                         if (t) return t;
                                                         var n = new URL(e);
-                                                        return (n.search = "", n.hash = "", f0.some(function(e) {
+                                                        return (n.search = "", n.hash = "", f1.some(function(e) {
                                                             return e.test(n.pathname)
                                                         })) ? n.toString() : null
-                                                    }(o))) return e && f9("unsupportedPage"), [2, t];
+                                                    }(o))) return e && he("unsupportedPage"), [2, t];
                                                 return i = [n], a = [{}], [4, eZ(function() {
                                                     var e;
                                                     return eJ(this, function(t) {
                                                         switch (t.label) {
                                                             case 0:
-                                                                if (null == (0, fZ.authenticatedUser)()) return [3, 2];
+                                                                if (null == (0, fi.authenticatedUser)()) return [3, 2];
                                                                 return [4, ry()];
                                                             case 1:
                                                                 return e = t.sent(), [3, 3];
@@ -14034,30 +14063,30 @@ function() {
                                                             case 3:
                                                                 return [2, {
                                                                     authTicket: e,
-                                                                    btId: fJ() || void 0
+                                                                    btId: fo() || void 0
                                                                 }]
                                                         }
                                                     })
                                                 })()];
                                             case 1:
-                                                return [4, f8.apply(void 0, i.concat([e0.apply(void 0, [tl.apply(void 0, [e0.apply(void 0, a.concat([l.sent()])), {
+                                                return [4, f7.apply(void 0, i.concat([e0.apply(void 0, [tl.apply(void 0, [e0.apply(void 0, a.concat([l.sent()])), {
                                                     downloadSource: "installer"
                                                 }]), e ? {
                                                     launchContext: e
                                                 } : {}])]))];
                                             case 2:
-                                                return r = l.sent(), e && f9(r ? "minted" : "tokenFailed"), r && (t = "?".concat("token", "=").concat(r)), [2, t]
+                                                return r = l.sent(), e && he(r ? "minted" : "tokenFailed"), r && (t = "?".concat("token", "=").concat(r)), [2, t]
                                         }
                                     })
                                 })())];
                             case 1:
-                                return r = i.sent(), t.src = "".concat(n).concat(r), [2]
+                                return r = i.sent(), t.src = "".concat(n).concat(r), [2, fu(r)]
                         }
                     })
                 })()
             }
 
-            function hP() {
+            function hx() {
                 return eZ(function() {
                     return eJ(this, function(e) {
                         switch (e.label) {
@@ -14065,7 +14094,7 @@ function() {
                                 return eV()(dF).trigger(dF.manualDownloadEvent, {
                                     launchMethod: "Protocol",
                                     params: {}
-                                }), [4, hS()];
+                                }), [4, hP()];
                             case 1:
                                 return e.sent(), [2]
                         }
@@ -14073,7 +14102,7 @@ function() {
                 })()
             }
             var hA = (ef = null != (ec = (eu = {
-                state: hg,
+                state: hb,
                 getPlaceLauncherBaseUrl: function() {
                     var e = " ";
                     return eq.Endpoints && eq.Endpoints.Urls && (e = eq.Endpoints.getAbsoluteUrl("/Game/PlaceLauncher.ashx")), "h" !== e[0] && (e = "http://".concat(window.location.host, "/Game/PlaceLauncher.ashx")), e.replace("placelauncher", "PlaceLauncher")
@@ -14086,17 +14115,17 @@ function() {
                     return null == (n = dF.gameLaunchLogger) || null == (t = n.logToConsole) ? void 0 : t.call(n, e)
                 },
                 showDialog: function(e, t) {
-                    return hg.showDialog(e, t)
+                    return hb.showDialog(e, t)
                 },
                 closeDialog: function() {
                     return eV().modal.close()
                 },
-                showLaunchFailureDialog: hE,
-                openProtocolUrl: hI
-            }, p = "dotnet", null == hy || hy(), r0(y = (m = hl(hu, aK(hu.featureName), p), {
+                showLaunchFailureDialog: hI,
+                openProtocolUrl: hS
+            }, p = "dotnet", null == hg || hg(), r0(y = (m = hu(hs, aK(hs.featureName), p), {
                 onClick: function(e) {
                     var t;
-                    hm("installPredictionAtClick", e0(tl(e0({}, e0({
+                    hv("installPredictionAtClick", e0(tl(e0({}, e0({
                         state: (t = e.prediction).state
                     }, null == t.updatedAt ? {} : {
                         ageSeconds: Math.max(0, Math.floor(Date.now() / 1e3) - t.updatedAt)
@@ -14104,13 +14133,13 @@ function() {
                         routed: e.routed,
                         surface: e.surface,
                         launchType: e.launchType
-                    }), hv(e))), "startGame" === e.launchType && m("InstallPrediction", {
+                    }), hy(e))), "startGame" === e.launchType && m("InstallPrediction", {
                         state: e.prediction.state
                     })
                 },
                 onOutcome: function(e) {
-                    var t;
-                    hm("appLaunchOutcome", e0(tl(e0({
+                    var t, n;
+                    hv("appLaunchOutcome", e0(tl(e0({
                         outcome: e.outcome
                     }, null == e.noLabelReason ? {} : {
                         reason: e.noLabelReason
@@ -14128,36 +14157,37 @@ function() {
                         focusBackMs: e.focusBackMs
                     }, null == e.secondBlurMs ? {} : {
                         secondBlurMs: e.secondBlurMs
-                    }, hv(e))), m("InstallObservation", {
+                    }, hy(e))), m("InstallObservation", {
                         outcome: e.outcome,
-                        reason: null != (t = e.noLabelReason) ? t : "none"
+                        reason: null != (t = e.noLabelReason) ? t : "none",
+                        state: null != (n = e.predictionAtClick) ? n : "unknown"
                     })
                 },
                 onAppRunningCheck: function(e) {
-                    hm("appRunningCheck", e0({}, e)), m("AppRunningCheck", {
+                    hv("appRunningCheck", e0({}, e)), m("AppRunningCheck", {
                         result: e.result
                     })
                 },
                 onFallbackDialogAction: function(e) {
-                    hm("fallbackDialogAction", e0({
+                    hv("fallbackDialogAction", e0({
                         action: e.action
-                    }, hv(e)))
+                    }, hy(e)))
                 },
                 onWritten: function(e) {
                     m("InstallWrite", {
                         to: e.to
-                    }), e.from !== e.to && hm("installPredictionChanged", e0({
+                    }), e.from !== e.to && hv("installPredictionChanged", e0({
                         from: e.from,
                         to: e.to,
                         cause: e.cause,
                         persisted: e.persisted
-                    }, hv(e)))
+                    }, hy(e)))
                 }
             })), g = (v = y.onWritten, rK.add(v), function() {
                 rK.delete(v)
-            }), hy = b = function() {
-                hy === b && (hy = null, g(), r0(null))
-            }, E = (w = eu).state, I = w.getPlaceLauncherBaseUrl, S = w.triggerEvent, P = w.logToConsole, A = w.showDialog, x = w.closeDialog, C = w.showLaunchFailureDialog, T = w.openProtocolUrl, es = {
+            }), hg = b = function() {
+                hg === b && (hg = null, g(), r0(null))
+            }, E = (w = eu).state, I = w.getPlaceLauncherBaseUrl, S = w.triggerEvent, P = w.logToConsole, x = w.showDialog, A = w.closeDialog, C = w.showLaunchFailureDialog, T = w.openProtocolUrl, es = {
                 getConfig: function() {
                     return {
                         placeLauncherUrl: I(),
@@ -14167,11 +14197,11 @@ function() {
                         isDuarOptOutDisabled: !!E.isDuarOptOutDisabled
                     }
                 },
-                getBrowserTrackerId: fJ,
-                isAuthenticated: fZ.isAuthenticated,
-                getUserId: fZ.userId,
+                getBrowserTrackerId: fo,
+                isAuthenticated: fi.isAuthenticated,
+                getUserId: fi.userId,
                 onEvent: function(e, t) {
-                    "startClientAttempted" === e && hs("GameLaunch", {
+                    "startClientAttempted" === e && hc("GameLaunch", {
                         outcome: "attempted"
                     }), S(e, t)
                 },
@@ -14183,14 +14213,14 @@ function() {
                         E.isInstalling = e
                     }
                 },
-                onLaunchStarted: A,
+                onLaunchStarted: x,
                 onLaunchSucceeded: function() {
-                    hs("GameLaunch", {
+                    hc("GameLaunch", {
                         outcome: "succeeded"
-                    }), x()
+                    }), A()
                 },
                 onLaunchFailed: function(e) {
-                    hs("GameLaunch", {
+                    hc("GameLaunch", {
                         outcome: "failed"
                     }), console.error(e), C()
                 },
@@ -14495,7 +14525,7 @@ function() {
                     es.onEvent("manualDownload", ep({}))
                 }
             });
-            Object.assign(hg, {
+            Object.assign(hb, {
                 joinMultiplayerGame: hA.joinMultiplayerGame,
                 followPlayerIntoGame: hA.followPlayerIntoGame,
                 joinGameInstance: hA.joinGameInstance,
@@ -14523,7 +14553,7 @@ function() {
                 },
                 startDeepLinkFlow: hA.startDeepLinkFlow,
                 startGameWithDeepLinkUrl: hA.startGameWithDeepLinkUrl,
-                manualDownload: hP,
+                manualDownload: hx,
                 attachManualDownloadToLink: function() {
                     return eZ(function() {
                         return eJ(this, function(e) {
@@ -14532,7 +14562,7 @@ function() {
                                     return eJ(this, function(e) {
                                         switch (e.label) {
                                             case 0:
-                                                return [4, hP()];
+                                                return [4, hx()];
                                             case 1:
                                                 return e.sent(), [2, !1]
                                         }
@@ -14542,19 +14572,19 @@ function() {
                         })
                     })()
                 },
-                startDownload: hS,
-                setLocationHref: hI,
+                startDownload: hP,
+                setLocationHref: hS,
                 showDialog: function(e, t) {
-                    var n = hw(),
+                    var n = hE(),
                         r = function() {
                             return lc().unmountComponentAtNode(n)
                         },
-                        i = hb.includes(null == e ? void 0 : e.launchMode);
-                    (0, d2.renderWithErrorBoundary)((0, iz.jsx)(fq, {
-                        namespaces: fK.P,
+                        i = hw.includes(null == e ? void 0 : e.launchMode);
+                    (0, d2.renderWithErrorBoundary)((0, iz.jsx)(fX, {
+                        namespaces: f$.P,
                         children: (0, iz.jsx)(e$.QueryClientProvider, {
                             client: d2.queryClient,
-                            children: (0, iz.jsx)(fk, {
+                            children: (0, iz.jsx)(fL, {
                                 download: function() {
                                     return eZ(function() {
                                         var t, n, o, a;
@@ -14571,8 +14601,8 @@ function() {
                                                     if (eV()(dF).trigger(dF.beginInstallEvent, {
                                                             launchMethod: "Protocol",
                                                             params: e
-                                                        }), hg.isInstalling = !0, !i) return [3, 1];
-                                                    return document.getElementById("downloadInstallerIFrame").src = "/download/studio", r(), [3, 4];
+                                                        }), hb.isInstalling = !0, !i) return [3, 1];
+                                                    return document.getElementById("downloadInstallerIFrame").src = "/download/studio", r(), [2, void 0];
                                                 case 1:
                                                     var u, s, c;
                                                     return [4, (u = null == e || null == (o = e.otherParams) ? void 0 : o.placelauncherurl, s = null == e || null == (a = e.otherParams) ? void 0 : a.LaunchExp, c = null == e ? void 0 : e.referredByPlayerId, eZ(function() {
@@ -14580,15 +14610,15 @@ function() {
                                                         return eJ(this, function(t) {
                                                             switch (t.label) {
                                                                 case 0:
-                                                                    if (null == (e = hr(null != u ? u : "", s, c))) return f9("noLaunchContext"), [2, void 0];
+                                                                    if (null == (e = hi(null != u ? u : "", s, c))) return he("noLaunchContext"), [2, void 0];
                                                                     return [4, eZ(function() {
                                                                         var e;
                                                                         return eJ(this, function(t) {
                                                                             switch (t.label) {
                                                                                 case 0:
-                                                                                    return t.trys.push([0, 2, , 3]), [4, oh().getAllValuesForLayer(f$)];
+                                                                                    return t.trys.push([0, 2, , 3]), [4, oh().getAllValuesForLayer(fQ)];
                                                                                 case 1:
-                                                                                    return e = t.sent(), oh().logLayerExposure(f$), [2, !0 === e.IsGameJoinDeeplinkEnabled];
+                                                                                    return e = t.sent(), oh().logLayerExposure(fQ), [2, !0 === e.IsGameJoinDeeplinkEnabled];
                                                                                 case 2:
                                                                                     return t.sent(), [2, !1];
                                                                                 case 3:
@@ -14597,16 +14627,14 @@ function() {
                                                                         })
                                                                     })()];
                                                                 case 1:
-                                                                    if (!t.sent()) return f9("ixpOff"), [2, void 0];
+                                                                    if (!t.sent()) return he("ixpOff"), [2, void 0];
                                                                     return [2, e]
                                                             }
                                                         })
                                                     })())];
                                                 case 2:
-                                                    return [4, hS(l.sent())];
+                                                    return [2, hP(l.sent())];
                                                 case 3:
-                                                    l.sent(), l.label = 4;
-                                                case 4:
                                                     return [2]
                                             }
                                         })
@@ -14631,17 +14659,17 @@ function() {
                         })
                     }), n)
                 },
-                showLaunchFailureDialog: hE
+                showLaunchFailureDialog: hI
             }), eV()(document).ready(function() {
-                dF.setGameLaunchInterface(hg);
+                dF.setGameLaunchInterface(hb);
                 var e = eV()("#PlaceLauncherStatusPanel");
-                hg.isJoinAttemptIdEnabled = !0, hg.robloxLocale = e.data("protocol-roblox-locale"), hg.gameLocale = e.data("protocol-game-locale"), hg.isDuarAutoOptInEnabled = e.data("is-duar-auto-opt-in-enabled"), hg.isDuarOptOutDisabled = e.data("is-duar-opt-out-disabled")
+                hb.isJoinAttemptIdEnabled = !0, hb.robloxLocale = e.data("protocol-roblox-locale"), hb.gameLocale = e.data("protocol-game-locale"), hb.isDuarAutoOptInEnabled = e.data("is-duar-auto-opt-in-enabled"), hb.isDuarOptOutDisabled = e.data("is-duar-opt-out-disabled")
             }), Object.assign(window.Roblox, {
                 AuthenticationChecker: dM,
                 GameLauncher: dF,
                 GameLaunchLogger: dK,
                 GamePlayEvents: dV,
-                ProtocolHandlerClientInterface: hg,
+                ProtocolHandlerClientInterface: hb,
                 PlayButton: {
                     usePlayabilityStatus: tw,
                     PlayabilityStatuses: tu,
@@ -14672,8 +14700,8 @@ function() {
                             I = e.unplayableIconClassName,
                             S = e.redirectPurchaseUrl,
                             P = e.showDefaultPurchaseText,
-                            A = e.shouldShowVpcPlayButtonUpsells,
-                            x = e.playabilityStatusCtaOverrides,
+                            x = e.shouldShowVpcPlayButtonUpsells,
+                            A = e.playabilityStatusCtaOverrides,
                             C = e.pageContext,
                             T = e.playOnWebVariant,
                             k = void 0 === T ? "None" : T,
@@ -14685,7 +14713,7 @@ function() {
                             B = N.productInfo,
                             U = N.productDetails,
                             D = void 0 !== c && (c.isPlayable || void 0 !== iM(c.playabilityStatus)),
-                            M = dA(),
+                            M = dx(),
                             j = M.wasmJoinId,
                             F = M.isLoading,
                             H = [{
@@ -14766,7 +14794,7 @@ function() {
                                 break;
                             case tu.GuestProhibited:
                             case tu.Playable:
-                                var z = null == x ? void 0 : x[u];
+                                var z = null == A ? void 0 : A[u];
                                 if (void 0 !== z) {
                                     t = z;
                                     break
@@ -14833,7 +14861,7 @@ function() {
                                 break;
                             case tu.ContextualPlayabilityUnverifiedSeventeenPlusUser:
                             case tu.ContextualPlayabilityAgeCheckRequired:
-                                e8(tp.ActionNeeded), t = (0, iz.jsx)(dx, {
+                                e8(tp.ActionNeeded), t = (0, iz.jsx)(dA, {
                                     universeId: i,
                                     buttonClassName: b,
                                     playabilityStatus: u,
@@ -14844,7 +14872,7 @@ function() {
                             case tu.FiatPurchaseRequired:
                                 var W = u === tu.FiatPurchaseRequired ? !!(null == U ? void 0 : U.fiatPurchaseData) : !!(null == B ? void 0 : B.isForSale);
                                 if (!L && !W) {
-                                    e8(tp.Unplayable), t = (0, iz.jsx)(c4, {
+                                    e8(tp.Unplayable), t = (0, iz.jsx)(c5, {
                                         hideButtonText: f,
                                         buttonClassName: b,
                                         iconClassName: I
@@ -14866,14 +14894,14 @@ function() {
                                 break;
                             case tu.FiatPurchaseDeviceRestricted:
                             case tu.ContextualPlayabilityRegionalAvailability:
-                                e8(tp.Unplayable), t = (0, iz.jsx)(c4, {
+                                e8(tp.Unplayable), t = (0, iz.jsx)(c5, {
                                     hideButtonText: f,
                                     buttonClassName: b,
                                     iconClassName: I
                                 });
                                 break;
                             case tu.ContextualPlayabilityAgeRecommendationParentalControls:
-                                if (A) {
+                                if (x) {
                                     e8(tp.ActionNeeded), t = (0, iz.jsx)(cu, {
                                         universeId: i,
                                         buttonClassName: b,
@@ -14888,22 +14916,22 @@ function() {
                                     });
                                     break
                                 }
-                                e8(tp.Unplayable), t = (0, iz.jsx)(c4, {
+                                e8(tp.Unplayable), t = (0, iz.jsx)(c5, {
                                     hideButtonText: f,
                                     buttonClassName: b,
                                     iconClassName: I
                                 });
                                 break;
                             case tu.ContextualPlayabilityRequireParentApproval:
-                                if (A) {
-                                    e8(tp.ActionNeeded), t = (0, iz.jsx)(a5, {
+                                if (x) {
+                                    e8(tp.ActionNeeded), t = (0, iz.jsx)(a4, {
                                         universeId: i,
                                         buttonClassName: b,
                                         pageContext: C
                                     });
                                     break
                                 }
-                                e8(tp.Unplayable), t = (0, iz.jsx)(c4, {
+                                e8(tp.Unplayable), t = (0, iz.jsx)(c5, {
                                     hideButtonText: f,
                                     buttonClassName: b,
                                     iconClassName: I
@@ -14933,7 +14961,7 @@ function() {
                             case tu.ContextualPlayabilityPlaytestDisabled:
                             case tu.ContextualPlayabilityTrustedFriendRequired:
                             default:
-                                e8(tp.Unplayable), t = (0, iz.jsx)(c4, {
+                                e8(tp.Unplayable), t = (0, iz.jsx)(c5, {
                                     hideButtonText: f,
                                     buttonClassName: b,
                                     iconClassName: I
@@ -14995,4 +15023,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "GameLaunch");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/gameLaunch-79372ac72074ce55.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/gameLaunch-dfbbce0fac6375aa.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "62a692d1-6df5-8028-b84d-d762b67a799c")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "f12368d8-cf0c-daa2-9955-1b7a3c273c12")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 904875, 432139, 728463, e => {
@@ -853,20 +853,20 @@
             }
         },
         A = N({}.toString),
-        P = N("".slice),
-        D = Object,
+        D = N("".slice),
+        P = Object,
         k = N("".split),
         U = m(function() {
-            return !D("z").propertyIsEnumerable(0)
+            return !P("z").propertyIsEnumerable(0)
         }) ? function(e) {
-            return "String" === P(A(e), 8, -1) ? k(e, "") : D(e)
-        } : D,
-        C = function(e) {
+            return "String" === D(A(e), 8, -1) ? k(e, "") : P(e)
+        } : P,
+        B = function(e) {
             return null == e
         },
-        B = TypeError,
+        C = TypeError,
         M = function(e) {
-            if (C(e)) throw new B("Can't call method on " + e);
+            if (B(e)) throw new C("Can't call method on " + e);
             return e
         },
         _ = function(e) {
@@ -967,7 +967,7 @@
         eO = ee ? eE.for || eE : eE && eE.withoutSetter || eS,
         ex = function(e, t) {
             var n = e[t];
-            return C(n) ? void 0 : eu(n)
+            return B(n) ? void 0 : eu(n)
         },
         eT = function(e, t) {
             var n, r;
@@ -989,10 +989,10 @@
             var t = eN(e, "string");
             return en(t) ? t : t + ""
         },
-        eP = d.document,
-        eD = q(eP) && q(eP.createElement),
+        eD = d.document,
+        eP = q(eD) && q(eD.createElement),
         ek = !y && !m(function() {
-            return 7 !== Object.defineProperty(eD ? eP.createElement("div") : {}, "a", {
+            return 7 !== Object.defineProperty(eP ? eD.createElement("div") : {}, "a", {
                 get: function() {
                     return 7
                 }
@@ -1005,8 +1005,8 @@
         } catch (e) {}
         if (eb(e, t)) return x(!g(w.f, e, t), e[t])
     };
-    var eC = {},
-        eB = y && m(function() {
+    var eB = {},
+        eC = y && m(function() {
             return 42 !== Object.defineProperty(function() {}, "prototype", {
                 value: 42,
                 writable: !1
@@ -1024,7 +1024,7 @@
         ez = "enumerable",
         eF = "configurable",
         eK = "writable";
-    eC.f = y ? eB ? function(e, t, n) {
+    eB.f = y ? eC ? function(e, t, n) {
         if (eL(e), t = eA(t), eL(n), "function" == typeof e && "prototype" === t && "value" in n && eK in n && !n[eK]) {
             var r = e$(e, t);
             r && r[eK] && (e[t] = n.value, n = {
@@ -1042,7 +1042,7 @@
         return "value" in n && (e[t] = n.value), e
     };
     var eW = y ? function(e, t, n) {
-            return eC.f(e, t, x(1, n))
+            return eB.f(e, t, x(1, n))
         } : function(e, t, n) {
             return e[t] = n, e
         },
@@ -1178,21 +1178,21 @@
     };
     var tA = {};
     tA.f = Object.getOwnPropertySymbols;
-    var tP = N([].concat),
-        tD = $("Reflect", "ownKeys") || function(e) {
+    var tD = N([].concat),
+        tP = $("Reflect", "ownKeys") || function(e) {
             var t = tm.f(eL(e)),
                 n = tA.f;
-            return n ? tP(t, n(e)) : t
+            return n ? tD(t, n(e)) : t
         },
         tk = /#|\.prototype\./,
         tU = function(e, t) {
-            var n = tB[tC(e)];
+            var n = tC[tB(e)];
             return n === t_ || n !== tM && (V(t) ? m(t) : !!t)
         },
-        tC = tU.normalize = function(e) {
+        tB = tU.normalize = function(e) {
             return String(e).replace(tk, ".").toLowerCase()
         },
-        tB = tU.data = {},
+        tC = tU.data = {},
         tM = tU.NATIVE = "N",
         t_ = tU.POLYFILL = "P",
         tL = h.f,
@@ -1205,7 +1205,7 @@
                 try {
                     r.unsafe ? e[t] && (o = !0) : delete e[t]
                 } catch (e) {}
-                o ? e[t] = n : eC.f(e, t, {
+                o ? e[t] = n : eB.f(e, t, {
                     value: n,
                     enumerable: !1,
                     configurable: !r.nonConfigurable,
@@ -1215,7 +1215,7 @@
             return e
         },
         tq = function(e, t, n) {
-            for (var r = tD(t), o = eC.f, i = h.f, u = 0; u < r.length; u++) {
+            for (var r = tP(t), o = eB.f, i = h.f, u = 0; u < r.length; u++) {
                 var a = r[u];
                 eb(e, a) || n && eb(n, a) || o(e, a, i(t, a))
             }
@@ -1722,7 +1722,7 @@
                             body: T,
                             headers: R
                         },
-                        N, A, P, D = new r((f = {
+                        N, A, D, P = new r((f = {
                             baseUrl: O,
                             params: v,
                             querySerializer: x
@@ -1744,7 +1744,7 @@
                             }
                             return n
                         }(p, f.params.path)), (d = f.querySerializer(f.params.query ?? {})).startsWith("?") && (d = d.substring(1)), d && (p += `?${d}`), p), I);
-                    for (let e in j) e in D || (D[e] = j[e]);
+                    for (let e in j) e in P || (P[e] = j[e]);
                     if (l.length) {
                         for (let t of (N = Math.random().toString(36).slice(2, 11), A = Object.freeze({
                                 baseUrl: O,
@@ -1755,7 +1755,7 @@
                             }), l))
                             if (t && "object" == typeof t && "function" == typeof t.onRequest) {
                                 let n = await t.onRequest({
-                                    request: D,
+                                    request: P,
                                     schemaPath: e,
                                     params: v,
                                     options: A,
@@ -1764,18 +1764,18 @@
                                 if (n) {
                                     if (!(n instanceof r)) {
                                         if (n instanceof Response) {
-                                            P = n;
+                                            D = n;
                                             break
                                         }
                                         throw Error("onRequest: must return new Request() or Response() when modifying the request")
                                     }
-                                    D = n
+                                    P = n
                                 }
                             }
                     }
-                    if (!P) {
+                    if (!D) {
                         try {
-                            P = await m(D, c)
+                            D = await m(P, c)
                         } catch (n) {
                             let t = n;
                             if (l.length)
@@ -1783,7 +1783,7 @@
                                     let r = l[n];
                                     if (r && "object" == typeof r && "function" == typeof r.onError) {
                                         let n = await r.onError({
-                                            request: D,
+                                            request: P,
                                             error: t,
                                             schemaPath: e,
                                             params: v,
@@ -1792,7 +1792,7 @@
                                         });
                                         if (n) {
                                             if (n instanceof Response) {
-                                                t = void 0, P = n;
+                                                t = void 0, D = n;
                                                 break
                                             }
                                             if (n instanceof Error) {
@@ -1810,8 +1810,8 @@
                                 let n = l[t];
                                 if (n && "object" == typeof n && "function" == typeof n.onResponse) {
                                     let t = await n.onResponse({
-                                        request: D,
-                                        response: P,
+                                        request: P,
+                                        response: D,
                                         schemaPath: e,
                                         params: v,
                                         options: A,
@@ -1819,32 +1819,32 @@
                                     });
                                     if (t) {
                                         if (!(t instanceof Response)) throw Error("onResponse: must return new Response() when modifying the response");
-                                        P = t
+                                        D = t
                                     }
                                 }
                             }
                     }
-                    if (204 === P.status || "HEAD" === D.method || "0" === P.headers.get("Content-Length")) return P.ok ? {
+                    if (204 === D.status || "HEAD" === P.method || "0" === D.headers.get("Content-Length")) return D.ok ? {
                         data: void 0,
-                        response: P
+                        response: D
                     } : {
                         error: void 0,
-                        response: P
+                        response: D
                     };
-                    if (P.ok) return "stream" === g ? {
-                        data: P.body,
-                        response: P
+                    if (D.ok) return "stream" === g ? {
+                        data: D.body,
+                        response: D
                     } : {
-                        data: await P[g](),
-                        response: P
+                        data: await D[g](),
+                        response: D
                     };
-                    let k = await P.text();
+                    let k = await D.text();
                     try {
                         k = JSON.parse(k)
                     } catch {}
                     return {
                         error: k,
-                        response: P
+                        response: D
                     }
                 }
                 return {
@@ -2221,6 +2221,17 @@
     var na = e.i(245837),
         nc = e.i(645020);
     let ns = {
+            isSecureAuthenticationIntentEnabled: !1,
+            isBoundAuthTokenEnabled: !1,
+            boundAuthTokenWhitelist: "",
+            boundAuthTokenExemptlist: "",
+            hbaIndexedDBName: "",
+            hbaIndexedDBObjStoreName: "",
+            hbaIndexedDBKeyName: "",
+            hbaIndexedDBVersion: 1,
+            batEventSampleRate: 0
+        },
+        nl = {
             isSecureAuthenticationIntentEnabled: !0,
             isBoundAuthTokenEnabled: !0,
             boundAuthTokenWhitelist: "",
@@ -2228,35 +2239,38 @@
             hbaIndexedDBVersion: 1,
             batEventSampleRate: 500
         },
-        nl = {
-            ...ns,
+        nf = {
+            ...nl,
             hbaIndexedDBName: "hbaDB",
             hbaIndexedDBObjStoreName: "hbaObjectStore",
             hbaIndexedDBKeyName: "hba_keys"
         },
-        nf = {
-            ...ns,
+        np = {
+            ...nl,
             hbaIndexedDBName: "hbaDb-Test",
             hbaIndexedDBObjStoreName: "hbaObjStore-Test",
             hbaIndexedDBKeyName: "hba-keys"
+        },
+        nd = () => {
+            if ("u" < typeof document) return null;
+            let e = document.querySelector('meta[name="hardware-backed-authentication-data"]');
+            if (null == e) return null;
+            let t = e.dataset;
+            return {
+                isBoundAuthTokenEnabled: "true" === t.isBoundAuthTokenEnabled,
+                boundAuthTokenWhitelist: t.boundAuthTokenWhitelist ?? "",
+                boundAuthTokenExemptlist: t.boundAuthTokenExemptlist ?? "",
+                hbaIndexedDBName: t.hbaIndexedDbName ?? "",
+                hbaIndexedDBObjStoreName: t.hbaIndexedDbObjStoreName ?? "",
+                hbaIndexedDBKeyName: t.hbaIndexedDbKeyName ?? "",
+                hbaIndexedDBVersion: (0, nc.parseInt)(t.hbaIndexedDbVersion ?? "") ?? 1,
+                batEventSampleRate: (0, nc.parseInt)(t.batEventSampleRate ?? "") ?? 0,
+                isSecureAuthenticationIntentEnabled: "true" === t.isSecureAuthenticationIntentEnabled
+            }
         };
-    e.s(["hbaMeta", 0, () => (() => {
-        if ("u" < typeof document) return null;
-        let e = document.querySelector('meta[name="hardware-backed-authentication-data"]');
-        if (null == e) return null;
-        let t = e.dataset;
-        return {
-            isBoundAuthTokenEnabled: "true" === t.isBoundAuthTokenEnabled,
-            boundAuthTokenWhitelist: t.boundAuthTokenWhitelist ?? "",
-            boundAuthTokenExemptlist: t.boundAuthTokenExemptlist ?? "",
-            hbaIndexedDBName: t.hbaIndexedDbName ?? "",
-            hbaIndexedDBObjStoreName: t.hbaIndexedDbObjStoreName ?? "",
-            hbaIndexedDBKeyName: t.hbaIndexedDbKeyName ?? "",
-            hbaIndexedDBVersion: (0, nc.parseInt)(t.hbaIndexedDbVersion ?? "") ?? 1,
-            batEventSampleRate: (0, nc.parseInt)(t.batEventSampleRate ?? "") ?? 0,
-            isSecureAuthenticationIntentEnabled: "true" === t.isSecureAuthenticationIntentEnabled
-        }
-    })() ?? ("roblox.com" === na.default.domain ? nl : nf)], 776325)
+    e.s(["hbaMeta", 0, () => nd() ?? {
+        ...ns
+    }, "hbaMetaOrDefaults", 0, () => nd() ?? ("roblox.com" === na.default.domain ? nf : np)], 776325)
 }, 302736, 41808, e => {
     "use strict";
     var t = e.i(245837),
@@ -2393,5 +2407,5 @@
     e.s(["deleteCryptoDB", 0, u, "deleteCryptoKeyPair", 0, i, "getCryptoKeyPair", 0, r, "putCryptoKeyPair", 0, o])
 }]);
 
-//# debugId=62a692d1-6df5-8028-b84d-d762b67a799c
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/15.yt0g2bbvqh.js.map
+//# debugId=f12368d8-cf0c-daa2-9955-1b7a3c273c12
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0np8kwi.16f6v.js.map

@@ -62,6 +62,15 @@ Roblox.LangDynamic["Feature.BuyRobux"] = {
     "Heading.ReviewPendingRequests": "Review pending requests",
     "Label.AcceptTheseRobux": "Accept these Robux",
     "Heading.GetUpTo50PercentMoreRobux": "Get up to 50% more Robux",
-    "Action.ContentPersonalization": "Personalized recommendations"
+    "Action.ContentPersonalization": "Personalized recommendations",
+    "Label.OfferDiscountTitle": "Get {discountPercentage}% off 1 item",
+    "Label.OfferDiscountDescriptionWithoutCap": "Save on any item.",
+    "Label.OfferRedemptionWindowUpToDays": "You'll have up to {durationDays} days to use this offer.",
+    "Label.OfferRedemptionWindowLessThanADay": "You'll have less than a day to use this offer.",
+    "PostPurchase.Bonus.Offer.Received": "You also received {boldStart}{discountPercentage}% off 1 item{boldEnd}.",
+    "PostPurchase.Bonus.Offer.Title": "{discountPercentage}% off 1 item",
+    "PostPurchase.Bonus.Offer.CappedDescription": "Save up to {maxDiscountRobux} Robux on any item.",
+    "PostPurchase.Bonus.Offer.ViewMarketplace": "View Marketplace",
+    "OfferDiscountDescription": "Save up to {maxDiscountRobux} Robux on any item."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.BuyRobux");
