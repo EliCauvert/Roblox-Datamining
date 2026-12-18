@@ -1,9 +1,9 @@
 {
     "AppStorageResetId":  "0",
     "AssetId":  "80471914653504",
-    "AssetVersion":  "18716",
+    "AssetVersion":  "19565",
     "IsForcedUpdate":  false,
     "LocalAssetURI":  "rbxasset://models/InExperience/InExperience.rbxm",
-    "LocalAssetHash":  "9bb7f5bbb1233dae68fe9ecc9f4ea6c2",
-    "MaxAppVersion":  "750"
+    "LocalAssetHash":  "e49aa7dd953056f07d46e313cccaf926",
+    "MaxAppVersion":  "751"
 }

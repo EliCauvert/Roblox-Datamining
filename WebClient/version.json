@@ -1,23 +1,23 @@
 {
-    "clientVersionUpload":  "version-1731910c86384bae",
+    "clientVersionUpload":  "version-d9ee426f8fd444d9",
     "shellBuildId":  "49UbS1MIBi6hynTigk28K",
     "shellAssetPrefix":  "/58233e5042d5f9285b4970b4c11b217a60cf7cd7",
     "wasm":  {
-                 "size":  103909393,
-                 "sha256":  "ae8b91053c7cf1e1a9a2754cf8a4424cf4b9463fa47ae8b0b5f791e64da411bd",
+                 "size":  108802010,
+                 "sha256":  "aec7615aaa17c3ee6e41b0f861c245ddf8d976e7bc46bd6be9d275248762f74b",
                  "stored":  false
              },
     "shaderPacks":  [
                         {
                             "path":  "shaders/shaders_glsles3_web.pack",
-                            "size":  5475822
+                            "size":  5027200
                         },
                         {
                             "path":  "shaders/shaders_webgpu.pack",
-                            "size":  44196538
+                            "size":  37237909
                         }
                     ],
     "flagsApplication":  "WindowsWebClientApp",
-    "flagsCount":  25696,
-    "fetchedAt":  "2026-12-12T21:27:50.2234462Z"
+    "flagsCount":  26140,
+    "fetchedAt":  "2026-12-18T11:02:10.5508987Z"
 }

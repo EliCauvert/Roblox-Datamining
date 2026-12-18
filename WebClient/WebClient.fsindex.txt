@@ -1,7 +1,7 @@
 rbxfsindex 1
 0	/ExtraContent/LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json	475
-68	Font/BuilderIcons-Filled.ttf	233540
-86	Regular.ttf	258752
+68	Font/BuilderIcons-Filled.ttf	244464
+86	Regular.ttf	270956
 42	FoundationImages/FoundationImages/SpriteSheets/img_set_1x_1.png	35555
 101	0.png	27267
 100	2.png	31448
@@ -74,11 +74,11 @@ rbxfsindex 1
 25	pirateIdleAnimation.rbxm	1989
 14	models/AccessoryAdjustment/Ring.rbxm	62028
 22	vatarContextMenu/AvatarContextArrow.rbxm	5220
-21	InExperience/InExperience.rbxm	16213803
+21	InExperience/InExperience.rbxm	16539413
 46	_checksum	128
 14	places/AbuseReportingTest.rbxl	54159
 21	Maquettes.rbxl	129262
-22	obile.rbxl	147973
+22	obile.rbxl	157383
 27	ChatPlace.rbxl	11220
 21	RhodiumUnitTest.rbxl	13316
 21	VRFTUX.rbxl	757462
@@ -753,7 +753,7 @@ rbxfsindex 1
 26	Settings/Help/GenericController.png	18062
 57	@2x.png	43476
 15	ranslations/CoreScriptLocalization.csv	1512425
-49	Trimmed.csv	406834
+49	Trimmed.csv	380092
 1	PlatformContent/android/textures/plastic/diffuse.dds	349663
 42	normal.dds	1398268
 48	detail.ktx	174880
@@ -797,7 +797,7 @@ rbxfsindex 1
 48	4.ktx	43804
 48	5.ktx	43804
 17	pc/fonts/NotoSansCJKjp-Regular.otf	16427228
-20	shared_compression_dictionaries/a2efd5754a08f408724fb4ddddc139a9ece835ccb7fd620517255ab955187eee.dict	1584287
+20	shared_compression_dictionaries/749afc932788ca787d1c467f43d2724de0fdc3542d41c75e5e91e2a554c62fb8.dict	1664484
 20	terrain/materialTransitions.json	22721
 36	s.json	8910
 37	2022.json	15979
@@ -2913,5 +2913,5 @@ rbxfsindex 1
 24	idle.png	5324
 21	waypoint.png	14457
 18	whiteCircle.png	2593
-1	shaders/shaders_glsles3_web.pack	5475822
-17	webgpu.pack	44196538
+1	shaders/shaders_glsles3_web.pack	5027200
+17	webgpu.pack	37237909

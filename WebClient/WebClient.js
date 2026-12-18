@@ -1,40 +1,40 @@
-var fp = Object.defineProperty;
-var dp = (te, oe, l) => oe in te ? fp(te, oe, {
+var Xp = Object.defineProperty;
+var Kp = (ne, ue, f) => ue in ne ? Xp(ne, ue, {
     enumerable: !0,
     configurable: !0,
     writable: !0,
-    value: l
-}) : te[oe] = l;
-var vr = (te, oe, l) => dp(te, typeof oe != "symbol" ? oe + "" : oe, l);
+    value: f
+}) : ne[ue] = f;
+var wr = (ne, ue, f) => Kp(ne, typeof ue != "symbol" ? ue + "" : ue, f);
 var createWebClient = (() => {
-    var te = globalThis.document?.currentScript?.src;
-    return async function(oe = {}) {
-        var l = oe,
-            je = !!globalThis.window,
-            fe = !!globalThis.WorkerGlobalScope,
-            br = globalThis.process?.versions?.node && globalThis.process?.type != "renderer",
-            hr = !je && !br && !fe,
-            F = fe && globalThis.name == "em-pthread",
-            Pe = [],
-            Ge = "./this.program",
-            Ue = (e, r) => {
+    var ne = globalThis.document?.currentScript?.src;
+    return async function(ue = {}) {
+        var f = ue,
+            Ue = !!globalThis.window,
+            _e = !!globalThis.WorkerGlobalScope,
+            xr = globalThis.process?.versions?.node && globalThis.process?.type != "renderer",
+            Cr = !Ue && !xr && !_e,
+            F = _e && globalThis.name == "em-pthread",
+            Ve = [],
+            Ne = "./this.program",
+            Je = (e, r) => {
                 throw r
             };
-        fe && (te = self.location.href);
-        var Ve = "";
+        _e && (ne = self.location.href);
+        var He = "";
 
-        function Xe(e) {
-            return l.locateFile ? l.locateFile(e, Ve) : Ve + e
+        function Ze(e) {
+            return f.locateFile ? f.locateFile(e, He) : He + e
         }
-        var ft, yr;
-        if (je || fe) {
+        var vt, Sr;
+        if (Ue || _e) {
             try {
-                Ve = new URL(".", te).href
+                He = new URL(".", ne).href
             } catch {}
-            fe && (yr = e => {
+            _e && (Sr = e => {
                 var r = new XMLHttpRequest;
                 return r.open("GET", e, !1), r.responseType = "arraybuffer", r.send(null), new Uint8Array(r.response)
-            }), ft = async e => {
+            }), vt = async e => {
                 var r = await fetch(e, {
                     credentials: "same-origin"
                 });
@@ -42,18 +42,18 @@ var createWebClient = (() => {
                 throw new Error(r.status + " : " + r.url)
             }
         }
-        var Ke = console.log.bind(console),
+        var er = console.log.bind(console),
             K = console.error.bind(console),
-            dt, we, Ee = !1,
-            Fe;
+            bt, ke, De = !1,
+            Me;
 
-        function Uo(e, r) {
-            e || Ie(r)
+        function cs(e, r) {
+            e || Oe(r)
         }
-        var _p = e => e.startsWith("file://"),
-            _t;
+        var Yp = e => e.startsWith("file://"),
+            ht;
         if (F) {
-            var xr = !1;
+            var kr = !1;
             self.onunhandledrejection = r => {
                 throw r.reason || r
             };
@@ -63,99 +63,99 @@ var createWebClient = (() => {
                         n = t.cmd;
                     if (n == 1) {
                         let a = [];
-                        self.onmessage = i => a.push(i), _t = () => {
+                        self.onmessage = i => a.push(i), ht = () => {
                             postMessage({
                                 cmd: 3
                             });
                             for (let i of a) e(i);
                             self.onmessage = e
                         };
-                        for (const i of t.handlers)(!l[i] || l[i].proxy) && (l[i] = (...o) => {
+                        for (const i of t.handlers)(!f[i] || f[i].proxy) && (f[i] = (...o) => {
                             postMessage({
                                 cmd: 9,
                                 handler: i,
                                 args: o
                             })
-                        }, i == "print" && (Ke = l[i]), i == "printErr" && (K = l[i]));
-                        De = t.wasmMemory, mt(), we = t.wasmModule, bt(), Po(), _t()
+                        }, i == "print" && (er = f[i]), i == "printErr" && (K = f[i]));
+                        Re = t.wasmMemory, yt(), ke = t.wasmModule, St(), os(), ht()
                     } else if (n == 2) {
-                        Yo(t.pthread_ptr), ot(t.pthread_ptr, 0, 0, 1, 0, 0), P.threadInitTLS(), Fr(t.pthread_ptr), xr || (po(), xr = !0);
+                        bs(t.pthread_ptr), dt(t.pthread_ptr, 0, 0, 1, 0, 0), P.threadInitTLS(), Rr(t.pthread_ptr), kr || (Wo(), kr = !0);
                         try {
-                            await Qo(t.start_routine, t.arg)
+                            await hs(t.start_routine, t.arg)
                         } catch (a) {
                             if (a != "unwind") throw a
                         }
-                    } else n == 4 ? xr && tr() : n && (K(`worker: received unknown command ${n}`), K(t))
+                    } else n == 4 ? kr && or() : n && (K(`worker: received unknown command ${n}`), K(t))
                 } catch (a) {
-                    throw wr && Bo(), a
+                    throw Tr && Xo(), a
                 }
             }
             self.onmessage = e
         }
-        var wr = !1;
+        var Tr = !1;
 
-        function mt() {
-            var e = De.buffer;
-            L = new Int8Array(e), ne = new Int16Array(e), l.HEAPU8 = W = new Uint8Array(e), Te = new Uint16Array(e), l.HEAP32 = m = new Int32Array(e), l.HEAPU32 = p = new Uint32Array(e), ee = new Float32Array(e), N = new Float64Array(e), Z = new BigInt64Array(e), Mt = new BigUint64Array(e)
+        function yt() {
+            var e = Re.buffer;
+            L = new Int8Array(e), ae = new Int16Array(e), f.HEAPU8 = R = new Uint8Array(e), Fe = new Uint16Array(e), f.HEAP32 = m = new Int32Array(e), f.HEAPU32 = p = new Uint32Array(e), te = new Float32Array(e), N = new Float64Array(e), ee = new BigInt64Array(e), Gt = new BigUint64Array(e)
         }
 
-        function Vo() {
+        function ls() {
             if (!F) {
-                if (l.wasmMemory) De = l.wasmMemory;
+                if (f.wasmMemory) Re = f.wasmMemory;
                 else {
-                    var e = l.INITIAL_MEMORY || 4294967296;
-                    De = new WebAssembly.Memory({
+                    var e = f.INITIAL_MEMORY || 4294967296;
+                    Re = new WebAssembly.Memory({
                         initial: e / 65536,
                         maximum: e / 65536,
                         shared: !0
                     })
                 }
-                mt()
+                yt()
             }
         }
 
-        function No() {
-            var e = l.preRun;
-            e && (typeof e == "function" && (e = [e]), Cr.push(...e)), Xo(Cr)
+        function us() {
+            var e = f.preRun;
+            e && (typeof e == "function" && (e = [e]), Ar.push(...e)), gs(Ar)
         }
-        async function pt() {
-            wr = !0, !F && await pe.__wasm_call_ctors()
+        async function wt() {
+            Tr = !0, !F && await be.__wasm_call_ctors()
         }
 
-        function mp() {}
+        function Qp() {}
 
-        function Ie(e) {
-            l.onAbort?.(e), e = `Aborted(${e})`, K(e), Ee = !0, e += ". Build with -sASSERTIONS for more info.", wr && Mo();
+        function Oe(e) {
+            f.onAbort?.(e), e = `Aborted(${e})`, K(e), De = !0, e += ". Build with -sASSERTIONS for more info.", Tr && rs();
             var r = new WebAssembly.RuntimeError(e);
             throw r
         }
-        var gt;
+        var xt;
 
-        function Jo() {
-            return Xe("WebClient.wasm")
+        function fs() {
+            return Ze("WebClient.wasm")
         }
 
-        function Ho(e) {
-            if (yr) return yr(e);
+        function ds(e) {
+            if (Sr) return Sr(e);
             throw "both async and sync fetching of the wasm failed"
         }
-        async function zo(e) {
-            if (!dt) try {
-                var r = await ft(e);
+        async function _s(e) {
+            if (!bt) try {
+                var r = await vt(e);
                 return new Uint8Array(r)
             } catch {}
-            return Ho(e)
+            return ds(e)
         }
-        async function $o(e, r) {
+        async function ms(e, r) {
             try {
-                var t = await zo(e),
+                var t = await _s(e),
                     n = await WebAssembly.instantiate(t, r);
                 return n
             } catch (a) {
-                K(`failed to asynchronously prepare wasm: ${a}`), Ie(a)
+                K(`failed to asynchronously prepare wasm: ${a}`), Oe(a)
             }
         }
-        async function qo(e, r, t) {
+        async function ps(e, r, t) {
             if (!e) try {
                 var n = fetch(r, {
                         credentials: "same-origin"
@@ -165,58 +165,58 @@ var createWebClient = (() => {
             } catch (i) {
                 K(`wasm streaming compile failed: ${i}`), K("falling back to ArrayBuffer instantiation")
             }
-            return $o(r, t)
+            return ms(r, t)
         }
 
-        function vt() {
-            sp(), Le.__instrumented || (Le.__instrumented = !0, H.instrumentWasmImports(Le));
+        function Ct() {
+            Hp(), Ge.__instrumented || (Ge.__instrumented = !0, V.instrumentWasmImports(Ge));
             var e = {
-                env: Le,
-                wasi_snapshot_preview1: Le
+                env: Ge,
+                wasi_snapshot_preview1: Ge
             };
             return e
         }
-        async function bt() {
+        async function St() {
             function e(s, c) {
-                return pe = s.exports, pe = H.instrumentWasmExports(pe), pe = cp(pe), Zo(pe._emscripten_tls_init), op(pe), we = c, pe
+                return be = s.exports, be = V.instrumentWasmExports(be), be = zp(be), ys(be._emscripten_tls_init), Jp(be), ke = c, be
             }
 
             function r(s) {
                 return e(s.instance, s.module)
             }
-            var t = vt(),
-                n = l.instantiateWasm;
+            var t = Ct(),
+                n = f.instantiateWasm;
             if (n) return new Promise(s => {
-                n(t, (c, u) => s(e(c, u)))
+                n(t, (c, l) => s(e(c, l)))
             });
             if (F) {
-                var a = new WebAssembly.Instance(we, vt());
-                return e(a, we)
+                var a = new WebAssembly.Instance(ke, Ct());
+                return e(a, ke)
             }
-            gt ?? (gt = Jo());
-            var i = await qo(dt, gt, t),
+            xt ?? (xt = fs());
+            var i = await ps(bt, xt, t),
                 o = r(i);
             return o
         }
-        class ht {
+        class kt {
             constructor(r) {
-                vr(this, "name", "ExitStatus");
+                wr(this, "name", "ExitStatus");
                 this.message = `Program terminated with exit(${r})`, this.status = r
             }
         }
-        var yt = e => {
+        var Tt = e => {
                 e.terminate(), e.onmessage = r => {}
             },
-            xt = e => {
+            At = e => {
                 var r = P.pthreads[e];
                 P.returnWorkerToPool(r)
             },
-            Xo = e => {
-                for (; e.length > 0;) e.shift()(l)
+            gs = e => {
+                for (; e.length > 0;) e.shift()(f)
             },
-            Cr = [],
-            Ko = e => Cr.push(e),
-            wt = e => {
+            Ar = [],
+            vs = e => Ar.push(e),
+            Bt = e => {
                 var r = P.getNewWorker();
                 if (!r) return 6;
                 P.pthreads[e.pthread_ptr] = r, r.pthread_ptr = e.pthread_ptr;
@@ -228,36 +228,36 @@ var createWebClient = (() => {
                 };
                 return r.postMessage(t, e.transferList), 0
             },
-            Ne = 0,
-            Sr = () => Ne > 0,
-            Ye = () => Lo(),
-            Qe = e => Ro(e),
-            Ze = e => Wo(e),
-            N, Z, R = (e, r, t, ...n) => {
+            ze = 0,
+            Br = () => ze > 0,
+            rr = () => as(),
+            tr = e => ts(e),
+            nr = e => ns(e),
+            N, ee, W = (e, r, t, ...n) => {
                 var a = 8 * n.length * 2,
-                    i = Ye(),
-                    o = Ze(a),
+                    i = rr(),
+                    o = nr(a),
                     s = o >>> 3;
-                for (var c of n) typeof c == "bigint" ? (Z[s++ >>> 0] = 1n, Z[s++ >>> 0] = c) : (Z[s++ >>> 0] = 0n, N[s++ >>> 0] = c);
-                var u = Fo(e, r, a, o, t);
-                return Qe(i), u
+                for (var c of n) typeof c == "bigint" ? (ee[s++ >>> 0] = 1n, ee[s++ >>> 0] = c) : (ee[s++ >>> 0] = 0n, N[s++ >>> 0] = c);
+                var l = Yo(e, r, a, o, t);
+                return tr(i), l
             };
 
-        function kr(e) {
-            if (F) return R(0, 0, 1, e);
-            Fe = e, Sr() || (P.terminateAllThreads(), Ee = !0), Ue(e, new ht(e))
+        function Er(e) {
+            if (F) return W(0, 0, 1, e);
+            Me = e, Br() || (P.terminateAllThreads(), De = !0), Je(e, new kt(e))
         }
 
-        function Ct(e) {
-            if (F) return R(1, 0, 0, e);
-            Tr(e)
+        function Et(e) {
+            if (F) return W(1, 0, 0, e);
+            Fr(e)
         }
-        var St = (e, r) => {
-                if (Fe = e, F) throw Ct(e), "unwind";
-                kr(e)
+        var Ft = (e, r) => {
+                if (Me = e, F) throw Et(e), "unwind";
+                Er(e)
             },
-            Tr = St,
-            kt = !Atomics.waitAsync || globalThis.navigator?.userAgent && Number((navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./) || [])[2]) < 91,
+            Fr = Ft,
+            It = !Atomics.waitAsync || globalThis.navigator?.userAgent && Number((navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./) || [])[2]) < 91,
             m, P = {
                 unusedWorkers: [],
                 tlsInitFunctions: [],
@@ -267,28 +267,28 @@ var createWebClient = (() => {
                 },
                 initMainThread() {
                     for (var e = 8; e--;) P.allocateUnusedWorker();
-                    Ko(async () => {
+                    vs(async () => {
                         var r = P.loadWasmModuleToAllWorkers()
                     })
                 },
                 terminateAllThreads: () => {
-                    for (var e of Object.values(P.pthreads)) yt(e);
-                    for (var e of P.unusedWorkers) yt(e);
+                    for (var e of Object.values(P.pthreads)) Tt(e);
+                    for (var e of P.unusedWorkers) Tt(e);
                     P.unusedWorkers = [], P.pthreads = {}
                 },
                 clearMailboxAwait: e => {
-                    kt || Atomics.notify(m, e >>> 2)
+                    It || Atomics.notify(m, e >>> 2)
                 },
                 terminateRuntime: () => {
                     P.terminateAllThreads();
-                    var e = he();
-                    Ao(0, 0, 0, 1), P.clearMailboxAwait(e)
+                    var e = xe();
+                    qo(0, 0, 0, 1), P.clearMailboxAwait(e)
                 },
                 returnWorkerToPool: e => {
                     var r = e.pthread_ptr;
-                    delete P.pthreads[r], e.pthread_ptr = 0, P.clearMailboxAwait(r), Promise.resolve(Io(r)).then(() => {
+                    delete P.pthreads[r], e.pthread_ptr = 0, P.clearMailboxAwait(r), Promise.resolve(Qo(r)).then(() => {
                         P.unusedWorkers.push(e)
-                    }).catch(rr)
+                    }).catch(ir)
                 },
                 threadInitTLS() {
                     P.tlsInitFunctions.forEach(e => e())
@@ -297,7 +297,7 @@ var createWebClient = (() => {
                     e.onmessage = i => {
                         var o = i.data,
                             s = o.cmd;
-                        if (o.targetThread && o.targetThread != he()) {
+                        if (o.targetThread && o.targetThread != xe()) {
                             var c = P.pthreads[o.targetThread];
                             c?.postMessage(o);
                             return
@@ -308,19 +308,19 @@ var createWebClient = (() => {
                         }
                         switch (s) {
                             case 4:
-                                tr();
+                                or();
                                 break;
                             case 5:
-                                wt(o);
+                                Bt(o);
                                 break;
                             case 6:
-                                ge(() => xt(o.thread));
+                                he(() => At(o.thread));
                                 break;
                             case 3:
                                 r(e);
                                 break;
                             case 9:
-                                l[o.handler](...o.args);
+                                f[o.handler](...o.args);
                                 break;
                             default:
                                 s && K(`worker sent an unknown command ${s}`)
@@ -331,22 +331,22 @@ var createWebClient = (() => {
                     };
                     var t = [],
                         n = ["onAbort", "print"];
-                    for (var a of n) l.propertyIsEnumerable(a) && t.push(a);
+                    for (var a of n) f.propertyIsEnumerable(a) && t.push(a);
                     e.postMessage({
                         cmd: 1,
                         handlers: t,
-                        wasmMemory: De,
-                        wasmModule: we
+                        wasmMemory: Re,
+                        wasmModule: ke
                     })
                 }),
                 async loadWasmModuleToAllWorkers() {
                     if (F) return;
                     let e = Promise.all(P.unusedWorkers.map(P.loadWasmModuleToWorker));
-                    l.pthreadPoolReady = e
+                    f.pthreadPoolReady = e
                 },
                 allocateUnusedWorker() {
-                    var e, r = te;
-                    return l.mainScriptUrlOrBlob && (r = l.mainScriptUrlOrBlob, typeof r != "string" && (r = URL.createObjectURL(r))), e = new Worker(r, {
+                    var e, r = ne;
+                    return f.mainScriptUrlOrBlob && (r = f.mainScriptUrlOrBlob, typeof r != "string" && (r = URL.createObjectURL(r))), e = new Worker(r, {
                         name: "em-pthread"
                     }), P.unusedWorkers.push(e), e
                 },
@@ -360,38 +360,38 @@ var createWebClient = (() => {
             },
             p;
 
-        function Yo(e) {
+        function bs(e) {
             var r = p[e + 48 >>> 2 >>> 0],
                 t = p[e + 52 >>> 2 >>> 0],
                 n = r - t;
-            To(r, n), Qe(r)
+            $o(r, n), tr(r)
         }
-        var Ar = [],
-            $ = e => {
-                var r = Ar[e];
-                return r || (Ar[e] = r = jo.get(e), H.isAsyncExport(r) && (Ar[e] = r = H.makeAsyncFunction(r))), r
+        var Ir = [],
+            q = e => {
+                var r = Ir[e];
+                return r || (Ir[e] = r = is.get(e), V.isAsyncExport(r) && (Ir[e] = r = V.makeAsyncFunction(r))), r
             },
-            Qo = async (e, r) => {
-                Ne = 0;
-                var t = WebAssembly.promising($(e))(r);
+            hs = async (e, r) => {
+                ze = 0;
+                var t = WebAssembly.promising(q(e))(r);
 
                 function n(a) {
-                    if (Sr()) {
-                        Fe = a;
+                    if (Br()) {
+                        Me = a;
                         return
                     }
-                    st(a)
+                    _t(a)
                 }
                 t = await t, n(t)
-            }, Zo = e => P.tlsInitFunctions.push(e), De, es = 9007199254740992, rs = -9007199254740992, Q = e => e < rs || e > es ? NaN : Number(e), Tt = globalThis.TextDecoder && new TextDecoder, At = (e, r, t, n) => {
+            }, ys = e => P.tlsInitFunctions.push(e), Re, ws = 9007199254740992, xs = -9007199254740992, Q = e => e < xs || e > ws ? NaN : Number(e), Dt = globalThis.TextDecoder && new TextDecoder, Mt = (e, r, t, n) => {
                 var a = r + t;
                 if (n) return a;
                 for (; e[r] && !(r >= a);) ++r;
                 return r
-            }, ts = (e, r = 0, t, n) => {
+            }, Cs = (e, r = 0, t, n) => {
                 r >>>= 0;
-                var a = At(e, r, t, n);
-                if (a - r > 16 && e.buffer && Tt) return Tt.decode(e.buffer instanceof ArrayBuffer ? e.subarray(r, a) : e.slice(r, a));
+                var a = Mt(e, r, t, n);
+                if (a - r > 16 && e.buffer && Dt) return Dt.decode(e.buffer instanceof ArrayBuffer ? e.subarray(r, a) : e.slice(r, a));
                 for (var i = ""; r < a;) {
                     var o = e[r++];
                     if (!(o & 128)) {
@@ -406,31 +406,31 @@ var createWebClient = (() => {
                     var c = e[r++] & 63;
                     if ((o & 240) == 224 ? o = (o & 15) << 12 | s << 6 | c : o = (o & 7) << 18 | s << 12 | c << 6 | e[r++] & 63, o < 65536) i += String.fromCharCode(o);
                     else {
-                        var u = o - 65536;
-                        i += String.fromCharCode(55296 | u >> 10, 56320 | u & 1023)
+                        var l = o - 65536;
+                        i += String.fromCharCode(55296 | l >> 10, 56320 | l & 1023)
                     }
                 }
                 return i
-            }, W, C = (e, r, t) => (e >>>= 0, e ? ts(W, e, r, t) : "");
+            }, R, C = (e, r, t) => (e >>>= 0, e ? Cs(R, e, r, t) : "");
 
-        function ns(e, r, t, n) {
-            return e >>>= 0, r >>>= 0, n >>>= 0, Ie(`Assertion failed: ${C(e)}, at: ` + [r ? C(r) : "unknown filename", t, n ? C(n) : "unknown function"])
+        function Ss(e, r, t, n) {
+            return e >>>= 0, r >>>= 0, n >>>= 0, Oe(`Assertion failed: ${C(e)}, at: ` + [r ? C(r) : "unknown filename", t, n ? C(n) : "unknown function"])
         }
 
-        function as(e, r) {
-            return e >>>= 0, $(e)(r)
+        function ks(e, r) {
+            return e >>>= 0, q(e)(r)
         }
 
-        function Bt(e, r, t, n) {
-            return F ? R(2, 0, 1, e, r, t, n) : Et(e, r, t, n)
+        function Ot(e, r, t, n) {
+            return F ? W(2, 0, 1, e, r, t, n) : Rt(e, r, t, n)
         }
-        var is = () => !!globalThis.SharedArrayBuffer;
+        var Ts = () => !!globalThis.SharedArrayBuffer;
 
-        function Et(e, r, t, n) {
-            if (e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0, !is()) return 6;
+        function Rt(e, r, t, n) {
+            if (e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0, !Ts()) return 6;
             var a = [],
                 i = 0;
-            if (F && (!a.length || i)) return Bt(e, r, t, n);
+            if (F && (!a.length || i)) return Ot(e, r, t, n);
             if (i) return i;
             var o = {
                 startRoutine: t,
@@ -438,75 +438,75 @@ var createWebClient = (() => {
                 arg: n,
                 transferList: a
             };
-            return F ? (o.cmd = 5, postMessage(o, a), 0) : wt(o)
+            return F ? (o.cmd = 5, postMessage(o, a), 0) : Bt(o)
         }
 
-        function Ft() {
-            return F ? R(3, 0, 1) : 0
+        function Wt() {
+            return F ? W(3, 0, 1) : 0
         }
 
-        function It() {
-            return F ? R(4, 0, 1) : 0
+        function Lt() {
+            return F ? W(4, 0, 1) : 0
         }
 
-        function Dt() {
-            return F ? R(5, 0, 1) : 0
+        function jt() {
+            return F ? W(5, 0, 1) : 0
         }
 
-        function Ot() {
-            return F ? R(6, 0, 1) : 0
+        function Pt() {
+            return F ? W(6, 0, 1) : 0
         }
-        var os = () => Ie(""),
+        var As = () => Oe(""),
             se = e => {
                 e >>>= 0;
                 for (var r = "";;) {
-                    var t = W[e++ >>> 0];
+                    var t = R[e++ >>> 0];
                     if (!t) return r;
                     r += String.fromCharCode(t)
                 }
             },
-            Oe = {},
-            Me = {},
-            er = {};
-        class ss extends Error {
+            We = {},
+            Ee = {},
+            ar = {};
+        class Bs extends Error {
             constructor(r) {
                 super(r), this.name = "BindingError"
             }
         }
         var ce = e => {
-            throw new ss(e)
+            throw new Bs(e)
         };
 
-        function cs(e, r, t = {}) {
+        function Es(e, r, t = {}) {
             var n = r.name;
-            if (e || ce(`type "${n}" must have a positive integer typeid pointer`), Me.hasOwnProperty(e)) {
+            if (e || ce(`type "${n}" must have a positive integer typeid pointer`), Ee.hasOwnProperty(e)) {
                 if (t.ignoreDuplicateRegistrations) return;
                 ce(`Cannot register type '${n}' twice`)
             }
-            if (Me[e] = r, delete er[e], Oe.hasOwnProperty(e)) {
-                var a = Oe[e];
-                delete Oe[e], a.forEach(i => i())
+            if (Ee[e] = r, delete ar[e], We.hasOwnProperty(e)) {
+                var a = We[e];
+                delete We[e], a.forEach(i => i())
             }
         }
 
-        function de(e, r, t = {}) {
-            return cs(e, r, t)
+        function me(e, r, t = {}) {
+            return Es(e, r, t)
         }
-        var L, ne, Te, Mt, Rt = (e, r, t) => {
+        var L, ae, Fe, Gt, Ut = (e, r, t) => {
                 switch (r) {
                     case 1:
-                        return t ? n => L[n >>> 0] : n => W[n >>> 0];
+                        return t ? n => L[n >>> 0] : n => R[n >>> 0];
                     case 2:
-                        return t ? n => ne[n >>> 1 >>> 0] : n => Te[n >>> 1 >>> 0];
+                        return t ? n => ae[n >>> 1 >>> 0] : n => Fe[n >>> 1 >>> 0];
                     case 4:
                         return t ? n => m[n >>> 2 >>> 0] : n => p[n >>> 2 >>> 0];
                     case 8:
-                        return t ? n => Z[n >>> 3 >>> 0] : n => Mt[n >>> 3 >>> 0];
+                        return t ? n => ee[n >>> 3 >>> 0] : n => Gt[n >>> 3 >>> 0];
                     default:
                         throw new TypeError(`invalid integer width (${r}): ${e}`)
                 }
             },
-            ls = function(e, r, t, n, a) {
+            Fs = function(e, r, t, n, a) {
                 e >>>= 0, r >>>= 0, t >>>= 0, r = se(r);
                 const i = n === 0n;
                 let o = s => s;
@@ -514,17 +514,17 @@ var createWebClient = (() => {
                     const s = t * 8;
                     o = c => BigInt.asUintN(s, c), a = o(a)
                 }
-                de(e, {
+                me(e, {
                     name: r,
                     fromWireType: o,
                     toWireType: (s, c) => (typeof c == "number" && (c = BigInt(c)), c),
-                    readValueFromPointer: Rt(r, t, !i),
+                    readValueFromPointer: Ut(r, t, !i),
                     destructorFunction: null
                 })
             };
 
-        function us(e, r, t, n) {
-            e >>>= 0, r >>>= 0, r = se(r), de(e, {
+        function Is(e, r, t, n) {
+            e >>>= 0, r >>>= 0, r = se(r), me(e, {
                 name: r,
                 fromWireType: function(a) {
                     return !!a
@@ -533,25 +533,25 @@ var createWebClient = (() => {
                     return i ? t : n
                 },
                 readValueFromPointer: function(a) {
-                    return this.fromWireType(W[a >>> 0])
+                    return this.fromWireType(R[a >>> 0])
                 },
                 destructorFunction: null
             })
         }
-        var Wt = [],
-            Ae = [0, 1, , 1, null, 1, !0, 1, !1, 1],
-            Lt = [];
+        var Vt = [],
+            Te = [0, 1, , 1, null, 1, !0, 1, !1, 1],
+            Nt = [];
 
-        function fs(e) {
-            if (e >>>= 0, e > 9 && --Ae[e + 1] === 0) {
-                var r = Ae[e];
-                Ae[e] = void 0;
-                var t = Lt[e];
-                t && (Lt[e] = void 0, t(r)), Wt.push(e)
+        function Dr(e) {
+            if (e >>>= 0, e > 9 && --Te[e + 1] === 0) {
+                var r = Te[e];
+                Te[e] = void 0;
+                var t = Nt[e];
+                t && (Nt[e] = void 0, t(r)), Vt.push(e)
             }
         }
-        var jt = {
-            toValue: e => (e || ce(`Cannot use deleted val. handle = ${e}`), Ae[e]),
+        var re = {
+            toValue: e => (e || ce(`Cannot use deleted val. handle = ${e}`), Te[e]),
             toHandle: e => {
                 switch (e) {
                     case void 0:
@@ -563,35 +563,35 @@ var createWebClient = (() => {
                     case !1:
                         return 8;
                     default: {
-                        const r = Wt.pop() || Ae.length;
-                        return Ae[r] = e, Ae[r + 1] = 1, r
+                        const r = Vt.pop() || Te.length;
+                        return Te[r] = e, Te[r + 1] = 1, r
                     }
                 }
             }
         };
 
-        function Br(e) {
+        function Mr(e) {
             return this.fromWireType(p[e >>> 2 >>> 0])
         }
-        var ds = {
+        var Ds = {
             name: "emscripten::val",
             fromWireType: e => {
-                var r = jt.toValue(e);
-                return fs(e), r
+                var r = re.toValue(e);
+                return Dr(e), r
             },
-            toWireType: (e, r) => jt.toHandle(r),
-            readValueFromPointer: Br,
+            toWireType: (e, r) => re.toHandle(r),
+            readValueFromPointer: Mr,
             destructorFunction: null
         };
 
-        function _s(e) {
-            return e >>>= 0, de(e, ds)
+        function Ms(e) {
+            return e >>>= 0, me(e, Ds)
         }
-        var ee, ms = (e, r) => {
+        var te, Os = (e, r) => {
                 switch (r) {
                     case 4:
                         return function(t) {
-                            return this.fromWireType(ee[t >>> 2 >>> 0])
+                            return this.fromWireType(te[t >>> 2 >>> 0])
                         };
                     case 8:
                         return function(t) {
@@ -601,19 +601,19 @@ var createWebClient = (() => {
                         throw new TypeError(`invalid float width (${r}): ${e}`)
                 }
             },
-            ps = function(e, r, t) {
-                e >>>= 0, r >>>= 0, t >>>= 0, r = se(r), de(e, {
+            Rs = function(e, r, t) {
+                e >>>= 0, r >>>= 0, t >>>= 0, r = se(r), me(e, {
                     name: r,
                     fromWireType: n => n,
                     toWireType: (n, a) => a,
-                    readValueFromPointer: ms(r, t),
+                    readValueFromPointer: Os(r, t),
                     destructorFunction: null
                 })
             },
-            gs = (e, r) => Object.defineProperty(r, "name", {
+            Jt = (e, r) => Object.defineProperty(r, "name", {
                 value: e
             }),
-            vs = e => {
+            Ht = e => {
                 for (; e.length;) {
                     var r = e.pop(),
                         t = e.pop();
@@ -621,43 +621,43 @@ var createWebClient = (() => {
                 }
             };
 
-        function bs(e) {
+        function Ws(e) {
             for (var r = 1; r < e.length; ++r)
                 if (e[r] !== null && e[r].destructorFunction === void 0) return !0;
             return !1
         }
 
-        function hs(e, r, t, n, a, i) {
+        function Ls(e, r, t, n, a, i) {
             var o = r.length;
             o < 2 && ce("argTypes array size mismatch! Must at least get return value and receiver (this) types!");
             var s = r[1] !== null && t !== null,
-                c = bs(r),
-                u = !r[0].isVoid,
-                d = o - 2,
-                _ = new Array(d),
-                h = [],
-                w = [],
+                c = Ws(r),
+                l = !r[0].isVoid,
+                u = o - 2,
+                _ = new Array(u),
+                b = [],
+                x = [],
                 S = function(...E) {
-                    w.length = 0;
-                    var b;
-                    h.length = s ? 2 : 1, h[0] = a, s && (b = r[1].toWireType(w, this), h[1] = b);
-                    for (var D = 0; D < d; ++D) _[D] = r[D + 2].toWireType(w, E[D]), h.push(_[D]);
-                    var A = n(...h);
+                    x.length = 0;
+                    var h;
+                    b.length = s ? 2 : 1, b[0] = a, s && (h = r[1].toWireType(x, this), b[1] = h);
+                    for (var I = 0; I < u; ++I) _[I] = r[I + 2].toWireType(x, E[I]), b.push(_[I]);
+                    var A = n(...b);
 
-                    function O(z) {
-                        if (c) vs(w);
+                    function M($) {
+                        if (c) Ht(x);
                         else
-                            for (var G = s ? 1 : 2; G < r.length; G++) {
-                                var M = G === 1 ? b : _[G - 2];
-                                r[G].destructorFunction !== null && r[G].destructorFunction(M)
+                            for (var U = s ? 1 : 2; U < r.length; U++) {
+                                var O = U === 1 ? h : _[U - 2];
+                                r[U].destructorFunction !== null && r[U].destructorFunction(O)
                             }
-                        if (u) return r[0].fromWireType(z)
+                        if (l) return r[0].fromWireType($)
                     }
-                    return i ? A.then(O) : O(A)
+                    return i ? A.then(M) : M(A)
                 };
-            return gs(e, S)
+            return Jt(e, S)
         }
-        var ys = (e, r, t) => {
+        var js = (e, r, t) => {
                 if (e[r].overloadTable === void 0) {
                     var n = e[r];
                     e[r] = function(...a) {
@@ -665,26 +665,26 @@ var createWebClient = (() => {
                     }, e[r].overloadTable = [], e[r].overloadTable[n.argCount] = n
                 }
             },
-            xs = (e, r, t) => {
-                l.hasOwnProperty(e) ? ((t === void 0 || l[e].overloadTable !== void 0 && l[e].overloadTable[t] !== void 0) && ce(`Cannot register public name '${e}' twice`), ys(l, e, e), l[e].overloadTable.hasOwnProperty(t) && ce(`Cannot register multiple overloads of a function with the same number of arguments (${t})!`), l[e].overloadTable[t] = r) : (l[e] = r, l[e].argCount = t)
+            Ps = (e, r, t) => {
+                f.hasOwnProperty(e) ? ((t === void 0 || f[e].overloadTable !== void 0 && f[e].overloadTable[t] !== void 0) && ce(`Cannot register public name '${e}' twice`), js(f, e, e), f[e].overloadTable.hasOwnProperty(t) && ce(`Cannot register multiple overloads of a function with the same number of arguments (${t})!`), f[e].overloadTable[t] = r) : (f[e] = r, f[e].argCount = t)
             },
-            ws = (e, r) => {
+            Gs = (e, r) => {
                 for (var t = [], n = 0; n < e; n++) t.push(p[r + n * 4 >>> 2 >>> 0]);
                 return t
             };
-        class Cs extends Error {
+        class Us extends Error {
             constructor(r) {
                 super(r), this.name = "InternalError"
             }
         }
-        var Pt = e => {
-                throw new Cs(e)
+        var zt = e => {
+                throw new Us(e)
             },
-            Ss = (e, r, t) => {
-                l.hasOwnProperty(e) || Pt("Replacing nonexistent public symbol"), l[e].overloadTable !== void 0 && t !== void 0 ? l[e].overloadTable[t] = r : (l[e] = r, l[e].argCount = t)
+            Vs = (e, r, t) => {
+                f.hasOwnProperty(e) || zt("Replacing nonexistent public symbol"), f[e].overloadTable !== void 0 && t !== void 0 ? f[e].overloadTable[t] = r : (f[e] = r, f[e].argCount = t)
             },
-            ks = (e, r, t = [], n = !1) => {
-                var a = $(r);
+            Ns = (e, r, t = [], n = !1) => {
+                var a = q(r);
                 n && (a = WebAssembly.promising(a));
                 var i = a(...t);
 
@@ -693,72 +693,72 @@ var createWebClient = (() => {
                 }
                 return n ? i.then(o) : o(i)
             },
-            Ts = (e, r, t = !1) => (...n) => ks(e, r, n, t),
-            As = (e, r, t = !1) => {
+            Js = (e, r, t = !1) => (...n) => Ns(e, r, n, t),
+            Hs = (e, r, t = !1) => {
                 e = se(e);
 
                 function n() {
-                    if (e.includes("p")) return Ts(e, r, t);
-                    var i = $(r);
+                    if (e.includes("p")) return Js(e, r, t);
+                    var i = q(r);
                     return t && (i = WebAssembly.promising(i)), i
                 }
                 var a = n();
                 return typeof a != "function" && ce(`unknown function pointer with signature ${e}: ${r}`), a
             };
-        class Bs extends Error {}
-        var Es = e => {
-                var r = mo(e),
+        class zs extends Error {}
+        var $t = e => {
+                var r = Ro(e),
                     t = se(r);
-                return q(r), t
+                return z(r), t
             },
-            Fs = (e, r) => {
+            $s = (e, r) => {
                 var t = [],
                     n = {};
 
                 function a(i) {
-                    if (!n[i] && !Me[i]) {
-                        if (er[i]) {
-                            er[i].forEach(a);
+                    if (!n[i] && !Ee[i]) {
+                        if (ar[i]) {
+                            ar[i].forEach(a);
                             return
                         }
                         t.push(i), n[i] = !0
                     }
                 }
-                throw r.forEach(a), new Bs(`${e}: ` + t.map(Es).join([", "]))
+                throw r.forEach(a), new zs(`${e}: ` + t.map($t).join([", "]))
             },
-            Is = (e, r, t) => {
-                e.forEach(s => er[s] = r);
+            qs = (e, r, t) => {
+                e.forEach(s => ar[s] = r);
 
                 function n(s) {
                     var c = t(s);
-                    c.length !== e.length && Pt("Mismatched type converter count");
-                    for (var u = 0; u < e.length; ++u) de(e[u], c[u])
+                    c.length !== e.length && zt("Mismatched type converter count");
+                    for (var l = 0; l < e.length; ++l) me(e[l], c[l])
                 }
                 var a = new Array(r.length),
                     i = [],
                     o = 0;
-                for (let [s, c] of r.entries()) Me.hasOwnProperty(c) ? a[s] = Me[c] : (i.push(c), Oe.hasOwnProperty(c) || (Oe[c] = []), Oe[c].push(() => {
-                    a[s] = Me[c], ++o, o === i.length && n(a)
+                for (let [s, c] of r.entries()) Ee.hasOwnProperty(c) ? a[s] = Ee[c] : (i.push(c), We.hasOwnProperty(c) || (We[c] = []), We[c].push(() => {
+                    a[s] = Ee[c], ++o, o === i.length && n(a)
                 }));
                 i.length === 0 && n(a)
             },
-            Ds = e => {
+            Xs = e => {
                 e = e.trim();
                 const r = e.indexOf("(");
                 return r === -1 ? e : e.slice(0, r)
             };
 
-        function Os(e, r, t, n, a, i, o, s) {
+        function Ks(e, r, t, n, a, i, o, s) {
             e >>>= 0, t >>>= 0, n >>>= 0, a >>>= 0, i >>>= 0;
-            var c = ws(r, t);
-            e = se(e), e = Ds(e), a = As(n, a, o), xs(e, function() {
-                Fs(`Cannot call ${e} due to unbound types`, c)
-            }, r - 1), Is([], c, u => {
-                var d = [u[0], null].concat(u.slice(1));
-                return Ss(e, hs(e, d, null, a, i, o), r - 1), []
+            var c = Gs(r, t);
+            e = se(e), e = Xs(e), a = Hs(n, a, o), Ps(e, function() {
+                $s(`Cannot call ${e} due to unbound types`, c)
+            }, r - 1), qs([], c, l => {
+                var u = [l[0], null].concat(l.slice(1));
+                return Vs(e, Ls(e, u, null, a, i, o), r - 1), []
             })
         }
-        var Ms = function(e, r, t, n, a) {
+        var Ys = function(e, r, t, n, a) {
             e >>>= 0, r >>>= 0, t >>>= 0, r = se(r);
             const i = n === 0;
             let o = c => c;
@@ -766,16 +766,16 @@ var createWebClient = (() => {
                 var s = 32 - 8 * t;
                 o = c => c << s >>> s, a = o(a)
             }
-            de(e, {
+            me(e, {
                 name: r,
                 fromWireType: o,
-                toWireType: (c, u) => u,
-                readValueFromPointer: Rt(r, t, n !== 0),
+                toWireType: (c, l) => l,
+                readValueFromPointer: Ut(r, t, n !== 0),
                 destructorFunction: null
             })
         };
 
-        function Rs(e, r, t) {
+        function Qs(e, r, t) {
             e >>>= 0, t >>>= 0;
             var n = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array, BigInt64Array, BigUint64Array],
                 a = n[r];
@@ -785,7 +785,7 @@ var createWebClient = (() => {
                     c = p[o + 4 >>> 2 >>> 0];
                 return new a(L.buffer, c, s)
             }
-            t = se(t), de(e, {
+            t = se(t), me(e, {
                 name: t,
                 fromWireType: i,
                 readValueFromPointer: i
@@ -793,7 +793,7 @@ var createWebClient = (() => {
                 ignoreDuplicateRegistrations: !0
             })
         }
-        var Ws = (e, r, t, n) => {
+        var Zs = (e, r, t, n) => {
                 if (t >>>= 0, !(n > 0)) return 0;
                 for (var a = t, i = t + n - 1, o = 0; o < e.length; ++o) {
                     var s = e.codePointAt(o);
@@ -813,8 +813,8 @@ var createWebClient = (() => {
                 }
                 return r[t >>> 0] = 0, t - a
             },
-            U = (e, r, t) => Ws(e, W, r, t),
-            re = e => {
+            G = (e, r, t) => Zs(e, R, r, t),
+            Z = e => {
                 for (var r = 0, t = 0; t < e.length; ++t) {
                     var n = e.charCodeAt(t);
                     n <= 127 ? r++ : n <= 2047 ? r += 2 : n >= 55296 && n <= 57343 ? (r += 4, ++t) : r += 3
@@ -822,10 +822,10 @@ var createWebClient = (() => {
                 return r
             };
 
-        function Ls(e, r) {
+        function ec(e, r) {
             e >>>= 0, r >>>= 0, r = se(r);
             var t = !0;
-            de(e, {
+            me(e, {
                 name: r,
                 fromWireType(n) {
                     var a = p[n >>> 2 >>> 0],
@@ -834,53 +834,53 @@ var createWebClient = (() => {
                     if (t) o = C(i, a, !0);
                     else {
                         o = "";
-                        for (var s = 0; s < a; ++s) o += String.fromCharCode(W[i + s >>> 0])
+                        for (var s = 0; s < a; ++s) o += String.fromCharCode(R[i + s >>> 0])
                     }
-                    return q(n), o
+                    return z(n), o
                 },
                 toWireType(n, a) {
                     a instanceof ArrayBuffer && (a = new Uint8Array(a));
                     var i, o = typeof a == "string";
-                    o || ArrayBuffer.isView(a) && a.BYTES_PER_ELEMENT == 1 || ce("Cannot pass non-string to std::string"), t && o ? i = re(a) : i = a.length;
-                    var s = J(4 + i + 1),
+                    o || ArrayBuffer.isView(a) && a.BYTES_PER_ELEMENT == 1 || ce("Cannot pass non-string to std::string"), t && o ? i = Z(a) : i = a.length;
+                    var s = H(4 + i + 1),
                         c = s + 4;
                     if (p[s >>> 2 >>> 0] = i, o)
-                        if (t) U(a, c, i + 1);
+                        if (t) G(a, c, i + 1);
                         else
-                            for (var u = 0; u < i; ++u) {
-                                var d = a.charCodeAt(u);
-                                d > 255 && (q(s), ce("String has UTF-16 code units that do not fit in 8 bits")), W[c + u >>> 0] = d
-                            } else W.set(a, c >>> 0);
-                    return n !== null && n.push(q, s), s
+                            for (var l = 0; l < i; ++l) {
+                                var u = a.charCodeAt(l);
+                                u > 255 && (z(s), ce("String has UTF-16 code units that do not fit in 8 bits")), R[c + l >>> 0] = u
+                            } else R.set(a, c >>> 0);
+                    return n !== null && n.push(z, s), s
                 },
-                readValueFromPointer: Br,
+                readValueFromPointer: Mr,
                 destructorFunction(n) {
-                    q(n)
+                    z(n)
                 }
             })
         }
-        var Gt = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0,
-            js = (e, r, t) => {
+        var qt = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0,
+            rc = (e, r, t) => {
                 var n = e >>> 1,
-                    a = At(Te, n, r / 2, t);
-                if (a - n > 16 && Gt) return Gt.decode(Te.slice(n, a));
+                    a = Mt(Fe, n, r / 2, t);
+                if (a - n > 16 && qt) return qt.decode(Fe.slice(n, a));
                 for (var i = "", o = n; o < a; ++o) {
-                    var s = Te[o >>> 0];
+                    var s = Fe[o >>> 0];
                     i += String.fromCharCode(s)
                 }
                 return i
             },
-            Ps = (e, r, t = 2147483647) => {
+            tc = (e, r, t = 2147483647) => {
                 if (t < 2) return 0;
                 t -= 2;
                 for (var n = r, a = t < e.length * 2 ? t / 2 : e.length, i = 0; i < a; ++i) {
                     var o = e.charCodeAt(i);
-                    ne[r >>> 1 >>> 0] = o, r += 2
+                    ae[r >>> 1 >>> 0] = o, r += 2
                 }
-                return ne[r >>> 1 >>> 0] = 0, r - n
+                return ae[r >>> 1 >>> 0] = 0, r - n
             },
-            Gs = e => e.length * 2,
-            Us = (e, r, t) => {
+            nc = e => e.length * 2,
+            ac = (e, r, t) => {
                 for (var n = "", a = e >>> 2, i = 0; !(i >= r / 4); i++) {
                     var o = p[a + i >>> 0];
                     if (!o && !t) break;
@@ -888,7 +888,7 @@ var createWebClient = (() => {
                 }
                 return n
             },
-            Vs = (e, r, t = 2147483647) => {
+            ic = (e, r, t = 2147483647) => {
                 if (r >>>= 0, t < 4) return 0;
                 for (var n = r, a = n + t - 4, i = 0; i < e.length; ++i) {
                     var o = e.codePointAt(i);
@@ -896,7 +896,7 @@ var createWebClient = (() => {
                 }
                 return m[r >>> 2 >>> 0] = 0, r - n
             },
-            Ns = e => {
+            oc = e => {
                 for (var r = 0, t = 0; t < e.length; ++t) {
                     var n = e.codePointAt(t);
                     n > 65535 && t++, r += 4
@@ -904,30 +904,30 @@ var createWebClient = (() => {
                 return r
             };
 
-        function Js(e, r, t) {
+        function sc(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0, t = se(t);
             var n, a, i;
-            r === 2 ? (n = js, a = Ps, i = Gs) : (n = Us, a = Vs, i = Ns), de(e, {
+            r === 2 ? (n = rc, a = tc, i = nc) : (n = ac, a = ic, i = oc), me(e, {
                 name: t,
                 fromWireType: o => {
                     var s = p[o >>> 2 >>> 0],
                         c = n(o + 4, s * r, !0);
-                    return q(o), c
+                    return z(o), c
                 },
                 toWireType: (o, s) => {
                     typeof s != "string" && ce(`Cannot pass non-string to C++ string type ${t}`);
                     var c = i(s),
-                        u = J(4 + c + r);
-                    return p[u >>> 2 >>> 0] = c / r, a(s, u + 4, c + r), o !== null && o.push(q, u), u
+                        l = H(4 + c + r);
+                    return p[l >>> 2 >>> 0] = c / r, a(s, l + 4, c + r), o !== null && o.push(z, l), l
                 },
-                readValueFromPointer: Br,
+                readValueFromPointer: Mr,
                 destructorFunction(o) {
-                    q(o)
+                    z(o)
                 }
             })
         }
-        var Hs = function(e, r) {
-            e >>>= 0, r >>>= 0, r = se(r), de(e, {
+        var cc = function(e, r) {
+            e >>>= 0, r >>>= 0, r = se(r), me(e, {
                 isVoid: !0,
                 name: r,
                 fromWireType: () => {},
@@ -935,27 +935,27 @@ var createWebClient = (() => {
             })
         };
 
-        function zs(e, r, t) {
+        function lc(e, r, t) {
             r >>>= 0, t >>>= 0;
-            var n = ae.xhrs.get(e).getAllResponseHeaders();
-            return U(n, r, t) + 1
+            var n = oe.xhrs.get(e).getAllResponseHeaders();
+            return G(n, r, t) + 1
         }
 
-        function $s(e) {
-            return re(ae.xhrs.get(e).getAllResponseHeaders())
+        function uc(e) {
+            return Z(oe.xhrs.get(e).getAllResponseHeaders())
         }
 
-        function qs(e) {
+        function fc(e) {
             e >>>= 0;
-            var r = !je;
+            var r = !Ue;
             try {
                 Atomics.wait(m, 0, 0, 0), r = !0
             } catch {}
-            ot(e, !fe, 1, r, 262144, !1), P.threadInitTLS()
+            dt(e, !_e, 1, r, 262144, !1), P.threadInitTLS()
         }
-        var Er = () => new Error().stack.toString(),
-            Xs = e => {
-                var r = Er(),
+        var Or = () => new Error().stack.toString(),
+            dc = e => {
+                var r = Or(),
                     t = r.split(`
 `);
                 r = "";
@@ -965,10 +965,10 @@ var createWebClient = (() => {
                     var o = "",
                         s = "",
                         c = 0,
-                        u = 0,
-                        d = a.exec(i);
-                    if (d?.length == 5) o = d[1], s = d[2], c = d[3], u = d[4];
-                    else if (d = n.exec(i), d?.length >= 4) o = d[1], s = d[2], c = d[3], u = d[4] | 0;
+                        l = 0,
+                        u = a.exec(i);
+                    if (u?.length == 5) o = u[1], s = u[2], c = u[3], l = u[4];
+                    else if (u = n.exec(i), u?.length >= 4) o = u[1], s = u[2], c = u[3], l = u[4] | 0;
                     else {
                         r += i + `
 `;
@@ -978,58 +978,58 @@ var createWebClient = (() => {
                         r = "";
                         continue
                     }
-                    e & 24 && (e & 64 && (s = s.substring(s.replace(/\\/g, "/").lastIndexOf("/") + 1)), r += `    at ${o} (${s}:${c}:${u})
+                    e & 24 && (e & 64 && (s = s.substring(s.replace(/\\/g, "/").lastIndexOf("/") + 1)), r += `    at ${o} (${s}:${c}:${l})
 `)
                 }
                 return r = r.replace(/\s+$/, ""), r
             };
 
-        function Ks(e, r) {
+        function _c(e, r) {
             r >>>= 0, r = C(r), e & 24 && (r = r.replace(/\s+$/, ""), r += (r.length > 0 ? `
-` : "") + Xs(e)), e & 1 ? e & 4 ? console.error(r) : e & 2 ? console.warn(r) : e & 512 ? console.info(r) : e & 256 ? console.debug(r) : console.log(r) : e & 6 ? K(r) : Ke(r)
+` : "") + dc(e)), e & 1 ? e & 4 ? console.error(r) : e & 2 ? console.warn(r) : e & 512 ? console.info(r) : e & 256 ? console.debug(r) : console.log(r) : e & 6 ? K(r) : er(r)
         }
-        var rr = e => {
-                if (e instanceof ht || e == "unwind") return Fe;
-                Ue(1, e)
+        var ir = e => {
+                if (e instanceof kt || e == "unwind") return Me;
+                Je(1, e)
             },
-            Ut = () => {
-                if (!Sr()) try {
+            Xt = () => {
+                if (!Br()) try {
                     if (F) {
-                        he() && st(Fe);
+                        xe() && _t(Me);
                         return
                     }
-                    Tr(Fe)
+                    Fr(Me)
                 } catch (e) {
-                    rr(e)
+                    ir(e)
                 }
             },
-            ge = e => {
-                if (!Ee) try {
+            he = e => {
+                if (!De) try {
                     return e()
                 } catch (r) {
-                    rr(r)
+                    ir(r)
                 } finally {
-                    Ut()
+                    Xt()
                 }
             };
 
-        function Fr(e) {
-            if (e >>>= 0, !kt) {
+        function Rr(e) {
+            if (e >>>= 0, !It) {
                 var r = Atomics.waitAsync(m, e >>> 2, e);
-                r.value.then(tr);
+                r.value.then(or);
                 var t = e + 112;
                 Atomics.store(m, t >>> 2, 1)
             }
         }
-        var tr = () => {
-            var e = he();
-            e && ge(() => {
-                Fr(e), Do()
+        var or = () => {
+            var e = xe();
+            e && he(() => {
+                Rr(e), Zo()
             })
         };
 
-        function Ys(e, r) {
-            if (e >>>= 0, r >>>= 0, e == r) setTimeout(tr);
+        function mc(e, r) {
+            if (e >>>= 0, r >>>= 0, e == r) setTimeout(or);
             else if (F) postMessage({
                 targetThread: e,
                 cmd: 4
@@ -1042,39 +1042,122 @@ var createWebClient = (() => {
                 })
             }
         }
-        var Ir = [];
+        var Wr = [];
 
-        function Qs(e, r, t, n, a, i, o) {
-            r >>>= 0, t >>>= 0, a >>>= 0, i >>>= 0, o >>>= 0, Ir.length = 0;
+        function pc(e, r, t, n, a, i, o) {
+            r >>>= 0, t >>>= 0, a >>>= 0, i >>>= 0, o >>>= 0, Wr.length = 0;
             for (var s = a >>> 3, c = a + n >>> 3; s < c;) {
-                var u;
-                Z[s++ >>> 0] ? u = Z[s++ >>> 0] : u = N[s++ >>> 0], Ir.push(u)
+                var l;
+                ee[s++ >>> 0] ? l = ee[s++ >>> 0] : l = N[s++ >>> 0], Wr.push(l)
             }
-            var d = r ? Ur[r] : Sm[e];
+            var u = r ? zr[r] : cp[e];
             P.currentProxiedOperationCallerThread = t;
-            var _ = d(...Ir);
+            var _ = u(...Wr);
             if (P.currentProxiedOperationCallerThread = 0, i) {
-                _.then(h => Eo(i, o, h));
+                _.then(b => Ko(i, o, b));
                 return
             }
             return _
         }
-        var Zs = () => {
-            Ne = 0
+        var gc = () => {
+            ze = 0
         };
 
-        function ec(e) {
+        function vc(e) {
             e >>>= 0, F ? postMessage({
                 cmd: 6,
                 thread: e
-            }) : xt(e)
+            }) : At(e)
         }
 
-        function rc(e) {
+        function bc(e) {
             e >>>= 0
         }
+        var Lr = [],
+            hc = e => {
+                var r = Lr.length;
+                return Lr.push(e), r
+            },
+            yc = (e, r) => {
+                var t = Ee[e];
+                return t === void 0 && ce(`${r} has unknown type ${$t(e)}`), t
+            },
+            wc = (e, r) => {
+                for (var t = new Array(e), n = 0; n < e; ++n) t[n] = yc(p[r + n * 4 >>> 2 >>> 0], `parameter ${n}`);
+                return t
+            },
+            xc = (e, r, t) => {
+                var n = [],
+                    a = e(n, t);
+                return n.length && (p[r >>> 2 >>> 0] = re.toHandle(n)), a
+            },
+            Cc = {},
+            Kt = e => {
+                var r = Cc[e];
+                return r === void 0 ? se(e) : r
+            },
+            Sc = function(e, r, t) {
+                r >>>= 0;
+                var n = 8,
+                    [a, ...i] = wc(e, r),
+                    o = a.toWireType.bind(a),
+                    s = i.map(_ => _.readValueFromPointer.bind(_));
+                e--;
+                var c = new Array(e),
+                    l = (_, b, x, S) => {
+                        for (var E = 0, h = 0; h < e; ++h) c[h] = s[h](S + E), E += n;
+                        var I;
+                        switch (t) {
+                            case 0:
+                                I = re.toValue(_).apply(null, c);
+                                break;
+                            case 2:
+                                I = Reflect.construct(re.toValue(_), c);
+                                break;
+                            case 3:
+                                I = c[0];
+                                break;
+                            case 1:
+                                I = re.toValue(_)[Kt(b)](...c);
+                                break
+                        }
+                        return xc(o, x, I)
+                    },
+                    u = `methodCaller<(${i.map(_=>_.name)}) => ${a.name}>`;
+                return hc(Jt(u, l))
+            };
 
-        function tc(e, r) {
+        function kc(e, r) {
+            return e >>>= 0, r >>>= 0, e = re.toValue(e), r = re.toValue(r), re.toHandle(e[r])
+        }
+
+        function Tc(e) {
+            e >>>= 0, e > 9 && (Te[e + 1] += 1)
+        }
+
+        function Ac(e, r, t, n, a) {
+            return e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0, a >>>= 0, Lr[e](r, t, n, a)
+        }
+
+        function Bc() {
+            return re.toHandle([])
+        }
+
+        function Ec(e) {
+            return e >>>= 0, re.toHandle(Kt(e))
+        }
+
+        function Fc(e) {
+            e >>>= 0;
+            var r = re.toValue(e);
+            Ht(r), Dr(e)
+        }
+
+        function Ic(e, r, t) {
+            e >>>= 0, r >>>= 0, t >>>= 0, e = re.toValue(e), r = re.toValue(r), t = re.toValue(t), e[r] = t
+        }
+
+        function Dc(e, r) {
             e = Q(e), r >>>= 0;
             var t = new Date(e * 1e3);
             if (isNaN(t.getTime())) return 1;
@@ -1083,22 +1166,22 @@ var createWebClient = (() => {
                 a = (t.getTime() - n) / (1e3 * 60 * 60 * 24) | 0;
             return m[r + 28 >>> 2 >>> 0] = a, 0
         }
-        var nc = e => e % 4 === 0 && (e % 100 !== 0 || e % 400 === 0),
-            ac = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335],
-            ic = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
-            Vt = e => {
-                var r = nc(e.getFullYear()),
-                    t = r ? ac : ic,
+        var Mc = e => e % 4 === 0 && (e % 100 !== 0 || e % 400 === 0),
+            Oc = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335],
+            Rc = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
+            Yt = e => {
+                var r = Mc(e.getFullYear()),
+                    t = r ? Oc : Rc,
                     n = t[e.getMonth()] + e.getDate() - 1;
                 return n
             };
 
-        function oc(e, r) {
+        function Wc(e, r) {
             e = Q(e), r >>>= 0;
             var t = new Date(e * 1e3);
             if (isNaN(t.getTime())) return 1;
             m[r >>> 2 >>> 0] = t.getSeconds(), m[r + 4 >>> 2 >>> 0] = t.getMinutes(), m[r + 8 >>> 2 >>> 0] = t.getHours(), m[r + 12 >>> 2 >>> 0] = t.getDate(), m[r + 16 >>> 2 >>> 0] = t.getMonth(), m[r + 20 >>> 2 >>> 0] = t.getFullYear() - 1900, m[r + 24 >>> 2 >>> 0] = t.getDay();
-            var n = Vt(t) | 0;
+            var n = Yt(t) | 0;
             m[r + 28 >>> 2 >>> 0] = n, m[r + 36 >>> 2 >>> 0] = -(t.getTimezoneOffset() * 60);
             var a = new Date(t.getFullYear(), 0, 1),
                 i = new Date(t.getFullYear(), 6, 1).getTimezoneOffset(),
@@ -1106,7 +1189,7 @@ var createWebClient = (() => {
                 s = (i != o && t.getTimezoneOffset() == Math.min(o, i)) | 0;
             return m[r + 32 >>> 2 >>> 0] = s, 0
         }
-        var sc = function(e) {
+        var Lc = function(e) {
                 e >>>= 0;
                 var r = (() => {
                     var t = new Date(m[e + 20 >>> 2 >>> 0] + 1900, m[e + 16 >>> 2 >>> 0], m[e + 12 >>> 2 >>> 0], m[e + 8 >>> 2 >>> 0], m[e + 4 >>> 2 >>> 0], m[e >>> 2 >>> 0], 0);
@@ -1119,17 +1202,17 @@ var createWebClient = (() => {
                         c = Math.min(s, o);
                     if (n < 0) n = +(o != s && c == a);
                     else if (n > 0 != (c == a)) {
-                        var u = Math.max(s, o),
-                            d = n > 0 ? c : u;
-                        if (t.setTime(t.getTime() + (d - a) * 6e4), isNaN(t.getTime())) return -1
+                        var l = Math.max(s, o),
+                            u = n > 0 ? c : l;
+                        if (t.setTime(t.getTime() + (u - a) * 6e4), isNaN(t.getTime())) return -1
                     }
                     m[e + 32 >>> 2 >>> 0] = n, m[e + 24 >>> 2 >>> 0] = t.getDay();
-                    var _ = Vt(t) | 0;
+                    var _ = Yt(t) | 0;
                     return m[e + 28 >>> 2 >>> 0] = _, m[e >>> 2 >>> 0] = t.getSeconds(), m[e + 4 >>> 2 >>> 0] = t.getMinutes(), m[e + 8 >>> 2 >>> 0] = t.getHours(), m[e + 12 >>> 2 >>> 0] = t.getDate(), m[e + 16 >>> 2 >>> 0] = t.getMonth(), m[e + 20 >>> 2 >>> 0] = t.getYear(), t.getTime() / 1e3
                 })();
                 return BigInt(r)
             },
-            Nt = {
+            Qt = {
                 varargs: void 0,
                 getStr(e) {
                     var r = C(e);
@@ -1137,153 +1220,247 @@ var createWebClient = (() => {
                 }
             };
 
-        function Jt(e, r, t, n, a, i) {
-            return F ? R(7, 0, 1, e, r, t, n, a, i) : (e >>>= 0, r >>>= 0, i = Q(i), isNaN(i) ? -22 : (Nt.doMsync(e, Nt.getStreamFromFD(a), r, n, i), 0))
+        function Zt(e, r, t, n, a, i) {
+            return F ? W(7, 0, 1, e, r, t, n, a, i) : (e >>>= 0, r >>>= 0, i = Q(i), isNaN(i) ? -22 : (Qt.doMsync(e, Qt.getStreamFromFD(a), r, n, i), 0))
         }
-        var cc = function(e, r, t, n) {
+        var jc = function(e, r, t, n) {
                 e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0;
                 var a = new Date().getFullYear(),
                     i = new Date(a, 0, 1),
                     o = new Date(a, 6, 1),
                     s = i.getTimezoneOffset(),
                     c = o.getTimezoneOffset(),
-                    u = Math.max(s, c);
-                p[e >>> 2 >>> 0] = u * 60, m[r >>> 2 >>> 0] = +(s != c);
-                var d = w => {
-                        var S = w >= 0 ? "-" : "+",
-                            E = Math.abs(w),
-                            b = String(Math.floor(E / 60)).padStart(2, "0"),
-                            D = String(E % 60).padStart(2, "0");
-                        return `UTC${S}${b}${D}`
+                    l = Math.max(s, c);
+                p[e >>> 2 >>> 0] = l * 60, m[r >>> 2 >>> 0] = +(s != c);
+                var u = x => {
+                        var S = x >= 0 ? "-" : "+",
+                            E = Math.abs(x),
+                            h = String(Math.floor(E / 60)).padStart(2, "0"),
+                            I = String(E % 60).padStart(2, "0");
+                        return `UTC${S}${h}${I}`
                     },
-                    _ = d(s),
-                    h = d(c);
-                c < s ? (U(_, t, 17), U(h, n, 17)) : (U(_, n, 17), U(h, t, 17))
+                    _ = u(s),
+                    b = u(c);
+                c < s ? (G(_, t, 17), G(b, n, 17)) : (G(_, n, 17), G(b, t, 17))
             },
-            Ce = {
+            pe = {
                 application: "RobloxWasmPlayer",
                 "application.version": "1.0.0",
                 "uname.sysname": "Web"
             };
 
-        function lc(e) {
-            delete Ce[C(e)]
+        function Pc(e) {
+            delete pe[C(e)]
         }
-        var nr = () => performance.timeOrigin + performance.now(),
-            Ht = () => Date.now(),
-            uc = 1,
-            fc = e => e >= 0 && e <= 3;
-
-        function dc(e, r, t) {
-            if (r = Q(r), t >>>= 0, !fc(e)) return 28;
-            var n;
-            if (e === 0) n = Ht();
-            else if (uc) n = nr();
-            else return 52;
-            var a = Math.round(n * 1e3 * 1e3);
-            return Z[t >>> 3 >>> 0] = BigInt(a), 0
-        }
-        var Dr = [],
-            zt = (e, r) => {
-                Dr.length = 0;
-                for (var t; t = W[e++ >>> 0];) {
-                    var n = t != 105;
-                    n &= t != 112, r += n && r % 8 ? 4 : 0, Dr.push(t == 112 ? p[r >>> 2 >>> 0] : t == 106 ? Z[r >>> 3 >>> 0] : t == 105 ? m[r >>> 2 >>> 0] : N[r >>> 3 >>> 0]), r += n ? 8 : 4
-                }
-                return Dr
-            },
-            $t = (e, r, t, n) => {
-                var a = zt(r, t);
-                return F ? R(0, e, n, ...a) : Ur[e](...a)
-            };
-
-        function _c(e, r, t) {
-            return e >>>= 0, r >>>= 0, t >>>= 0, $t(e, r, t, 0)
-        }
-        var qt = (e, r, t) => {
-            var n = zt(r, t);
-            return Ur[e](...n)
+        var ie = {
+            path: "",
+            seq: 0,
+            inflight: [],
+            flushRequested: !1,
+            flushWaiters: []
         };
 
-        function mc(e, r, t) {
-            return e >>>= 0, r >>>= 0, t >>>= 0, qt(e, r, t)
+        function Gc() {
+            return ie.flushRequested ? 1 : 0
         }
 
-        function pc(e, r, t) {
-            return e >>>= 0, r >>>= 0, t >>>= 0, qt(e, r, t)
+        function Uc() {
+            const e = ie.flushWaiters.splice(0);
+            ie.flushRequested = !1, Promise.all(ie.inflight.slice()).then(function() {
+                for (const r of e) r()
+            })
         }
+        var Vc = [250, 1e3, 2e3];
 
-        function gc(e, r, t) {
-            return e >>>= 0, r >>>= 0, t >>>= 0, $t(e, r, t, 1)
-        }
-        var ve = () => {
-                Ne += 1
-            },
-            _e = () => {
-                Ne -= 1
-            },
-            vc = (e, r) => (ve(), setTimeout(() => {
-                _e(), ge(e)
-            }, r)),
-            Or = (e, r) => {
-                if (I.timingMode = e, I.timingValue = r, !I.func) return 1;
-                if (I.scheduler || ve(), e == 0) I.scheduler = function() {
-                    var o = Math.max(0, I.tickStartTime + r - nr()) | 0;
-                    setTimeout(I.runner, o)
+        function Nc(e, r, t) {
+            const n = {
+                "X-UTP-Client-Log-Seq": String(e)
+            };
+            t > 0 && (n["X-UTP-Client-Log-Dropped"] = String(t));
+            const a = function(o, s, c) {
+                    if (s === 409 && c > 1) return Promise.resolve();
+                    if (s === 409) return console.warn("[WebClient] client log upload: chunk " + e + " refused: the launcher already holds other bytes for it"), Promise.resolve();
+                    if (console.warn("[WebClient] client log upload: chunk " + e + " lost: " + o), r.length === 0 && t === 0) return Promise.resolve();
+                    const l = {
+                        "X-UTP-Client-Log-Seq": String(e),
+                        "X-UTP-Client-Log-Dropped": String(r.length + t)
+                    };
+                    return fetch(ie.path, {
+                        method: "POST",
+                        headers: l,
+                        body: new Uint8Array(0)
+                    }).then(function(u) {
+                        u.status !== 204 && u.status !== 409 && console.warn("[WebClient] client log upload: chunk " + e + " filler answered " + u.status)
+                    }, function(u) {
+                        console.warn("[WebClient] client log upload: chunk " + e + " filler failed: " + String(u))
+                    })
+                },
+                i = function(o) {
+                    const s = function(c) {
+                        const l = Vc[o];
+                        return l === void 0 ? a(c + ", after " + (o + 1) + " tries", 0, o + 1) : new Promise(function(u) {
+                            setTimeout(u, l)
+                        }).then(function() {
+                            return i(o + 1)
+                        })
+                    };
+                    return fetch(ie.path, {
+                        method: "POST",
+                        headers: n,
+                        body: r
+                    }).then(function(c) {
+                        if (c.status !== 204) return c.status >= 500 && c.status !== 503 ? s("answered " + c.status) : a("answered " + c.status, c.status, o + 1)
+                    }, function(c) {
+                        return s(String(c))
+                    })
                 };
-                else if (e == 1) I.scheduler = function() {
-                    I.requestAnimationFrame(I.runner)
+            return i(0)
+        }
+
+        function Jc(e, r) {
+            const t = ie.seq++,
+                n = Nc(t, e, r).finally(function() {
+                    const a = ie.inflight.indexOf(n);
+                    a >= 0 && ie.inflight.splice(a, 1)
+                });
+            return ie.inflight.push(n), n
+        }
+
+        function Hc(e, r, t) {
+            if (e >>>= 0, r >>>= 0, t > 0 && console.warn("[WebClient] client log upload: " + t + " bytes not kept, the upload fell behind"), ie.path === "" || r === 0 && t <= 0) return;
+            const n = R.slice(e, e + r);
+            Jc(n, t)
+        }
+
+        function zc(e) {
+            const r = C(e);
+            let t = !1;
+            try {
+                t = r.charAt(0) === "/" && new URL(r, location.href).origin === location.origin
+            } catch {
+                t = !1
+            }
+            return t ? (ie.path = r, globalThis.__utpFlushClientLog = function() {
+                return new Promise(function(n) {
+                    ie.flushWaiters.push(n), ie.flushRequested = !0
+                })
+            }, 1) : (console.warn("[WebClient] client log upload: refused upload path " + JSON.stringify(r) + ": not a path on this site"), 0)
+        }
+        var sr = () => performance.timeOrigin + performance.now(),
+            en = () => Date.now(),
+            $c = 1,
+            qc = e => e >= 0 && e <= 3;
+
+        function Xc(e, r, t) {
+            if (r = Q(r), t >>>= 0, !qc(e)) return 28;
+            var n;
+            if (e === 0) n = en();
+            else if ($c) n = sr();
+            else return 52;
+            var a = Math.round(n * 1e3 * 1e3);
+            return ee[t >>> 3 >>> 0] = BigInt(a), 0
+        }
+        var jr = [],
+            rn = (e, r) => {
+                jr.length = 0;
+                for (var t; t = R[e++ >>> 0];) {
+                    var n = t != 105;
+                    n &= t != 112, r += n && r % 8 ? 4 : 0, jr.push(t == 112 ? p[r >>> 2 >>> 0] : t == 106 ? ee[r >>> 3 >>> 0] : t == 105 ? m[r >>> 2 >>> 0] : N[r >>> 3 >>> 0]), r += n ? 8 : 4
+                }
+                return jr
+            },
+            tn = (e, r, t, n) => {
+                var a = rn(r, t);
+                return F ? W(0, e, n, ...a) : zr[e](...a)
+            };
+
+        function Kc(e, r, t) {
+            return e >>>= 0, r >>>= 0, t >>>= 0, tn(e, r, t, 0)
+        }
+        var nn = (e, r, t) => {
+            var n = rn(r, t);
+            return zr[e](...n)
+        };
+
+        function Yc(e, r, t) {
+            return e >>>= 0, r >>>= 0, t >>>= 0, nn(e, r, t)
+        }
+
+        function Qc(e, r, t) {
+            return e >>>= 0, r >>>= 0, t >>>= 0, nn(e, r, t)
+        }
+
+        function Zc(e, r, t) {
+            return e >>>= 0, r >>>= 0, t >>>= 0, tn(e, r, t, 1)
+        }
+        var ye = () => {
+                ze += 1
+            },
+            ge = () => {
+                ze -= 1
+            },
+            el = (e, r) => (ye(), setTimeout(() => {
+                ge(), he(e)
+            }, r)),
+            Pr = (e, r) => {
+                if (D.timingMode = e, D.timingValue = r, !D.func) return 1;
+                if (D.scheduler || ye(), e == 0) D.scheduler = function() {
+                    var o = Math.max(0, D.tickStartTime + r - sr()) | 0;
+                    setTimeout(D.runner, o)
+                };
+                else if (e == 1) D.scheduler = function() {
+                    D.requestAnimationFrame(D.runner)
                 };
                 else {
-                    if (!I.setImmediate)
-                        if (globalThis.scheduler) I.setImmediate = scheduler.postTask.bind(scheduler);
+                    if (!D.setImmediate)
+                        if (globalThis.scheduler) D.setImmediate = scheduler.postTask.bind(scheduler);
                         else {
                             var t = [],
                                 n = "setimmediate",
                                 a = i => {
                                     i.data === n && (i.stopPropagation(), t.shift()())
                                 };
-                            addEventListener("message", a, !0), I.setImmediate = i => {
-                                t.push(i), fe ? postMessage(n) : postMessage(n, "*")
+                            addEventListener("message", a, !0), D.setImmediate = i => {
+                                t.push(i), _e ? postMessage(n) : postMessage(n, "*")
                             }
-                        } I.scheduler = function() {
-                        I.setImmediate(I.runner)
+                        } D.scheduler = function() {
+                        D.setImmediate(D.runner)
                     }
                 }
                 return 0
             },
-            bc = (e, r, t, n, a) => {
-                I.func = e, I.arg = n;
-                var i = I.currentlyRunningMainloop;
+            rl = (e, r, t, n, a) => {
+                D.func = e, D.arg = n;
+                var i = D.currentlyRunningMainloop;
 
                 function o() {
-                    return i < I.currentlyRunningMainloop ? (Ut(), !1) : !0
+                    return i < D.currentlyRunningMainloop ? (Xt(), !1) : !0
                 }
-                if (I.runner = function() {
-                        if (!Ee) {
-                            if (I.queue.length > 0) {
+                if (D.runner = function() {
+                        if (!De) {
+                            if (D.queue.length > 0) {
                                 var c = Date.now(),
-                                    u = I.queue.shift();
-                                if (u.func(u.arg), I.remainingBlockers) {
-                                    var d = I.remainingBlockers,
-                                        _ = d % 1 == 0 ? d - 1 : Math.floor(d);
-                                    u.counted ? I.remainingBlockers = _ : (_ = _ + .5, I.remainingBlockers = (8 * d + _) / 9)
+                                    l = D.queue.shift();
+                                if (l.func(l.arg), D.remainingBlockers) {
+                                    var u = D.remainingBlockers,
+                                        _ = u % 1 == 0 ? u - 1 : Math.floor(u);
+                                    l.counted ? D.remainingBlockers = _ : (_ = _ + .5, D.remainingBlockers = (8 * u + _) / 9)
                                 }
-                                if (I.updateStatus(), !o()) return;
-                                setTimeout(I.runner, 0);
+                                if (D.updateStatus(), !o()) return;
+                                setTimeout(D.runner, 0);
                                 return
                             }
                             if (o()) {
-                                if (I.currentFrameNumber = I.currentFrameNumber + 1 | 0, I.timingMode == 1 && I.timingValue > 1 && I.currentFrameNumber % I.timingValue != 0) {
-                                    I.scheduler();
+                                if (D.currentFrameNumber = D.currentFrameNumber + 1 | 0, D.timingMode == 1 && D.timingValue > 1 && D.currentFrameNumber % D.timingValue != 0) {
+                                    D.scheduler();
                                     return
-                                } else I.timingMode == 0 && (I.tickStartTime = nr());
-                                I.runIter(e), o() && I.scheduler()
+                                } else D.timingMode == 0 && (D.tickStartTime = sr());
+                                D.runIter(e), o() && D.scheduler()
                             }
                         }
-                    }, a || (r > 0 ? Or(0, 1e3 / r) : Or(1, 1), I.scheduler()), t) throw "unwind"
+                    }, a || (r > 0 ? Pr(0, 1e3 / r) : Pr(1, 1), D.scheduler()), t) throw "unwind"
             },
-            I = {
+            D = {
                 func: null,
                 scheduler: null,
                 currentlyRunningMainloop: 0,
@@ -1295,72 +1472,72 @@ var createWebClient = (() => {
                 preMainLoop: [],
                 postMainLoop: [],
                 pause() {
-                    I.scheduler && (I.scheduler = null, I.currentlyRunningMainloop++, _e())
+                    D.scheduler && (D.scheduler = null, D.currentlyRunningMainloop++, ge())
                 },
                 resume() {
-                    I.currentlyRunningMainloop++;
-                    var e = I.timingMode,
-                        r = I.timingValue,
-                        t = I.func;
-                    I.func = null, bc(t, 0, !1, I.arg, !0), Or(e, r), I.scheduler()
+                    D.currentlyRunningMainloop++;
+                    var e = D.timingMode,
+                        r = D.timingValue,
+                        t = D.func;
+                    D.func = null, rl(t, 0, !1, D.arg, !0), Pr(e, r), D.scheduler()
                 },
                 updateStatus() {
-                    if (l.setStatus) {
-                        var e = l.statusMessage || "Please wait...",
-                            r = I.remainingBlockers ?? 0,
-                            t = I.expectedBlockers ?? 0;
-                        r ? r < t ? l.setStatus("{message} ({expected - remaining}/{expected})") : l.setStatus(e) : l.setStatus("")
+                    if (f.setStatus) {
+                        var e = f.statusMessage || "Please wait...",
+                            r = D.remainingBlockers ?? 0,
+                            t = D.expectedBlockers ?? 0;
+                        r ? r < t ? f.setStatus("{message} ({expected - remaining}/{expected})") : f.setStatus(e) : f.setStatus("")
                     }
                 },
                 init() {},
                 runIter(e) {
-                    if (!Ee) {
-                        for (var r of I.preMainLoop)
+                    if (!De) {
+                        for (var r of D.preMainLoop)
                             if (r() === !1) return;
-                        ge(e);
-                        for (var t of I.postMainLoop) t()
+                        he(e);
+                        for (var t of D.postMainLoop) t()
                     }
                 },
                 nextRAF: 0,
                 fakeRequestAnimationFrame(e) {
                     var r = Date.now();
-                    if (!I.nextRAF) I.nextRAF = r + 1e3 / 60;
+                    if (!D.nextRAF) D.nextRAF = r + 1e3 / 60;
                     else
-                        for (; r + 2 >= I.nextRAF;) I.nextRAF += 1e3 / 60;
-                    var t = Math.max(I.nextRAF - r, 0);
+                        for (; r + 2 >= D.nextRAF;) D.nextRAF += 1e3 / 60;
+                    var t = Math.max(D.nextRAF - r, 0);
                     setTimeout(e, t)
                 },
                 requestAnimationFrame(e) {
-                    globalThis.requestAnimationFrame ? requestAnimationFrame(e) : I.fakeRequestAnimationFrame(e)
+                    globalThis.requestAnimationFrame ? requestAnimationFrame(e) : D.fakeRequestAnimationFrame(e)
                 }
             },
-            hc = e => (ve(), I.requestAnimationFrame(() => {
-                _e(), ge(e)
+            tl = e => (ye(), D.requestAnimationFrame(() => {
+                ge(), he(e)
             })),
-            yc = function(e, r, t) {
+            nl = function(e, r, t) {
                 e >>>= 0, r >>>= 0;
-                var n = () => $(e)(r);
-                t >= 0 ? vc(n, t) : hc(n)
+                var n = () => q(e)(r);
+                t >= 0 ? el(n, t) : tl(n)
             },
-            xc = () => {};
+            al = () => {};
 
-        function wc(e) {
+        function il(e) {
             e >>>= 0, console.error(C(e))
         }
 
-        function Cc(e) {
+        function ol(e) {
             e >>>= 0, console.log(C(e))
         }
 
-        function Sc(e) {
+        function sl(e) {
             e >>>= 0, console.warn(C(e))
         }
 
-        function kc(e, r) {
+        function cl(e, r) {
             return e >>>= 0, r >>>= 0, K(C(e, r))
         }
-        var Tc = [],
-            pp = e => Tc.push(e),
+        var ll = [],
+            Zp = e => ll.push(e),
             k = {
                 removeAllEventListeners() {
                     for (; k.eventHandlers.length;) k._removeHandler(k.eventHandlers.length - 1);
@@ -1438,147 +1615,148 @@ var createWebClient = (() => {
                     return document.fullscreenEnabled
                 }
             },
-            Mr = e => {
+            Gr = e => {
                 if (e.requestPointerLock) e.requestPointerLock();
                 else return document.body.requestPointerLock ? -3 : -1;
                 return 0
             };
 
-        function Xt() {
-            return F ? R(8, 0, 1) : (k.removeDeferredCalls(Mr), document.exitPointerLock ? (document.exitPointerLock(), 0) : -1)
+        function an() {
+            return F ? W(8, 0, 1) : (k.removeDeferredCalls(Gr), document.exitPointerLock ? (document.exitPointerLock(), 0) : -1)
         }
-        var Ac = () => {
-            throw ve(), "unwind"
+        var ul = () => {
+            throw ye(), "unwind"
         };
 
-        function Bc(e) {
-            if (ae.xhrs.has(e)) {
-                var r = ae.xhrs.get(e);
-                ae.xhrs.free(e), r.readyState > 0 && r.readyState < 4 && r.abort()
+        function fl(e) {
+            if (oe.xhrs.has(e)) {
+                var r = oe.xhrs.get(e);
+                oe.xhrs.free(e), r.readyState > 0 && r.readyState < 4 && r.abort()
             }
         }
-        var Ec = e => e > 2 ? C(e) : e,
-            ar = [0, globalThis.document ?? 0, globalThis.window ?? 0],
-            me = e => {
-                e = Ec(e);
-                var r = ar[e] || globalThis.document?.querySelector(e);
+        var dl = e => e > 2 ? C(e) : e,
+            cr = [0, globalThis.document ?? 0, globalThis.window ?? 0],
+            ve = e => {
+                e = dl(e);
+                var r = cr[e] || globalThis.document?.querySelector(e);
                 return r
             },
-            Re = me,
-            Kt = (e, r, t) => {
-                var n = Re(e);
+            Le = ve,
+            on = (e, r, t) => {
+                var n = Le(e);
                 if (!n) return -4;
                 if (!n.controlTransferredOffscreen) m[r >>> 2 >>> 0] = n.width, m[t >>> 2 >>> 0] = n.height;
                 else return -4;
                 return 0
             };
 
-        function Yt(e, r, t) {
-            return F ? R(9, 0, 1, e, r, t) : Kt(e, r, t)
+        function sn(e, r, t) {
+            return F ? W(9, 0, 1, e, r, t) : on(e, r, t)
         }
 
-        function Fc(e, r, t) {
+        function _l(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0;
-            var n = Re(e);
-            return n ? Kt(e, r, t) : Yt(e, r, t)
+            var n = Le(e);
+            return n ? on(e, r, t) : sn(e, r, t)
         }
 
-        function Qt() {
-            return F ? R(10, 0, 1) : devicePixelRatio
+        function cn() {
+            return F ? W(10, 0, 1) : devicePixelRatio
         }
-        var Rr = e => ar.indexOf(e) < 0 ? e.getBoundingClientRect() : {
+        var Ur = e => cr.indexOf(e) < 0 ? e.getBoundingClientRect() : {
             left: 0,
             top: 0
         };
 
-        function Zt(e, r, t) {
-            if (F) return R(11, 0, 1, e, r, t);
-            if (e >>>= 0, r >>>= 0, t >>>= 0, e = me(e), !e) return -4;
-            var n = Rr(e);
+        function ln(e, r, t) {
+            if (F) return W(11, 0, 1, e, r, t);
+            if (e >>>= 0, r >>>= 0, t >>>= 0, e = ve(e), !e) return -4;
+            var n = Ur(e);
             return N[r >>> 3 >>> 0] = n.width, N[t >>> 3 >>> 0] = n.height, 0
         }
-        var en = (e, r) => {
+        var un = (e, r) => {
             N[e >>> 3 >>> 0] = r.timestamp;
             for (var t = 0; t < r.axes.length; ++t) N[e + t * 8 + 16 >>> 3 >>> 0] = r.axes[t];
             for (var t = 0; t < r.buttons.length; ++t) L[e + t + 1040 >>> 0] = r.buttons[t].pressed, N[e + t * 8 + 528 >>> 3 >>> 0] = r.buttons[t].value;
-            L[e + 1104 >>> 0] = r.connected, m[e + 1108 >>> 2 >>> 0] = r.index, m[e + 8 >>> 2 >>> 0] = r.axes.length, m[e + 12 >>> 2 >>> 0] = r.buttons.length, U(r.id, e + 1112, 64), U(r.mapping, e + 1176, 64)
+            L[e + 1104 >>> 0] = r.connected, m[e + 1108 >>> 2 >>> 0] = r.index, m[e + 8 >>> 2 >>> 0] = r.axes.length, m[e + 12 >>> 2 >>> 0] = r.buttons.length, G(r.id, e + 1112, 64), G(r.mapping, e + 1176, 64)
         };
 
-        function rn(e, r) {
-            return F ? R(12, 0, 1, e, r) : (r >>>= 0, e < 0 || e >= k.lastGamepadState.length ? -5 : k.lastGamepadState[e] ? (en(r, k.lastGamepadState[e]), 0) : -7)
+        function fn(e, r) {
+            return F ? W(12, 0, 1, e, r) : (r >>>= 0, e < 0 || e >= k.lastGamepadState.length ? -5 : k.lastGamepadState[e] ? (un(r, k.lastGamepadState[e]), 0) : -7)
         }
-        var Ic = () => W.length;
+        var ml = () => R.length;
 
-        function Dc() {
-            return Ic()
+        function pl() {
+            return ml()
         }
 
-        function tn() {
-            return F ? R(13, 0, 1) : k.lastGamepadState.length
+        function dn() {
+            return F ? W(13, 0, 1) : k.lastGamepadState.length
         }
-        var nn = e => {
+        var _n = e => {
             var r = ["hidden", "visible", "prerender", "unloaded"],
                 t = r.indexOf(document.visibilityState);
             L[e >>> 0] = document.hidden, m[e + 4 >>> 2 >>> 0] = t
         };
 
-        function an(e) {
-            return F ? R(14, 0, 1, e) : (e >>>= 0, typeof document.visibilityState > "u" && typeof document.hidden > "u" ? -1 : (nn(e), 0))
+        function mn(e) {
+            return F ? W(14, 0, 1, e) : (e >>>= 0, typeof document.visibilityState > "u" && typeof document.hidden > "u" ? -1 : (_n(e), 0))
         }
-        var Oc = () => 2,
-            Mc = () => navigator.hardwareConcurrency;
+        var gl = () => 2,
+            vl = () => navigator.hardwareConcurrency;
 
-        function Rc(e, r) {
-            return e >>>= 0, r >>>= 0, Ke(C(e, r))
+        function bl(e, r) {
+            return e >>>= 0, r >>>= 0, er(C(e, r))
         }
-        var Be = {},
-            be = e => {
-                var r = re(e) + 1,
-                    t = J(r);
-                return t && U(e, t, r), t
+        var Ie = {},
+            we = e => {
+                var r = Z(e) + 1,
+                    t = H(r);
+                return t && G(e, t, r), t
             },
-            ir = e => {
+            lr = e => {
                 var r;
                 return (r = /\bwasm-function\[\d+\]:(0x[0-9a-f]+)/.exec(e)) ? +r[1] : (r = /:(\d+):\d+(?:\)|$)/.exec(e)) ? 2147483648 | +r[1] : 0
             },
-            on = e => {
+            pn = e => {
                 for (var r of e) {
-                    var t = ir(r);
-                    t && (Be[t] = r)
+                    var t = lr(r);
+                    t && (Ie[t] = r)
                 }
             };
 
-        function Wc() {
-            var e = Er().split(`
+        function hl() {
+            var e = Or().split(`
 `);
-            return e[0] == "Error" && e.shift(), on(e), Be.last_addr = ir(e[3]), Be.last_stack = e, Be.last_addr
+            return e[0] == "Error" && e.shift(), pn(e), Ie.last_addr = lr(e[3]), Ie.last_stack = e, Ie.last_addr
         }
 
-        function or(e) {
+        function ur(e) {
             e >>>= 0;
-            var r = Be[e];
+            var r = Ie[e];
             if (!r) return 0;
             var t, n;
             if (n = /^\s+at .*\.wasm\.(.*) \(.*\)$/.exec(r)) t = n[1];
             else if (n = /^\s+at (.*) \(.*\)$/.exec(r)) t = n[1];
             else if (n = /^(.+?)@/.exec(r)) t = n[1];
             else return 0;
-            return q(or.ret ?? 0), or.ret = be(t), or.ret
+            return z(ur.ret ?? 0), ur.ret = we(t), ur.ret
+        }
+        var yl = () => performance.now();
+
+        function gn(e, r) {
+            return F ? W(15, 0, 1, e, r) : (e >>>= 0, e = ve(e), e ? e.requestPointerLock ? k.canPerformEventHandlerRequests() ? Gr(e) : r ? (k.deferCall(Gr, 2, [e]), 1) : -2 : -1 : -4)
         }
 
-        function sn(e, r) {
-            return F ? R(15, 0, 1, e, r) : (e >>>= 0, e = me(e), e ? e.requestPointerLock ? k.canPerformEventHandlerRequests() ? Mr(e) : r ? (k.deferCall(Mr, 2, [e]), 1) : -2 : -1 : -4)
-        }
-
-        function Lc(e) {
+        function wl(e) {
             e >>>= 0;
-            var r = W.length;
+            var r = R.length;
             return !1
         }
-        var jc = ve;
+        var xl = ye;
 
-        function sr() {
-            if (F) return R(16, 0, 1);
+        function fr() {
+            if (F) return W(16, 0, 1);
             try {
                 if (navigator.getGamepads) return (k.lastGamepadState = navigator.getGamepads()) ? 0 : -1
             } catch {
@@ -1586,18 +1764,18 @@ var createWebClient = (() => {
             }
             return -1
         }
-        var cn = (e, r, t, n, a, i, o) => {
+        var vn = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 256;
-            k.focusEvent || (k.focusEvent = J(s));
-            var c = d => {
-                    var _ = k.getNodeNameForTarget(d.target),
-                        h = d.target.id ?? "",
-                        w = k.focusEvent;
-                    U(_, w + 0, 128), U(h, w + 128, 128), o ? ye(o, n, a, w, s, r) : $(n)(a, w, r) && d.preventDefault()
+            k.focusEvent || (k.focusEvent = H(s));
+            var c = u => {
+                    var _ = k.getNodeNameForTarget(u.target),
+                        b = u.target.id ?? "",
+                        x = k.focusEvent;
+                    G(_, x + 0, 128), G(b, x + 128, 128), o ? Ce(o, n, a, x, s, r) : q(n)(a, x, r) && u.preventDefault()
                 },
-                u = {
-                    target: me(e),
+                l = {
+                    target: ve(e),
                     eventTypeString: i,
                     eventTypeId: a,
                     userData: r,
@@ -1605,14 +1783,14 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function ln(e, r, t, n, a) {
-            return F ? R(17, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cn(e, r, t, n, 12, "blur", a))
+        function bn(e, r, t, n, a) {
+            return F ? W(17, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, vn(e, r, t, n, 12, "blur", a))
         }
-        var un = (e, r, t) => {
-            var n = Re(e);
+        var hn = (e, r, t) => {
+            var n = Le(e);
             if (!n || n.controlTransferredOffscreen) return -4;
             var a = !1;
             if (n.GLctxObject?.GLctx) {
@@ -1622,29 +1800,29 @@ var createWebClient = (() => {
             return n.width = r, n.height = t, a && n.GLctxObject.GLctx.viewport(0, 0, r, t), 0
         };
 
-        function fn(e, r, t) {
-            return F ? R(18, 0, 1, e, r, t) : un(e, r, t)
+        function yn(e, r, t) {
+            return F ? W(18, 0, 1, e, r, t) : hn(e, r, t)
         }
 
-        function Pc(e, r, t) {
+        function Cl(e, r, t) {
             e >>>= 0;
-            var n = Re(e);
-            return n ? un(e, r, t) : fn(e, r, t)
+            var n = Le(e);
+            return n ? hn(e, r, t) : yn(e, r, t)
         }
 
-        function dn(e, r, t, n, a) {
-            return F ? R(19, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cn(e, r, t, n, 13, "focus", a))
+        function wn(e, r, t, n, a) {
+            return F ? W(19, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, vn(e, r, t, n, 13, "focus", a))
         }
-        var _n = (e, r, t, n, a, i, o) => {
+        var xn = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 1240;
-            k.gamepadEvent || (k.gamepadEvent = J(s));
-            var c = d => {
+            k.gamepadEvent || (k.gamepadEvent = H(s));
+            var c = u => {
                     var _ = k.gamepadEvent;
-                    en(_, d.gamepad), o ? ye(o, n, a, _, s, r) : $(n)(a, _, r) && d.preventDefault()
+                    un(_, u.gamepad), o ? Ce(o, n, a, _, s, r) : q(n)(a, _, r) && u.preventDefault()
                 },
-                u = {
-                    target: me(e),
+                l = {
+                    target: ve(e),
                     allowsDeferredCalls: !0,
                     eventTypeString: i,
                     eventTypeId: a,
@@ -1653,28 +1831,28 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function mn(e, r, t, n) {
-            return F ? R(20, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, sr() ? -1 : _n(2, e, r, t, 26, "gamepadconnected", n))
+        function Cn(e, r, t, n) {
+            return F ? W(20, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, fr() ? -1 : xn(2, e, r, t, 26, "gamepadconnected", n))
         }
 
-        function pn(e, r, t, n) {
-            return F ? R(21, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, sr() ? -1 : _n(2, e, r, t, 27, "gamepaddisconnected", n))
+        function Sn(e, r, t, n) {
+            return F ? W(21, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, fr() ? -1 : xn(2, e, r, t, 27, "gamepaddisconnected", n))
         }
-        var gn = (e, r, t, n, a, i, o) => {
+        var kn = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 160;
-            k.keyEvent || (k.keyEvent = J(s));
-            var c = d => {
+            k.keyEvent || (k.keyEvent = H(s));
+            var c = u => {
                     var _ = k.keyEvent;
-                    N[_ >>> 3 >>> 0] = d.timeStamp;
-                    var h = _ >>> 2;
-                    m[h + 2 >>> 0] = d.location, L[_ + 12 >>> 0] = d.ctrlKey, L[_ + 13 >>> 0] = d.shiftKey, L[_ + 14 >>> 0] = d.altKey, L[_ + 15 >>> 0] = d.metaKey, L[_ + 16 >>> 0] = d.repeat, m[h + 5 >>> 0] = d.charCode, m[h + 6 >>> 0] = d.keyCode, m[h + 7 >>> 0] = d.which, U(d.key ?? "", _ + 32, 32), U(d.code ?? "", _ + 64, 32), U(d.char ?? "", _ + 96, 32), U(d.locale ?? "", _ + 128, 32), o ? ye(o, n, a, _, s, r) : $(n)(a, _, r) && d.preventDefault()
+                    N[_ >>> 3 >>> 0] = u.timeStamp;
+                    var b = _ >>> 2;
+                    m[b + 2 >>> 0] = u.location, L[_ + 12 >>> 0] = u.ctrlKey, L[_ + 13 >>> 0] = u.shiftKey, L[_ + 14 >>> 0] = u.altKey, L[_ + 15 >>> 0] = u.metaKey, L[_ + 16 >>> 0] = u.repeat, m[b + 5 >>> 0] = u.charCode, m[b + 6 >>> 0] = u.keyCode, m[b + 7 >>> 0] = u.which, G(u.key ?? "", _ + 32, 32), G(u.code ?? "", _ + 64, 32), G(u.char ?? "", _ + 96, 32), G(u.locale ?? "", _ + 128, 32), o ? Ce(o, n, a, _, s, r) : q(n)(a, _, r) && u.preventDefault()
                 },
-                u = {
-                    target: me(e),
+                l = {
+                    target: ve(e),
                     eventTypeString: i,
                     eventTypeId: a,
                     userData: r,
@@ -1682,31 +1860,31 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function vn(e, r, t, n, a) {
-            return F ? R(22, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, gn(e, r, t, n, 2, "keydown", a))
+        function Tn(e, r, t, n, a) {
+            return F ? W(22, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, kn(e, r, t, n, 2, "keydown", a))
         }
 
-        function bn(e, r, t, n, a) {
-            return F ? R(23, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, gn(e, r, t, n, 3, "keyup", a))
+        function An(e, r, t, n, a) {
+            return F ? W(23, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, kn(e, r, t, n, 3, "keyup", a))
         }
-        var hn = (e, r, t) => {
+        var Bn = (e, r, t) => {
                 N[e >>> 3 >>> 0] = r.timeStamp;
                 var n = e >>> 2;
-                m[n + 2 >>> 0] = r.screenX, m[n + 3 >>> 0] = r.screenY, m[n + 4 >>> 0] = r.clientX, m[n + 5 >>> 0] = r.clientY, L[e + 24 >>> 0] = r.ctrlKey, L[e + 25 >>> 0] = r.shiftKey, L[e + 26 >>> 0] = r.altKey, L[e + 27 >>> 0] = r.metaKey, ne[n * 2 + 14 >>> 0] = r.button, ne[n * 2 + 15 >>> 0] = r.buttons, m[n + 8 >>> 0] = r.movementX, m[n + 9 >>> 0] = r.movementY;
-                var a = Rr(t);
+                m[n + 2 >>> 0] = r.screenX, m[n + 3 >>> 0] = r.screenY, m[n + 4 >>> 0] = r.clientX, m[n + 5 >>> 0] = r.clientY, L[e + 24 >>> 0] = r.ctrlKey, L[e + 25 >>> 0] = r.shiftKey, L[e + 26 >>> 0] = r.altKey, L[e + 27 >>> 0] = r.metaKey, ae[n * 2 + 14 >>> 0] = r.button, ae[n * 2 + 15 >>> 0] = r.buttons, m[n + 8 >>> 0] = r.movementX, m[n + 9 >>> 0] = r.movementY;
+                var a = Ur(t);
                 m[n + 10 >>> 0] = r.clientX - (a.left | 0), m[n + 11 >>> 0] = r.clientY - (a.top | 0)
             },
-            Je = (e, r, t, n, a, i, o) => {
+            $e = (e, r, t, n, a, i, o) => {
                 o = k.getTargetThreadForEventCallback(o);
                 var s = 64;
-                k.mouseEvent || (k.mouseEvent = J(s)), e = me(e);
-                var c = d => {
-                        hn(k.mouseEvent, d, e), o ? ye(o, n, a, k.mouseEvent, s, r) : $(n)(a, k.mouseEvent, r) && d.preventDefault()
+                k.mouseEvent || (k.mouseEvent = H(s)), e = ve(e);
+                var c = u => {
+                        Bn(k.mouseEvent, u, e), o ? Ce(o, n, a, k.mouseEvent, s, r) : q(n)(a, k.mouseEvent, r) && u.preventDefault()
                     },
-                    u = {
+                    l = {
                         target: e,
                         allowsDeferredCalls: i != "mousemove" && i != "mouseenter" && i != "mouseleave",
                         eventTypeString: i,
@@ -1716,32 +1894,32 @@ var createWebClient = (() => {
                         handlerFunc: c,
                         useCapture: t
                     };
-                return k.registerOrRemoveHandler(u)
+                return k.registerOrRemoveHandler(l)
             };
 
-        function yn(e, r, t, n, a) {
-            return F ? R(24, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, Je(e, r, t, n, 5, "mousedown", a))
+        function En(e, r, t, n, a) {
+            return F ? W(24, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, $e(e, r, t, n, 5, "mousedown", a))
         }
 
-        function xn(e, r, t, n, a) {
-            return F ? R(25, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, Je(e, r, t, n, 33, "mouseenter", a))
+        function Fn(e, r, t, n, a) {
+            return F ? W(25, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, $e(e, r, t, n, 33, "mouseenter", a))
         }
 
-        function wn(e, r, t, n, a) {
-            return F ? R(26, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, Je(e, r, t, n, 34, "mouseleave", a))
+        function In(e, r, t, n, a) {
+            return F ? W(26, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, $e(e, r, t, n, 34, "mouseleave", a))
         }
 
-        function Cn(e, r, t, n, a) {
-            return F ? R(27, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, Je(e, r, t, n, 8, "mousemove", a))
+        function Dn(e, r, t, n, a) {
+            return F ? W(27, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, $e(e, r, t, n, 8, "mousemove", a))
         }
 
-        function Sn(e, r, t, n, a) {
-            return F ? R(28, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, Je(e, r, t, n, 6, "mouseup", a))
+        function Mn(e, r, t, n, a) {
+            return F ? W(28, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, $e(e, r, t, n, 6, "mouseup", a))
         }
-        var Gc = (e, r, t, n, a, i, o) => {
+        var Sl = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
-            var s = u => {
-                    o ? ye(o, n, a, 0, 0, r) : $(n)(a, 0, r) && u.preventDefault()
+            var s = l => {
+                    o ? Ce(o, n, a, 0, 0, r) : q(n)(a, 0, r) && l.preventDefault()
                 },
                 c = {
                     target: e,
@@ -1755,31 +1933,31 @@ var createWebClient = (() => {
             return k.registerOrRemoveHandler(c)
         };
 
-        function kn(e, r, t, n, a) {
-            return F ? R(29, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, document.body?.requestPointerLock ? (e = me(e), e ? Gc(e, r, t, n, 38, "pointerlockerror", a) : -4) : -1)
+        function On(e, r, t, n, a) {
+            return F ? W(29, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, document.body?.requestPointerLock ? (e = ve(e), e ? Sl(e, r, t, n, 38, "pointerlockerror", a) : -4) : -1)
         }
-        var cr = (e, r, t, n, a, i, o) => {
+        var dr = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 1552;
-            k.touchEvent || (k.touchEvent = J(s)), e = me(e);
-            var c = d => {
-                    var _, h = {},
-                        w = d.touches;
-                    for (let O of w) O.isChanged = O.onTarget = 0, h[O.identifier] = O;
-                    for (let O of d.changedTouches) O.isChanged = 1, h[O.identifier] = O;
-                    for (let O of d.targetTouches) h[O.identifier].onTarget = 1;
+            k.touchEvent || (k.touchEvent = H(s)), e = ve(e);
+            var c = u => {
+                    var _, b = {},
+                        x = u.touches;
+                    for (let M of x) M.isChanged = M.onTarget = 0, b[M.identifier] = M;
+                    for (let M of u.changedTouches) M.isChanged = 1, b[M.identifier] = M;
+                    for (let M of u.targetTouches) b[M.identifier].onTarget = 1;
                     var S = k.touchEvent;
-                    N[S >>> 3 >>> 0] = d.timeStamp, L[S + 12 >>> 0] = d.ctrlKey, L[S + 13 >>> 0] = d.shiftKey, L[S + 14 >>> 0] = d.altKey, L[S + 15 >>> 0] = d.metaKey;
+                    N[S >>> 3 >>> 0] = u.timeStamp, L[S + 12 >>> 0] = u.ctrlKey, L[S + 13 >>> 0] = u.shiftKey, L[S + 14 >>> 0] = u.altKey, L[S + 15 >>> 0] = u.metaKey;
                     var E = S + 16,
-                        b = Rr(e),
-                        D = 0;
-                    for (let O of Object.values(h)) {
+                        h = Ur(e),
+                        I = 0;
+                    for (let M of Object.values(b)) {
                         var A = E >>> 2;
-                        if (m[A + 0 >>> 0] = O.identifier, m[A + 1 >>> 0] = O.screenX, m[A + 2 >>> 0] = O.screenY, m[A + 3 >>> 0] = O.clientX, m[A + 4 >>> 0] = O.clientY, m[A + 5 >>> 0] = O.pageX, m[A + 6 >>> 0] = O.pageY, L[E + 28 >>> 0] = O.isChanged, L[E + 29 >>> 0] = O.onTarget, m[A + 8 >>> 0] = O.clientX - (b.left | 0), m[A + 9 >>> 0] = O.clientY - (b.top | 0), E += 48, ++D > 31) break
+                        if (m[A + 0 >>> 0] = M.identifier, m[A + 1 >>> 0] = M.screenX, m[A + 2 >>> 0] = M.screenY, m[A + 3 >>> 0] = M.clientX, m[A + 4 >>> 0] = M.clientY, m[A + 5 >>> 0] = M.pageX, m[A + 6 >>> 0] = M.pageY, L[E + 28 >>> 0] = M.isChanged, L[E + 29 >>> 0] = M.onTarget, m[A + 8 >>> 0] = M.clientX - (h.left | 0), m[A + 9 >>> 0] = M.clientY - (h.top | 0), E += 48, ++I > 31) break
                     }
-                    m[S + 8 >>> 2 >>> 0] = D, o ? ye(o, n, a, S, s, r) : $(n)(a, S, r) && d.preventDefault()
+                    m[S + 8 >>> 2 >>> 0] = I, o ? Ce(o, n, a, S, s, r) : q(n)(a, S, r) && u.preventDefault()
                 },
-                u = {
+                l = {
                     target: e,
                     allowsDeferredCalls: i == "touchstart" || i == "touchend",
                     eventTypeString: i,
@@ -1789,33 +1967,33 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function Tn(e, r, t, n, a) {
-            return F ? R(30, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cr(e, r, t, n, 25, "touchcancel", a))
+        function Rn(e, r, t, n, a) {
+            return F ? W(30, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, dr(e, r, t, n, 25, "touchcancel", a))
         }
 
-        function An(e, r, t, n, a) {
-            return F ? R(31, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cr(e, r, t, n, 23, "touchend", a))
+        function Wn(e, r, t, n, a) {
+            return F ? W(31, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, dr(e, r, t, n, 23, "touchend", a))
         }
 
-        function Bn(e, r, t, n, a) {
-            return F ? R(32, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cr(e, r, t, n, 24, "touchmove", a))
+        function Ln(e, r, t, n, a) {
+            return F ? W(32, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, dr(e, r, t, n, 24, "touchmove", a))
         }
 
-        function En(e, r, t, n, a) {
-            return F ? R(33, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, cr(e, r, t, n, 22, "touchstart", a))
+        function jn(e, r, t, n, a) {
+            return F ? W(33, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, dr(e, r, t, n, 22, "touchstart", a))
         }
-        var Uc = (e, r, t, n, a, i, o) => {
+        var kl = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 8;
-            k.visibilityChangeEvent || (k.visibilityChangeEvent = J(s));
-            var c = d => {
+            k.visibilityChangeEvent || (k.visibilityChangeEvent = H(s));
+            var c = u => {
                     var _ = k.visibilityChangeEvent;
-                    nn(_), o ? ye(o, n, a, _, s, r) : $(n)(a, _, r) && d.preventDefault()
+                    _n(_), o ? Ce(o, n, a, _, s, r) : q(n)(a, _, r) && u.preventDefault()
                 },
-                u = {
+                l = {
                     target: e,
                     eventTypeString: i,
                     eventTypeId: a,
@@ -1824,21 +2002,21 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function Fn(e, r, t, n) {
-            return F ? R(34, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, ar[1] ? Uc(ar[1], e, r, t, 21, "visibilitychange", n) : -4)
+        function Pn(e, r, t, n) {
+            return F ? W(34, 0, 1, e, r, t, n) : (e >>>= 0, t >>>= 0, n >>>= 0, cr[1] ? kl(cr[1], e, r, t, 21, "visibilitychange", n) : -4)
         }
-        var Vc = (e, r, t, n, a, i, o) => {
+        var Tl = (e, r, t, n, a, i, o) => {
             o = k.getTargetThreadForEventCallback(o);
             var s = 96;
-            k.wheelEvent || (k.wheelEvent = J(s));
-            var c = d => {
+            k.wheelEvent || (k.wheelEvent = H(s));
+            var c = u => {
                     var _ = k.wheelEvent;
-                    hn(_, d, e), N[_ + 64 >>> 3 >>> 0] = d.deltaX, N[_ + 72 >>> 3 >>> 0] = d.deltaY, N[_ + 80 >>> 3 >>> 0] = d.deltaZ, m[_ + 88 >>> 2 >>> 0] = d.deltaMode, o ? ye(o, n, a, _, s, r) : $(n)(a, _, r) && d.preventDefault()
+                    Bn(_, u, e), N[_ + 64 >>> 3 >>> 0] = u.deltaX, N[_ + 72 >>> 3 >>> 0] = u.deltaY, N[_ + 80 >>> 3 >>> 0] = u.deltaZ, m[_ + 88 >>> 2 >>> 0] = u.deltaMode, o ? Ce(o, n, a, _, s, r) : q(n)(a, _, r) && u.preventDefault()
                 },
-                u = {
+                l = {
                     target: e,
                     allowsDeferredCalls: !0,
                     eventTypeString: i,
@@ -1848,26 +2026,26 @@ var createWebClient = (() => {
                     handlerFunc: c,
                     useCapture: t
                 };
-            return k.registerOrRemoveHandler(u)
+            return k.registerOrRemoveHandler(l)
         };
 
-        function In(e, r, t, n, a) {
-            return F ? R(35, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, e = me(e), e ? typeof e.onwheel < "u" ? Vc(e, r, t, n, 9, "wheel", a) : -1 : -4)
+        function Gn(e, r, t, n, a) {
+            return F ? W(35, 0, 1, e, r, t, n, a) : (e >>>= 0, r >>>= 0, n >>>= 0, a >>>= 0, e = ve(e), e ? typeof e.onwheel < "u" ? Tl(e, r, t, n, 9, "wheel", a) : -1 : -4)
         }
 
-        function Nc(e, r, t) {
+        function Al(e, r, t) {
             e >>>= 0, r >>>= 0;
             var n;
-            Be.last_addr == e ? n = Be.last_stack : (n = Er().split(`
-`), n[0] == "Error" && n.shift(), on(n));
-            for (var a = 3; n[a] && ir(n[a]) != e;) ++a;
-            for (var i = 0; i < t && n[i + a]; ++i) p[r + i * 4 >>> 2 >>> 0] = ir(n[i + a]);
+            Ie.last_addr == e ? n = Ie.last_stack : (n = Or().split(`
+`), n[0] == "Error" && n.shift(), pn(n));
+            for (var a = 3; n[a] && lr(n[a]) != e;) ++a;
+            for (var i = 0; i < t && n[i + a]; ++i) p[r + i * 4 >>> 2 >>> 0] = lr(n[i + a]);
             return i
         }
-        class Dn {
+        class Un {
             constructor() {
-                vr(this, "allocated", [void 0]);
-                vr(this, "freelist", [])
+                wr(this, "allocated", [void 0]);
+                wr(this, "freelist", [])
             }
             get(r) {
                 return this.allocated[r]
@@ -1883,13 +2061,13 @@ var createWebClient = (() => {
                 this.allocated[r] = void 0, this.freelist.push(r)
             }
         }
-        var ae = {
+        var oe = {
             async init() {
-                ae.xhrs = new Dn
+                oe.xhrs = new Un
             }
         };
 
-        function On(e, r, t, n, a) {
+        function Vn(e, r, t, n, a) {
             var i = p[e + 8 >>> 2 >>> 0];
             if (!i) {
                 t(e, "no url specified!");
@@ -1899,142 +2077,142 @@ var createWebClient = (() => {
                 s = e + 108,
                 c = C(s + 0);
             c || (c = "GET");
-            var u = p[s + 56 >>> 2 >>> 0],
-                d = p[s + 68 >>> 2 >>> 0],
+            var l = p[s + 56 >>> 2 >>> 0],
+                u = p[s + 68 >>> 2 >>> 0],
                 _ = p[s + 72 >>> 2 >>> 0],
-                h = p[s + 76 >>> 2 >>> 0],
-                w = p[s + 80 >>> 2 >>> 0],
+                b = p[s + 76 >>> 2 >>> 0],
+                x = p[s + 80 >>> 2 >>> 0],
                 S = p[s + 84 >>> 2 >>> 0],
                 E = p[s + 88 >>> 2 >>> 0],
-                b = p[s + 52 >>> 2 >>> 0],
-                D = !!(b & 1),
-                A = !!(b & 2),
-                O = !!(b & 64),
-                z = d ? C(d) : void 0,
-                G = _ ? C(_) : void 0,
-                M = new XMLHttpRequest;
-            if (M.withCredentials = !!W[s + 60 >>> 0], M._streamData = A, M.open(c, o, !O, z, G), O || (M.timeout = u), M.url_ = o, M.responseType = "arraybuffer", w) {
-                var mr = C(w);
-                M.overrideMimeType(mr)
+                h = p[s + 52 >>> 2 >>> 0],
+                I = !!(h & 1),
+                A = !!(h & 2),
+                M = !!(h & 64),
+                $ = u ? C(u) : void 0,
+                U = _ ? C(_) : void 0,
+                O = new XMLHttpRequest;
+            if (O.withCredentials = !!R[s + 60 >>> 0], O._streamData = A, O.open(c, o, !M, $, U), M || (O.timeout = l), O.url_ = o, O.responseType = "arraybuffer", x) {
+                var br = C(x);
+                O.overrideMimeType(br)
             }
-            if (h)
+            if (b)
                 for (;;) {
-                    var B = p[h >>> 2 >>> 0];
+                    var B = p[b >>> 2 >>> 0];
                     if (!B) break;
-                    var qe = p[h + 4 >>> 2 >>> 0];
-                    if (!qe) break;
-                    h += 8;
-                    var ct = C(B),
-                        lt = C(qe);
-                    M.setRequestHeader(ct, lt)
+                    var Qe = p[b + 4 >>> 2 >>> 0];
+                    if (!Qe) break;
+                    b += 8;
+                    var mt = C(B),
+                        pt = C(Qe);
+                    O.setRequestHeader(mt, pt)
                 }
-            var le = ae.xhrs.allocate(M);
-            p[e >>> 2 >>> 0] = le;
-            var ut = S && E ? W.slice(S, S + E) : null;
+            var fe = oe.xhrs.allocate(O);
+            p[e >>> 2 >>> 0] = fe;
+            var gt = S && E ? R.slice(S, S + E) : null;
 
-            function pr() {
+            function hr() {
                 var X = 0,
                     T = 0;
-                M.response && D && p[e + 12 >>> 2 >>> 0] === 0 && (T = M.response.byteLength), T > 0 && (X = Vr(p[e + 12 >>> 2 >>> 0], T), W.set(new Uint8Array(M.response), X >>> 0)), p[e + 12 >>> 2 >>> 0] = X, Se(e + 16, T), Se(e + 24, 0);
-                var y = M.response?.byteLength ?? 0;
-                if (y && Se(e + 32, y), ne[e + 40 >>> 1 >>> 0] = M.readyState, ne[e + 42 >>> 1 >>> 0] = M.status, M.statusText && U(M.statusText, e + 44, 64), O) {
-                    var x = be(M.responseURL);
-                    p[e + 200 >>> 2 >>> 0] = x
+                O.response && I && p[e + 12 >>> 2 >>> 0] === 0 && (T = O.response.byteLength), T > 0 && (X = $r(p[e + 12 >>> 2 >>> 0], T), R.set(new Uint8Array(O.response), X >>> 0)), p[e + 12 >>> 2 >>> 0] = X, Ae(e + 16, T), Ae(e + 24, 0);
+                var y = O.response?.byteLength ?? 0;
+                if (y && Ae(e + 32, y), ae[e + 40 >>> 1 >>> 0] = O.readyState, ae[e + 42 >>> 1 >>> 0] = O.status, O.statusText && G(O.statusText, e + 44, 64), M) {
+                    var w = we(O.responseURL);
+                    p[e + 200 >>> 2 >>> 0] = w
                 }
             }
-            M.onload = X => {
-                ae.xhrs.has(le) && (pr(), M.status >= 200 && M.status < 300 ? r(e, M, X) : t(e, X))
-            }, M.onerror = X => {
-                ae.xhrs.has(le) && (pr(), t(e, X))
-            }, M.ontimeout = X => {
-                ae.xhrs.has(le) && t(e, X)
-            }, M.onprogress = X => {
-                if (ae.xhrs.has(le))
-                    for (var T = D && A ? M.response?.byteLength ?? 0 : 0, y = 8 * 1024 * 1024, x = 0; x < T || !T;) {
-                        var j = Math.min(T - x, y),
+            O.onload = X => {
+                oe.xhrs.has(fe) && (hr(), O.status >= 200 && O.status < 300 ? r(e, O, X) : t(e, X))
+            }, O.onerror = X => {
+                oe.xhrs.has(fe) && (hr(), t(e, X))
+            }, O.ontimeout = X => {
+                oe.xhrs.has(fe) && t(e, X)
+            }, O.onprogress = X => {
+                if (oe.xhrs.has(fe))
+                    for (var T = I && A ? O.response?.byteLength ?? 0 : 0, y = 8 * 1024 * 1024, w = 0; w < T || !T;) {
+                        var j = Math.min(T - w, y),
                             Y = 0;
-                        j > 0 && D && A && (Y = Vr(p[e + 12 >>> 2 >>> 0], j), W.set(new Uint8Array(M.response, x, j), Y >>> 0)), p[e + 12 >>> 2 >>> 0] = Y, Se(e + 16, j), Se(e + 24, X.loaded - T + x), Se(e + 32, X.total), ne[e + 40 >>> 1 >>> 0] = M.readyState;
-                        var V = M.status;
-                        if (M.readyState >= 3 && M.status === 0 && X.loaded > 0 && (V = 200), ne[e + 42 >>> 1 >>> 0] = V, M.statusText && U(M.statusText, e + 44, 64), n(e, X), x += j, !T) break
+                        j > 0 && I && A && (Y = $r(p[e + 12 >>> 2 >>> 0], j), R.set(new Uint8Array(O.response, w, j), Y >>> 0)), p[e + 12 >>> 2 >>> 0] = Y, Ae(e + 16, j), Ae(e + 24, X.loaded - T + w), Ae(e + 32, X.total), ae[e + 40 >>> 1 >>> 0] = O.readyState;
+                        var J = O.status;
+                        if (O.readyState >= 3 && O.status === 0 && X.loaded > 0 && (J = 200), ae[e + 42 >>> 1 >>> 0] = J, O.statusText && G(O.statusText, e + 44, 64), n(e, X), w += j, !T) break
                     }
-            }, M.onreadystatechange = X => {
-                if (!ae.xhrs.has(le)) {
-                    _e();
+            }, O.onreadystatechange = X => {
+                if (!oe.xhrs.has(fe)) {
+                    ge();
                     return
                 }
-                if (ne[e + 40 >>> 1 >>> 0] = M.readyState, M.readyState >= 2 && (ne[e + 42 >>> 1 >>> 0] = M.status), !O && M.readyState === 2 && M.responseURL.length > 0) {
-                    var T = be(M.responseURL);
+                if (ae[e + 40 >>> 1 >>> 0] = O.readyState, O.readyState >= 2 && (ae[e + 42 >>> 1 >>> 0] = O.status), !M && O.readyState === 2 && O.responseURL.length > 0) {
+                    var T = we(O.responseURL);
                     p[e + 200 >>> 2 >>> 0] = T
                 }
                 a(e, X)
             };
             try {
-                M.send(ut)
+                O.send(gt)
             } catch (X) {
                 t(e, X)
             }
         }
-        var Se = (e, r) => {
+        var Ae = (e, r) => {
             p[e >>> 2 >>> 0] = r;
             var t = p[e >>> 2 >>> 0];
             p[e + 4 >>> 2 >>> 0] = (r - t) / 4294967296
         };
 
-        function Jc(e, r, t, n, a) {
-            e >>>= 0, ve();
+        function Bl(e, r, t, n, a) {
+            e >>>= 0, ye();
             var i = e + 108,
                 o = p[i + 36 >>> 2 >>> 0],
                 s = p[i + 40 >>> 2 >>> 0],
                 c = p[i + 44 >>> 2 >>> 0],
-                u = p[i + 48 >>> 2 >>> 0],
-                d = p[i + 52 >>> 2 >>> 0],
-                _ = !!(d & 64);
+                l = p[i + 48 >>> 2 >>> 0],
+                u = p[i + 52 >>> 2 >>> 0],
+                _ = !!(u & 64);
 
-            function h(A) {
-                _ ? A() : ge(A)
+            function b(A) {
+                _ ? A() : he(A)
             }
-            var w = (A, O, z) => {
-                    _e(), h(() => {
-                        o ? $(o)(A) : r?.(A)
+            var x = (A, M, $) => {
+                    ge(), b(() => {
+                        o ? q(o)(A) : r?.(A)
                     })
                 },
-                S = (A, O) => {
-                    h(() => {
-                        c ? $(c)(A) : n?.(A)
+                S = (A, M) => {
+                    b(() => {
+                        c ? q(c)(A) : n?.(A)
                     })
                 },
-                E = (A, O) => {
-                    _e(), h(() => {
-                        s ? $(s)(A) : t?.(A)
+                E = (A, M) => {
+                    ge(), b(() => {
+                        s ? q(s)(A) : t?.(A)
                     })
                 },
-                b = (A, O) => {
-                    h(() => {
-                        u ? $(u)(A) : a?.(A)
+                h = (A, M) => {
+                    b(() => {
+                        l ? q(l)(A) : a?.(A)
                     })
                 },
-                D = (A, O, z) => {
-                    On(A, w, E, S, b)
+                I = (A, M, $) => {
+                    Vn(A, x, E, S, h)
                 };
-            return On(e, w, E, S, b), e
+            return Vn(e, x, E, S, h), e
         }
-        var Hc = () => {
+        var El = () => {
                 throw "unwind"
             },
-            v, zc = e => !!(e.dibvbi = e.getExtension("WEBGL_draw_instanced_base_vertex_base_instance")),
-            $c = e => !!(e.mdibvbi = e.getExtension("WEBGL_multi_draw_instanced_base_vertex_base_instance")),
-            qc = e => !!(e.extPolygonOffsetClamp = e.getExtension("EXT_polygon_offset_clamp")),
-            Xc = e => !!(e.extClipControl = e.getExtension("EXT_clip_control")),
-            Kc = e => !!(e.webglPolygonMode = e.getExtension("WEBGL_polygon_mode")),
-            Yc = e => !!(e.multiDrawWebgl = e.getExtension("WEBGL_multi_draw")),
-            Mn = e => {
+            v, Fl = e => !!(e.dibvbi = e.getExtension("WEBGL_draw_instanced_base_vertex_base_instance")),
+            Il = e => !!(e.mdibvbi = e.getExtension("WEBGL_multi_draw_instanced_base_vertex_base_instance")),
+            Dl = e => !!(e.extPolygonOffsetClamp = e.getExtension("EXT_polygon_offset_clamp")),
+            Ml = e => !!(e.extClipControl = e.getExtension("EXT_clip_control")),
+            Ol = e => !!(e.webglPolygonMode = e.getExtension("WEBGL_polygon_mode")),
+            Rl = e => !!(e.multiDrawWebgl = e.getExtension("WEBGL_multi_draw")),
+            Nn = e => {
                 var r = ["EXT_color_buffer_float", "EXT_conservative_depth", "EXT_disjoint_timer_query_webgl2", "EXT_texture_norm16", "NV_shader_noperspective_interpolation", "WEBGL_clip_cull_distance", "EXT_clip_control", "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_polygon_offset_clamp", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw", "WEBGL_polygon_mode"];
                 return e.getSupportedExtensions()?.filter(t => r.includes(t)) ?? []
             },
-            Qc = e => {
-                typeof I < "u" && I.preMainLoop.push(e)
+            Wl = e => {
+                typeof D < "u" && D.preMainLoop.push(e)
             },
-            lr = (e, r, t, n, a = W) => {
+            _r = (e, r, t, n, a = R) => {
                 v.bufferSubData(e, r, a.subarray(n, n + t))
             },
             g = {
@@ -2091,8 +2269,8 @@ var createWebClient = (() => {
                     }
                     if (e) {
                         r.tempQuadIndexBuffer = v.createBuffer(), r.GLctx.bindBuffer(34963, r.tempQuadIndexBuffer);
-                        for (var c = g.MAX_TEMP_BUFFER_SIZE >> 1, u = new Uint16Array(c), n = 0, d = 0; u[n++] = d, !(n >= c || (u[n++] = d + 1, n >= c) || (u[n++] = d + 2, n >= c) || (u[n++] = d, n >= c) || (u[n++] = d + 2, n >= c) || (u[n++] = d + 3, n >= c));) d += 4;
-                        r.GLctx.bufferData(34963, u, 35044), r.GLctx.bindBuffer(34963, null)
+                        for (var c = g.MAX_TEMP_BUFFER_SIZE >> 1, l = new Uint16Array(c), n = 0, u = 0; l[n++] = u, !(n >= c || (l[n++] = u + 1, n >= c) || (l[n++] = u + 2, n >= c) || (l[n++] = u, n >= c) || (l[n++] = u + 2, n >= c) || (l[n++] = u + 3, n >= c));) u += 4;
+                        r.GLctx.bufferData(34963, l, 35044), r.GLctx.bindBuffer(34963, null)
                     }
                 },
                 getTempVertexBuffer: e => {
@@ -2140,7 +2318,7 @@ var createWebClient = (() => {
                             g.resetBufferBinding = !0;
                             var n = g.calcBufLength(t.size, t.type, t.stride, e),
                                 a = g.getTempVertexBuffer(n);
-                            v.bindBuffer(34962, a), lr(34962, 0, n, t.ptr), t.vertexAttribPointerAdaptor.call(v, r, t.size, t.type, t.normalized, t.stride, 0)
+                            v.bindBuffer(34962, a), _r(34962, 0, n, t.ptr), t.vertexAttribPointerAdaptor.call(v, r, t.size, t.type, t.normalized, t.stride, 0)
                         }
                     }
                 },
@@ -2162,8 +2340,8 @@ var createWebClient = (() => {
                     return n
                 },
                 registerContext: (e, r) => {
-                    var t = J(8);
-                    p[t + 4 >>> 2 >>> 0] = he();
+                    var t = H(8);
+                    p[t + 4 >>> 2 >>> 0] = xe();
                     var n = {
                         handle: t,
                         attributes: r,
@@ -2183,23 +2361,23 @@ var createWebClient = (() => {
                     };
                     return g.generateTempBuffers(!1, n), t
                 },
-                makeContextCurrent: e => (g.currentContext = g.contexts[e], l.ctx = v = g.currentContext?.GLctx, !(e && !v)),
+                makeContextCurrent: e => (g.currentContext = g.contexts[e], f.ctx = v = g.currentContext?.GLctx, !(e && !v)),
                 getContext: e => g.contexts[e],
                 deleteContext: e => {
-                    g.currentContext === g.contexts[e] && (g.currentContext = null), typeof k == "object" && k.removeAllHandlersOnTarget(g.contexts[e].GLctx.canvas), g.contexts[e]?.GLctx.canvas && (g.contexts[e].GLctx.canvas.GLctxObject = void 0), q(g.contexts[e].handle), g.contexts[e] = null
+                    g.currentContext === g.contexts[e] && (g.currentContext = null), typeof k == "object" && k.removeAllHandlersOnTarget(g.contexts[e].GLctx.canvas), g.contexts[e]?.GLctx.canvas && (g.contexts[e].GLctx.canvas.GLctxObject = void 0), z(g.contexts[e].handle), g.contexts[e] = null
                 },
                 initExtensions: e => {
                     if (e || (e = g.currentContext), !e.initExtensionsDone) {
                         e.initExtensionsDone = !0;
                         var r = e.GLctx;
-                        Yc(r), qc(r), Xc(r), Kc(r), zc(r), $c(r), e.version >= 2 && (r.disjointTimerQueryExt = r.getExtension("EXT_disjoint_timer_query_webgl2")), (e.version < 2 || !r.disjointTimerQueryExt) && (r.disjointTimerQueryExt = r.getExtension("EXT_disjoint_timer_query"));
-                        for (var t of Mn(r)) !t.includes("lose_context") && !t.includes("debug") && r.getExtension(t)
+                        Rl(r), Dl(r), Ml(r), Ol(r), Fl(r), Il(r), e.version >= 2 && (r.disjointTimerQueryExt = r.getExtension("EXT_disjoint_timer_query_webgl2")), (e.version < 2 || !r.disjointTimerQueryExt) && (r.disjointTimerQueryExt = r.getExtension("EXT_disjoint_timer_query"));
+                        for (var t of Nn(r)) !t.includes("lose_context") && !t.includes("debug") && r.getExtension(t)
                     }
                 }
             },
-            Rn = ["default", "low-power", "high-performance"];
+            Jn = ["default", "low-power", "high-performance"];
 
-        function Zc(e, r) {
+        function Ll(e, r) {
             e >>>= 0, r >>>= 0;
             var t = r >>> 2,
                 n = m[t + 2 >>> 0],
@@ -2210,7 +2388,7 @@ var createWebClient = (() => {
                     antialias: !!L[r + 3 >>> 0],
                     premultipliedAlpha: !!L[r + 4 >>> 0],
                     preserveDrawingBuffer: !!L[r + 5 >>> 0],
-                    powerPreference: Rn[n],
+                    powerPreference: Jn[n],
                     failIfMajorPerformanceCaveat: !!L[r + 12 >>> 0],
                     desynchronized: !!L[r + 33 >>> 0],
                     majorVersion: m[t + 4 >>> 0],
@@ -2220,147 +2398,147 @@ var createWebClient = (() => {
                     proxyContextToMainThread: m[t + 7 >>> 0],
                     renderViaOffscreenBackBuffer: L[r + 32 >>> 0]
                 },
-                i = Re(e);
+                i = Le(e);
             if (!i || a.explicitSwapControl) return 0;
             var o = g.createContext(i, a);
             return o
         }
-        var el = Zc;
+        var jl = Ll;
 
-        function rl(e) {
+        function Pl(e) {
             e >>>= 0, g.currentContext == e && (g.currentContext = 0), g.deleteContext(e)
         }
 
-        function tl(e, r) {
+        function Gl(e, r) {
             if (e >>>= 0, r >>>= 0, !r) return -5;
             if (e = g.contexts[e], !e) return -3;
             var t = e.GLctx?.getContextAttributes();
             if (!t) return -3;
             L[r >>> 0] = t.alpha, L[r + 1 >>> 0] = t.depth, L[r + 2 >>> 0] = t.stencil, L[r + 3 >>> 0] = t.antialias, L[r + 4 >>> 0] = t.premultipliedAlpha, L[r + 5 >>> 0] = t.preserveDrawingBuffer;
-            var n = t.powerPreference && Rn.indexOf(t.powerPreference);
+            var n = t.powerPreference && Jn.indexOf(t.powerPreference);
             return m[r + 8 >>> 2 >>> 0] = n, L[r + 12 >>> 0] = t.failIfMajorPerformanceCaveat, L[r + 33 >>> 0] = t.desynchronized, m[r + 16 >>> 2 >>> 0] = e.version, m[r + 20 >>> 2 >>> 0] = 0, L[r + 24 >>> 0] = e.attributes.enableExtensionsByDefault, 0
         }
 
-        function nl(e) {
+        function Ul(e) {
             e >>>= 0;
             var r = g.makeContextCurrent(e);
             return r ? 0 : -5
         }
-        var ur = e => {
-                var r = re(e) + 1,
-                    t = Ze(r);
-                return U(e, t, r), t
+        var mr = e => {
+                var r = Z(e) + 1,
+                    t = nr(r);
+                return G(e, t, r), t
             },
-            ke = e => p[e >>> 2 >>> 0] + m[e + 4 >>> 2 >>> 0] * 4294967296,
-            f = {
+            Be = e => p[e >>> 2 >>> 0] + m[e + 4 >>> 2 >>> 0] * 4294967296,
+            d = {
                 Internals: {
                     jsObjects: [],
                     jsObjectInsert: (e, r) => {
-                        e >>>= 0, f.Internals.jsObjects[e] = r
+                        e >>>= 0, d.Internals.jsObjects[e] = r
                     },
                     bufferOnUnmaps: [],
                     futures: [],
                     futureInsert: (e, r) => {
-                        f.Internals.futures[e] = new Promise(t => r.finally(() => t(e)))
+                        d.Internals.futures[e] = new Promise(t => r.finally(() => t(e)))
                     }
                 },
                 getJsObject: e => {
-                    if (e) return e >>>= 0, f.Internals.jsObjects[e]
+                    if (e) return e >>>= 0, d.Internals.jsObjects[e]
                 },
                 importJsAdapter: (e, r = 0) => {
-                    var t = yo(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Uo(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsBindGroup: (e, r = 0) => {
-                    var t = Jr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Xr(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsBindGroupLayout: (e, r = 0) => {
-                    var t = Hr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Kr(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsBuffer: (e, r = 0) => {
-                    Uo(e.mapState === "unmapped");
-                    var t = xo(r);
-                    return f.Internals.jsObjectInsert(t, e), t
+                    cs(e.mapState === "unmapped");
+                    var t = Vo(r);
+                    return d.Internals.jsObjectInsert(t, e), t
                 },
                 importJsCommandBuffer: (e, r = 0) => {
-                    var t = zr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Yr(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsCommandEncoder: (e, r = 0) => {
-                    var t = $r(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Qr(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsComputePassEncoder: (e, r = 0) => {
-                    var t = qr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Zr(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsComputePipeline: (e, r = 0) => {
-                    var t = Xr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = et(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsDevice: (e, r = 0) => {
-                    var t = at(r),
-                        n = wo(r, t);
-                    return f.Internals.jsObjectInsert(t, e.queue), f.Internals.jsObjectInsert(n, e), n
+                    var t = lt(r),
+                        n = No(r, t);
+                    return d.Internals.jsObjectInsert(t, e.queue), d.Internals.jsObjectInsert(n, e), n
                 },
                 importJsExternalTexture: (e, r = 0) => {
-                    var t = vo(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = jo(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsPipelineLayout: (e, r = 0) => {
-                    var t = Kr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = rt(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsQuerySet: (e, r = 0) => {
-                    var t = Yr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = tt(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsQueue: (e, r = 0) => {
-                    var t = at(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = lt(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderBundle: (e, r = 0) => {
-                    var t = bo(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Po(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderBundleEncoder: (e, r = 0) => {
-                    var t = ho(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Go(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderPassEncoder: (e, r = 0) => {
-                    var t = Qr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = nt(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderPipeline: (e, r = 0) => {
-                    var t = Zr(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = at(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsSampler: (e, r = 0) => {
-                    var t = et(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = it(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsShaderModule: (e, r = 0) => {
-                    var t = Co(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = Jo(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsSurface: (e, r = 0) => {
-                    var t = rt(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = ot(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsTexture: (e, r = 0) => {
-                    var t = tt(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = st(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 importJsTextureView: (e, r = 0) => {
-                    var t = nt(r);
-                    return f.Internals.jsObjects[t] = e, t
+                    var t = ct(r);
+                    return d.Internals.jsObjects[t] = e, t
                 },
                 errorCallback: (e, r, t, n) => {
-                    var a = Ye(),
-                        i = ur(t);
-                    $(e)(r, i, n), Qe(a)
+                    var a = rr(),
+                        i = mr(t);
+                    q(e)(r, i, n), tr(a)
                 },
                 iterateExtensions: (e, r) => {
                     for (var t = p[e >>> 2 >>> 0]; t; t = p[t >>> 2 >>> 0]) var n = m[t + 4 >>> 2 >>> 0],
@@ -2396,28 +2574,28 @@ var createWebClient = (() => {
                     z: p[e + 8 >>> 2 >>> 0]
                 }),
                 makeTexelCopyTextureInfo: e => ({
-                    texture: f.getJsObject(p[e >>> 2 >>> 0]),
+                    texture: d.getJsObject(p[e >>> 2 >>> 0]),
                     mipLevel: p[e + 4 >>> 2 >>> 0],
-                    origin: f.makeOrigin3D(e + 8),
-                    aspect: f.TextureAspect[m[e + 20 >>> 2 >>> 0]]
+                    origin: d.makeOrigin3D(e + 8),
+                    aspect: d.TextureAspect[m[e + 20 >>> 2 >>> 0]]
                 }),
                 makeTexelCopyBufferLayout: e => {
                     var r = p[e + 8 >>> 2 >>> 0],
                         t = p[e + 12 >>> 2 >>> 0];
                     return {
-                        offset: ke(e),
+                        offset: Be(e),
                         bytesPerRow: r === 4294967295 ? void 0 : r,
                         rowsPerImage: t === 4294967295 ? void 0 : t
                     }
                 },
                 makeTexelCopyBufferInfo: e => {
                     var r = e + 0,
-                        t = f.makeTexelCopyBufferLayout(r);
-                    return t.buffer = f.getJsObject(p[e + 16 >>> 2 >>> 0]), t
+                        t = d.makeTexelCopyBufferLayout(r);
+                    return t.buffer = d.getJsObject(p[e + 16 >>> 2 >>> 0]), t
                 },
                 makePassTimestampWrites: e => {
                     if (e !== 0) return {
-                        querySet: f.getJsObject(p[e + 4 >>> 2 >>> 0]),
+                        querySet: d.getJsObject(p[e + 4 >>> 2 >>> 0]),
                         beginningOfPassWriteIndex: p[e + 8 >>> 2 >>> 0],
                         endOfPassWriteIndex: p[e + 12 >>> 2 >>> 0]
                     }
@@ -2426,165 +2604,165 @@ var createWebClient = (() => {
                     if (e) {
                         for (var t = {}, n = 0; n < e; ++n) {
                             var a = r + 24 * n,
-                                i = f.makeStringFromStringView(a + 4);
+                                i = d.makeStringFromStringView(a + 4);
                             t[i] = N[a + 16 >>> 3 >>> 0]
                         }
                         return t
                     }
                 },
-                makePipelineLayout: e => e ? f.getJsObject(e) : "auto",
+                makePipelineLayout: e => e ? d.getJsObject(e) : "auto",
                 makeComputeState: e => {
                     if (e) {
                         var r = {
-                            module: f.getJsObject(p[e + 4 >>> 2 >>> 0]),
-                            constants: f.makePipelineConstants(p[e + 16 >>> 2 >>> 0], p[e + 20 >>> 2 >>> 0]),
-                            entryPoint: f.makeStringFromOptionalStringView(e + 8)
+                            module: d.getJsObject(p[e + 4 >>> 2 >>> 0]),
+                            constants: d.makePipelineConstants(p[e + 16 >>> 2 >>> 0], p[e + 20 >>> 2 >>> 0]),
+                            entryPoint: d.makeStringFromOptionalStringView(e + 8)
                         };
                         return r
                     }
                 },
                 makeComputePipelineDesc: e => {
                     var r = {
-                        label: f.makeStringFromOptionalStringView(e + 4),
-                        layout: f.makePipelineLayout(p[e + 12 >>> 2 >>> 0]),
-                        compute: f.makeComputeState(e + 16)
+                        label: d.makeStringFromOptionalStringView(e + 4),
+                        layout: d.makePipelineLayout(p[e + 12 >>> 2 >>> 0]),
+                        compute: d.makeComputeState(e + 16)
                     };
                     return r
                 },
                 makeRenderPipelineDesc: e => {
-                    function r(b) {
-                        if (b) return {
-                            topology: f.PrimitiveTopology[m[b + 4 >>> 2 >>> 0]],
-                            stripIndexFormat: f.IndexFormat[m[b + 8 >>> 2 >>> 0]],
-                            frontFace: f.FrontFace[m[b + 12 >>> 2 >>> 0]],
-                            cullMode: f.CullMode[m[b + 16 >>> 2 >>> 0]],
-                            unclippedDepth: !!p[b + 20 >>> 2 >>> 0]
+                    function r(h) {
+                        if (h) return {
+                            topology: d.PrimitiveTopology[m[h + 4 >>> 2 >>> 0]],
+                            stripIndexFormat: d.IndexFormat[m[h + 8 >>> 2 >>> 0]],
+                            frontFace: d.FrontFace[m[h + 12 >>> 2 >>> 0]],
+                            cullMode: d.CullMode[m[h + 16 >>> 2 >>> 0]],
+                            unclippedDepth: !!p[h + 20 >>> 2 >>> 0]
                         }
                     }
 
-                    function t(b) {
-                        if (b) return {
-                            operation: f.BlendOperation[m[b >>> 2 >>> 0]],
-                            srcFactor: f.BlendFactor[m[b + 4 >>> 2 >>> 0]],
-                            dstFactor: f.BlendFactor[m[b + 8 >>> 2 >>> 0]]
+                    function t(h) {
+                        if (h) return {
+                            operation: d.BlendOperation[m[h >>> 2 >>> 0]],
+                            srcFactor: d.BlendFactor[m[h + 4 >>> 2 >>> 0]],
+                            dstFactor: d.BlendFactor[m[h + 8 >>> 2 >>> 0]]
                         }
                     }
 
-                    function n(b) {
-                        if (b) return {
-                            alpha: t(b + 12),
-                            color: t(b + 0)
+                    function n(h) {
+                        if (h) return {
+                            alpha: t(h + 12),
+                            color: t(h + 0)
                         }
                     }
 
-                    function a(b) {
-                        var D = f.TextureFormat[m[b + 4 >>> 2 >>> 0]];
-                        return D ? {
-                            format: D,
-                            blend: n(p[b + 8 >>> 2 >>> 0]),
-                            writeMask: p[b + 16 >>> 2 >>> 0]
+                    function a(h) {
+                        var I = d.TextureFormat[m[h + 4 >>> 2 >>> 0]];
+                        return I ? {
+                            format: I,
+                            blend: n(p[h + 8 >>> 2 >>> 0]),
+                            writeMask: p[h + 16 >>> 2 >>> 0]
                         } : void 0
                     }
 
-                    function i(b, D) {
-                        for (var A = [], O = 0; O < b; ++O) A.push(a(D + 24 * O));
+                    function i(h, I) {
+                        for (var A = [], M = 0; M < h; ++M) A.push(a(I + 24 * M));
                         return A
                     }
 
-                    function o(b) {
+                    function o(h) {
                         return {
-                            compare: f.CompareFunction[m[b >>> 2 >>> 0]],
-                            failOp: f.StencilOperation[m[b + 4 >>> 2 >>> 0]],
-                            depthFailOp: f.StencilOperation[m[b + 8 >>> 2 >>> 0]],
-                            passOp: f.StencilOperation[m[b + 12 >>> 2 >>> 0]]
+                            compare: d.CompareFunction[m[h >>> 2 >>> 0]],
+                            failOp: d.StencilOperation[m[h + 4 >>> 2 >>> 0]],
+                            depthFailOp: d.StencilOperation[m[h + 8 >>> 2 >>> 0]],
+                            passOp: d.StencilOperation[m[h + 12 >>> 2 >>> 0]]
                         }
                     }
 
-                    function s(b) {
-                        if (b) return {
-                            format: f.TextureFormat[m[b + 4 >>> 2 >>> 0]],
-                            depthWriteEnabled: !!p[b + 8 >>> 2 >>> 0],
-                            depthCompare: f.CompareFunction[m[b + 12 >>> 2 >>> 0]],
-                            stencilFront: o(b + 16),
-                            stencilBack: o(b + 32),
-                            stencilReadMask: p[b + 48 >>> 2 >>> 0],
-                            stencilWriteMask: p[b + 52 >>> 2 >>> 0],
-                            depthBias: m[b + 56 >>> 2 >>> 0],
-                            depthBiasSlopeScale: ee[b + 60 >>> 2 >>> 0],
-                            depthBiasClamp: ee[b + 64 >>> 2 >>> 0]
+                    function s(h) {
+                        if (h) return {
+                            format: d.TextureFormat[m[h + 4 >>> 2 >>> 0]],
+                            depthWriteEnabled: !!p[h + 8 >>> 2 >>> 0],
+                            depthCompare: d.CompareFunction[m[h + 12 >>> 2 >>> 0]],
+                            stencilFront: o(h + 16),
+                            stencilBack: o(h + 32),
+                            stencilReadMask: p[h + 48 >>> 2 >>> 0],
+                            stencilWriteMask: p[h + 52 >>> 2 >>> 0],
+                            depthBias: m[h + 56 >>> 2 >>> 0],
+                            depthBiasSlopeScale: te[h + 60 >>> 2 >>> 0],
+                            depthBiasClamp: te[h + 64 >>> 2 >>> 0]
                         }
                     }
 
-                    function c(b) {
+                    function c(h) {
                         return {
-                            format: f.VertexFormat[m[b + 4 >>> 2 >>> 0]],
-                            offset: ke(b + 8),
-                            shaderLocation: p[b + 16 >>> 2 >>> 0]
+                            format: d.VertexFormat[m[h + 4 >>> 2 >>> 0]],
+                            offset: Be(h + 8),
+                            shaderLocation: p[h + 16 >>> 2 >>> 0]
                         }
                     }
 
-                    function u(b, D) {
-                        for (var A = [], O = 0; O < b; ++O) A.push(c(D + O * 24));
+                    function l(h, I) {
+                        for (var A = [], M = 0; M < h; ++M) A.push(c(I + M * 24));
                         return A
                     }
 
-                    function d(b) {
-                        if (b) {
-                            var D = f.VertexStepMode[m[b + 4 >>> 2 >>> 0]],
-                                A = p[b + 16 >>> 2 >>> 0];
-                            return !D && !A ? null : {
-                                arrayStride: ke(b + 8),
-                                stepMode: D,
-                                attributes: u(A, p[b + 20 >>> 2 >>> 0])
+                    function u(h) {
+                        if (h) {
+                            var I = d.VertexStepMode[m[h + 4 >>> 2 >>> 0]],
+                                A = p[h + 16 >>> 2 >>> 0];
+                            return !I && !A ? null : {
+                                arrayStride: Be(h + 8),
+                                stepMode: I,
+                                attributes: l(A, p[h + 20 >>> 2 >>> 0])
                             }
                         }
                     }
 
-                    function _(b, D) {
-                        if (b) {
-                            for (var A = [], O = 0; O < b; ++O) A.push(d(D + O * 24));
+                    function _(h, I) {
+                        if (h) {
+                            for (var A = [], M = 0; M < h; ++M) A.push(u(I + M * 24));
                             return A
                         }
                     }
 
-                    function h(b) {
-                        if (b) {
-                            var D = {
-                                module: f.getJsObject(p[b + 4 >>> 2 >>> 0]),
-                                constants: f.makePipelineConstants(p[b + 16 >>> 2 >>> 0], p[b + 20 >>> 2 >>> 0]),
-                                buffers: _(p[b + 24 >>> 2 >>> 0], p[b + 28 >>> 2 >>> 0]),
-                                entryPoint: f.makeStringFromOptionalStringView(b + 8)
+                    function b(h) {
+                        if (h) {
+                            var I = {
+                                module: d.getJsObject(p[h + 4 >>> 2 >>> 0]),
+                                constants: d.makePipelineConstants(p[h + 16 >>> 2 >>> 0], p[h + 20 >>> 2 >>> 0]),
+                                buffers: _(p[h + 24 >>> 2 >>> 0], p[h + 28 >>> 2 >>> 0]),
+                                entryPoint: d.makeStringFromOptionalStringView(h + 8)
                             };
-                            return D
+                            return I
                         }
                     }
 
-                    function w(b) {
-                        if (b) return {
-                            count: p[b + 4 >>> 2 >>> 0],
-                            mask: p[b + 8 >>> 2 >>> 0],
-                            alphaToCoverageEnabled: !!p[b + 12 >>> 2 >>> 0]
+                    function x(h) {
+                        if (h) return {
+                            count: p[h + 4 >>> 2 >>> 0],
+                            mask: p[h + 8 >>> 2 >>> 0],
+                            alphaToCoverageEnabled: !!p[h + 12 >>> 2 >>> 0]
                         }
                     }
 
-                    function S(b) {
-                        if (b) {
-                            var D = {
-                                module: f.getJsObject(p[b + 4 >>> 2 >>> 0]),
-                                constants: f.makePipelineConstants(p[b + 16 >>> 2 >>> 0], p[b + 20 >>> 2 >>> 0]),
-                                targets: i(p[b + 24 >>> 2 >>> 0], p[b + 28 >>> 2 >>> 0]),
-                                entryPoint: f.makeStringFromOptionalStringView(b + 8)
+                    function S(h) {
+                        if (h) {
+                            var I = {
+                                module: d.getJsObject(p[h + 4 >>> 2 >>> 0]),
+                                constants: d.makePipelineConstants(p[h + 16 >>> 2 >>> 0], p[h + 20 >>> 2 >>> 0]),
+                                targets: i(p[h + 24 >>> 2 >>> 0], p[h + 28 >>> 2 >>> 0]),
+                                entryPoint: d.makeStringFromOptionalStringView(h + 8)
                             };
-                            return D
+                            return I
                         }
                     }
                     var E = {
-                        label: f.makeStringFromOptionalStringView(e + 4),
-                        layout: f.makePipelineLayout(p[e + 12 >>> 2 >>> 0]),
-                        vertex: h(e + 16),
+                        label: d.makeStringFromOptionalStringView(e + 4),
+                        layout: d.makePipelineLayout(p[e + 12 >>> 2 >>> 0]),
+                        vertex: b(e + 16),
                         primitive: r(e + 48),
                         depthStencil: s(p[e + 72 >>> 2 >>> 0]),
-                        multisample: w(e + 76),
+                        multisample: x(e + 76),
                         fragment: S(p[e + 92 >>> 2 >>> 0])
                     };
                     return E
@@ -2592,14 +2770,14 @@ var createWebClient = (() => {
                 fillLimitStruct: (e, r) => {
                     var t = p[r >>> 2 >>> 0];
 
-                    function n(s, c, u, d = 0) {
-                        var _ = e[s] ?? d;
-                        p[c + u >>> 2 >>> 0] = _
+                    function n(s, c, l, u = 0) {
+                        var _ = e[s] ?? u;
+                        p[c + l >>> 2 >>> 0] = _
                     }
 
-                    function a(s, c, u, d = 0) {
-                        var _ = e[s] ?? d;
-                        Se(c + u, _)
+                    function a(s, c, l, u = 0) {
+                        var _ = e[s] ?? u;
+                        Ae(c + l, _)
                     }
                     if (n("maxTextureDimension1D", r, 4), n("maxTextureDimension2D", r, 8), n("maxTextureDimension3D", r, 12), n("maxTextureArrayLayers", r, 16), n("maxBindGroups", r, 20), n("maxBindGroupsPlusVertexBuffers", r, 24), n("maxBindingsPerBindGroup", r, 28), n("maxDynamicUniformBuffersPerPipelineLayout", r, 32), n("maxDynamicStorageBuffersPerPipelineLayout", r, 36), n("maxSampledTexturesPerShaderStage", r, 40), n("maxSamplersPerShaderStage", r, 44), n("maxStorageBuffersPerShaderStage", r, 48), n("maxStorageTexturesPerShaderStage", r, 52), n("maxUniformBuffersPerShaderStage", r, 56), n("minUniformBufferOffsetAlignment", r, 80), n("minStorageBufferOffsetAlignment", r, 84), a("maxUniformBufferBindingSize", r, 64), a("maxStorageBufferBindingSize", r, 72), n("maxVertexBuffers", r, 88), a("maxBufferSize", r, 96), n("maxVertexAttributes", r, 104), n("maxVertexBufferArrayStride", r, 108), n("maxInterStageShaderVariables", r, 112), n("maxColorAttachments", r, 116), n("maxColorAttachmentBytesPerSample", r, 120), n("maxComputeWorkgroupStorageSize", r, 124), n("maxComputeInvocationsPerWorkgroup", r, 128), n("maxComputeWorkgroupSizeX", r, 132), n("maxComputeWorkgroupSizeY", r, 136), n("maxComputeWorkgroupSizeZ", r, 140), n("maxComputeWorkgroupsPerDimension", r, 144), n("maxImmediateSize", r, 148), t !== 0) {
                         var i = m[t + 4 >>> 2 >>> 0],
@@ -2610,30 +2788,30 @@ var createWebClient = (() => {
                 fillAdapterInfoStruct: (e, r) => {
                     p[r + 52 >>> 2 >>> 0] = e.subgroupMinSize, p[r + 56 >>> 2 >>> 0] = e.subgroupMaxSize;
                     var t = e.vendor + e.architecture + e.device + e.description,
-                        n = be(t),
-                        a = re(e.vendor);
-                    f.setStringView(r + 4, n, a), n += a;
-                    var i = re(e.architecture);
-                    f.setStringView(r + 12, n, i), n += i;
-                    var o = re(e.device);
-                    f.setStringView(r + 20, n, o), n += o;
-                    var s = re(e.description);
-                    f.setStringView(r + 28, n, s), n += s, m[r + 36 >>> 2 >>> 0] = 2;
+                        n = we(t),
+                        a = Z(e.vendor);
+                    d.setStringView(r + 4, n, a), n += a;
+                    var i = Z(e.architecture);
+                    d.setStringView(r + 12, n, i), n += i;
+                    var o = Z(e.device);
+                    d.setStringView(r + 20, n, o), n += o;
+                    var s = Z(e.description);
+                    d.setStringView(r + 28, n, s), n += s, m[r + 36 >>> 2 >>> 0] = 2;
                     var c = e.isFallbackAdapter ? 3 : 4;
-                    m[r + 40 >>> 2 >>> 0] = c, p[r + 44 >>> 2 >>> 0] = 0, p[r + 48 >>> 2 >>> 0] = 0, f.iterateExtensions(r, {
-                        327739: u => {
-                            let d = 0,
+                    m[r + 40 >>> 2 >>> 0] = c, p[r + 44 >>> 2 >>> 0] = 0, p[r + 48 >>> 2 >>> 0] = 0, d.iterateExtensions(r, {
+                        327739: l => {
+                            let u = 0,
                                 _ = 0;
                             if (e.subgroupMatrixConfigs) {
-                                d = e.subgroupMatrixConfigs.length, _ = J(d * 28);
-                                for (const [h, w] of e.subgroupMatrixConfigs.entries()) {
-                                    const S = _ + h * 28,
-                                        E = f.SubgroupMatrixComponentType.indexOf(w.componentType),
-                                        b = f.SubgroupMatrixComponentType.indexOf(w.resultComponentType);
-                                    m[S >>> 2 >>> 0] = E, m[S + 4 >>> 2 >>> 0] = b, p[S + 8 >>> 2 >>> 0] = w.M, p[S + 12 >>> 2 >>> 0] = w.N, p[S + 16 >>> 2 >>> 0] = w.K
+                                u = e.subgroupMatrixConfigs.length, _ = H(u * 28);
+                                for (const [b, x] of e.subgroupMatrixConfigs.entries()) {
+                                    const S = _ + b * 28,
+                                        E = d.SubgroupMatrixComponentType.indexOf(x.componentType),
+                                        h = d.SubgroupMatrixComponentType.indexOf(x.resultComponentType);
+                                    m[S >>> 2 >>> 0] = E, m[S + 4 >>> 2 >>> 0] = h, p[S + 8 >>> 2 >>> 0] = x.M, p[S + 12 >>> 2 >>> 0] = x.N, p[S + 16 >>> 2 >>> 0] = x.K
                                 }
                             }
-                            p[u + 12 >>> 2 >>> 0] = _, p[u + 8 >>> 2 >>> 0] = d
+                            p[l + 12 >>> 2 >>> 0] = _, p[l + 8 >>> 2 >>> 0] = u
                         }
                     })
                 },
@@ -2708,117 +2886,117 @@ var createWebClient = (() => {
                 WGSLLanguageFeatureName: [, "readonly_and_readwrite_storage_textures", "packed_4x8_integer_dot_product", "unrestricted_pointer_parameters", "pointer_composite_access", "uniform_buffer_standard_layout", "subgroup_id", "texture_and_sampler_let", "subgroup_uniformity", "texture_formats_tier1", "linear_indexing", "immediate_address_space", "buffer_view", "swizzle_assignment", "fragment_depth"]
             };
 
-        function al() {
-            return f.preinitializedDeviceId === void 0 && (f.preinitializedDeviceId = f.importJsDevice(l.preinitializedWebGPUDevice), Nr(f.preinitializedDeviceId)), Nr(f.preinitializedDeviceId), f.preinitializedDeviceId
+        function Vl() {
+            return d.preinitializedDeviceId === void 0 && (d.preinitializedDeviceId = d.importJsDevice(f.preinitializedWebGPUDevice), qr(d.preinitializedDeviceId)), qr(d.preinitializedDeviceId), d.preinitializedDeviceId
         }
-        var fr = new Dn,
-            ie = {
+        var pr = new Un,
+            le = {
                 socketEvent: null,
                 getSocket(e) {
-                    return fr.has(e) ? fr.get(e) : 0
+                    return pr.has(e) ? pr.get(e) : 0
                 },
                 getSocketEvent(e) {
-                    return this.socketEvent || (this.socketEvent = J(520)), p[this.socketEvent >>> 2 >>> 0] = e, this.socketEvent
+                    return this.socketEvent || (this.socketEvent = H(520)), p[this.socketEvent >>> 2 >>> 0] = e, this.socketEvent
                 }
             };
 
-        function Wn(e, r, t) {
-            if (F) return R(36, 0, 1, e, r, t);
+        function Hn(e, r, t) {
+            if (F) return W(36, 0, 1, e, r, t);
             t >>>= 0;
-            var n = ie.getSocket(e);
+            var n = le.getSocket(e);
             if (!n) return -3;
             var a = t ? C(t) : void 0;
             return t ? n.close(r || void 0, C(t)) : r ? n.close(r) : n.close(), 0
         }
 
-        function Ln(e) {
-            if (F) return R(37, 0, 1, e);
-            var r = ie.getSocket(e);
-            return r ? (r.onopen = r.onerror = r.onclose = r.onmessage = null, fr.free(e), 0) : -3
+        function zn(e) {
+            if (F) return W(37, 0, 1, e);
+            var r = le.getSocket(e);
+            return r ? (r.onopen = r.onerror = r.onclose = r.onmessage = null, pr.free(e), 0) : -3
         }
 
-        function jn(e) {
-            if (F) return R(38, 0, 1, e);
+        function $n(e) {
+            if (F) return W(38, 0, 1, e);
             if (e >>>= 0, !globalThis.WebSocket) return -1;
             if (!e) return -5;
             var r = C(p[e >>> 2 >>> 0]),
                 t = p[e + 4 >>> 2 >>> 0],
                 n = t ? new WebSocket(r, C(t).split(",")) : new WebSocket(r);
             n.binaryType = "arraybuffer";
-            var a = fr.allocate(n);
+            var a = pr.allocate(n);
             return a
         }
 
-        function Pn(e, r, t) {
-            if (F) return R(39, 0, 1, e, r, t);
+        function qn(e, r, t) {
+            if (F) return W(39, 0, 1, e, r, t);
             r >>>= 0;
-            var n = ie.getSocket(e);
-            return n ? (n.send(W.slice(r, r + t)), 0) : -3
+            var n = le.getSocket(e);
+            return n ? (n.send(R.slice(r, r + t)), 0) : -3
         }
 
-        function Gn(e, r) {
-            if (F) return R(40, 0, 1, e, r);
+        function Xn(e, r) {
+            if (F) return W(40, 0, 1, e, r);
             r >>>= 0;
-            var t = ie.getSocket(e);
+            var t = le.getSocket(e);
             if (!t) return -3;
             var n = C(r);
             return t.send(n), 0
         }
 
-        function Un(e, r, t, n) {
-            if (F) return R(41, 0, 1, e, r, t, n);
+        function Kn(e, r, t, n) {
+            if (F) return W(41, 0, 1, e, r, t, n);
             r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = ie.getSocket(e);
+            var a = le.getSocket(e);
             return a ? (a.onclose = i => {
-                var o = ie.getSocketEvent(e);
-                L[o + 4 >>> 0] = i.wasClean, ne[o + 6 >>> 1 >>> 0] = i.code, U(i.reason, o + 8, 512), $(t)(0, o, r)
+                var o = le.getSocketEvent(e);
+                L[o + 4 >>> 0] = i.wasClean, ae[o + 6 >>> 1 >>> 0] = i.code, G(i.reason, o + 8, 512), q(t)(0, o, r)
             }, 0) : -3
         }
 
-        function Vn(e, r, t, n) {
-            if (F) return R(42, 0, 1, e, r, t, n);
+        function Yn(e, r, t, n) {
+            if (F) return W(42, 0, 1, e, r, t, n);
             r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = ie.getSocket(e);
+            var a = le.getSocket(e);
             return a ? (a.onerror = i => {
-                var o = ie.getSocketEvent(e);
-                $(t)(0, o, r)
+                var o = le.getSocketEvent(e);
+                q(t)(0, o, r)
             }, 0) : -3
         }
 
-        function Nn(e, r, t, n) {
-            if (F) return R(43, 0, 1, e, r, t, n);
+        function Qn(e, r, t, n) {
+            if (F) return W(43, 0, 1, e, r, t, n);
             r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = ie.getSocket(e);
+            var a = le.getSocket(e);
             return a ? (a.onmessage = i => {
                 var o = typeof i.data == "string";
-                if (o) var s = be(i.data),
-                    c = re(i.data) + 1;
+                if (o) var s = we(i.data),
+                    c = Z(i.data) + 1;
                 else {
                     var c = i.data.byteLength,
-                        s = J(c);
+                        s = H(c);
                     L.set(new Uint8Array(i.data), s >>> 0)
                 }
-                var u = ie.getSocketEvent(e);
-                p[u + 4 >>> 2 >>> 0] = s, m[u + 8 >>> 2 >>> 0] = c, L[u + 12 >>> 0] = o, $(t)(0, u, r), q(s)
+                var l = le.getSocketEvent(e);
+                p[l + 4 >>> 2 >>> 0] = s, m[l + 8 >>> 2 >>> 0] = c, L[l + 12 >>> 0] = o, q(t)(0, l, r), z(s)
             }, 0) : -3
         }
 
-        function Jn(e, r, t, n) {
-            if (F) return R(44, 0, 1, e, r, t, n);
+        function Zn(e, r, t, n) {
+            if (F) return W(44, 0, 1, e, r, t, n);
             r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = ie.getSocket(e);
+            var a = le.getSocket(e);
             return a ? (a.onopen = i => {
-                var o = ie.getSocketEvent(e);
-                $(t)(0, o, r)
+                var o = le.getSocketEvent(e);
+                q(t)(0, o, r)
             }, 0) : -3
         }
-        var He = e => {
-            He.shown || (He.shown = {}), He.shown[e] || (He.shown[e] = 1, K(e))
+        var qe = e => {
+            qe.shown || (qe.shown = {}), qe.shown[e] || (qe.shown[e] = 1, K(e))
         };
 
-        function il(e, r, t) {
+        function Nl(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0;
-            var n = f.getJsObject(e);
+            var n = d.getJsObject(e);
             t == 4294967295 && (t = void 0);
             var a;
             try {
@@ -2826,124 +3004,124 @@ var createWebClient = (() => {
             } catch {
                 return 0
             }
-            var i = Oo(16, a.byteLength);
-            return W.set(new Uint8Array(a), i >>> 0), f.Internals.bufferOnUnmaps[e].push(() => q(i)), i
+            var i = es(16, a.byteLength);
+            return R.set(new Uint8Array(a), i >>> 0), d.Internals.bufferOnUnmaps[e].push(() => z(i)), i
         }
-        var ol = function(e, r, t, n, a) {
+        var Jl = function(e, r, t, n, a) {
             e >>>= 0, r = Q(r), t = Q(t), n >>>= 0, a >>>= 0;
-            var i = f.getJsObject(e);
-            f.Internals.bufferOnUnmaps[e] = [], a == 4294967295 && (a = void 0), ve(), f.Internals.futureInsert(r, i.mapAsync(t, n, a).then(() => {
-                _e(), ge(() => {
-                    it(r, 1, 0)
+            var i = d.getJsObject(e);
+            d.Internals.bufferOnUnmaps[e] = [], a == 4294967295 && (a = void 0), ye(), d.Internals.futureInsert(r, i.mapAsync(t, n, a).then(() => {
+                ge(), he(() => {
+                    ut(r, 1, 0)
                 })
             }, o => {
-                _e(), ge(() => {
-                    var s = Ye(),
-                        c = ur(o.message),
-                        u = o.name === "AbortError" ? 4 : o.name === "OperationError" ? 3 : 0;
-                    it(r, u, c), delete f.Internals.bufferOnUnmaps[e]
+                ge(), he(() => {
+                    var s = rr(),
+                        c = mr(o.message),
+                        l = o.name === "AbortError" ? 4 : o.name === "OperationError" ? 3 : 0;
+                    ut(r, l, c), delete d.Internals.bufferOnUnmaps[e]
                 })
             }))
         };
 
-        function sl(e) {
+        function Hl(e) {
             e >>>= 0;
-            var r = f.getJsObject(e),
-                t = f.Internals.bufferOnUnmaps[e];
+            var r = d.getJsObject(e),
+                t = d.Internals.bufferOnUnmaps[e];
             if (t) {
                 for (var n = 0; n < t.length; ++n) t[n]();
-                delete f.Internals.bufferOnUnmaps[e], r.unmap()
+                delete d.Internals.bufferOnUnmaps[e], r.unmap()
             }
         }
 
-        function cl(e) {
-            e >>>= 0, delete f.Internals.jsObjects[e]
+        function zl(e) {
+            e >>>= 0, delete d.Internals.jsObjects[e]
         }
 
-        function ll(e, r, t) {
+        function $l(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0;
             var n = !!p[r + 32 >>> 2 >>> 0],
                 a = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
+                    label: d.makeStringFromOptionalStringView(r + 4),
                     usage: p[r + 16 >>> 2 >>> 0],
-                    size: ke(r + 24),
+                    size: Be(r + 24),
                     mappedAtCreation: n
                 },
-                i = f.getJsObject(e),
+                i = d.getJsObject(e),
                 o;
             try {
                 o = i.createBuffer(a)
             } catch {
                 return !1
             }
-            return f.Internals.jsObjectInsert(t, o), n && (f.Internals.bufferOnUnmaps[t] = []), !0
+            return d.Internals.jsObjectInsert(t, o), n && (d.Internals.bufferOnUnmaps[t] = []), !0
         }
 
-        function ul(e, r, t) {
+        function ql(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0;
             var n = p[r >>> 2 >>> 0],
                 a = m[n + 4 >>> 2 >>> 0],
                 i = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
+                    label: d.makeStringFromOptionalStringView(r + 4),
                     code: ""
                 };
             switch (a) {
                 case 2: {
-                    i.code = f.makeStringFromStringView(n + 8);
+                    i.code = d.makeStringFromStringView(n + 8);
                     break
                 }
             }
-            var o = f.getJsObject(e);
-            f.Internals.jsObjectInsert(t, o.createShaderModule(i))
+            var o = d.getJsObject(e);
+            d.Internals.jsObjectInsert(t, o.createShaderModule(i))
         }
-        var fl = e => {
-                const r = f.getJsObject(e);
+        var Xl = e => {
+                const r = d.getJsObject(e);
                 r.onuncapturederror = null, r.destroy()
             },
-            dl = {
+            Kl = {
                 rgba8unorm: 22,
                 bgra8unorm: 27
             },
-            _l = () => {
+            Yl = () => {
                 var e = navigator.gpu.getPreferredCanvasFormat();
-                return dl[e]
+                return Kl[e]
             },
-            ml = {
+            Ql = {
                 error: 1,
                 warning: 2,
                 info: 3
             },
-            pl = function(e, r, t) {
+            Zl = function(e, r, t) {
                 e >>>= 0, r = Q(r), t >>>= 0;
-                var n = f.getJsObject(e);
-                ve(), f.Internals.futureInsert(r, n.getCompilationInfo().then(a => {
-                    _e(), ge(() => {
+                var n = d.getJsObject(e);
+                ye(), d.Internals.futureInsert(r, n.getCompilationInfo().then(a => {
+                    ge(), he(() => {
                         const i = a.messages.length;
                         if (p[t + 4 >>> 2 >>> 0] = i, i) {
                             for (var o = 1, s = [], c = 0; c < i; ++c) {
-                                var u = re(a.messages[c].message);
-                                o += u, s.push(u)
+                                var l = Z(a.messages[c].message);
+                                o += l, s.push(l)
                             }
-                            var d = J(o),
-                                _ = J(48 * i);
+                            var u = H(o),
+                                _ = H(48 * i);
                             p[t + 8 >>> 2 >>> 0] = _;
-                            for (var h = J(32 * i), c = 0; c < i; ++c) {
-                                var w = a.messages[c],
+                            for (var b = H(32 * i), c = 0; c < i; ++c) {
+                                var x = a.messages[c],
                                     S = _ + 48 * c,
-                                    E = h + 32 * c;
-                                f.setStringView(S + 4, d, s[c]), p[S >>> 2 >>> 0] = E, m[S + 12 >>> 2 >>> 0] = ml[w.type], Z[S + 16 >>> 3 >>> 0] = BigInt(w.lineNum), Z[S + 24 >>> 3 >>> 0] = BigInt(w.linePos), Z[S + 32 >>> 3 >>> 0] = BigInt(w.offset), Z[S + 40 >>> 3 >>> 0] = BigInt(w.length), p[E >>> 2 >>> 0] = 0, m[E + 4 >>> 2 >>> 0] = 327743, Z[E + 8 >>> 3 >>> 0] = BigInt(w.linePos), Z[E + 16 >>> 3 >>> 0] = BigInt(w.offset), Z[E + 24 >>> 3 >>> 0] = BigInt(w.length), U(w.message, d, s[c] + 1), d += s[c]
+                                    E = b + 32 * c;
+                                d.setStringView(S + 4, u, s[c]), p[S >>> 2 >>> 0] = E, m[S + 12 >>> 2 >>> 0] = Ql[x.type], ee[S + 16 >>> 3 >>> 0] = BigInt(x.lineNum), ee[S + 24 >>> 3 >>> 0] = BigInt(x.linePos), ee[S + 32 >>> 3 >>> 0] = BigInt(x.offset), ee[S + 40 >>> 3 >>> 0] = BigInt(x.length), p[E >>> 2 >>> 0] = 0, m[E + 4 >>> 2 >>> 0] = 327743, ee[E + 8 >>> 3 >>> 0] = BigInt(x.linePos), ee[E + 16 >>> 3 >>> 0] = BigInt(x.offset), ee[E + 24 >>> 3 >>> 0] = BigInt(x.length), G(x.message, u, s[c] + 1), u += s[c]
                             }
                         }
-                        So(r, 1, t)
+                        Ho(r, 1, t)
                     })
                 }, () => {
-                    Ie("Unexpected failure in GPUShaderModule.getCompilationInfo().")
+                    Oe("Unexpected failure in GPUShaderModule.getCompilationInfo().")
                 }))
             },
-            Wr = {},
-            gl = () => Ge,
-            ze = () => {
-                if (!ze.strings) {
+            Vr = {},
+            eu = () => Ne,
+            Xe = () => {
+                if (!Xe.strings) {
                     var e = (globalThis.navigator?.language ?? "C").replace("-", "_") + ".UTF-8",
                         r = {
                             USER: "web_user",
@@ -2952,187 +3130,187 @@ var createWebClient = (() => {
                             PWD: "/",
                             HOME: "/home/web_user",
                             LANG: e,
-                            _: gl()
+                            _: eu()
                         };
-                    for (var t in Wr) Wr[t] === void 0 ? delete r[t] : r[t] = Wr[t];
+                    for (var t in Vr) Vr[t] === void 0 ? delete r[t] : r[t] = Vr[t];
                     var n = [];
                     for (var t in r) n.push(`${t}=${r[t]}`);
-                    ze.strings = n
+                    Xe.strings = n
                 }
-                return ze.strings
+                return Xe.strings
             };
 
-        function Hn(e, r) {
-            if (F) return R(45, 0, 1, e, r);
+        function ea(e, r) {
+            if (F) return W(45, 0, 1, e, r);
             e >>>= 0, r >>>= 0;
             var t = 0,
                 n = 0;
-            for (var a of ze()) {
+            for (var a of Xe()) {
                 var i = r + t;
-                p[e + n >>> 2 >>> 0] = i, t += U(a, i, 1 / 0) + 1, n += 4
+                p[e + n >>> 2 >>> 0] = i, t += G(a, i, 1 / 0) + 1, n += 4
             }
             return 0
         }
 
-        function zn(e, r) {
-            if (F) return R(46, 0, 1, e, r);
+        function ra(e, r) {
+            if (F) return W(46, 0, 1, e, r);
             e >>>= 0, r >>>= 0;
-            var t = ze();
+            var t = Xe();
             p[e >>> 2 >>> 0] = t.length;
             var n = 0;
-            for (var a of t) n += re(a) + 1;
+            for (var a of t) n += Z(a) + 1;
             return p[r >>> 2 >>> 0] = n, 0
         }
 
-        function $n(e, r, t, n, a) {
-            return F ? R(47, 0, 1, e, r, t, n, a) : (r >>>= 0, t >>>= 0, n = Q(n), a >>>= 0, 52)
+        function ta(e, r, t, n, a) {
+            return F ? W(47, 0, 1, e, r, t, n, a) : (r >>>= 0, t >>>= 0, n = Q(n), a >>>= 0, 52)
         }
-        var vl = e => v.activeTexture(e),
-            bl = vl,
-            hl = (e, r) => {
+        var ru = e => v.activeTexture(e),
+            tu = ru,
+            nu = (e, r) => {
                 v.attachShader(g.programs[e], g.shaders[r])
             },
-            yl = hl;
+            au = nu;
 
-        function xl(e, r, t) {
+        function iu(e, r, t) {
             t >>>= 0, v.bindAttribLocation(g.programs[e], r, C(t))
         }
-        var wl = xl,
-            Cl = (e, r) => {
+        var ou = iu,
+            su = (e, r) => {
                 if (r && !g.buffers[r]) {
                     var t = v.createBuffer();
                     t.name = r, g.buffers[r] = t
                 }
                 e == 34962 ? v.currentArrayBufferBinding = r : e == 34963 && (v.currentElementArrayBufferBinding = r), e == 35051 ? v.currentPixelPackBufferBinding = r : e == 35052 && (v.currentPixelUnpackBufferBinding = r), v.bindBuffer(e, g.buffers[r])
             },
-            Sl = Cl,
-            kl = (e, r, t) => {
+            cu = su,
+            lu = (e, r, t) => {
                 v.bindBufferBase(e, r, g.buffers[t])
             },
-            Tl = kl;
+            uu = lu;
 
-        function Al(e, r, t, n, a) {
+        function fu(e, r, t, n, a) {
             n >>>= 0, a >>>= 0, v.bindBufferRange(e, r, g.buffers[t], n, a)
         }
-        var Bl = Al,
-            El = (e, r) => {
+        var du = fu,
+            _u = (e, r) => {
                 v.bindFramebuffer(e, g.framebuffers[r])
             },
-            Fl = El,
-            Il = (e, r) => {
+            mu = _u,
+            pu = (e, r) => {
                 v.bindRenderbuffer(e, g.renderbuffers[r])
             },
-            Dl = Il,
-            Ol = (e, r) => {
+            gu = pu,
+            vu = (e, r) => {
                 v.bindTexture(e, g.textures[r])
             },
-            Ml = Ol,
-            Rl = e => {
+            bu = vu,
+            hu = e => {
                 v.bindVertexArray(g.vaos[e]);
                 var r = v.getParameter(34965);
                 v.currentElementArrayBufferBinding = r ? r.name | 0 : 0
             },
-            Wl = Rl,
-            Ll = (e, r) => v.blendFunc(e, r),
-            jl = Ll,
-            Pl = (e, r, t, n) => v.blendFuncSeparate(e, r, t, n),
-            Gl = Pl,
-            Ul = (e, r, t, n, a, i, o, s, c, u) => v.blitFramebuffer(e, r, t, n, a, i, o, s, c, u),
-            Vl = Ul;
+            yu = hu,
+            wu = (e, r) => v.blendFunc(e, r),
+            xu = wu,
+            Cu = (e, r, t, n) => v.blendFuncSeparate(e, r, t, n),
+            Su = Cu,
+            ku = (e, r, t, n, a, i, o, s, c, l) => v.blitFramebuffer(e, r, t, n, a, i, o, s, c, l),
+            Tu = ku;
 
-        function Nl(e, r, t, n) {
-            r >>>= 0, t >>>= 0, v.bufferData(e, t ? W.subarray(t >>> 0, t + r >>> 0) : r, n)
+        function Au(e, r, t, n) {
+            r >>>= 0, t >>>= 0, v.bufferData(e, t ? R.subarray(t >>> 0, t + r >>> 0) : r, n)
         }
-        var Jl = Nl;
+        var Bu = Au;
 
-        function Hl(e, r, t, n) {
-            return r >>>= 0, t >>>= 0, n >>>= 0, lr(e, r, t, n)
+        function Eu(e, r, t, n) {
+            return r >>>= 0, t >>>= 0, n >>>= 0, _r(e, r, t, n)
         }
-        var zl = Hl,
-            $l = e => v.checkFramebufferStatus(e),
-            ql = $l,
-            Xl = e => v.clear(e),
-            Kl = Xl,
-            Yl = (e, r, t, n) => v.clearBufferfi(e, r, t, n),
-            Ql = Yl;
+        var Fu = Eu,
+            Iu = e => v.checkFramebufferStatus(e),
+            Du = Iu,
+            Mu = e => v.clear(e),
+            Ou = Mu,
+            Ru = (e, r, t, n) => v.clearBufferfi(e, r, t, n),
+            Wu = Ru;
 
-        function Zl(e, r, t) {
-            t >>>= 0, v.clearBufferfv(e, r, ee, t >>> 2)
+        function Lu(e, r, t) {
+            t >>>= 0, v.clearBufferfv(e, r, te, t >>> 2)
         }
-        var eu = Zl;
+        var ju = Lu;
 
-        function ru(e, r, t) {
+        function Pu(e, r, t) {
             t >>>= 0, v.clearBufferiv(e, r, m, t >>> 2)
         }
-        var tu = ru,
-            nu = (e, r, t, n) => v.clearColor(e, r, t, n),
-            au = nu,
-            iu = e => v.clearDepth(e),
-            ou = iu,
-            su = e => v.clearStencil(e),
-            cu = su;
+        var Gu = Pu,
+            Uu = (e, r, t, n) => v.clearColor(e, r, t, n),
+            Vu = Uu,
+            Nu = e => v.clearDepth(e),
+            Ju = Nu,
+            Hu = e => v.clearStencil(e),
+            zu = Hu;
 
-        function lu(e, r, t) {
+        function $u(e, r, t) {
             return e >>>= 0, t = Number(t), v.clientWaitSync(g.syncs[e], r, t)
         }
-        var uu = lu,
-            fu = (e, r) => {
+        var qu = $u,
+            Xu = (e, r) => {
                 v.extClipControl.clipControlEXT(e, r)
             },
-            du = fu,
-            _u = (e, r, t, n) => {
+            Ku = Xu,
+            Yu = (e, r, t, n) => {
                 v.colorMask(!!e, !!r, !!t, !!n)
             },
-            mu = _u,
-            pu = e => {
+            Qu = Yu,
+            Zu = e => {
                 v.compileShader(g.shaders[e])
             },
-            gu = pu;
+            ef = Zu;
 
-        function vu(e, r, t, n, a, i, o, s) {
+        function rf(e, r, t, n, a, i, o, s) {
             if (s >>>= 0, v.currentPixelUnpackBufferBinding || !o) {
                 v.compressedTexImage2D(e, r, t, n, a, i, o, s);
                 return
             }
-            v.compressedTexImage2D(e, r, t, n, a, i, W.subarray(s >>> 0, s + o >>> 0))
+            v.compressedTexImage2D(e, r, t, n, a, i, R.subarray(s >>> 0, s + o >>> 0))
         }
-        var bu = vu;
+        var tf = rf;
 
-        function hu(e, r, t, n, a, i, o, s, c) {
-            c >>>= 0, v.currentPixelUnpackBufferBinding ? v.compressedTexImage3D(e, r, t, n, a, i, o, s, c) : v.compressedTexImage3D(e, r, t, n, a, i, o, W, c, s)
+        function nf(e, r, t, n, a, i, o, s, c) {
+            c >>>= 0, v.currentPixelUnpackBufferBinding ? v.compressedTexImage3D(e, r, t, n, a, i, o, s, c) : v.compressedTexImage3D(e, r, t, n, a, i, o, R, c, s)
         }
-        var yu = hu;
+        var af = nf;
 
-        function xu(e, r, t, n, a, i, o, s, c) {
+        function of(e, r, t, n, a, i, o, s, c) {
             if (c >>>= 0, v.currentPixelUnpackBufferBinding || !s) {
                 v.compressedTexSubImage2D(e, r, t, n, a, i, o, s, c);
                 return
             }
-            v.compressedTexSubImage2D(e, r, t, n, a, i, o, W.subarray(c >>> 0, c + s >>> 0))
+            v.compressedTexSubImage2D(e, r, t, n, a, i, o, R.subarray(c >>> 0, c + s >>> 0))
         }
-        var wu = xu;
+        var sf = of;
 
-        function Cu(e, r, t, n, a, i, o, s, c, u, d) {
-            d >>>= 0, v.currentPixelUnpackBufferBinding ? v.compressedTexSubImage3D(e, r, t, n, a, i, o, s, c, u, d) : v.compressedTexSubImage3D(e, r, t, n, a, i, o, s, c, W, d, u)
+        function cf(e, r, t, n, a, i, o, s, c, l, u) {
+            u >>>= 0, v.currentPixelUnpackBufferBinding ? v.compressedTexSubImage3D(e, r, t, n, a, i, o, s, c, l, u) : v.compressedTexSubImage3D(e, r, t, n, a, i, o, s, c, R, u, l)
         }
-        var Su = Cu,
-            ku = (e, r, t, n, a, i, o, s) => v.copyTexSubImage2D(e, r, t, n, a, i, o, s),
-            Tu = ku,
-            Au = () => {
+        var lf = cf,
+            uf = (e, r, t, n, a, i, o, s) => v.copyTexSubImage2D(e, r, t, n, a, i, o, s),
+            ff = uf,
+            df = () => {
                 var e = g.getNewId(g.programs),
                     r = v.createProgram();
                 return r.name = e, r.maxUniformLength = r.maxAttributeLength = r.maxUniformBlockNameLength = 0, r.uniformIdCounter = 1, g.programs[e] = r, e
             },
-            Bu = Au,
-            Eu = e => {
+            _f = df,
+            mf = e => {
                 var r = g.getNewId(g.shaders);
                 return g.shaders[r] = v.createShader(e), r
             },
-            Fu = Eu,
-            Iu = e => v.cullFace(e),
-            Du = Iu;
+            pf = mf,
+            gf = e => v.cullFace(e),
+            vf = gf;
 
-        function Ou(e, r) {
+        function bf(e, r) {
             r >>>= 0;
             for (var t = 0; t < e; t++) {
                 var n = m[r + t * 4 >>> 2 >>> 0],
@@ -3140,9 +3318,9 @@ var createWebClient = (() => {
                 a && (v.deleteBuffer(a), a.name = 0, g.buffers[n] = null, n == v.currentArrayBufferBinding && (v.currentArrayBufferBinding = 0), n == v.currentElementArrayBufferBinding && (v.currentElementArrayBufferBinding = 0), n == v.currentPixelPackBufferBinding && (v.currentPixelPackBufferBinding = 0), n == v.currentPixelUnpackBufferBinding && (v.currentPixelUnpackBufferBinding = 0))
             }
         }
-        var Mu = Ou;
+        var hf = bf;
 
-        function Ru(e, r) {
+        function yf(e, r) {
             r >>>= 0;
             for (var t = 0; t < e; ++t) {
                 var n = m[r + t * 4 >>> 2 >>> 0],
@@ -3150,8 +3328,8 @@ var createWebClient = (() => {
                 a && (v.deleteFramebuffer(a), a.name = 0, g.framebuffers[n] = null)
             }
         }
-        var Wu = Ru,
-            Lu = e => {
+        var wf = yf,
+            xf = e => {
                 if (e) {
                     var r = g.programs[e];
                     if (!r) {
@@ -3161,9 +3339,9 @@ var createWebClient = (() => {
                     v.deleteProgram(r), r.name = 0, g.programs[e] = null
                 }
             },
-            ju = Lu;
+            Cf = xf;
 
-        function Pu(e, r) {
+        function Sf(e, r) {
             r >>>= 0;
             for (var t = 0; t < e; t++) {
                 var n = m[r + t * 4 >>> 2 >>> 0],
@@ -3171,8 +3349,8 @@ var createWebClient = (() => {
                 a && (v.deleteRenderbuffer(a), a.name = 0, g.renderbuffers[n] = null)
             }
         }
-        var Gu = Pu,
-            Uu = e => {
+        var kf = Sf,
+            Tf = e => {
                 if (e) {
                     var r = g.shaders[e];
                     if (!r) {
@@ -3182,9 +3360,9 @@ var createWebClient = (() => {
                     v.deleteShader(r), g.shaders[e] = null
                 }
             },
-            Vu = Uu;
+            Af = Tf;
 
-        function Nu(e) {
+        function Bf(e) {
             if (e >>>= 0, !!e) {
                 var r = g.syncs[e];
                 if (!r) {
@@ -3194,9 +3372,9 @@ var createWebClient = (() => {
                 v.deleteSync(r), r.name = 0, g.syncs[e] = null
             }
         }
-        var Ju = Nu;
+        var Ef = Bf;
 
-        function Hu(e, r) {
+        function Ff(e, r) {
             r >>>= 0;
             for (var t = 0; t < e; t++) {
                 var n = m[r + t * 4 >>> 2 >>> 0],
@@ -3204,71 +3382,71 @@ var createWebClient = (() => {
                 a && (v.deleteTexture(a), a.name = 0, g.textures[n] = null)
             }
         }
-        var zu = Hu;
+        var If = Ff;
 
-        function $u(e, r) {
+        function Df(e, r) {
             r >>>= 0;
             for (var t = 0; t < e; t++) {
                 var n = m[r + t * 4 >>> 2 >>> 0];
                 v.deleteVertexArray(g.vaos[n]), g.vaos[n] = null
             }
         }
-        var qu = $u,
-            Xu = e => v.depthFunc(e),
-            Ku = Xu,
-            Yu = e => {
+        var Mf = Df,
+            Of = e => v.depthFunc(e),
+            Rf = Of,
+            Wf = e => {
                 v.depthMask(!!e)
             },
-            Qu = Yu,
-            Zu = e => v.disable(e),
-            ef = Zu,
-            rf = e => {
+            Lf = Wf,
+            jf = e => v.disable(e),
+            Pf = jf,
+            Gf = e => {
                 var r = g.currentContext.clientBuffers[e];
                 r.enabled = !1, v.disableVertexAttribArray(e)
             },
-            tf = rf,
-            nf = (e, r, t) => {
+            Uf = Gf,
+            Vf = (e, r, t) => {
                 g.preDrawHandleClientVertexAttribBindings(r + t), v.drawArrays(e, r, t), g.postDrawHandleClientVertexAttribBindings()
             },
-            af = nf,
-            of = (e, r, t, n) => {
+            Nf = Vf,
+            Jf = (e, r, t, n) => {
                 v.drawArraysInstanced(e, r, t, n)
             },
-            sf = of,
-            Lr = [];
+            Hf = Jf,
+            Nr = [];
 
-        function cf(e, r) {
+        function zf(e, r) {
             r >>>= 0;
-            for (var t = Lr[e], n = 0; n < e; n++) t[n] = m[r + n * 4 >>> 2 >>> 0];
+            for (var t = Nr[e], n = 0; n < e; n++) t[n] = m[r + n * 4 >>> 2 >>> 0];
             v.drawBuffers(t)
         }
-        var lf = cf;
+        var $f = zf;
 
-        function uf(e, r, t, n) {
+        function qf(e, r, t, n) {
             n >>>= 0;
             var a, i = 0;
             if (!v.currentElementArrayBufferBinding) {
                 var o = g.calcBufLength(1, t, 0, r);
-                if (a = g.getTempIndexBuffer(o), v.bindBuffer(34963, a), lr(34963, 0, o, n), r > 0)
+                if (a = g.getTempIndexBuffer(o), v.bindBuffer(34963, a), _r(34963, 0, o, n), r > 0)
                     for (var s = 0; s < g.currentContext.maxVertexAttribs; ++s) {
                         var c = g.currentContext.clientBuffers[s];
                         if (c.clientside && c.enabled) {
-                            let u;
+                            let l;
                             switch (t) {
                                 case 5121:
-                                    u = Uint8Array;
+                                    l = Uint8Array;
                                     break;
                                 case 5123:
-                                    u = Uint16Array;
+                                    l = Uint16Array;
                                     break;
                                 case 5125:
-                                    u = Uint32Array;
+                                    l = Uint32Array;
                                     break;
                                 default:
                                     g.recordError(1282);
                                     return
                             }
-                            i = new u(W.buffer, n, r).reduce((d, _) => Math.max(d, _)) + 1;
+                            i = new l(R.buffer, n, r).reduce((u, _) => Math.max(u, _)) + 1;
                             break
                         }
                     }
@@ -3276,21 +3454,21 @@ var createWebClient = (() => {
             }
             g.preDrawHandleClientVertexAttribBindings(i), v.drawElements(e, r, t, n), g.postDrawHandleClientVertexAttribBindings(r), v.currentElementArrayBufferBinding || v.bindBuffer(34963, null)
         }
-        var ff = uf;
+        var Xf = qf;
 
-        function df(e, r, t, n, a) {
+        function Kf(e, r, t, n, a) {
             n >>>= 0, v.drawElementsInstanced(e, r, t, n, a)
         }
-        var _f = df,
-            mf = e => v.enable(e),
-            pf = mf,
-            gf = e => {
+        var Yf = Kf,
+            Qf = e => v.enable(e),
+            Zf = Qf,
+            ed = e => {
                 var r = g.currentContext.clientBuffers[e];
                 r.enabled = !0, v.enableVertexAttribArray(e)
             },
-            vf = gf;
+            rd = ed;
 
-        function bf(e, r) {
+        function td(e, r) {
             var t = v.fenceSync(e, r);
             if (t) {
                 var n = g.getNewId(g.syncs);
@@ -3298,61 +3476,61 @@ var createWebClient = (() => {
             }
             return 0
         }
-        var hf = bf,
-            yf = (e, r, t, n) => {
+        var nd = td,
+            ad = (e, r, t, n) => {
                 v.framebufferRenderbuffer(e, r, t, g.renderbuffers[n])
             },
-            xf = yf,
-            wf = (e, r, t, n, a) => {
+            id = ad,
+            od = (e, r, t, n, a) => {
                 v.framebufferTexture2D(e, r, t, g.textures[n], a)
             },
-            Cf = wf,
-            Sf = (e, r, t, n, a) => {
+            sd = od,
+            cd = (e, r, t, n, a) => {
                 v.framebufferTextureLayer(e, r, g.textures[t], n, a)
             },
-            kf = Sf;
+            ld = cd;
 
-        function Tf(e, r) {
+        function ud(e, r) {
             r >>>= 0, g.genObject(e, r, "createBuffer", g.buffers)
         }
-        var Af = Tf;
+        var fd = ud;
 
-        function Bf(e, r) {
+        function dd(e, r) {
             r >>>= 0, g.genObject(e, r, "createFramebuffer", g.framebuffers)
         }
-        var Ef = Bf;
+        var _d = dd;
 
-        function Ff(e, r) {
+        function md(e, r) {
             r >>>= 0, g.genObject(e, r, "createRenderbuffer", g.renderbuffers)
         }
-        var If = Ff;
+        var pd = md;
 
-        function Df(e, r) {
+        function gd(e, r) {
             r >>>= 0, g.genObject(e, r, "createTexture", g.textures)
         }
-        var Of = Df;
+        var vd = gd;
 
-        function Mf(e, r) {
+        function bd(e, r) {
             r >>>= 0, g.genObject(e, r, "createVertexArray", g.vaos)
         }
-        var Rf = Mf,
-            Wf = e => v.generateMipmap(e),
-            Lf = Wf,
-            jf = (e, r, t, n, a, i, o, s) => {
+        var hd = bd,
+            yd = e => v.generateMipmap(e),
+            wd = yd,
+            xd = (e, r, t, n, a, i, o, s) => {
                 r = g.programs[r];
                 var c = v[e](r, t);
                 if (c) {
-                    var u = s && U(c.name, s, n);
-                    a && (m[a >>> 2 >>> 0] = u), i && (m[i >>> 2 >>> 0] = c.size), o && (m[o >>> 2 >>> 0] = c.type)
+                    var l = s && G(c.name, s, n);
+                    a && (m[a >>> 2 >>> 0] = l), i && (m[i >>> 2 >>> 0] = c.size), o && (m[o >>> 2 >>> 0] = c.type)
                 }
             };
 
-        function Pf(e, r, t, n, a, i, o) {
-            return n >>>= 0, a >>>= 0, i >>>= 0, o >>>= 0, jf("getActiveUniform", e, r, t, n, a, i, o)
+        function Cd(e, r, t, n, a, i, o) {
+            return n >>>= 0, a >>>= 0, i >>>= 0, o >>>= 0, xd("getActiveUniform", e, r, t, n, a, i, o)
         }
-        var Gf = Pf;
+        var Sd = Cd;
 
-        function Uf(e, r, t, n) {
+        function kd(e, r, t, n) {
             if (n >>>= 0, !n) {
                 g.recordError(1281);
                 return
@@ -3368,17 +3546,17 @@ var createWebClient = (() => {
                     for (var o = 0; o < i.length; o++) m[n + o * 4 >>> 2 >>> 0] = i[o];
                 else m[n >>> 2 >>> 0] = i
         }
-        var Vf = Uf,
-            Nf = () => {
+        var Td = kd,
+            Ad = () => {
                 var e = v.getError() || g.lastError;
                 return g.lastError = 0, e
             },
-            Jf = Nf,
-            qn = () => {
-                var e = Mn(v);
+            Bd = Ad,
+            na = () => {
+                var e = Nn(v);
                 return e = e.concat(e.map(r => "GL_" + r)), e
             },
-            Hf = (e, r, t) => {
+            Ed = (e, r, t) => {
                 if (!r) {
                     g.recordError(1281);
                     return
@@ -3404,7 +3582,7 @@ var createWebClient = (() => {
                             g.recordError(1282);
                             return
                         }
-                        n = qn().length;
+                        n = na().length;
                         break;
                     case 33307:
                     case 33308:
@@ -3461,7 +3639,7 @@ var createWebClient = (() => {
                                         m[r + o * 4 >>> 2 >>> 0] = i[o];
                                         break;
                                     case 2:
-                                        ee[r + o * 4 >>> 2 >>> 0] = i[o];
+                                        te[r + o * 4 >>> 2 >>> 0] = i[o];
                                         break;
                                     case 4:
                                         L[r + o >>> 0] = i[o] ? 1 : 0;
@@ -3482,13 +3660,13 @@ var createWebClient = (() => {
                 }
                 switch (t) {
                     case 1:
-                        Se(r, n);
+                        Ae(r, n);
                         break;
                     case 0:
                         m[r >>> 2 >>> 0] = n;
                         break;
                     case 2:
-                        ee[r >>> 2 >>> 0] = n;
+                        te[r >>> 2 >>> 0] = n;
                         break;
                     case 4:
                         L[r >>> 0] = n ? 1 : 0;
@@ -3496,21 +3674,21 @@ var createWebClient = (() => {
                 }
             };
 
-        function zf(e, r) {
-            return r >>>= 0, Hf(e, r, 0)
+        function Fd(e, r) {
+            return r >>>= 0, Ed(e, r, 0)
         }
-        var $f = zf;
+        var Id = Fd;
 
-        function qf(e, r, t, n) {
+        function Dd(e, r, t, n) {
             t >>>= 0, n >>>= 0;
             var a = v.getProgramInfoLog(g.programs[e]);
             a === null && (a = "(unknown error)");
-            var i = r > 0 && n ? U(a, n, r) : 0;
+            var i = r > 0 && n ? G(a, n, r) : 0;
             t && (m[t >>> 2 >>> 0] = i)
         }
-        var Xf = qf;
+        var Md = Dd;
 
-        function Kf(e, r, t) {
+        function Od(e, r, t) {
             if (t >>>= 0, !t) {
                 g.recordError(1281);
                 return
@@ -3536,18 +3714,18 @@ var createWebClient = (() => {
                 m[t >>> 2 >>> 0] = e.maxUniformBlockNameLength
             } else m[t >>> 2 >>> 0] = v.getProgramParameter(e, r)
         }
-        var Yf = Kf;
+        var Rd = Od;
 
-        function Qf(e, r, t, n) {
+        function Wd(e, r, t, n) {
             t >>>= 0, n >>>= 0;
             var a = v.getShaderInfoLog(g.shaders[e]);
             a === null && (a = "(unknown error)");
-            var i = r > 0 && n ? U(a, n, r) : 0;
+            var i = r > 0 && n ? G(a, n, r) : 0;
             t && (m[t >>> 2 >>> 0] = i)
         }
-        var Zf = Qf;
+        var Ld = Wd;
 
-        function ed(e, r, t) {
+        function jd(e, r, t) {
             if (t >>>= 0, !t) {
                 g.recordError(1281);
                 return
@@ -3563,32 +3741,32 @@ var createWebClient = (() => {
                 m[t >>> 2 >>> 0] = o
             } else m[t >>> 2 >>> 0] = v.getShaderParameter(g.shaders[e], r)
         }
-        var rd = ed;
+        var Pd = jd;
 
-        function td(e) {
+        function Gd(e) {
             var r = g.stringCache[e];
             if (!r) {
                 switch (e) {
                     case 7939:
-                        r = be(qn().join(" "));
+                        r = we(na().join(" "));
                         break;
                     case 7936:
                     case 7937:
                     case 37445:
                     case 37446:
                         var t = v.getParameter(e);
-                        t || g.recordError(1280), r = t ? be(t) : 0;
+                        t || g.recordError(1280), r = t ? we(t) : 0;
                         break;
                     case 7938:
                         var n = v.getParameter(7938),
                             a = `OpenGL ES 2.0 (${n})`;
-                        a = `OpenGL ES 3.0 (${n})`, r = be(a);
+                        a = `OpenGL ES 3.0 (${n})`, r = we(a);
                         break;
                     case 35724:
                         var i = v.getParameter(35724),
                             o = /^WebGL GLSL ES ([0-9]\.[0-9][0-9]?)(?:$| .*)/,
                             s = i.match(o);
-                        s !== null && (s[1].length == 3 && (s[1] = s[1] + "0"), i = `OpenGL ES GLSL ES ${s[1]} (${i})`), r = be(i);
+                        s !== null && (s[1].length == 3 && (s[1] = s[1] + "0"), i = `OpenGL ES GLSL ES ${s[1]} (${i})`), r = we(i);
                         break;
                     default:
                         g.recordError(1280)
@@ -3597,15 +3775,15 @@ var createWebClient = (() => {
             }
             return r
         }
-        var nd = td;
+        var Ud = Gd;
 
-        function ad(e, r) {
+        function Vd(e, r) {
             return r >>>= 0, v.getUniformBlockIndex(g.programs[e], C(r))
         }
-        var id = ad,
-            od = e => parseInt(e),
-            Xn = e => e.slice(-1) == "]" && e.lastIndexOf("["),
-            sd = e => {
+        var Nd = Vd,
+            Jd = e => parseInt(e),
+            aa = e => e.slice(-1) == "]" && e.lastIndexOf("["),
+            Hd = e => {
                 var r = e.uniformLocsById,
                     t = e.uniformSizeAndIdsByName,
                     n, a;
@@ -3616,40 +3794,40 @@ var createWebClient = (() => {
                         var o = v.getActiveUniform(e, n),
                             s = o.name,
                             c = o.size,
-                            u = Xn(s),
-                            d = u > 0 ? s.slice(0, u) : s,
+                            l = aa(s),
+                            u = l > 0 ? s.slice(0, l) : s,
                             _ = e.uniformIdCounter;
-                        for (e.uniformIdCounter += c, t[d] = [c, _], a = 0; a < c; ++a) r[_] = a, e.uniformArrayNamesById[_++] = d
+                        for (e.uniformIdCounter += c, t[u] = [c, _], a = 0; a < c; ++a) r[_] = a, e.uniformArrayNamesById[_++] = u
                     }
                 }
             };
 
-        function cd(e, r) {
+        function zd(e, r) {
             if (r >>>= 0, r = C(r), e = g.programs[e]) {
-                sd(e);
+                Hd(e);
                 var t = e.uniformLocsById,
                     n = 0,
                     a = r,
-                    i = Xn(r);
-                i > 0 && (n = od(r.slice(i + 1)) >>> 0, a = r.slice(0, i));
+                    i = aa(r);
+                i > 0 && (n = Jd(r.slice(i + 1)) >>> 0, a = r.slice(0, i));
                 var o = e.uniformSizeAndIdsByName[a];
                 if (o && n < o[0] && (n += o[1], t[n] = t[n] || v.getUniformLocation(e, r))) return n
             } else g.recordError(1281);
             return -1
         }
-        var ld = cd;
+        var $d = zd;
 
-        function ud(e, r, t) {
+        function qd(e, r, t) {
             t >>>= 0;
-            for (var n = Lr[r], a = 0; a < r; a++) n[a] = m[t + a * 4 >>> 2 >>> 0];
+            for (var n = Nr[r], a = 0; a < r; a++) n[a] = m[t + a * 4 >>> 2 >>> 0];
             v.invalidateFramebuffer(e, n)
         }
-        var fd = ud,
-            dd = e => {
+        var Xd = qd,
+            Kd = e => {
                 e = g.programs[e], v.linkProgram(e), e.uniformLocsById = 0, e.uniformSizeAndIdsByName = {}
             },
-            _d = dd,
-            Kn = e => {
+            Yd = Kd,
+            ia = e => {
                 switch (e) {
                     case 34962:
                         e = 34964;
@@ -3679,7 +3857,7 @@ var createWebClient = (() => {
                 var r = v.getParameter(e);
                 return r ? r.name | 0 : 0
             },
-            Yn = e => {
+            oa = e => {
                 switch (e) {
                     case 34962:
                     case 34963:
@@ -3696,24 +3874,24 @@ var createWebClient = (() => {
                 }
             };
 
-        function md(e, r, t, n) {
+        function Qd(e, r, t, n) {
             var o;
             if (r >>>= 0, t >>>= 0, n & 33) return K("glMapBufferRange access does not support MAP_READ or MAP_UNSYNCHRONIZED"), 0;
             if (!(n & 2)) return K("glMapBufferRange access must include MAP_WRITE"), 0;
             if (!(n & 12)) return K("glMapBufferRange access must include INVALIDATE_BUFFER or INVALIDATE_RANGE"), 0;
-            if (!Yn(e)) return g.recordError(1280), K("GL_INVALID_ENUM in glMapBufferRange"), 0;
-            var a = J(t),
-                i = Kn(e);
+            if (!oa(e)) return g.recordError(1280), K("GL_INVALID_ENUM in glMapBufferRange"), 0;
+            var a = H(t),
+                i = ia(e);
             return a ? (i = (o = g.mappedBuffers)[i] ?? (o[i] = {}), i.offset = r, i.length = t, i.mem = a, i.access = n, a) : 0
         }
-        var pd = md,
-            gd = (e, r) => {
+        var Zd = Qd,
+            e_ = (e, r) => {
                 e == 3317 ? g.unpackAlignment = r : e == 3314 && (g.unpackRowLength = r), v.pixelStorei(e, r)
             },
-            vd = gd,
-            bd = (e, r) => v.polygonOffset(e, r),
-            hd = bd,
-            yd = (e, r, t) => {
+            r_ = e_,
+            t_ = (e, r) => v.polygonOffset(e, r),
+            n_ = t_,
+            a_ = (e, r, t) => {
                 function n(o, s) {
                     return o + s - 1 & -s
                 }
@@ -3721,7 +3899,7 @@ var createWebClient = (() => {
                     i = n(a, g.unpackAlignment);
                 return r * i
             },
-            xd = e => {
+            i_ = e => {
                 var r = {
                     5: 3,
                     6: 4,
@@ -3735,172 +3913,172 @@ var createWebClient = (() => {
                 };
                 return r[e - 6402] || 1
             },
-            jr = e => (e -= 5120, e == 0 ? L : e == 1 ? W : e == 2 ? ne : e == 4 ? m : e == 6 ? ee : e == 5 || e == 28922 || e == 28520 || e == 30779 || e == 30782 ? p : Te),
-            Qn = (e, r) => e >>> 31 - Math.clz32(r.BYTES_PER_ELEMENT),
-            $e = (e, r, t, n, a) => {
-                var i = jr(e),
-                    o = xd(r) * i.BYTES_PER_ELEMENT,
-                    s = yd(t, n, o);
-                return i.subarray(Qn(a, i) >>> 0, Qn(a + s, i) >>> 0)
+            Jr = e => (e -= 5120, e == 0 ? L : e == 1 ? R : e == 2 ? ae : e == 4 ? m : e == 6 ? te : e == 5 || e == 28922 || e == 28520 || e == 30779 || e == 30782 ? p : Fe),
+            sa = (e, r) => e >>> 31 - Math.clz32(r.BYTES_PER_ELEMENT),
+            Ke = (e, r, t, n, a) => {
+                var i = Jr(e),
+                    o = i_(r) * i.BYTES_PER_ELEMENT,
+                    s = a_(t, n, o);
+                return i.subarray(sa(a, i) >>> 0, sa(a + s, i) >>> 0)
             };
 
-        function wd(e, r, t, n, a, i, o) {
+        function o_(e, r, t, n, a, i, o) {
             if (o >>>= 0, v.currentPixelPackBufferBinding) {
                 v.readPixels(e, r, t, n, a, i, o);
                 return
             }
-            var s = $e(i, a, t, n, o);
+            var s = Ke(i, a, t, n, o);
             if (!s) {
                 g.recordError(1280);
                 return
             }
             v.readPixels(e, r, t, n, a, i, s)
         }
-        var Cd = wd,
-            Sd = (e, r, t, n) => v.renderbufferStorage(e, r, t, n),
-            kd = Sd,
-            Td = (e, r, t, n, a) => v.renderbufferStorageMultisample(e, r, t, n, a),
-            Ad = Td,
-            Bd = (e, r, t, n) => v.scissor(e, r, t, n),
-            Ed = Bd;
+        var s_ = o_,
+            c_ = (e, r, t, n) => v.renderbufferStorage(e, r, t, n),
+            l_ = c_,
+            u_ = (e, r, t, n, a) => v.renderbufferStorageMultisample(e, r, t, n, a),
+            f_ = u_,
+            d_ = (e, r, t, n) => v.scissor(e, r, t, n),
+            __ = d_;
 
-        function Fd(e, r, t, n) {
+        function m_(e, r, t, n) {
             t >>>= 0, n >>>= 0;
             var a = g.getSource(e, r, t, n);
             v.shaderSource(g.shaders[e], a)
         }
-        var Id = Fd,
-            Dd = (e, r, t) => v.stencilFunc(e, r, t),
-            Od = Dd,
-            Md = e => v.stencilMask(e),
-            Rd = Md,
-            Wd = (e, r, t) => v.stencilOp(e, r, t),
-            Ld = Wd;
+        var p_ = m_,
+            g_ = (e, r, t) => v.stencilFunc(e, r, t),
+            v_ = g_,
+            b_ = e => v.stencilMask(e),
+            h_ = b_,
+            y_ = (e, r, t) => v.stencilOp(e, r, t),
+            w_ = y_;
 
-        function jd(e, r, t, n, a, i, o, s, c) {
+        function x_(e, r, t, n, a, i, o, s, c) {
             if (c >>>= 0, v.currentPixelUnpackBufferBinding) {
                 v.texImage2D(e, r, t, n, a, i, o, s, c);
                 return
             }
-            var u = c ? $e(s, o, n, a, c) : null;
-            v.texImage2D(e, r, t, n, a, i, o, s, u)
+            var l = c ? Ke(s, o, n, a, c) : null;
+            v.texImage2D(e, r, t, n, a, i, o, s, l)
         }
-        var Pd = jd;
+        var C_ = x_;
 
-        function Gd(e, r, t, n, a, i, o, s, c, u) {
-            if (u >>>= 0, v.currentPixelUnpackBufferBinding) v.texImage3D(e, r, t, n, a, i, o, s, c, u);
-            else if (u) {
-                var d = jr(c),
-                    _ = $e(c, s, n, a * i, u);
+        function S_(e, r, t, n, a, i, o, s, c, l) {
+            if (l >>>= 0, v.currentPixelUnpackBufferBinding) v.texImage3D(e, r, t, n, a, i, o, s, c, l);
+            else if (l) {
+                var u = Jr(c),
+                    _ = Ke(c, s, n, a * i, l);
                 v.texImage3D(e, r, t, n, a, i, o, s, c, _)
             } else v.texImage3D(e, r, t, n, a, i, o, s, c, null)
         }
-        var Ud = Gd,
-            Vd = (e, r, t) => v.texParameterf(e, r, t),
-            Nd = Vd;
+        var k_ = S_,
+            T_ = (e, r, t) => v.texParameterf(e, r, t),
+            A_ = T_;
 
-        function Jd(e, r, t) {
+        function B_(e, r, t) {
             t >>>= 0;
-            var n = ee[t >>> 2 >>> 0];
+            var n = te[t >>> 2 >>> 0];
             v.texParameterf(e, r, n)
         }
-        var Hd = Jd,
-            zd = (e, r, t) => v.texParameteri(e, r, t),
-            $d = zd,
-            qd = (e, r, t, n, a) => v.texStorage2D(e, r, t, n, a),
-            Xd = qd,
-            Kd = (e, r, t, n, a, i) => v.texStorage3D(e, r, t, n, a, i),
-            Yd = Kd;
+        var E_ = B_,
+            F_ = (e, r, t) => v.texParameteri(e, r, t),
+            I_ = F_,
+            D_ = (e, r, t, n, a) => v.texStorage2D(e, r, t, n, a),
+            M_ = D_,
+            O_ = (e, r, t, n, a, i) => v.texStorage3D(e, r, t, n, a, i),
+            R_ = O_;
 
-        function Qd(e, r, t, n, a, i, o, s, c) {
+        function W_(e, r, t, n, a, i, o, s, c) {
             if (c >>>= 0, v.currentPixelUnpackBufferBinding) {
                 v.texSubImage2D(e, r, t, n, a, i, o, s, c);
                 return
             }
-            var u = c ? $e(s, o, a, i, c) : null;
-            v.texSubImage2D(e, r, t, n, a, i, o, s, u)
+            var l = c ? Ke(s, o, a, i, c) : null;
+            v.texSubImage2D(e, r, t, n, a, i, o, s, l)
         }
-        var Zd = Qd;
+        var L_ = W_;
 
-        function e_(e, r, t, n, a, i, o, s, c, u, d) {
-            if (d >>>= 0, v.currentPixelUnpackBufferBinding) v.texSubImage3D(e, r, t, n, a, i, o, s, c, u, d);
-            else if (d) {
-                var _ = jr(u),
-                    h = $e(u, c, i, o * s, d);
-                v.texSubImage3D(e, r, t, n, a, i, o, s, c, u, h)
-            } else v.texSubImage3D(e, r, t, n, a, i, o, s, c, u, null)
+        function j_(e, r, t, n, a, i, o, s, c, l, u) {
+            if (u >>>= 0, v.currentPixelUnpackBufferBinding) v.texSubImage3D(e, r, t, n, a, i, o, s, c, l, u);
+            else if (u) {
+                var _ = Jr(l),
+                    b = Ke(l, c, i, o * s, u);
+                v.texSubImage3D(e, r, t, n, a, i, o, s, c, l, b)
+            } else v.texSubImage3D(e, r, t, n, a, i, o, s, c, l, null)
         }
-        var r_ = e_,
-            t_ = (e, r) => {
+        var P_ = j_,
+            G_ = (e, r) => {
                 if (e) {
                     var t = e.uniformLocsById[r];
                     return typeof t == "number" && (e.uniformLocsById[r] = t = v.getUniformLocation(e, e.uniformArrayNamesById[r] + (t > 0 ? `[${t}]` : ""))), t
                 } else g.recordError(1282)
             },
-            n_ = e => t_(v.currentProgram, e),
-            a_ = (e, r) => {
-                v.uniform1i(n_(e), r)
+            U_ = e => G_(v.currentProgram, e),
+            V_ = (e, r) => {
+                v.uniform1i(U_(e), r)
             },
-            i_ = a_,
-            o_ = (e, r, t) => {
+            N_ = V_,
+            J_ = (e, r, t) => {
                 e = g.programs[e], v.uniformBlockBinding(e, r, t)
             },
-            s_ = o_,
-            c_ = e => {
-                if (!Yn(e)) return g.recordError(1280), K("GL_INVALID_ENUM in glUnmapBuffer"), 0;
-                var r = Kn(e),
+            H_ = J_,
+            z_ = e => {
+                if (!oa(e)) return g.recordError(1280), K("GL_INVALID_ENUM in glUnmapBuffer"), 0;
+                var r = ia(e),
                     t = g.mappedBuffers[r];
-                return !t || !t.mem ? (g.recordError(1282), K("buffer was never mapped in glUnmapBuffer"), 0) : (t.access & 16 || lr(e, t.offset, t.length, t.mem), q(t.mem), t.mem = 0, 1)
+                return !t || !t.mem ? (g.recordError(1282), K("buffer was never mapped in glUnmapBuffer"), 0) : (t.access & 16 || _r(e, t.offset, t.length, t.mem), z(t.mem), t.mem = 0, 1)
             },
-            l_ = c_,
-            u_ = e => {
+            $_ = z_,
+            q_ = e => {
                 e = g.programs[e], v.useProgram(e), v.currentProgram = e
             },
-            f_ = u_;
+            X_ = q_;
 
-        function d_(e, r, t, n, a, i) {
+        function K_(e, r, t, n, a, i) {
             i >>>= 0;
             var o = g.currentContext.clientBuffers[e];
             if (!v.currentArrayBufferBinding) {
-                o.size = r, o.type = t, o.normalized = n, o.stride = a, o.ptr = i, o.clientside = !0, o.vertexAttribPointerAdaptor = function(s, c, u, d, _, h) {
-                    this.vertexAttribPointer(s, c, u, d, _, h)
+                o.size = r, o.type = t, o.normalized = n, o.stride = a, o.ptr = i, o.clientside = !0, o.vertexAttribPointerAdaptor = function(s, c, l, u, _, b) {
+                    this.vertexAttribPointer(s, c, l, u, _, b)
                 };
                 return
             }
             o.clientside = !1, v.vertexAttribPointer(e, r, t, !!n, a, i)
         }
-        var __ = d_,
-            m_ = (e, r, t, n) => v.viewport(e, r, t, n),
-            p_ = m_;
+        var Y_ = K_,
+            Q_ = (e, r, t, n) => v.viewport(e, r, t, n),
+            Z_ = Q_;
 
-        function g_() {
-            const e = typeof he == "function" ? "0x" + he().toString(16) : "?",
+        function em() {
+            const e = typeof xe == "function" ? "0x" + xe().toString(16) : "?",
                 r = typeof self < "u" && self.name ? self.name : "";
             return "[FS-JS][" + e + (r ? " " + r : "") + "]"
         }
 
-        function Zn(e, r, t) {
+        function ca(e, r, t) {
             const n = C(e),
-                a = g_(),
+                a = em(),
                 i = new AbortController;
             return fetch(n, {
                 signal: i.signal
             }).then(function(o) {
                 return o.ok ? o.arrayBuffer().then(function(s) {
-                    return s.byteLength !== t ? (console.warn(a, "size mismatch for", n, "expected=" + t, "got=" + s.byteLength), -1) : (W.set(new Uint8Array(s), r >>> 0), 0)
+                    return s.byteLength !== t ? (console.warn(a, "size mismatch for", n, "expected=" + t, "got=" + s.byteLength), -1) : (R.set(new Uint8Array(s), r >>> 0), 0)
                 }) : -1
             }).catch(function(o) {
                 return console.warn(a, "fetch failed:", n, o && o.name === "AbortError" ? "(timeout)" : o), -1
             })
         }
-        Zn.isAsync = !0;
-        var v_ = () => e => (e.set(crypto.getRandomValues(new Uint8Array(e.byteLength))), 0),
-            ea = e => (ea = v_())(e);
+        ca.isAsync = !0;
+        var rm = () => e => (e.set(crypto.getRandomValues(new Uint8Array(e.byteLength))), 0),
+            la = e => (la = rm())(e);
 
-        function b_(e, r) {
-            return e >>>= 0, r >>>= 0, ea(W.subarray(e >>> 0, e + r >>> 0))
+        function tm(e, r) {
+            return e >>>= 0, r >>>= 0, la(R.subarray(e >>> 0, e + r >>> 0))
         }
-        var Pr = {
+        var Hr = {
                 envelopeUrl: "https://sentry-relay.rbxinfra.com/api/26/envelope/?sentry_key=fd31d5d821fe2ac98694d57ca0c93b76&sentry_version=7&sentry_client=roblox-wasm-client/1.0.0",
                 sdk: {
                     name: "roblox-wasm-client",
@@ -3908,19 +4086,20 @@ var createWebClient = (() => {
                 },
                 maxEnvelopeBytes: 61440
             },
-            Gr = {
-                reported: !1
+            je = {
+                reported: !1,
+                storedForNextLaunch: !1
             };
 
-        function h_() {
+        function ua() {
             return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(e) {
                 const r = Math.random() * 16 | 0;
                 return (e === "x" ? r : r & 3 | 8).toString(16)
             })
         }
-        var y_ = ["_report_crash", "invokeEntryPoint", "handleMessage"];
+        var nm = ["_report_crash", "invokeEntryPoint", "handleMessage"];
 
-        function ra(e) {
+        function fa(e) {
             if (!e) return [];
             const r = [];
             for (const t of e.split(`
@@ -3979,13 +4158,13 @@ var createWebClient = (() => {
                 })
             }
             return r.filter(function(t) {
-                return y_.indexOf(t.funcName) === -1
+                return nm.indexOf(t.funcName) === -1
             })
         }
 
-        function x_() {
-            if (typeof we > "u" || !we) return null;
-            const e = WebAssembly.Module.customSections(we, "build_id")[0];
+        function am() {
+            if (typeof ke > "u" || !ke) return null;
+            const e = WebAssembly.Module.customSections(ke, "build_id")[0];
             if (!e) return null;
             const r = new Uint8Array(e);
             let t = 0,
@@ -4005,11 +4184,11 @@ var createWebClient = (() => {
             }
         }
 
-        function w_(e) {
+        function im(e) {
             if (typeof _sentryDebugIds > "u" || !_sentryDebugIds) return [];
             const r = {};
             for (const n of Object.keys(_sentryDebugIds)) {
-                const a = ra(n)[0];
+                const a = fa(n)[0];
                 a && (r[a.sourceCode] = _sentryDebugIds[n])
             }
             const t = [];
@@ -4026,17 +4205,17 @@ var createWebClient = (() => {
             return t
         }
 
-        function ta(e, r, t, n, a) {
-            e !== "LiveTrace" && (Gr.reported = !0);
-            const i = F ? "0x" + he().toString(16) : "main",
+        function da(e, r, t, n, a) {
+            e !== "LiveTrace" && (je.reported = !0);
+            const i = F ? "0x" + xe().toString(16) : "main",
                 o = a || i;
             try {
-                const s = x_(),
-                    c = ra(t),
-                    u = c.some(function(A) {
+                const s = am(),
+                    c = fa(t),
+                    l = c.some(function(A) {
                         return A.sourceCode.startsWith("wasm-function[")
                     }),
-                    d = c.slice().reverse().map(function(A) {
+                    u = c.slice().reverse().map(function(A) {
                         return A.sourceCode.startsWith("wasm-function[") ? s ? {
                             function: A.funcName,
                             platform: "native",
@@ -4053,35 +4232,35 @@ var createWebClient = (() => {
                         }
                     }),
                     _ = [];
-                s && _.push(s), _.push(...w_(c.map(function(A) {
+                s && _.push(s), _.push(...im(c.map(function(A) {
                     return A.sourceCode
                 })));
-                const h = {};
-                for (const A of Object.keys(Ce)) A !== "Token" && A !== "HttpProxy" && A !== "SentryEnvironment" && (h[A] = Ce[A]);
-                h.language = n, h["thread.id"] = i, h["thread.name"] = o, u && !s && (h.symbolication = "no-debug-image");
-                const w = {
+                const b = {};
+                for (const A of Object.keys(pe)) A !== "Token" && A !== "HttpProxy" && A !== "SentryEnvironment" && (b[A] = pe[A]);
+                b.language = n, b["thread.id"] = i, b["thread.name"] = o, l && !s && (b.symbolication = "no-debug-image");
+                const x = {
                         rawStack: t
                     },
                     S = {
-                        event_id: h_().replace(/-/g, ""),
+                        event_id: ua().replace(/-/g, ""),
                         timestamp: Date.now() / 1e3,
                         platform: "javascript",
                         level: e === "LiveTrace" ? "info" : "fatal",
-                        environment: Ce.SentryEnvironment || "unknown",
-                        release: Ce.AppVersion || Ce.EngineVersion,
-                        dist: Ce.RobloxChannel,
-                        sdk: Pr.sdk,
+                        environment: pe.SentryEnvironment || "unknown",
+                        release: pe.AppVersion || pe.EngineVersion,
+                        dist: pe.RobloxChannel,
+                        sdk: Hr.sdk,
                         exception: {
                             values: [{
                                 type: e,
                                 value: r,
                                 stacktrace: {
-                                    frames: d
+                                    frames: u
                                 }
                             }]
                         },
-                        tags: h,
-                        extra: w,
+                        tags: b,
+                        extra: x,
                         ..._.length ? {
                             debug_meta: {
                                 images: _
@@ -4098,21 +4277,21 @@ var createWebClient = (() => {
 `) + `
 `
                     },
-                    b = function(A) {
-                        return new TextEncoder().encode(A).byteLength > Pr.maxEnvelopeBytes
+                    h = function(A) {
+                        return new TextEncoder().encode(A).byteLength > Hr.maxEnvelopeBytes
                     };
-                let D = E();
-                if (b(D) && (delete w.rawStack, D = E(), console.warn("[CrashReporter] dropped extra.rawStack to fit keepalive size limit")), b(D)) {
+                let I = E();
+                if (h(I) && (delete x.rawStack, I = E(), console.warn("[CrashReporter] dropped extra.rawStack to fit keepalive size limit")), h(I)) {
                     console.warn("[CrashReporter] Sentry envelope exceeds keepalive size limit");
                     return
                 }
-                console.log('[CrashReporter] uploading "' + e + '" from thread ' + o + " (" + i + ")"), fetch(Pr.envelopeUrl, {
+                console.log('[CrashReporter] uploading "' + e + '" from thread ' + o + " (" + i + ")"), fetch(Hr.envelopeUrl, {
                     method: "POST",
                     headers: {
                         "Content-Type": "text/plain;charset=UTF-8"
                     },
                     credentials: "omit",
-                    body: D,
+                    body: I,
                     keepalive: !0
                 }).then(function(A) {
                     console.log("[CrashReporter] upload status " + A.status + " from thread " + o + " (" + i + ")")
@@ -4124,289 +4303,392 @@ var createWebClient = (() => {
             }
         }
 
-        function na(e, r) {
+        function _a(e, r) {
             return e === "RBXCRASH" || e === "LiveTrace" || e === "RuntimeError" || r.includes("wasm") || r.includes("WebAssembly") ? "wasm" : "javascript"
         }
+        var Ye = {
+            dirName: "rbx-pending-crashes",
+            recordVersion: 1,
+            maxValueChars: 1024,
+            maxRecords: 10
+        };
 
-        function C_() {
-            if (typeof globalThis.addEventListener != "function") return;
-            const e = function(r) {
-                if (Gr.reported || !(r instanceof Error)) return;
-                const t = r.stack || "";
-                if (!F && !(r instanceof WebAssembly.RuntimeError) && t.indexOf("wasm-function[") === -1) return;
-                let n = !0;
+        function ma(e, r, t) {
+            if (!je.storedForNextLaunch) {
+                je.storedForNextLaunch = !0;
                 try {
-                    n = ko() !== 0
-                } catch {}
-                if (!n) {
-                    Gr.reported = !0;
-                    return
+                    const n = typeof navigator < "u" ? navigator.storage : void 0;
+                    if (!n || typeof n.getDirectory != "function") return;
+                    const a = function() {
+                            try {
+                                return ft() !== 0
+                            } catch {
+                                return !1
+                            }
+                        },
+                        i = function(u) {
+                            if (u.length <= Ye.maxValueChars) return u;
+                            const _ = u.slice(0, Ye.maxValueChars),
+                                b = _.charCodeAt(_.length - 1);
+                            return b >= 55296 && b <= 56319 ? _.slice(0, -1) : _
+                        },
+                        o = Date.now(),
+                        s = {};
+                    for (const u of Object.keys(pe)) u !== "Token" && u !== "HttpProxy" && u !== "UserId" && u !== "user_id" && (s[u] = i(pe[u]));
+                    s.CrashTimeMillis = String(o), s.RbxCrashReason = i(t ? "RBXCRASH-" + t : "WASM-" + (e || "Unknown")), s.RbxCrashMessage = i(r);
+                    const c = new TextEncoder().encode(JSON.stringify({
+                            version: Ye.recordVersion,
+                            attributes: s
+                        })),
+                        l = o + "-" + ua() + ".json";
+                    n.getDirectory().then(function(u) {
+                        return a() ? u.getDirectoryHandle(Ye.dirName, {
+                            create: !0
+                        }) : null
+                    }).then(async function(u) {
+                        if (u === null) return null;
+                        const _ = [];
+                        for await (const b of u.keys()) _.push(b);
+                        _.sort();
+                        for (const b of _.slice(0, Math.max(0, _.length - Ye.maxRecords + 1))) try {
+                            await u.removeEntry(b)
+                        } catch {}
+                        return a() ? u.getFileHandle(l, {
+                            create: !0
+                        }).then(function(b) {
+                            return {
+                                dir: u,
+                                file: b
+                            }
+                        }) : null
+                    }).then(async function(u) {
+                        if (u === null) return;
+                        const _ = u.file,
+                            b = _;
+                        if (F && typeof b.createSyncAccessHandle == "function") {
+                            const x = await b.createSyncAccessHandle();
+                            try {
+                                x.write(c, {
+                                    at: 0
+                                }), x.flush()
+                            } finally {
+                                x.close()
+                            }
+                        } else {
+                            const x = await _.createWritable();
+                            await x.write(c), await x.close()
+                        }
+                        if (!a()) {
+                            await u.dir.removeEntry(l);
+                            return
+                        }
+                        console.log("[CrashReporter] stored crash for next launch: " + l)
+                    }).catch(function(u) {
+                        console.error("[CrashReporter] storing crash for next launch failed:", u)
+                    })
+                } catch (n) {
+                    console.error("[CrashReporter] storing crash for next launch failed:", n)
                 }
-                ta(r.name, r.message, t, na(r.name, r.message), F ? self.name : "")
-            };
-            globalThis.addEventListener("error", function(r) {
-                e(r.error)
-            }), globalThis.addEventListener("unhandledrejection", function(r) {
-                e(r.reason)
-            }), F || (l.reportEngineError = e)
+            }
         }
 
-        function S_(e, r, t, n, a) {
+        function om() {
+            if (typeof globalThis.addEventListener != "function") return;
+            const e = function() {
+                    try {
+                        return ft() !== 0
+                    } catch {
+                        return !1
+                    }
+                },
+                r = function(t, n) {
+                    if (!(t instanceof Error)) return;
+                    const a = n && F || t instanceof WebAssembly.RuntimeError;
+                    if (je.reported && !(a && e())) return;
+                    const i = t.stack || "";
+                    if (!F && !(t instanceof WebAssembly.RuntimeError) && i.indexOf("wasm-function[") === -1) return;
+                    const o = 1,
+                        s = 2;
+                    let c = o;
+                    try {
+                        c = zo(a ? 1 : 0)
+                    } catch {}
+                    const l = F ? self.name : "";
+                    if (c & s && ma(t.name, t.message, ""), je.reported || !(c & o)) {
+                        je.reported = !0;
+                        return
+                    }
+                    da(t.name, t.message, i, _a(t.name, t.message), l)
+                };
+            globalThis.addEventListener("error", function(t) {
+                r(t.error, !0)
+            }), globalThis.addEventListener("unhandledrejection", function(t) {
+                r(t.reason, !1)
+            }), F || (f.reportEngineError = function(t) {
+                r(t, !1)
+            })
+        }
+
+        function sm(e, r, t, n, a) {
             const i = C(e),
                 o = C(r),
                 s = C(t) || new Error().stack || "",
-                c = C(n) || na(i, o);
-            ta(i, o, s, c, C(a))
+                c = C(n) || _a(i, o);
+            da(i, o, s, c, C(a))
         }
 
-        function k_(e, r) {
-            Ce[C(e)] = C(r)
+        function cm(e, r) {
+            pe[C(e)] = C(r)
         }
-        var T_ = function(e) {
+
+        function lm(e, r, t) {
+            ma(C(e), C(r), C(t))
+        }
+        var um = function(e) {
             e >>>= 0;
             var r = (() => {
-                var t = f.getJsObject(e);
+                var t = d.getJsObject(e);
                 return t.size
             })();
             return BigInt(r)
         };
 
-        function A_(e, r) {
+        function fm(e, r) {
             e >>>= 0, r >>>= 0;
             var t;
             r && (t = {
-                label: f.makeStringFromOptionalStringView(r + 4),
-                timestampWrites: f.makePassTimestampWrites(p[r + 12 >>> 2 >>> 0])
+                label: d.makeStringFromOptionalStringView(r + 4),
+                timestampWrites: d.makePassTimestampWrites(p[r + 12 >>> 2 >>> 0])
             });
-            var n = f.getJsObject(e),
-                a = qr(0);
-            return f.Internals.jsObjectInsert(a, n.beginComputePass(t)), a
+            var n = d.getJsObject(e),
+                a = Zr(0);
+            return d.Internals.jsObjectInsert(a, n.beginComputePass(t)), a
         }
 
-        function B_(e, r) {
+        function dm(e, r) {
             e >>>= 0, r >>>= 0;
 
-            function t(u) {
-                var d = p[u + 4 >>> 2 >>> 0];
-                if (d !== 0) {
-                    var _ = p[u + 8 >>> 2 >>> 0];
+            function t(l) {
+                var u = p[l + 4 >>> 2 >>> 0];
+                if (u !== 0) {
+                    var _ = p[l + 8 >>> 2 >>> 0];
                     return _ == 4294967295 && (_ = void 0), {
-                        view: f.getJsObject(d),
+                        view: d.getJsObject(u),
                         depthSlice: _,
-                        resolveTarget: f.getJsObject(p[u + 12 >>> 2 >>> 0]),
-                        clearValue: f.makeColor(u + 24),
-                        loadOp: f.LoadOp[m[u + 16 >>> 2 >>> 0]],
-                        storeOp: f.StoreOp[m[u + 20 >>> 2 >>> 0]]
+                        resolveTarget: d.getJsObject(p[l + 12 >>> 2 >>> 0]),
+                        clearValue: d.makeColor(l + 24),
+                        loadOp: d.LoadOp[m[l + 16 >>> 2 >>> 0]],
+                        storeOp: d.StoreOp[m[l + 20 >>> 2 >>> 0]]
                     }
                 }
             }
 
-            function n(u, d) {
-                for (var _ = [], h = 0; h < u; ++h) _.push(t(d + 56 * h));
+            function n(l, u) {
+                for (var _ = [], b = 0; b < l; ++b) _.push(t(u + 56 * b));
                 return _
             }
 
-            function a(u) {
-                if (u !== 0) return {
-                    view: f.getJsObject(p[u + 4 >>> 2 >>> 0]),
-                    depthClearValue: ee[u + 16 >>> 2 >>> 0],
-                    depthLoadOp: f.LoadOp[m[u + 8 >>> 2 >>> 0]],
-                    depthStoreOp: f.StoreOp[m[u + 12 >>> 2 >>> 0]],
-                    depthReadOnly: !!p[u + 20 >>> 2 >>> 0],
-                    stencilClearValue: p[u + 32 >>> 2 >>> 0],
-                    stencilLoadOp: f.LoadOp[m[u + 24 >>> 2 >>> 0]],
-                    stencilStoreOp: f.StoreOp[m[u + 28 >>> 2 >>> 0]],
-                    stencilReadOnly: !!p[u + 36 >>> 2 >>> 0]
+            function a(l) {
+                if (l !== 0) return {
+                    view: d.getJsObject(p[l + 4 >>> 2 >>> 0]),
+                    depthClearValue: te[l + 16 >>> 2 >>> 0],
+                    depthLoadOp: d.LoadOp[m[l + 8 >>> 2 >>> 0]],
+                    depthStoreOp: d.StoreOp[m[l + 12 >>> 2 >>> 0]],
+                    depthReadOnly: !!p[l + 20 >>> 2 >>> 0],
+                    stencilClearValue: p[l + 32 >>> 2 >>> 0],
+                    stencilLoadOp: d.LoadOp[m[l + 24 >>> 2 >>> 0]],
+                    stencilStoreOp: d.StoreOp[m[l + 28 >>> 2 >>> 0]],
+                    stencilReadOnly: !!p[l + 36 >>> 2 >>> 0]
                 }
             }
 
-            function i(u) {
-                var d = p[u >>> 2 >>> 0],
+            function i(l) {
+                var u = p[l >>> 2 >>> 0],
                     _ = void 0;
-                if (d !== 0) {
-                    var h = m[d + 4 >>> 2 >>> 0],
-                        w = d;
-                    _ = ke(w + 8)
+                if (u !== 0) {
+                    var b = m[u + 4 >>> 2 >>> 0],
+                        x = u;
+                    _ = Be(x + 8)
                 }
                 var S = {
-                    label: f.makeStringFromOptionalStringView(u + 4),
-                    colorAttachments: n(p[u + 12 >>> 2 >>> 0], p[u + 16 >>> 2 >>> 0]),
-                    depthStencilAttachment: a(p[u + 20 >>> 2 >>> 0]),
-                    occlusionQuerySet: f.getJsObject(p[u + 24 >>> 2 >>> 0]),
-                    timestampWrites: f.makePassTimestampWrites(p[u + 28 >>> 2 >>> 0]),
+                    label: d.makeStringFromOptionalStringView(l + 4),
+                    colorAttachments: n(p[l + 12 >>> 2 >>> 0], p[l + 16 >>> 2 >>> 0]),
+                    depthStencilAttachment: a(p[l + 20 >>> 2 >>> 0]),
+                    occlusionQuerySet: d.getJsObject(p[l + 24 >>> 2 >>> 0]),
+                    timestampWrites: d.makePassTimestampWrites(p[l + 28 >>> 2 >>> 0]),
                     maxDrawCount: _
                 };
                 return S
             }
             var o = i(r),
-                s = f.getJsObject(e),
-                c = Qr(0);
-            return f.Internals.jsObjectInsert(c, s.beginRenderPass(o)), c
+                s = d.getJsObject(e),
+                c = nt(0);
+            return d.Internals.jsObjectInsert(c, s.beginRenderPass(o)), c
         }
 
-        function E_(e, r, t, n, a, i) {
+        function _m(e, r, t, n, a, i) {
             e >>>= 0, r >>>= 0, t = Q(t), n >>>= 0, a = Q(a), i = Q(i);
-            var o = f.getJsObject(e),
-                s = f.getJsObject(r),
-                c = f.getJsObject(n);
+            var o = d.getJsObject(e),
+                s = d.getJsObject(r),
+                c = d.getJsObject(n);
             o.copyBufferToBuffer(s, t, c, a, i)
         }
 
-        function F_(e, r, t, n) {
+        function mm(e, r, t, n) {
             e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = f.getJsObject(e),
-                i = f.makeExtent3D(n);
-            a.copyTextureToBuffer(f.makeTexelCopyTextureInfo(r), f.makeTexelCopyBufferInfo(t), i)
+            var a = d.getJsObject(e),
+                i = d.makeExtent3D(n);
+            a.copyTextureToBuffer(d.makeTexelCopyTextureInfo(r), d.makeTexelCopyBufferInfo(t), i)
         }
 
-        function I_(e, r, t, n) {
+        function pm(e, r, t, n) {
             e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0;
-            var a = f.getJsObject(e),
-                i = f.makeExtent3D(n);
-            a.copyTextureToTexture(f.makeTexelCopyTextureInfo(r), f.makeTexelCopyTextureInfo(t), i)
+            var a = d.getJsObject(e),
+                i = d.makeExtent3D(n);
+            a.copyTextureToTexture(d.makeTexelCopyTextureInfo(r), d.makeTexelCopyTextureInfo(t), i)
         }
 
-        function D_(e, r) {
+        function gm(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e),
-                n = zr(0);
-            return f.Internals.jsObjectInsert(n, t.finish()), n
+            var t = d.getJsObject(e),
+                n = Yr(0);
+            return d.Internals.jsObjectInsert(n, t.finish()), n
         }
 
-        function O_(e) {
+        function vm(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             r.popDebugGroup()
         }
-        var M_ = (e, r) => {
-            var t = f.getJsObject(e);
-            t.pushDebugGroup(f.makeStringFromStringView(r))
+        var bm = (e, r) => {
+            var t = d.getJsObject(e);
+            t.pushDebugGroup(d.makeStringFromStringView(r))
         };
 
-        function R_(e, r, t, n, a, i) {
+        function hm(e, r, t, n, a, i) {
             e >>>= 0, r >>>= 0, a >>>= 0, i = Q(i);
-            var o = f.getJsObject(e),
-                s = f.getJsObject(r),
-                c = f.getJsObject(a);
+            var o = d.getJsObject(e),
+                s = d.getJsObject(r),
+                c = d.getJsObject(a);
             o.resolveQuerySet(s, t, n, c, i)
         }
 
-        function W_(e, r, t, n) {
+        function ym(e, r, t, n) {
             e >>>= 0;
-            var a = f.getJsObject(e);
+            var a = d.getJsObject(e);
             a.dispatchWorkgroups(r, t, n)
         }
 
-        function L_(e) {
+        function wm(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             r.end()
         }
 
-        function j_(e) {
+        function xm(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             r.popDebugGroup()
         }
-        var P_ = (e, r) => {
-            var t = f.getJsObject(e);
-            t.pushDebugGroup(f.makeStringFromStringView(r))
+        var Cm = (e, r) => {
+            var t = d.getJsObject(e);
+            t.pushDebugGroup(d.makeStringFromStringView(r))
         };
 
-        function G_(e, r, t, n, a) {
+        function Sm(e, r, t, n, a) {
             e >>>= 0, t >>>= 0, n >>>= 0, a >>>= 0;
-            var i = f.getJsObject(e),
-                o = f.getJsObject(t);
+            var i = d.getJsObject(e),
+                o = d.getJsObject(t);
             n == 0 ? i.setBindGroup(r, o) : i.setBindGroup(r, o, p, a >>> 2, n)
         }
 
-        function U_(e, r) {
+        function km(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e),
-                n = f.getJsObject(r);
+            var t = d.getJsObject(e),
+                n = d.getJsObject(r);
             t.setPipeline(n)
         }
-        var V_ = function(e, r) {
+        var Tm = function(e, r) {
             e >>>= 0, r >>>= 0;
 
             function t(s) {
                 var c = p[s + 8 >>> 2 >>> 0],
-                    u = p[s + 32 >>> 2 >>> 0],
-                    d = p[s + 36 >>> 2 >>> 0],
+                    l = p[s + 32 >>> 2 >>> 0],
+                    u = p[s + 36 >>> 2 >>> 0],
                     _ = 0;
-                f.iterateExtensions(s, {
+                d.iterateExtensions(s, {
                     14: S => {
                         _ = p[S + 8 >>> 2 >>> 0]
                     }
                 });
-                var h;
+                var b;
                 if (c) {
-                    var w = ke(s + 24);
-                    w == -1 && (w = void 0), h = {
-                        buffer: f.getJsObject(c),
-                        offset: ke(s + 16),
-                        size: w
+                    var x = Be(s + 24);
+                    x == -1 && (x = void 0), b = {
+                        buffer: d.getJsObject(c),
+                        offset: Be(s + 16),
+                        size: x
                     }
-                } else h = f.getJsObject(u || d || _);
+                } else b = d.getJsObject(l || u || _);
                 return {
                     binding: p[s + 4 >>> 2 >>> 0],
-                    resource: h
+                    resource: b
                 }
             }
 
             function n(s, c) {
-                for (var u = [], d = 0; d < s; ++d) u.push(t(c + 40 * d));
-                return u
+                for (var l = [], u = 0; u < s; ++u) l.push(t(c + 40 * u));
+                return l
             }
             var a = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
-                    layout: f.getJsObject(p[r + 12 >>> 2 >>> 0]),
+                    label: d.makeStringFromOptionalStringView(r + 4),
+                    layout: d.getJsObject(p[r + 12 >>> 2 >>> 0]),
                     entries: n(p[r + 16 >>> 2 >>> 0], p[r + 20 >>> 2 >>> 0])
                 },
-                i = f.getJsObject(e),
-                o = Jr(0);
-            return f.Internals.jsObjectInsert(o, i.createBindGroup(a)), o
+                i = d.getJsObject(e),
+                o = Xr(0);
+            return d.Internals.jsObjectInsert(o, i.createBindGroup(a)), o
         };
 
-        function N_(e, r) {
+        function Am(e, r) {
             e >>>= 0, r >>>= 0;
 
             function t(_) {
-                var h = p[_ + 4 >>> 2 >>> 0];
-                if (h) return {
-                    type: f.BufferBindingType[h],
+                var b = p[_ + 4 >>> 2 >>> 0];
+                if (b) return {
+                    type: d.BufferBindingType[b],
                     hasDynamicOffset: !!p[_ + 8 >>> 2 >>> 0],
-                    minBindingSize: ke(_ + 16)
+                    minBindingSize: Be(_ + 16)
                 }
             }
 
             function n(_) {
-                var h = p[_ + 4 >>> 2 >>> 0];
-                if (h) return {
-                    type: f.SamplerBindingType[h]
+                var b = p[_ + 4 >>> 2 >>> 0];
+                if (b) return {
+                    type: d.SamplerBindingType[b]
                 }
             }
 
             function a(_) {
-                var h = p[_ + 4 >>> 2 >>> 0];
-                if (h) return {
-                    sampleType: f.TextureSampleType[h],
-                    viewDimension: f.TextureViewDimension[m[_ + 8 >>> 2 >>> 0]],
+                var b = p[_ + 4 >>> 2 >>> 0];
+                if (b) return {
+                    sampleType: d.TextureSampleType[b],
+                    viewDimension: d.TextureViewDimension[m[_ + 8 >>> 2 >>> 0]],
                     multisampled: !!p[_ + 12 >>> 2 >>> 0]
                 }
             }
 
             function i(_) {
-                var h = p[_ + 4 >>> 2 >>> 0];
-                if (h) return {
-                    access: f.StorageTextureAccess[h],
-                    format: f.TextureFormat[m[_ + 8 >>> 2 >>> 0]],
-                    viewDimension: f.TextureViewDimension[m[_ + 12 >>> 2 >>> 0]]
+                var b = p[_ + 4 >>> 2 >>> 0];
+                if (b) return {
+                    access: d.StorageTextureAccess[b],
+                    format: d.TextureFormat[m[_ + 8 >>> 2 >>> 0]],
+                    viewDimension: d.TextureViewDimension[m[_ + 12 >>> 2 >>> 0]]
                 }
             }
 
             function o(_) {
-                var h = {
+                var b = {
                     binding: p[_ + 4 >>> 2 >>> 0],
                     visibility: p[_ + 8 >>> 2 >>> 0],
                     buffer: t(_ + 24),
@@ -4414,285 +4696,285 @@ var createWebClient = (() => {
                     texture: a(_ + 56),
                     storageTexture: i(_ + 72)
                 };
-                return f.iterateExtensions(_, {
-                    13: w => {
-                        h.externalTexture = {}
+                return d.iterateExtensions(_, {
+                    13: x => {
+                        b.externalTexture = {}
                     }
-                }), h
+                }), b
             }
 
-            function s(_, h) {
-                for (var w = [], S = 0; S < _; ++S) w.push(o(h + 88 * S));
-                return w
+            function s(_, b) {
+                for (var x = [], S = 0; S < _; ++S) x.push(o(b + 88 * S));
+                return x
             }
             var c = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
+                    label: d.makeStringFromOptionalStringView(r + 4),
                     entries: s(p[r + 12 >>> 2 >>> 0], p[r + 16 >>> 2 >>> 0])
                 },
-                u = f.getJsObject(e),
-                d = Hr(0);
-            return f.Internals.jsObjectInsert(d, u.createBindGroupLayout(c)), d
+                l = d.getJsObject(e),
+                u = Kr(0);
+            return d.Internals.jsObjectInsert(u, l.createBindGroupLayout(c)), u
         }
 
-        function J_(e, r) {
+        function Bm(e, r) {
             e >>>= 0, r >>>= 0;
             var t;
             r && (t = {
-                label: f.makeStringFromOptionalStringView(r + 4)
+                label: d.makeStringFromOptionalStringView(r + 4)
             });
-            var n = f.getJsObject(e),
-                a = $r(0);
-            return f.Internals.jsObjectInsert(a, n.createCommandEncoder(t)), a
+            var n = d.getJsObject(e),
+                a = Qr(0);
+            return d.Internals.jsObjectInsert(a, n.createCommandEncoder(t)), a
         }
 
-        function H_(e, r) {
+        function Em(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.makeComputePipelineDesc(r),
-                n = f.getJsObject(e),
-                a = Xr(0);
-            return f.Internals.jsObjectInsert(a, n.createComputePipeline(t)), a
+            var t = d.makeComputePipelineDesc(r),
+                n = d.getJsObject(e),
+                a = et(0);
+            return d.Internals.jsObjectInsert(a, n.createComputePipeline(t)), a
         }
 
-        function z_(e, r) {
+        function Fm(e, r) {
             e >>>= 0, r >>>= 0;
-            for (var t = p[r + 12 >>> 2 >>> 0], n = p[r + 16 >>> 2 >>> 0], a = [], i = 0; i < t; ++i) a.push(f.getJsObject(p[n + 4 * i >>> 2 >>> 0]));
+            for (var t = p[r + 12 >>> 2 >>> 0], n = p[r + 16 >>> 2 >>> 0], a = [], i = 0; i < t; ++i) a.push(d.getJsObject(p[n + 4 * i >>> 2 >>> 0]));
             var o = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
+                    label: d.makeStringFromOptionalStringView(r + 4),
                     bindGroupLayouts: a,
                     immediateSize: p[r + 20 >>> 2 >>> 0]
                 },
-                s = f.getJsObject(e),
-                c = Kr(0);
-            return f.Internals.jsObjectInsert(c, s.createPipelineLayout(o)), c
+                s = d.getJsObject(e),
+                c = rt(0);
+            return d.Internals.jsObjectInsert(c, s.createPipelineLayout(o)), c
         }
 
-        function $_(e, r) {
+        function Im(e, r) {
             e >>>= 0, r >>>= 0;
             var t = {
-                    type: f.QueryType[m[r + 12 >>> 2 >>> 0]],
+                    type: d.QueryType[m[r + 12 >>> 2 >>> 0]],
                     count: p[r + 16 >>> 2 >>> 0]
                 },
-                n = f.getJsObject(e),
-                a = Yr(0);
-            return f.Internals.jsObjectInsert(a, n.createQuerySet(t)), a
+                n = d.getJsObject(e),
+                a = tt(0);
+            return d.Internals.jsObjectInsert(a, n.createQuerySet(t)), a
         }
 
-        function q_(e, r) {
+        function Dm(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.makeRenderPipelineDesc(r),
-                n = f.getJsObject(e),
-                a = Zr(0);
-            return f.Internals.jsObjectInsert(a, n.createRenderPipeline(t)), a
+            var t = d.makeRenderPipelineDesc(r),
+                n = d.getJsObject(e),
+                a = at(0);
+            return d.Internals.jsObjectInsert(a, n.createRenderPipeline(t)), a
         }
 
-        function X_(e, r) {
+        function Mm(e, r) {
             e >>>= 0, r >>>= 0;
             var t;
             r && (t = {
-                label: f.makeStringFromOptionalStringView(r + 4),
-                addressModeU: f.AddressMode[m[r + 12 >>> 2 >>> 0]],
-                addressModeV: f.AddressMode[m[r + 16 >>> 2 >>> 0]],
-                addressModeW: f.AddressMode[m[r + 20 >>> 2 >>> 0]],
-                magFilter: f.FilterMode[m[r + 24 >>> 2 >>> 0]],
-                minFilter: f.FilterMode[m[r + 28 >>> 2 >>> 0]],
-                mipmapFilter: f.MipmapFilterMode[m[r + 32 >>> 2 >>> 0]],
-                lodMinClamp: ee[r + 36 >>> 2 >>> 0],
-                lodMaxClamp: ee[r + 40 >>> 2 >>> 0],
-                compare: f.CompareFunction[m[r + 44 >>> 2 >>> 0]],
-                maxAnisotropy: Te[r + 48 >>> 1 >>> 0]
+                label: d.makeStringFromOptionalStringView(r + 4),
+                addressModeU: d.AddressMode[m[r + 12 >>> 2 >>> 0]],
+                addressModeV: d.AddressMode[m[r + 16 >>> 2 >>> 0]],
+                addressModeW: d.AddressMode[m[r + 20 >>> 2 >>> 0]],
+                magFilter: d.FilterMode[m[r + 24 >>> 2 >>> 0]],
+                minFilter: d.FilterMode[m[r + 28 >>> 2 >>> 0]],
+                mipmapFilter: d.MipmapFilterMode[m[r + 32 >>> 2 >>> 0]],
+                lodMinClamp: te[r + 36 >>> 2 >>> 0],
+                lodMaxClamp: te[r + 40 >>> 2 >>> 0],
+                compare: d.CompareFunction[m[r + 44 >>> 2 >>> 0]],
+                maxAnisotropy: Fe[r + 48 >>> 1 >>> 0]
             });
-            var n = f.getJsObject(e),
-                a = et(0);
-            return f.Internals.jsObjectInsert(a, n.createSampler(t)), a
+            var n = d.getJsObject(e),
+                a = it(0);
+            return d.Internals.jsObjectInsert(a, n.createSampler(t)), a
         }
 
-        function K_(e, r) {
+        function Om(e, r) {
             e >>>= 0, r >>>= 0;
             var t = p[r >>> 2 >>> 0],
                 n;
             if (t !== 0) {
                 var a = m[t + 4 >>> 2 >>> 0],
                     i = t;
-                n = f.TextureViewDimension[m[i + 8 >>> 2 >>> 0]]
+                n = d.TextureViewDimension[m[i + 8 >>> 2 >>> 0]]
             }
             var o = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
-                    size: f.makeExtent3D(r + 28),
+                    label: d.makeStringFromOptionalStringView(r + 4),
+                    size: d.makeExtent3D(r + 28),
                     mipLevelCount: p[r + 44 >>> 2 >>> 0],
                     sampleCount: p[r + 48 >>> 2 >>> 0],
-                    dimension: f.TextureDimension[m[r + 24 >>> 2 >>> 0]],
-                    format: f.TextureFormat[m[r + 40 >>> 2 >>> 0]],
+                    dimension: d.TextureDimension[m[r + 24 >>> 2 >>> 0]],
+                    format: d.TextureFormat[m[r + 40 >>> 2 >>> 0]],
                     usage: p[r + 16 >>> 2 >>> 0],
                     textureBindingViewDimension: n
                 },
                 s = p[r + 52 >>> 2 >>> 0];
             if (s) {
                 var c = p[r + 56 >>> 2 >>> 0];
-                o.viewFormats = Array.from(m.subarray(c >>> 2 >>> 0, c + s * 4 >>> 2 >>> 0), _ => f.TextureFormat[_])
+                o.viewFormats = Array.from(m.subarray(c >>> 2 >>> 0, c + s * 4 >>> 2 >>> 0), _ => d.TextureFormat[_])
             }
-            var u = f.getJsObject(e),
-                d = tt(0);
-            return f.Internals.jsObjectInsert(d, u.createTexture(o)), d
+            var l = d.getJsObject(e),
+                u = st(0);
+            return d.Internals.jsObjectInsert(u, l.createTexture(o)), u
         }
 
-        function Y_(e, r) {
+        function Rm(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e);
-            return f.fillAdapterInfoStruct(t.adapterInfo, r), 1
+            var t = d.getJsObject(e);
+            return d.fillAdapterInfoStruct(t.adapterInfo, r), 1
         }
 
-        function Q_(e, r) {
+        function Wm(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e);
-            return f.fillLimitStruct(t.limits, r), 1
+            var t = d.getJsObject(e);
+            return d.fillLimitStruct(t.limits, r), 1
         }
 
-        function Z_(e, r) {
+        function Lm(e, r) {
             e >>>= 0;
-            var t = f.getJsObject(e);
-            return t.features.has(f.FeatureName[r])
+            var t = d.getJsObject(e);
+            return t.features.has(d.FeatureName[r])
         }
 
-        function em(e, r) {
+        function jm(e, r) {
             e >>>= 0, r >>>= 0;
             var t = p[r >>> 2 >>> 0],
                 n = t,
                 a = p[n + 8 >>> 2 >>> 0],
-                i = Re(a),
+                i = Le(a),
                 o = i.getContext("webgpu");
             if (!o) return 0;
-            o.surfaceLabelWebGPU = f.makeStringFromOptionalStringView(r + 4);
-            var s = rt(0);
-            return f.Internals.jsObjectInsert(s, o), s
+            o.surfaceLabelWebGPU = d.makeStringFromOptionalStringView(r + 4);
+            var s = ot(0);
+            return d.Internals.jsObjectInsert(s, o), s
         }
-        var rm = function(e, r, t) {
+        var Pm = function(e, r, t) {
             e >>>= 0, r >>>= 0, t >>>= 0;
-            var n = f.getJsObject(e),
-                a = Array.from(m.subarray(t >>> 2 >>> 0, t + r * 4 >>> 2 >>> 0), i => f.getJsObject(i));
+            var n = d.getJsObject(e),
+                a = Array.from(m.subarray(t >>> 2 >>> 0, t + r * 4 >>> 2 >>> 0), i => d.getJsObject(i));
             n.submit(a)
         };
 
-        function tm(e, r, t, n, a) {
+        function Gm(e, r, t, n, a) {
             e >>>= 0, r >>>= 0, t = Q(t), n >>>= 0, a >>>= 0;
-            var i = f.getJsObject(e),
-                o = f.getJsObject(r),
-                s = W.subarray(n >>> 0, n + a >>> 0);
+            var i = d.getJsObject(e),
+                o = d.getJsObject(r),
+                s = R.subarray(n >>> 0, n + a >>> 0);
             i.writeBuffer(o, t, s, 0, a)
         }
 
-        function nm(e, r, t, n, a, i) {
+        function Um(e, r, t, n, a, i) {
             e >>>= 0, r >>>= 0, t >>>= 0, n >>>= 0, a >>>= 0, i >>>= 0;
-            var o = f.getJsObject(e),
-                s = f.makeTexelCopyTextureInfo(r),
-                c = f.makeTexelCopyBufferLayout(a),
-                u = f.makeExtent3D(i),
-                d = W.subarray(t >>> 0, t + n >>> 0);
-            o.writeTexture(s, d, c, u)
+            var o = d.getJsObject(e),
+                s = d.makeTexelCopyTextureInfo(r),
+                c = d.makeTexelCopyBufferLayout(a),
+                l = d.makeExtent3D(i),
+                u = R.subarray(t >>> 0, t + n >>> 0);
+            o.writeTexture(s, u, c, l)
         }
 
-        function am(e, r, t, n, a) {
+        function Vm(e, r, t, n, a) {
             e >>>= 0, n >>>= 0, a >>>= 0;
-            var i = f.getJsObject(e);
+            var i = d.getJsObject(e);
             i.draw(r, t, n, a)
         }
 
-        function im(e, r, t, n, a, i) {
+        function Nm(e, r, t, n, a, i) {
             e >>>= 0, n >>>= 0, i >>>= 0;
-            var o = f.getJsObject(e);
+            var o = d.getJsObject(e);
             o.drawIndexed(r, t, n, a, i)
         }
 
-        function om(e) {
+        function Jm(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             r.end()
         }
 
-        function sm(e) {
+        function Hm(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             r.popDebugGroup()
         }
-        var cm = (e, r) => {
-            var t = f.getJsObject(e);
-            t.pushDebugGroup(f.makeStringFromStringView(r))
+        var zm = (e, r) => {
+            var t = d.getJsObject(e);
+            t.pushDebugGroup(d.makeStringFromStringView(r))
         };
 
-        function lm(e, r, t, n, a) {
+        function $m(e, r, t, n, a) {
             e >>>= 0, t >>>= 0, n >>>= 0, a >>>= 0;
-            var i = f.getJsObject(e),
-                o = f.getJsObject(t);
+            var i = d.getJsObject(e),
+                o = d.getJsObject(t);
             n == 0 ? i.setBindGroup(r, o) : i.setBindGroup(r, o, p, a >>> 2, n)
         }
 
-        function um(e, r, t, n, a) {
+        function qm(e, r, t, n, a) {
             e >>>= 0, r >>>= 0, n = Q(n), a = Q(a);
-            var i = f.getJsObject(e),
-                o = f.getJsObject(r);
-            a == -1 && (a = void 0), i.setIndexBuffer(o, f.IndexFormat[t], n, a)
+            var i = d.getJsObject(e),
+                o = d.getJsObject(r);
+            a == -1 && (a = void 0), i.setIndexBuffer(o, d.IndexFormat[t], n, a)
         }
 
-        function fm(e, r) {
+        function Xm(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e),
-                n = f.getJsObject(r);
+            var t = d.getJsObject(e),
+                n = d.getJsObject(r);
             t.setPipeline(n)
         }
 
-        function dm(e, r, t, n, a) {
+        function Km(e, r, t, n, a) {
             e >>>= 0;
-            var i = f.getJsObject(e);
+            var i = d.getJsObject(e);
             i.setScissorRect(r, t, n, a)
         }
 
-        function _m(e, r) {
+        function Ym(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e);
+            var t = d.getJsObject(e);
             t.setStencilReference(r)
         }
 
-        function mm(e, r, t, n, a) {
+        function Qm(e, r, t, n, a) {
             e >>>= 0, t >>>= 0, n = Q(n), a = Q(a);
-            var i = f.getJsObject(e),
-                o = f.getJsObject(t);
+            var i = d.getJsObject(e),
+                o = d.getJsObject(t);
             a == -1 && (a = void 0), i.setVertexBuffer(r, o, n, a)
         }
 
-        function pm(e, r, t, n, a, i, o) {
+        function Zm(e, r, t, n, a, i, o) {
             e >>>= 0;
-            var s = f.getJsObject(e);
+            var s = d.getJsObject(e);
             s.setViewport(r, t, n, a, i, o)
         }
 
-        function gm(e, r) {
+        function ep(e, r) {
             e >>>= 0, r >>>= 0;
-            var t = f.getJsObject(e),
+            var t = d.getJsObject(e),
                 n = [p[r + 24 >>> 2 >>> 0], p[r + 28 >>> 2 >>> 0]];
             n[0] !== 0 && (t.canvas.width = n[0]), n[1] !== 0 && (t.canvas.height = n[1]);
             var a = {
-                    device: f.getJsObject(p[r + 4 >>> 2 >>> 0]),
-                    format: f.TextureFormat[m[r + 8 >>> 2 >>> 0]],
+                    device: d.getJsObject(p[r + 4 >>> 2 >>> 0]),
+                    format: d.TextureFormat[m[r + 8 >>> 2 >>> 0]],
                     usage: p[r + 16 >>> 2 >>> 0],
-                    alphaMode: f.CompositeAlphaMode[m[r + 40 >>> 2 >>> 0]]
+                    alphaMode: d.CompositeAlphaMode[m[r + 40 >>> 2 >>> 0]]
                 },
                 i = p[r + 32 >>> 2 >>> 0];
             if (i) {
                 var o = p[r + 36 >>> 2 >>> 0];
-                a.viewFormats = Array.from(m.subarray(o >>> 2 >>> 0, o + i * 4 >>> 2 >>> 0), d => f.TextureFormat[d])
+                a.viewFormats = Array.from(m.subarray(o >>> 2 >>> 0, o + i * 4 >>> 2 >>> 0), u => d.TextureFormat[u])
             } {
                 var s = p[r >>> 2 >>> 0];
                 if (s !== 0) {
                     var c = m[s + 4 >>> 2 >>> 0],
-                        u = s;
-                    a.colorSpace = f.PredefinedColorSpace[m[u + 8 >>> 2 >>> 0]], a.toneMapping = {
-                        mode: f.ToneMappingMode[m[u + 12 >>> 2 >>> 0]]
+                        l = s;
+                    a.colorSpace = d.PredefinedColorSpace[m[l + 8 >>> 2 >>> 0]], a.toneMapping = {
+                        mode: d.ToneMappingMode[m[l + 12 >>> 2 >>> 0]]
                     }
                 }
             }
             t.configure(a)
         }
 
-        function vm(e, r) {
+        function rp(e, r) {
             e >>>= 0, r >>>= 0;
             var t;
             if (r) {
@@ -4701,206 +4983,273 @@ var createWebClient = (() => {
                     var i = m[a + 4 >>> 2 >>> 0],
                         o = a,
                         s = o + 8,
-                        c = f.ComponentSwizzle[m[s >>> 2 >>> 0]] || "r",
-                        u = f.ComponentSwizzle[m[s + 4 >>> 2 >>> 0]] || "g",
-                        d = f.ComponentSwizzle[m[s + 8 >>> 2 >>> 0]] || "b",
-                        _ = f.ComponentSwizzle[m[s + 12 >>> 2 >>> 0]] || "a";
-                    n = `${c}${u}${d}${_}`
+                        c = d.ComponentSwizzle[m[s >>> 2 >>> 0]] || "r",
+                        l = d.ComponentSwizzle[m[s + 4 >>> 2 >>> 0]] || "g",
+                        u = d.ComponentSwizzle[m[s + 8 >>> 2 >>> 0]] || "b",
+                        _ = d.ComponentSwizzle[m[s + 12 >>> 2 >>> 0]] || "a";
+                    n = `${c}${l}${u}${_}`
                 }
-                var h = p[r + 24 >>> 2 >>> 0],
-                    w = p[r + 32 >>> 2 >>> 0];
+                var b = p[r + 24 >>> 2 >>> 0],
+                    x = p[r + 32 >>> 2 >>> 0];
                 t = {
-                    label: f.makeStringFromOptionalStringView(r + 4),
-                    format: f.TextureFormat[m[r + 12 >>> 2 >>> 0]],
-                    dimension: f.TextureViewDimension[m[r + 16 >>> 2 >>> 0]],
+                    label: d.makeStringFromOptionalStringView(r + 4),
+                    format: d.TextureFormat[m[r + 12 >>> 2 >>> 0]],
+                    dimension: d.TextureViewDimension[m[r + 16 >>> 2 >>> 0]],
                     baseMipLevel: p[r + 20 >>> 2 >>> 0],
-                    mipLevelCount: h === 4294967295 ? void 0 : h,
+                    mipLevelCount: b === 4294967295 ? void 0 : b,
                     baseArrayLayer: p[r + 28 >>> 2 >>> 0],
-                    arrayLayerCount: w === 4294967295 ? void 0 : w,
-                    aspect: f.TextureAspect[m[r + 36 >>> 2 >>> 0]],
+                    arrayLayerCount: x === 4294967295 ? void 0 : x,
+                    aspect: d.TextureAspect[m[r + 36 >>> 2 >>> 0]],
                     usage: p[r + 40 >>> 2 >>> 0],
                     swizzle: n
                 }
             }
-            var S = f.getJsObject(e),
-                E = nt(0);
-            return f.Internals.jsObjectInsert(E, S.createView(t)), E
+            var S = d.getJsObject(e),
+                E = ct(0);
+            return d.Internals.jsObjectInsert(E, S.createView(t)), E
         }
 
-        function bm(e) {
+        function tp(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
+            var r = d.getJsObject(e);
             return r.depthOrArrayLayers
         }
 
-        function hm(e) {
+        function np(e) {
             e >>>= 0;
-            var r = f.getJsObject(e);
-            return f.TextureDimension.indexOf(r.dimension)
+            var r = d.getJsObject(e);
+            return d.TextureDimension.indexOf(r.dimension)
         }
-        var ym = function(e) {
+        var ap = function(e) {
                 e >>>= 0;
                 var r = (() => {
-                    var t = f.getJsObject(e);
+                    var t = d.getJsObject(e);
                     return t.usage
                 })();
                 return BigInt(r)
             },
-            gp = e => {
+            eg = e => {
                 try {
                     return e()
                 } catch (r) {
-                    Ie(r)
+                    Oe(r)
                 }
             },
-            H = {
+            V = {
                 instrumentWasmImports(e) {
                     var r = /^(invoke_.*|__asyncjs__.*)$/;
                     for (let [t, n] of Object.entries(e)) typeof n == "function" && (n.isAsync || r.test(t)) && (e[t] = n = new WebAssembly.Suspending(n))
                 },
                 instrumentWasmExports(e) {
                     var r = /^(fiber_entry|dispatch_current|_emscripten_check_mailbox|_emscripten_thread_free_data|dispatch_current_timeout_target|main_loop_iteration|__wasm_call_ctors|main|__main_argc_argv)$/;
-                    H.asyncExports = new Set;
+                    V.asyncExports = new Set;
                     var t = {};
-                    for (let [n, a] of Object.entries(e)) typeof a == "function" && r.test(n) && (H.asyncExports.add(a), a = H.makeAsyncFunction(a)), t[n] = a;
+                    for (let [n, a] of Object.entries(e)) typeof a == "function" && r.test(n) && (V.asyncExports.add(a), a = V.makeAsyncFunction(a)), t[n] = a;
                     return t
                 },
                 asyncExports: null,
                 isAsyncExport(e) {
-                    return H.asyncExports?.has(e)
+                    return V.asyncExports?.has(e)
                 },
                 handleAsync: async e => {
-                    ve();
+                    ye();
                     try {
                         return await e()
                     } finally {
-                        _e()
+                        ge()
                     }
                 },
-                handleSleep: e => H.handleAsync(() => new Promise(e)),
+                handleSleep: e => V.handleAsync(() => new Promise(e)),
                 makeAsyncFunction(e) {
                     return WebAssembly.promising(e)
                 }
             },
-            aa = e => {
-                var r = l["_" + e];
+            pa = e => {
+                var r = f["_" + e];
                 return r
             },
-            xm = (e, r) => {
+            ip = (e, r) => {
                 L.set(e, r >>> 0)
             },
-            wm = (e, r, t, n, a) => {
+            op = (e, r, t, n, a) => {
                 var i = {
                     string: E => {
-                        var b = 0;
-                        return E != null && E !== 0 && (b = ur(E)), b
+                        var h = 0;
+                        return E != null && E !== 0 && (h = mr(E)), h
                     },
                     array: E => {
-                        var b = Ze(E.length);
-                        return xm(E, b), b
+                        var h = nr(E.length);
+                        return ip(E, h), h
                     }
                 };
 
                 function o(E) {
                     return r === "string" ? C(E) : r === "pointer" ? E >>> 0 : r === "boolean" ? !!E : E
                 }
-                var s = aa(e),
+                var s = pa(e),
                     c = [],
-                    u = 0;
+                    l = 0;
                 if (n)
-                    for (var d = 0; d < n.length; d++) {
-                        var _ = i[t[d]];
-                        _ ? (u || (u = Ye()), c[d] = _(n[d])) : c[d] = n[d]
+                    for (var u = 0; u < n.length; u++) {
+                        var _ = i[t[u]];
+                        _ ? (l || (l = rr()), c[u] = _(n[u])) : c[u] = n[u]
                     }
-                var h = s(...c);
+                var b = s(...c);
 
-                function w(E) {
-                    return u && Qe(u), o(E)
+                function x(E) {
+                    return l && tr(l), o(E)
                 }
                 var S = a?.async;
-                return S ? h.then(w) : (h = w(h), h)
+                return S ? b.then(x) : (b = x(b), b)
             },
-            Cm = (e, r, t, n) => {
+            sp = (e, r, t, n) => {
                 var a = !t || t.every(o => o === "number" || o === "boolean"),
                     i = r !== "string";
-                return i && a && !n ? aa(e) : (...o) => wm(e, r, t, o, n)
+                return i && a && !n ? pa(e) : (...o) => op(e, r, t, o, n)
             };
-        P.init(), l.requestAnimationFrame = I.requestAnimationFrame, l.pauseMainLoop = I.pause, l.resumeMainLoop = I.resume, I.init(), ae.init(), Qc(() => g.newRenderingFrameStarted());
-        for (let e = 0; e < 32; ++e) Lr.push(new Array(e));
-        C_();
+        P.init(), f.requestAnimationFrame = D.requestAnimationFrame, f.pauseMainLoop = D.pause, f.resumeMainLoop = D.resume, D.init(), oe.init(), Wl(() => g.newRenderingFrameStarted());
+        for (let e = 0; e < 32; ++e) Nr.push(new Array(e));
+        om();
         {
-            Vo(), l.print && (Ke = l.print);
-            var We = l.preInit;
-            if (We)
-                for (typeof We == "function" && (l.preInit = We = [We]); We.length > 0;) We.shift()()
+            ls(), f.print && (er = f.print);
+            var Pe = f.preInit;
+            if (Pe)
+                for (typeof Pe == "function" && (f.preInit = Pe = [Pe]); Pe.length > 0;) Pe.shift()()
         }
-        l.cwrap = Cm, l.UTF8ToString = C;
-        var Sm = [kr, Ct, Bt, Ft, It, Dt, Ot, Jt, Xt, Yt, Qt, Zt, rn, tn, an, sn, sr, ln, fn, dn, mn, pn, vn, bn, yn, xn, wn, Cn, Sn, kn, Tn, An, Bn, En, Fn, In, Wn, Ln, jn, Pn, Gn, Un, Vn, Nn, Jn, Hn, zn, $n],
-            Ur = {
-                9394308: e => {
+        f.cwrap = sp, f.UTF8ToString = C;
+        var cp = [Er, Et, Ot, Wt, Lt, jt, Pt, Zt, an, sn, cn, ln, fn, dn, mn, gn, fr, bn, yn, wn, Cn, Sn, Tn, An, En, Fn, In, Dn, Mn, On, Rn, Wn, Ln, jn, Pn, Gn, Hn, zn, $n, qn, Xn, Kn, Yn, Qn, Zn, ea, ra, ta],
+            zr = {
+                9369940: (e, r, t, n) => {
+                    const a = e,
+                        i = r,
+                        o = t,
+                        s = n;
+                    queueMicrotask(() => {
+                        try {
+                            const c = globalThis.__appendMicroProfileStreamDownload;
+                            if (!c || !c(a, i, R.slice(o, o + s))) throw new Error("chunk rejected")
+                        } catch (c) {
+                            globalThis.__cancelMicroProfileStreamDownload?.(a), console.error("[MicroProfiler] unable to append streamed capture data", c)
+                        } finally {
+                            z(o)
+                        }
+                    })
+                },
+                9370431: () => {
+                    f.installMicroProfileBrowserStreamSupport(f)
+                },
+                9370494: () => {
+                    f.activeMicroProfileCaptureRequest = void 0
+                },
+                9370554: () => {
+                    f.onMicroProfileRecordingEnded?.()
+                },
+                9370602: e => {
+                    const r = e;
+                    queueMicrotask(() => {
+                        const t = globalThis.__cancelMicroProfileStreamDownload;
+                        t && t(r)
+                    })
+                },
+                9370746: () => {
+                    f.onMicroProfileRecordingAutoEnabled()
+                },
+                9370798: (e, r) => {
+                    const t = e,
+                        n = r;
+                    queueMicrotask(() => {
+                        const a = globalThis.__commitMicroProfileStreamDownload;
+                        (!a || !a(t, n)) && console.error("[MicroProfiler] unable to commit streamed capture")
+                    })
+                },
+                9371049: () => {
+                    f.onMicroProfileRecordingEnded = void 0
+                },
+                9371105: (e, r, t, n, a, i) => {
+                    const o = e,
+                        s = r,
+                        c = t,
+                        l = n,
+                        u = a,
+                        _ = !!i;
+                    queueMicrotask(() => {
+                        try {
+                            const b = globalThis.__beginMicroProfileStreamDownload,
+                                S = C(s, c).split(/[\/]/).pop() || "MicroProfilerDump.x.html";
+                            (!b || !b(o, S, C(l, u), _)) && console.error("[MicroProfiler] unable to begin streamed capture")
+                        } finally {
+                            z(s), z(l)
+                        }
+                    })
+                },
+                9371677: () => typeof f.installMicroProfileBrowserStreamSupport == "function",
+                9371761: e => {
+                    f.activeMicroProfileCaptureRequest = re.toValue(e)
+                },
+                9371829: () => {
+                    window.__resolveGameExit({
+                        reason: "leave"
+                    })
+                },
+                9371880: () => {
+                    window.__resolveGameExit({
+                        reason: "native_exit"
+                    })
+                },
+                9371937: e => {
+                    window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
+                },
+                9372029: e => {
+                    window.__resolveGameExit({
+                        reason: "join_failed",
+                        statusCode: e
+                    })
+                },
+                9372102: (e, r, t, n, a) => {
+                    var i = {};
+                    i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
+                },
+                9372388: e => {
+                    window.__onExperienceJoined && window.__onExperienceJoined(e)
+                },
+                9372458: () => {
+                    var e = performance.now(),
+                        r = window.__wasmPreInitTime || 0;
+                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
+                },
+                9372623: () => performance.now(),
+                9372653: () => {
+                    window.__resolveGameExit({
+                        reason: "native_exit"
+                    })
+                },
+                9372710: e => {
                     window.__onDefaultLoadingScreenRemoved && window.__onDefaultLoadingScreenRemoved(e)
                 },
-                9394400: e => {
+                9372802: e => {
                     window.__resolveGameExit({
                         reason: C(e)
                     })
                 },
-                9394460: (e, r) => {
+                9372862: e => {
+                    window.__onExperienceLeft && window.__onExperienceLeft(e)
+                },
+                9372928: () => navigator.webdriver ? 1 : 0,
+                9372968: e => {
+                    window.__resolveGameExit({
+                        reason: "teleport_failed",
+                        statusCode: e
+                    })
+                },
+                9373045: () => window.__wasmPreInitTime || 0,
+                9373087: (e, r) => {
                     setTimeout(function() {
                         window.__resolveGameExit({
                             reason: C(e)
                         })
                     }, r)
                 },
-                9394552: () => navigator.webdriver ? 1 : 0,
-                9394592: () => {
-                    window.__resolveGameExit({
-                        reason: "leave"
-                    })
-                },
-                9394643: e => {
-                    window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
-                },
-                9394735: e => {
-                    window.__resolveGameExit({
-                        reason: "teleport_failed",
-                        statusCode: e
-                    })
-                },
-                9394812: (e, r, t, n, a) => {
-                    var i = {};
-                    i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
-                },
-                9395098: () => {
-                    var e = performance.now(),
-                        r = window.__wasmPreInitTime || 0;
-                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
-                },
-                9395263: () => performance.now(),
-                9395293: () => window.__wasmPreInitTime || 0,
-                9395335: () => {
-                    window.__resolveGameExit({
-                        reason: "native_exit"
-                    })
-                },
-                9395392: e => {
-                    window.__onExperienceJoined && window.__onExperienceJoined(e)
-                },
-                9395462: e => {
-                    window.__resolveGameExit({
-                        reason: "join_failed",
-                        statusCode: e
-                    })
-                },
-                9395535: e => {
-                    window.__onExperienceLeft && window.__onExperienceLeft(e)
-                },
-                9395601: () => {
-                    window.__resolveGameExit({
-                        reason: "native_exit"
-                    })
-                },
-                9395658: () => {
+                9373179: () => {
                     if (window.__rbxTabPrompt) return;
                     const e = "padding:10px 16px;border:0;border-radius:8px;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;";
                     window.__rbxTabPrompt = {
@@ -4920,11 +5269,11 @@ var createWebClient = (() => {
                             s.style.cssText = "display:flex;justify-content:flex-end;gap:10px;";
                             const c = document.createElement("button");
                             c.type = "button", c.style.cssText = e + "background:#4b4d50;";
-                            const u = document.createElement("button");
-                            u.type = "button", u.style.cssText = e + "background:#335fff;", s.append(c, u), n.append(a, i, o, s), t.appendChild(n);
-                            const d = {
+                            const l = document.createElement("button");
+                            l.type = "button", l.style.cssText = e + "background:#335fff;", s.append(c, l), n.append(a, i, o, s), t.appendChild(n);
+                            const u = {
                                 setText(_) {
-                                    _.heading !== void 0 && (a.textContent = _.heading), _.description !== void 0 && (i.textContent = _.description), _.cancelLabel !== void 0 && (c.textContent = _.cancelLabel), _.openLabel !== void 0 && (u.textContent = _.openLabel ?? "", u.style.display = _.openLabel === null ? "none" : "")
+                                    _.heading !== void 0 && (a.textContent = _.heading), _.description !== void 0 && (i.textContent = _.description), _.cancelLabel !== void 0 && (c.textContent = _.cancelLabel), _.openLabel !== void 0 && (l.textContent = _.openLabel ?? "", l.style.display = _.openLabel === null ? "none" : "")
                                 },
                                 showError(_) {
                                     o.textContent = _, o.style.display = "block"
@@ -4945,21 +5294,136 @@ var createWebClient = (() => {
                                     return t.isConnected && t.style.display !== "none"
                                 },
                                 focus() {
-                                    (u.style.display === "none" ? c : u).focus()
+                                    (l.style.display === "none" ? c : l).focus()
                                 }
                             };
-                            return d.setText(r), c.onclick = () => r.onCancel(), u.onclick = () => r.onOpen(), document.body.appendChild(t), d
+                            return u.setText(r), c.onclick = () => r.onCancel(), l.onclick = () => r.onOpen(), document.body.appendChild(t), u
                         }
                     }
                 },
-                9398637: (e, r, t, n) => {
+                9376158: () => {
+                    const e = window.__rbxWebViewTabState;
+                    e && typeof e.dispose == "function" && e.dispose()
+                },
+                9376272: (e, r, t, n, a, i, o) => {
+                    const s = C(e),
+                        c = C(r),
+                        l = t,
+                        u = n,
+                        _ = a,
+                        b = i,
+                        x = o;
+                    console.log("[WebView JS] js_create_webview called:", {
+                        url: s,
+                        title: c,
+                        isVisible: l,
+                        showBackButton: u
+                    }), window.__rbxGenericChallengeListenerInstalled || (window.addEventListener("message", function(A) {
+                        let M;
+                        try {
+                            M = new URL(A.origin).hostname
+                        } catch {
+                            return
+                        }
+                        if (!M.endsWith(".roblox.com") && !M.endsWith(".rbxcdn.com") && !M.endsWith(".robloxlabs.com") && !M.endsWith(".rbx.com")) return;
+                        const $ = A.data && A.data.genericChallengeResponse;
+                        if (!$) return;
+                        console.log("[WebView JS] relaying genericChallengeResponse:", $.type, $.data);
+                        const U = JSON.stringify({
+                                moduleID: "Navigation",
+                                functionName: "navigateToFeature",
+                                params: {
+                                    params: {
+                                        feature: $.type,
+                                        data: $.data
+                                    }
+                                }
+                            }),
+                            O = Z(U);
+                        if (O >= b) {
+                            console.warn("[WebView JS] genericChallengeResponse too large, dropping:", O);
+                            return
+                        }
+                        G(U, _, b), f._webview_on_message()
+                    }), window.__rbxGenericChallengeListenerInstalled = !0);
+                    let S = document.getElementById("rbx-webview-container");
+                    if (S) console.log("[WebView JS] Using existing webview container");
+                    else {
+                        console.log("[WebView JS] Creating new webview container"), S = document.createElement("div"), S.id = "rbx-webview-container", S.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; display: flex; flex-direction: column; background: rgba(0, 0, 0, 0.8);";
+                        const A = document.createElement("div");
+                        A.id = "rbx-webview-titlebar", A.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: #333; color: white; font-family: sans-serif; font-size: 14px; min-height: 40px; box-sizing: border-box;";
+                        const M = document.createElement("span");
+                        M.id = "rbx-webview-title", M.style.cssText = "flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;";
+                        const $ = document.createElement("button");
+                        $.id = "rbx-webview-close", $.textContent = "\u2715", $.style.cssText = "background: #555; border: none; color: white; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 16px; margin-left: 16px;", $.onmouseover = function() {
+                            $.style.background = "#777"
+                        }, $.onmouseout = function() {
+                            $.style.background = "#555"
+                        }, $.onclick = function() {
+                            S.style.display = "none";
+                            const O = document.getElementById("rbx-webview-iframe");
+                            O && (O.src = "about:blank"), f._webview_on_close(Number(S.dataset.rbxStep), 0)
+                        }, A.appendChild(M), A.appendChild($);
+                        const U = document.createElement("iframe");
+                        U.id = "rbx-webview-iframe", U.style.cssText = "flex: 1; border: none; background: white;", U.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups"), U.addEventListener("load", function() {
+                            console.log("[WebView JS] iframe loaded successfully, src:", U.src)
+                        }), U.addEventListener("error", function(O) {
+                            console.error("[WebView JS] iframe load error:", O)
+                        }), S.appendChild(A), S.appendChild(U), document.body.appendChild(S), console.log("[WebView JS] Container appended to document body")
+                    }
+                    S.dataset.rbxStep = String(x);
+                    const E = document.getElementById("rbx-webview-title"),
+                        h = document.getElementById("rbx-webview-iframe"),
+                        I = document.getElementById("rbx-webview-close");
+                    E && (E.textContent = c || ""), h ? s && s.length > 0 ? (console.log("[WebView JS] Setting iframe src to:", s), h.src = s) : console.log("[WebView JS] Not setting iframe src, url is empty or null") : console.error("[WebView JS] iframe element not found!"), I && (I.style.display = u ? "block" : "none"), console.log("[WebView JS] Setting container visibility:", l ? "flex" : "none"), S.style.display = l ? "flex" : "none"
+                },
+                9380756: (e, r, t, n) => {
+                    const a = window.__rbxWebViewTabState;
+                    if (!a || a.completed) return;
+                    const i = (e ? C(e) : "") || null,
+                        o = r ? C(r) : null,
+                        s = i !== null && i !== a.url;
+                    if (i !== null && (a.url = i), o !== null && (a.title = o, a.tab || a.resetToOpenStep()), s && a.tab && (a.closeTab(), a.resetToOpenStep()), !!t) {
+                        if (n) {
+                            a.showPrompt();
+                            return
+                        }
+                        a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
+                    }
+                },
+                9381347: (e, r, t, n, a, i) => {
+                    const o = e ? C(e) : null,
+                        s = r ? C(r) : null,
+                        c = t,
+                        l = n,
+                        u = a,
+                        _ = i;
+                    console.log("[WebView JS] js_mutate_webview called:", {
+                        url: o,
+                        title: s,
+                        hasVisibility: c,
+                        isVisible: l,
+                        hasBackButton: u,
+                        showBackButton: _
+                    });
+                    const b = document.getElementById("rbx-webview-container");
+                    if (!b) {
+                        console.warn("[WebView JS] mutate called but container doesn't exist!");
+                        return
+                    }
+                    const x = document.getElementById("rbx-webview-title"),
+                        S = document.getElementById("rbx-webview-iframe"),
+                        E = document.getElementById("rbx-webview-close");
+                    x && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), x.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && u && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", l ? "flex" : "none"), b.style.display = l ? "flex" : "none")
+                },
+                9382538: (e, r, t, n) => {
                     const a = C(e),
                         i = C(r),
                         o = !!t,
                         s = n,
                         c = window.__rbxWebViewTabState;
                     c && typeof c.dispose == "function" && c.dispose();
-                    const u = {
+                    const l = {
                         step: s,
                         url: a,
                         title: i,
@@ -4974,8 +5438,8 @@ var createWebClient = (() => {
                         dispose() {
                             this.completed || (this.completed = !0, this.closeTab(), this.prompt.remove(), window.__rbxWebViewTabState === this && (window.__rbxWebViewTabState = null))
                         },
-                        finish(d) {
-                            this.completed || (this.dispose(), l._webview_on_close(this.step, d ? 1 : 0))
+                        finish(u) {
+                            this.completed || (this.dispose(), f._webview_on_close(this.step, u ? 1 : 0))
                         },
                         resetToOpenStep() {
                             this.tab = null, this.prompt.hideError(), this.prompt.setText({
@@ -4993,12 +5457,12 @@ var createWebClient = (() => {
                         },
                         openTab() {
                             this.prompt.hideError();
-                            const d = window.open(this.url, "_blank");
-                            if (!d) {
+                            const u = window.open(this.url, "_blank");
+                            if (!u) {
                                 this.prompt.showError(window.__rbxTabPrompt.blockedMessage);
                                 return
                             }
-                            this.tab = d, this.prompt.setText({
+                            this.tab = u, this.prompt.setText({
                                 heading: "Complete this step in the other tab",
                                 description: "Gameplay will remain blocked until you return here and select Done.",
                                 cancelLabel: "Done",
@@ -5006,12 +5470,12 @@ var createWebClient = (() => {
                             }), this.prompt.focus()
                         }
                     };
-                    u.prompt = window.__rbxTabPrompt.create({
-                        onCancel: () => u.finish(!u.tab),
-                        onOpen: () => u.openTab()
-                    }), window.__rbxWebViewTabState = u, o || u.hidePrompt(), u.resetToOpenStep()
+                    l.prompt = window.__rbxTabPrompt.create({
+                        onCancel: () => l.finish(!l.tab),
+                        onOpen: () => l.openTab()
+                    }), window.__rbxWebViewTabState = l, o || l.hidePrompt(), l.resetToOpenStep()
                 },
-                9400432: () => {
+                9384333: () => {
                     console.log("[WebView JS] js_close_webview called");
                     const e = document.getElementById("rbx-webview-container");
                     if (e) {
@@ -5020,137 +5484,25 @@ var createWebClient = (() => {
                         r && (r.src = "about:blank")
                     } else console.warn("[WebView JS] close called but container doesn't exist")
                 },
-                9400862: (e, r, t, n, a, i, o) => {
-                    const s = C(e),
-                        c = C(r),
-                        u = t,
-                        d = n,
-                        _ = a,
-                        h = i,
-                        w = o;
-                    console.log("[WebView JS] js_create_webview called:", {
-                        url: s,
-                        title: c,
-                        isVisible: u,
-                        showBackButton: d
-                    }), window.__rbxGenericChallengeListenerInstalled || (window.addEventListener("message", function(A) {
-                        let O;
-                        try {
-                            O = new URL(A.origin).hostname
-                        } catch {
-                            return
-                        }
-                        if (!O.endsWith(".roblox.com") && !O.endsWith(".rbxcdn.com") && !O.endsWith(".robloxlabs.com") && !O.endsWith(".rbx.com")) return;
-                        const z = A.data && A.data.genericChallengeResponse;
-                        if (!z) return;
-                        console.log("[WebView JS] relaying genericChallengeResponse:", z.type, z.data);
-                        const G = JSON.stringify({
-                                moduleID: "Navigation",
-                                functionName: "navigateToFeature",
-                                params: {
-                                    params: {
-                                        feature: z.type,
-                                        data: z.data
-                                    }
-                                }
-                            }),
-                            M = re(G);
-                        if (M >= h) {
-                            console.warn("[WebView JS] genericChallengeResponse too large, dropping:", M);
-                            return
-                        }
-                        U(G, _, h), l._webview_on_message()
-                    }), window.__rbxGenericChallengeListenerInstalled = !0);
-                    let S = document.getElementById("rbx-webview-container");
-                    if (S) console.log("[WebView JS] Using existing webview container");
-                    else {
-                        console.log("[WebView JS] Creating new webview container"), S = document.createElement("div"), S.id = "rbx-webview-container", S.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; display: flex; flex-direction: column; background: rgba(0, 0, 0, 0.8);";
-                        const A = document.createElement("div");
-                        A.id = "rbx-webview-titlebar", A.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: #333; color: white; font-family: sans-serif; font-size: 14px; min-height: 40px; box-sizing: border-box;";
-                        const O = document.createElement("span");
-                        O.id = "rbx-webview-title", O.style.cssText = "flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;";
-                        const z = document.createElement("button");
-                        z.id = "rbx-webview-close", z.textContent = "\u2715", z.style.cssText = "background: #555; border: none; color: white; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 16px; margin-left: 16px;", z.onmouseover = function() {
-                            z.style.background = "#777"
-                        }, z.onmouseout = function() {
-                            z.style.background = "#555"
-                        }, z.onclick = function() {
-                            S.style.display = "none";
-                            const M = document.getElementById("rbx-webview-iframe");
-                            M && (M.src = "about:blank"), l._webview_on_close(Number(S.dataset.rbxStep), 0)
-                        }, A.appendChild(O), A.appendChild(z);
-                        const G = document.createElement("iframe");
-                        G.id = "rbx-webview-iframe", G.style.cssText = "flex: 1; border: none; background: white;", G.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups"), G.addEventListener("load", function() {
-                            console.log("[WebView JS] iframe loaded successfully, src:", G.src)
-                        }), G.addEventListener("error", function(M) {
-                            console.error("[WebView JS] iframe load error:", M)
-                        }), S.appendChild(A), S.appendChild(G), document.body.appendChild(S), console.log("[WebView JS] Container appended to document body")
-                    }
-                    S.dataset.rbxStep = String(w);
-                    const E = document.getElementById("rbx-webview-title"),
-                        b = document.getElementById("rbx-webview-iframe"),
-                        D = document.getElementById("rbx-webview-close");
-                    E && (E.textContent = c || ""), b ? s && s.length > 0 ? (console.log("[WebView JS] Setting iframe src to:", s), b.src = s) : console.log("[WebView JS] Not setting iframe src, url is empty or null") : console.error("[WebView JS] iframe element not found!"), D && (D.style.display = d ? "block" : "none"), console.log("[WebView JS] Setting container visibility:", u ? "flex" : "none"), S.style.display = u ? "flex" : "none"
+                9384763: () => {
+                    document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), document.documentElement.requestFullscreen())
                 },
-                9405346: (e, r, t, n, a, i) => {
-                    const o = e ? C(e) : null,
-                        s = r ? C(r) : null,
-                        c = t,
-                        u = n,
-                        d = a,
-                        _ = i;
-                    console.log("[WebView JS] js_mutate_webview called:", {
-                        url: o,
-                        title: s,
-                        hasVisibility: c,
-                        isVisible: u,
-                        hasBackButton: d,
-                        showBackButton: _
-                    });
-                    const h = document.getElementById("rbx-webview-container");
-                    if (!h) {
-                        console.warn("[WebView JS] mutate called but container doesn't exist!");
-                        return
-                    }
-                    const w = document.getElementById("rbx-webview-title"),
-                        S = document.getElementById("rbx-webview-iframe"),
-                        E = document.getElementById("rbx-webview-close");
-                    w && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), w.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && d && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", u ? "flex" : "none"), h.style.display = u ? "flex" : "none")
-                },
-                9406537: () => {
-                    const e = window.__rbxWebViewTabState;
-                    e && typeof e.dispose == "function" && e.dispose()
-                },
-                9406651: (e, r, t, n) => {
-                    const a = window.__rbxWebViewTabState;
-                    if (!a || a.completed) return;
-                    const i = (e ? C(e) : "") || null,
-                        o = r ? C(r) : null,
-                        s = i !== null && i !== a.url;
-                    if (i !== null && (a.url = i), o !== null && (a.title = o, a.tab || a.resetToOpenStep()), s && a.tab && (a.closeTab(), a.resetToOpenStep()), !!t) {
-                        if (n) {
-                            a.showPrompt();
-                            return
-                        }
-                        a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
-                    }
-                },
-                9407242: () => {
+                9384959: () => {
                     const e = document.getElementById("canvas");
                     e ? document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), e.requestFullscreen()) : console.log("#canvas element not found. Aborting fullscreen request.")
                 },
-                9407568: () => l.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
-                9407640: () => {
-                    const e = l.preinitializedWebGPUDevice;
+                9385285: () => f.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
+                9385359: () => f.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
+                9385431: () => {
+                    const e = f.preinitializedWebGPUDevice;
                     e.rbxDeviceLost = !1, e.lost.then(function(r) {
                         e.rbxDeviceLost = !0, console.error("[WebGPU] Device LOST:", r.reason, r.message)
                     })
                 },
-                9407867: () => l.preinitializedWebGPUDevice ? 1 : 0,
-                9407924: () => l.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
-                9407998: () => l.getRandomValue(),
-                9408034: () => {
-                    if (l.getRandomValue === void 0) try {
+                9385658: () => f.preinitializedWebGPUDevice ? 1 : 0,
+                9385715: () => f.getRandomValue(),
+                9385751: () => {
+                    if (f.getRandomValue === void 0) try {
                         var e = typeof window == "object" ? window : self,
                             r = typeof e.crypto < "u" ? e.crypto : e.msCrypto;
                         r = r === void 0 ? n : r;
@@ -5158,7 +5510,7 @@ var createWebClient = (() => {
                             var i = new Uint32Array(1);
                             return r.getRandomValues(i), i[0] >>> 0
                         };
-                        t(), l.getRandomValue = t
+                        t(), f.getRandomValue = t
                     } catch {
                         try {
                             var n = require("crypto"),
@@ -5166,45 +5518,45 @@ var createWebClient = (() => {
                                     var o = n.randomBytes(4);
                                     return (o[0] << 24 | o[1] << 16 | o[2] << 8 | o[3]) >>> 0
                                 };
-                            a(), l.getRandomValue = a
+                            a(), f.getRandomValue = a
                         } catch {
                             throw "No secure random number generator found"
                         }
                     }
                 },
-                9408810: () => typeof wasmOffsetConverter < "u",
-                9408867: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9409068: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = l.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
-                9409274: (e, r) => {
+                9386527: () => typeof wasmOffsetConverter < "u",
+                9386584: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9386785: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = f.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
+                9386991: (e, r) => {
                     _as_script_node = context.createScriptProcessor(r, 0, e)
                 },
-                9409338: () => {
+                9387055: () => {
                     _as_script_node.connect(context.destination), _as_script_node.onaudioprocess = function(e) {
                         _as_output_buffer = e.outputBuffer, FMOD_JS_MixFunction(_as_output_buffer.getChannelData(0).length)
                     }
                 },
-                9409576: () => {
+                9387293: () => {
                     _as_script_node.disconnect(context.destination)
                 },
-                9409629: (e, r, t, n) => {
-                    for (var a = ee.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
+                9387346: (e, r, t, n) => {
+                    for (var a = te.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
                         for (var o = _as_output_buffer.getChannelData(i), s = 0; s < t; s++) o[s + r] = a[s * n + i]
                 },
-                9409904: () => {
+                9387621: () => {
                     context.suspend()
                 },
-                9409927: () => {
+                9387644: () => {
                     context.resume()
                 },
-                9409949: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9410150: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
-                9410565: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = l.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = l.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
-                9410958: (e, r) => {
+                9387666: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9387867: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
+                9388282: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = f.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = f.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
+                9388675: (e, r) => {
                     mSpeakerChannelCount = e;
                     const t = r;
-                    return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = l.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
+                    return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = f.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
                 },
-                9411341: () => {
+                9389058: () => {
                     window.waitForAudioWorklet = function(e, r) {
                         var t = null;
                         if (e()) t = setInterval(function() {
@@ -5214,10 +5566,10 @@ var createWebClient = (() => {
                         return t
                     }
                 },
-                9411613: (e, r, t, n) => {
-                    mFastpathPayload = {}, mFastpathPayload.heapBuffer = ee.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
+                9389330: (e, r, t, n) => {
+                    mFastpathPayload = {}, mFastpathPayload.heapBuffer = te.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
                 },
-                9411824: () => {
+                9389541: () => {
                     mModuleLoading || (mModuleLoading = !0, mAddModuleRef++, mContext.resume().then(function() {
                         mContext.audioWorklet.addModule(mUrl).then(function() {
                             mAddModuleRef === 1 && (mWorkletNode = new AudioWorkletNode(mContext, "audio-processor", {
@@ -5232,82 +5584,122 @@ var createWebClient = (() => {
                         mModulePolling = !1, mAddModuleRef--, console.log("Error with mContext.resume()"), console.log(e)
                     }))
                 },
-                9412828: () => {
+                9390545: () => {
                     mStartInterval && clearInterval(mStartInterval), mStopInterval && clearInterval(mStopInterval), mSuspendInterval && clearInterval(mSuspendInterval), mResumeInterval && clearInterval(mResumeInterval), mWorkletNode && (mWorkletNodeConnected && mWorkletNode.disconnect(), mWorkletNode.port.onmessage = null, delete mWorkletNode), mContext && (mContext.close(), delete mContext)
                 },
-                9413246: () => {
+                9390963: () => {
                     mStartInterval = waitForAudioWorklet(function() {
                         return mWorkletNode === null && mModulePolling
                     }, function() {
                         mWorkletNode && (mWorkletNode.connect(mContext.destination), mWorkletNodeConnected = !0)
                     })
                 },
-                9413464: () => {
+                9391181: () => {
                     mStartInterval && (clearInterval(mStartInterval), mStartInterval = null), mStopInterval && (clearInterval(mStopInterval), mStopInterval = null), mModulePolling = !1, mWorkletNode && mWorkletNodeConnected && (mWorkletNode.disconnect(), mWorkletNodeConnected = !1)
                 },
-                9413750: (e, r, t) => {
+                9391467: (e, r, t) => {
                     const n = e,
                         a = r,
                         i = t;
-                    for (var o = ee.subarray(n / 4 >>> 0, n / 4 + a * i >>> 0), s = 0; s < i; s++) {
-                        const u = s * a;
-                        for (var c = 0; c < a; c++) mOutputData[c + u] = o[c * i + s]
+                    for (var o = te.subarray(n / 4 >>> 0, n / 4 + a * i >>> 0), s = 0; s < i; s++) {
+                        const l = s * a;
+                        for (var c = 0; c < a; c++) mOutputData[c + l] = o[c * i + s]
                     }
                 },
-                9414170: (e, r, t, n) => {
+                9391887: (e, r, t, n) => {
                     const a = e,
                         i = r,
                         o = t,
                         s = n;
-                    var c = ee.subarray(a / 4 >>> 0, a / 4 + i * o >>> 0);
-                    const u = o * s * i;
-                    for (var d = 0; d < o; d++) {
-                        const h = d * i + u;
-                        for (var _ = 0; _ < i; _++) mOutputData[_ + h] = c[_ * o + d]
+                    var c = te.subarray(a / 4 >>> 0, a / 4 + i * o >>> 0);
+                    const l = o * s * i;
+                    for (var u = 0; u < o; u++) {
+                        const b = u * i + l;
+                        for (var _ = 0; _ < i; _++) mOutputData[_ + b] = c[_ * o + u]
                     }
                 },
-                9414694: () => {
+                9392411: () => {
                     mContext && mContext.suspend()
                 },
-                9414736: () => (mContext && mContext.resume(), mWorkletNode),
-                9414798: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
-                9415087: (e, r) => {
+                9392453: () => (mContext && mContext.resume(), mWorkletNode),
+                9392515: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
+                9392804: (e, r) => {
                     const t = e,
                         n = r,
                         a = navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent);
                     return console.log("[FMOD] DSP buffer size override " + (a && n ? "ON" : "OFF") + " (android=" + (a ? "yes" : "no") + ", bufferSize=" + t + (t !== 0 && !n ? " invalid" : "") + ")"), a ? 1 : 0
                 },
-                9415549: (e, r, t, n) => {
+                9393266: (e, r, t, n) => {
                     const i = C(e).split(/[\/]/).pop() || "MicroProfilerDump.html";
                     if (globalThis.__downloadMicroProfile) {
-                        const o = W.slice(r, r + t),
+                        const o = R.slice(r, r + t),
                             s = n ? "application/octet-stream" : "text/html;charset=utf-8";
                         globalThis.__downloadMicroProfile(o, i, s)
-                    } else console.error("[MicroProfile] browser download helper is unavailable")
+                    } else console.error("[MicroProfiler] browser download helper is unavailable")
                 },
-                9415958: (e, r) => {
+                9393676: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9416074: (e, r) => {
+                9393792: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9416190: e => {
+                9393908: e => {
                     console.warn("[wasm-cors] engine sent non-allowlisted request header: " + C(e))
                 },
-                9416287: (e, r) => {
-                    l.saveIxpSettings && l.saveIxpSettings(C(e, r))
+                9394005: (e, r) => {
+                    f.saveIxpSettings && f.saveIxpSettings(C(e, r))
                 }
             };
 
-        function ia(e, r) {
+        function ga(e, r, t, n) {
+            const a = navigator.getGamepads()[e];
+            if (a) {
+                if (a.vibrationActuator) {
+                    a.vibrationActuator.playEffect("dual-rumble", {
+                        startDelay: 0,
+                        duration: n,
+                        strongMagnitude: r,
+                        weakMagnitude: t
+                    }).catch(() => {});
+                    return
+                }
+                for (const i of a.hapticActuators || []) Promise.resolve(i.pulse(Math.max(r, t), n)).catch(() => {})
+            }
+        }
+        ga.sig = "viffi";
+
+        function va(e) {
+            const r = navigator.getGamepads()[e];
+            if (r) {
+                if (r.vibrationActuator) {
+                    r.vibrationActuator.reset().catch(() => {});
+                    return
+                }
+                for (const t of r.hapticActuators || []) Promise.resolve(t.reset ? t.reset() : t.pulse(0, 1)).catch(() => {})
+            }
+        }
+        va.sig = "vi";
+
+        function ba(e, r) {
+            const t = C(r),
+                n = navigator.getGamepads()[e];
+            if (!n) return 0;
+            const a = n.vibrationActuator;
+            if (a) return a.effects ? a.effects.includes(t) ? 1 : 0 : a.type ? a.type === t ? 1 : 0 : t === "dual-rumble" ? 1 : 0;
+            const i = n.hapticActuators;
+            return i && i.length > 0 && t === "dual-rumble" ? 1 : 0
+        }
+        ba.sig = "iii";
+
+        function ha(e, r) {
             const t = C(e),
                 n = (window.__rbxShareRequest || 0) + 1;
             window.__rbxShareRequest = n;
@@ -5319,22 +5711,22 @@ var createWebClient = (() => {
                 o = () => navigator.clipboard.writeText(t),
                 s = _ => _ && _.name === "AbortError",
                 c = _ => _ && _.name === "InvalidStateError",
-                u = _ => _ && _.name === "NotAllowedError",
-                d = _ => {
+                l = _ => _ && _.name === "NotAllowedError",
+                u = _ => {
                     if (window.__rbxShareRequest !== n) return;
-                    const h = () => {
+                    const b = () => {
                             E.remove(), window.__rbxSharePrompt === E && (window.__rbxSharePrompt = null)
                         },
-                        w = () => o().then(h, () => E.showError("The browser blocked copying to the clipboard.")),
+                        x = () => o().then(b, () => E.showError("The browser blocked copying to the clipboard.")),
                         S = () => navigator.share({
                             text: t
-                        }).then(h, b => {
-                            if (!c(b)) {
-                                if (s(b)) {
-                                    h();
+                        }).then(b, h => {
+                            if (!c(h)) {
+                                if (s(h)) {
+                                    b();
                                     return
                                 }
-                                w()
+                                x()
                             }
                         }),
                         E = window.__rbxTabPrompt.create({
@@ -5342,8 +5734,8 @@ var createWebClient = (() => {
                             description: t,
                             cancelLabel: "Cancel",
                             openLabel: _ ? "Share" : "Copy",
-                            onCancel: h,
-                            onOpen: _ ? S : w
+                            onCancel: b,
+                            onOpen: _ ? S : x
                         });
                     window.__rbxSharePrompt = E, E.focus()
                 };
@@ -5352,21 +5744,21 @@ var createWebClient = (() => {
                     text: t
                 }).catch(_ => {
                     if (!(s(_) || c(_))) {
-                        if (u(_)) {
-                            d(!0);
+                        if (l(_)) {
+                            u(!0);
                             return
                         }
-                        o().catch(() => d(!1))
+                        o().catch(() => u(!1))
                     }
                 });
                 return
             }
-            o().catch(() => d(!1))
+            o().catch(() => u(!1))
         }
-        ia.sig = "vii";
+        ha.sig = "vii";
 
-        function oa(e, r, t) {
-            return H.handleAsync(async () => {
+        function ya(e, r, t) {
+            return V.handleAsync(async () => {
                 const n = t === 1 / 0 ? void 0 : t,
                     a = Atomics.waitAsync(m, e >> 2, r, n);
                 if (a.async) {
@@ -5376,183 +5768,183 @@ var createWebClient = (() => {
                 return a.value === "ok" ? 0 : a.value === "not-equal" ? 1 : 2
             })
         }
-        oa.sig = "iiid";
+        ya.sig = "iiid";
 
-        function sa(e) {
-            const r = l.inputContainer,
-                t = l.currentInput;
+        function wa() {
+            f.currentInput && f.currentInput.focus()
+        }
+        wa.sig = "v";
+
+        function xa(e, r, t, n, a) {
+            for (const s of [f.inputElement, f.textAreaElement]) s && (s.style.display = "none");
+            const i = t ? f.textAreaElement : f.inputElement;
+            t ? i.rows = n ? 2 : 1 : i.type = C(e);
+            const o = C(r);
+            o ? i.setAttribute("inputmode", o) : i.removeAttribute("inputmode"), a ? (i.removeAttribute("autocomplete"), i.removeAttribute("autocorrect"), i.removeAttribute("spellcheck")) : (i.setAttribute("autocomplete", "off"), i.setAttribute("autocorrect", "off"), i.setAttribute("spellcheck", "false")), i.readOnly = !1, i.style.display = "block", f.currentInput = i, f.currentInputMultiline = n
+        }
+        xa.sig = "viiiii";
+
+        function Ca(e) {
+            f.currentInput && (f.currentInput.style.textAlign = C(e))
+        }
+        Ca.sig = "vi";
+
+        function Sa() {
+            f.inputContainer && (f.inputContainer.style.clipPath = ""), f.currentInput && (f.currentInput.style.display = "none", f.currentInput = null)
+        }
+        Sa.sig = "v";
+
+        function ka(e) {
+            const r = document.getElementById("canvas"),
+                t = f.inputContainer;
+            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
+        }
+        ka.sig = "vf";
+
+        function Ta(e) {
+            const r = f.inputContainer,
+                t = f.currentInput;
             r && t && (t.style.background = e ? "none" : "white", r.style.zIndex = e ? 100 : -100)
         }
-        sa.sig = "vi";
+        Ta.sig = "vi";
 
-        function ca(e, r) {
-            const t = l.currentInput;
+        function Aa(e, r, t, n, a, i) {
+            const o = f.currentInput;
+            if (!o) return;
+            const s = `rbx-${C(e)}`,
+                c = window.__wasmLoaderContext.engineBase + C(r),
+                l = t > 0 ? t : 400;
+            if (o.style.fontFamily = `"${s}", sans-serif`, o.style.fontWeight = `${l}`, o.style.fontSize = `${n}px`, o.style.fontStyle = a ? "italic" : "normal", s in f.fontMap) return;
+            const u = performance.now(),
+                _ = {
+                    weight: `${l}`,
+                    style: a ? "italic" : "normal"
+                },
+                b = i ? fetch(c).then(x => {
+                    if (!x.ok) throw new Error(`HTTP ${x.status}`);
+                    return x.arrayBuffer()
+                }).then(x => new FontFace(s, x, _).load()) : new FontFace(s, `url(${JSON.stringify(c)})`, _).load();
+            f.fontMap[s] = b.then(x => (document.fonts.add(x), x), x => {
+                delete f.fontMap[s];
+                const S = Array.from(document.fonts).map(E => `${E.family}:${E.status}`);
+                console.error(`[HtmlTextInput] font load failed name=${s} url=${c} after ${Math.round(performance.now()-u)}ms`, x, `page font faces: ${S.join(", ")}`)
+            })
+        }
+        Aa.sig = "viiifii";
+
+        function Ba() {
+            const e = f.inputContainer,
+                r = f.currentInput;
+            e && r && (e.style.zIndex = -100, r.blur())
+        }
+        Ba.sig = "v";
+
+        function Ea(e) {
+            f.currentInput && (f.currentInput.style.lineHeight = e > 0 ? `${e}px` : "")
+        }
+        Ea.sig = "vf";
+
+        function Fa(e, r, t, n) {
+            const a = f.inputContainer,
+                i = f.currentInput;
+            a && i && (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`)
+        }
+        Fa.sig = "vffff";
+
+        function Ia(e, r) {
+            f.currentInput && (f.currentInput.value = C(e, r))
+        }
+        Ia.sig = "vii";
+
+        function Da(e, r) {
+            const t = f.currentInput;
             if (!t) return;
-            const n = l.encoder.encode(t.value),
-                a = s => l.decoder.decode(n.subarray(0, Math.max(0, Math.min(s, n.length)))).length,
+            const n = f.encoder.encode(t.value),
+                a = s => f.decoder.decode(n.subarray(0, Math.max(0, Math.min(s, n.length)))).length,
                 i = a(e),
                 o = a(r);
             t.setSelectionRange(Math.min(i, o), Math.max(i, o), i < o ? "backward" : "forward")
         }
-        ca.sig = "vii";
+        Da.sig = "vii";
 
-        function la(e) {
-            l.currentInput && (l.currentInput.readOnly = e)
+        function Ma(e, r, t, n) {
+            f.currentInput && (f.currentInput.style.color = `rgb(${Math.floor(e*255)} ${Math.floor(r*255)} ${Math.floor(t*255)} / ${n})`)
         }
-        la.sig = "vi";
+        Ma.sig = "vffff";
 
-        function ua(e, r) {
-            l.currentInput && (l.currentInput.value = C(e, r))
-        }
-        ua.sig = "vii";
-
-        function fa(e) {
-            l.currentInput && (l.currentInput.style.textAlign = C(e))
-        }
-        fa.sig = "vi";
-
-        function da(e) {
-            const r = document.getElementById("canvas"),
-                t = l.inputContainer;
-            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
-        }
-        da.sig = "vf";
-
-        function _a(e, r, t, n, a, i) {
-            const o = l.currentInput;
-            if (!o) return;
-            const s = `rbx-${C(e)}`,
-                c = window.__wasmLoaderContext.engineBase + C(r),
-                u = t > 0 ? t : 400;
-            if (o.style.fontFamily = `"${s}", sans-serif`, o.style.fontWeight = `${u}`, o.style.fontSize = `${n}px`, o.style.fontStyle = a ? "italic" : "normal", s in l.fontMap) return;
-            const d = performance.now(),
-                _ = {
-                    weight: `${u}`,
-                    style: a ? "italic" : "normal"
-                },
-                h = i ? fetch(c).then(w => {
-                    if (!w.ok) throw new Error(`HTTP ${w.status}`);
-                    return w.arrayBuffer()
-                }).then(w => new FontFace(s, w, _).load()) : new FontFace(s, `url(${JSON.stringify(c)})`, _).load();
-            l.fontMap[s] = h.then(w => (document.fonts.add(w), w), w => {
-                delete l.fontMap[s];
-                const S = Array.from(document.fonts).map(E => `${E.family}:${E.status}`);
-                console.error(`[HtmlTextInput] font load failed name=${s} url=${c} after ${Math.round(performance.now()-d)}ms`, w, `page font faces: ${S.join(", ")}`)
-            })
-        }
-        _a.sig = "viiifii";
-
-        function ma(e, r, t, n) {
-            const a = l.inputContainer,
-                i = l.currentInput;
-            a && i && (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`)
-        }
-        ma.sig = "vffff";
-
-        function pa() {
-            const e = l.inputContainer,
-                r = l.currentInput;
-            e && r && (e.style.zIndex = -100, r.blur())
-        }
-        pa.sig = "v";
-
-        function ga(e, r) {
-            l.pendingBytes && W.set(l.pendingBytes.subarray(0, r), e >>> 0)
-        }
-        ga.sig = "vii";
-
-        function va() {
-            l.currentInput && l.currentInput.focus()
-        }
-        va.sig = "v";
-
-        function ba() {
-            l.inputContainer && (l.inputContainer.style.clipPath = ""), l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
-        }
-        ba.sig = "v";
-
-        function ha(e, r, t, n) {
-            const a = l.inputContainer;
+        function Oa(e, r, t, n) {
+            const a = f.inputContainer;
             if (a) {
                 const i = e > 0 || r > 0 || t > 0 || n > 0;
                 a.style.clipPath = i ? `inset(${e}px ${r}px ${t}px ${n}px)` : ""
             }
         }
-        ha.sig = "vffff";
+        Oa.sig = "vffff";
 
-        function ya(e) {
-            l.currentInput && (l.currentInput.style.lineHeight = e > 0 ? `${e}px` : "")
+        function Ra(e) {
+            f.currentInput && (f.currentInput.readOnly = e)
         }
-        ya.sig = "vf";
+        Ra.sig = "vi";
 
-        function xa(e, r, t, n) {
-            l.currentInput && (l.currentInput.style.color = `rgb(${Math.floor(e*255)} ${Math.floor(r*255)} ${Math.floor(t*255)} / ${n})`)
+        function Wa(e) {
+            f.inputContainer && (f.inputContainer.style.alignItems = C(e))
         }
-        xa.sig = "vffff";
+        Wa.sig = "vi";
 
-        function wa(e) {
-            l.inputContainer && (l.inputContainer.style.alignItems = C(e))
+        function La(e, r) {
+            f.pendingBytes && R.set(f.pendingBytes.subarray(0, r), e >>> 0)
         }
-        wa.sig = "vi";
+        La.sig = "vii";
 
-        function Ca(e, r, t, n, a) {
-            for (const s of [l.inputElement, l.textAreaElement]) s && (s.style.display = "none");
-            const i = t ? l.textAreaElement : l.inputElement;
-            t ? i.rows = n ? 2 : 1 : i.type = C(e);
-            const o = C(r);
-            o ? i.setAttribute("inputmode", o) : i.removeAttribute("inputmode"), a ? (i.removeAttribute("autocomplete"), i.removeAttribute("autocorrect"), i.removeAttribute("spellcheck")) : (i.setAttribute("autocomplete", "off"), i.setAttribute("autocorrect", "off"), i.setAttribute("spellcheck", "false")), i.readOnly = !1, i.style.display = "block", l.currentInput = i, l.currentInputMultiline = n
-        }
-        Ca.sig = "viiiii";
-
-        function vp(e, r, t, n, a, i) {
-            return H.handleAsync(async () => {
+        function rg(e, r, t, n, a, i) {
+            return V.handleAsync(async () => {
                 try {
                     const o = t ? "image/png" : "image/jpeg";
                     let s = 0,
                         c = 0,
-                        u = 0;
+                        l = 0;
                     if (typeof ImageDecoder == "function" && await ImageDecoder.isTypeSupported(o)) {
                         const _ = new ImageDecoder({
-                                data: W.subarray(e >>> 0, e + r >>> 0),
+                                data: R.subarray(e >>> 0, e + r >>> 0),
                                 type: o,
                                 premultiplyAlpha: "none",
                                 colorSpaceConversion: "none"
                             }),
-                            h = await _.decode();
-                        s = h.image.codedWidth, c = h.image.codedHeight;
-                        const w = s * c * 4;
-                        if (u = J(w), !u) return h.image.close(), _.close(), -1;
-                        await h.image.copyTo(W.subarray(u >>> 0, u + w >>> 0), {
+                            b = await _.decode();
+                        s = b.image.codedWidth, c = b.image.codedHeight;
+                        const x = s * c * 4;
+                        if (l = H(x), !l) return b.image.close(), _.close(), -1;
+                        await b.image.copyTo(R.subarray(l >>> 0, l + x >>> 0), {
                             format: "RGBA",
                             colorSpace: "srgb"
-                        }), h.image.close(), _.close()
+                        }), b.image.close(), _.close()
                     }
-                    if (!u) {
-                        const d = new Blob([W.subarray(e >>> 0, e + r >>> 0)], {
+                    if (!l) {
+                        const u = new Blob([R.subarray(e >>> 0, e + r >>> 0)], {
                                 type: o
                             }),
-                            _ = await createImageBitmap(d, {
+                            _ = await createImageBitmap(u, {
                                 premultiplyAlpha: "none",
                                 colorSpaceConversion: "none"
                             });
                         s = _.width, c = _.height;
-                        const w = new OffscreenCanvas(s, c).getContext("2d", {
+                        const x = new OffscreenCanvas(s, c).getContext("2d", {
                             willReadFrequently: !0
                         });
-                        w.drawImage(_, 0, 0);
-                        const S = w.getImageData(0, 0, s, c),
+                        x.drawImage(_, 0, 0);
+                        const S = x.getImageData(0, 0, s, c),
                             E = s * c * 4;
-                        if (u = J(E), !u) return _.close(), -1;
-                        W.set(S.data, u >>> 0), _.close()
+                        if (l = H(E), !l) return _.close(), -1;
+                        R.set(S.data, l >>> 0), _.close()
                     }
-                    return m[n >>> 2] = s, m[a >>> 2] = c, m[i >>> 2] = u, 0
+                    return m[n >>> 2] = s, m[a >>> 2] = c, m[i >>> 2] = l, 0
                 } catch (o) {
                     return console.warn("[image_decode] browser decode failed:", o), -1
                 }
             })
         }
 
-        function Sa(e, r) {
+        function ja(e, r) {
             const i = window.__rbxLinkingPrompt;
             i && (i.remove(), window.__rbxLinkingPrompt = null);
             let o = null;
@@ -5561,32 +5953,32 @@ var createWebClient = (() => {
             } catch {}
             if (!o || o.protocol !== "https:" && o.protocol !== "http:") return console.warn("[Linking] openURL rejected a URL that is not http(s)"), 0;
             const s = () => {
-                const d = window.open(o.href, "_blank");
-                if (!d) return !1;
+                const u = window.open(o.href, "_blank");
+                if (!u) return !1;
                 try {
-                    d.opener = null
+                    u.opener = null
                 } catch {}
                 return !0
             };
             if (navigator.userActivation && navigator.userActivation.isActive && s()) return 1;
-            const c = d => {
-                    u.remove(), window.__rbxLinkingPrompt === u && (window.__rbxLinkingPrompt = null), l._linking_on_prompt_result(r, d ? 1 : 0)
+            const c = u => {
+                    l.remove(), window.__rbxLinkingPrompt === l && (window.__rbxLinkingPrompt = null), f._linking_on_prompt_result(r, u ? 1 : 0)
                 },
-                u = window.__rbxTabPrompt.create({
+                l = window.__rbxTabPrompt.create({
                     heading: "Open link in a new tab",
                     description: `This opens ${o.hostname} in a new browser tab.`,
                     cancelLabel: "Cancel",
                     openLabel: "Open",
                     onCancel: () => c(!1),
                     onOpen: () => {
-                        s() ? c(!0) : u.showError(window.__rbxTabPrompt.blockedMessage)
+                        s() ? c(!0) : l.showError(window.__rbxTabPrompt.blockedMessage)
                     }
                 });
-            return window.__rbxLinkingPrompt = u, u.focus(), 2
+            return window.__rbxLinkingPrompt = l, l.focus(), 2
         }
-        Sa.sig = "iii";
+        ja.sig = "iii";
 
-        function ka(e) {
+        function Pa(e) {
             const i = {
                 pendingPresent: null,
                 frameReady: !1,
@@ -5595,107 +5987,32 @@ var createWebClient = (() => {
                 rafInterval: 16.666666666666668,
                 rafsPerSwap: 1
             };
-            i.swap = function(u) {
-                const d = i.pendingPresent;
-                if (i.pendingPresent = null, i.frameReady = !1, i.lastSwapTime = u, i.swapCount = i.swapCount + 1 | 0, !!d) try {
-                    d()
+            i.swap = function(l) {
+                const u = i.pendingPresent;
+                if (i.pendingPresent = null, i.frameReady = !1, i.lastSwapTime = l, i.swapCount = i.swapCount + 1 | 0, !!u) try {
+                    u()
                 } catch (_) {
                     console.error("[FramePacing] present failed", _)
                 }
-            }, l.rbxFramePacing = i;
+            }, f.rbxFramePacing = i;
             const o = [];
             var s = -1;
 
-            function c(u) {
-                requestAnimationFrame(c), s >= 0 && u - s > 1 && (o.push(u - s), o.length == 32 && (o.sort(function(_, h) {
-                    return _ - h
-                }), i.rafInterval = o[8], o.length = 0)), s = u;
-                const d = e ? (i.rafsPerSwap - .5) * i.rafInterval : 15;
-                !i.frameReady || u - i.lastSwapTime < d || i.swap(u)
+            function c(l) {
+                requestAnimationFrame(c), s >= 0 && l - s > 1 && (o.push(l - s), o.length == 32 && (o.sort(function(_, b) {
+                    return _ - b
+                }), i.rafInterval = o[8], o.length = 0)), s = l;
+                const u = e ? (i.rafsPerSwap - .5) * i.rafInterval : 15;
+                !i.frameReady || l - i.lastSwapTime < u || i.swap(l)
             }
             requestAnimationFrame(c)
         }
-        ka.sig = "vi";
+        Pa.sig = "vi";
 
-        function Ta() {
-            return matchMedia("(hover: none), (pointer: coarse)").matches
-        }
-        Ta.sig = "i";
-
-        function Aa() {
-            return l.rbxFramePacing.swapCount
-        }
-        Aa.sig = "i";
-
-        function Ba() {
-            return l && typeof l.getEffectiveDevicePixelRatio == "function" ? l.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
-        }
-        Ba.sig = "d";
-
-        function Ea() {
-            var e = !1;
-            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
-        }
-        Ea.sig = "i";
-
-        function Fa() {
-            return l && typeof l.isMobileDevice == "function" ? l.isMobileDevice() : /Mobi|Android/i.test(navigator.userAgent)
-        }
-        Fa.sig = "i";
-
-        function Ia() {
-            return !matchMedia("(hover: none), (pointer: coarse)").matches
-        }
-        Ia.sig = "i";
-
-        function Da() {
-            return matchMedia("(pointer: fine)").matches
-        }
-        Da.sig = "i";
-
-        function Oa() {
-            l.lastPointerType = "mouse", l.penFiresTouchEvents = null, l.penContactActive = !1;
-            const e = r => {
-                l.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? l.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (l.penContactActive = !1))
-            };
-            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
-                capture: !0,
-                passive: !0
-            });
-            window.addEventListener("touchstart", () => {
-                l.lastPointerType === "pen" && (l.penFiresTouchEvents = !0)
-            }, {
-                capture: !0,
-                passive: !0
-            })
-        }
-        Oa.sig = "v";
-
-        function Ma() {
-            const e = l.lastPointerType;
-            return e === "touch" ? !1 : e !== "pen" ? !0 : (l.penFiresTouchEvents === null && l.penContactActive && (l.penFiresTouchEvents = !1), l.penFiresTouchEvents === !1)
-        }
-        Ma.sig = "i";
-
-        function Ra() {
-            l.rbxFramePacing.frameReady = !0
-        }
-        Ra.sig = "v";
-
-        function Wa(e) {
-            k.keyEvent || (k.keyEvent = e)
-        }
-        Wa.sig = "vi";
-
-        function La() {
-            return l.rbxFramePacing.rafInterval
-        }
-        La.sig = "d";
-
-        function ja() {
-            if (!l._mainLoopChan) {
+        function Ga() {
+            if (!f._mainLoopChan) {
                 var e = new MessageChannel;
-                l._mainLoopChan = e;
+                f._mainLoopChan = e;
                 var r = 1,
                     t = 0;
                 e.port1.onmessage = async function() {
@@ -5704,37 +6021,112 @@ var createWebClient = (() => {
                         setTimeout(a, r - n)
                     }), t = performance.now();
                     try {
-                        await l._main_loop_iteration()
+                        await f._main_loop_iteration()
                     } catch (a) {
-                        console.error("main_loop_iteration threw", a), l.reportEngineError?.(a), a instanceof WebAssembly.RuntimeError && l.markEngineFaulted?.()
+                        f.activeMicroProfileCaptureRequest && (f.activeMicroProfileCaptureRequest.reject(a), f.activeMicroProfileCaptureRequest = void 0), console.error("main_loop_iteration threw", a), f.reportEngineError?.(a), a instanceof WebAssembly.RuntimeError && f.markEngineFaulted?.()
                     }
                     e.port2.postMessage(0)
                 }, e.port2.postMessage(0)
             }
         }
-        ja.sig = "v";
-
-        function Pa(e) {
-            l.rbxFramePacing.rafsPerSwap = e
-        }
-        Pa.sig = "vi";
-
-        function Ga() {
-            l.rbxFramePacing.swap(performance.now())
-        }
         Ga.sig = "v";
 
         function Ua() {
-            return performance.now()
+            f.rbxFramePacing.swap(performance.now())
         }
-        Ua.sig = "d";
+        Ua.sig = "v";
 
         function Va() {
+            f.rbxFramePacing.frameReady = !0
+        }
+        Va.sig = "v";
+
+        function Na() {
+            var e = !1;
+            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
+        }
+        Na.sig = "i";
+
+        function Ja() {
+            return f && typeof f.isMobileDevice == "function" ? f.isMobileDevice() : /Mobi|Android/i.test(navigator.userAgent)
+        }
+        Ja.sig = "i";
+
+        function Ha() {
+            return !matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        Ha.sig = "i";
+
+        function za() {
+            return matchMedia("(pointer: fine)").matches
+        }
+        za.sig = "i";
+
+        function $a() {
+            const e = f.lastPointerType;
+            return e === "touch" ? !1 : e !== "pen" ? !0 : (f.penFiresTouchEvents === null && f.penContactActive && (f.penFiresTouchEvents = !1), f.penFiresTouchEvents === !1)
+        }
+        $a.sig = "i";
+
+        function qa() {
+            return f && typeof f.getEffectiveDevicePixelRatio == "function" ? f.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
+        }
+        qa.sig = "d";
+
+        function Xa() {
+            f.lastPointerType = "mouse", f.penFiresTouchEvents = null, f.penContactActive = !1;
+            const e = r => {
+                f.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? f.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (f.penContactActive = !1))
+            };
+            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
+                capture: !0,
+                passive: !0
+            });
+            window.addEventListener("touchstart", () => {
+                f.lastPointerType === "pen" && (f.penFiresTouchEvents = !0)
+            }, {
+                capture: !0,
+                passive: !0
+            })
+        }
+        Xa.sig = "v";
+
+        function Ka() {
+            return matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        Ka.sig = "i";
+
+        function Ya(e) {
+            k.keyEvent || (k.keyEvent = e)
+        }
+        Ya.sig = "vi";
+
+        function Qa() {
+            return f.rbxFramePacing.rafInterval
+        }
+        Qa.sig = "d";
+
+        function Za() {
+            return f.rbxFramePacing.swapCount
+        }
+        Za.sig = "i";
+
+        function ei(e) {
+            f.rbxFramePacing.rafsPerSwap = e
+        }
+        ei.sig = "vi";
+
+        function ri() {
+            return performance.now()
+        }
+        ri.sig = "d";
+
+        function ti() {
             return document.visibilityState === "visible" ? 1 : 0
         }
-        Va.sig = "i";
+        ti.sig = "i";
 
-        function Na(e, r) {
+        function ni(e, r) {
             const t = C(e);
             async function n() {
                 if (typeof WebTransport != "function") return "unsupported";
@@ -5760,31 +6152,31 @@ var createWebClient = (() => {
                 }
             }
             n().then(a => {
-                l.webTransportProbeResult = a, console.info("[WebTransport probe]", a)
+                f.webTransportProbeResult = a, console.info("[WebTransport probe]", a)
             })
         }
-        Na.sig = "vii";
+        ni.sig = "vii";
 
-        function Ja(e, r) {
-            const t = l.webTransportProbeResult;
-            return t ? (U(t, e, r), delete l.webTransportProbeResult, !0) : !1
+        function ai(e, r) {
+            const t = f.webTransportProbeResult;
+            return t ? (G(t, e, r), delete f.webTransportProbeResult, !0) : !1
         }
-        Ja.sig = "iii";
+        ai.sig = "iii";
 
-        function Ha() {
+        function ii() {
             return window.__webClientWasmCacheState || 0
         }
-        Ha.sig = "i";
+        ii.sig = "i";
 
-        function za(e) {
+        function oi(e) {
             const r = document.getElementById("canvas"),
-                t = l.inputContainer;
+                t = f.inputContainer;
             r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
         }
-        za.sig = "vf";
+        oi.sig = "vf";
 
-        function $a(e, r, t, n) {
-            const a = l.currentInput;
+        function si(e, r, t, n) {
+            const a = f.currentInput;
             if (a) {
                 const i = Math.floor(e * 255),
                     o = Math.floor(r * 255),
@@ -5792,137 +6184,166 @@ var createWebClient = (() => {
                 a.style.color = `rgb(${i} ${o} ${s} / ${n})`
             }
         }
-        $a.sig = "vffff";
+        si.sig = "vffff";
 
-        function qa() {
-            const e = l.currentInput;
-            e && e.focus()
-        }
-        qa.sig = "v";
-
-        function Xa(e) {
-            const r = l.inputContainer,
-                t = l.currentInput;
-            r && t && (e ? (t.style.background = "none", r.style.zIndex = 100) : (t.style.background = "white", r.style.zIndex = -100))
-        }
-        Xa.sig = "vi";
-
-        function Ka(e) {
-            l.pendingBytes && W.set(l.pendingBytes, e >>> 0)
-        }
-        Ka.sig = "vi";
-
-        function Ya() {
-            const e = l.inputContainer,
-                r = l.currentInput;
+        function ci() {
+            const e = f.inputContainer,
+                r = f.currentInput;
             e && r && (e.style.zIndex = -100, r.blur())
         }
-        Ya.sig = "v";
+        ci.sig = "v";
 
-        function Qa(e, r, t) {
-            const n = l.currentInput;
-            if (n) {
-                const a = C(e),
-                    i = l.encoder.encode(a),
-                    o = l.decoder.decode(i.subarray(0, r)).length,
-                    s = t == r ? o : l.decoder.decode(i.subarray(0, t)).length;
-                n.value = a, n.selectionStart = o, n.selectionEnd = s
-            } else console.error("Could not find current text input to update.")
-        }
-        Qa.sig = "viii";
-
-        function Za(e, r, t) {
+        function li(e, r, t) {
             var n = C(e),
                 a = null;
-            n == "text" || n == "no-suggestions" ? (!r && !t ? (a = l.inputElement, a.type = "text") : a = l.textAreaElement, n == "no-suggestions" ? (a.setAttribute("autocomplete", "off"), a.setAttribute("autocorrect", "off"), a.setAttribute("spellcheck", "false")) : (a.removeAttribute("autocomplete"), a.removeAttribute("autocorrect"), a.removeAttribute("spellcheck"))) : (a = l.inputElement, a.type = n), a.tagName === "TEXTAREA" && (a.rows = r ? 2 : 1), a.style.display = "block", l.currentInput = a, l.currentInputMultiline = r
+            n == "text" || n == "no-suggestions" ? (!r && !t ? (a = f.inputElement, a.type = "text") : a = f.textAreaElement, n == "no-suggestions" ? (a.setAttribute("autocomplete", "off"), a.setAttribute("autocorrect", "off"), a.setAttribute("spellcheck", "false")) : (a.removeAttribute("autocomplete"), a.removeAttribute("autocorrect"), a.removeAttribute("spellcheck"))) : (a = f.inputElement, a.type = n), a.tagName === "TEXTAREA" && (a.rows = r ? 2 : 1), a.style.display = "block", f.currentInput = a, f.currentInputMultiline = r
         }
-        Za.sig = "viii";
+        li.sig = "viii";
 
-        function ei(e, r, t, n, a, i) {
+        function ui(e) {
+            f.pendingBytes && R.set(f.pendingBytes, e >>> 0)
+        }
+        ui.sig = "vi";
+
+        function fi() {
+            const e = f.currentInput;
+            e && e.focus()
+        }
+        fi.sig = "v";
+
+        function di() {
+            f.currentInput && (f.currentInput.style.display = "none", f.currentInput = null)
+        }
+        di.sig = "v";
+
+        function _i(e) {
+            const r = f.currentInput;
+            r && (r.style.textAlign = C(e))
+        }
+        _i.sig = "vi";
+
+        function mi(e) {
+            const r = f.inputContainer,
+                t = f.currentInput;
+            r && t && (e ? (t.style.background = "none", r.style.zIndex = 100) : (t.style.background = "white", r.style.zIndex = -100))
+        }
+        mi.sig = "vi";
+
+        function pi(e) {
+            const r = f.inputContainer;
+            r && (r.style.alignItems = C(e))
+        }
+        pi.sig = "vi";
+
+        function gi(e, r, t, n, a, i) {
             const o = C(e),
                 s = window.__wasmLoaderContext.engineBase + C(r),
-                c = l.currentInput;
+                c = f.currentInput;
             if (!c) {
                 console.warn(`[WebKeyboard] setup_font: no current text input for ${o}`);
                 return
             }
-            const u = `rbx-${o}`,
-                d = t > 0 ? t : 400;
-            if (c.style.fontFamily = `"${u}", sans-serif`, c.style.fontWeight = `${d}`, c.style.fontSize = `${n}px`, c.style.fontStyle = a ? "italic" : "normal", u in l.fontMap) return;
+            const l = `rbx-${o}`,
+                u = t > 0 ? t : 400;
+            if (c.style.fontFamily = `"${l}", sans-serif`, c.style.fontWeight = `${u}`, c.style.fontSize = `${n}px`, c.style.fontStyle = a ? "italic" : "normal", l in f.fontMap) return;
             const _ = performance.now(),
-                h = {
-                    weight: `${d}`,
+                b = {
+                    weight: `${u}`,
                     style: a ? "italic" : "normal"
                 },
-                w = i ? fetch(s).then(S => {
+                x = i ? fetch(s).then(S => {
                     if (!S.ok) throw new Error(`HTTP ${S.status}`);
                     return S.arrayBuffer()
-                }).then(S => new FontFace(u, S, h).load()) : new FontFace(u, `url(${JSON.stringify(s)})`, h).load();
-            l.fontMap[u] = w.then(S => (document.fonts.add(S), S), S => {
-                delete l.fontMap[u];
-                const E = Array.from(document.fonts).map(b => `${b.family}:${b.status}`);
-                console.error(`[WebKeyboard] font load failed name=${u} url=${s} after ${Math.round(performance.now()-_)}ms`, S, `page font faces: ${E.join(", ")}`)
+                }).then(S => new FontFace(l, S, b).load()) : new FontFace(l, `url(${JSON.stringify(s)})`, b).load();
+            f.fontMap[l] = x.then(S => (document.fonts.add(S), S), S => {
+                delete f.fontMap[l];
+                const E = Array.from(document.fonts).map(h => `${h.family}:${h.status}`);
+                console.error(`[WebKeyboard] font load failed name=${l} url=${s} after ${Math.round(performance.now()-_)}ms`, S, `page font faces: ${E.join(", ")}`)
             })
         }
-        ei.sig = "viiifii";
+        gi.sig = "viiifii";
 
-        function ri(e, r, t, n) {
-            const a = l.inputContainer,
-                i = l.currentInput;
+        function vi(e, r, t) {
+            const n = f.currentInput;
+            if (n) {
+                const a = C(e),
+                    i = f.encoder.encode(a),
+                    o = f.decoder.decode(i.subarray(0, r)).length,
+                    s = t == r ? o : f.decoder.decode(i.subarray(0, t)).length;
+                n.value = a, n.selectionStart = o, n.selectionEnd = s
+            } else console.error("Could not find current text input to update.")
+        }
+        vi.sig = "viii";
+
+        function bi(e, r, t, n) {
+            const a = f.inputContainer,
+                i = f.currentInput;
             a && i ? (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`) : console.error("Could not find current text input to update.")
         }
-        ri.sig = "vffff";
+        bi.sig = "vffff";
 
-        function ti() {
-            l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
-        }
-        ti.sig = "v";
-
-        function ni(e) {
-            const r = l.inputContainer;
-            r && (r.style.alignItems = C(e))
-        }
-        ni.sig = "vi";
-
-        function ai(e) {
-            const r = l.currentInput;
-            r && (r.style.textAlign = C(e))
-        }
-        ai.sig = "vi";
-
-        function ii(e, r, t, n, a) {
-            const i = l.__rbxWasmRna,
-                o = Number(e) >>> 0,
-                s = i && i.findConn(e);
-
-            function c(d) {
-                i && i.queueDeferredCallback && (!s || !s.fixConnOwnership || s.isActive()) && i.queueDeferredCallback({
-                    kind: d,
-                    id: o,
-                    datagramHi: n,
-                    datagramLo: a
-                })
-            }
-            if (!s || !s.transport || !s.transport.datagrams || s.closed) {
-                c("datagramLost");
-                return
-            }
-            if (s.datagramWritableCompatEnabled && !s.datagramWriter) try {
-                const d = s.transport.datagrams;
-                typeof d.createWritable == "function" && (s.datagramWriter = d.createWritable().getWriter())
-            } catch {}
-            s.datagramWriter || (s.datagramWriter = s.transport.datagrams.writable.getWriter());
-            const u = new Uint8Array(t);
-            u.set(l.HEAPU8.subarray(r, r + t)), s.datagramWriter.write(u).then(() => {
-                c("datagramAcked")
-            }).catch(() => {
-                c("datagramLost")
+        function hi(e) {
+            return V.handleAsync(async () => {
+                try {
+                    if (!globalThis.navigator || !navigator.storage || typeof navigator.storage.getDirectory != "function") return;
+                    await (await navigator.storage.getDirectory()).removeEntry(C(e), {
+                        recursive: !0
+                    })
+                } catch {}
             })
         }
-        ii.sig = "viiiii";
+        hi.sig = "vi";
 
-        function oi(e) {
-            const r = l.__rbxWasmRna,
+        function yi(e, r, t) {
+            return V.handleAsync(async () => {
+                try {
+                    if (!globalThis.navigator || !navigator.storage || typeof navigator.storage.getDirectory != "function") return 0;
+                    const n = await navigator.storage.getDirectory();
+                    let a;
+                    try {
+                        a = await n.getDirectoryHandle(C(e), {
+                            create: !1
+                        })
+                    } catch {
+                        return 0
+                    }
+                    const i = [];
+                    for await (const [u, _] of a.entries()) _.kind === "file" && !(parseInt(u, 10) >= t) && i.push(u);
+                    i.sort(), i.reverse();
+                    const o = [];
+                    for (const u of i) {
+                        let _ = null;
+                        try {
+                            _ = await (await (await a.getFileHandle(u, {
+                                create: !1
+                            })).getFile()).text()
+                        } catch {}
+                        try {
+                            await a.removeEntry(u)
+                        } catch {
+                            continue
+                        }
+                        _ !== null && o.length < r && o.push(_)
+                    }
+                    if (o.length === 0) return 0;
+                    const s = JSON.stringify(o),
+                        c = Z(s) + 1,
+                        l = H(c);
+                    return l === 0 ? 0 : (G(s, l, c), l)
+                } catch (n) {
+                    return console.warn("[CrashReporter] reading stored crashes failed:", n), 0
+                }
+            })
+        }
+        yi.sig = "iiid";
+
+        function wi(e) {
+            z(e)
+        }
+        wi.sig = "vi";
+
+        function xi(e) {
+            const r = f.__rbxWasmRna,
                 t = Number(e) >>> 0,
                 n = r && r.findConn(e);
             if (n) {
@@ -5942,19 +6363,19 @@ var createWebClient = (() => {
                 })
             })
         }
-        oi.sig = "vi";
+        xi.sig = "vi";
 
-        function si(e, r, t, n, a, i, o, s, c, u, d, _, h, w) {
+        function Ci(e, r, t, n, a, i, o, s, c, l, u, _, b, x) {
             const S = C(r),
                 E = [];
             for (let T = 0; T < n; ++T) E.push(C(p[(t >> 2) + T >>> 0]));
-            const b = l.__rbxWasmRna || (l.__rbxWasmRna = {
+            const h = f.__rbxWasmRna || (f.__rbxWasmRna = {
                 conns: new Map
             });
-            b.findConn || (b.findConn = function(T) {
-                return b.conns.get(Number(T) >>> 0)
-            }), b.pendingCallbacks = b.pendingCallbacks || [];
-            const D = Number(e) >>> 0;
+            h.findConn || (h.findConn = function(T) {
+                return h.conns.get(Number(T) >>> 0)
+            }), h.pendingCallbacks = h.pendingCallbacks || [];
+            const I = Number(e) >>> 0;
 
             function A(T) {
                 return {
@@ -5967,124 +6388,124 @@ var createWebClient = (() => {
                 }
             }
 
-            function O(T) {
+            function M(T) {
                 const y = A(T);
                 return "name=" + y.name + " message=" + y.message + " source=" + y.source + " streamErrorCode=" + y.streamErrorCode + " value=" + y.value + " stack=" + y.stack
             }
 
-            function z(T) {
-                if (!u) return 0;
+            function $(T) {
+                if (!l) return 0;
                 const y = T && T.streamErrorCode;
                 return Number.isInteger(y) && y > 0 && y <= 4294967295 ? y : 0
             }
-            if (b.queueDeferredCallback || (b.queueDeferredCallback = function(T) {
-                    b.pendingCallbacks.push(T), b.schedulePendingCallbackDrain()
-                }), b.drainPendingCallbacks || (b.drainPendingCallbacks = async function() {
-                    if (b.drainingPendingCallbacks || !b.pendingCallbacks || b.pendingCallbacks.length === 0) return;
-                    b.drainingPendingCallbacks = !0;
-                    const T = b.pendingCallbacks;
-                    b.pendingCallbacks = [];
-                    async function y(x, j) {
-                        const Y = l[x];
+            if (h.queueDeferredCallback || (h.queueDeferredCallback = function(T) {
+                    h.pendingCallbacks.push(T), h.schedulePendingCallbackDrain()
+                }), h.drainPendingCallbacks || (h.drainPendingCallbacks = async function() {
+                    if (h.drainingPendingCallbacks || !h.pendingCallbacks || h.pendingCallbacks.length === 0) return;
+                    h.drainingPendingCallbacks = !0;
+                    const T = h.pendingCallbacks;
+                    h.pendingCallbacks = [];
+                    async function y(w, j) {
+                        const Y = f[w];
                         return typeof Y == "function" ? (await Y.apply(null, j), !0) : !1
                     }
                     try {
-                        for (const x of T) try {
-                            switch (x.kind) {
+                        for (const w of T) try {
+                            switch (w.kind) {
                                 case "handshake":
-                                    await y("rbx_wasm_rna_on_handshake", [x.id, x.isCompleted, x.hasError, x.errorName, x.errorSource, x.streamErrorCode, x.closeCode]);
+                                    await y("rbx_wasm_rna_on_handshake", [w.id, w.isCompleted, w.hasError, w.errorName, w.errorSource, w.streamErrorCode, w.closeCode]);
                                     break;
                                 case "connectSuccess":
-                                    await y("rbx_wasm_rna_on_connect_success", [x.id, x.maxDatagramSize]);
+                                    await y("rbx_wasm_rna_on_connect_success", [w.id, w.maxDatagramSize]);
                                     break;
                                 case "connectError":
-                                    await y("rbx_wasm_rna_on_connect_error", [x.id]);
+                                    await y("rbx_wasm_rna_on_connect_error", [w.id]);
                                     break;
                                 case "closeComplete":
-                                    await y("rbx_wasm_rna_on_close_complete", [x.id]);
+                                    await y("rbx_wasm_rna_on_close_complete", [w.id]);
                                     break;
                                 case "connectionClosed":
-                                    await y("rbx_wasm_rna_on_connection_closed", [x.id, x.closeCode, x.serializedReasonClass, x.hasSerializedStateReason]);
+                                    await y("rbx_wasm_rna_on_connection_closed", [w.id, w.closeCode, w.serializedReasonClass, w.hasSerializedStateReason]);
                                     break;
                                 case "streamAccepted":
-                                    await y("rbx_wasm_rna_on_stream_accepted", [x.id, x.streamId]);
+                                    await y("rbx_wasm_rna_on_stream_accepted", [w.id, w.streamId]);
                                     break;
                                 case "receiveRingSlot":
-                                    await y("rbx_wasm_rna_on_receive_ring_slot", [x.id, x.receiveKind, x.streamId, x.slotIndex, x.dataLen]);
+                                    await y("rbx_wasm_rna_on_receive_ring_slot", [w.id, w.receiveKind, w.streamId, w.slotIndex, w.dataLen]);
                                     break;
                                 case "streamFin":
-                                    await y("rbx_wasm_rna_on_stream_fin", [x.id, x.streamId]);
+                                    await y("rbx_wasm_rna_on_stream_fin", [w.id, w.streamId]);
                                     break;
                                 case "streamError":
-                                    await y("rbx_wasm_rna_on_stream_error", [x.id, x.streamId, x.streamErrorCode || 0]);
+                                    await y("rbx_wasm_rna_on_stream_error", [w.id, w.streamId, w.streamErrorCode || 0]);
                                     break;
                                 case "streamWriteSuccess":
-                                    await y("rbx_wasm_rna_on_stream_write_success", [x.id, x.streamId, x.bytesWritten]);
+                                    await y("rbx_wasm_rna_on_stream_write_success", [w.id, w.streamId, w.bytesWritten]);
                                     break;
                                 case "streamWriteError":
-                                    await y("rbx_wasm_rna_on_stream_write_error", [x.id, x.streamId]);
+                                    await y("rbx_wasm_rna_on_stream_write_error", [w.id, w.streamId]);
                                     break;
                                 case "datagramAcked":
-                                    await y("rbx_wasm_rna_on_datagram_acked", [x.id, x.datagramHi, x.datagramLo]);
+                                    await y("rbx_wasm_rna_on_datagram_acked", [w.id, w.datagramHi, w.datagramLo]);
                                     break;
                                 case "datagramLost":
-                                    await y("rbx_wasm_rna_on_datagram_lost", [x.id, x.datagramHi, x.datagramLo]);
+                                    await y("rbx_wasm_rna_on_datagram_lost", [w.id, w.datagramHi, w.datagramLo]);
                                     break;
                                 case "connectionStats":
-                                    await y("rbx_wasm_rna_on_connection_stats", [x.id].concat(x.values));
+                                    await y("rbx_wasm_rna_on_connection_stats", [w.id].concat(w.values));
                                     break;
                                 default:
-                                    console.error("[WASM-RNA] JS unknown deferred callback kind=" + x.kind);
+                                    console.error("[WASM-RNA] JS unknown deferred callback kind=" + w.kind);
                                     break
                             }
                         } catch (j) {
-                            if (console.error("[WASM-RNA] JS deferred callback failed kind=" + x.kind + " error=" + O(j)), x.kind === "receiveRingSlot" && x.receiveKind === 0) try {
-                                await y("rbx_wasm_rna_on_stream_error", [x.id, x.streamId, 0])
+                            if (console.error("[WASM-RNA] JS deferred callback failed kind=" + w.kind + " error=" + M(j)), w.kind === "receiveRingSlot" && w.receiveKind === 0) try {
+                                await y("rbx_wasm_rna_on_stream_error", [w.id, w.streamId, 0])
                             } catch (Y) {
-                                console.error("[WASM-RNA] JS deferred stream error callback failed error=" + O(Y))
+                                console.error("[WASM-RNA] JS deferred stream error callback failed error=" + M(Y))
                             }
                         }
                     } finally {
-                        b.drainingPendingCallbacks = !1, b.pendingCallbacks.length !== 0 && b.schedulePendingCallbackDrain()
+                        h.drainingPendingCallbacks = !1, h.pendingCallbacks.length !== 0 && h.schedulePendingCallbackDrain()
                     }
-                }), !b.schedulePendingCallbackDrain) {
+                }), !h.schedulePendingCallbackDrain) {
                 const T = new MessageChannel;
-                b.callbackDrainChannel = T, b.callbackDrainScheduled = !1, b.schedulePendingCallbackDrain = function() {
-                    b.callbackDrainScheduled || (b.callbackDrainScheduled = !0, T.port2.postMessage(0))
+                h.callbackDrainChannel = T, h.callbackDrainScheduled = !1, h.schedulePendingCallbackDrain = function() {
+                    h.callbackDrainScheduled || (h.callbackDrainScheduled = !0, T.port2.postMessage(0))
                 }, T.port1.onmessage = async function() {
-                    b.callbackDrainScheduled = !1;
+                    h.callbackDrainScheduled = !1;
                     try {
-                        await b.drainPendingCallbacks()
+                        await h.drainPendingCallbacks()
                     } catch (y) {
-                        console.error("[WASM-RNA] JS callback drain failed error=" + O(y))
+                        console.error("[WASM-RNA] JS callback drain failed error=" + M(y))
                     }
                 }
             }
 
-            function G(T) {
-                b.queueDeferredCallback(T)
+            function U(T) {
+                h.queueDeferredCallback(T)
             }
 
-            function M(T) {
+            function O(T) {
                 const y = atob(T),
-                    x = new Uint8Array(y.length);
-                for (let j = 0; j < y.length; ++j) x[j] = y.charCodeAt(j);
-                return x
+                    w = new Uint8Array(y.length);
+                for (let j = 0; j < y.length; ++j) w[j] = y.charCodeAt(j);
+                return w
             }
 
-            function mr(T) {
+            function br(T) {
                 if (typeof T != "string") return null;
                 if (T.startsWith("RBX1:")) return T.length === 13 && /^RBX1:[0-9a-f]{8}$/.test(T) ? parseInt(T.slice(5), 16) : 0;
                 const y = new TextEncoder().encode(T);
                 if (y.byteLength < 8) return null;
-                for (let x = 0; x < 4; ++x)
-                    if (y[x] > 127) return 0;
+                for (let w = 0; w < 4; ++w)
+                    if (y[w] > 127) return 0;
                 return y[0] * 16777216 + (y[1] << 16) + (y[2] << 8) + y[3] >>> 0
             }
             if (typeof WebTransport > "u") {
-                console.error("[WASM-RNA] JS WebTransport is unavailable"), G({
+                console.error("[WASM-RNA] JS WebTransport is unavailable"), U({
                     kind: "connectError",
-                    id: D
+                    id: I
                 });
                 return
             }
@@ -6094,7 +6515,7 @@ var createWebClient = (() => {
                 datagramWriter: null,
                 nextIncomingStreamId: 3,
                 closed: !1,
-                fixConnOwnership: !!d,
+                fixConnOwnership: !!u,
                 receiveDataPtr: Number(a),
                 receiveHeadPtr: Number(i),
                 receiveTailPtr: Number(o),
@@ -6102,38 +6523,38 @@ var createWebClient = (() => {
                 receiveSlotCount: Number(c),
                 droppedDatagrams: 0
             };
-            _ && (B.datagramWritableCompatEnabled = !0), b.conns.set(D, B), B.isCurrentConnection = () => b.conns.get(D) === B, B.isActive = () => !B.closed && (!B.fixConnOwnership || B.isCurrentConnection());
-            const qe = 0,
-                ct = 1;
-            B.tryWriteReceiveRingSlot = function(T, y, x, j) {
+            _ && (B.datagramWritableCompatEnabled = !0), h.conns.set(I, B), B.isCurrentConnection = () => h.conns.get(I) === B, B.isActive = () => !B.closed && (!B.fixConnOwnership || B.isCurrentConnection());
+            const Qe = 0,
+                mt = 1;
+            B.tryWriteReceiveRingSlot = function(T, y, w, j) {
                 if (B.fixConnOwnership && !B.isActive()) return 0;
                 const Y = B.receiveHeadPtr >>> 2,
-                    V = B.receiveTailPtr >>> 2,
-                    ue = Atomics.load(l.HEAP32, Y) >>> 0,
-                    gr = Atomics.load(l.HEAP32, V) >>> 0;
-                if (ue - gr >>> 0 >= B.receiveSlotCount) return 0;
-                const xe = Math.min(x.byteLength - j, B.receiveSlotSize),
-                    Go = ue % B.receiveSlotCount,
-                    up = B.receiveDataPtr + Go * B.receiveSlotSize;
-                return l.HEAPU8.set(x.subarray(j, j + xe), up), Atomics.store(l.HEAP32, Y, ue + 1 | 0), G({
+                    J = B.receiveTailPtr >>> 2,
+                    de = Atomics.load(f.HEAP32, Y) >>> 0,
+                    yr = Atomics.load(f.HEAP32, J) >>> 0;
+                if (de - yr >>> 0 >= B.receiveSlotCount) return 0;
+                const Se = Math.min(w.byteLength - j, B.receiveSlotSize),
+                    ss = de % B.receiveSlotCount,
+                    qp = B.receiveDataPtr + ss * B.receiveSlotSize;
+                return f.HEAPU8.set(w.subarray(j, j + Se), qp), Atomics.store(f.HEAP32, Y, de + 1 | 0), U({
                     kind: "receiveRingSlot",
-                    id: D,
+                    id: I,
                     receiveKind: T,
                     streamId: y,
-                    slotIndex: Go,
-                    dataLen: xe
-                }), xe
+                    slotIndex: ss,
+                    dataLen: Se
+                }), Se
             };
-            async function lt() {
+            async function pt() {
                 try {
                     const T = B.transport.incomingUnidirectionalStreams.getReader();
                     for (;;) {
                         const y = await T.read();
                         if (y.done || !B.isActive()) return;
-                        const x = B.nextIncomingStreamId;
+                        const w = B.nextIncomingStreamId;
                         B.nextIncomingStreamId += 4;
                         const j = y.value;
-                        B.streams.set(x, {
+                        B.streams.set(w, {
                             readable: j,
                             reader: null,
                             readLoopActive: !1,
@@ -6142,18 +6563,18 @@ var createWebClient = (() => {
                             pendingChunk: null,
                             pendingChunkOffset: 0,
                             awaitingReceiveConsumption: !1
-                        }), G({
+                        }), U({
                             kind: "streamAccepted",
-                            id: D,
-                            streamId: x
+                            id: I,
+                            streamId: w
                         })
                     }
                 } catch (T) {
                     if (B.isActive()) {
                         if (console.error("[WASM-RNA] JS incoming stream reader failed", {
-                                id: D,
+                                id: I,
                                 error: A(T)
-                            }), u && T && T.source === "session") return;
+                            }), l && T && T.source === "session") return;
                         B.closed = !0;
                         try {
                             B.transport && B.transport.close({
@@ -6161,85 +6582,85 @@ var createWebClient = (() => {
                                 reason: "incoming stream reader failed"
                             })
                         } catch {}
-                        b.conns.delete(D), G({
+                        h.conns.delete(I), U({
                             kind: "connectError",
-                            id: D
+                            id: I
                         })
                     }
                 }
             }
 
-            function le(T, y) {
+            function fe(T, y) {
                 if (!(!y || !y.readable || !B.isActive() || y.cancelled || y.paused || y.readLoopActive || y.awaitingReceiveConsumption)) {
                     if (y.pendingChunk) {
-                        const x = B.tryWriteReceiveRingSlot(qe, T, y.pendingChunk, y.pendingChunkOffset);
-                        if (x === 0) return;
-                        y.pendingChunkOffset += x, y.awaitingReceiveConsumption = !0;
+                        const w = B.tryWriteReceiveRingSlot(Qe, T, y.pendingChunk, y.pendingChunkOffset);
+                        if (w === 0) return;
+                        y.pendingChunkOffset += w, y.awaitingReceiveConsumption = !0;
                         return
                     }
-                    ut(T, y)
+                    gt(T, y)
                 }
             }
-            async function ut(T, y) {
+            async function gt(T, y) {
                 if (!(y.readLoopActive || y.awaitingReceiveConsumption || y.pendingChunk || !B.isActive() || y.cancelled || y.paused)) {
                     y.readLoopActive = !0, y.reader || (y.reader = y.readable.getReader());
                     try {
-                        const x = await y.reader.read();
+                        const w = await y.reader.read();
                         if (y.readLoopActive = !1, !B.isActive() || y.cancelled) return;
-                        if (x.done) {
-                            G({
+                        if (w.done) {
+                            U({
                                 kind: "streamFin",
-                                id: D,
+                                id: I,
                                 streamId: T
                             });
                             return
                         }
-                        y.pendingChunk = x.value instanceof Uint8Array ? x.value : new Uint8Array(x.value), y.pendingChunkOffset = 0, y.pendingChunk.byteLength === 0 && (y.pendingChunk = null), le(T, y)
-                    } catch (x) {
+                        y.pendingChunk = w.value instanceof Uint8Array ? w.value : new Uint8Array(w.value), y.pendingChunkOffset = 0, y.pendingChunk.byteLength === 0 && (y.pendingChunk = null), fe(T, y)
+                    } catch (w) {
                         if (y.readLoopActive = !1, B.isActive() && !y.cancelled) {
-                            if (console.error("[WASM-RNA] JS stream read failed id=" + D + " streamId=" + T + " error=" + O(x)), u && x && x.source === "session") return;
-                            G({
+                            if (console.error("[WASM-RNA] JS stream read failed id=" + I + " streamId=" + T + " error=" + M(w)), l && w && w.source === "session") return;
+                            U({
                                 kind: "streamError",
-                                id: D,
+                                id: I,
                                 streamId: T,
-                                streamErrorCode: z(x)
+                                streamErrorCode: $(w)
                             })
                         }
                     }
                 }
             }
             B.onReceiveRingConsumed = function(T, y) {
-                if (T === qe) {
-                    const x = B.streams.get(y);
-                    x && x.readable && (x.awaitingReceiveConsumption = !1, x.pendingChunk && x.pendingChunkOffset >= x.pendingChunk.byteLength && (x.pendingChunk = null, x.pendingChunkOffset = 0), le(y, x))
+                if (T === Qe) {
+                    const w = B.streams.get(y);
+                    w && w.readable && (w.awaitingReceiveConsumption = !1, w.pendingChunk && w.pendingChunkOffset >= w.pendingChunk.byteLength && (w.pendingChunk = null, w.pendingChunkOffset = 0), fe(y, w))
                 }
-                for (const [x, j] of B.streams) j && j.readable && j.pendingChunk && !j.awaitingReceiveConsumption && le(x, j)
+                for (const [w, j] of B.streams) j && j.readable && j.pendingChunk && !j.awaitingReceiveConsumption && fe(w, j)
             }, B.resumeStreamRead = function(T) {
                 const y = B.streams.get(T);
-                !y || !y.readable || !B.isActive() || y.cancelled || (y.paused = !1, le(T, y))
+                !y || !y.readable || !B.isActive() || y.cancelled || (y.paused = !1, fe(T, y))
             };
-            async function pr() {
+            async function hr() {
                 if (!B.transport.datagrams || !B.transport.datagrams.readable) return;
                 const T = B.transport.datagrams.readable.getReader();
                 try {
                     for (;;) {
                         const y = await T.read();
                         if (y.done || !B.isActive()) return;
-                        const x = y.value instanceof Uint8Array ? y.value : new Uint8Array(y.value);
-                        (x.byteLength > B.receiveSlotSize || B.tryWriteReceiveRingSlot(ct, 0, x, 0) === 0) && ++B.droppedDatagrams
+                        const w = y.value instanceof Uint8Array ? y.value : new Uint8Array(y.value);
+                        (w.byteLength > B.receiveSlotSize || B.tryWriteReceiveRingSlot(mt, 0, w, 0) === 0) && ++B.droppedDatagrams
                     }
                 } catch (y) {
-                    B.isActive() && console.error("[WASM-RNA] JS datagram reader stopped id=" + D + " error=" + O(y))
+                    B.isActive() && console.error("[WASM-RNA] JS datagram reader stopped id=" + I + " error=" + M(y))
                 }
             }
 
             function X(T) {
                 if (typeof T.getStats != "function") return;
 
-                function y(V) {
-                    return typeof V == "bigint" && (V = Number(V)), typeof V == "number" && Number.isFinite(V) && V >= 0 ? V : -1
+                function y(J) {
+                    return typeof J == "bigint" && (J = Number(J)), typeof J == "number" && Number.isFinite(J) && J >= 0 ? J : -1
                 }
-                let x = !1,
+                let w = !1,
                     j = null;
 
                 function Y() {
@@ -6247,111 +6668,111 @@ var createWebClient = (() => {
                         clearInterval(j);
                         return
                     }
-                    x || (x = !0, T.getStats().then(V => {
-                        if (x = !1, !V || !B.isActive()) return;
-                        const ue = V.datagrams || {};
-                        G({
+                    w || (w = !0, T.getStats().then(J => {
+                        if (w = !1, !J || !B.isActive()) return;
+                        const de = J.datagrams || {};
+                        U({
                             kind: "connectionStats",
-                            id: D,
-                            values: [y(V.smoothedRtt), y(V.minRtt), y(V.rttVariation), y(V.estimatedSendRate), y(V.packetsSent), y(V.bytesSent), y(V.bytesSentOverhead), y(V.packetsReceived), y(V.bytesReceived), y(V.packetsLost), y(V.bytesLost), B.droppedDatagrams, y(ue.droppedIncoming), y(ue.expiredIncoming), y(ue.expiredOutgoing), y(ue.lostOutgoing)]
+                            id: I,
+                            values: [y(J.smoothedRtt), y(J.minRtt), y(J.rttVariation), y(J.estimatedSendRate), y(J.packetsSent), y(J.bytesSent), y(J.bytesSentOverhead), y(J.packetsReceived), y(J.bytesReceived), y(J.packetsLost), y(J.bytesLost), B.droppedDatagrams, y(de.droppedIncoming), y(de.expiredIncoming), y(de.expiredOutgoing), y(de.lostOutgoing)]
                         })
                     }, () => {
-                        x = !1
+                        w = !1
                     }))
                 }
-                j = setInterval(Y, w), Y()
+                j = setInterval(Y, x), Y()
             }
-            h && (B.reportHandshake = function(y, x, j, Y = -1) {
+            b && (B.reportHandshake = function(y, w, j, Y = -1) {
                 B.reportHandshake = null;
-                let V = "",
-                    ue = "",
-                    gr = -1;
+                let J = "",
+                    de = "",
+                    yr = -1;
                 try {
-                    V = j && typeof j.name == "string" ? j.name.slice(0, 64) : "", ue = j && typeof j.source == "string" ? j.source.slice(0, 64) : "";
-                    const xe = j && j.streamErrorCode;
-                    Number.isInteger(xe) && xe >= 0 && xe <= 4294967295 && (gr = xe)
+                    J = j && typeof j.name == "string" ? j.name.slice(0, 64) : "", de = j && typeof j.source == "string" ? j.source.slice(0, 64) : "";
+                    const Se = j && j.streamErrorCode;
+                    Number.isInteger(Se) && Se >= 0 && Se <= 4294967295 && (yr = Se)
                 } catch {}
-                G({
+                U({
                     kind: "handshake",
-                    id: D,
+                    id: I,
                     isCompleted: y,
-                    hasError: x,
-                    errorName: V,
-                    errorSource: ue,
-                    streamErrorCode: gr,
+                    hasError: w,
+                    errorName: J,
+                    errorSource: de,
+                    streamErrorCode: yr,
                     closeCode: Y
                 })
             });
             try {
                 const T = E.length > 0 ? {
-                        serverCertificateHashes: E.map(x => ({
+                        serverCertificateHashes: E.map(w => ({
                             algorithm: "sha-256",
-                            value: M(x)
+                            value: O(w)
                         }))
                     } : void 0,
                     y = T ? new WebTransport(S, T) : new WebTransport(S);
                 B.transport = y, y.ready.then(() => {
                     if (!B.isActive()) return;
-                    let x = 0;
-                    y.datagrams && typeof y.datagrams.maxDatagramSize == "number" && (x = y.datagrams.maxDatagramSize), B.reportHandshake && B.reportHandshake(!0, !1), G({
+                    let w = 0;
+                    y.datagrams && typeof y.datagrams.maxDatagramSize == "number" && (w = y.datagrams.maxDatagramSize), B.reportHandshake && B.reportHandshake(!0, !1), U({
                         kind: "connectSuccess",
-                        id: D,
-                        maxDatagramSize: x >>> 0
-                    }), lt(), pr(), w !== 0 && X(y)
-                }, x => {
-                    B.isActive() && (B.reportHandshake && B.reportHandshake(!1, !0, x), console.error("[WASM-RNA] JS WebTransport ready rejected", {
-                        id: D,
-                        error: A(x)
-                    }), B.closed = !0, G({
+                        id: I,
+                        maxDatagramSize: w >>> 0
+                    }), pt(), hr(), x !== 0 && X(y)
+                }, w => {
+                    B.isActive() && (B.reportHandshake && B.reportHandshake(!1, !0, w), console.error("[WASM-RNA] JS WebTransport ready rejected", {
+                        id: I,
+                        error: A(w)
+                    }), B.closed = !0, U({
                         kind: "connectError",
-                        id: D
+                        id: I
                     }))
-                }), y.closed.then(x => {
+                }), y.closed.then(w => {
                     if (!(B.fixConnOwnership && !B.isCurrentConnection())) {
                         if (!B.closed) {
                             B.closed = !0;
-                            const j = x && typeof x.closeCode == "number" ? x.closeCode >>> 0 : 0;
+                            const j = w && typeof w.closeCode == "number" ? w.closeCode >>> 0 : 0;
                             if (B.reportHandshake) {
-                                const V = x && typeof x.closeCode == "number" ? x.closeCode : -1;
-                                B.reportHandshake(!1, !0, void 0, V)
+                                const J = w && typeof w.closeCode == "number" ? w.closeCode : -1;
+                                B.reportHandshake(!1, !0, void 0, J)
                             }
-                            const Y = mr(x && x.reason);
-                            G({
+                            const Y = br(w && w.reason);
+                            U({
                                 kind: "connectionClosed",
-                                id: D,
+                                id: I,
                                 closeCode: j,
                                 serializedReasonClass: Y === null ? 0 : Y,
                                 hasSerializedStateReason: Y !== null
                             })
                         }
-                        b.conns.delete(D)
+                        h.conns.delete(I)
                     }
-                }).catch(x => {
-                    B.fixConnOwnership && !B.isCurrentConnection() || (console.error("[WASM-RNA] JS WebTransport closed rejected id=" + D + " error=" + O(x)), B.closed || (B.reportHandshake && B.reportHandshake(!1, !0, x), B.closed = !0, G({
+                }).catch(w => {
+                    B.fixConnOwnership && !B.isCurrentConnection() || (console.error("[WASM-RNA] JS WebTransport closed rejected id=" + I + " error=" + M(w)), B.closed || (B.reportHandshake && B.reportHandshake(!1, !0, w), B.closed = !0, U({
                         kind: "connectError",
-                        id: D
-                    })), b.conns.delete(D))
+                        id: I
+                    })), h.conns.delete(I))
                 })
             } catch (T) {
                 console.error("[WASM-RNA] JS WebTransport constructor threw", {
-                    id: D,
+                    id: I,
                     url: S,
                     error: A(T)
-                }), B.reportHandshake && B.reportHandshake(!1, !0, T), b.conns.delete(D), G({
+                }), B.reportHandshake && B.reportHandshake(!1, !0, T), h.conns.delete(I), U({
                     kind: "connectError",
-                    id: D
+                    id: I
                 })
             }
         }
-        si.sig = "viiiiiiiiiiiiii";
+        Ci.sig = "viiiiiiiiiiiiii";
 
-        function ci() {
+        function Si() {
             return typeof WebTransport < "u"
         }
-        ci.sig = "i";
+        Si.sig = "i";
 
-        function li(e, r) {
-            const t = l.__rbxWasmRna,
+        function ki(e, r) {
+            const t = f.__rbxWasmRna,
                 n = Number(e) >>> 0,
                 a = t && t.findConn(e);
             if (!a || !a.transport || !a.isActive()) return;
@@ -6373,32 +6794,32 @@ var createWebClient = (() => {
                 }))
             }, i.ready = Promise.resolve().then(() => !a.isActive() || i.writeClosed ? null : a.transport.createUnidirectionalStream()).then(o).catch(s => (i.failWrite(s), null))) : (i.ready = a.transport.createUnidirectionalStream().then(o), i.ready.catch(() => {})), a.streams.set(r, i)
         }
-        li.sig = "vii";
+        ki.sig = "vii";
 
-        function ui(e, r) {
-            const t = l.__rbxWasmRna,
+        function Ti(e, r) {
+            const t = f.__rbxWasmRna,
                 n = t && t.findConn(e),
                 a = n && n.streams.get(r);
             a && (a.paused = !0)
         }
-        ui.sig = "vii";
+        Ti.sig = "vii";
 
-        function fi(e, r, t) {
-            const n = l.__rbxWasmRna,
+        function Ai(e, r, t) {
+            const n = f.__rbxWasmRna,
                 a = n && n.findConn(e);
             a && a.onReceiveRingConsumed && !a.closed && a.onReceiveRingConsumed(r, t)
         }
-        fi.sig = "viii";
+        Ai.sig = "viii";
 
-        function di(e, r) {
-            const t = l.__rbxWasmRna,
+        function Bi(e, r) {
+            const t = f.__rbxWasmRna,
                 n = t && t.findConn(e);
             n && n.resumeStreamRead && n.resumeStreamRead(r)
         }
-        di.sig = "vii";
+        Bi.sig = "vii";
 
-        function _i(e) {
-            const r = l.__rbxWasmRna,
+        function Ei(e) {
+            const r = f.__rbxWasmRna,
                 t = r && r.findConn(e);
             if (t) {
                 t.reportHandshake && t.reportHandshake(!1, !1);
@@ -6410,10 +6831,41 @@ var createWebClient = (() => {
                 } catch {}
             }
         }
-        _i.sig = "vi";
+        Ei.sig = "vi";
 
-        function mi(e, r) {
-            const t = l.__rbxWasmRna,
+        function Fi(e, r, t, n, a) {
+            const i = f.__rbxWasmRna,
+                o = Number(e) >>> 0,
+                s = i && i.findConn(e);
+
+            function c(u) {
+                i && i.queueDeferredCallback && (!s || !s.fixConnOwnership || s.isActive()) && i.queueDeferredCallback({
+                    kind: u,
+                    id: o,
+                    datagramHi: n,
+                    datagramLo: a
+                })
+            }
+            if (!s || !s.transport || !s.transport.datagrams || s.closed) {
+                c("datagramLost");
+                return
+            }
+            if (s.datagramWritableCompatEnabled && !s.datagramWriter) try {
+                const u = s.transport.datagrams;
+                typeof u.createWritable == "function" && (s.datagramWriter = u.createWritable().getWriter())
+            } catch {}
+            s.datagramWriter || (s.datagramWriter = s.transport.datagrams.writable.getWriter());
+            const l = new Uint8Array(t);
+            l.set(f.HEAPU8.subarray(r, r + t)), s.datagramWriter.write(l).then(() => {
+                c("datagramAcked")
+            }).catch(() => {
+                c("datagramLost")
+            })
+        }
+        Fi.sig = "viiiii";
+
+        function Ii(e, r) {
+            const t = f.__rbxWasmRna,
                 n = t && t.findConn(e),
                 a = n && n.streams.get(r);
             if (a && (a.cancelled = !0, a.paused = !0, a.pendingChunk = null, a.pendingChunkOffset = 0), a && a.reader && a.reader.cancel) try {
@@ -6422,10 +6874,10 @@ var createWebClient = (() => {
                 a.readable.cancel()
             } catch {}
         }
-        mi.sig = "vii";
+        Ii.sig = "vii";
 
-        function pi(e, r) {
-            const t = l.__rbxWasmRna,
+        function Di(e, r) {
+            const t = f.__rbxWasmRna,
                 n = Number(e) >>> 0,
                 a = t && t.findConn(e),
                 i = a && a.streams.get(r);
@@ -6438,16 +6890,16 @@ var createWebClient = (() => {
                 }
             }))
         }
-        pi.sig = "vii";
+        Di.sig = "vii";
 
-        function gi(e, r, t, n) {
-            const a = l.__rbxWasmRna,
+        function Mi(e, r, t, n) {
+            const a = f.__rbxWasmRna,
                 i = Number(e) >>> 0,
                 o = a && a.findConn(e),
                 s = o && o.streams.get(r);
 
-            function c(d) {
-                a && a.queueDeferredCallback && a.queueDeferredCallback(d)
+            function c(u) {
+                a && a.queueDeferredCallback && a.queueDeferredCallback(u)
             }
             if (!o || !s || !o.isActive() || o.fixConnOwnership && s.writeClosed) {
                 c({
@@ -6457,49 +6909,68 @@ var createWebClient = (() => {
                 });
                 return
             }
-            const u = new Uint8Array(n);
-            u.set(l.HEAPU8.subarray(t, t + n)), s.writeChain = s.writeChain.catch(() => {}).then(async () => {
+            const l = new Uint8Array(n);
+            l.set(f.HEAPU8.subarray(t, t + n)), s.writeChain = s.writeChain.catch(() => {}).then(async () => {
                 if (o.fixConnOwnership && (!o.isActive() || s.writeClosed)) return;
-                const d = await s.ready;
-                o.fixConnOwnership && (!d || !o.isActive() || s.writeClosed) || (await d.write(u), (!o.fixConnOwnership || o.isActive() && !s.writeClosed) && c({
+                const u = await s.ready;
+                o.fixConnOwnership && (!u || !o.isActive() || s.writeClosed) || (await u.write(l), (!o.fixConnOwnership || o.isActive() && !s.writeClosed) && c({
                     kind: "streamWriteSuccess",
                     id: i,
                     streamId: r,
                     bytesWritten: n
                 }))
-            }).catch(d => {
-                o.fixConnOwnership ? s.failWrite(d) : (console.error("[WASM-RNA] JS stream write failed id=" + i + " streamId=" + r + " len=" + n + " error=" + String(d)), c({
+            }).catch(u => {
+                o.fixConnOwnership ? s.failWrite(u) : (console.error("[WASM-RNA] JS stream write failed id=" + i + " streamId=" + r + " len=" + n + " error=" + String(u)), c({
                     kind: "streamWriteError",
                     id: i,
                     streamId: r
                 }))
             })
         }
-        gi.sig = "viiii";
+        Mi.sig = "viiii";
 
-        function vi() {
-            return typeof wasmOffsetConverter < "u"
-        }
-        vi.sig = "i";
-
-        function bi(e) {
-            const r = l.rbxWebCodecs.frames,
+        function Oi(e) {
+            const r = f.rbxWebCodecs.frames,
                 t = r.get(e);
             t && (r.delete(e), t.close())
         }
-        bi.sig = "vi";
+        Oi.sig = "vi";
 
-        function hi(e) {
-            const r = l.rbxWebCodecs.codecs,
+        function Ri(e) {
+            const r = f.rbxWebCodecs.codecs,
                 t = r.get(e);
             r.delete(e);
             for (const n of t.outputs) n && n.close();
             t.codec.state !== "closed" && t.codec.close()
         }
-        hi.sig = "vi";
+        Ri.sig = "vi";
 
-        function yi(e, r) {
-            const t = l.rbxWebCodecs.codecs,
+        function Wi() {
+            const e = f.rbxWebCodecs || (f.rbxWebCodecs = {
+                lastId: 0,
+                codecs: new Map,
+                frames: new Map,
+                allocId(t) {
+                    do this.lastId = this.lastId >= 4294967295 ? 1 : this.lastId + 1; while (t.has(this.lastId));
+                    return this.lastId
+                }
+            });
+            f.rbxWebCodecsGetFrame || (f.rbxWebCodecsGetFrame = t => e.frames.get(t) || null);
+            const r = e.allocId(e.codecs);
+            return e.codecs.set(r, {
+                codecClass: null,
+                config: null,
+                codec: null,
+                outputs: [],
+                discard: new Set,
+                epoch: 0,
+                error: !1
+            }), r
+        }
+        Wi.sig = "i";
+
+        function Li(e, r) {
+            const t = f.rbxWebCodecs.codecs,
                 n = t.get(e);
             t.delete(e);
             const a = i => Atomics.store(m, r >>> 2, i);
@@ -6513,34 +6984,10 @@ var createWebClient = (() => {
                 a(-1)
             }
         }
-        yi.sig = "vii";
+        Li.sig = "vii";
 
-        function xi() {
-            const e = l.rbxWebCodecs || (l.rbxWebCodecs = {
-                lastId: 0,
-                codecs: new Map,
-                frames: new Map,
-                allocId(t) {
-                    do this.lastId = this.lastId >= 4294967295 ? 1 : this.lastId + 1; while (t.has(this.lastId));
-                    return this.lastId
-                }
-            });
-            l.rbxWebCodecsGetFrame || (l.rbxWebCodecsGetFrame = t => e.frames.get(t) || null);
-            const r = e.allocId(e.codecs);
-            return e.codecs.set(r, {
-                codecClass: null,
-                config: null,
-                codec: null,
-                outputs: [],
-                discard: new Set,
-                epoch: 0,
-                error: !1
-            }), r
-        }
-        xi.sig = "i";
-
-        function wi(e) {
-            const r = l.rbxWebCodecs.codecs,
+        function ji(e) {
+            const r = f.rbxWebCodecs.codecs,
                 t = r.get(e);
             if (!t.codecClass) return r.delete(e), 0;
             try {
@@ -6561,16 +7008,26 @@ var createWebClient = (() => {
             }
             return e
         }
-        wi.sig = "ii";
+        ji.sig = "ii";
 
-        function Ci(e, r) {
-            const t = l.rbxWebCodecs.codecs.get(e);
+        function Pi(e) {
+            const r = f.rbxWebCodecs.codecs.get(e);
+            if (r.error) return;
+            const t = r.epoch;
+            r.codec.flush().then(() => {
+                r.epoch === t && r.outputs.push(null)
+            }, () => {})
+        }
+        Pi.sig = "vi";
+
+        function Gi(e, r) {
+            const t = f.rbxWebCodecs.codecs.get(e);
             return p[r >>> 2 >>> 0] = t.codec.decodeQueueSize + t.outputs.length, t.error
         }
-        Ci.sig = "iii";
+        Gi.sig = "iii";
 
-        function Si(e) {
-            const r = l.rbxWebCodecs.codecs.get(e);
+        function Ui(e) {
+            const r = f.rbxWebCodecs.codecs.get(e);
             r.epoch++, r.discard.clear();
             for (const t of r.outputs) t && t.close();
             if (r.outputs.length = 0, !r.error) try {
@@ -6579,38 +7036,10 @@ var createWebClient = (() => {
                 r.error = !0, console.error("[WebCodecs] reset failed:", t)
             }
         }
-        Si.sig = "vi";
+        Ui.sig = "vi";
 
-        function ki(e) {
-            const r = l.rbxWebCodecs.codecs.get(e);
-            if (r.error) return;
-            const t = r.epoch;
-            r.codec.flush().then(() => {
-                r.epoch === t && r.outputs.push(null)
-            }, () => {})
-        }
-        ki.sig = "vi";
-
-        function Ti(e, r, t, n, a, i, o, s) {
-            const c = l.rbxWebCodecs.codecs.get(e);
-            if (c.error) return;
-            const u = new Uint8Array(t + a);
-            u.set(W.subarray(r >>> 0 >>> 0, (r >>> 0) + t >>> 0)), u.set(W.subarray(n >>> 0 >>> 0, (n >>> 0) + a >>> 0), t), s && c.discard.add(i);
-            try {
-                c.codec.decode(new EncodedVideoChunk({
-                    type: o ? "key" : "delta",
-                    timestamp: i,
-                    data: u,
-                    transfer: [u.buffer]
-                }))
-            } catch (d) {
-                c.error = !0, console.error("[WebCodecs] decode failed:", d)
-            }
-        }
-        Ti.sig = "viiiiidii";
-
-        function Ai(e, r, t, n, a) {
-            const i = l.rbxWebCodecs,
+        function Vi(e, r, t, n, a) {
+            const i = f.rbxWebCodecs,
                 o = i.codecs.get(e);
             if (o.outputs.length === 0) return 0;
             const s = o.outputs.shift();
@@ -6618,22 +7047,45 @@ var createWebClient = (() => {
             const c = i.allocId(i.frames);
             return i.frames.set(c, s), p[r >>> 2 >>> 0] = c, N[t >>> 3 >>> 0] = s.timestamp, m[n >>> 2 >>> 0] = s.displayWidth, m[a >>> 2 >>> 0] = s.displayHeight, 1
         }
-        Ai.sig = "iiiiii";
+        Vi.sig = "iiiiii";
 
-        function Bi(e, r, t, n, a, i) {
+        function Ni(e, r, t, n, a, i) {
             const o = {
                 codec: C(r, t),
                 optimizeForLatency: !0,
                 hardwareAcceleration: C(i)
             };
             n > 0 && a > 0 && (o.codedWidth = n, o.codedHeight = a);
-            const s = l.rbxWebCodecs.codecs.get(e);
+            const s = f.rbxWebCodecs.codecs.get(e);
             s.codecClass = typeof VideoDecoder == "function" ? VideoDecoder : null, s.config = o
         }
-        Bi.sig = "viiiiii";
+        Ni.sig = "viiiiii";
 
-        function Ei(e, r, t, n) {
-            const a = l.rbxWebCodecsGetFrame,
+        function Ji(e, r, t, n, a, i, o, s) {
+            const c = f.rbxWebCodecs.codecs.get(e);
+            if (c.error) return;
+            const l = new Uint8Array(t + a);
+            l.set(R.subarray(r >>> 0 >>> 0, (r >>> 0) + t >>> 0)), l.set(R.subarray(n >>> 0 >>> 0, (n >>> 0) + a >>> 0), t), s && c.discard.add(i);
+            try {
+                c.codec.decode(new EncodedVideoChunk({
+                    type: o ? "key" : "delta",
+                    timestamp: i,
+                    data: l,
+                    transfer: [l.buffer]
+                }))
+            } catch (u) {
+                c.error = !0, console.error("[WebCodecs] decode failed:", u)
+            }
+        }
+        Ji.sig = "viiiiidii";
+
+        function Hi() {
+            return typeof wasmOffsetConverter < "u"
+        }
+        Hi.sig = "i";
+
+        function zi(e, r, t, n) {
+            const a = f.rbxWebCodecsGetFrame,
                 i = a && a(n);
             if (!i) return !1;
             try {
@@ -6643,185 +7095,158 @@ var createWebClient = (() => {
             }
             return !0
         }
-        Ei.sig = "iiiii";
+        zi.sig = "iiiii";
 
-        function Fi(e, r, t) {
-            const n = l.rbxWebCodecsGetFrame,
+        function $i(e, r, t) {
+            const n = f.rbxWebCodecsGetFrame,
                 a = n && n(e);
             return a ? (p[r >>> 2 >>> 0] = a.displayWidth, p[t >>> 2 >>> 0] = a.displayHeight, !0) : !1
         }
-        Fi.sig = "iiii";
+        $i.sig = "iiii";
 
-        function Ii(e, r) {
-            if (l.applyPendingResize && l.applyPendingResize()) {
-                var t = l.canvas;
+        function qi(e, r) {
+            if (f.applyPendingResize && f.applyPendingResize()) {
+                var t = f.canvas;
                 return m[e >>> 2] = t.width, m[r >>> 2] = t.height, 1
             }
             return 0
         }
-        Ii.sig = "iii";
+        qi.sig = "iii";
 
-        function Di(e, r, t, n, a, i, o) {
-            const s = l.rbxWebCodecsGetFrame,
+        function Xi(e, r, t, n, a, i, o) {
+            const s = f.rbxWebCodecsGetFrame,
                 c = s && s(t);
             if (!c) return !1;
             try {
-                f.getJsObject(e).queue.copyExternalImageToTexture({
+                d.getJsObject(e).queue.copyExternalImageToTexture({
                     source: c
                 }, {
-                    texture: f.getJsObject(r),
+                    texture: d.getJsObject(r),
                     origin: [n, a]
                 }, [i, o])
-            } catch (u) {
-                return console.error("[WebGPU] copyExternalImageToTexture failed:", u), !1
+            } catch (l) {
+                return console.error("[WebGPU] copyExternalImageToTexture failed:", l), !1
             }
             return !0
         }
-        Di.sig = "iiiiiiii";
+        Xi.sig = "iiiiiiii";
 
-        function Oi() {
-            l.applyPendingResize && l.applyPendingResize()
-        }
-        Oi.sig = "v";
-
-        function Mi(e, r, t) {
-            const n = l.rbxWebCodecsGetFrame,
+        function Ki(e, r, t) {
+            const n = f.rbxWebCodecsGetFrame,
                 a = n && n(e);
             return a ? (p[r >>> 2 >>> 0] = a.displayWidth, p[t >>> 2 >>> 0] = a.displayHeight, !0) : !1
         }
-        Mi.sig = "iiii";
+        Ki.sig = "iiii";
 
-        function Ri(e, r, t) {
-            const n = f.getJsObject(e),
-                a = f.getJsObject(r),
-                i = f.getJsObject(t),
-                o = l.rbxFramePacing;
+        function Yi() {
+            f.applyPendingResize && f.applyPendingResize()
+        }
+        Yi.sig = "v";
+
+        function Qi(e, r, t) {
+            const n = d.getJsObject(e),
+                a = d.getJsObject(r),
+                i = d.getJsObject(t),
+                o = f.rbxFramePacing;
             if (o) {
                 n.queue.submit([i]), o.pendingPresent = function() {
-                    const _ = l.canvas.getContext("webgpu"),
-                        h = n.createCommandEncoder(),
-                        w = _.getCurrentTexture();
-                    h.copyTextureToTexture({
+                    const _ = f.canvas.getContext("webgpu"),
+                        b = n.createCommandEncoder(),
+                        x = _.getCurrentTexture();
+                    b.copyTextureToTexture({
                         texture: a
                     }, {
-                        texture: w
-                    }, [Math.min(a.width, w.width), Math.min(a.height, w.height), 1]), n.queue.submit([h.finish()])
+                        texture: x
+                    }, [Math.min(a.width, x.width), Math.min(a.height, x.height), 1]), n.queue.submit([b.finish()])
                 };
                 return
             }
-            const s = l.canvas.getContext("webgpu"),
+            const s = f.canvas.getContext("webgpu"),
                 c = n.createCommandEncoder(),
-                u = s.getCurrentTexture();
+                l = s.getCurrentTexture();
             c.copyTextureToTexture({
                 texture: a
             }, {
-                texture: u
-            }, [Math.min(a.width, u.width), Math.min(a.height, u.height), 1]);
-            const d = c.finish();
-            n.queue.submit([i]), n.queue.submit([d])
+                texture: l
+            }, [Math.min(a.width, l.width), Math.min(a.height, l.height), 1]);
+            const u = c.finish();
+            n.queue.submit([i]), n.queue.submit([u])
         }
-        Ri.sig = "viii";
+        Qi.sig = "viii";
 
-        function Wi() {
+        function Zi() {
             const e = Number(new URLSearchParams(globalThis.location.search).get("webgpuTimestampInterval") || 4);
             return Number.isInteger(e) && e >= 1 && e <= 120 ? e : 4
         }
-        Wi.sig = "i";
+        Zi.sig = "i";
 
-        function Li(e, r, t) {
-            const n = l.rbxKeyboardLayout.get(C(e)) || "",
+        function eo(e, r, t) {
+            const n = f.rbxKeyboardLayout.get(C(e)) || "",
                 a = n.toLocaleUpperCase();
-            U(a.length === n.length ? a : n, r, t)
+            G(a.length === n.length ? a : n, r, t)
         }
-        Li.sig = "viii";
+        eo.sig = "viii";
 
-        function ji() {
-            const e = l.rbxKeyboardLayout;
-            return e === void 0 ? 0 : e === null ? -1 : 1
-        }
-        ji.sig = "i";
-
-        function Pi() {
+        function ro() {
             const e = typeof navigator < "u" ? navigator.keyboard : void 0;
             if (!e || typeof e.getLayoutMap != "function") {
-                l.rbxKeyboardLayout = null;
+                f.rbxKeyboardLayout = null;
                 return
             }
-            l.rbxKeyboardLayout = void 0;
+            f.rbxKeyboardLayout = void 0;
             try {
                 e.getLayoutMap().then(function(r) {
-                    l.rbxKeyboardLayout = r
+                    f.rbxKeyboardLayout = r
                 }, function() {
-                    l.rbxKeyboardLayout = null
+                    f.rbxKeyboardLayout = null
                 })
             } catch {
-                l.rbxKeyboardLayout = null
+                f.rbxKeyboardLayout = null
             }
         }
-        Pi.sig = "v";
+        ro.sig = "v";
 
-        function Gi(e) {
+        function to() {
+            const e = f.rbxKeyboardLayout;
+            return e === void 0 ? 0 : e === null ? -1 : 1
+        }
+        to.sig = "i";
+
+        function no(e) {
             e < 0 ? delete Error.stackTraceLimit : Error.stackTraceLimit = e
         }
-        Gi.sig = "vd";
+        no.sig = "vd";
 
-        function Ui() {
+        function ao() {
             const e = Error.stackTraceLimit;
             return Error.stackTraceLimit = 1 / 0, typeof e == "number" ? e : -1
         }
-        Ui.sig = "d";
+        ao.sig = "d";
 
-        function Vi(e) {
-            const r = l.hostInfo || {};
+        function io(e) {
+            const r = f.hostInfo || {};
             return Number(r[C(e)]) | 0
         }
-        Vi.sig = "ii";
+        io.sig = "ii";
 
-        function Ni(e, r, t) {
-            const n = l.hostInfo || {};
-            U(String(n[C(e)] || ""), r, t)
+        function oo(e, r, t) {
+            const n = f.hostInfo || {};
+            G(String(n[C(e)] || ""), r, t)
         }
-        Ni.sig = "viii";
+        oo.sig = "viii";
 
-        function Ji() {
+        function so() {
             return navigator.hardwareConcurrency || 0
         }
-        Ji.sig = "i";
+        so.sig = "i";
 
-        function Hi(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e);
-                    return await globalThis.rbxOpfsWithHandle(r, !1, !0, (n, a) => a.size) | 0
-                } catch {
-                    return 0
-                }
-            })
+        function co() {
+            return performance.timeOrigin
         }
-        Hi.sig = "ii";
+        co.sig = "d";
 
-        function zi(e, r, t, n) {
-            const a = globalThis.syncFileHandleCache;
-            if (!a) return -1;
-            const i = C(e),
-                o = a.get(i);
-            if (!o || !o.acc) return -1;
-            try {
-                const s = o.acc.getSize();
-                return t >= s ? 0 : o.acc.read(W.subarray(r >>> 0, r + n >>> 0), {
-                    at: t
-                })
-            } catch {
-                try {
-                    o.acc.close()
-                } catch {}
-                return o.acc = null, -1
-            }
-        }
-        zi.sig = "iiiii";
-
-        function $i(e, r, t, n) {
-            return H.handleAsync(async () => {
+        function lo(e, r, t, n) {
+            return V.handleAsync(async () => {
                 N[t >>> 3] = 0, m[n >>> 2] = 0;
                 try {
                     const a = C(e);
@@ -6834,21 +7259,21 @@ var createWebClient = (() => {
                     const o = [];
                     let s = 0,
                         c = 0;
-                    for await (const [h, w] of i.entries()) if (w.kind === "file") {
-                        const S = await w.getFile();
+                    for await (const [b, x] of i.entries()) if (x.kind === "file") {
+                        const S = await x.getFile();
                         if (S.size === 0) continue;
-                        s += S.size, c++, r && o.push(a + "/" + h)
+                        s += S.size, c++, r && o.push(a + "/" + b)
                     }
                     if (N[t >>> 3] = s, m[n >>> 2] = c, o.length === 0) return 0;
-                    const u = o.join(`
+                    const l = o.join(`
 `),
-                        d = re(u) + 1,
-                        _ = J(d);
+                        u = Z(l) + 1,
+                        _ = H(u);
                     if (_ === 0) return m[n >>> 2] = -1, 0;
                     try {
-                        U(u, _, d)
+                        G(l, _, u)
                     } catch {
-                        return q(_), m[n >>> 2] = -1, 0
+                        return z(_), m[n >>> 2] = -1, 0
                     }
                     return _
                 } catch (a) {
@@ -6856,9 +7281,477 @@ var createWebClient = (() => {
                 }
             })
         }
-        $i.sig = "iiiii";
+        lo.sig = "iiiii";
 
-        function qi(e, r, t) {
+        function uo() {
+            return V.handleAsync(async () => {
+                try {
+                    if (!navigator.storage || !navigator.storage.estimate) return -1;
+                    const e = await navigator.storage.estimate();
+                    return typeof e.usage == "number" ? e.usage : -1
+                } catch (e) {
+                    return console.error("rbx_cache_size failed:", e), -1
+                }
+            })
+        }
+        uo.sig = "d";
+
+        function fo(e, r, t, n, a) {
+            return V.handleAsync(async () => {
+                try {
+                    const i = Math.min(a, t);
+                    if (i <= 0) return 0;
+                    const o = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const l = await globalThis.rbxOpfsSyncRead(o, -1, u => {
+                            const _ = u.getSize();
+                            if (n >= _) return 0;
+                            const b = Math.min(n + i, _) - n;
+                            return u.read(R.subarray(r >>> 0, r + b >>> 0), {
+                                at: n
+                            })
+                        });
+                        if (l !== null) return l
+                    }
+                    const s = await globalThis.rbxOpfsWithHandle(o, !1, !0, (l, u) => {
+                        if (n >= u.size) return null;
+                        const _ = Math.min(n + i, u.size);
+                        return u.slice(n, _).arrayBuffer()
+                    });
+                    if (s === null) return 0;
+                    const c = new Uint8Array(s, 0, Math.min(s.byteLength, i));
+                    return R.set(c, r >>> 0), c.length
+                } catch {
+                    return -1
+                }
+            })
+        }
+        fo.sig = "iiiiii";
+
+        function _o(e) {
+            return V.handleAsync(async () => {
+                try {
+                    const r = C(e);
+                    if (r.length === 0) return 0;
+                    const t = await navigator.storage.getDirectory(),
+                        n = new Map;
+                    let a = 0;
+                    for (const i of r.split(`
+`))
+                        if (i.length !== 0) try {
+                            const [o, s] = globalThis.rbxOpfsSplit(i);
+                            let c = n.get(o);
+                            c || (c = await globalThis.rbxOpfsDir(!1, o), n.set(o, c)), await c.removeEntry(s), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(i), a++
+                        } catch {}
+                    return a
+                } catch (r) {
+                    return console.error("rbx_opfs_remove_batch failed:", r), 0
+                }
+            })
+        }
+        _o.sig = "ii";
+
+        function mo(e, r) {
+            return V.handleAsync(async () => {
+                N[e >>> 3] = 0, m[r >>> 2] = 0;
+                try {
+                    const t = await navigator.storage.getDirectory(),
+                        n = [];
+                    let a = 0;
+                    for (const [c, l] of await globalThis.rbxOpfsCategoryDirs(t))
+                        for await (const [u, _] of l.entries()) if (_.kind === "file") {
+                            const b = await _.getFile();
+                            if (b.size === 0) continue;
+                            a += b.size, n.push(c + "/" + u)
+                        } if (n.length === 0) return 0;
+                    const i = n.join(`
+`),
+                        o = Z(i) + 1,
+                        s = H(o);
+                    if (s === 0) return 0;
+                    try {
+                        G(i, s, o)
+                    } catch {
+                        return z(s), 0
+                    }
+                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
+                } catch (t) {
+                    return console.error("rbx_opfs_list failed:", t), 0
+                }
+            })
+        }
+        mo.sig = "iii";
+
+        function po() {
+            return V.handleAsync(async () => {
+                try {
+                    const e = await navigator.storage.getDirectory();
+                    try {
+                        for (const [r, t] of await globalThis.rbxOpfsCategoryDirs(e)) await e.removeEntry(globalThis.rbxOpfsDirPrefix + r, {
+                            recursive: !0
+                        })
+                    } catch {}
+                    return globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.clear(), 1
+                } catch (e) {
+                    return console.error("rbx_opfs_clear failed:", e), 0
+                }
+            })
+        }
+        po.sig = "i";
+
+        function go(e) {
+            return V.handleAsync(async () => {
+                try {
+                    const r = C(e);
+                    return await globalThis.rbxOpfsWithHandle(r, !1, !0, (n, a) => a.size) | 0
+                } catch {
+                    return 0
+                }
+            })
+        }
+        go.sig = "ii";
+
+        function vo(e) {
+            return V.handleAsync(async () => {
+                try {
+                    const r = C(e),
+                        [t, n] = globalThis.rbxOpfsSplit(r);
+                    return (await (await (await globalThis.rbxOpfsDir(!1, t)).getFileHandle(n, {
+                        create: !1
+                    })).getFile()).size > 0 ? 1 : 0
+                } catch {
+                    return 0
+                }
+            })
+        }
+        vo.sig = "ii";
+
+        function bo(e, r, t) {
+            return V.handleAsync(async () => {
+                try {
+                    if (t <= 0 || r === 0) return 0;
+                    const n = C(e),
+                        a = R.slice(r, r + t);
+                    return await globalThis.rbxOpfsWithHandle(n, !0, !1, async i => {
+                        const o = await i.createWritable();
+                        let s = !1;
+                        try {
+                            await o.write(a), await o.close(), s = !0
+                        } finally {
+                            if (!s) try {
+                                await o.abort()
+                            } catch {}
+                        }
+                    }), 1
+                } catch (n) {
+                    return console.error("rbx_opfs_set failed:", n), n && n.name === "NoModificationAllowedError" ? -1 : 0
+                }
+            })
+        }
+        bo.sig = "iiii";
+
+        function ho() {
+            return V.handleAsync(async () => {
+                try {
+                    return await (await navigator.storage.getDirectory()).removeEntry("rbx-storage", {
+                        recursive: !0
+                    }), 1
+                } catch (e) {
+                    return e.name === "NotFoundError" ? 1 : (console.error("rbx_opfs_delete_old_cache failed:", e), 0)
+                }
+            })
+        }
+        ho.sig = "i";
+
+        function yo(e, r, t) {
+            return V.handleAsync(async () => {
+                N[t >>> 3] = 0;
+                try {
+                    const n = C(e);
+                    if (n.length === 0) return 0;
+                    const a = new Map,
+                        i = u => {
+                            let _ = a.get(u);
+                            return _ || (_ = globalThis.rbxOpfsDir(!1, u), a.set(u, _)), _
+                        },
+                        o = n.split(`
+`).filter(u => u.length > 0).map(u => {
+                            const [_, b] = globalThis.rbxOpfsSplit(u);
+                            return {
+                                fileName: u,
+                                category: _,
+                                base: b
+                            }
+                        }),
+                        s = await Promise.all(o.map(async u => {
+                            try {
+                                return (await (await (await i(u.category)).getFileHandle(u.base)).getFile()).size
+                            } catch {
+                                return -1
+                            }
+                        }));
+                    let c = 0,
+                        l = 0;
+                    for (let u = 0; u < o.length && c < r; ++u)
+                        if (!(s[u] < 0)) {
+                            try {
+                                await (await i(o[u].category)).removeEntry(o[u].base)
+                            } catch {
+                                continue
+                            }
+                            globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(o[u].fileName), c += s[u], l++
+                        } return N[t >>> 3] = c, l
+                } catch (n) {
+                    return console.error("rbx_opfs_evict_batch failed:", n), -1
+                }
+            })
+        }
+        yo.sig = "iidi";
+
+        function wo(e, r) {
+            return V.handleAsync(async () => {
+                m[r >>> 2] = 0;
+                try {
+                    const t = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const o = await globalThis.rbxOpfsSyncRead(t, 0, s => {
+                            const c = s.getSize();
+                            if (c === 0) return 0;
+                            const l = H(c);
+                            if (l === 0) return 0;
+                            let u = -1;
+                            try {
+                                u = s.read(R.subarray(l >>> 0, l + c >>> 0), {
+                                    at: 0
+                                })
+                            } finally {
+                                u !== c && z(l)
+                            }
+                            return u !== c ? null : (m[r >>> 2] = c, l)
+                        });
+                        if (o !== null) return o
+                    }
+                    const n = await globalThis.rbxOpfsWithHandle(t, !1, !0, (o, s) => s.arrayBuffer()),
+                        a = n.byteLength;
+                    if (a === 0) return 0;
+                    const i = H(a);
+                    if (i === 0) return 0;
+                    try {
+                        R.set(new Uint8Array(n), i >>> 0)
+                    } catch {
+                        return z(i), 0
+                    }
+                    return m[r >>> 2] = a, i
+                } catch {
+                    return 0
+                }
+            })
+        }
+        wo.sig = "iii";
+
+        function xo(e, r, t) {
+            return V.handleAsync(async () => {
+                try {
+                    if (t <= 0) return 0;
+                    const n = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const o = await globalThis.rbxOpfsSyncRead(n, -1, s => {
+                            const c = Math.min(s.getSize(), t);
+                            return c == 0 ? 0 : s.read(R.subarray(r >>> 0, r + c >>> 0), {
+                                at: 0
+                            })
+                        });
+                        if (o !== null) return o
+                    }
+                    const a = await globalThis.rbxOpfsWithHandle(n, !1, !0, (o, s) => {
+                        const c = Math.min(s.size, t);
+                        return c == 0 ? null : s.slice(0, c).arrayBuffer()
+                    });
+                    if (a === null) return 0;
+                    const i = new Uint8Array(a, 0, Math.min(a.byteLength, t));
+                    return R.set(i, r >>> 0), i.length
+                } catch {
+                    return -1
+                }
+            })
+        }
+        xo.sig = "iiii";
+
+        function Co(e, r, t, n) {
+            return V.handleAsync(async () => {
+                m[r >>> 2] = 0;
+                try {
+                    const a = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const c = await globalThis.rbxOpfsSyncRead(a, 0, l => {
+                            const u = l.getSize();
+                            if (t >= u) return 0;
+                            const _ = Math.min(t + n, u) - t;
+                            if (_ <= 0) return 0;
+                            const b = H(_);
+                            if (b === 0) return 0;
+                            let x = -1;
+                            try {
+                                x = l.read(R.subarray(b >>> 0, b + _ >>> 0), {
+                                    at: t
+                                })
+                            } finally {
+                                x !== _ && z(b)
+                            }
+                            return x !== _ ? null : (m[r >>> 2] = _, b)
+                        });
+                        if (c !== null) return c
+                    }
+                    const i = await globalThis.rbxOpfsWithHandle(a, !1, !0, (c, l) => {
+                        if (t >= l.size) return null;
+                        const u = Math.min(t + n, l.size);
+                        return l.slice(t, u).arrayBuffer()
+                    });
+                    if (i === null) return 0;
+                    const o = i.byteLength;
+                    if (o === 0) return 0;
+                    const s = H(o);
+                    if (s === 0) return 0;
+                    try {
+                        R.set(new Uint8Array(i), s >>> 0)
+                    } catch {
+                        return z(s), 0
+                    }
+                    return m[r >>> 2] = o, s
+                } catch {
+                    return 0
+                }
+            })
+        }
+        Co.sig = "iiiii";
+
+        function So(e, r) {
+            return V.handleAsync(async () => {
+                m[r >>> 2] = 0;
+                try {
+                    const t = C(e);
+                    let n;
+                    try {
+                        n = await globalThis.rbxOpfsDir(!1, t)
+                    } catch {
+                        return 0
+                    }
+                    const a = [];
+                    for await (const [c, l] of n.entries()) l.kind === "file" && a.push(t + "/" + c);
+                    if (a.length === 0) return 0;
+                    const i = a.join(`
+`),
+                        o = Z(i) + 1,
+                        s = H(o);
+                    if (s === 0) return m[r >>> 2] = -1, 0;
+                    try {
+                        G(i, s, o)
+                    } catch {
+                        return z(s), m[r >>> 2] = -1, 0
+                    }
+                    return m[r >>> 2] = a.length, s
+                } catch (t) {
+                    return console.error("rbx_opfs_list_names failed:", t), m[r >>> 2] = -1, 0
+                }
+            })
+        }
+        So.sig = "iii";
+
+        function ko(e, r) {
+            return V.handleAsync(async () => {
+                N[e >>> 3] = 0, m[r >>> 2] = 0;
+                try {
+                    const t = await navigator.storage.getDirectory(),
+                        n = [];
+                    let a = 0;
+                    for (const [c, l] of await globalThis.rbxOpfsCategoryDirs(t))
+                        for await (const [u, _] of l.entries()) if (_.kind === "file") {
+                            const b = await _.getFile();
+                            if (b.size === 0) continue;
+                            a += b.size, n.push(b.size + "	" + c + "/" + u)
+                        } if (n.length === 0) return 0;
+                    const i = n.join(`
+`),
+                        o = Z(i) + 1,
+                        s = H(o);
+                    if (s === 0) return 0;
+                    try {
+                        G(i, s, o)
+                    } catch {
+                        return z(s), 0
+                    }
+                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
+                } catch (t) {
+                    return console.error("rbx_opfs_list_sized failed:", t), 0
+                }
+            })
+        }
+        ko.sig = "iii";
+
+        function To(e, r) {
+            return V.handleAsync(async () => {
+                globalThis.syncFileHandleCache || (globalThis.syncFileHandleCache = new Map);
+                const t = globalThis.syncFileHandleCache,
+                    n = C(e),
+                    a = t.get(n);
+                if (a) {
+                    a.ref++;
+                    return
+                }
+                const i = {
+                    acc: null,
+                    ref: 1
+                };
+                t.set(n, i);
+                try {
+                    const [o, s] = globalThis.rbxOpfsSplit(n), l = await (await globalThis.rbxOpfsDir(!1, o)).getFileHandle(s, {
+                        create: !1
+                    });
+                    if (!r) try {
+                        i.acc = await l.createSyncAccessHandle({
+                            mode: "read-only"
+                        })
+                    } catch {}
+                } catch {
+                    --i.ref <= 0 && t.delete(n)
+                }
+            })
+        }
+        To.sig = "vii";
+
+        function Ao(e) {
+            return V.handleAsync(async () => {
+                try {
+                    const r = C(e),
+                        [t, n] = globalThis.rbxOpfsSplit(r);
+                    return await (await globalThis.rbxOpfsDir(!1, t)).removeEntry(n), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(r), 1
+                } catch {
+                    return 0
+                }
+            })
+        }
+        Ao.sig = "ii";
+
+        function Bo(e) {
+            const r = globalThis.syncFileHandleCache;
+            if (!r) return;
+            const t = C(e),
+                n = r.get(t);
+            if (n && --n.ref <= 0) {
+                if (n.acc) try {
+                    n.acc.close()
+                } catch {}
+                r.delete(t)
+            }
+        }
+        Bo.sig = "vi";
+
+        function Eo(e) {
+            z(e)
+        }
+        Eo.sig = "vi";
+
+        function Fo(e, r, t) {
             globalThis.rbxOpfsWithHandle || (e >= 0 && !globalThis.asyncFileHandleCache && (globalThis.asyncFileHandleCache = new Map), globalThis.rbxOpfsDirPrefix = "rbx-storage-", globalThis.rbxOpfsDir = async function(n, a) {
                 return await (await navigator.storage.getDirectory()).getDirectoryHandle(globalThis.rbxOpfsDirPrefix + a, {
                     create: n
@@ -6880,24 +7773,24 @@ var createWebClient = (() => {
                     globalThis.asyncFileHandleCache.delete(n), s = void 0
                 }
                 if (!s) {
-                    const [u, d] = globalThis.rbxOpfsSplit(n), _ = await globalThis.rbxOpfsDir(a, u);
-                    let h = !1;
+                    const [l, u] = globalThis.rbxOpfsSplit(n), _ = await globalThis.rbxOpfsDir(a, l);
+                    let b = !1;
                     if (a) try {
-                        await _.getFileHandle(d, {
+                        await _.getFileHandle(u, {
                             create: !1
                         })
                     } catch {
-                        h = !0
+                        b = !0
                     }
-                    s = await _.getFileHandle(d, {
+                    s = await _.getFileHandle(u, {
                         create: a
                     }), c = i ? await s.getFile() : void 0;
-                    let w;
+                    let x;
                     try {
-                        w = await o(s, c)
+                        x = await o(s, c)
                     } catch (S) {
-                        if (h) try {
-                            await _.removeEntry(d)
+                        if (b) try {
+                            await _.removeEntry(u)
                         } catch {}
                         throw S
                     }
@@ -6908,7 +7801,7 @@ var createWebClient = (() => {
                         }
                         globalThis.asyncFileHandleCache.set(n, s)
                     }
-                    return w
+                    return x
                 }
                 return await o(s, c)
             }, t && typeof FileSystemSyncAccessHandle < "u" && (globalThis.rbxOpfsSyncRead = async function(n, a, i) {
@@ -6934,884 +7827,563 @@ var createWebClient = (() => {
                 }
             }))
         }
-        qi.sig = "viii";
+        Fo.sig = "viii";
 
-        function Xi(e, r) {
-            return H.handleAsync(async () => {
-                globalThis.syncFileHandleCache || (globalThis.syncFileHandleCache = new Map);
-                const t = globalThis.syncFileHandleCache,
-                    n = C(e),
-                    a = t.get(n);
-                if (a) {
-                    a.ref++;
-                    return
-                }
-                const i = {
-                    acc: null,
-                    ref: 1
-                };
-                t.set(n, i);
+        function Io(e, r, t, n) {
+            const a = globalThis.syncFileHandleCache;
+            if (!a) return -1;
+            const i = C(e),
+                o = a.get(i);
+            if (!o || !o.acc) return -1;
+            try {
+                const s = o.acc.getSize();
+                return t >= s ? 0 : o.acc.read(R.subarray(r >>> 0, r + n >>> 0), {
+                    at: t
+                })
+            } catch {
                 try {
-                    const [o, s] = globalThis.rbxOpfsSplit(n), u = await (await globalThis.rbxOpfsDir(!1, o)).getFileHandle(s, {
-                        create: !1
-                    });
-                    if (!r) try {
-                        i.acc = await u.createSyncAccessHandle({
-                            mode: "read-only"
-                        })
-                    } catch {}
-                } catch {
-                    --i.ref <= 0 && t.delete(n)
-                }
-            })
-        }
-        Xi.sig = "vii";
-
-        function Ki(e, r, t) {
-            return H.handleAsync(async () => {
-                try {
-                    if (t <= 0 || r === 0) return 0;
-                    const n = C(e),
-                        a = W.slice(r, r + t);
-                    return await globalThis.rbxOpfsWithHandle(n, !0, !1, async i => {
-                        const o = await i.createWritable();
-                        let s = !1;
-                        try {
-                            await o.write(a), await o.close(), s = !0
-                        } finally {
-                            if (!s) try {
-                                await o.abort()
-                            } catch {}
-                        }
-                    }), 1
-                } catch (n) {
-                    return console.error("rbx_opfs_set failed:", n), n && n.name === "NoModificationAllowedError" ? -1 : 0
-                }
-            })
-        }
-        Ki.sig = "iiii";
-
-        function Yi(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e);
-                    if (r.length === 0) return 0;
-                    const t = await navigator.storage.getDirectory(),
-                        n = new Map;
-                    let a = 0;
-                    for (const i of r.split(`
-`))
-                        if (i.length !== 0) try {
-                            const [o, s] = globalThis.rbxOpfsSplit(i);
-                            let c = n.get(o);
-                            c || (c = await globalThis.rbxOpfsDir(!1, o), n.set(o, c)), await c.removeEntry(s), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(i), a++
-                        } catch {}
-                    return a
-                } catch (r) {
-                    return console.error("rbx_opfs_remove_batch failed:", r), 0
-                }
-            })
-        }
-        Yi.sig = "ii";
-
-        function Qi() {
-            return H.handleAsync(async () => {
-                try {
-                    return await (await navigator.storage.getDirectory()).removeEntry("rbx-storage", {
-                        recursive: !0
-                    }), 1
-                } catch (e) {
-                    return e.name === "NotFoundError" ? 1 : (console.error("rbx_opfs_delete_old_cache failed:", e), 0)
-                }
-            })
-        }
-        Qi.sig = "i";
-
-        function Zi(e, r) {
-            return H.handleAsync(async () => {
-                N[e >>> 3] = 0, m[r >>> 2] = 0;
-                try {
-                    const t = await navigator.storage.getDirectory(),
-                        n = [];
-                    let a = 0;
-                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
-                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
-                            const h = await _.getFile();
-                            if (h.size === 0) continue;
-                            a += h.size, n.push(c + "/" + d)
-                        } if (n.length === 0) return 0;
-                    const i = n.join(`
-`),
-                        o = re(i) + 1,
-                        s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        U(i, s, o)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
-                } catch (t) {
-                    return console.error("rbx_opfs_list failed:", t), 0
-                }
-            })
-        }
-        Zi.sig = "iii";
-
-        function eo(e) {
-            q(e)
-        }
-        eo.sig = "vi";
-
-        function ro() {
-            return H.handleAsync(async () => {
-                try {
-                    const e = await navigator.storage.getDirectory();
-                    try {
-                        for (const [r, t] of await globalThis.rbxOpfsCategoryDirs(e)) await e.removeEntry(globalThis.rbxOpfsDirPrefix + r, {
-                            recursive: !0
-                        })
-                    } catch {}
-                    return globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.clear(), 1
-                } catch (e) {
-                    return console.error("rbx_opfs_clear failed:", e), 0
-                }
-            })
-        }
-        ro.sig = "i";
-
-        function to(e, r, t, n) {
-            return H.handleAsync(async () => {
-                m[r >>> 2] = 0;
-                try {
-                    const a = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const c = await globalThis.rbxOpfsSyncRead(a, 0, u => {
-                            const d = u.getSize();
-                            if (t >= d) return 0;
-                            const _ = Math.min(t + n, d) - t;
-                            if (_ <= 0) return 0;
-                            const h = J(_);
-                            if (h === 0) return 0;
-                            let w = -1;
-                            try {
-                                w = u.read(W.subarray(h >>> 0, h + _ >>> 0), {
-                                    at: t
-                                })
-                            } finally {
-                                w !== _ && q(h)
-                            }
-                            return w !== _ ? null : (m[r >>> 2] = _, h)
-                        });
-                        if (c !== null) return c
-                    }
-                    const i = await globalThis.rbxOpfsWithHandle(a, !1, !0, (c, u) => {
-                        if (t >= u.size) return null;
-                        const d = Math.min(t + n, u.size);
-                        return u.slice(t, d).arrayBuffer()
-                    });
-                    if (i === null) return 0;
-                    const o = i.byteLength;
-                    if (o === 0) return 0;
-                    const s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        W.set(new Uint8Array(i), s >>> 0)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return m[r >>> 2] = o, s
-                } catch {
-                    return 0
-                }
-            })
-        }
-        to.sig = "iiiii";
-
-        function no(e) {
-            const r = globalThis.syncFileHandleCache;
-            if (!r) return;
-            const t = C(e),
-                n = r.get(t);
-            if (n && --n.ref <= 0) {
-                if (n.acc) try {
-                    n.acc.close()
+                    o.acc.close()
                 } catch {}
-                r.delete(t)
+                return o.acc = null, -1
             }
         }
-        no.sig = "vi";
+        Io.sig = "iiiii";
 
-        function ao(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e),
-                        [t, n] = globalThis.rbxOpfsSplit(r);
-                    return (await (await (await globalThis.rbxOpfsDir(!1, t)).getFileHandle(n, {
-                        create: !1
-                    })).getFile()).size > 0 ? 1 : 0
-                } catch {
-                    return 0
-                }
-            })
-        }
-        ao.sig = "ii";
-
-        function io(e, r) {
-            return H.handleAsync(async () => {
-                m[r >>> 2] = 0;
-                try {
-                    const t = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const o = await globalThis.rbxOpfsSyncRead(t, 0, s => {
-                            const c = s.getSize();
-                            if (c === 0) return 0;
-                            const u = J(c);
-                            if (u === 0) return 0;
-                            let d = -1;
-                            try {
-                                d = s.read(W.subarray(u >>> 0, u + c >>> 0), {
-                                    at: 0
-                                })
-                            } finally {
-                                d !== c && q(u)
-                            }
-                            return d !== c ? null : (m[r >>> 2] = c, u)
-                        });
-                        if (o !== null) return o
-                    }
-                    const n = await globalThis.rbxOpfsWithHandle(t, !1, !0, (o, s) => s.arrayBuffer()),
-                        a = n.byteLength;
-                    if (a === 0) return 0;
-                    const i = J(a);
-                    if (i === 0) return 0;
-                    try {
-                        W.set(new Uint8Array(n), i >>> 0)
-                    } catch {
-                        return q(i), 0
-                    }
-                    return m[r >>> 2] = a, i
-                } catch {
-                    return 0
-                }
-            })
-        }
-        io.sig = "iii";
-
-        function oo(e, r, t) {
-            return H.handleAsync(async () => {
-                try {
-                    if (t <= 0) return 0;
-                    const n = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const o = await globalThis.rbxOpfsSyncRead(n, -1, s => {
-                            const c = Math.min(s.getSize(), t);
-                            return c == 0 ? 0 : s.read(W.subarray(r >>> 0, r + c >>> 0), {
-                                at: 0
-                            })
-                        });
-                        if (o !== null) return o
-                    }
-                    const a = await globalThis.rbxOpfsWithHandle(n, !1, !0, (o, s) => {
-                        const c = Math.min(s.size, t);
-                        return c == 0 ? null : s.slice(0, c).arrayBuffer()
-                    });
-                    if (a === null) return 0;
-                    const i = new Uint8Array(a, 0, Math.min(a.byteLength, t));
-                    return W.set(i, r >>> 0), i.length
-                } catch {
-                    return -1
-                }
-            })
-        }
-        oo.sig = "iiii";
-
-        function so(e, r, t, n, a) {
-            return H.handleAsync(async () => {
-                try {
-                    const i = Math.min(a, t);
-                    if (i <= 0) return 0;
-                    const o = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const u = await globalThis.rbxOpfsSyncRead(o, -1, d => {
-                            const _ = d.getSize();
-                            if (n >= _) return 0;
-                            const h = Math.min(n + i, _) - n;
-                            return d.read(W.subarray(r >>> 0, r + h >>> 0), {
-                                at: n
-                            })
-                        });
-                        if (u !== null) return u
-                    }
-                    const s = await globalThis.rbxOpfsWithHandle(o, !1, !0, (u, d) => {
-                        if (n >= d.size) return null;
-                        const _ = Math.min(n + i, d.size);
-                        return d.slice(n, _).arrayBuffer()
-                    });
-                    if (s === null) return 0;
-                    const c = new Uint8Array(s, 0, Math.min(s.byteLength, i));
-                    return W.set(c, r >>> 0), c.length
-                } catch {
-                    return -1
-                }
-            })
-        }
-        so.sig = "iiiiii";
-
-        function co(e, r) {
-            return H.handleAsync(async () => {
-                N[e >>> 3] = 0, m[r >>> 2] = 0;
-                try {
-                    const t = await navigator.storage.getDirectory(),
-                        n = [];
-                    let a = 0;
-                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
-                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
-                            const h = await _.getFile();
-                            if (h.size === 0) continue;
-                            a += h.size, n.push(h.size + "	" + c + "/" + d)
-                        } if (n.length === 0) return 0;
-                    const i = n.join(`
-`),
-                        o = re(i) + 1,
-                        s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        U(i, s, o)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
-                } catch (t) {
-                    return console.error("rbx_opfs_list_sized failed:", t), 0
-                }
-            })
-        }
-        co.sig = "iii";
-
-        function lo(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e),
-                        [t, n] = globalThis.rbxOpfsSplit(r);
-                    return await (await globalThis.rbxOpfsDir(!1, t)).removeEntry(n), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(r), 1
-                } catch {
-                    return 0
-                }
-            })
-        }
-        lo.sig = "ii";
-
-        function uo(e, r, t, n, a) {
-            return H.handleAsync(async () => (l.resumptions == null && (l.resumptions = {}), l.updateStackLimits || (l.updateStackLimits = function(i, o) {
-                l._set_stack_limits(i, o), l.___set_stack_limits && l.___set_stack_limits(i, o)
+        function Do(e, r, t, n, a) {
+            return V.handleAsync(async () => (f.resumptions == null && (f.resumptions = {}), f.updateStackLimits || (f.updateStackLimits = function(i, o) {
+                f._set_stack_limits(i, o), f.___set_stack_limits && f.___set_stack_limits(i, o)
             }), new Promise(i => {
-                l.resumptions[e] = [i, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()], l.updateStackLimits(r, t), l._set_stack_ptr(r), l._fiber_entry(e, n, a).catch(o => {
-                    if (l._pendingFiberDestroys > 0) {
-                        l._pendingFiberDestroys--;
+                f.resumptions[e] = [i, f._get_stack_ptr(), f._get_stack_base(), f._get_stack_end()], f.updateStackLimits(r, t), f._set_stack_ptr(r), f._fiber_entry(e, n, a).catch(o => {
+                    if (f._pendingFiberDestroys > 0) {
+                        f._pendingFiberDestroys--;
                         return
                     }
                     throw o
                 })
             })))
         }
-        uo.sig = "iiiiii";
+        Do.sig = "iiiiii";
 
-        function fo(e, r) {
+        function Mo(e, r) {
             if (e != r) return new Promise(t => {
-                e != 0 && (l.resumptions[e] = [t, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()]);
-                const n = l.resumptions[r];
-                delete l.resumptions[r], l.updateStackLimits(n[2], n[3]), l._set_stack_ptr(n[1]), n[0](e)
+                e != 0 && (f.resumptions[e] = [t, f._get_stack_ptr(), f._get_stack_base(), f._get_stack_end()]);
+                const n = f.resumptions[r];
+                delete f.resumptions[r], f.updateStackLimits(n[2], n[3]), f._set_stack_ptr(n[1]), n[0](e)
             })
         }
-        fo.sig = "iii";
+        Mo.sig = "iii";
 
-        function _o(e) {
-            const r = l.resumptions[e];
-            delete l.resumptions[e], l._pendingFiberDestroys = (l._pendingFiberDestroys || 0) + 1, r[0](0)
+        function Oo(e) {
+            const r = f.resumptions[e];
+            delete f.resumptions[e], f._pendingFiberDestroys = (f._pendingFiberDestroys || 0) + 1, r[0](0)
         }
-        _o.sig = "vi";
-        var mo, po, he, J, q, km, Tm, Vr, Am, Bm, Em, dr, _r, Fm, go, Im, Dm, Om, Mm, Rm, Wm, Lm, jm, Pm, Gm, Um, Vm, Nr, Jr, Hr, zr, $r, qr, Xr, vo, Kr, Yr, bo, ho, Qr, Zr, et, rt, tt, nt, yo, xo, wo, at, Co, So, Nm, Jm, Hm, it, zm, $m, qm, Xm, Km, Ym, ko, Qm, Zm, ep, rp, tp, To, np, ap, ye, ot, Ao, Bo, Eo, Fo, Io, st, Do, Oo, Mo, Ro, Wo, Lo, ip, jo, dr, _r;
+        Oo.sig = "vi";
+        var Ro, Wo, xe, H, z, lp, up, fp, dp, $r, _p, vr, gr, mp, pp, gp, Lo, vp, bp, hp, yp, wp, xp, Cp, Sp, kp, Tp, qr, Xr, Kr, Yr, Qr, Zr, et, jo, rt, tt, Po, Go, nt, at, it, ot, st, ct, Uo, Vo, No, lt, Jo, Ho, Ap, Bp, Ep, ut, Fp, Ip, Dp, Mp, Op, zo, Rp, ft, Wp, Lp, jp, Pp, Gp, $o, Up, Vp, Ce, dt, qo, Xo, Ko, Yo, Qo, _t, Zo, es, rs, ts, ns, as, Np, is, gr, vr;
 
-        function op(e) {
-            mo = e.__getTypeName, po = e._embind_initialize_bindings, he = e.pthread_self, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave;
-            var r = t => fe ? t : (...n) => {
-                dr();
+        function Jp(e) {
+            Ro = e.__getTypeName, Wo = e._embind_initialize_bindings, xe = e.pthread_self, gr = f._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, vr = f._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave;
+            var r = t => _e ? t : (...n) => {
+                gr();
                 try {
                     return t(...n)
                 } finally {
-                    _r()
+                    vr()
                 }
             };
-            J = l._malloc = r(e.malloc), q = l._free = r(e.free), km = l._rbx_fs_add_file = e.rbx_fs_add_file, Tm = l._rbx_fs_preload_asset = e.rbx_fs_preload_asset, Vr = r(e.realloc), Am = l._rbx_fs_set_base_url = e.rbx_fs_set_base_url, Bm = l._rbx_fs_load_index = e.rbx_fs_load_index, Em = l._rbx_fs_register_asset = e.rbx_fs_register_asset, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, Fm = l._linking_on_prompt_result = e.linking_on_prompt_result, go = l._main = e.__main_argc_argv, Im = l._main_loop_iteration = e.main_loop_iteration, Dm = l._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, Om = l._web_client_record_browser_event = e.web_client_record_browser_event, Mm = l._on_virtual_text_changed = e.on_virtual_text_changed, Rm = l._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, Wm = l._on_return_pressed = e.on_return_pressed, Lm = l._webview_on_message = e.webview_on_message, jm = l._webview_on_close = e.webview_on_close, Pm = e.htons, Gm = l._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, Um = l._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, Vm = l._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, Nr = e.wgpuDeviceAddRef, Jr = r(e.emwgpuCreateBindGroup), Hr = r(e.emwgpuCreateBindGroupLayout), zr = r(e.emwgpuCreateCommandBuffer), $r = r(e.emwgpuCreateCommandEncoder), qr = r(e.emwgpuCreateComputePassEncoder), Xr = r(e.emwgpuCreateComputePipeline), vo = r(e.emwgpuCreateExternalTexture), Kr = r(e.emwgpuCreatePipelineLayout), Yr = r(e.emwgpuCreateQuerySet), bo = r(e.emwgpuCreateRenderBundle), ho = r(e.emwgpuCreateRenderBundleEncoder), Qr = r(e.emwgpuCreateRenderPassEncoder), Zr = r(e.emwgpuCreateRenderPipeline), et = r(e.emwgpuCreateSampler), rt = r(e.emwgpuCreateSurface), tt = r(e.emwgpuCreateTexture), nt = r(e.emwgpuCreateTextureView), yo = r(e.emwgpuCreateAdapter), xo = r(e.emwgpuImportBuffer), wo = r(e.emwgpuCreateDevice), at = r(e.emwgpuCreateQueue), Co = r(e.emwgpuCreateShaderModule), So = r(e.emwgpuOnCompilationInfoCompleted), Nm = r(e.emwgpuOnCreateComputePipelineCompleted), Jm = r(e.emwgpuOnCreateRenderPipelineCompleted), Hm = r(e.emwgpuOnDeviceLostCompleted), it = r(e.emwgpuOnMapAsyncCompleted), zm = r(e.emwgpuOnPopErrorScopeCompleted), $m = r(e.emwgpuOnRequestAdapterCompleted), qm = r(e.emwgpuOnRequestDeviceCompleted), Xm = r(e.emwgpuOnWorkDoneCompleted), Km = r(e.emwgpuOnUncapturedError), Ym = l._wasmCrashCallback = e.wasmCrashCallback, ko = e.crash_reporter_prepare_js_report, Qm = l._get_stack_ptr = e.get_stack_ptr, Zm = l._set_stack_ptr = e.set_stack_ptr, ep = l._get_stack_base = e.get_stack_base, rp = l._get_stack_end = e.get_stack_end, tp = l._set_stack_limits = e.set_stack_limits, To = e.emscripten_stack_set_limits, np = l._fiber_entry = e.fiber_entry, ap = e._emscripten_tls_init, ye = e._emscripten_run_callback_on_thread, ot = e._emscripten_thread_init, Ao = e.__set_thread_state, Bo = e._emscripten_thread_crashed, Eo = e._emscripten_run_js_on_main_thread_done, Fo = e._emscripten_run_js_on_main_thread, Io = e._emscripten_thread_free_data, st = e._emscripten_thread_exit, Do = e._emscripten_check_mailbox, Oo = r(e.memalign), Mo = e.__trap, Ro = e._emscripten_stack_restore, Wo = e._emscripten_stack_alloc, Lo = e.emscripten_stack_get_current, ip = jo = e.__indirect_function_table
+            H = f._malloc = r(e.malloc), z = f._free = r(e.free), lp = f._rbx_fs_set_base_url = e.rbx_fs_set_base_url, up = f._rbx_fs_add_file = e.rbx_fs_add_file, fp = f._rbx_fs_preload_asset = e.rbx_fs_preload_asset, dp = f._rbx_fs_register_asset = e.rbx_fs_register_asset, $r = r(e.realloc), _p = f._rbx_fs_load_index = e.rbx_fs_load_index, vr = f._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, gr = f._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, mp = f._linking_on_prompt_result = e.linking_on_prompt_result, pp = f._main_loop_iteration = e.main_loop_iteration, gp = f._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, Lo = f._main = e.__main_argc_argv, vp = f._web_client_record_browser_event = e.web_client_record_browser_event, bp = f._on_virtual_text_changed = e.on_virtual_text_changed, hp = f._on_return_pressed = e.on_return_pressed, yp = f._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, wp = f._webview_on_message = e.webview_on_message, xp = f._webview_on_close = e.webview_on_close, Cp = e.htons, Sp = f._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, kp = f._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, Tp = f._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, qr = e.wgpuDeviceAddRef, Xr = r(e.emwgpuCreateBindGroup), Kr = r(e.emwgpuCreateBindGroupLayout), Yr = r(e.emwgpuCreateCommandBuffer), Qr = r(e.emwgpuCreateCommandEncoder), Zr = r(e.emwgpuCreateComputePassEncoder), et = r(e.emwgpuCreateComputePipeline), jo = r(e.emwgpuCreateExternalTexture), rt = r(e.emwgpuCreatePipelineLayout), tt = r(e.emwgpuCreateQuerySet), Po = r(e.emwgpuCreateRenderBundle), Go = r(e.emwgpuCreateRenderBundleEncoder), nt = r(e.emwgpuCreateRenderPassEncoder), at = r(e.emwgpuCreateRenderPipeline), it = r(e.emwgpuCreateSampler), ot = r(e.emwgpuCreateSurface), st = r(e.emwgpuCreateTexture), ct = r(e.emwgpuCreateTextureView), Uo = r(e.emwgpuCreateAdapter), Vo = r(e.emwgpuImportBuffer), No = r(e.emwgpuCreateDevice), lt = r(e.emwgpuCreateQueue), Jo = r(e.emwgpuCreateShaderModule), Ho = r(e.emwgpuOnCompilationInfoCompleted), Ap = r(e.emwgpuOnCreateComputePipelineCompleted), Bp = r(e.emwgpuOnCreateRenderPipelineCompleted), Ep = r(e.emwgpuOnDeviceLostCompleted), ut = r(e.emwgpuOnMapAsyncCompleted), Fp = r(e.emwgpuOnPopErrorScopeCompleted), Ip = r(e.emwgpuOnRequestAdapterCompleted), Dp = r(e.emwgpuOnRequestDeviceCompleted), Mp = r(e.emwgpuOnWorkDoneCompleted), Op = r(e.emwgpuOnUncapturedError), zo = e.crash_reporter_prepare_js_report, Rp = f._wasmCrashCallback = e.wasmCrashCallback, ft = e.crash_reporter_can_store_for_next_launch, Wp = f._get_stack_ptr = e.get_stack_ptr, Lp = f._set_stack_ptr = e.set_stack_ptr, jp = f._get_stack_base = e.get_stack_base, Pp = f._get_stack_end = e.get_stack_end, Gp = f._set_stack_limits = e.set_stack_limits, $o = e.emscripten_stack_set_limits, Up = f._fiber_entry = e.fiber_entry, Vp = e._emscripten_tls_init, Ce = e._emscripten_run_callback_on_thread, dt = e._emscripten_thread_init, qo = e.__set_thread_state, Xo = e._emscripten_thread_crashed, Ko = e._emscripten_run_js_on_main_thread_done, Yo = e._emscripten_run_js_on_main_thread, Qo = e._emscripten_thread_free_data, _t = e._emscripten_thread_exit, Zo = e._emscripten_check_mailbox, es = r(e.memalign), rs = e.__trap, ts = e._emscripten_stack_restore, ns = e._emscripten_stack_alloc, as = e.emscripten_stack_get_current, Np = is = e.__indirect_function_table
         }
-        var Le;
+        var Ge;
 
-        function sp() {
-            Le = {
-                HaveOffsetConverter: vi,
-                RBX_restoreWasmStackTraceLimit: Gi,
-                RBX_setFullWasmStackTrace: Ui,
-                __assert_fail: ns,
-                __asyncjs__create_suspended_fiber_js: uo,
-                __asyncjs__fiber_transfer_js: fo,
-                __asyncjs__rbxFutexWaitMainJspi: oa,
-                __asyncjs__rbx_opfs_category_list: $i,
-                __asyncjs__rbx_opfs_clear: ro,
-                __asyncjs__rbx_opfs_contains: ao,
-                __asyncjs__rbx_opfs_delete_old_cache: Qi,
-                __asyncjs__rbx_opfs_file_size: Hi,
-                __asyncjs__rbx_opfs_get: io,
-                __asyncjs__rbx_opfs_get_buffer: oo,
-                __asyncjs__rbx_opfs_get_buffer_offset: so,
-                __asyncjs__rbx_opfs_get_offset: to,
-                __asyncjs__rbx_opfs_list: Zi,
-                __asyncjs__rbx_opfs_list_sized: co,
-                __asyncjs__rbx_opfs_open: Xi,
-                __asyncjs__rbx_opfs_remove: lo,
-                __asyncjs__rbx_opfs_remove_batch: Yi,
-                __asyncjs__rbx_opfs_set: Ki,
-                __call_sighandler: as,
-                __pthread_create_js: Et,
-                __syscall_getegid32: Ft,
-                __syscall_geteuid32: It,
-                __syscall_getgid32: Dt,
-                __syscall_getuid32: Ot,
-                _abort_js: os,
-                _embind_register_bigint: ls,
-                _embind_register_bool: us,
-                _embind_register_emval: _s,
-                _embind_register_float: ps,
-                _embind_register_function: Os,
-                _embind_register_integer: Ms,
-                _embind_register_memory_view: Rs,
-                _embind_register_std_string: Ls,
-                _embind_register_std_wstring: Js,
-                _embind_register_void: Hs,
-                _emscripten_fetch_get_response_headers: zs,
-                _emscripten_fetch_get_response_headers_length: $s,
-                _emscripten_init_main_thread_js: qs,
-                _emscripten_log_formatted: Ks,
-                _emscripten_notify_mailbox_postmessage: Ys,
-                _emscripten_receive_on_main_thread_js: Qs,
-                _emscripten_runtime_keepalive_clear: Zs,
-                _emscripten_thread_cleanup: ec,
-                _emscripten_thread_mailbox_await: Fr,
-                _emscripten_thread_set_strongref: rc,
-                _gmtime_js: tc,
-                _localtime_js: oc,
-                _mktime_js: sc,
-                _msync_js: Jt,
-                _tzset_js: cc,
-                applyPendingBrowserCanvasResize: Oi,
-                applyPendingCanvasResize: Ii,
-                blur_text_input: Ya,
-                choose_current_text_input: Za,
-                clear_crash_attribute: lc,
-                clock_time_get: dc,
-                copy_pending_text: Ka,
-                emscripten_asm_const_async_on_main_thread: _c,
-                emscripten_asm_const_double: mc,
-                emscripten_asm_const_int: pc,
-                emscripten_asm_const_int_sync_on_main_thread: gc,
-                emscripten_async_call: yc,
-                emscripten_check_blocking_allowed: xc,
-                emscripten_console_error: wc,
-                emscripten_console_log: Cc,
-                emscripten_console_warn: Sc,
-                emscripten_date_now: Ht,
-                emscripten_errn: kc,
-                emscripten_exit_pointerlock: Xt,
-                emscripten_exit_with_live_runtime: Ac,
-                emscripten_fetch_free: Bc,
-                emscripten_get_canvas_element_size: Fc,
-                emscripten_get_device_pixel_ratio: Qt,
-                emscripten_get_element_css_size: Zt,
-                emscripten_get_gamepad_status: rn,
-                emscripten_get_heap_max: Dc,
-                emscripten_get_now: nr,
-                emscripten_get_num_gamepads: tn,
-                emscripten_get_visibility_status: an,
-                emscripten_has_asyncify: Oc,
-                emscripten_num_logical_cores: Mc,
-                emscripten_outn: Rc,
-                emscripten_pc_get_function: or,
-                emscripten_request_pointerlock: sn,
-                emscripten_resize_heap: Lc,
-                emscripten_runtime_keepalive_push: jc,
-                emscripten_sample_gamepad_data: sr,
-                emscripten_set_blur_callback_on_thread: ln,
-                emscripten_set_canvas_element_size: Pc,
-                emscripten_set_focus_callback_on_thread: dn,
-                emscripten_set_gamepadconnected_callback_on_thread: mn,
-                emscripten_set_gamepaddisconnected_callback_on_thread: pn,
-                emscripten_set_keydown_callback_on_thread: vn,
-                emscripten_set_keyup_callback_on_thread: bn,
-                emscripten_set_mousedown_callback_on_thread: yn,
-                emscripten_set_mouseenter_callback_on_thread: xn,
-                emscripten_set_mouseleave_callback_on_thread: wn,
-                emscripten_set_mousemove_callback_on_thread: Cn,
-                emscripten_set_mouseup_callback_on_thread: Sn,
-                emscripten_set_pointerlockerror_callback_on_thread: kn,
-                emscripten_set_touchcancel_callback_on_thread: Tn,
-                emscripten_set_touchend_callback_on_thread: An,
-                emscripten_set_touchmove_callback_on_thread: Bn,
-                emscripten_set_touchstart_callback_on_thread: En,
-                emscripten_set_visibilitychange_callback_on_thread: Fn,
-                emscripten_set_wheel_callback_on_thread: In,
-                emscripten_stack_snapshot: Wc,
-                emscripten_stack_unwind_buffer: Nc,
-                emscripten_start_fetch: Jc,
-                emscripten_unwind_to_js_event_loop: Hc,
-                emscripten_webgl_create_context: el,
-                emscripten_webgl_destroy_context: rl,
-                emscripten_webgl_get_context_attributes: tl,
-                emscripten_webgl_make_context_current: nl,
-                emscripten_webgpu_get_device: al,
-                emscripten_websocket_close: Wn,
-                emscripten_websocket_delete: Ln,
-                emscripten_websocket_new: jn,
-                emscripten_websocket_send_binary: Pn,
-                emscripten_websocket_send_utf8_text: Gn,
-                emscripten_websocket_set_onclose_callback_on_thread: Un,
-                emscripten_websocket_set_onerror_callback_on_thread: Vn,
-                emscripten_websocket_set_onmessage_callback_on_thread: Nn,
-                emscripten_websocket_set_onopen_callback_on_thread: Jn,
-                emwgpuBufferGetConstMappedRange: il,
-                emwgpuBufferMapAsync: ol,
-                emwgpuBufferUnmap: sl,
-                emwgpuDelete: cl,
-                emwgpuDeviceCreateBuffer: ll,
-                emwgpuDeviceCreateShaderModule: ul,
-                emwgpuDeviceDestroy: fl,
-                emwgpuGetPreferredFormat: _l,
-                emwgpuShaderModuleGetCompilationInfo: pl,
-                environ_get: Hn,
-                environ_sizes_get: zn,
-                exit: Tr,
-                fd_pread: $n,
-                fiber_destroy_js: _o,
-                focus_text_input: qa,
-                getWebGpuTimestampInterval: Wi,
-                get_effective_device_pixel_ratio: Ba,
-                get_hardware_concurrency: Ji,
-                glActiveTexture: bl,
-                glAttachShader: yl,
-                glBindAttribLocation: wl,
-                glBindBuffer: Sl,
-                glBindBufferBase: Tl,
-                glBindBufferRange: Bl,
-                glBindFramebuffer: Fl,
-                glBindRenderbuffer: Dl,
-                glBindTexture: Ml,
-                glBindVertexArray: Wl,
-                glBlendFunc: jl,
-                glBlendFuncSeparate: Gl,
-                glBlitFramebuffer: Vl,
-                glBufferData: Jl,
-                glBufferSubData: zl,
-                glCheckFramebufferStatus: ql,
-                glClear: Kl,
-                glClearBufferfi: Ql,
-                glClearBufferfv: eu,
-                glClearBufferiv: tu,
-                glClearColor: au,
-                glClearDepthf: ou,
-                glClearStencil: cu,
-                glClientWaitSync: uu,
-                glClipControlEXT: du,
-                glColorMask: mu,
-                glCompileShader: gu,
-                glCompressedTexImage2D: bu,
-                glCompressedTexImage3D: yu,
-                glCompressedTexSubImage2D: wu,
-                glCompressedTexSubImage3D: Su,
-                glCopyTexSubImage2D: Tu,
-                glCreateProgram: Bu,
-                glCreateShader: Fu,
-                glCullFace: Du,
-                glDeleteBuffers: Mu,
-                glDeleteFramebuffers: Wu,
-                glDeleteProgram: ju,
-                glDeleteRenderbuffers: Gu,
-                glDeleteShader: Vu,
-                glDeleteSync: Ju,
-                glDeleteTextures: zu,
-                glDeleteVertexArrays: qu,
-                glDepthFunc: Ku,
-                glDepthMask: Qu,
-                glDisable: ef,
-                glDisableVertexAttribArray: tf,
-                glDrawArrays: af,
-                glDrawArraysInstanced: sf,
-                glDrawBuffers: lf,
-                glDrawElements: ff,
-                glDrawElementsInstanced: _f,
-                glEnable: pf,
-                glEnableVertexAttribArray: vf,
-                glFenceSync: hf,
-                glFramebufferRenderbuffer: xf,
-                glFramebufferTexture2D: Cf,
-                glFramebufferTextureLayer: kf,
-                glGenBuffers: Af,
-                glGenFramebuffers: Ef,
-                glGenRenderbuffers: If,
-                glGenTextures: Of,
-                glGenVertexArrays: Rf,
-                glGenerateMipmap: Lf,
-                glGetActiveUniform: Gf,
-                glGetActiveUniformBlockiv: Vf,
-                glGetError: Jf,
-                glGetIntegerv: $f,
-                glGetProgramInfoLog: Xf,
-                glGetProgramiv: Yf,
-                glGetShaderInfoLog: Zf,
-                glGetShaderiv: rd,
-                glGetString: nd,
-                glGetUniformBlockIndex: id,
-                glGetUniformLocation: ld,
-                glInvalidateFramebuffer: fd,
-                glLinkProgram: _d,
-                glMapBufferRange: pd,
-                glPixelStorei: vd,
-                glPolygonOffset: hd,
-                glReadPixels: Cd,
-                glRenderbufferStorage: kd,
-                glRenderbufferStorageMultisample: Ad,
-                glScissor: Ed,
-                glShaderSource: Id,
-                glStencilFunc: Od,
-                glStencilMask: Rd,
-                glStencilOp: Ld,
-                glTexImage2D: Pd,
-                glTexImage3D: Ud,
-                glTexParameterf: Nd,
-                glTexParameterfv: Hd,
-                glTexParameteri: $d,
-                glTexStorage2D: Xd,
-                glTexStorage3D: Yd,
-                glTexSubImage2D: Zd,
-                glTexSubImage3D: r_,
-                glUniform1i: i_,
-                glUniformBlockBinding: s_,
-                glUnmapBuffer: l_,
-                glUseProgram: f_,
-                glVertexAttribPointer: __,
-                glViewport: p_,
-                has_keyboard: Ia,
-                has_mouse: Da,
-                html_text_input_blur: pa,
-                html_text_input_copy_pending_text: ga,
-                html_text_input_focus: va,
-                html_text_input_hide: ba,
-                html_text_input_set_clip_insets: ha,
-                html_text_input_set_font: _a,
-                html_text_input_set_line_height: ya,
-                html_text_input_set_overlay: sa,
-                html_text_input_set_read_only: la,
-                html_text_input_set_rect: ma,
-                html_text_input_set_selection: ca,
-                html_text_input_set_text: ua,
-                html_text_input_set_text_color: xa,
-                html_text_input_set_x_alignment: fa,
-                html_text_input_set_y_alignment: wa,
-                html_text_input_shift_canvas: da,
-                html_text_input_show: Ca,
-                install_pointer_source_tracking: Oa,
-                install_raf_frame_pacing: ka,
-                is_mobile_browser: Fa,
-                is_mouse_sourced_event: Ma,
-                is_touch_mobile: Ta,
-                is_touch_screen_device: Ea,
-                js_copy_keyboard_layout_key: Li,
-                js_external_content_sharing_deliver: ia,
-                js_fetch_file: Zn,
-                js_keyboard_layout_status: ji,
-                js_linking_open_url: Sa,
-                js_request_keyboard_layout: Pi,
-                js_web_client_ms_since_navigation: Ua,
-                js_web_client_page_visible: Va,
-                js_web_client_start_webtransport_probe: Na,
-                js_web_client_take_webtransport_probe_result: Ja,
-                js_web_client_wasm_cache_state: Ha,
-                mark_raf_frame_ready: Ra,
-                memory: De,
-                preallocate_emscripten_key_event_buffer: Wa,
-                presentBrowserFrame: Ri,
-                proc_exit: kr,
-                raf_interval_ms: La,
-                raf_swap_count: Aa,
-                random_get: b_,
-                rbxCopyWebCodecsFrameToTexture: Di,
-                rbxGetWebCodecsFrameSizeGL: Fi,
-                rbxGetWebCodecsFrameSizeWgpu: Mi,
-                rbxTexSubImage2DWebCodecsFrame: Ei,
-                rbxWebCodecsBeginConfig: xi,
-                rbxWebCodecsCheckConfigSupport: yi,
-                rbxWebCodecsCloseFrame: bi,
-                rbxWebCodecsCreate: wi,
-                rbxWebCodecsDecode: Ti,
-                rbxWebCodecsDestroy: hi,
-                rbxWebCodecsFlush: ki,
-                rbxWebCodecsReset: Si,
-                rbxWebCodecsSetVideoDecoderConfig: Bi,
-                rbxWebCodecsStatus: Ci,
-                rbxWebCodecsTakeVideoFrame: Ai,
-                rbx_opfs_close: no,
-                rbx_opfs_free: eo,
-                rbx_opfs_install_helpers: qi,
-                rbx_opfs_read_sync_if_cached: zi,
-                rbx_wasm_rna_close_js: oi,
-                rbx_wasm_rna_connect_js: si,
-                rbx_wasm_rna_is_supported_js: ci,
-                rbx_wasm_rna_open_stream_js: li,
-                rbx_wasm_rna_pause_stream_read_js: ui,
-                rbx_wasm_rna_receive_ring_consumed_js: fi,
-                rbx_wasm_rna_resume_stream_read_js: di,
-                rbx_wasm_rna_send_connection_close_js: _i,
-                rbx_wasm_rna_send_datagram_js: ii,
-                rbx_wasm_rna_shutdown_stream_read_js: mi,
-                rbx_wasm_rna_shutdown_stream_write_js: pi,
-                rbx_wasm_rna_write_stream_js: gi,
-                read_host_info_int: Vi,
-                read_host_info_string: Ni,
-                report_crash: S_,
-                reset_current_text_input: ti,
-                schedule_main_loop: ja,
-                set_crash_attribute: k_,
-                set_rafs_per_swap: Pa,
-                set_text_box_horiz_alignment: ai,
-                set_text_box_overlay: Xa,
-                set_text_box_vert_alignment: ni,
-                set_text_color: $a,
-                setup_font: ei,
-                shift_canvas: za,
-                swap_raf_frame_now: Ga,
-                sync_text_and_pos: Qa,
-                update_text_box_rect: ri,
-                wgpuBufferGetSize: T_,
-                wgpuCommandEncoderBeginComputePass: A_,
-                wgpuCommandEncoderBeginRenderPass: B_,
-                wgpuCommandEncoderCopyBufferToBuffer: E_,
-                wgpuCommandEncoderCopyTextureToBuffer: F_,
-                wgpuCommandEncoderCopyTextureToTexture: I_,
-                wgpuCommandEncoderFinish: D_,
-                wgpuCommandEncoderPopDebugGroup: O_,
-                wgpuCommandEncoderPushDebugGroup: M_,
-                wgpuCommandEncoderResolveQuerySet: R_,
-                wgpuComputePassEncoderDispatchWorkgroups: W_,
-                wgpuComputePassEncoderEnd: L_,
-                wgpuComputePassEncoderPopDebugGroup: j_,
-                wgpuComputePassEncoderPushDebugGroup: P_,
-                wgpuComputePassEncoderSetBindGroup: G_,
-                wgpuComputePassEncoderSetPipeline: U_,
-                wgpuDeviceCreateBindGroup: V_,
-                wgpuDeviceCreateBindGroupLayout: N_,
-                wgpuDeviceCreateCommandEncoder: J_,
-                wgpuDeviceCreateComputePipeline: H_,
-                wgpuDeviceCreatePipelineLayout: z_,
-                wgpuDeviceCreateQuerySet: $_,
-                wgpuDeviceCreateRenderPipeline: q_,
-                wgpuDeviceCreateSampler: X_,
-                wgpuDeviceCreateTexture: K_,
-                wgpuDeviceGetAdapterInfo: Y_,
-                wgpuDeviceGetLimits: Q_,
-                wgpuDeviceHasFeature: Z_,
-                wgpuInstanceCreateSurface: em,
-                wgpuQueueSubmit: rm,
-                wgpuQueueWriteBuffer: tm,
-                wgpuQueueWriteTexture: nm,
-                wgpuRenderPassEncoderDraw: am,
-                wgpuRenderPassEncoderDrawIndexed: im,
-                wgpuRenderPassEncoderEnd: om,
-                wgpuRenderPassEncoderPopDebugGroup: sm,
-                wgpuRenderPassEncoderPushDebugGroup: cm,
-                wgpuRenderPassEncoderSetBindGroup: lm,
-                wgpuRenderPassEncoderSetIndexBuffer: um,
-                wgpuRenderPassEncoderSetPipeline: fm,
-                wgpuRenderPassEncoderSetScissorRect: dm,
-                wgpuRenderPassEncoderSetStencilReference: _m,
-                wgpuRenderPassEncoderSetVertexBuffer: mm,
-                wgpuRenderPassEncoderSetViewport: pm,
-                wgpuSurfaceConfigure: gm,
-                wgpuTextureCreateView: vm,
-                wgpuTextureGetDepthOrArrayLayers: bm,
-                wgpuTextureGetDimension: hm,
-                wgpuTextureGetUsage: ym
+        function Hp() {
+            Ge = {
+                HaveOffsetConverter: Hi,
+                RBX_restoreWasmStackTraceLimit: no,
+                RBX_setFullWasmStackTrace: ao,
+                __assert_fail: Ss,
+                __asyncjs__create_suspended_fiber_js: Do,
+                __asyncjs__fiber_transfer_js: Mo,
+                __asyncjs__rbxFutexWaitMainJspi: ya,
+                __asyncjs__rbx_cache_size: uo,
+                __asyncjs__rbx_clear_pending_crashes: hi,
+                __asyncjs__rbx_opfs_category_list: lo,
+                __asyncjs__rbx_opfs_clear: po,
+                __asyncjs__rbx_opfs_contains: vo,
+                __asyncjs__rbx_opfs_delete_old_cache: ho,
+                __asyncjs__rbx_opfs_evict_batch: yo,
+                __asyncjs__rbx_opfs_file_size: go,
+                __asyncjs__rbx_opfs_get: wo,
+                __asyncjs__rbx_opfs_get_buffer: xo,
+                __asyncjs__rbx_opfs_get_buffer_offset: fo,
+                __asyncjs__rbx_opfs_get_offset: Co,
+                __asyncjs__rbx_opfs_list: mo,
+                __asyncjs__rbx_opfs_list_names: So,
+                __asyncjs__rbx_opfs_list_sized: ko,
+                __asyncjs__rbx_opfs_open: To,
+                __asyncjs__rbx_opfs_remove: Ao,
+                __asyncjs__rbx_opfs_remove_batch: _o,
+                __asyncjs__rbx_opfs_set: bo,
+                __asyncjs__rbx_take_pending_crashes: yi,
+                __call_sighandler: ks,
+                __pthread_create_js: Rt,
+                __syscall_getegid32: Wt,
+                __syscall_geteuid32: Lt,
+                __syscall_getgid32: jt,
+                __syscall_getuid32: Pt,
+                _abort_js: As,
+                _embind_register_bigint: Fs,
+                _embind_register_bool: Is,
+                _embind_register_emval: Ms,
+                _embind_register_float: Rs,
+                _embind_register_function: Ks,
+                _embind_register_integer: Ys,
+                _embind_register_memory_view: Qs,
+                _embind_register_std_string: ec,
+                _embind_register_std_wstring: sc,
+                _embind_register_void: cc,
+                _emscripten_fetch_get_response_headers: lc,
+                _emscripten_fetch_get_response_headers_length: uc,
+                _emscripten_init_main_thread_js: fc,
+                _emscripten_log_formatted: _c,
+                _emscripten_notify_mailbox_postmessage: mc,
+                _emscripten_receive_on_main_thread_js: pc,
+                _emscripten_runtime_keepalive_clear: gc,
+                _emscripten_thread_cleanup: vc,
+                _emscripten_thread_mailbox_await: Rr,
+                _emscripten_thread_set_strongref: bc,
+                _emval_create_invoker: Sc,
+                _emval_decref: Dr,
+                _emval_get_property: kc,
+                _emval_incref: Tc,
+                _emval_invoke: Ac,
+                _emval_new_array: Bc,
+                _emval_new_cstring: Ec,
+                _emval_run_destructors: Fc,
+                _emval_set_property: Ic,
+                _gmtime_js: Dc,
+                _localtime_js: Wc,
+                _mktime_js: Lc,
+                _msync_js: Zt,
+                _tzset_js: jc,
+                applyPendingBrowserCanvasResize: Yi,
+                applyPendingCanvasResize: qi,
+                blur_text_input: ci,
+                choose_current_text_input: li,
+                clear_crash_attribute: Pc,
+                client_log_upload_flush_requested: Gc,
+                client_log_upload_flush_sent: Uc,
+                client_log_upload_send: Hc,
+                client_log_upload_start: zc,
+                clock_time_get: Xc,
+                copy_pending_text: ui,
+                emscripten_asm_const_async_on_main_thread: Kc,
+                emscripten_asm_const_double: Yc,
+                emscripten_asm_const_int: Qc,
+                emscripten_asm_const_int_sync_on_main_thread: Zc,
+                emscripten_async_call: nl,
+                emscripten_check_blocking_allowed: al,
+                emscripten_console_error: il,
+                emscripten_console_log: ol,
+                emscripten_console_warn: sl,
+                emscripten_date_now: en,
+                emscripten_errn: cl,
+                emscripten_exit_pointerlock: an,
+                emscripten_exit_with_live_runtime: ul,
+                emscripten_fetch_free: fl,
+                emscripten_get_canvas_element_size: _l,
+                emscripten_get_device_pixel_ratio: cn,
+                emscripten_get_element_css_size: ln,
+                emscripten_get_gamepad_status: fn,
+                emscripten_get_heap_max: pl,
+                emscripten_get_now: sr,
+                emscripten_get_num_gamepads: dn,
+                emscripten_get_visibility_status: mn,
+                emscripten_has_asyncify: gl,
+                emscripten_num_logical_cores: vl,
+                emscripten_outn: bl,
+                emscripten_pc_get_function: ur,
+                emscripten_performance_now: yl,
+                emscripten_request_pointerlock: gn,
+                emscripten_resize_heap: wl,
+                emscripten_runtime_keepalive_push: xl,
+                emscripten_sample_gamepad_data: fr,
+                emscripten_set_blur_callback_on_thread: bn,
+                emscripten_set_canvas_element_size: Cl,
+                emscripten_set_focus_callback_on_thread: wn,
+                emscripten_set_gamepadconnected_callback_on_thread: Cn,
+                emscripten_set_gamepaddisconnected_callback_on_thread: Sn,
+                emscripten_set_keydown_callback_on_thread: Tn,
+                emscripten_set_keyup_callback_on_thread: An,
+                emscripten_set_mousedown_callback_on_thread: En,
+                emscripten_set_mouseenter_callback_on_thread: Fn,
+                emscripten_set_mouseleave_callback_on_thread: In,
+                emscripten_set_mousemove_callback_on_thread: Dn,
+                emscripten_set_mouseup_callback_on_thread: Mn,
+                emscripten_set_pointerlockerror_callback_on_thread: On,
+                emscripten_set_touchcancel_callback_on_thread: Rn,
+                emscripten_set_touchend_callback_on_thread: Wn,
+                emscripten_set_touchmove_callback_on_thread: Ln,
+                emscripten_set_touchstart_callback_on_thread: jn,
+                emscripten_set_visibilitychange_callback_on_thread: Pn,
+                emscripten_set_wheel_callback_on_thread: Gn,
+                emscripten_stack_snapshot: hl,
+                emscripten_stack_unwind_buffer: Al,
+                emscripten_start_fetch: Bl,
+                emscripten_unwind_to_js_event_loop: El,
+                emscripten_webgl_create_context: jl,
+                emscripten_webgl_destroy_context: Pl,
+                emscripten_webgl_get_context_attributes: Gl,
+                emscripten_webgl_make_context_current: Ul,
+                emscripten_webgpu_get_device: Vl,
+                emscripten_websocket_close: Hn,
+                emscripten_websocket_delete: zn,
+                emscripten_websocket_new: $n,
+                emscripten_websocket_send_binary: qn,
+                emscripten_websocket_send_utf8_text: Xn,
+                emscripten_websocket_set_onclose_callback_on_thread: Kn,
+                emscripten_websocket_set_onerror_callback_on_thread: Yn,
+                emscripten_websocket_set_onmessage_callback_on_thread: Qn,
+                emscripten_websocket_set_onopen_callback_on_thread: Zn,
+                emwgpuBufferGetConstMappedRange: Nl,
+                emwgpuBufferMapAsync: Jl,
+                emwgpuBufferUnmap: Hl,
+                emwgpuDelete: zl,
+                emwgpuDeviceCreateBuffer: $l,
+                emwgpuDeviceCreateShaderModule: ql,
+                emwgpuDeviceDestroy: Xl,
+                emwgpuGetPreferredFormat: Yl,
+                emwgpuShaderModuleGetCompilationInfo: Zl,
+                environ_get: ea,
+                environ_sizes_get: ra,
+                exit: Fr,
+                fd_pread: ta,
+                fiber_destroy_js: Oo,
+                focus_text_input: fi,
+                getWebGpuTimestampInterval: Zi,
+                get_effective_device_pixel_ratio: qa,
+                get_hardware_concurrency: so,
+                glActiveTexture: tu,
+                glAttachShader: au,
+                glBindAttribLocation: ou,
+                glBindBuffer: cu,
+                glBindBufferBase: uu,
+                glBindBufferRange: du,
+                glBindFramebuffer: mu,
+                glBindRenderbuffer: gu,
+                glBindTexture: bu,
+                glBindVertexArray: yu,
+                glBlendFunc: xu,
+                glBlendFuncSeparate: Su,
+                glBlitFramebuffer: Tu,
+                glBufferData: Bu,
+                glBufferSubData: Fu,
+                glCheckFramebufferStatus: Du,
+                glClear: Ou,
+                glClearBufferfi: Wu,
+                glClearBufferfv: ju,
+                glClearBufferiv: Gu,
+                glClearColor: Vu,
+                glClearDepthf: Ju,
+                glClearStencil: zu,
+                glClientWaitSync: qu,
+                glClipControlEXT: Ku,
+                glColorMask: Qu,
+                glCompileShader: ef,
+                glCompressedTexImage2D: tf,
+                glCompressedTexImage3D: af,
+                glCompressedTexSubImage2D: sf,
+                glCompressedTexSubImage3D: lf,
+                glCopyTexSubImage2D: ff,
+                glCreateProgram: _f,
+                glCreateShader: pf,
+                glCullFace: vf,
+                glDeleteBuffers: hf,
+                glDeleteFramebuffers: wf,
+                glDeleteProgram: Cf,
+                glDeleteRenderbuffers: kf,
+                glDeleteShader: Af,
+                glDeleteSync: Ef,
+                glDeleteTextures: If,
+                glDeleteVertexArrays: Mf,
+                glDepthFunc: Rf,
+                glDepthMask: Lf,
+                glDisable: Pf,
+                glDisableVertexAttribArray: Uf,
+                glDrawArrays: Nf,
+                glDrawArraysInstanced: Hf,
+                glDrawBuffers: $f,
+                glDrawElements: Xf,
+                glDrawElementsInstanced: Yf,
+                glEnable: Zf,
+                glEnableVertexAttribArray: rd,
+                glFenceSync: nd,
+                glFramebufferRenderbuffer: id,
+                glFramebufferTexture2D: sd,
+                glFramebufferTextureLayer: ld,
+                glGenBuffers: fd,
+                glGenFramebuffers: _d,
+                glGenRenderbuffers: pd,
+                glGenTextures: vd,
+                glGenVertexArrays: hd,
+                glGenerateMipmap: wd,
+                glGetActiveUniform: Sd,
+                glGetActiveUniformBlockiv: Td,
+                glGetError: Bd,
+                glGetIntegerv: Id,
+                glGetProgramInfoLog: Md,
+                glGetProgramiv: Rd,
+                glGetShaderInfoLog: Ld,
+                glGetShaderiv: Pd,
+                glGetString: Ud,
+                glGetUniformBlockIndex: Nd,
+                glGetUniformLocation: $d,
+                glInvalidateFramebuffer: Xd,
+                glLinkProgram: Yd,
+                glMapBufferRange: Zd,
+                glPixelStorei: r_,
+                glPolygonOffset: n_,
+                glReadPixels: s_,
+                glRenderbufferStorage: l_,
+                glRenderbufferStorageMultisample: f_,
+                glScissor: __,
+                glShaderSource: p_,
+                glStencilFunc: v_,
+                glStencilMask: h_,
+                glStencilOp: w_,
+                glTexImage2D: C_,
+                glTexImage3D: k_,
+                glTexParameterf: A_,
+                glTexParameterfv: E_,
+                glTexParameteri: I_,
+                glTexStorage2D: M_,
+                glTexStorage3D: R_,
+                glTexSubImage2D: L_,
+                glTexSubImage3D: P_,
+                glUniform1i: N_,
+                glUniformBlockBinding: H_,
+                glUnmapBuffer: $_,
+                glUseProgram: X_,
+                glVertexAttribPointer: Y_,
+                glViewport: Z_,
+                has_keyboard: Ha,
+                has_mouse: za,
+                html_text_input_blur: Ba,
+                html_text_input_copy_pending_text: La,
+                html_text_input_focus: wa,
+                html_text_input_hide: Sa,
+                html_text_input_set_clip_insets: Oa,
+                html_text_input_set_font: Aa,
+                html_text_input_set_line_height: Ea,
+                html_text_input_set_overlay: Ta,
+                html_text_input_set_read_only: Ra,
+                html_text_input_set_rect: Fa,
+                html_text_input_set_selection: Da,
+                html_text_input_set_text: Ia,
+                html_text_input_set_text_color: Ma,
+                html_text_input_set_x_alignment: Ca,
+                html_text_input_set_y_alignment: Wa,
+                html_text_input_shift_canvas: ka,
+                html_text_input_show: xa,
+                install_pointer_source_tracking: Xa,
+                install_raf_frame_pacing: Pa,
+                is_mobile_browser: Ja,
+                is_mouse_sourced_event: $a,
+                is_touch_mobile: Ka,
+                is_touch_screen_device: Na,
+                js_copy_keyboard_layout_key: eo,
+                js_external_content_sharing_deliver: ha,
+                js_fetch_file: ca,
+                js_gamepad_play_dual_rumble: ga,
+                js_gamepad_reset_rumble: va,
+                js_gamepad_supports_rumble_effect: ba,
+                js_keyboard_layout_status: to,
+                js_linking_open_url: ja,
+                js_request_keyboard_layout: ro,
+                js_web_client_ms_since_navigation: ri,
+                js_web_client_page_visible: ti,
+                js_web_client_start_webtransport_probe: ni,
+                js_web_client_take_webtransport_probe_result: ai,
+                js_web_client_wasm_cache_state: ii,
+                mark_raf_frame_ready: Va,
+                memory: Re,
+                preallocate_emscripten_key_event_buffer: Ya,
+                presentBrowserFrame: Qi,
+                proc_exit: Er,
+                raf_interval_ms: Qa,
+                raf_swap_count: Za,
+                random_get: tm,
+                rbxCopyWebCodecsFrameToTexture: Xi,
+                rbxGetWebCodecsFrameSizeGL: $i,
+                rbxGetWebCodecsFrameSizeWgpu: Ki,
+                rbxTexSubImage2DWebCodecsFrame: zi,
+                rbxWebCodecsBeginConfig: Wi,
+                rbxWebCodecsCheckConfigSupport: Li,
+                rbxWebCodecsCloseFrame: Oi,
+                rbxWebCodecsCreate: ji,
+                rbxWebCodecsDecode: Ji,
+                rbxWebCodecsDestroy: Ri,
+                rbxWebCodecsFlush: Pi,
+                rbxWebCodecsReset: Ui,
+                rbxWebCodecsSetVideoDecoderConfig: Ni,
+                rbxWebCodecsStatus: Gi,
+                rbxWebCodecsTakeVideoFrame: Vi,
+                rbx_opfs_close: Bo,
+                rbx_opfs_free: Eo,
+                rbx_opfs_install_helpers: Fo,
+                rbx_opfs_read_sync_if_cached: Io,
+                rbx_pending_crashes_free: wi,
+                rbx_wasm_rna_close_js: xi,
+                rbx_wasm_rna_connect_js: Ci,
+                rbx_wasm_rna_is_supported_js: Si,
+                rbx_wasm_rna_open_stream_js: ki,
+                rbx_wasm_rna_pause_stream_read_js: Ti,
+                rbx_wasm_rna_receive_ring_consumed_js: Ai,
+                rbx_wasm_rna_resume_stream_read_js: Bi,
+                rbx_wasm_rna_send_connection_close_js: Ei,
+                rbx_wasm_rna_send_datagram_js: Fi,
+                rbx_wasm_rna_shutdown_stream_read_js: Ii,
+                rbx_wasm_rna_shutdown_stream_write_js: Di,
+                rbx_wasm_rna_write_stream_js: Mi,
+                read_host_info_int: io,
+                read_host_info_string: oo,
+                report_crash: sm,
+                reset_current_text_input: di,
+                schedule_main_loop: Ga,
+                set_crash_attribute: cm,
+                set_rafs_per_swap: ei,
+                set_text_box_horiz_alignment: _i,
+                set_text_box_overlay: mi,
+                set_text_box_vert_alignment: pi,
+                set_text_color: si,
+                setup_font: gi,
+                shift_canvas: oi,
+                store_crash_for_next_launch: lm,
+                swap_raf_frame_now: Ua,
+                sync_text_and_pos: vi,
+                update_text_box_rect: bi,
+                webTimeOrigin: co,
+                wgpuBufferGetSize: um,
+                wgpuCommandEncoderBeginComputePass: fm,
+                wgpuCommandEncoderBeginRenderPass: dm,
+                wgpuCommandEncoderCopyBufferToBuffer: _m,
+                wgpuCommandEncoderCopyTextureToBuffer: mm,
+                wgpuCommandEncoderCopyTextureToTexture: pm,
+                wgpuCommandEncoderFinish: gm,
+                wgpuCommandEncoderPopDebugGroup: vm,
+                wgpuCommandEncoderPushDebugGroup: bm,
+                wgpuCommandEncoderResolveQuerySet: hm,
+                wgpuComputePassEncoderDispatchWorkgroups: ym,
+                wgpuComputePassEncoderEnd: wm,
+                wgpuComputePassEncoderPopDebugGroup: xm,
+                wgpuComputePassEncoderPushDebugGroup: Cm,
+                wgpuComputePassEncoderSetBindGroup: Sm,
+                wgpuComputePassEncoderSetPipeline: km,
+                wgpuDeviceCreateBindGroup: Tm,
+                wgpuDeviceCreateBindGroupLayout: Am,
+                wgpuDeviceCreateCommandEncoder: Bm,
+                wgpuDeviceCreateComputePipeline: Em,
+                wgpuDeviceCreatePipelineLayout: Fm,
+                wgpuDeviceCreateQuerySet: Im,
+                wgpuDeviceCreateRenderPipeline: Dm,
+                wgpuDeviceCreateSampler: Mm,
+                wgpuDeviceCreateTexture: Om,
+                wgpuDeviceGetAdapterInfo: Rm,
+                wgpuDeviceGetLimits: Wm,
+                wgpuDeviceHasFeature: Lm,
+                wgpuInstanceCreateSurface: jm,
+                wgpuQueueSubmit: Pm,
+                wgpuQueueWriteBuffer: Gm,
+                wgpuQueueWriteTexture: Um,
+                wgpuRenderPassEncoderDraw: Vm,
+                wgpuRenderPassEncoderDrawIndexed: Nm,
+                wgpuRenderPassEncoderEnd: Jm,
+                wgpuRenderPassEncoderPopDebugGroup: Hm,
+                wgpuRenderPassEncoderPushDebugGroup: zm,
+                wgpuRenderPassEncoderSetBindGroup: $m,
+                wgpuRenderPassEncoderSetIndexBuffer: qm,
+                wgpuRenderPassEncoderSetPipeline: Xm,
+                wgpuRenderPassEncoderSetScissorRect: Km,
+                wgpuRenderPassEncoderSetStencilReference: Ym,
+                wgpuRenderPassEncoderSetVertexBuffer: Qm,
+                wgpuRenderPassEncoderSetViewport: Zm,
+                wgpuSurfaceConfigure: ep,
+                wgpuTextureCreateView: rp,
+                wgpuTextureGetDepthOrArrayLayers: tp,
+                wgpuTextureGetDimension: np,
+                wgpuTextureGetUsage: ap
             }
         }
 
-        function cp(e) {
+        function zp(e) {
             e = Object.assign({}, e);
             var r = a => i => a(i) >>> 0,
                 t = a => () => a() >>> 0,
                 n = a => (i, o) => a(i, o) >>> 0;
             return e.__getTypeName = r(e.__getTypeName), e.pthread_self = t(e.pthread_self), e.malloc = r(e.malloc), e.realloc = n(e.realloc), e._emscripten_tls_init = t(e._emscripten_tls_init), e.memalign = n(e.memalign), e._emscripten_stack_alloc = r(e._emscripten_stack_alloc), e.emscripten_stack_get_current = t(e.emscripten_stack_get_current), e
         }
-        async function lp(e = []) {
-            var r = go;
-            e.unshift(Ge);
+        async function $p(e = []) {
+            var r = Lo;
+            e.unshift(Ne);
             var t = e.length,
-                n = Ze((t + 1) * 4),
+                n = nr((t + 1) * 4),
                 a = n;
-            for (var i of e) p[a >>> 2 >>> 0] = ur(i), a += 4;
+            for (var i of e) p[a >>> 2 >>> 0] = mr(i), a += 4;
             p[a >>> 2 >>> 0] = 0;
             try {
                 var o = r(t, n);
-                return o = await o, St(o, !0), o
+                return o = await o, Ft(o, !0), o
             } catch (s) {
-                return rr(s)
+                return ir(s)
             }
         }
-        async function Po(e = Pe) {
+        async function os(e = Ve) {
             if (F) {
-                pt();
+                wt();
                 return
             }
-            No();
-            var r = l.setStatus;
-            if (r && (r("Running..."), await new Promise(n => setTimeout(n, 1)), setTimeout(r, 1, "")), !Ee) {
-                await pt(), l.onRuntimeInitialized?.();
+            us();
+            var r = f.setStatus;
+            if (r && (r("Running..."), await new Promise(n => setTimeout(n, 1)), setTimeout(r, 1, "")), !De) {
+                await wt(), f.onRuntimeInitialized?.();
                 var t = !1;
-                t || await lp(e)
+                t || await $p(e)
             }
         }
-        var pe;
-        return F || (pe = await bt(), await Po()), l
+        var be;
+        return F || (be = await St(), await os()), f
     }
 })();
 typeof exports == "object" && typeof module == "object" ? (module.exports = createWebClient, module.exports.default = createWebClient) : typeof define == "function" && define.amd && define([], () => createWebClient);
 var isPthread = globalThis.name == "em-pthread";
 if (isPthread && createWebClient(), typeof WorkerGlobalScope < "u" && globalThis.name === "rbx-cpu-bench") {
-    let te = null;
-    self.onmessage = async oe => {
+    let ne = null;
+    self.onmessage = async ue => {
         const {
-            type: l,
-            module: je,
-            durationMs: fe,
-            batchSize: br
-        } = oe.data;
-        if (l === "init") {
-            te = (await WebAssembly.instantiate(je, {})).exports, te.bench_init(), self.postMessage({
+            type: f,
+            module: Ue,
+            durationMs: _e,
+            batchSize: xr
+        } = ue.data;
+        if (f === "init") {
+            ne = (await WebAssembly.instantiate(Ue, {})).exports, ne.bench_init(), self.postMessage({
                 type: "ready"
             });
             return
         }
-        if (l === "run" && te) {
-            const hr = te.bench_run,
-                F = br || 100;
-            let Pe = 0,
-                Ge = 0;
-            const Ue = performance.now(),
-                Ve = Ue + fe;
-            for (; performance.now() < Ve;) Ge += hr(F), Pe += F;
-            const Xe = performance.now() - Ue;
+        if (f === "run" && ne) {
+            const Cr = ne.bench_run,
+                F = xr || 100;
+            let Ve = 0,
+                Ne = 0;
+            const Je = performance.now(),
+                He = Je + _e;
+            for (; performance.now() < He;) Ne += Cr(F), Ve += F;
+            const Ze = performance.now() - Je;
             self.postMessage({
                 type: "result",
-                iterations: Pe,
-                elapsedMs: Xe,
-                itersPerMs: Pe / Xe,
-                checksum: Ge
+                iterations: Ve,
+                elapsedMs: Ze,
+                itersPerMs: Ve / Ze,
+                checksum: Ne
             })
         }
     }
@@ -7822,7 +8394,7 @@ if (isPthread && createWebClient(), typeof WorkerGlobalScope < "u" && globalThis
     try {
         var g = globalThis,
             s = new g.Error().stack;
-        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "ba75eea9-3c40-5e57-bd01-2ca03cc22226")
+        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "b8c2f137-4a6e-5946-b3cf-d8aa6e18f676")
     } catch (e) {}
 }();
-//# debugId=ba75eea9-3c40-5e57-bd01-2ca03cc22226
+//# debugId=b8c2f137-4a6e-5946-b3cf-d8aa6e18f676

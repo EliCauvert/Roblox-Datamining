@@ -1,15 +1,15 @@
 "use strict";
 (() => {
-    var Pe = {
+    var Ce = {
             jsError: 0,
             unhandledRejection: 1
         },
-        j = {
+        q = {
             unknown: 0,
             hit: 1,
             miss: 2
         };
-    var W = {
+    var F = {
         prod: {
             clientSettingsHost: "clientsettings.roblox.com",
             settingsFlagsHost: "clientsettingscdn.roblox.com",
@@ -36,15 +36,15 @@
         }
     };
 
-    function qe(e) {
-        return typeof e == "string" && Object.prototype.hasOwnProperty.call(W, e)
+    function Je(e) {
+        return typeof e == "string" && Object.prototype.hasOwnProperty.call(F, e)
     }
 
-    function Je(e) {
+    function ze(e) {
         let t = e.trim().toLowerCase();
         return t === "" || t === "live" || t === "production"
     }
-    var vt = {
+    var _t = {
             0: "",
             1: "Windows",
             2: "macOS",
@@ -65,18 +65,18 @@
         return (e ?? "").replace(/[^A-Za-z0-9 ._-]/g, "").trim()
     }
 
-    function V(e, t) {
+    function j(e, t) {
         return e.match(t)?.[1] ?? ""
     }
     async function St(e) {
         if (!e?.getHighEntropyValues) return {};
         let t;
         try {
-            let n = new Promise(r => {
-                    t = setTimeout(() => r({}), 500)
+            let n = new Promise(o => {
+                    t = setTimeout(() => o({}), 500)
                 }),
-                o = e.getHighEntropyValues(["model", "platformVersion", "fullVersionList"]);
-            return await Promise.race([o, n])
+                r = e.getHighEntropyValues(["model", "platformVersion", "fullVersionList"]);
+            return await Promise.race([r, n])
         } catch (n) {
             return console.warn("[host-info] Client Hints unavailable", n), {}
         } finally {
@@ -84,45 +84,45 @@
         }
     }
 
-    function ze(e, t, n, o) {
-        return /Android/i.test(t) || /Android/i.test(e) ? 4 : /iPhone|iPad|iPod/i.test(t) || /iPhone|iPad|iPod/i.test(e) || n === "MacIntel" && o > 1 ? 3 : /Windows/i.test(t) || /Windows NT/i.test(e) ? 1 : /Chrome OS|CrOS/i.test(t) || /CrOS/i.test(e) ? 6 : /Mac/i.test(t) || /Mac OS X/i.test(e) ? 2 : /Linux/i.test(t) || /Linux/i.test(e) ? 5 : 0
+    function Xe(e, t, n, r) {
+        return /Android/i.test(t) || /Android/i.test(e) ? 4 : /iPhone|iPad|iPod/i.test(t) || /iPhone|iPad|iPod/i.test(e) || n === "MacIntel" && r > 1 ? 3 : /Windows/i.test(t) || /Windows NT/i.test(e) ? 1 : /Chrome OS|CrOS/i.test(t) || /CrOS/i.test(e) ? 6 : /Mac/i.test(t) || /Mac OS X/i.test(e) ? 2 : /Linux/i.test(t) || /Linux/i.test(e) ? 5 : 0
     }
 
     function Ke() {
         let e = navigator,
             t = e.platform || "",
             n = e.userAgentData?.platform || t;
-        return ze(e.userAgent || "", n, t, e.maxTouchPoints || 0)
+        return Xe(e.userAgent || "", n, t, e.maxTouchPoints || 0)
     }
 
     function Pt(e, t) {
         switch (t) {
             case 4:
-                return V(e, /Android ([\d.]+)/);
+                return j(e, /Android ([\d.]+)/);
             case 3:
-                return V(e, /OS ([\d_]+) like Mac OS X/).replace(/_/g, ".");
+                return j(e, /OS ([\d_]+) like Mac OS X/).replace(/_/g, ".");
             case 1:
-                return V(e, /Windows NT ([\d.]+)/);
+                return j(e, /Windows NT ([\d.]+)/);
             case 6:
-                return V(e, /CrOS \S+ ([\d.]+)/);
+                return j(e, /CrOS \S+ ([\d.]+)/);
             case 2:
-                return V(e, /Mac OS X ([\d_.]+)/).replace(/_/g, ".");
+                return j(e, /Mac OS X ([\d_.]+)/).replace(/_/g, ".");
             case 5:
             case 0:
                 return ""
         }
     }
 
-    function _t(e) {
-        let t = V(e, /Android [^;)]*;\s*([^;)]+?)(?: Build\/[^;)]*)?\)/);
+    function Ct(e) {
+        let t = j(e, /Android [^;)]*;\s*([^;)]+?)(?: Build\/[^;)]*)?\)/);
         return t === "K" ? "" : t
     }
 
-    function Ct(e, t) {
+    function It(e, t) {
         let n;
         return (n = e.match(/SamsungBrowser\/([\d.]+)/)) ? ["SamsungInternet", n[1]] : (n = e.match(/(?:OPR|Opera|OPX)\/([\d.]+)/)) ? ["Opera", n[1]] : (n = e.match(/Edg(?:A|iOS)?\/([\d.]+)/)) ? ["Edg", n[1]] : (n = e.match(/(?:Firefox|FxiOS)\/([\d.]+)/)) ? ["Firefox", n[1]] : (n = e.match(/Chromium\/([\d.]+)/)) ? ["Chromium", n[1]] : (n = e.match(/(?:Chrome|CriOS)\/([\d.]+)/)) ? [t.includes("Chromium") && !t.includes("Google Chrome") ? "Chromium" : "Chrome", n[1]] : (n = e.match(/Version\/([\d.]+).*Safari/)) ? ["Safari", n[1]] : ["", ""]
     }
-    var It = {
+    var kt = {
         hostOS: 0,
         osName: "",
         osVersion: "",
@@ -139,66 +139,66 @@
     async function Lt(e) {
         let t = e.userAgent || "",
             n = e.userAgentData,
-            o = e.platform || "",
-            r = await St(n),
-            i = r.platform || n?.platform || o,
-            l = ze(t, i, o, e.maxTouchPoints || 0),
-            c = l !== 0 && r.platformVersion || Pt(t, l),
-            s = r.model || (l === 4 ? _t(t) : ""),
-            [u, f] = Ct(t, (n?.brands ?? []).map(C => C.brand)),
-            b = Et[u],
-            P = r.fullVersionList?.find(C => C.brand === b)?.version,
-            L = window.devicePixelRatio || 0,
-            U = screen.width || 0,
-            k = screen.height || 0;
+            r = e.platform || "",
+            o = await St(n),
+            i = o.platform || n?.platform || r,
+            l = Xe(t, i, r, e.maxTouchPoints || 0),
+            d = l !== 0 && o.platformVersion || Pt(t, l),
+            s = o.model || (l === 4 ? Ct(t) : ""),
+            [m, w] = It(t, (n?.brands ?? []).map(v => v.brand)),
+            c = Et[m],
+            f = o.fullVersionList?.find(v => v.brand === c)?.version,
+            h = window.devicePixelRatio || 0,
+            y = screen.width || 0,
+            b = screen.height || 0;
         return {
             hostOS: l,
-            osName: vt[l],
-            osVersion: ne(c),
+            osName: _t[l],
+            osVersion: ne(d),
             deviceModel: ne(s),
-            browserName: u,
-            browserVersion: ne(P || f),
-            mobile: r.mobile ?? n?.mobile ?? /Mobi/i.test(t),
-            screenWidthDip: U,
-            screenHeightDip: k,
-            screenWidthPx: Math.round(U * L),
-            screenHeightPx: Math.round(k * L),
-            dpi: Math.round(96 * L)
+            browserName: m,
+            browserVersion: ne(f || w),
+            mobile: o.mobile ?? n?.mobile ?? /Mobi/i.test(t),
+            screenWidthDip: y,
+            screenHeightDip: b,
+            screenWidthPx: Math.round(y * h),
+            screenHeightPx: Math.round(b * h),
+            dpi: Math.round(96 * h)
         }
     }
-    var Xe = {
+    var Ye = {
         gpuVendor: "",
         gpuRenderer: ""
     };
 
-    function kt() {
+    function Mt() {
         let e = document.createElement("canvas").getContext("webgl2");
-        if (!e) return Xe;
+        if (!e) return Ye;
         try {
             let t = e.getExtension("WEBGL_debug_renderer_info"),
                 n = e.getParameter(t ? t.UNMASKED_VENDOR_WEBGL : e.VENDOR),
-                o = e.getParameter(t ? t.UNMASKED_RENDERER_WEBGL : e.RENDERER);
+                r = e.getParameter(t ? t.UNMASKED_RENDERER_WEBGL : e.RENDERER);
             return {
                 gpuVendor: ne(String(n ?? "")),
-                gpuRenderer: ne(String(o ?? ""))
+                gpuRenderer: ne(String(r ?? ""))
             }
         } finally {
             e.getExtension("WEBGL_lose_context")?.loseContext()
         }
     }
-    async function Ye() {
+    async function Qe() {
         let e = navigator,
-            t = It;
+            t = kt;
         try {
             t = await Lt(e)
-        } catch (o) {
-            console.warn("[host-info] parsing failed; reporting empty values", o)
+        } catch (r) {
+            console.warn("[host-info] parsing failed; reporting empty values", r)
         }
-        let n = Xe;
+        let n = Ye;
         try {
-            n = kt()
-        } catch (o) {
-            console.warn("[host-info] GPU query failed; reporting empty values", o)
+            n = Mt()
+        } catch (r) {
+            console.warn("[host-info] GPU query failed; reporting empty values", r)
         }
         return {
             ...t,
@@ -214,61 +214,61 @@
             1: "WindowsWebClientApp",
             2: "MacWebClientApp"
         };
-    async function Qe(e, t) {
+    async function Ze(e, t) {
         let n = {
             applicationSettings: {}
         };
-        e in W || console.error(`[ClientSettings] Unknown server environment "${e}" \u2014 defaulting to production flags`);
-        let o = e in W ? W[e] : W.prod,
-            r = Tt[Ke()] ?? Rt,
-            i = `/v2/settings/application/${r}`,
-            l = t !== null && !Je(t) ? `${i}/bucket/${encodeURIComponent(t)}` : i,
-            c = `https://${o.settingsFlagsHost}${l}`,
-            s = `${o.settingsFlagsHost} (${r}, ${e}, ${t||"production"})`;
+        e in F || console.error(`[ClientSettings] Unknown server environment "${e}" \u2014 defaulting to production flags`);
+        let r = e in F ? F[e] : F.prod,
+            o = Tt[Ke()] ?? Rt,
+            i = `/v2/settings/application/${o}`,
+            l = t !== null && !ze(t) ? `${i}/bucket/${encodeURIComponent(t)}` : i,
+            d = `https://${r.settingsFlagsHost}${l}`,
+            s = `${r.settingsFlagsHost} (${o}, ${e}, ${t||"production"})`;
         try {
-            let u = await fetch(c);
-            if (u.ok) {
-                let f = await u.json();
-                if (f?.applicationSettings) return console.log(`[Flags] Fetched ${Object.keys(f.applicationSettings).length} preloaded flag(s) from ${s}`), f;
+            let m = await fetch(d);
+            if (m.ok) {
+                let w = await m.json();
+                if (w?.applicationSettings) return console.log(`[Flags] Fetched ${Object.keys(w.applicationSettings).length} preloaded flag(s) from ${s}`), w;
                 console.warn(`[Flags] ${s} returned no applicationSettings; using engine defaults`)
-            } else console.warn(`[Flags] ${s} HTTP ${u.status}; using engine defaults`)
-        } catch (u) {
-            console.warn(`[Flags] ${s} fetch failed; using engine defaults:`, u)
+            } else console.warn(`[Flags] ${s} HTTP ${m.status}; using engine defaults`)
+        } catch (m) {
+            console.warn(`[Flags] ${s} fetch failed; using engine defaults:`, m)
         }
         return n
     }
     var At = ["_PlaceFilter", "_UniverseFilter", "_DataCenterFilter"],
         me = null,
-        Ze = new Set;
+        et = new Set;
 
-    function et(e) {
+    function tt(e) {
         me = {
             ...e.applicationSettings
         }
     }
 
-    function Mt(e) {
+    function Wt(e) {
         if (me === null) throw new Error(`[FastFlags] ${e} read before initFastFlags`);
-        if (!Ze.has(e)) {
-            Ze.add(e);
+        if (!et.has(e)) {
+            et.add(e);
             for (let t of At)`${e}${t}` in me && console.warn(`[FastFlags] ${e}${t} is ignored by the frontend; ${e} uses only its unfiltered value`)
         }
         return me[e]
     }
 
-    function E(e) {
+    function P(e) {
         let t = `FFlag${e}`;
         return () => {
-            let n = Mt(t);
+            let n = Wt(t);
             return n === "true" || n === "True"
         }
     }
-    var tt = "rbxIxpSettings.v1";
+    var nt = "rbxIxpSettings.v1";
 
-    function nt(e) {
+    function rt(e) {
         let t = null;
         try {
-            t = localStorage.getItem(tt)
+            t = localStorage.getItem(nt)
         } catch (n) {
             console.warn("[IXP] Could not read the IXP cache:", n)
         }
@@ -277,130 +277,130 @@
 
     function ot(e) {
         try {
-            localStorage.setItem(tt, e)
+            localStorage.setItem(nt, e)
         } catch (t) {
             console.warn("[IXP] Could not write the IXP cache:", t)
         }
     }
-    var ge = "rbx.sessionExit.";
-    var it = !1;
+    var fe = "rbx.sessionExit.";
+    var st = !1;
 
-    function Wt(e) {
-        return e === "tabClose" || e === "menuExit" || it && e === "tabHidden"
+    function Ft(e) {
+        return e === "tabClose" || e === "menuExit" || st && e === "tabHidden"
     }
-    var st = "tabClose",
-        _e = !1,
-        Ce = !1,
-        Ie = null;
+    var at = "tabClose",
+        Ie = !1,
+        ke = !1,
+        Le = null;
 
-    function rt(e) {
+    function it(e) {
         return e instanceof WebAssembly.RuntimeError || e instanceof ErrorEvent
     }
 
-    function q() {
-        _e = !0, Ie?.()
+    function V() {
+        Ie = !0, Le?.()
     }
 
-    function Ft() {
+    function Ut() {
         return typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2,12)}`
     }
 
-    function at(e) {
+    function lt(e) {
         let t = [];
         for (let n = 0; n < e.length; n++) {
-            let o = e.key(n);
-            o?.startsWith(ge) && t.push(o)
+            let r = e.key(n);
+            r?.startsWith(fe) && t.push(r)
         }
         return t
     }
 
-    function Ut(e) {
+    function Ht(e) {
         let t = {},
             n = Date.now();
-        for (let o of at(e)) {
-            let r = null;
+        for (let r of lt(e)) {
+            let o = null;
             try {
-                r = JSON.parse(e.getItem(o) ?? "null")
+                o = JSON.parse(e.getItem(r) ?? "null")
             } catch {
-                r = null
+                o = null
             }
-            if (!r || !Wt(r.reason) || typeof r.t != "number" || n - r.t > 2592e6) {
-                e.removeItem(o);
+            if (!o || !Ft(o.reason) || typeof o.t != "number" || n - o.t > 2592e6) {
+                e.removeItem(r);
                 continue
             }
-            t[o.slice(ge.length)] = r.reason
+            t[r.slice(fe.length)] = o.reason
         }
         return t
     }
 
-    function Le() {
+    function Me() {
         try {
             let e = window.localStorage;
-            for (let t of at(e)) e.removeItem(t)
+            for (let t of lt(e)) e.removeItem(t)
         } catch (e) {
             console.warn("[session-exit-marker] failed to clear session exit markers:", e)
         }
     }
 
-    function lt() {
-        Ce = !0, Le()
+    function ct() {
+        ke = !0, Me()
     }
 
-    function ct(e = !1) {
-        it = e;
-        let t = Ft(),
-            n = ge + t,
-            o;
+    function dt(e = !1) {
+        st = e;
+        let t = Ut(),
+            n = fe + t,
+            r;
         try {
-            o = window.localStorage
+            r = window.localStorage
         } catch (s) {
             return console.warn("[session-exit-marker] localStorage unavailable; tab closes will be inferred as crashes:", s), {
                 sessionTrackingId: t,
                 priorSessionExitsJson: "{}"
             }
         }
-        let r = {};
+        let o = {};
         try {
-            r = Ut(o)
+            o = Ht(r)
         } catch (s) {
             console.warn("[session-exit-marker] failed to read prior session markers:", s)
         }
         window.__clearSessionExitMarker = s => {
             try {
-                o.removeItem(ge + s)
+                r.removeItem(fe + s)
             } catch {}
         }, window.addEventListener("error", s => {
-            rt(s.error) && q()
+            it(s.error) && V()
         }), window.addEventListener("unhandledrejection", s => {
-            rt(s.reason) && q()
+            it(s.reason) && V()
         });
         let i = !1,
             l = !1,
-            c = s => {
+            d = s => {
                 try {
-                    o.setItem(n, JSON.stringify({
+                    r.setItem(n, JSON.stringify({
                         reason: s,
                         t: Date.now()
                     }))
-                } catch (u) {
-                    console.warn("[session-exit-marker] failed to write exit marker:", u)
+                } catch (m) {
+                    console.warn("[session-exit-marker] failed to write exit marker:", m)
                 }
             };
         if (window.addEventListener("pagehide", () => {
-                l = !0, !(_e || Ce) && (i = !1, c(st))
-            }), Ie = () => {
+                l = !0, !(Ie || ke) && (i = !1, d(at))
+            }), Le = () => {
                 if (i) {
                     i = !1;
                     try {
-                        o.removeItem(n)
+                        r.removeItem(n)
                     } catch {}
                 }
             }, e) {
             let s = () => {
                 if (document.visibilityState === "hidden") {
-                    if (l || _e || Ce || i) return;
-                    i = !0, c("tabHidden")
-                } else l || Ie?.()
+                    if (l || Ie || ke || i) return;
+                    i = !0, d("tabHidden")
+                } else l || Le?.()
             };
             document.addEventListener("visibilitychange", s), s()
         }
@@ -408,23 +408,23 @@
             if (s.persisted) {
                 l = !1, i = !1;
                 try {
-                    o.removeItem(n)
+                    r.removeItem(n)
                 } catch {}
             }
         }), {
             sessionTrackingId: t,
-            priorSessionExitsJson: JSON.stringify(r)
+            priorSessionExitsJson: JSON.stringify(o)
         }
     }
 
-    function dt() {
-        st = "menuExit"
+    function ut() {
+        at = "menuExit"
     }
-    var ut = "wasmhostconfigchange";
-    var Ht = E("RenderWebGpuTextureCompressionUnaligned"),
-        Ot = E("RenderWebGpuDepth32FloatStencil8"),
-        Nt = E("RenderWebGpuDepthClipControl"),
-        Bt = E("RenderWebGpuFloat32Blendable");
+    var Re = "wasmhostconfigchange";
+    var Ot = P("RenderWebGpuTextureCompressionUnaligned"),
+        Bt = P("RenderWebGpuDepth32FloatStencil8"),
+        Nt = P("RenderWebGpuDepthClipControl"),
+        Dt = P("RenderWebGpuFloat32Blendable");
     async function mt() {
         console.info("[WebGPU] Requesting high-performance adapter");
         let e = navigator.gpu;
@@ -435,45 +435,45 @@
         if (!t) throw new Error("The browser did not provide a WebGPU adapter.");
         if (console.info("[WebGPU] Adapter features:", [...t.features].sort().join(", ")), !t.features.has("texture-compression-bc") && !t.features.has("texture-compression-etc2")) throw new Error("WebGPU requires BC or ETC2 texture compression.");
         let n = ["texture-compression-bc", "texture-compression-bc-sliced-3d", "texture-compression-etc2", "texture-compression-astc", "texture-formats-tier1", "rg11b10ufloat-renderable", "float32-filterable", "timestamp-query"];
-        Ht() && n.push("texture-compression-unaligned"), Ot() && n.push("depth32float-stencil8"), Nt() && n.push("depth-clip-control"), Bt() && n.push("float32-blendable");
-        let o = n.filter(i => t.features.has(i) && (i !== "texture-compression-bc-sliced-3d" || t.features.has("texture-compression-bc")));
-        console.info("[WebGPU] Feature query:", n.map(i => `${i}=${t.features.has(i)}`).join(", ")), console.info("[WebGPU] Requesting device features:", o.join(", "));
-        let r = await t.requestDevice({
-            requiredFeatures: o
+        Ot() && n.push("texture-compression-unaligned"), Bt() && n.push("depth32float-stencil8"), Nt() && n.push("depth-clip-control"), Dt() && n.push("float32-blendable");
+        let r = n.filter(i => t.features.has(i) && (i !== "texture-compression-bc-sliced-3d" || t.features.has("texture-compression-bc")));
+        console.info("[WebGPU] Feature query:", n.map(i => `${i}=${t.features.has(i)}`).join(", ")), console.info("[WebGPU] Requesting device features:", r.join(", "));
+        let o = await t.requestDevice({
+            requiredFeatures: r
         });
-        return console.info("[WebGPU] Device initialized with features:", [...r.features].sort().join(", ")), r
+        return console.info("[WebGPU] Device initialized with features:", [...o.features].sort().join(", ")), o
     }
 
-    function gt(e) {
+    function ft(e) {
         let t = new URLSearchParams(e),
             n = {},
-            o = t.get("renderer")?.toLowerCase();
-        o === "webgl" || o === "webgpu" ? n.renderer = o : o !== void 0 && console.warn(`[RenderQueryParams] Ignoring renderer="${o}"; expected webgl or webgpu`);
-        let r = t.get("framePacing")?.toLowerCase();
-        return r === "original" || r === "60" || r === "auto" ? n.framePacing = r : r !== void 0 && console.warn(`[RenderQueryParams] Ignoring framePacing="${r}"; expected original, 60 or auto`), n
+            r = t.get("renderer")?.toLowerCase();
+        r === "webgl" || r === "webgpu" ? n.renderer = r : r !== void 0 && console.warn(`[RenderQueryParams] Ignoring renderer="${r}"; expected webgl or webgpu`);
+        let o = t.get("framePacing")?.toLowerCase();
+        return o === "original" || o === "60" || o === "auto" ? n.framePacing = o : o !== void 0 && console.warn(`[RenderQueryParams] Ignoring framePacing="${o}"; expected original, 60 or auto`), n
     }
-    var ke = [250, 500, 1e3, 2e3],
-        Dt = 600,
-        oe = new URLSearchParams(window.location.search).get("errorPromptModal") !== "0",
-        Re = 1;
+    var Te = [250, 500, 1e3, 2e3],
+        $t = 600,
+        re = new URLSearchParams(window.location.search).get("errorPromptModal") !== "0",
+        Ae = 1;
 
-    function Te(e, t, n) {
-        let o = new URL(e.includes("://") ? e : `https://${e}`),
-            r = o.hostname.split(".");
-        return r[0] === "www" ? r[0] = t : r.unshift(t), o.hostname = r.join("."), o.pathname = n, o.search = "", o.hash = "", o.href
+    function We(e, t, n) {
+        let r = new URL(e.includes("://") ? e : `https://${e}`),
+            o = r.hostname.split(".");
+        return o[0] === "www" ? o[0] = t : o.unshift(t), r.hostname = o.join("."), r.pathname = n, r.search = "", r.hash = "", r.href
     }
 
-    function $t(e, t) {
-        return new Promise((n, o) => {
-            let r = window.setTimeout(n, e);
+    function Gt(e, t) {
+        return new Promise((n, r) => {
+            let o = window.setTimeout(n, e);
             t.addEventListener("abort", () => {
-                window.clearTimeout(r), o(new DOMException("Loading screen request cancelled", "AbortError"))
+                window.clearTimeout(o), r(new DOMException("Loading screen request cancelled", "AbortError"))
             }, {
                 once: !0
             })
         })
     }
-    var fe = class {
+    var ge = class {
         constructor() {
             this.root = document.getElementById("loading-overlay");
             this.background = document.getElementById("loading-background-image");
@@ -516,8 +516,8 @@
             this.clearStatusWithPriority(1)
         }
         setStatusWithPriority(t, n) {
-            let o = t.trim();
-            !o || !this.status || n < this.statusPriority || (this.statusPriority = n, this.status.textContent = o, this.status.removeAttribute("aria-valuenow"), this.status.removeAttribute("title"))
+            let r = t.trim();
+            !r || !this.status || n < this.statusPriority || (this.statusPriority = n, this.status.textContent = r, this.status.removeAttribute("aria-valuenow"), this.status.removeAttribute("title"))
         }
         clearStatus() {
             this.clearStatusWithPriority(0)
@@ -526,25 +526,25 @@
             !this.status || t < this.statusPriority || this.statusPriority === 2 || (this.statusPriority = 0, this.status.textContent = "", this.status.removeAttribute("aria-valuenow"))
         }
         setDownloadProgress(t, n) {
-            let o = r => (r / 1048576).toFixed(1);
-            this.setStatus(n > 0 ? `Downloading Roblox\u2026 ${o(t)} / ${o(n)} MB (${Math.round(t/n*100)}%)` : `Downloading Roblox\u2026 ${o(t)} MB`), this.status && this.statusPriority === 0 && n > 0 && this.status.setAttribute("aria-valuenow", String(Math.round(t / n * 100)))
+            let r = o => (o / 1048576).toFixed(1);
+            this.setStatus(n > 0 ? `Downloading Roblox\u2026 ${r(t)} / ${r(n)} MB (${Math.round(t/n*100)}%)` : `Downloading Roblox\u2026 ${r(t)} MB`), this.status && this.statusPriority === 0 && n > 0 && this.status.setAttribute("aria-valuenow", String(Math.round(t / n * 100)))
         }
         showFailure(t) {
-            this.showFailureDetails(t, null, "browser", Re)
+            this.showFailureDetails(t, null, "browser", Ae)
         }
         showEngineFailure(t) {
             let n = t.source === "gui-service" ? 3 : 2;
             this.showFailureDetails(t.message || "Unable to join the experience.", t.errorCode, t.source, n, t.statusCode)
         }
         loadExperience(t, n) {
-            return this.loadPromise ? this.loadPromise : (this.loadPromise = this.loadExperienceData(t, n).catch(o => {
-                o instanceof DOMException && o.name === "AbortError" || console.warn("[LoadingScreen] Experience presentation data unavailable:", o)
+            return this.loadPromise ? this.loadPromise : (this.loadPromise = this.loadExperienceData(t, n).catch(r => {
+                r instanceof DOMException && r.name === "AbortError" || console.warn("[LoadingScreen] Experience presentation data unavailable:", r)
             }), this.loadPromise)
         }
         dismiss() {
             this.dismissed || this.hasEngineFailure() || (this.dismissed = !0, this.abortController.abort(), this.cancelPendingDismissal(), this.root?.setAttribute("aria-busy", "false"), this.root?.classList.add("loading-exiting"), this.dismissTimeout = window.setTimeout(() => {
                 this.dismissTimeout = null, this.hiddenAfterSuccess = !0, this.setRootHidden(!0)
-            }, Dt))
+            }, $t))
         }
         dismissAfterRenderedFrame() {
             this.experienceLoaded = !0, !(this.dismissed || this.dismissAnimationFrame !== null || this.hasEngineFailure()) && (this.dismissAnimationFrame = window.requestAnimationFrame(() => {
@@ -553,17 +553,17 @@
                 })
             }))
         }
-        showFailureDetails(t, n, o, r, i = null) {
-            if (this.hiddenAfterSuccess || r < this.failureSourcePriority || this.experienceLoaded && r <= Re) return;
-            this.failureSourcePriority = r, this.statusPriority = 2, this.dismissed = !1, this.cancelPendingDismissal();
+        showFailureDetails(t, n, r, o, i = null) {
+            if (this.hiddenAfterSuccess || o < this.failureSourcePriority || this.experienceLoaded && o <= Ae) return;
+            this.failureSourcePriority = o, this.statusPriority = 2, this.dismissed = !1, this.cancelPendingDismissal();
             let l = n !== null && Number.isInteger(n) && n > 0,
-                c = t.trim() || "Unable to join the experience.",
-                s = l ? `${c}
-Error Code: ${n}` : c;
-            this.status && (this.status.textContent = s, this.status.removeAttribute("aria-valuenow"), this.status.title = [`Source: ${o}`, ...i !== null ? [`Join status: ${i}`] : []].join("; ")), oe && this.errorTitle && (this.errorTitle.textContent = o === "teleport" ? "Teleport Failed" : o === "browser" ? "Error" : "Join Error"), oe && this.errorMessage && (this.errorMessage.textContent = c), oe && this.errorCode && (this.errorCode.textContent = o === "browser" ? "" : `(Error Code: ${l?n:-1})`), this.errorPanel && (this.errorPanel.hidden = !oe), this.root && (this.setRootHidden(!1), this.root.classList.remove("loading-exiting"), this.root.classList.toggle("loading-failed", oe), this.root.setAttribute("aria-label", "Unable to join Roblox"), this.root.setAttribute("aria-busy", "false"))
+                d = t.trim() || "Unable to join the experience.",
+                s = l ? `${d}
+Error Code: ${n}` : d;
+            this.status && (this.status.textContent = s, this.status.removeAttribute("aria-valuenow"), this.status.title = [`Source: ${r}`, ...i !== null ? [`Join status: ${i}`] : []].join("; ")), re && this.errorTitle && (this.errorTitle.textContent = r === "teleport" ? "Teleport Failed" : r === "browser" ? "Error" : "Join Error"), re && this.errorMessage && (this.errorMessage.textContent = d), re && this.errorCode && (this.errorCode.textContent = r === "browser" ? "" : `(Error Code: ${l?n:-1})`), this.errorPanel && (this.errorPanel.hidden = !re), this.root && (this.setRootHidden(!1), this.root.classList.remove("loading-exiting"), this.root.classList.toggle("loading-failed", re), this.root.setAttribute("aria-label", "Unable to join Roblox"), this.root.setAttribute("aria-busy", "false"))
         }
         hasEngineFailure() {
-            return this.failureSourcePriority > Re
+            return this.failureSourcePriority > Ae
         }
         setRootHidden(t) {
             this.root && (this.root.hidden = t, this.root.style.display = t ? "none" : "")
@@ -572,50 +572,50 @@ Error Code: ${n}` : c;
             this.dismissAnimationFrame !== null && (window.cancelAnimationFrame(this.dismissAnimationFrame), this.dismissAnimationFrame = null), this.dismissTimeout !== null && (window.clearTimeout(this.dismissTimeout), this.dismissTimeout = null)
         }
         async loadExperienceData(t, n) {
-            let o = Te(n.robloxBaseUrl, "economy", `/v2/assets/${t}/details`),
-                r = Te(n.robloxBaseUrl, "apis", `/universes/v1/places/${t}/universe`),
-                i = this.fetchJson(o, n).then(c => this.applyProductInfo(c)),
-                l = this.fetchJson(r, n).then(async c => {
-                    if (typeof c.universeId != "number" || c.universeId <= 0) return;
-                    let s = Te(n.robloxBaseUrl, "thumbnails", "/"),
-                        u = new URL("/v1/games/icons", s);
-                    u.search = new URLSearchParams({
-                        universeIds: String(c.universeId),
+            let r = We(n.robloxBaseUrl, "economy", `/v2/assets/${t}/details`),
+                o = We(n.robloxBaseUrl, "apis", `/universes/v1/places/${t}/universe`),
+                i = this.fetchJson(r, n).then(d => this.applyProductInfo(d)),
+                l = this.fetchJson(o, n).then(async d => {
+                    if (typeof d.universeId != "number" || d.universeId <= 0) return;
+                    let s = We(n.robloxBaseUrl, "thumbnails", "/"),
+                        m = new URL("/v1/games/icons", s);
+                    m.search = new URLSearchParams({
+                        universeIds: String(d.universeId),
                         returnPolicy: "PlaceHolder",
                         size: "256x256",
                         format: "Png",
                         isCircular: "false"
                     }).toString();
-                    let f = new URL("/v1/games/multiget/thumbnails", s);
-                    f.search = new URLSearchParams({
-                        universeIds: String(c.universeId),
+                    let w = new URL("/v1/games/multiget/thumbnails", s);
+                    w.search = new URLSearchParams({
+                        universeIds: String(d.universeId),
                         countPerUniverse: "1",
                         defaults: "true",
                         size: "768x432",
                         format: "Png",
                         isCircular: "false"
-                    }).toString(), await Promise.all([this.reportPresentationFailure("experience icon", this.fetchThumbnailUrl(u.href, n, b => b.data?.[0]).then(b => this.applyImage(this.icon, this.iconShell, b))), this.reportPresentationFailure("experience background", this.fetchThumbnailUrl(f.href, n, b => b.data?.[0]?.thumbnails?.[0]).then(b => this.applyImage(this.background, this.background?.parentElement ?? null, b)))])
+                    }).toString(), await Promise.all([this.reportPresentationFailure("experience icon", this.fetchThumbnailUrl(m.href, n, c => c.data?.[0]).then(c => this.applyImage(this.icon, this.iconShell, c))), this.reportPresentationFailure("experience background", this.fetchThumbnailUrl(w.href, n, c => c.data?.[0]?.thumbnails?.[0]).then(c => this.applyImage(this.background, this.background?.parentElement ?? null, c)))])
                 });
             await Promise.all([this.reportPresentationFailure("experience details", i), this.reportPresentationFailure("experience artwork", l)])
         }
         async fetchJson(t, n) {
-            let o = n.proxy ? n.proxy.url(t) : t,
-                r = await fetch(o, {
+            let r = n.proxy ? n.proxy.url(t) : t,
+                o = await fetch(r, {
                     credentials: "include",
                     signal: this.abortController.signal,
                     ...n.proxy ? {
                         headers: n.proxy.authHeaders()
                     } : {}
                 });
-            if (!r.ok) throw new Error(`${new URL(t).hostname} returned HTTP ${r.status}`);
-            return r.json()
+            if (!o.ok) throw new Error(`${new URL(t).hostname} returned HTTP ${o.status}`);
+            return o.json()
         }
-        async fetchThumbnailUrl(t, n, o) {
-            for (let r = 0; r <= ke.length; ++r) {
-                let i = o(await this.fetchJson(t, n));
+        async fetchThumbnailUrl(t, n, r) {
+            for (let o = 0; o <= Te.length; ++o) {
+                let i = r(await this.fetchJson(t, n));
                 if (i?.state === "Completed" && typeof i.imageUrl == "string") return i.imageUrl;
-                if (i?.state !== "Pending" || r === ke.length) throw new Error(`${new URL(t).pathname} returned thumbnail state ${String(i?.state)}`);
-                await $t(ke[r], this.abortController.signal)
+                if (i?.state !== "Pending" || o === Te.length) throw new Error(`${new URL(t).pathname} returned thumbnail state ${String(i?.state)}`);
+                await Gt(Te[o], this.abortController.signal)
             }
             return null
         }
@@ -624,111 +624,112 @@ Error Code: ${n}` : c;
             let n = t.Creator?.Name;
             this.creator && typeof n == "string" && n && (this.creator.textContent = n, this.creator.hidden = !1), this.verifiedBadge && t.Creator?.HasVerifiedBadge === !0 && (this.verifiedBadge.hidden = !1)
         }
-        applyImage(t, n, o) {
-            !t || !n || !o || (t.addEventListener("load", () => {
+        applyImage(t, n, r) {
+            !t || !n || !r || (t.addEventListener("load", () => {
                 n.classList.add("loading-image-ready")
             }, {
                 once: !0
             }), t.addEventListener("error", () => {
-                console.warn(`[LoadingScreen] Browser rejected image ${o}`), t.removeAttribute("src")
+                console.warn(`[LoadingScreen] Browser rejected image ${r}`), t.removeAttribute("src")
             }, {
                 once: !0
-            }), t.src = o)
+            }), t.src = r)
         }
         async reportPresentationFailure(t, n) {
             try {
                 await n
-            } catch (o) {
-                if (o instanceof DOMException && o.name === "AbortError") throw o;
-                console.warn(`[LoadingScreen] Failed to load ${t}:`, o)
+            } catch (r) {
+                if (r instanceof DOMException && r.name === "AbortError") throw r;
+                console.warn(`[LoadingScreen] Failed to load ${t}:`, r)
             }
         }
     };
-    var Ae = `rbxfsindex 1
+    var Fe = `rbxfsindex 1
 `;
 
-    function ft(e) {
+    function gt(e) {
         let t = new TextDecoder;
-        if (t.decode(e.subarray(0, Ae.length)) !== Ae) throw new Error("WebClient.fsindex.txt: unsupported header");
+        if (t.decode(e.subarray(0, Fe.length)) !== Fe) throw new Error("WebClient.fsindex.txt: unsupported header");
         let n = [],
-            o = new Uint8Array(0),
-            r = Ae.length,
-            i = c => {
-                let s = e.indexOf(c, r);
+            r = new Uint8Array(0),
+            o = Fe.length,
+            i = d => {
+                let s = e.indexOf(d, o);
                 if (s < 0) throw new Error("WebClient.fsindex.txt: truncated line");
-                let u = e.subarray(r, s);
-                return r = s + 1, u
+                let m = e.subarray(o, s);
+                return o = s + 1, m
             },
-            l = c => {
-                let s = t.decode(c);
+            l = d => {
+                let s = t.decode(d);
                 if (!/^[0-9]+$/.test(s)) throw new Error("WebClient.fsindex.txt: malformed line");
                 return Number(s)
             };
-        for (; r < e.length;) {
-            let c = l(i(9)),
+        for (; o < e.length;) {
+            let d = l(i(9)),
                 s = i(9);
             if (s.includes(10)) throw new Error("WebClient.fsindex.txt: malformed line");
-            let u = l(i(10));
-            if (c > o.length) throw new Error("WebClient.fsindex.txt: malformed line");
-            let f = new Uint8Array(c + s.length);
-            f.set(o.subarray(0, c)), f.set(s, c), n.push({
-                path: t.decode(f),
-                size: u
-            }), o = f
+            let m = l(i(10));
+            if (d > r.length) throw new Error("WebClient.fsindex.txt: malformed line");
+            let w = new Uint8Array(d + s.length);
+            w.set(r.subarray(0, d)), w.set(s, d), n.push({
+                path: t.decode(w),
+                size: m
+            }), r = w
         }
         return n
     }
 
-    function Gt(e, t) {
+    function qt(e, t) {
         if (t === null) return;
         let n = Number(t);
         if (Number.isSafeInteger(n) && n > 0) return n;
         console.warn(`[LaunchParams] Ignoring ${e}="${t}"; expected a positive integer`)
     }
 
-    function Me(e, t) {
+    function Ue(e, t) {
         let n = new URLSearchParams(e),
-            o = s => n.get(s) || void 0,
-            r = Gt("userId", n.get("userId"));
-        if (t === void 0 && r === void 0) return {};
+            r = s => n.get(s) || void 0,
+            o = qt("userId", n.get("userId"));
+        if (t === void 0 && o === void 0) return {};
         let i = {
-                userId: r?.toString(),
-                launchData: o("launchData")
+                userId: o?.toString(),
+                launchData: r("launchData")
             },
             l = {
-                gameInstanceId: o("gameInstanceId"),
-                accessCode: o("accessCode"),
-                linkCode: o("linkCode") ?? o("privateServerLinkCode")
+                gameInstanceId: r("gameInstanceId"),
+                accessCode: r("accessCode"),
+                linkCode: r("linkCode") ?? r("privateServerLinkCode")
             };
         t !== void 0 ? Object.assign(i, l) : Object.values(l).some(s => s !== void 0) && console.warn("[LaunchParams] Ignoring server parameters without a placeId; following userId");
-        let c = {};
-        for (let [s, u] of Object.entries(i)) u !== void 0 && (c[s] = u);
-        return Object.keys(c).length === 0 ? {
-            userId: r
-        } : (t !== void 0 && (c.placeId = t.toString()), {
-            userId: r,
-            launchJson: JSON.stringify(c)
+        let d = {};
+        for (let [s, m] of Object.entries(i)) m !== void 0 && (d[s] = m);
+        return Object.keys(d).length === 0 ? {
+            userId: o
+        } : (t !== void 0 && (d.placeId = t.toString()), {
+            userId: o,
+            launchJson: JSON.stringify(d)
         })
     }
     Error.stackTraceLimit = 1 / 0;
-    var jt = E("WasmPreferWebGPU"),
-        Vt = E("WebClientRenderQueryParams"),
-        pt = E("WebClientDeepLinkLaunchParams"),
-        qt = E("WebClientStartRealtimeOnStartup"),
-        We = E("WebSessionTrackingPersistence2"),
-        Jt = E("WebPurgeSessionTrackingWhenDisabled"),
-        zt = E("WebSessionTrackingHiddenTabExit"),
-        Fe = E("WASMWebKeyboardRefactor"),
-        Kt = Ye(),
-        h = new fe;
+    var jt = P("WasmPreferWebGPU"),
+        Vt = P("WebClientRenderQueryParams"),
+        pt = P("WebClientDeepLinkLaunchParams"),
+        Jt = P("WebClientStartRealtimeOnStartup"),
+        pe = P("WebSessionTrackingPersistence2"),
+        zt = P("WebPurgeSessionTrackingWhenDisabled"),
+        ht = P("WebNextLaunchCrashTelemetry"),
+        Xt = P("WebSessionTrackingHiddenTabExit"),
+        He = P("WASMWebKeyboardRefactor"),
+        Kt = Qe(),
+        _ = new ge;
     window.__onEngineLoadingStatus = e => {
-        e.kind === "failure" ? (console.error("[LoadingScreen] Engine failure:", e), h.showEngineFailure(e)) : e.message.trim() ? h.setEngineStatus(e.message) : h.clearEngineStatus()
+        e.kind === "failure" ? (console.error("[LoadingScreen] Engine failure:", e), _.showEngineFailure(e)) : e.message.trim() ? _.setEngineStatus(e.message) : _.clearEngineStatus()
     };
 
-    function Ne() {
+    function De() {
         return navigator.userAgent.includes("Android")
     }
-    if (!Ne()) document.querySelector("#canvas").classList.add("fullscreencanvas");
+    if (!De()) document.querySelector("#canvas").classList.add("fullscreencanvas");
     else {
         let e = document.createElement("meta");
         e.name = "viewport", e.content = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0", document.getElementsByTagName("head")[0].appendChild(e), document.querySelector("#canvas").classList.add("mobilecanvas")
@@ -738,18 +739,18 @@ Error Code: ${n}` : c;
             if (!e) throw new Error("window.__wasmLoaderContext is missing; WasmPlayer.js must be loaded by WasmLoader.js");
             return e
         })(),
-        B = D.engineBase,
-        ht = qe(D.server) ? D.server : "prod",
-        S = window.__wasmDevSettings,
-        Be = window.location.origin,
-        Xt = "roblox-webclient-active",
-        re = "roblox-webclient-active-tab-v1";
+        N = D.engineBase,
+        bt = Je(D.server) ? D.server : "prod",
+        k = window.__wasmDevSettings,
+        $e = window.location.origin,
+        Yt = "roblox-webclient-active",
+        oe = "roblox-webclient-active-tab-v1";
 
-    function Yt() {
+    function Qt() {
         return typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
     }
 
-    function Ue(e) {
+    function Oe(e) {
         if (e === null) return null;
         try {
             let t = JSON.parse(e);
@@ -761,167 +762,167 @@ Error Code: ${n}` : c;
         }
     }
 
-    function Qt() {
+    function Zt() {
         let e = document.getElementById("loading-overlay");
         e?.classList.add("tab-lock-contended"), e?.setAttribute("aria-busy", "false"), document.getElementById("canvas")?.classList.add("tab-lock-contended");
         let t = document.getElementById("status");
         t && (t.textContent = "Roblox is already running in another tab. Close that tab, then reload this one.")
     }
-    async function Zt() {
+    async function en() {
         return "locks" in navigator ? new Promise(e => {
             let t = !1,
-                n = o => {
-                    t || (t = !0, e(o))
+                n = r => {
+                    t || (t = !0, e(r))
                 };
-            navigator.locks.request(Xt, {
+            navigator.locks.request(Yt, {
                 ifAvailable: !0
-            }, o => {
-                if (o === null) {
+            }, r => {
+                if (r === null) {
                     n("contended");
                     return
                 }
-                let r, i = new Promise(l => {
-                    r = l
+                let o, i = new Promise(l => {
+                    o = l
                 });
                 return n({
-                    release: r
+                    release: o
                 }), i
-            }).catch(o => {
-                console.warn("[WasmPlayer] navigator.locks failed; trying localStorage lease:", o), n(null)
+            }).catch(r => {
+                console.warn("[WasmPlayer] navigator.locks failed; trying localStorage lease:", r), n(null)
             })
         }) : null
     }
 
-    function en() {
+    function tn() {
         let e;
         try {
-            if (e = window.localStorage, Ue(e.getItem(re)) !== null) return {
+            if (e = window.localStorage, Oe(e.getItem(oe)) !== null) return {
                 kind: "contended"
             }
-        } catch (r) {
-            return console.warn("[WasmPlayer] localStorage is unavailable for tab coordination:", r), {
+        } catch (o) {
+            return console.warn("[WasmPlayer] localStorage is unavailable for tab coordination:", o), {
                 kind: "unavailable"
             }
         }
-        let t = Yt(),
+        let t = Qt(),
             n = !1,
-            o = () => {
+            r = () => {
                 if (!n) {
                     n = !0;
                     try {
-                        Ue(e.getItem(re))?.ownerId === t && e.removeItem(re)
-                    } catch (r) {
-                        console.warn("[WasmPlayer] Failed to release localStorage tab lock:", r)
+                        Oe(e.getItem(oe))?.ownerId === t && e.removeItem(oe)
+                    } catch (o) {
+                        console.warn("[WasmPlayer] Failed to release localStorage tab lock:", o)
                     }
                 }
             };
         try {
-            if (e.setItem(re, JSON.stringify({
+            if (e.setItem(oe, JSON.stringify({
                     ownerId: t
-                })), Ue(e.getItem(re))?.ownerId !== t) return {
+                })), Oe(e.getItem(oe))?.ownerId !== t) return {
                 kind: "contended"
             }
-        } catch (r) {
-            return console.warn("[WasmPlayer] Failed to acquire localStorage tab lock:", r), {
+        } catch (o) {
+            return console.warn("[WasmPlayer] Failed to acquire localStorage tab lock:", o), {
                 kind: "unavailable"
             }
         }
-        return window.addEventListener("pagehide", o, {
+        return window.addEventListener("pagehide", r, {
             once: !0
         }), {
             kind: "acquired",
             lease: {
-                release: o
+                release: r
             },
             mechanism: "local-storage"
         }
     }
-    async function tn() {
-        let e = await Zt();
+    async function nn() {
+        let e = await en();
         return e === "contended" ? {
             kind: "contended"
         } : e !== null ? {
             kind: "acquired",
             lease: e,
             mechanism: "navigator-locks"
-        } : en()
+        } : tn()
     }
-    var nn = "/v1/locales/user-localization-locus-supported-locales";
+    var rn = "/v1/locales/user-localization-locus-supported-locales";
 
     function on(e) {
         let t = new URL(e.includes("://") ? e : `https://${e}`),
             n = t.hostname.split(".");
-        return n[0] === "www" ? n[0] = "locale" : n[0] !== "locale" && n.unshift("locale"), t.hostname = n.join("."), t.pathname = nn, t.search = "", t.hash = "", t.href
+        return n[0] === "www" ? n[0] = "locale" : n[0] !== "locale" && n.unshift("locale"), t.hostname = n.join("."), t.pathname = rn, t.search = "", t.hash = "", t.href
     }
 
-    function bt(e) {
+    function wt(e) {
         if (typeof e != "object" || e === null) return "";
         let t = e.locale;
         return typeof t == "string" ? t.trim() : ""
     }
-    async function rn(e, t) {
+    async function sn(e, t) {
         let n = on(e),
-            o = t ? t.url(n) : n;
+            r = t ? t.url(n) : n;
         try {
-            let r = await fetch(o, {
+            let o = await fetch(r, {
                 credentials: "include",
                 ...t ? {
                     headers: t.authHeaders()
                 } : {}
             });
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            let i = await r.json(),
+            if (!o.ok) throw new Error(`HTTP ${o.status}`);
+            let i = await o.json(),
                 l = {
-                    robloxLocaleId: bt(i.generalExperience),
-                    gameLocaleId: bt(i.ugc)
+                    robloxLocaleId: wt(i.generalExperience),
+                    gameLocaleId: wt(i.ugc)
                 };
             if (!l.robloxLocaleId) throw new Error("response did not contain generalExperience.locale");
             return console.log(`[Locale] Account locales loaded: Roblox=${l.robloxLocaleId}, UGC=${l.gameLocaleId||"<fallback>"}`), l
-        } catch (r) {
-            return console.warn("[Locale] Account locale fetch failed; engine defaults will be used:", r), {
+        } catch (o) {
+            return console.warn("[Locale] Account locale fetch failed; engine defaults will be used:", o), {
                 robloxLocaleId: "",
                 gameLocaleId: ""
             }
         }
     }
 
-    function sn(e) {
+    function an(e) {
         let n = `; ${document.cookie}`.split(`; ${e}=`);
         return n.length === 2 ? n.pop()?.split(";").shift() ?? null : null
     }
-    var an = "RBXEventTrackerV2",
-        ln = (() => {
-            let e = sn(an);
+    var ln = "RBXEventTrackerV2",
+        cn = (() => {
+            let e = an(ln);
             return e == null ? null : new URLSearchParams(e).get("browserid")
         })();
-    console.log(`Loading WasmPlayer: Engine Base URL is ${B}, channel ${D.channel??"<none>"}`);
-    console.log(`Loading WasmPlayer: Page Base URL is ${Be}`);
-    var De = `${B}/WebClient.js`,
-        cn = (() => {
-            let e = new URL(D.workerStubUrl ?? `${Be}/stub.js`);
-            return e.searchParams.set("src", De), e.href
+    console.log(`Loading WasmPlayer: Engine Base URL is ${N}, channel ${D.channel??"<none>"}`);
+    console.log(`Loading WasmPlayer: Page Base URL is ${$e}`);
+    var Ge = `${N}/WebClient.js`,
+        dn = (() => {
+            let e = new URL(D.workerStubUrl ?? `${$e}/stub.js`);
+            return e.searchParams.set("src", Ge), e.href
         })(),
-        pe = {
+        he = {
             fileLocations: {
-                "WebClient.js": De,
-                "WebClient.wasm": `${B}/WebClient.wasm`,
-                "WebClient.fsindex.txt": `${B}/WebClient.fsindex.txt`,
-                "audio-processor-fast.js": `${B}/audio-processor-fast.js`,
-                "stub.js": cn
+                "WebClient.js": Ge,
+                "WebClient.wasm": `${N}/WebClient.wasm`,
+                "WebClient.fsindex.txt": `${N}/WebClient.fsindex.txt`,
+                "audio-processor-fast.js": `${N}/audio-processor-fast.js`,
+                "stub.js": dn
             }
         },
         ie = e => {
-            let t = new URL(De).origin;
-            return e == "stub.js" && Be == t && (console.log("Redirecting WebWorker to primary script"), e = "WebClient.js"), console.log(`${e} ${pe.fileLocations[e]}`), pe.fileLocations[e]
+            let t = new URL(Ge).origin;
+            return e == "stub.js" && $e == t && (console.log("Redirecting WebWorker to primary script"), e = "WebClient.js"), console.log(`${e} ${he.fileLocations[e]}`), he.fileLocations[e]
         },
-        He = null,
-        Oe = null,
-        dn = [".br", ".gz", ""],
-        wt = [0, 97, 115, 109];
-    async function un(e) {
+        Be = null,
+        Ne = null,
+        un = [".br", ".gz", ""],
+        yt = [0, 97, 115, 109];
+    async function mn(e) {
         let t = [],
             n = 0;
-        for (; n < wt.length;) {
+        for (; n < yt.length;) {
             let {
                 done: i,
                 value: l
@@ -929,45 +930,45 @@ Error Code: ${n}` : c;
             if (i) break;
             t.push(l), n += l.length
         }
-        let o = new Uint8Array(n),
-            r = 0;
-        for (let i of t) o.set(i, r), r += i.length;
-        return o
+        let r = new Uint8Array(n),
+            o = 0;
+        for (let i of t) r.set(i, o), o += i.length;
+        return r
     }
-    async function mn(e) {
+    async function fn(e) {
         let t;
-        for (let n of dn) {
-            let o = `${e}${n}`;
+        for (let n of un) {
+            let r = `${e}${n}`;
             try {
-                console.log(`[wasm] requesting ${o}`);
-                let r = await fetch(o);
-                if (!r.ok || !r.body) throw r.body?.cancel(), new Error(`HTTP ${r.status}`);
-                let i = r.body.getReader(),
-                    l = await un(i);
-                if (!wt.every((s, u) => l[u] === s)) throw i.cancel(), new Error(`not decoded to WASM (Content-Encoding: ${r.headers.get("Content-Encoding")??"<absent or not exposed>"})`);
-                let c = new ReadableStream({
+                console.log(`[wasm] requesting ${r}`);
+                let o = await fetch(r);
+                if (!o.ok || !o.body) throw o.body?.cancel(), new Error(`HTTP ${o.status}`);
+                let i = o.body.getReader(),
+                    l = await mn(i);
+                if (!yt.every((s, m) => l[m] === s)) throw i.cancel(), new Error(`not decoded to WASM (Content-Encoding: ${o.headers.get("Content-Encoding")??"<absent or not exposed>"})`);
+                let d = new ReadableStream({
                     start(s) {
                         s.enqueue(l)
                     },
                     async pull(s) {
                         let {
-                            done: u,
-                            value: f
+                            done: m,
+                            value: w
                         } = await i.read();
-                        u ? s.close() : s.enqueue(f)
+                        m ? s.close() : s.enqueue(w)
                     },
                     cancel(s) {
                         return i.cancel(s)
                     }
                 });
-                return console.log(`[wasm] using ${o} (HTTP ${r.status}, Content-Encoding: ${r.headers.get("Content-Encoding")??"<absent or not exposed>"}, Content-Length: ${r.headers.get("Content-Length")??"<absent>"})`), {
-                    url: o,
+                return console.log(`[wasm] using ${r} (HTTP ${o.status}, Content-Encoding: ${o.headers.get("Content-Encoding")??"<absent or not exposed>"}, Content-Length: ${o.headers.get("Content-Length")??"<absent>"})`), {
+                    url: r,
                     precompressed: n !== "",
-                    resp: r,
-                    body: c
+                    resp: o,
+                    body: d
                 }
-            } catch (r) {
-                console.warn(`[wasm] skipping ${o}: ${r instanceof Error?r.message:r}`), t = r
+            } catch (o) {
+                console.warn(`[wasm] skipping ${r}: ${o instanceof Error?o.message:o}`), t = o
             }
         }
         throw new Error(`WebClient.wasm fetch failed: ${t instanceof Error?t.message:t}`)
@@ -978,162 +979,166 @@ Error Code: ${n}` : c;
             let {
                 url: t,
                 precompressed: n,
-                resp: o,
-                body: r
-            } = await mn(e);
-            Oe = t;
-            let i = n || o.headers.get("Content-Encoding") ? 0 : Number(o.headers.get("Content-Length")) || 0,
+                resp: r,
+                body: o
+            } = await fn(e);
+            Ne = t;
+            let i = n || r.headers.get("Content-Encoding") ? 0 : Number(r.headers.get("Content-Length")) || 0,
                 l = 0,
-                c = !1,
+                d = !1,
                 s = 0,
-                u = () => {
-                    c || (i && l > i && (i = 0), h.setDownloadProgress(l, i), s = requestAnimationFrame(u))
+                m = () => {
+                    d || (i && l > i && (i = 0), _.setDownloadProgress(l, i), s = requestAnimationFrame(m))
                 };
-            s = requestAnimationFrame(u);
-            let f = new TransformStream({
-                    transform(P, L) {
-                        l += P.length, L.enqueue(P)
+            s = requestAnimationFrame(m);
+            let w = new TransformStream({
+                    transform(f, h) {
+                        l += f.length, h.enqueue(f)
                     }
                 }),
-                b = new Response(r.pipeThrough(f), {
+                c = new Response(o.pipeThrough(w), {
                     headers: {
                         "Content-Type": "application/wasm"
                     }
                 });
             try {
-                return await WebAssembly.compileStreaming(b)
+                return await WebAssembly.compileStreaming(c)
             } finally {
-                c = !0, cancelAnimationFrame(s), h.clearStatus()
+                d = !0, cancelAnimationFrame(s), _.clearStatus()
             }
         })()
     }
 
     function gn() {
-        if (!Oe) return j.unknown;
-        let e = performance.getEntriesByName(new URL(Oe, document.baseURI).href, "resource")[0];
-        return !e || e.responseStart === 0 || e.decodedBodySize === 0 ? j.unknown : e.deliveryType === "cache" ? j.hit : e.deliveryType === "" ? j.miss : j.unknown
+        if (!Ne) return q.unknown;
+        let e = performance.getEntriesByName(new URL(Ne, document.baseURI).href, "resource")[0];
+        return !e || e.responseStart === 0 || e.decodedBodySize === 0 ? q.unknown : e.deliveryType === "cache" ? q.hit : e.deliveryType === "" ? q.miss : q.unknown
     }
-    async function yt(e, t, n, o, r, i, l, c, s, u, f, b, P) {
-        var L = document.getElementById("server"),
-            U = document.getElementById("proxyenabled");
-        L.innerText = t, U.innerText = l ? "Enabled" : "Disabled";
-        let k = Vt() ? gt(window.location.search) : {},
-            C = k.renderer !== void 0 ? k.renderer === "webgpu" : jt();
-        k.renderer !== void 0 && (i.applicationSettings.FFlagWasmPreferWebGPU = C ? "True" : "False"), console.info(`[WasmPlayer] Selected ${C?"WebGPU":"WebGL"}`), k.framePacing !== void 0 && (i.applicationSettings.FFlagWebClientRafFramePacing = k.framePacing !== "original" ? "True" : "False", i.applicationSettings.FFlagWebClientRafFramePacingAutoInterval = k.framePacing === "auto" ? "True" : "False", console.info(`[WasmPlayer] Frame pacing from URL: ${k.framePacing}`));
-        let z = C ? await mt() : void 0;
-        if (!C) {
-            let x = e.getContext("webgl2", {
+    async function vt(e, t, n, r, o, i, l, d, s, m, w, c, f) {
+        var h = document.getElementById("server"),
+            y = document.getElementById("proxyenabled");
+        h.innerText = t, y.innerText = l ? "Enabled" : "Disabled";
+        let b = Vt() ? ft(window.location.search) : {},
+            v = b.renderer !== void 0 ? b.renderer === "webgpu" : jt();
+        b.renderer !== void 0 && (i.applicationSettings.FFlagWasmPreferWebGPU = v ? "True" : "False"), console.info(`[WasmPlayer] Selected ${v?"WebGPU":"WebGL"}`), b.framePacing !== void 0 && (i.applicationSettings.FFlagWebClientRafFramePacing = b.framePacing !== "original" ? "True" : "False", i.applicationSettings.FFlagWebClientRafFramePacingAutoInterval = b.framePacing === "auto" ? "True" : "False", console.info(`[WasmPlayer] Frame pacing from URL: ${b.framePacing}`));
+        let z = v ? await mt() : void 0;
+        if (!v) {
+            let C = e.getContext("webgl2", {
                 powerPreference: "high-performance"
             }).getSupportedExtensions();
-            console.log("Available WebGL Extensions:"), console.log(x), x.forEach(_ => console.log(`- ${_}`))
+            console.log("Available WebGL Extensions:"), console.log(C), C.forEach(L => console.log(`- ${L}`))
         }
         let se = {
                 WebLogin: "2",
-                RobloxLocaleId: r.robloxLocaleId,
-                GameLocaleId: r.gameLocaleId
+                RobloxLocaleId: o.robloxLocaleId,
+                GameLocaleId: o.gameLocaleId
             },
             H = parseInt(i.applicationSettings.FIntWasmMemoryPages ?? "32768"),
-            he = H * (64 * 1024);
-        console.log(`Wasm Memory Bytes = ${he} Pages = ${H}`);
-        let K = new WebAssembly.Memory({
+            be = H * (64 * 1024);
+        console.log(`Wasm Memory Bytes = ${be} Pages = ${H}`);
+        let X = new WebAssembly.Memory({
                 initial: H,
                 maximum: H,
                 shared: !0
             }),
-            X = await Kt,
+            K = await Kt,
             A = performance.now();
         console.log(`[WASM-TIMING] createWebClient starting at ${A.toFixed(1)}ms from page load`);
         var a = {
-            wasmMemory: K,
+            installMicroProfileBrowserStreamSupport: pn,
+            wasmMemory: X,
             preinitializedWebGPUDevice: z,
-            hostInfo: X,
+            hostInfo: K,
             locateFile: ie,
             mainScriptUrlOrBlob: ie("stub.js"),
-            instantiateWasm: (m, x) => ((He ?? xt(pe.fileLocations["WebClient.wasm"])).then(M => WebAssembly.instantiate(M, m).then(Z => x(Z, M))).catch(M => {
-                console.error("[wasm] instantiate failed", M), h.showFailure("Unable to start Roblox. Check the console and reload.")
+            instantiateWasm: (g, C) => ((Be ?? xt(he.fileLocations["WebClient.wasm"])).then(W => WebAssembly.instantiate(W, g).then(Z => C(Z, W))).catch(W => {
+                console.error("[wasm] instantiate failed", W), _.showFailure("Unable to start Roblox. Check the console and reload.")
             }), {}),
             audioProcessorUrl: ie("audio-processor-fast.js"),
             encoder: new TextEncoder,
             decoder: new TextDecoder,
             fontMap: {},
-            onAbort: q,
-            markEngineFaulted: q,
+            onAbort: V,
+            markEngineFaulted: V,
             preInit: [function() {
-                let m = performance.now();
-                window.__wasmPreInitTime = m, console.log(`[WASM-TIMING] preInit (before global ctors): +${(m-A).toFixed(1)}ms`)
+                let g = performance.now();
+                window.__wasmPreInitTime = g, console.log(`[WASM-TIMING] preInit (before global ctors): +${(g-A).toFixed(1)}ms`)
             }],
             preRun: [function() {
-                let m = performance.now();
-                console.log(`[WASM-TIMING] preRun (before main): +${(m-A).toFixed(1)}ms`)
+                let g = performance.now();
+                console.log(`[WASM-TIMING] preRun (before main): +${(g-A).toFixed(1)}ms`)
             }],
             onRuntimeInitialized: function() {
-                let m = performance.now(),
-                    x = window.__wasmPreInitTime ?? A;
-                console.log(`[WASM-TIMING] onRuntimeInitialized: +${(m-A).toFixed(1)}ms total, ${(m-x).toFixed(1)}ms since preInit (includes global ctors)`), i.applicationSettings.FFlagWasmDeeplinkGameJoinTimingTelemetry?.toLowerCase() === "true" && (window.__webClientWasmCacheState = gn());
-                let _ = a.cwrap("rbx_fs_add_file", "number", ["string", "array", "number"]),
-                    M = a.cwrap("rbx_fs_load_index", "number", ["number", "number"]);
-                a.cwrap("rbx_fs_set_base_url", null, ["string"])(B);
+                let g = performance.now(),
+                    C = window.__wasmPreInitTime ?? A;
+                console.log(`[WASM-TIMING] onRuntimeInitialized: +${(g-A).toFixed(1)}ms total, ${(g-C).toFixed(1)}ms since preInit (includes global ctors)`), i.applicationSettings.FFlagWasmDeeplinkGameJoinTimingTelemetry?.toLowerCase() === "true" && (window.__webClientWasmCacheState = gn());
+                let L = a.cwrap("rbx_fs_add_file", "number", ["string", "array", "number"]),
+                    W = a.cwrap("rbx_fs_load_index", "number", ["number", "number"]);
+                a.cwrap("rbx_fs_set_base_url", null, ["string"])(N);
                 let $ = a._malloc(s.length);
                 if (!$) throw new Error(`Could not allocate ${s.length} bytes for WebClient.fsindex.txt`);
                 a.HEAPU8.set(s, $);
-                let ee = M($, s.length);
+                let ee = W($, s.length);
                 if (a._free($), ee < 0) throw new Error("WebClient.fsindex.txt is malformed");
                 console.log(`Indexed ${ee} assets`);
-                let ve = window.__prefetchedAssets;
-                if (ve) {
-                    let y = a.cwrap("rbx_fs_preload_asset", "number", ["string", "number", "number"]);
-                    for (let [T, I] of ve) {
-                        let w = new Uint8Array(I),
-                            g = a._malloc(w.length);
-                        g && (a.HEAPU8.set(w, g), y(T, g, w.length) !== 0 && a._free(g))
+                let _e = window.__prefetchedAssets;
+                if (_e) {
+                    let E = a.cwrap("rbx_fs_preload_asset", "number", ["string", "number", "number"]);
+                    for (let [T, M] of _e) {
+                        let S = new Uint8Array(M),
+                            p = a._malloc(S.length);
+                        p && (a.HEAPU8.set(S, p), E(T, p, S.length) !== 0 && a._free(p))
                     }
-                    console.log(`Preloaded ${ve.size} assets into VFS`), window.__prefetchedAssets = null
+                    console.log(`Preloaded ${_e.size} assets into VFS`), window.__prefetchedAssets = null
                 }
-                let le = (y, T) => {
-                        let I = a.encoder.encode(T);
-                        _(y, I, I.length)
+                let le = (E, T) => {
+                        let M = a.encoder.encode(T);
+                        L(E, M, M.length)
                     },
                     ce = JSON.stringify(se);
-                le("/appData/LocalStorage/appStorage.json", ce), le("/appData/LocalStorage/sitetest1.robloxlabs.com_appStorage.json", ce), le("/appData/LocalStorage/sitetest2.robloxlabs.com_appStorage.json", ce), le("/appData/LocalStorage/sitetest3.robloxlabs.com_appStorage.json", ce), a.set_roblox_base_url(`https://${t}/`), u !== null && (a.set_channel(u), console.log(`[WasmPlayer] Engine channel set to "${u||"production"}"`)), a.set_pretend_platform(Ne() ? "mobile" : "desktop"), i.applicationSettings.BaseUrl = "https://" + t, a.set_preloaded_flags(JSON.stringify(i)), nt(a), a.set_account_locales(r.robloxLocaleId, r.gameLocaleId), c && a.set_place_id(c), f !== void 0 && a.set_launch_params(f), b !== void 0 && a.set_launch_query(b), P !== void 0 && a.set_authenticated_user_id(P), a.set_browser_tracker_id(ln ?? "");
-                let $e = window.robloxWasmHostConfig ?? window.__wasmHostConfig,
-                    Ge = ($e ? $e.canStoreTelemetry : D.canStoreTelemetry) === !0;
-                if (We() && a.set_can_store_telemetry(Ge), We() && Ge) {
-                    let y = ct(zt());
-                    a.set_session_tracking(y.sessionTrackingId, y.priorSessionExitsJson), window.addEventListener(ut, T => {
-                        T.detail?.canStoreTelemetry === !1 && (lt(), a._web_client_revoke_telemetry_storage?.())
+                le("/appData/LocalStorage/appStorage.json", ce), le("/appData/LocalStorage/sitetest1.robloxlabs.com_appStorage.json", ce), le("/appData/LocalStorage/sitetest2.robloxlabs.com_appStorage.json", ce), le("/appData/LocalStorage/sitetest3.robloxlabs.com_appStorage.json", ce), a.set_roblox_base_url(`https://${t}/`), m !== null && (a.set_channel(m), console.log(`[WasmPlayer] Engine channel set to "${m||"production"}"`)), a.set_pretend_platform(De() ? "mobile" : "desktop"), i.applicationSettings.BaseUrl = "https://" + t, a.set_preloaded_flags(JSON.stringify(i)), rt(a), a.set_account_locales(o.robloxLocaleId, o.gameLocaleId), d && a.set_place_id(d), w !== void 0 && a.set_launch_params(w), c !== void 0 && a.set_launch_query(c), f !== void 0 && a.set_authenticated_user_id(f), a.set_browser_tracker_id(cn ?? "");
+                let qe = window.robloxWasmHostConfig ?? window.__wasmHostConfig,
+                    Ee = (qe ? qe.canStoreTelemetry : D.canStoreTelemetry) === !0;
+                if ((pe() || ht()) && a.set_can_store_telemetry(Ee), pe() && Ee) {
+                    let E = dt(Xt());
+                    a.set_session_tracking(E.sessionTrackingId, E.priorSessionExitsJson), window.addEventListener(Re, T => {
+                        T.detail?.canStoreTelemetry === !1 && (ct(), a._web_client_revoke_telemetry_storage?.())
                     })
-                } else(We() || Jt()) && Le();
-                let Ee = document.getElementById("input-container"),
-                    F = document.getElementById("input-textarea"),
+                } else(pe() || zt()) && Me();
+                ht() && Ee && !pe() && window.addEventListener(Re, E => {
+                    E.detail?.canStoreTelemetry === !1 && a._web_client_revoke_telemetry_storage?.()
+                });
+                let Se = document.getElementById("input-container"),
+                    U = document.getElementById("input-textarea"),
                     G = document.getElementById("input-input");
-                if (F && G) {
-                    let y = a.cwrap("on_virtual_text_changed", null, ["number", "number", "number"]),
+                if (U && G) {
+                    let E = a.cwrap("on_virtual_text_changed", null, ["number", "number", "number"]),
                         T = a.cwrap("on_return_pressed", null, []),
-                        I = w => {
-                            let g = w.target;
-                            if (Fe() && g !== a.currentInput) return;
-                            let v = g.value,
-                                te = g.selectionStart ?? 0,
-                                de = g.selectionEnd ?? 0,
-                                ue = a.encoder.encode(v.substring(0, te)).length,
-                                Se = te == de ? ue : a.encoder.encode(v.substring(0, de)).length;
-                            if (a.pendingBytes = a.encoder.encode(v), Fe()) {
-                                let Ve = g.selectionDirection === "backward";
-                                y(a.pendingBytes.length, Ve ? Se : ue, Ve ? ue : Se)
-                            } else y(a.pendingBytes.length, ue, Se)
+                        M = S => {
+                            let p = S.target;
+                            if (He() && p !== a.currentInput) return;
+                            let I = p.value,
+                                te = p.selectionStart ?? 0,
+                                de = p.selectionEnd ?? 0,
+                                ue = a.encoder.encode(I.substring(0, te)).length,
+                                Pe = te == de ? ue : a.encoder.encode(I.substring(0, de)).length;
+                            if (a.pendingBytes = a.encoder.encode(I), He()) {
+                                let Ve = p.selectionDirection === "backward";
+                                E(a.pendingBytes.length, Ve ? Pe : ue, Ve ? ue : Pe)
+                            } else E(a.pendingBytes.length, ue, Pe)
                         };
-                    if (F.addEventListener("input", I), F.addEventListener("click", I), G.addEventListener("input", I), G.addEventListener("click", I), G.addEventListener("keydown", w => {
-                            w.key === "Enter" && (w.preventDefault(), T())
-                        }), F.addEventListener("keydown", w => {
-                            if (w.key !== "Enter") return;
-                            !!a.currentInputMultiline || (w.preventDefault(), T())
-                        }), Ee !== null && (a.inputContainer = Ee), a.textAreaElement = F, a.inputElement = G, Fe()) {
-                        for (let g of [F, G]) g.addEventListener("selectionchange", I);
-                        F.style.setProperty("overflow-y", "auto"), F.style.setProperty("scrollbar-width", "none");
-                        let w = (g, v) => v.deltaY < 0 && g.scrollTop > 0 || v.deltaY > 0 && g.scrollTop + g.clientHeight < g.scrollHeight || v.deltaX < 0 && g.scrollLeft > 0 || v.deltaX > 0 && g.scrollLeft + g.clientWidth < g.scrollWidth;
-                        Ee?.addEventListener("wheel", g => {
-                            let v = g.target;
-                            (v instanceof HTMLTextAreaElement || v instanceof HTMLInputElement) && w(v, g) || (g.preventDefault(), a.canvas.dispatchEvent(new WheelEvent(g.type, g)))
+                    if (U.addEventListener("input", M), U.addEventListener("click", M), G.addEventListener("input", M), G.addEventListener("click", M), G.addEventListener("keydown", S => {
+                            S.key === "Enter" && (S.preventDefault(), T())
+                        }), U.addEventListener("keydown", S => {
+                            if (S.key !== "Enter") return;
+                            !!a.currentInputMultiline || (S.preventDefault(), T())
+                        }), Se !== null && (a.inputContainer = Se), a.textAreaElement = U, a.inputElement = G, He()) {
+                        for (let p of [U, G]) p.addEventListener("selectionchange", M);
+                        U.style.setProperty("overflow-y", "auto"), U.style.setProperty("scrollbar-width", "none");
+                        let S = (p, I) => I.deltaY < 0 && p.scrollTop > 0 || I.deltaY > 0 && p.scrollTop + p.clientHeight < p.scrollHeight || I.deltaX < 0 && p.scrollLeft > 0 || I.deltaX > 0 && p.scrollLeft + p.clientWidth < p.scrollWidth;
+                        Se?.addEventListener("wheel", p => {
+                            let I = p.target;
+                            (I instanceof HTMLTextAreaElement || I instanceof HTMLInputElement) && S(I, p) || (p.preventDefault(), a.canvas.dispatchEvent(new WheelEvent(p.type, p)))
                         }, {
                             passive: !1
                         })
@@ -1144,168 +1149,260 @@ Error Code: ${n}` : c;
                 });
 
                 function je() {
-                    let y = `(resolution: ${window.devicePixelRatio}dppx)`;
-                    window.matchMedia(y).addEventListener("change", function() {
+                    let E = `(resolution: ${window.devicePixelRatio}dppx)`;
+                    window.matchMedia(E).addEventListener("change", function() {
                         console.log("pixel ratio change observed"), a.update_pixel_ratio(a.getEffectiveDevicePixelRatio()), je()
                     }, {
                         once: !0
                     })
                 }
                 if (je(), "virtualKeyboard" in navigator) {
-                    let y = navigator.virtualKeyboard,
+                    let E = navigator.virtualKeyboard,
                         T = a.cwrap("update_virtual_keyboard_bounds", null, ["number", "number", "number", "number"]);
-                    y.overlaysContent = !0, y.addEventListener("geometrychange", I => {
+                    E.overlaysContent = !0, E.addEventListener("geometrychange", M => {
                         let {
-                            left: w,
-                            bottom: g,
-                            width: v,
+                            left: S,
+                            bottom: p,
+                            width: I,
                             height: te
-                        } = I.target.boundingRect, de = g - te;
-                        T(w, de, v, te)
+                        } = M.target.boundingRect, de = p - te;
+                        T(S, de, I, te)
                     })
                 }
             },
-            print: (...m) => {
-                console.log(m.join(" "))
+            print: (...g) => {
+                console.log(g.join(" "))
             },
-            canvas: (e.addEventListener("webglcontextlost", m => {
-                alert("WebGL context lost. You will need to reload the page."), m.preventDefault()
+            canvas: (e.addEventListener("webglcontextlost", g => {
+                alert("WebGL context lost. You will need to reload the page."), g.preventDefault()
             }, !1), e),
-            setStatus: m => {
-                var M;
-                if ((M = a.setStatus).last ?? (M.last = {
+            setStatus: g => {
+                var W;
+                if ((W = a.setStatus).last ?? (W.last = {
                         time: Date.now(),
                         text: ""
-                    }), m !== a.setStatus.last.text) {
-                    var x = m.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/),
-                        _ = Date.now();
-                    if (!(x && _ - a.setStatus.last.time < 30))
-                        if (a.setStatus.last.time = _, a.setStatus.last.text = m, x) {
-                            let Z = x[1].trim(),
-                                $ = Number(x[2]),
-                                ee = Number(x[4]);
-                            h.setStatus(ee > 0 ? `${Z} ${Math.round($/ee*100)}%` : Z)
-                        } else m ? h.setStatus(m) : h.clearStatus()
+                    }), g !== a.setStatus.last.text) {
+                    var C = g.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/),
+                        L = Date.now();
+                    if (!(C && L - a.setStatus.last.time < 30))
+                        if (a.setStatus.last.time = L, a.setStatus.last.text = g, C) {
+                            let Z = C[1].trim(),
+                                $ = Number(C[2]),
+                                ee = Number(C[4]);
+                            _.setStatus(ee > 0 ? `${Z} ${Math.round($/ee*100)}%` : Z)
+                        } else g ? _.setStatus(g) : _.clearStatus()
                 }
             },
             totalDependencies: 0,
-            monitorRunDependencies: m => {
-                a.totalDependencies = Math.max(a.totalDependencies, m), a.setStatus(m ? "Preparing... (" + (a.totalDependencies - m) + "/" + a.totalDependencies + ")" : "All downloads complete.")
+            monitorRunDependencies: g => {
+                a.totalDependencies = Math.max(a.totalDependencies, g), a.setStatus(g ? "Preparing... (" + (a.totalDependencies - g) + "/" + a.totalDependencies + ")" : "All downloads complete.")
             },
             logReadFiles: !0,
             saveIxpSettings: ot
         };
         let Y = ["pointerdown", "keydown", "touchstart"],
             Q = () => {
-                for (let m of Y) window.removeEventListener(m, Q, !0);
+                for (let g of Y) window.removeEventListener(g, Q, !0);
                 try {
                     a.resume_audio()
                 } catch {}
             };
-        for (let m of Y) window.addEventListener(m, Q, {
+        for (let g of Y) window.addEventListener(g, Q, {
             capture: !0,
             passive: !0
         });
-        let we = navigator.userAgentData?.mobile ?? /Mobi|Android/i.test(navigator.userAgent),
-            d = parseFloat(new URLSearchParams(window.location.search).get("renderScale") || ""),
-            p = Number.isFinite(d) && d > 0,
-            O = p ? d : 1,
-            R = p ? 1 / 0 : we ? 1.31 : 1 / 0;
-        a.getEffectiveDevicePixelRatio = () => Math.min(window.devicePixelRatio || 1, R) * O, a.isMobileDevice = () => we;
-        let N = !1;
+        let ye = navigator.userAgentData?.mobile ?? /Mobi|Android/i.test(navigator.userAgent),
+            u = parseFloat(new URLSearchParams(window.location.search).get("renderScale") || ""),
+            x = Number.isFinite(u) && u > 0,
+            O = x ? u : 1,
+            R = x ? 1 / 0 : ye ? 1.31 : 1 / 0;
+        a.getEffectiveDevicePixelRatio = () => Math.min(window.devicePixelRatio || 1, R) * O, a.isMobileDevice = () => ye;
+        let B = !1;
         new ResizeObserver(() => {
-            N = !0
+            B = !0
         }).observe(e), a.applyPendingResize = () => {
-            if (!N) return !1;
-            N = !1;
-            let m = a.getEffectiveDevicePixelRatio();
-            return e.width = Math.round(e.clientWidth * m), e.height = Math.round(e.clientHeight * m), !0
+            if (!B) return !1;
+            B = !1;
+            let g = a.getEffectiveDevicePixelRatio();
+            return e.width = Math.round(e.clientWidth * g), e.height = Math.round(e.clientHeight * g), !0
         }, window.onerror = () => {
-            h.showFailure("Roblox encountered a problem. Check the console and reload."), a.setStatus = m => {
-                m && console.error("[post-exception status] " + m)
+            _.showFailure("Roblox encountered a problem. Check the console and reload."), a.setStatus = g => {
+                g && console.error("[post-exception status] " + g)
             }
         }, window.Module = a;
-        let ye = await createWebClient(a),
+        let ve = await createWebClient(a),
             ae = performance.now();
-        return console.log(`[WASM-TIMING] createWebClient resolved: +${(ae-A).toFixed(1)}ms total`), ye
+        return console.log(`[WASM-TIMING] createWebClient resolved: +${(ae-A).toFixed(1)}ms total`), ve
     }
     window.__resolveGameExit = e => {
         console.log("[WasmPlayer] gameExit (no listener):", e)
     };
     var J = window;
     J.__downloadMicroProfile = (e, t, n) => {
-        let o = new Blob([e], {
+        let r = new Blob([e], {
                 type: n
             }),
-            r = URL.createObjectURL(o),
+            o = URL.createObjectURL(r),
             i = document.createElement("a");
-        i.href = r, i.download = t, i.style.display = "none", document.body.appendChild(i), i.click(), i.remove(), setTimeout(() => URL.revokeObjectURL(r), 6e4)
+        i.href = o, i.download = t, i.style.display = "none", document.body.appendChild(i), i.click(), i.remove(), setTimeout(() => URL.revokeObjectURL(o), 6e4)
     };
     J.startMicroProfile = () => {
         if (!window.Module?.start_microprofile_capture) {
-            console.error("[MicroProfile] engine not ready");
+            console.error("[MicroProfiler] engine not ready");
             return
         }
-        window.Module.start_microprofile_capture(), console.log("[MicroProfile] capture started")
+        window.Module.start_microprofile_capture(), console.log("[MicroProfiler] capture started")
     };
     J.stopMicroProfile = () => {
         if (!window.Module?.stop_microprofile_capture) {
-            console.error("[MicroProfile] engine not ready");
+            console.error("[MicroProfiler] engine not ready");
             return
         }
-        window.Module.stop_microprofile_capture(), console.log("[MicroProfile] capture stopped")
+        window.Module.stop_microprofile_capture(), console.log("[MicroProfiler] capture stopped")
     };
     J.dumpMicroProfile = async (e = 5, t = 600) => {
         if (!window.Module?.dump_microprofile_html) {
-            console.error("[MicroProfile] engine not ready");
+            console.error("[MicroProfiler] engine not ready");
             return
         }
         let n = !1;
-        e > 0 && (window.Module.start_microprofile_capture(), n = !0, console.log(`[MicroProfile] capturing for ${e}s, then dumping...`), await new Promise(s => setTimeout(s, e * 1e3)));
-        let o = performance.now(),
-            r = window.Module.dump_microprofile_html(t),
-            i = (performance.now() - o).toFixed(0);
-        if (n && window.Module.stop_microprofile_capture(), !r || r.length === 0) {
-            console.error("[MicroProfile] empty dump \u2014 capture may not have been active");
+        e > 0 && (window.Module.start_microprofile_capture(), n = !0, console.log(`[MicroProfiler] capturing for ${e}s, then dumping...`), await new Promise(s => setTimeout(s, e * 1e3)));
+        let r = performance.now(),
+            o = window.Module.dump_microprofile_html(t),
+            i = (performance.now() - r).toFixed(0);
+        if (n && window.Module.stop_microprofile_capture(), !o || o.length === 0) {
+            console.error("[MicroProfiler] empty dump \u2014 capture may not have been active");
             return
         }
-        console.log(`[MicroProfile] dumped ${(r.length/1024).toFixed(0)}KB in ${i}ms`), J.__lastMicroProfileHtml = r;
-        let c = `MicroProfile_${new Date().toISOString().replace(/[:.]/g,"-")}.html`;
-        J.__downloadMicroProfile?.(r, c, "text/html;charset=utf-8"), console.log(`[MicroProfile] triggered download: ${c}
-[MicroProfile] desktop chrome://inspect alternative: copy(window.__lastMicroProfileHtml)`)
+        console.log(`[MicroProfiler] dumped ${(o.length/1024).toFixed(0)}KB in ${i}ms`), J.__lastMicroProfileHtml = o;
+        let d = `MicroProfile_${new Date().toISOString().replace(/[:.]/g,"-")}.html`;
+        J.__downloadMicroProfile?.(o, d, "text/html;charset=utf-8"), console.log(`[MicroProfiler] triggered download: ${d}
+[MicroProfiler] desktop chrome://inspect alternative: copy(window.__lastMicroProfileHtml)`)
     };
-    var fn = ["rbxPerfDeviceId.v1", "rbxDeviceProbe.v1", "rbxPerfSamples.v1"];
 
-    function pn() {
+    function pn(e) {
+        let t = window,
+            n, r = c => {
+                let f = {
+                    start: c
+                };
+                return e.queue_microprofile_capture_request(f) ? (e.onMicroProfileRecordingEnded = void 0, n = f, !0) : !1
+            };
+        t.mp_enable = () => r(!0), t.mp_disable = () => r(!1), t.mp_is_enabled = () => e.microprofile_is_enabled(), t.mp_groups_set = c => typeof c == "string" && e.queue_microprofile_capture_request({
+            groups: c
+        });
+        let o = new Map,
+            i = new Set,
+            l, d = c => {
+                if (i.has(c)) return;
+                let f = o.get(c);
+                return f || (f = {
+                    chunks: new Map,
+                    receivedBytes: 0
+                }, o.set(c, f)), f
+            },
+            s = (c, f) => {
+                if (f.filename === void 0 || f.mimeType === void 0 || f.expectedChunkCount === void 0 || f.chunks.size !== f.expectedChunkCount) return !0;
+                let h = [];
+                for (let y = 0; y < f.expectedChunkCount; ++y) {
+                    let b = f.chunks.get(y);
+                    if (!b) return !1;
+                    h.push(b)
+                }
+                o.delete(c);
+                try {
+                    let y = new Blob(h, {
+                            type: f.mimeType
+                        }),
+                        b = URL.createObjectURL(y),
+                        v = document.createElement("a");
+                    return v.href = b, v.download = f.filename, v.style.display = "none", document.body.appendChild(v), v.click(), v.remove(), setTimeout(() => URL.revokeObjectURL(b), 6e4), !0
+                } catch (y) {
+                    return console.error("[MicroProfiler] unable to download streamed capture", y), !1
+                }
+            };
+        if (t.__beginMicroProfileStreamDownload = (c, f, h, y) => {
+                let b = d(c);
+                return !b || b.filename !== void 0 ? !1 : (b.filename = f, b.mimeType = h, y && b.expectedChunkCount === void 0 && (l = b), s(c, b))
+            }, t.__appendMicroProfileStreamDownload = (c, f, h) => {
+                let y = d(c);
+                return y ? y.chunks.has(f) ? !1 : (y.chunks.set(f, h), y.receivedBytes += h.byteLength, s(c, y)) : !0
+            }, t.__commitMicroProfileStreamDownload = (c, f) => {
+                let h = d(c);
+                return !h || h.expectedChunkCount !== void 0 ? !1 : (h.expectedChunkCount = f, l === h && (l = void 0), s(c, h))
+            }, t.__cancelMicroProfileStreamDownload = c => {
+                l === o.get(c) && (l = void 0), o.delete(c), i.add(c)
+            }, e.onMicroProfileRecordingAutoEnabled = () => {
+                e.onMicroProfileRecordingEnded = () => {
+                    e.onMicroProfileRecordingEnded = void 0, e.queue_microprofile_capture_request({
+                        start: !1
+                    })
+                }
+            }, t.mp_recording_start = (c, f = !1) => c !== void 0 && (!Number.isSafeInteger(c) || c < 0 || c > 2147483647) ? (console.error("[MicroProfiler] maximum recording size must be a non-negative integer in MB"), !1) : window.Module?.start_microprofile_recording?.(c ?? -1, f) ? (console.log("[MicroProfiler] long recording start queued; it will download when stopped or when the size limit is reached"), !0) : (console.error("[MicroProfiler] unable to start recording; another dump may already be active or streaming may be disabled"), !1), t.mp_recording_stop = () => {
+                if (window.Module?.stop_microprofile_recording?.()) return !0
+            }, t.mp_recording_status = () => ({
+                active: l !== void 0,
+                receivedBytes: l?.receivedBytes ?? 0
+            }), !e.microprofile_uses_xhtml()) {
+            e.dump_microprofile = () => 0;
+            return
+        }
+        let m = c => e.queue_microprofile_capture_request({
+            frames: Math.max(0, c | 0)
+        });
+        e.dump_microprofile = c => m(c) ? 1 : 2;
+        let w = () => new Promise((c, f) => {
+            e.queue_microprofile_capture_request({
+                enableIfNeeded: !0,
+                resolve: c,
+                reject: f
+            }) || f(new Error("[MicroProfiler] unable to queue timed capture request"))
+        });
+        t.mp_dump = async (c = 5, f = 600) => {
+            let h = c > 0,
+                y = n,
+                b = h && await w();
+            try {
+                h && (console.log(`[MicroProfiler] capturing for ${c}s, then dumping...`), await new Promise(v => setTimeout(v, c * 1e3))), m(f) ? console.log("[MicroProfiler] LibMP snapshot queued for download on the next frame flip") : console.error("[MicroProfiler] unable to queue LibMP snapshot")
+            } finally {
+                b && y === n && e.queue_microprofile_capture_request({
+                    start: !1
+                })
+            }
+        }
+    }
+    var hn = ["rbxPerfDeviceId.v1", "rbxDeviceProbe.v1", "rbxPerfSamples.v1"];
+
+    function bn() {
         try {
-            for (let e of fn) localStorage.removeItem(e)
+            for (let e of hn) localStorage.removeItem(e)
         } catch {}
     }
 
-    function hn(e) {
+    function wn(e) {
         console.error("[WasmPlayer] non-clean exit, keeping tab open:", e);
         let t = document.createElement("div");
         t.style.cssText = ["position:fixed", "inset:0", "z-index:1000", "background:rgba(0,0,0,0.85)", "color:#fff", "font-family:monospace", "font-size:14px", "display:flex", "flex-direction:column", "align-items:center", "justify-content:center", "padding:24px", "gap:12px", "text-align:center"].join(";");
         let n = document.createElement("div");
         n.textContent = e.reason === "crash" ? "Engine crashed" : `Exit: ${e.reason}`, n.style.cssText = "font-size:20px;font-weight:bold;color:#ff7070";
-        let o = document.createElement("pre"),
-            r = [e.errorType ? `type: ${e.errorType}` : null, e.errorMessage ? `message: ${e.errorMessage}` : null, e.statusCode !== void 0 ? `statusCode: ${e.statusCode}` : null].filter(Boolean);
-        o.textContent = r.join(`
-`) || "(no details)", o.style.cssText = "max-width:80vw;max-height:50vh;overflow:auto;white-space:pre-wrap;text-align:left;background:#111;padding:12px;border-radius:6px";
+        let r = document.createElement("pre"),
+            o = [e.errorType ? `type: ${e.errorType}` : null, e.errorMessage ? `message: ${e.errorMessage}` : null, e.statusCode !== void 0 ? `statusCode: ${e.statusCode}` : null].filter(Boolean);
+        r.textContent = o.join(`
+`) || "(no details)", r.style.cssText = "max-width:80vw;max-height:50vh;overflow:auto;white-space:pre-wrap;text-align:left;background:#111;padding:12px;border-radius:6px";
         let i = document.createElement("div");
         i.textContent = "Open devtools console for full logs. The tab is intentionally left open.", i.style.cssText = "opacity:0.75";
         let l = document.createElement("div");
         l.style.cssText = "display:flex;gap:8px";
-        let c = document.createElement("button");
-        c.textContent = "Reload", c.onclick = () => window.location.reload();
+        let d = document.createElement("button");
+        d.textContent = "Reload", d.onclick = () => window.location.reload();
         let s = document.createElement("button");
         s.textContent = "Close tab", s.onclick = () => {
             window.close(), window.location.replace("about:blank")
         };
-        for (let u of [c, s]) u.style.cssText = "padding:6px 14px;font:inherit;cursor:pointer";
-        l.append(c, s), t.append(n, o, i, l), document.body.appendChild(t)
+        for (let m of [d, s]) m.style.cssText = "padding:6px 14px;font:inherit;cursor:pointer";
+        l.append(d, s), t.append(n, r, i, l), document.body.appendChild(t)
     }
-    async function bn(e) {
+    async function yn(e) {
         try {
             let t = await e.json();
             if (typeof t.id == "number" && Number.isSafeInteger(t.id) && t.id > 0) return t.id;
@@ -1314,142 +1411,142 @@ Error Code: ${n}` : c;
             console.warn("[Auth] Failed to read /v1/users/authenticated response:", t)
         }
     }
-    async function wn(e) {
+    async function xn(e) {
         let t = !1,
-            n = new Promise(o => {
-                window.__resolveGameExit = r => {
-                    t || (t = !0, o(r))
+            n = new Promise(r => {
+                window.__resolveGameExit = o => {
+                    t || (t = !0, r(o))
                 }
             });
-        return await yt(e.canvas, e.robloxBaseUrl, e.websiteBaseUrl, e.authCookie, e.accountLocales, e.flags, e.enableProxy, e.placeId, e.assetIndex, e.channel, e.launchJson, e.launchQuery, e.authenticatedUserId), n
+        return await vt(e.canvas, e.robloxBaseUrl, e.websiteBaseUrl, e.authCookie, e.accountLocales, e.flags, e.enableProxy, e.placeId, e.assetIndex, e.channel, e.launchJson, e.launchQuery, e.authenticatedUserId), n
     }(async () => {
-        let e = await tn();
+        let e = await nn();
         if (e.kind === "contended") {
-            Qt();
+            Zt();
             return
         }
         e.kind === "unavailable" ? console.warn("[WasmPlayer] Tab mutex unavailable; continuing without cross-tab coordination.") : console.log(`[WasmPlayer] Acquired tab mutex via ${e.mechanism}`);
         let t = performance.now(),
             n = 0;
         setInterval(() => {
-            let d = performance.now(),
-                p = (d - t).toFixed(1);
-            t = d, console.log(`[MAIN] heartbeat #${++n} t=${d.toFixed(1)}ms delta=${p}ms`)
-        }, 500), window.addEventListener("unhandledrejection", d => {
-            let p = d.reason;
-            if (console.error("[UNHANDLED-REJECTION]", p), p && p.stack && console.error("[UNHANDLED-REJECTION stack]", p.stack), p && typeof p == "object")
-                for (let O of Object.getOwnPropertyNames(p)) console.error("  ." + O + " =", p[O]);
-            window.Module?._web_client_record_browser_event?.(Pe.unhandledRejection)
-        }), window.addEventListener("error", d => {
-            console.error("[WINDOW-ERROR]", d.message, d.filename + ":" + d.lineno + ":" + d.colno), d.error && d.error.stack && console.error("[WINDOW-ERROR stack]", d.error.stack), window.Module?._web_client_record_browser_event?.(Pe.jsError)
-        }), pn();
-        let o = new URLSearchParams(window.location.search),
-            r = window.location.hostname,
-            i = r == "roblox.com" || r.endsWith(".roblox.com") || r.endsWith(".robloxlabs.com"),
-            l = W[ht].websiteHost,
-            c = S?.baseUrl ?? l,
-            s = o.has("placeId") ? Number(o.get("placeId")) : void 0,
-            u = s !== void 0 && Number.isSafeInteger(s) && s > 0 ? s : void 0,
-            f = D.channel,
-            b = Qe(ht, f).then(d => (S && Object.assign(d.applicationSettings, S.getFlagOverrides()), Ne() || (d.applicationSettings.FFlagHideCursorForNonMouseUsers = "False"), et(d), d)),
-            P;
-        if (i && !u && (o.has("userId") && (await b, pt() && (P = Me(window.location.search, u))), P?.userId === void 0)) {
+            let u = performance.now(),
+                x = (u - t).toFixed(1);
+            t = u, console.log(`[MAIN] heartbeat #${++n} t=${u.toFixed(1)}ms delta=${x}ms`)
+        }, 500), window.addEventListener("unhandledrejection", u => {
+            let x = u.reason;
+            if (console.error("[UNHANDLED-REJECTION]", x), x && x.stack && console.error("[UNHANDLED-REJECTION stack]", x.stack), x && typeof x == "object")
+                for (let O of Object.getOwnPropertyNames(x)) console.error("  ." + O + " =", x[O]);
+            window.Module?._web_client_record_browser_event?.(Ce.unhandledRejection)
+        }), window.addEventListener("error", u => {
+            console.error("[WINDOW-ERROR]", u.message, u.filename + ":" + u.lineno + ":" + u.colno), u.error && u.error.stack && console.error("[WINDOW-ERROR stack]", u.error.stack), window.Module?._web_client_record_browser_event?.(Ce.jsError)
+        }), bn();
+        let r = new URLSearchParams(window.location.search),
+            o = window.location.hostname,
+            i = o == "roblox.com" || o.endsWith(".roblox.com") || o.endsWith(".robloxlabs.com"),
+            l = F[bt].websiteHost,
+            d = k?.baseUrl ?? l,
+            s = r.has("placeId") ? Number(r.get("placeId")) : void 0,
+            m = s !== void 0 && Number.isSafeInteger(s) && s > 0 ? s : void 0,
+            w = D.channel,
+            c = Ze(bt, w).then(u => (k && Object.assign(u.applicationSettings, k.getFlagOverrides()), De() || (u.applicationSettings.FFlagHideCursorForNonMouseUsers = "False"), tt(u), u)),
+            f;
+        if (i && !m && (r.has("userId") && (await c, pt() && (f = Ue(window.location.search, m))), f?.userId === void 0)) {
             window.location.replace(`https://${l}`);
             return
         }
-        let L = i ? void 0 : S?.apiProxy;
-        h.prepare(u), h.setStatus(u ? "Preparing experience\u2026" : "Preparing Roblox\u2026"), u && h.loadExperience(u, {
-            robloxBaseUrl: c,
-            proxy: L
-        }), window.__onDefaultLoadingScreenRemoved = () => h.dismissAfterRenderedFrame();
-        var U = document.getElementById("canvas");
-        console.log(window.devicePixelRatio), He = xt(pe.fileLocations["WebClient.wasm"]), He.catch(d => {
-            console.error("[wasm] engine load failed", d), h.showFailure("Failed to load Roblox. Please reload the page.")
-        }), await (d => new Promise((p, O) => {
+        let h = i ? void 0 : k?.apiProxy;
+        _.prepare(m), _.setStatus(m ? "Preparing experience\u2026" : "Preparing Roblox\u2026"), m && _.loadExperience(m, {
+            robloxBaseUrl: d,
+            proxy: h
+        }), window.__onDefaultLoadingScreenRemoved = () => _.dismissAfterRenderedFrame();
+        var y = document.getElementById("canvas");
+        console.log(window.devicePixelRatio), Be = xt(he.fileLocations["WebClient.wasm"]), Be.catch(u => {
+            console.error("[wasm] engine load failed", u), _.showFailure("Failed to load Roblox. Please reload the page.")
+        }), await (u => new Promise((x, O) => {
             let R = document.createElement("script");
-            R.crossOrigin = "anonymous", R.src = d, R.onload = () => p(R), R.onerror = () => O(new Error(`Script load error for ${d}`)), document.head.appendChild(R)
+            R.crossOrigin = "anonymous", R.src = u, R.onload = () => x(R), R.onerror = () => O(new Error(`Script load error for ${u}`)), document.head.appendChild(R)
         }))(ie("WebClient.js"));
-        let C = "",
+        let v = "",
             z;
         if (i) try {
-            let d = await fetch(`https://${l.replace(/^www\./,"users.")}/v1/users/authenticated`, {
+            let u = await fetch(`https://${l.replace(/^www\./,"users.")}/v1/users/authenticated`, {
                 credentials: "include"
             });
-            if (!d.ok) {
+            if (!u.ok) {
                 console.log("[Auth] No active session, redirecting to login"), window.location.href = `https://${l}/login`;
                 return
             }
-            z = d
-        } catch (d) {
-            console.warn("[Auth] Auth check failed, proceeding anyway:", d)
-        } else if (S) {
-            if (S.authCookie == "" || S.isCookieFromPool()) {
-                let p = await S.allocateCookieFromPool();
-                if (!p && S.isCookieFromPool() && (console.log("[CookiePool] Lease expired, retrying allocation..."), S.setAuthCookie(""), p = await S.allocateCookieFromPool()), p) console.log(`[CookiePool] Lease active: ${p.username}`), S.setAuthCookie(p.cookie);
-                else if (S.authCookie == "") {
+            z = u
+        } catch (u) {
+            console.warn("[Auth] Auth check failed, proceeding anyway:", u)
+        } else if (k) {
+            if (k.authCookie == "" || k.isCookieFromPool()) {
+                let x = await k.allocateCookieFromPool();
+                if (!x && k.isCookieFromPool() && (console.log("[CookiePool] Lease expired, retrying allocation..."), k.setAuthCookie(""), x = await k.allocateCookieFromPool()), x) console.log(`[CookiePool] Lease active: ${x.username}`), k.setAuthCookie(x.cookie);
+                else if (k.authCookie == "") {
                     console.log("[CookiePool] No cookie available, redirecting to settings"), window.location.href = window.location.href.replace("WebClient.html", "WasmSettings.html");
                     return
                 }
             } else console.log("[CookiePool] Using user-supplied cookie (skipping pool)");
-            C = S.authCookie
-        } let se = L !== void 0,
+            v = k.authCookie
+        } let se = h !== void 0,
             H = window.location.origin;
         (window.location + "").replace("/WebClient/WebClient.html", "");
-        let he = rn(c, L),
-            [K, X, A] = await Promise.all([b, fetch(ie("WebClient.fsindex.txt")).then(async d => {
-                if (!d.ok) throw new Error(`WebClient.fsindex.txt: HTTP ${d.status}`);
-                return new Uint8Array(await d.arrayBuffer())
-            }), he]),
+        let be = sn(d, h),
+            [X, K, A] = await Promise.all([c, fetch(ie("WebClient.fsindex.txt")).then(async u => {
+                if (!u.ok) throw new Error(`WebClient.fsindex.txt: HTTP ${u.status}`);
+                return new Uint8Array(await u.arrayBuffer())
+            }), be]),
             a;
-        z && qt() && (a = await bn(z));
-        let Y, Q, be = u !== void 0;
-        if (pt() && (P ?? (P = Me(window.location.search, u)), Y = P.launchJson, Q = window.location.search, P.userId !== void 0 && (be = !0)), K.applicationSettings.FFlagWasmPrefetchAllAssets === "true") {
-            let d = ft(X),
-                p = window.__prefetchedAssets = new Map;
+        z && Jt() && (a = await yn(z));
+        let Y, Q, we = m !== void 0;
+        if (pt() && (f ?? (f = Ue(window.location.search, m)), Y = f.launchJson, Q = window.location.search, f.userId !== void 0 && (we = !0)), X.applicationSettings.FFlagWasmPrefetchAllAssets === "true") {
+            let u = gt(K),
+                x = window.__prefetchedAssets = new Map;
             await new Promise(R => {
-                let N = 0,
+                let B = 0,
                     xe = 0,
-                    ye = 0,
+                    ve = 0,
                     ae = () => {
-                        for (; N < 20 && xe < d.length;) {
-                            N++;
-                            let m = d[xe++],
-                                x = `${B}${m.path}`;
-                            fetch(x).then(_ => _.ok ? _.arrayBuffer() : null).then(_ => {
-                                _ && p.set(m.path, _)
+                        for (; B < 20 && xe < u.length;) {
+                            B++;
+                            let g = u[xe++],
+                                C = `${N}${g.path}`;
+                            fetch(C).then(L => L.ok ? L.arrayBuffer() : null).then(L => {
+                                L && x.set(g.path, L)
                             }).finally(() => {
-                                N--, ++ye === d.length ? R() : ae()
+                                B--, ++ve === u.length ? R() : ae()
                             })
                         }
                     };
                 ae()
-            }), console.log(`Prefetch completed: ${d.length} assets`)
+            }), console.log(`Prefetch completed: ${u.length} assets`)
         } else console.log("No prefetch: assets will be fetched on-demand");
-        if (be) {
-            let d = await wn({
-                canvas: U,
-                robloxBaseUrl: c,
+        if (we) {
+            let u = await xn({
+                canvas: y,
+                robloxBaseUrl: d,
                 websiteBaseUrl: H,
-                authCookie: C,
+                authCookie: v,
                 accountLocales: A,
-                flags: K,
+                flags: X,
                 enableProxy: se,
-                placeId: u,
+                placeId: m,
                 launchJson: Y,
                 launchQuery: Q,
-                assetIndex: X,
-                channel: f,
+                assetIndex: K,
+                channel: w,
                 authenticatedUserId: a
             });
             window.opener && window.opener.postMessage({
                 type: "gameExit",
-                ...d
-            }, "*"), d.reason === "leave" || d.reason === "native_exit" ? (dt(), h.dismiss(), setTimeout(() => {
+                ...u
+            }, "*"), u.reason === "leave" || u.reason === "native_exit" ? (ut(), _.dismiss(), setTimeout(() => {
                 window.close(), window.location.replace("about:blank")
-            }, 50)) : d.reason !== "join_failed" && hn(d)
-        } else await yt(U, c, H, C, A, K, se, u, X, f), h.dismiss()
+            }, 50)) : u.reason !== "join_failed" && wn(u)
+        } else await vt(y, d, H, v, A, X, se, m, K, w), _.dismiss()
     })().catch(e => {
-        e instanceof WebAssembly.RuntimeError && q(), console.error("[WasmPlayer] startup failed:", e), h.showFailure("Unable to start Roblox. Check the console and reload.")
+        e instanceof WebAssembly.RuntimeError && V(), console.error("[WasmPlayer] startup failed:", e), _.showFailure("Unable to start Roblox. Check the console and reload.")
     });
 })();
 
@@ -1458,7 +1555,7 @@ Error Code: ${n}` : c;
     try {
         var g = globalThis,
             s = new g.Error().stack;
-        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "b724c95c-294f-55ac-8724-d7781f4f9435")
+        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "64895d05-9042-58a5-8b28-f9023d9e8785")
     } catch (e) {}
 }();
-//# debugId=b724c95c-294f-55ac-8724-d7781f4f9435
+//# debugId=64895d05-9042-58a5-8b28-f9023d9e8785
