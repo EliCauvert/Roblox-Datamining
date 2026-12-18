@@ -3800,8 +3800,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,ไอเท็มที่หมดอายุ {number} รายการ
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,เลือกว่าต้องการเป็นเจ้าของไอเท็มกี่วัน เวลาจะเริ่มเดินหลังจากซื้อเสร็จ
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,ตัวเลือกแบบจำกัดเวลาเท่านั้น
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,คุณเลือกได้ว่าจะเก็บไอเท็มไว้นานแค่ไหน ไอคอนรูปนาฬิกาจะแสดงตัวเลือกตามเวลาที่ให้ความยืดหยุ่นมากขึ้นในราคาที่ถูกกว่า
 Feature.Durables.InfoModal.Title,ขอแนะนำตัวเลือกแบบจำกัดเวลา
@@ -3899,7 +3897,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,คุณต้�
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,คุณจะต้องตรวจสอบอายุในเร็วๆ นี้ เพื่อให้ใช้แชทได้
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,ความปลอดภัยของคุณเป็นเรื่องสำคัญ มาตรวจสอบอายุของคุณกัน
 Feature.FaceChat.Subtitle.FeatureDisabled,ไม่สามารถใช้แอนิเมชันบนใบหน้าได้ชั่วคราว โปรดลองอีกครั้งในภายหลัง
-Feature.FaceChat.Subtitle.UnableToAccessCamera,หากต้องการเคลื่อนไหวอวาตาร์ของคุณโดยใช้กล้อง โปรดไปที่การตั้งค่าระบบปฏิบัติการ (OS) เพื่ออนุญาตให้ Roblox ใช้กล้อง
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,อยู่ในรายการโปรด
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

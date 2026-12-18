@@ -8,6 +8,7 @@ local ChatImagePreviewListModule = require(script.Parent.ChatImagePreviewList)
 local ChatResourceAttachmentListModule = require(script.Parent.ChatResourceAttachmentList)
 local _ = require(BuildUI.ChatCore.chatTypes)
 local EscapeRichTextModule = require(script.Parent.escapeRichText)
+local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
 local UseReactiveValueModule = require(script.Parent.useReactiveValue)
 local Menu = FoundationModule.Menu
 local Text = FoundationModule.Text
@@ -84,10 +85,35 @@ local function CopyableBubble(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseReactiveValueModule (copy), ReactModule (copy), ChatImagePreviewListModule (copy), ChatResourceAttachmentListModule (copy), CopyableBubble (copy), View (copy)
+	-- upvalues: UseReactiveValueModule (copy), UseAttachmentPreviewModule (copy), ReactModule (copy), ChatImagePreviewListModule (copy), ChatResourceAttachmentListModule (copy), CopyableBubble (copy), View (copy)
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Frame.message.text)
 	local Images = Frame.message.images or {}
 	local ResourceAttachments = Frame.message.resourceAttachments or {}
+	local ChatUIUserMessage = UseAttachmentPreviewModule("ChatUI.UserMessage")
+	local UseResult = ReactModule.useCallback(function(p1)
+		-- upvalues: ResourceAttachments (copy), ChatUIUserMessage (copy)
+		local ResourceAttachment = ResourceAttachments[p1]
+		
+		if ResourceAttachment ~= nil then
+			local OpenPreview: () -> () = ChatUIUserMessage.getOpenPreview(ResourceAttachment)
+			
+			if OpenPreview ~= nil then
+				OpenPreview()
+			end
+		end
+	end, { ResourceAttachments, ChatUIUserMessage.getOpenPreview })
+	local UseResult1 = ReactModule.useCallback(function(p1)
+		-- upvalues: Images (copy), ChatUIUserMessage (copy)
+		local Image = Images[p1]
+		
+		if Image ~= nil then
+			local OpenImagePreview: () -> () = ChatUIUserMessage.getOpenImagePreview(Image)
+			
+			if OpenImagePreview ~= nil then
+				OpenImagePreview()
+			end
+		end
+	end, { Images, ChatUIUserMessage.getOpenImagePreview })
 	local t = {}
 	
 	if Frame.renderAttachments == nil then
@@ -97,7 +123,8 @@ return ReactModule.memo(function(Frame)
 				alignRight = true,
 				testId = "ChatUI.UserMessage.Images",
 				itemTestIdPrefix = "ChatUI.UserMessage.Image",
-				images = Images
+				images = Images,
+				onActivate = UseResult1
 			})
 		end
 		if #ResourceAttachments > 0 then
@@ -106,7 +133,8 @@ return ReactModule.memo(function(Frame)
 				alignRight = true,
 				testId = "ChatUI.UserMessage.ResourceAttachments",
 				itemTestIdPrefix = "ChatUI.UserMessage.Attachment",
-				attachments = ResourceAttachments
+				attachments = ResourceAttachments,
+				onActivateAttachment = UseResult
 			})
 		end
 	else
@@ -122,6 +150,8 @@ return ReactModule.memo(function(Frame)
 			bubbleTestId = Frame.bubbleTestId
 		})
 	end
+	t.PreviewSheet = ChatUIUserMessage.sheet
+	
 	return ReactModule.createElement(View, {
 		tag = "row gap-small size-full-0 auto-y",
 		testId = "ChatUI.UserMessage",

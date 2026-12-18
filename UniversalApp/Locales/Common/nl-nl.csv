@@ -3799,8 +3799,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,Voor {num} dagen
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} verlopen items
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,{number} verlopen item
 Feature.Durables.FTUX.Tooltip,Kies hoeveel dagen je het item wilt bezitten. De timer start na aankoop.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,Je kunt kiezen hoe lang je een item wilt houden. Het klokpictogram geeft tijdgebonden opties weer die meer flexibiliteit bieden tegen lagere prijzen
 Feature.Durables.InfoModal.Title,Maak kennis met getimede opties
@@ -3898,7 +3896,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,Je hebt een leeft
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,Binnenkort heb je een leeftijdscontrole nodig om te chatten
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,Jouw veiligheid is belangrijk; laten we je leeftijd controleren
 Feature.FaceChat.Subtitle.FeatureDisabled,Facial Animation is tijdelijk niet beschikbaar. Probeer het later opnieuw.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Ga naar de instellingen van je besturingssysteem en geef Roblox toestemming om je camera te gebruiken, zodat je avatar met je camera geanimeerd kan worden"
 Feature.Favorites.Label.Favorite,Markeren als favoriet
 Feature.Favorites.Label.Favorited,Als favoriet opgeslagen
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

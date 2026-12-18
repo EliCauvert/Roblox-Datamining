@@ -102,8 +102,9 @@ return function(Frame: Frame)
 	local TurnState = Turn.turnState
 	local IsIsDone = Turn.isDone == true
 	local IsIsLatestPublishTurn: boolean = Frame.renderCustomSegment ~= nil and Turn.isLatestPublishTurn == true
+	local HasRenderDevProductCard = Frame.renderDevProductCard ~= nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: TurnState (copy), ChatCoreModule (upval), Turn (copy), IsIsLatestPublishTurn (copy)
+		-- upvalues: TurnState (copy), ChatCoreModule (upval), Turn (copy), IsIsLatestPublishTurn (copy), HasRenderDevProductCard (copy)
 		return if TurnState == nil then {} else ChatCoreModule.turnProjection.projectActiveTurnSegments(TurnState, {
 			turnKey = Turn.turnKey,
 			universeId = Turn.universeId,
@@ -111,11 +112,13 @@ return function(Frame: Frame)
 			startSequenceId = Turn.startSequenceId,
 			endSequenceId = Turn.endSequenceId,
 			optimisticLocalTools = Turn.optimisticLocalTools,
-			showPlaytestCta = IsIsLatestPublishTurn
+			showPlaytestCta = IsIsLatestPublishTurn,
+			includeDevProductTools = HasRenderDevProductCard
 		})
 	end, {
 		TurnState, Turn.turnKey, Turn.universeId, Turn.startSequenceId,
-		Turn.endSequenceId, Turn.optimisticLocalTools, IsIsLatestPublishTurn
+		Turn.endSequenceId, Turn.optimisticLocalTools, IsIsLatestPublishTurn,
+		HasRenderDevProductCard
 	})
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Turn.turnFeedbackIds or t)
 	local UseMemoResult1 = ReactModule.useMemo(function()
@@ -210,6 +213,7 @@ return function(Frame: Frame)
 				clockBinding = Frame.clockBinding,
 				localToolActions = LocalToolActions,
 				renderMarkdown = Frame.renderMarkdown,
+				renderDevProductCard = Frame.renderDevProductCard,
 				telemetryContext = UseMemoResult1,
 				hideActiveAskUserCard = Frame.hideActiveAskUserCard,
 				isReadOnly = Frame.isReadOnly
@@ -229,6 +233,7 @@ return function(Frame: Frame)
 				segment = Segment,
 				localToolActions = LocalToolActions,
 				renderMarkdown = Frame.renderMarkdown,
+				renderDevProductCard = Frame.renderDevProductCard,
 				hideActiveAskUserCard = Frame.hideActiveAskUserCard,
 				isReadOnly = Frame.isReadOnly
 			})

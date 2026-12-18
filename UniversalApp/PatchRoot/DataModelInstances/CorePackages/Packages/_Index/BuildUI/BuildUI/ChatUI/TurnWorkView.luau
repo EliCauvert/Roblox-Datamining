@@ -97,40 +97,49 @@ local function formatTitleForDuration(FormatByKeyResult, Largest: number)
 	})
 end
 
+local function getLocalToolBody(p1)
+	-- upvalues: ChatCoreModule (copy)
+	return if p1.plan == nil then nil else ChatCoreModule.localToolSteps.getPlanBody(p1.plan)
+end
+
 local function TurnStepCounter(p1)
-	-- upvalues: ReactModule (copy), ChatCoreModule (copy), UseReactiveValueModule (copy), t (copy), formatToolLabel (copy)
+	-- upvalues: ReactModule (copy), ChatCoreModule (copy), UseReactiveValueModule (copy), t (copy), formatToolLabel (copy), getLocalToolBody (copy)
 	local UseContextResult = ReactModule.useContext(ChatCoreModule.TurnWorkTelemetryContext)
 	local Segment = p1.segment
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Segment.activityItems or t)
 	local IsUseReactiveValueModuleResult = UseReactiveValueModule(Segment.isLoading or false) == true
 	local IsUseReactiveValueModuleResult1: boolean = not p1.isTurnDone and IsUseReactiveValueModuleResult
-	local UseMemoResult = ReactModule.useMemo(function(): number
-		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy)
-		return #ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult, formatToolLabel, IsUseReactiveValueModuleResult1)
+	local IsCompleted = Segment.summaryKind == "completed"
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy), IsCompleted (copy), Segment (copy), getLocalToolBody (upval)
+		return ChatCoreModule.summarizeSteps.summarizeSteps((ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult, formatToolLabel, IsUseReactiveValueModuleResult1, IsCompleted, Segment.localToolSteps, getLocalToolBody)))
 	end, {
 		UseReactiveValueModuleResult,
-		IsUseReactiveValueModuleResult1
+		IsUseReactiveValueModuleResult1,
+		IsCompleted,
+		Segment.localToolSteps
 	})
+	local Count = UseMemoResult.count
 	local OnRowCountFunction = p1.onRowCount
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: OnRowCountFunction (copy), Segment (copy), UseMemoResult (copy)
-		OnRowCountFunction(Segment.key, UseMemoResult)
+		-- upvalues: OnRowCountFunction (copy), Segment (copy), Count (copy)
+		OnRowCountFunction(Segment.key, Count)
 		
 		return function()
 			-- upvalues: OnRowCountFunction (upval), Segment (upval)
 			OnRowCountFunction(Segment.key, 0)
 		end
-	end, { OnRowCountFunction, Segment.key, UseMemoResult })
+	end, { OnRowCountFunction, Segment.key, Count })
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseContextResult (copy), Segment (copy), UseMemoResult (copy)
 		if UseContextResult == nil then
 			return nil
 		else
-			UseContextResult.setSegmentStepCount(Segment.key, UseMemoResult)
+			UseContextResult.setSegmentSteps(Segment.key, UseMemoResult)
 			
 			return function()
 				-- upvalues: UseContextResult (upval), Segment (upval)
-				UseContextResult.setSegmentStepCount(Segment.key, nil)
+				UseContextResult.setSegmentSteps(Segment.key, nil)
 			end
 		end
 	end, { UseContextResult, Segment.key, UseMemoResult })
@@ -139,17 +148,20 @@ local function TurnStepCounter(p1)
 end
 
 local function TurnStepList(Frame)
-	-- upvalues: UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), StepActivityRowModule (copy), View (copy)
+	-- upvalues: UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), getLocalToolBody (copy), StepActivityRowModule (copy), View (copy)
 	local Segment = Frame.segment
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Segment.activityItems or t)
 	local IsUseReactiveValueModuleResult = UseReactiveValueModule(Segment.isLoading or false) == true
 	local IsUseReactiveValueModuleResult1: boolean = not Frame.isTurnDone and IsUseReactiveValueModuleResult
+	local IsCompleted = Segment.summaryKind == "completed"
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy)
-		return ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult, formatToolLabel, IsUseReactiveValueModuleResult1)
+		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy), IsCompleted (copy), Segment (copy), getLocalToolBody (upval)
+		return ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult, formatToolLabel, IsUseReactiveValueModuleResult1, IsCompleted, Segment.localToolSteps, getLocalToolBody)
 	end, {
 		UseReactiveValueModuleResult,
-		IsUseReactiveValueModuleResult1
+		IsUseReactiveValueModuleResult1,
+		IsCompleted,
+		Segment.localToolSteps
 	})
 	
 	if #UseMemoResult == 0 then
@@ -165,6 +177,8 @@ local function TurnStepList(Frame)
 			index = Frame.startIndex + LayoutOrder,
 			title = value.title,
 			body = if IsIsRunning then nil else value.body,
+			markdown = if IsIsRunning then nil else value.markdown,
+			answers = if IsIsRunning then nil else value.answers,
 			isRunning = IsIsRunning,
 			isFailed = value.isFailed,
 			isLast = Frame.isLastList and LayoutOrder == #UseMemoResult,
@@ -229,7 +243,7 @@ local function WorkAgentMessage(Frame: Frame)
 end
 
 local function TurnWorkHeader(Frame)
-	-- upvalues: UseTokensFunction (copy), UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), config2 (copy), Translator (copy), ChatStringKeys (copy), formatTitleForDuration (copy), View (copy), config (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), getLocalToolBody (copy), config2 (copy), Translator (copy), ChatStringKeys (copy), formatTitleForDuration (copy), View (copy), config (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Segment = Frame.segment
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Segment.label or "")
@@ -237,11 +251,13 @@ local function TurnWorkHeader(Frame)
 	local IsUseReactiveValueModuleResult = UseReactiveValueModule(Segment.isLoading or false) == true
 	local IsUseReactiveValueModuleResult1: boolean = not Frame.isDone and IsUseReactiveValueModuleResult
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult1 (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy)
-		return ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult1, formatToolLabel, IsUseReactiveValueModuleResult1)
+		-- upvalues: ChatCoreModule (upval), UseReactiveValueModuleResult1 (copy), formatToolLabel (upval), IsUseReactiveValueModuleResult1 (copy), Segment (copy), getLocalToolBody (upval)
+		return ChatCoreModule.stepSentences.buildStepRows(UseReactiveValueModuleResult1, formatToolLabel, IsUseReactiveValueModuleResult1, Segment.summaryKind == "completed", Segment.localToolSteps, getLocalToolBody)
 	end, {
 		UseReactiveValueModuleResult1,
-		IsUseReactiveValueModuleResult1
+		IsUseReactiveValueModuleResult1,
+		Segment.summaryKind,
+		Segment.localToolSteps
 	})
 	local IsIsWaitingForLocalTool = Segment.isWaitingForLocalTool == true
 	local IsIsWaitingForLocalTool1: boolean = IsIsWaitingForLocalTool or config2[UseReactiveValueModuleResult] == true
@@ -418,12 +434,23 @@ return function(Frame)
 	local UseStateResult1_1 = if UseStateResult == nil then not Frame.isDone and (UseStateResult1 or IsTotalAbove) else UseStateResult
 	local IsDone = HasSegment and (not UseStateResult1_1 and (Frame.isDone or UseStateResult ~= nil))
 	local NoIsDone = not IsDone
+	local NoIsDone1: boolean = HasSegment and (IsTotalAbove1 and NoIsDone)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseContextResult (copy), HasSegment (copy), IsTotalAbove1 (copy), NoIsDone (copy)
+		-- upvalues: UseContextResult (copy), NoIsDone1 (copy)
 		if UseContextResult ~= nil then
-			UseContextResult.setHeaderExpanded(HasSegment and (IsTotalAbove1 and NoIsDone))
+			UseContextResult.setHeaderExpanded(NoIsDone1)
 		end
-	end, { UseContextResult, HasSegment, IsTotalAbove1, NoIsDone })
+	end, { UseContextResult, NoIsDone1 })
+	ReactModule.useEffect(function()
+		-- upvalues: UseContextResult (copy), NoIsDone1 (copy)
+		if UseContextResult == nil or not NoIsDone1 then
+			return nil
+		else
+			UseContextResult.openHeaderSpan()
+			
+			return UseContextResult.closeHeaderSpan
+		end
+	end, { UseContextResult, NoIsDone1 })
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: HasSegment (copy), IsTotalAbove1 (copy), UseContextResult1 (copy), UseRefResult (copy), NoIsDone (copy), UseStateResult2 (copy), UseContextResult (copy)
 		if not HasSegment or not IsTotalAbove1 then return end
@@ -466,11 +493,8 @@ return function(Frame)
 					onToggleRow = UseResult
 				})
 				LayoutOrder += 1
-				continue
 			end
-			continue
-		end
-		if Segment11.kind == "agent_message" then
+		elseif Segment11.kind == "agent_message" then
 			if not IsDone then
 				Elements1[Segment11.key] = ReactModule.createElement(WorkAgentMessage, {
 					LayoutOrder = LayoutOrder,
@@ -488,6 +512,7 @@ return function(Frame)
 				segment = Segment11,
 				localToolActions = LocalToolActions,
 				renderMarkdown = Frame.renderMarkdown,
+				renderDevProductCard = Frame.renderDevProductCard,
 				hideActiveAskUserCard = Frame.hideActiveAskUserCard,
 				isReadOnly = Frame.isReadOnly
 			}))

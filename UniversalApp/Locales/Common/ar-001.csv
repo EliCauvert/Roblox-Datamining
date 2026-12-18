@@ -3753,8 +3753,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,لمدة {num} من الأيام
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} من العناصر منتهية الصلاحية
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,اختَر عدد الأيام التي تريد امتلاك العنصر فيها. يبدأ المؤقت بعد الشراء.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,خيارات محددة بالوقت فقط
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,يمكنك اختيار المدة التي تحتفظ فيها بالعنصر. تعرض أيقونة الساعة الخيارات المستندة إلى الوقت، والتي توفر مرونة أكبر بأسعار أقل.
 Feature.Durables.InfoModal.Title,نقدِّم لك خيارات محددة بالوقت
@@ -3852,7 +3850,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,تحتاج إلى
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,ستحتاج قريبًا إلى التحقق من عمرك لتتمكن من الدردشة
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,سلامتك تهمنا؛ دعنا نتحقّق من عمرك
 Feature.FaceChat.Subtitle.FeatureDisabled,حركة الوجه غير متوفرة مؤقتًا. الرجاء المحاولة لاحقاً.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,لكي تتمكن من تحريك أفاتارك باستخدام الكاميرا، انتقل إلى إعدادات OS للسماح لـ Roblox بتشغيل الكاميرا لك
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,
 Feature.FlyoutSidePanel.Action.ContinuePlaying,متابعة التشغيل

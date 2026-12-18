@@ -16,7 +16,7 @@ local config = {
 }
 
 local function ChatPanelView(Frame)
-	-- upvalues: ReactModule (copy), ChatComposerViewModule (copy), ChatCardEmphasisModule (copy), View (copy), ChatMessageListModule (copy), config (copy), StopAssistantResponseDialogModule (copy)
+	-- upvalues: ReactModule (copy), ChatCoreModule (copy), ChatComposerViewModule (copy), ChatCardEmphasisModule (copy), View (copy), ChatMessageListModule (copy), config (copy), StopAssistantResponseDialogModule (copy)
 	local Session = Frame.session
 	local Renderers = Frame.renderers or {}
 	local IsConfirmOnStop = Frame.confirmOnStop ~= false
@@ -54,14 +54,43 @@ local function ChatPanelView(Frame)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(false)
 	end, {})
+	local FocusResourceAttachmentByUriFunction = Session.focusResourceAttachmentByUri
 	local config1 = {
 		LayoutOrder = 4,
 		composerText = Session.composerText,
 		composerErrorText = Session.composerErrorText,
 		onComposerChanged = Session.setComposerText,
+		onTextPasted = Session.addComposerPastedText,
 		resourceAttachments = Session.composerResourceAttachments,
 		onRemoveResourceAttachment = Session.removeComposerResourceAttachmentAtIndex,
-		onActivateResourceAttachment = Frame.onActivateResourceAttachment,
+		onActivateResourceAttachment = ReactModule.useMemo(function()
+			-- upvalues: Frame (copy), FocusResourceAttachmentByUriFunction (copy), Session (copy), ChatCoreModule (upval)
+			return if Frame.onActivateResourceAttachment == nil then if FocusResourceAttachmentByUriFunction == nil then nil else function(p1)
+				-- upvalues: Session (upval), FocusResourceAttachmentByUriFunction (upval), ChatCoreModule (upval)
+				local ComposerResourceAttachment = Session.composerResourceAttachments[p1]
+				
+				if ComposerResourceAttachment ~= nil then
+					FocusResourceAttachmentByUriFunction(ChatCoreModule.chatTypes.getResourceAttachmentUri(ComposerResourceAttachment))
+				end
+			end else Frame.onActivateResourceAttachment
+		end, {
+			Frame.onActivateResourceAttachment,
+			FocusResourceAttachmentByUriFunction,
+			Session.composerResourceAttachments
+		}),
+		ambientResourceAttachments = Session.ambientResourceAttachments,
+		onDismissAmbientResourceAttachment = Session.dismissAmbientResourceAttachmentByUri,
+		onActivateAmbientResourceAttachment = FocusResourceAttachmentByUriFunction,
+		images = Session.composerImages,
+		onRemoveImage = Session.removeComposerImageAtIndex,
+		onRetryImage = Session.retryComposerImage,
+		hasSendableAttachments = Session.hasSendableAttachments,
+		attachmentMenuItems = Session.attachmentMenuItems,
+		modelPicker = if Frame.showModelPicker == false then nil else Session.modelPicker,
+		layout = Frame.composerLayout,
+		isSingleLine = Frame.isSingleLineComposer,
+		minLines = Frame.composerMinLines,
+		maxLines = Frame.composerMaxLines,
 		placeholder = Frame.placeholder,
 		textBoxRef = Session.textBoxRef,
 		isAssistantResponding = Session.isAssistantResponding,
@@ -111,6 +140,7 @@ local function ChatPanelView(Frame)
 			renderEmptyState = Renderers.renderEmptyState,
 			renderTurnFooter = Renderers.renderTurnFooter,
 			renderCustomSegment = Renderers.renderCustomSegment,
+			renderDevProductCard = Renderers.renderDevProductCard,
 			renderMessageListItemAddon = Renderers.renderMessageListItemAddon,
 			renderMessageListFooter = Renderers.renderMessageListFooter,
 			onTurnFeedback = Frame.onTurnFeedback
@@ -165,6 +195,11 @@ return {
 			isEmptyStateBottomAligned = Frame.isEmptyStateBottomAligned,
 			showScrollToBottom = Frame.showScrollToBottom,
 			allowsTypingWhileResponding = Frame.allowsTypingWhileResponding,
+			showModelPicker = Frame.showModelPicker,
+			composerLayout = Frame.composerLayout,
+			isSingleLineComposer = Frame.isSingleLineComposer,
+			composerMinLines = Frame.composerMinLines,
+			composerMaxLines = Frame.composerMaxLines,
 			onActivateResourceAttachment = Frame.onActivateResourceAttachment,
 			onTurnFeedback = Frame.onTurnFeedback,
 			LayoutOrder = Frame.LayoutOrder

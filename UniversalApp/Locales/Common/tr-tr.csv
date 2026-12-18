@@ -3773,8 +3773,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} süresi dolmuş öğe
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,"Öğeye kaç gün sahip olmak istediğini seç. Zamanlayıcı, satın alma işleminden sonra başlar."
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Yalnızca zamanlanmış seçenekler
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,"Bir öğeyi ne kadar süre elinde tutacağını seçebilirsin. Saat simgesi, daha düşük fiyatlara daha fazla esneklik sunan, zamana dayalı seçenekleri gösterir."
 Feature.Durables.InfoModal.Title,Zamanlanmış seçeneklerle tanış
@@ -3872,7 +3870,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,"Sohbeti kullanma
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,Yakında sohbet etmek için yaş kontrolünden geçmen gerekecek
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,Güvenliğin önemlidir; şimdi yaşını kontrol edelim.
 Feature.FaceChat.Subtitle.FeatureDisabled,Yüz animasyonu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar dene.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,Kamera kullanarak avatarını canlandırmak için İşletim Sistemi Ayarlarına giderek Roblox'un kamerayı kullanmasına izin ver
 Feature.Favorites.Label.Favorite,Favorile
 Feature.Favorites.Label.Favorited,Favorilendi
 Feature.FlyoutSidePanel.Action.ContinuePlaying,Oynamaya Devam Et

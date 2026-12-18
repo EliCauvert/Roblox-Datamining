@@ -3812,8 +3812,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} 個過期道具
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,選擇想擁有該物品的天數。計時器會在購買後開始。
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,僅限計時選項
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,你可以選擇保留道具的時間。時鐘圖示會顯示不同時間選項，以更低的價格提供更多彈性。
 Feature.Durables.InfoModal.Title,隆重推出計時選項
@@ -3911,7 +3909,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,必須進行年�
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,需要進行年齡檢查才能聊天，請稍後依提示操作
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,你的安全至關重要，請確認你的年齡
 Feature.FaceChat.Subtitle.FeatureDisabled,臉部動畫暫時無法使用，請稍後再試。
-Feature.FaceChat.Subtitle.UnableToAccessCamera,如要使用相機製作動態虛擬人偶，請前往作業系統設定來允許 Roblox 使用相機
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,從最愛移除
 Feature.FlyoutSidePanel.Action.ContinuePlaying,繼續遊玩

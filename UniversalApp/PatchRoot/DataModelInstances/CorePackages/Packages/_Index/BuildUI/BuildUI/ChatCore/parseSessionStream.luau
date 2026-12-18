@@ -157,7 +157,7 @@ local _ = function(Tbl)
 	return Copy
 end
 
-local function parseChatItems(List, p3)
+local function parseChatItems(List, p3, IsStartsMidTurn)
 	-- upvalues: contentBlocksToText (copy), contentBlocksToImages (copy), contentBlocksToResourceAttachments (copy), contentBlockToResourceAttachment (copy), TurnStateReducer (copy), getEmittedAtSeconds (copy)
 	local List1 = {}
 	local List2 = {}
@@ -166,6 +166,7 @@ local function parseChatItems(List, p3)
 	local EndSequenceId = nil
 	local SequenceIds = {}
 	local Flag = false
+	local Flag1: boolean = IsStartsMidTurn
 	
 	local function flushActiveTurn(Enabled)
 		-- upvalues: TurnState (ref), Flag (ref), List1 (copy), StartSequenceId (ref), EndSequenceId (ref), SequenceIds (ref), List2 (copy)
@@ -237,17 +238,48 @@ local function parseChatItems(List, p3)
 		end
 	end
 	
-	for _, value in List do
-		local SessionUpdate = value.sessionUpdate
-		local SequenceId: number = value.sequenceId
+	local function _()
+		-- upvalues: List1 (copy)
+		local Entry = nil
+		for i = #List1, 1, -1 do
+			Entry = List1[i]
+			
+			if Entry.kind == "assistant_turn" then
+				Entry.isPast = true
+				break
+			end
+		end
+	end
+	local Entry = nil
+	local Entry1 = nil
+	
+	for _, value1 in List do
+		local SessionUpdate = value1.sessionUpdate
+		local SequenceId: number = value1.sequenceId
 		local SequenceId1 = if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil
 		
 		if SessionUpdate ~= "user_message" and SessionUpdate ~= "user_message_chunk" then
 			if SessionUpdate == "agent_message" or (SessionUpdate == "agent_message_chunk" or (SessionUpdate == "tool_call_update" or (SessionUpdate == "tool_call_content_chunk" or (SessionUpdate == "state_change" or SessionUpdate == "agent_thought_chunk")))) then
 				if TurnState == nil then
 					TurnState = TurnStateReducer.createEmptyTurnState(p3)
+					
+					if IsStartsMidTurn then
+						for i1 = #List1, 1, -1 do
+							Entry = List1[i1]
+							
+							if Entry.kind ~= "assistant_turn" then
+								continue
+							end
+							Entry.isPast = true
+							break
+						end
+					end
+					if Flag1 then
+						Flag = true
+						Flag1 = false
+					end
 				end
-				if SessionUpdate == "state_change" and value.state == "running" then
+				if SessionUpdate == "state_change" and value1.state == "running" then
 					Flag = true
 				end
 				if SequenceId1 ~= nil then
@@ -260,7 +292,7 @@ local function parseChatItems(List, p3)
 						EndSequenceId = SequenceId1
 					end
 				end
-				TurnState = TurnStateReducer.applySessionUpdate(TurnState, value, { sequenceNumber = SequenceId1 })
+				TurnState = TurnStateReducer.applySessionUpdate(TurnState, value1, { sequenceNumber = SequenceId1 })
 				
 				if TurnState.isDone then
 					flushActiveTurn(nil)
@@ -278,17 +310,17 @@ local function parseChatItems(List, p3)
 		end
 		local ContentBlocksToTextResult = nil
 		if SessionUpdate == "user_message" then
-			ContentBlocksToTextResult = contentBlocksToText(value.content)
+			ContentBlocksToTextResult = contentBlocksToText(value1.content)
 		else
-			local Content = value.content
+			local Content = value1.content
 			ContentBlocksToTextResult = if Content == nil or Content.type ~= "text" or typeof(Content.text) ~= "string" then "" else Content.text
 		end
 		local ContentBlocksToImagesResult = nil
 		if SessionUpdate == "user_message" then
-			ContentBlocksToImagesResult = contentBlocksToImages(value.content)
+			ContentBlocksToImagesResult = contentBlocksToImages(value1.content)
 		else
 			ContentBlocksToImagesResult = {}
-			local Content = value.content
+			local Content = value1.content
 			local Config = if Content == nil or Content.type ~= "image" or typeof(Content.uri) ~= "string" or Content.uri == "" then nil else { uri = Content.uri }
 			
 			if Config ~= nil then
@@ -297,52 +329,65 @@ local function parseChatItems(List, p3)
 		end
 		local ContentBlocksToResourceAttachmentsResult = nil
 		if SessionUpdate == "user_message" then
-			ContentBlocksToResourceAttachmentsResult = contentBlocksToResourceAttachments(value.content)
+			ContentBlocksToResourceAttachmentsResult = contentBlocksToResourceAttachments(value1.content)
 		else
 			ContentBlocksToResourceAttachmentsResult = {}
-			local ContentBlockToResourceAttachmentResult = contentBlockToResourceAttachment(value.content)
+			local ContentBlockToResourceAttachmentResult = contentBlockToResourceAttachment(value1.content)
 			
 			if ContentBlockToResourceAttachmentResult ~= nil then
 				table.insert(ContentBlocksToResourceAttachmentsResult, ContentBlockToResourceAttachmentResult)
 			end
 		end
-		local MessageId = value.messageId
+		local MessageId = value1.messageId
 		appendUserMessage(if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil, SequenceId1, ContentBlocksToTextResult, ContentBlocksToImagesResult, ContentBlocksToResourceAttachmentsResult)
+		Flag1 = false
+		
+		if IsStartsMidTurn then
+			for i = #List1, 1, -1 do
+				Entry1 = List1[i]
+				
+				if Entry1.kind ~= "assistant_turn" then
+					continue
+				end
+				Entry1.isPast = true
+				break
+			end
+		end
 	end
 	local v1 = nil
 	
 	if TurnState ~= nil and Flag and not TurnState.isDone then
 		local TurnState2 = TurnState
-		local Flag1 = nil
+		local Flag2 = nil
 		
 		if TurnState2.assistantText == "" and TurnState2.toolCallCount <= 0 then
-			Flag1 = false
+			Flag2 = false
 			
 			for _, activityItem in TurnState2.activityItems do
 				if activityItem.kind ~= "thought" then
-					Flag1 = true
+					Flag2 = true
 					break
 				end
 			end
 		else
-			Flag1 = true
+			Flag2 = true
 		end
-		if not Flag1 then
-			Flag1 = #TurnState2.pendingAgentMessageContent > 0 or ((if TurnState2.latestThought == nil then TurnState2.status == "cancelled" else not TurnState2.isDone or TurnState2.status == "cancelled") or (TurnState2.stopReason == "cancelled" or TurnState2.stopReason == "error"))
+		if not Flag2 then
+			Flag2 = #TurnState2.pendingAgentMessageContent > 0 or ((if TurnState2.latestThought == nil then TurnState2.status == "cancelled" else not TurnState2.isDone or TurnState2.status == "cancelled") or (TurnState2.stopReason == "cancelled" or TurnState2.stopReason == "error"))
 		end
-		if not Flag1 then
+		if not Flag2 then
 			local Copy = table.clone(SequenceIds)
 			local LastEmittedAtSeconds = nil
 			
-			for _, value1 in List do
-				local SequenceId: number = value1.sequenceId
+			for _, value in List do
+				local SequenceId: number = value.sequenceId
 				local Value = if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil
 				
 				if Value ~= nil and (StartSequenceId or 0) <= Value then
 					if not table.find(Copy, Value) then
 						table.insert(Copy, Value)
 					end
-					local EmittedAtSeconds = getEmittedAtSeconds(value1)
+					local EmittedAtSeconds = getEmittedAtSeconds(value)
 					
 					if EmittedAtSeconds ~= nil and (LastEmittedAtSeconds == nil or LastEmittedAtSeconds < EmittedAtSeconds) then
 						LastEmittedAtSeconds = EmittedAtSeconds
@@ -363,39 +408,49 @@ local function parseChatItems(List, p3)
 	return List1, v1, List2
 end
 
-local function buildUserMessageItem(UserMessageItem, SessionId)
+local function mergeSentImages(Tbl, p4)
+	if p4 == nil or #Tbl == 0 then
+		return Tbl
+	end
+	local v2 = nil
+	
+	for i, value in Tbl do
+		local v3 = if value.uri == nil then nil else p4[value.uri]
+		
+		if v3 ~= nil and (v3.previewContent ~= nil or v3.aspectRatio ~= nil or v3.capture ~= nil) then
+			if v2 == nil then
+				v2 = table.clone(Tbl)
+			end
+			v2[i] = v3
+		end
+	end
+	return v2 or Tbl
+end
+
+local function buildUserMessageItem(UserMessageItem, SessionId, SentImagesByUri)
+	-- upvalues: mergeSentImages (copy)
 	return {
 		kind = "user_message",
 		id = if SessionId == nil or UserMessageItem.sequenceId == nil then UserMessageItem.messageId else `{SessionId}:{UserMessageItem.sequenceId}:user`,
 		text = UserMessageItem.text,
-		images = UserMessageItem.images,
+		images = mergeSentImages(UserMessageItem.images, SentImagesByUri),
 		resourceAttachments = if #UserMessageItem.resourceAttachments > 0 then UserMessageItem.resourceAttachments else nil
 	}
 end
 
-local function withSentImages(Images, SentImagesByUri)
-	local Buffer = table.create(#Images)
-	
-	for _, image in Images do
-		local SentImagesByUriEntry = if image.uri == nil then nil else SentImagesByUri[image.uri]
-		table.insert(Buffer, if SentImagesByUriEntry == nil then image else SentImagesByUriEntry)
-	end
-	return Buffer
+local _ = function(p5, p6)
+	return if p6 == nil or p5.eventMetaBySequenceId == nil then nil else p5.eventMetaBySequenceId[p6]
 end
 
-local _ = function(p4, p5)
-	return if p5 == nil or p4.eventMetaBySequenceId == nil then nil else p4.eventMetaBySequenceId[p5]
-end
-
-local function resolveTurnId(TurnState, p4)
-	local EndSequenceId = p4.endSequenceId
+local function resolveTurnId(TurnState, p5)
+	local EndSequenceId = p5.endSequenceId
 	local EventMetaBySequenceIdEntry = if EndSequenceId == nil or TurnState.eventMetaBySequenceId == nil then nil else TurnState.eventMetaBySequenceId[EndSequenceId]
 	
 	if EventMetaBySequenceIdEntry ~= nil and EventMetaBySequenceIdEntry.turnId ~= nil then
 		return EventMetaBySequenceIdEntry.turnId
 	end
 	local EventMetaBySequenceIdEntry1 = nil
-	for _, sequenceId in p4.sequenceIds do
+	for _, sequenceId in p5.sequenceIds do
 		EventMetaBySequenceIdEntry1 = if sequenceId == nil or TurnState.eventMetaBySequenceId == nil then nil else TurnState.eventMetaBySequenceId[sequenceId]
 		
 		if EventMetaBySequenceIdEntry1 ~= nil and EventMetaBySequenceIdEntry1.turnId ~= nil then
@@ -405,24 +460,25 @@ local function resolveTurnId(TurnState, p4)
 	return nil
 end
 
-local function buildTurnFeedbackIds(p5, TurnFeedbackIds)
+local function buildTurnFeedbackIds(p6, TurnFeedbackIds)
 	-- upvalues: PublishToolUtils (copy), resolveTurnId (copy)
-	local LatestSuccessfulResult = PublishToolUtils.getLatestSuccessfulResult(p5.turnState)
+	local LatestSuccessfulResult = PublishToolUtils.getLatestSuccessfulResult(p6.turnState)
 	
 	return {
 		universeId = TurnFeedbackIds.universeId,
 		placeId = TurnFeedbackIds.placeId,
 		sessionId = TurnFeedbackIds.sessionId,
-		sequenceId = p5.endSequenceId,
-		turnId = resolveTurnId(p5.turnState, p5),
+		sequenceId = p6.endSequenceId,
+		turnId = resolveTurnId(p6.turnState, p6),
 		publishedVersionNumber = if LatestSuccessfulResult == nil then nil else LatestSuccessfulResult.publishedVersionNumber,
 		rollbackTargetVersionNumber = if LatestSuccessfulResult == nil then nil else LatestSuccessfulResult.rollbackTargetVersionNumber
 	}
 end
 
-return function(Tbl, p5)
-	-- upvalues: parseChatItems (copy), buildUserMessageItem (copy), withSentImages (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
-	local SessionId = p5.sessionId
+return function(Tbl, p6)
+	-- upvalues: parseChatItems (copy), buildUserMessageItem (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
+	local SessionId = p6.sessionId
+	local IsStartsMidTurn = p6.startsMidTurn == true
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B): boolean
 		local SequenceId: number = A.sequenceId
@@ -430,7 +486,7 @@ return function(Tbl, p5)
 		
 		return ((if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil) or -1) < ((if typeof(SequenceId1) == "number" and SequenceId1 >= 0 then SequenceId1 else nil) or -1)
 	end)
-	local ParseChatItemsResult, ParseChatItemsResult2, ParseChatItemsResult3 = parseChatItems(Copy, SessionId or "")
+	local ParseChatItemsResult, ParseChatItemsResult2, ParseChatItemsResult3 = parseChatItems(Copy, SessionId or "", IsStartsMidTurn)
 	local LatestSequenceId = nil
 	
 	for _, value in Tbl do
@@ -456,19 +512,13 @@ return function(Tbl, p5)
 		if LatestDoneTurnStartSequenceId == nil or LatestDoneTurnStartSequenceId < value1 then
 			LatestDoneTurnStartSequenceId = value1
 		end
-		if value1 == p5.optimisticCancelledStartSequenceId then
+		if value1 == p6.optimisticCancelledStartSequenceId then
 			CancelledTurnEnded = true
 		end
 	end
 	for _, value2 in ParseChatItemsResult do
 		if value2.kind == "user_message" then
-			table.insert(List, (buildUserMessageItem(value2, SessionId)))
-			
-			if p5.sentImagesByUri ~= nil then
-				local Entry = List[#List]
-				Entry.images = withSentImages(Entry.images, p5.sentImagesByUri)
-				continue
-			end
+			table.insert(List, (buildUserMessageItem(value2, SessionId, p6.sentImagesByUri)))
 			continue
 		end
 		local TurnState = value2.turnState
@@ -479,11 +529,11 @@ return function(Tbl, p5)
 			if LatestDoneTurnStartSequenceId == nil or LatestDoneTurnStartSequenceId < StartSequenceId1 then
 				LatestDoneTurnStartSequenceId = StartSequenceId1
 			end
-			if StartSequenceId1 == p5.optimisticCancelledStartSequenceId then
+			if StartSequenceId1 == p6.optimisticCancelledStartSequenceId then
 				CancelledTurnEnded = true
 			end
 		end
-		local NoIsDone: boolean = p5.optimisticCancelledStartSequenceId ~= nil and (value2.startSequenceId == p5.optimisticCancelledStartSequenceId and not TurnState.isDone)
+		local NoIsDone: boolean = p6.optimisticCancelledStartSequenceId ~= nil and (value2.startSequenceId == p6.optimisticCancelledStartSequenceId and not TurnState.isDone)
 		
 		if NoIsDone then
 			TurnState = TurnStateReducer.applySessionUpdate(TurnState, {
@@ -513,44 +563,44 @@ return function(Tbl, p5)
 			startSequenceId = value2.startSequenceId,
 			endSequenceId = value2.endSequenceId,
 			isOptimisticallyCancelled = if NoIsDone then true else nil,
-			optimisticLocalTools = if NoIsDone1 then p5.optimisticLocalTools else nil,
-			universeId = p5.universeId,
+			optimisticLocalTools = if NoIsDone1 then p6.optimisticLocalTools else nil,
+			universeId = p6.universeId,
 			sessionId = SessionId,
-			turnFeedbackIds = buildTurnFeedbackIds(value2, p5)
+			turnFeedbackIds = buildTurnFeedbackIds(value2, p6)
 		})
 		
 		if IncludesPublishPlaceToolResult and TurnState.isDone then
 			Count1 = #List
 		end
-		if NoIsDone1 then
+		if NoIsDone1 and (not IsStartsMidTurn or value2.isPast ~= true) then
 			Count = #List
 			ActiveTurnState = TurnState
 			StartSequenceId = value2.startSequenceId
 			SequenceIds = value2.sequenceIds
 		end
 	end
-	local TurnState1 = nil
+	local TurnState = nil
 	local StartSequenceId2 = nil
 	local SequenceIds1 = nil
-	local IsLastEmittedAtSecondsAbove: boolean = ParseChatItemsResult2 ~= nil and (ParseChatItemsResult2.lastEmittedAtSeconds ~= nil and (p5.nowUnixSeconds or os.time()) - ParseChatItemsResult2.lastEmittedAtSeconds > 600)
+	local IsLastEmittedAtSecondsAbove: boolean = ParseChatItemsResult2 ~= nil and (ParseChatItemsResult2.lastEmittedAtSeconds ~= nil and (p6.nowUnixSeconds or os.time()) - ParseChatItemsResult2.lastEmittedAtSeconds > 600)
 	
-	if ParseChatItemsResult2 ~= nil and not IsLastEmittedAtSecondsAbove and (p5.optimisticCancelledStartSequenceId == nil or ParseChatItemsResult2.startSequenceId ~= p5.optimisticCancelledStartSequenceId) then
-		TurnState1 = ParseChatItemsResult2.turnState
+	if ParseChatItemsResult2 ~= nil and not IsLastEmittedAtSecondsAbove and (p6.optimisticCancelledStartSequenceId == nil or ParseChatItemsResult2.startSequenceId ~= p6.optimisticCancelledStartSequenceId) then
+		TurnState = ParseChatItemsResult2.turnState
 		StartSequenceId2 = ParseChatItemsResult2.startSequenceId
 		SequenceIds1 = ParseChatItemsResult2.sequenceIds
 	end
-	local HasCount: boolean = Count ~= nil or TurnState1 ~= nil
+	local HasCount: boolean = Count ~= nil or TurnState ~= nil
 	
 	if Count1 ~= nil then
 		List[Count1].isLatestPublishTurn = true
 	end
 	local IsAwaitingUserMessageEcho = false
-	local PendingUserMessage = p5.pendingUserMessage
-	local PendingUserImages = p5.pendingUserImages or {}
-	local PendingUserResourceAttachments = p5.pendingUserResourceAttachments or {}
+	local PendingUserMessage = p6.pendingUserMessage
+	local PendingUserImages = p6.pendingUserImages or {}
+	local PendingUserResourceAttachments = p6.pendingUserResourceAttachments or {}
 	
 	if PendingUserMessage ~= nil and PendingUserMessage ~= "" or (#PendingUserImages > 0 or #PendingUserResourceAttachments > 0) then
-		local PendingUserMessageAfterSequenceId = p5.pendingUserMessageAfterSequenceId or -1
+		local PendingUserMessageAfterSequenceId = p6.pendingUserMessageAfterSequenceId or -1
 		local Flag = false
 		
 		for _, value3 in ParseChatItemsResult do
@@ -574,15 +624,15 @@ return function(Tbl, p5)
 			})
 		end
 	end
-	local LiveAssistantMessage = p5.liveAssistantMessage
+	local LiveAssistantMessage = p6.liveAssistantMessage
 	local Entry = List[#List]
-	local IsAssistantTurn: boolean = Entry ~= nil and Entry.kind == "assistant_turn"
+	local NoStartSequenceId: boolean = Entry ~= nil and Entry.kind == "assistant_turn"
 	
-	if IsAssistantTurn then
+	if NoStartSequenceId then
 		local StartSequenceId3 = Entry.startSequenceId
-		IsAssistantTurn = StartSequenceId3 == nil or (p5.pendingUserMessageAfterSequenceId or -1) < StartSequenceId3
+		NoStartSequenceId = StartSequenceId3 == nil or (p6.pendingUserMessageAfterSequenceId or -1) < StartSequenceId3
 	end
-	if LiveAssistantMessage ~= nil and not IsAssistantTurn then
+	if LiveAssistantMessage ~= nil and not NoStartSequenceId then
 		local LiveName = if SessionId == nil then nil else `{SessionId}:live`
 		table.insert(List, {
 			kind = "assistant_turn",
@@ -591,7 +641,7 @@ return function(Tbl, p5)
 			turnKey = LiveName,
 			loading = LiveAssistantMessage.setupErrorText == nil or nil,
 			setupErrorText = LiveAssistantMessage.setupErrorText,
-			universeId = p5.universeId,
+			universeId = p6.universeId,
 			turnFeedbackIds = {}
 		})
 	end
@@ -603,7 +653,7 @@ return function(Tbl, p5)
 		activeTurnStartSequenceId = StartSequenceId,
 		activeTurnSequenceIds = SequenceIds,
 		hasOpenTurn = HasCount,
-		openTurnState = TurnState1,
+		openTurnState = TurnState,
 		openTurnStartSequenceId = StartSequenceId2,
 		openTurnSequenceIds = SequenceIds1,
 		cancelledTurnEnded = CancelledTurnEnded,

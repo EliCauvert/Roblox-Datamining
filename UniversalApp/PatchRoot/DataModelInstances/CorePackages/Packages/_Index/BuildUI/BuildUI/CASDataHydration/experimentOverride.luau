@@ -3,7 +3,7 @@ local SignalsModule = require(BuildUI.Parent.Signals)
 local _ = require(script.Parent.Types.acpSession)
 local FlagsModule = require(BuildUI.CASDataHydration.Flags)
 local FFlagDebugMyStatsExperienceAgentSpec = FlagsModule.FFlagDebugMyStatsExperienceAgentSpec
-local FFlagBuildExperienceModelPickerData = FlagsModule.FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = FlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperienceAdvancedPreviewSpecs = FlagsModule.FFlagBuildExperienceAdvancedPreviewSpecs
 local CreateSignalFunction = SignalsModule.createSignal
 local Signal, Signal2 = CreateSignalFunction({})
@@ -17,7 +17,7 @@ end
 
 local function v13(_) end
 
-if FFlagBuildExperienceModelPickerData and FFlagDebugMyStatsExperienceAgentSpec then
+if FFlagDataHydrationAccountReset and FFlagDebugMyStatsExperienceAgentSpec then
 	v12, v13 = CreateSignalFunction({})
 end
 local function getState(Key, p1)

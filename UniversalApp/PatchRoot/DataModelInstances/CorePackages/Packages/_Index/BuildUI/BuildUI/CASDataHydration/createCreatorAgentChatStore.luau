@@ -1,8 +1,10 @@
 ﻿local BuildUI = script:FindFirstAncestor("BuildUI")
 local FlagsModule = require(BuildUI.CASDataHydration.Flags)
 local SignalsModule = require(BuildUI.Parent.Signals)
-local FFlagBuildAgentAdCampaignCard = require(script.Parent.Flags).FFlagBuildAgentAdCampaignCard
-local FFlagBuildAgentAdCampaignToolCallStatusFallback = require(BuildUI.CASDataHydration.Flags).FFlagBuildAgentAdCampaignToolCallStatusFallback
+local FFlagBuildAgentAdCampaignCard = FlagsModule.FFlagBuildAgentAdCampaignCard
+local FFlagBuildExperiencePromptQueue = FlagsModule.FFlagBuildExperiencePromptQueue
+local FFlagBuildExperienceGameListLiveHeader = FlagsModule.FFlagBuildExperienceGameListLiveHeader
+local FFlagBuildAgentAdCampaignToolCallStatusFallback = FlagsModule.FFlagBuildAgentAdCampaignToolCallStatusFallback
 local DecodeAdCampaignToolCallStatusResultModule = if FFlagBuildAgentAdCampaignToolCallStatusFallback then require(script.Parent.decodeAdCampaignToolCallStatusResult) else nil
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local ConstantsModule = require(script.Parent.ChatSession.constants)
@@ -17,7 +19,7 @@ local IngestFrameHandlerModule = require(script.Parent.CasStore.ingestFrameHandl
 local OnTerminalModule = require(script.Parent.onTerminal)
 local RpcDecoderModule = require(script.Parent.rpcDecoder)
 local SessionRegistryModule = require(script.Parent.CasStore.sessionRegistry)
-local FFlagBuildExperienceModelPickerData = FlagsModule.FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = FlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperienceChatOpenId = FlagsModule.FFlagBuildExperienceChatOpenId
 local FFlagBuildExperiencePromptFailureTelemetry = FlagsModule.FFlagBuildExperiencePromptFailureTelemetry
 local FFlagBuildExperienceLibrary = FlagsModule.FFlagBuildExperienceLibrary
@@ -25,6 +27,12 @@ local FFlagBuildExperienceLibrary = FlagsModule.FFlagBuildExperienceLibrary
 local function _(p1)
 	assert(p1 == nil or (p1 == "default" or p1 == "advanced"), "invalid model tier")
 end
+
+local function getNoRtnConnectionState(_)
+	return nil
+end
+
+local function noopSetRtnConnectionState(_) end
 
 local _ = function(p1)
 	return if typeof(p1) == "string" and p1 ~= "" then p1 else nil
@@ -65,12 +73,13 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: AcpProtocolModule (copy), config (copy), FFlagBuildExperienceModelPickerData (copy), SignalsModule (copy), HttpModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCard (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	-- upvalues: AcpProtocolModule (copy), config (copy), HttpModule (copy), FFlagDataHydrationAccountReset (copy), SignalsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueue (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCard (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeader (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
 	assert(typeof(p1) == "table", "createCreatorAgentChatStore requires a config")
 	assert(p1.network ~= nil, "createCreatorAgentChatStore requires config.network")
 	local Network = p1.network
 	local BaseUrl = p1.baseUrl or AcpProtocolModule.acpUrl()
 	local Logger = p1.logger or config
+	local CreateRequest = p1.createRequest or HttpModule.createRequest
 	
 	local function _()
 		-- upvalues: p1 (copy)
@@ -100,7 +109,7 @@ return function(p1)
 	end
 	
 	local ActiveTurns = createActiveTurns()
-	local Signal = if FFlagBuildExperienceModelPickerData then SignalsModule.createSignal(createActiveTurns) else function(_)
+	local Signal = if FFlagDataHydrationAccountReset then if p1.createSessionScopedSignal == nil then SignalsModule.createSignal((createActiveTurns())) else p1.createSessionScopedSignal(createActiveTurns) else function(_)
 		-- upvalues: ActiveTurns (copy)
 		return ActiveTurns
 	end
@@ -127,10 +136,10 @@ return function(p1)
 	end
 	
 	local function rpcCall(RequestId, SessionList: string, SessionPromptWireParams, p2)
-		-- upvalues: Logger (copy), HttpModule (upval), Network (copy), BaseUrl (copy), p1 (copy), RpcDecoderModule (upval)
+		-- upvalues: Logger (copy), CreateRequest (copy), Network (copy), BaseUrl (copy), p1 (copy), RpcDecoderModule (upval)
 		Logger:debug(`[CAS] -> {SessionList} id={tostring(RequestId)}`)
 		
-		return HttpModule.createRequest({
+		return CreateRequest({
 			method = "POST",
 			networkImpl = Network,
 			url = BaseUrl,
@@ -159,7 +168,7 @@ return function(p1)
 	end
 	
 	local function submitToolResult(p2)
-		-- upvalues: p1 (copy), Count (ref), AcpProtocolModule (upval), HttpModule (upval), Network (copy), BaseUrl (copy), RpcDecoderModule (upval)
+		-- upvalues: p1 (copy), Count (ref), AcpProtocolModule (upval), CreateRequest (copy), Network (copy), BaseUrl (copy), RpcDecoderModule (upval)
 		assert(typeof(p2.sessionId) == "string" and p2.sessionId ~= "", "sessionId is required")
 		assert(typeof(p2.content) == "table" and typeof(p2.content.text) == "string", "content.text is required")
 		
@@ -189,7 +198,7 @@ return function(p1)
 		if p2.referenceId ~= nil then
 			Result.referenceId = p2.referenceId
 		end
-		return (HttpModule.createRequest({
+		return (CreateRequest({
 			method = "POST",
 			analyticsKey = "cas.ask-tool-result",
 			networkImpl = Network,
@@ -205,14 +214,38 @@ return function(p1)
 		return rpcCallSync(AcpProtocolModule.Methods.Initialize, p2 or { protocolVersion = AcpProtocolModule.ProtocolVersion })
 	end
 	
+	local function unreadSummary()
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		return rpcCallSync(AcpProtocolModule.Methods.UnreadSummary, {})
+	end
+	
+	local function unreadList(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(p2.kind == "game" or p2.kind == "playtest", "kind must be game or playtest")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.UnreadList, p2)
+	end
+	
+	local function unreadAck(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(p2.kind == "game" or p2.kind == "playtest", "kind must be game or playtest")
+		assert(typeof(p2.universeId) == "string" and p2.universeId ~= "", "universeId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.UnreadAck, {
+			kind = p2.kind,
+			universeId = p2.universeId,
+			event = p2.event
+		})
+	end
+	
 	local function sessionNew(p2)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), rpcCallSync (copy), AcpProtocolModule (upval), FFlagBuildExperienceChatOpenId (upval)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), rpcCallSync (copy), AcpProtocolModule (upval), FFlagBuildExperienceChatOpenId (upval)
 		assert(p2 ~= nil, "sessionNew requires params")
 		assert(typeof(p2.project) == "table", "sessionNew requires params.project")
 		assert(typeof(p2.project.universeId) == "number", "sessionNew requires params.project.universeId")
 		assert(typeof(p2.project.placeId) == "number", "sessionNew requires params.project.placeId")
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			local Model = p2.model
 			assert(Model == nil or (Model == "default" or Model == "advanced"), "invalid model tier")
 		end
@@ -220,7 +253,7 @@ return function(p1)
 			cwd = p2.cwd or "/",
 			mcpServers = p2.mcpServers,
 			project = p2.project,
-			model = if FFlagBuildExperienceModelPickerData then p2.model else nil,
+			model = if FFlagDataHydrationAccountReset then p2.model else nil,
 			experiment = p2.experiment,
 			application = p2.application,
 			chatOpenId = if FFlagBuildExperienceChatOpenId then p2.chatOpenId else nil
@@ -349,6 +382,14 @@ return function(p1)
 		end
 	}
 	
+	local function sessionFindByUniverse(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "sessionFindByUniverse requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId ~= 0, "universeId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionFindByUniverse, p2)
+	end
+	
 	local function sessionLoad(SessionId, p2)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
@@ -361,19 +402,61 @@ return function(p1)
 		})
 	end
 	
+	local function sessionSync(SessionId, p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionSync, {
+			sessionId = SessionId,
+			afterSequenceId = p2 and p2.afterSequenceId,
+			pageSize = p2 and p2.pageSize,
+			pageToken = p2 and p2.pageToken
+		})
+	end
+	
+	local function sessionReadTasks(SessionId)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionReadTasks, { sessionId = SessionId })
+	end
+	
+	local function queueGet(p2)
+		-- upvalues: FFlagBuildExperiencePromptQueue (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(FFlagBuildExperiencePromptQueue, "the prompt queue is off")
+		assert(typeof(p2) == "table" and typeof(p2.sessionId) == "string", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.QueueGet, p2)
+	end
+	
+	local function queueApply(p2)
+		-- upvalues: FFlagBuildExperiencePromptQueue (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(FFlagBuildExperiencePromptQueue, "the prompt queue is off")
+		assert(typeof(p2) == "table" and typeof(p2.sessionId) == "string", "sessionId is required")
+		assert(typeof(p2.ops) == "table" and #p2.ops > 0, "ops is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.QueueApply, p2)
+	end
+	
+	local GetRtnConnectionState = getNoRtnConnectionState
+	local NoteRtnConnectionState = noopSetRtnConnectionState
+	
+	if FFlagBuildExperiencePromptQueue then
+		GetRtnConnectionState, NoteRtnConnectionState = SignalsModule.createSignal(nil)
+	end
 	local _ = function(SessionId)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
 		return rpcCallSync(AcpProtocolModule.Methods.SessionCancel, { sessionId = SessionId })
 	end
 	
 	local function sessionCancel(SessionId)
-		-- upvalues: Signal (copy), FFlagBuildExperienceModelPickerData (upval), AcpProtocolModule (upval), rpcCall (copy), p1 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
+		-- upvalues: Signal (copy), FFlagDataHydrationAccountReset (upval), AcpProtocolModule (upval), rpcCall (copy), p1 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
 		local SignalResult = Signal(false)
 		local ActiveBySessionEntry = SignalResult.activeBySession[SessionId]
 		local PendingCancel = SignalResult.pendingCancels[SessionId]
 		
-		if FFlagBuildExperienceModelPickerData and PendingCancel ~= nil and PendingCancel.turn == ActiveBySessionEntry then
+		if FFlagDataHydrationAccountReset and PendingCancel ~= nil and PendingCancel.turn == ActiveBySessionEntry then
 			return PendingCancel.handle
 		end
 		local SessionCancel = AcpProtocolModule.Methods.SessionCancel
@@ -389,15 +472,15 @@ return function(p1)
 		local RpcCallResult = rpcCall(RequestId, SessionCancel, config, nil)
 		local PendingCancel1 = { handle = RpcCallResult, turn = ActiveBySessionEntry }
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			SignalResult.pendingCancels[SessionId] = PendingCancel1
 		end
 		OnTerminalModule(RpcCallResult.state, function()
-			-- upvalues: SignalResult (copy), SessionId (copy), PendingCancel1 (copy), FFlagBuildExperienceModelPickerData (upval), ActiveBySessionEntry (copy), Signal (upval), unregisterHandle (upval)
+			-- upvalues: SignalResult (copy), SessionId (copy), PendingCancel1 (copy), FFlagDataHydrationAccountReset (upval), ActiveBySessionEntry (copy), Signal (upval), unregisterHandle (upval)
 			if SignalResult.pendingCancels[SessionId] == PendingCancel1 then
 				SignalResult.pendingCancels[SessionId] = nil
 			end
-			local ActiveBySessionEntry1 = if FFlagBuildExperienceModelPickerData then ActiveBySessionEntry else Signal(false).activeBySession[SessionId]
+			local ActiveBySessionEntry1 = if FFlagDataHydrationAccountReset then ActiveBySessionEntry else Signal(false).activeBySession[SessionId]
 			
 			if ActiveBySessionEntry1 then
 				ActiveBySessionEntry1.markCancelled()
@@ -413,6 +496,83 @@ return function(p1)
 		return RpcCallResult
 	end
 	
+	local function sessionDelete(SessionId)
+		-- upvalues: AcpProtocolModule (upval), rpcCall (copy), p1 (copy), Count (ref), OnTerminalModule (upval), Signal (copy), unregisterHandle (copy)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		local SessionDelete = AcpProtocolModule.Methods.SessionDelete
+		local config = { sessionId = SessionId }
+		local RequestId = nil
+		
+		if p1.generateRequestId then
+			RequestId = p1.generateRequestId()
+		else
+			Count += 1
+			RequestId = Count
+		end
+		local RpcCallResult = rpcCall(RequestId, SessionDelete, config, nil)
+		OnTerminalModule(RpcCallResult.state, function()
+			-- upvalues: Signal (upval), SessionId (copy), AcpProtocolModule (upval), unregisterHandle (upval)
+			local ActiveBySessionEntry = Signal(false).activeBySession[SessionId]
+			
+			if ActiveBySessionEntry then
+				ActiveBySessionEntry.fail("Session deleted before prompt response", AcpProtocolModule.ErrorCodes.Gone)
+				unregisterHandle(ActiveBySessionEntry)
+			end
+		end)
+		
+		return RpcCallResult
+	end
+	
+	local function sessionUpdateInfo(SessionId, Title)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionUpdateInfo, { sessionId = SessionId, title = Title })
+	end
+	
+	local function sessionSaveAndPublish(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "sessionSaveAndPublish requires params")
+		assert(typeof(p2.placeId) == "number" and p2.placeId > 0, "placeId must be a positive number")
+		assert(p2.title == nil or typeof(p2.title) == "string", "title must be a string")
+		assert(p2.description == nil or typeof(p2.description) == "string", "description must be a string")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionSaveAndPublish, p2)
+	end
+	
+	local function adCampaignEligibility(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignEligibility requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignEligibility, p2, (require(script.Parent.decodeAdCampaignEligibilityResult)))
+	end
+	
+	local function adCampaignCreate(p2)
+		-- upvalues: FFlagBuildAgentAdCampaignCard (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignCreate requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
+		assert(typeof(p2.idempotencyKey) == "string" and p2.idempotencyKey ~= "", "idempotencyKey is required")
+		local DecodeAdCampaignCreateResultModule = require(script.Parent.decodeAdCampaignCreateResult)
+		
+		if FFlagBuildAgentAdCampaignCard and p2.toolCallId ~= nil then
+			assert(typeof(p2.toolCallId) == "string" and p2.toolCallId ~= "", "toolCallId is required")
+			
+			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, function(p3)
+				-- upvalues: DecodeAdCampaignCreateResultModule (copy), p2 (copy)
+				local DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2 = DecodeAdCampaignCreateResultModule(p3)
+				
+				if DecodeAdCampaignCreateResultModuleResult == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == p2.toolCallId then
+					return DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2
+				else
+					return nil, "Ad campaign create response does not match the requested tool call"
+				end
+			end)
+		else
+			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, DecodeAdCampaignCreateResultModule)
+		end
+	end
+	
 	local function adCampaignToolCallStatus(p2)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval), DecodeAdCampaignToolCallStatusResultModule (upval)
 		assert(typeof(p2) == "table", "adCampaignToolCallStatus requires params")
@@ -421,12 +581,20 @@ return function(p1)
 		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignToolCallStatus, p2, DecodeAdCampaignToolCallStatusResultModule)
 	end
 	
+	local function adCampaignCheckFunds(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignCheckFunds requires params")
+		assert(p2.campaignOption == "feedback" or p2.campaignOption == "plays", "campaignOption must be feedback or plays")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCheckFunds, p2, (require(script.Parent.decodeAdCampaignCheckFundsResult)))
+	end
+	
 	local function registerTurnHandle(SessionId, RequestId, p2, p3)
-		-- upvalues: Signal (copy), CreateTurnHandleModule (upval), FFlagBuildExperienceModelPickerData (upval), sessionCancel (copy)
+		-- upvalues: Signal (copy), CreateTurnHandleModule (upval), FFlagDataHydrationAccountReset (upval), sessionCancel (copy)
 		local SignalResult = Signal(false)
 		local TurnHandleModule, TurnHandleModule2 = CreateTurnHandleModule(SessionId, RequestId, function()
-			-- upvalues: FFlagBuildExperienceModelPickerData (upval), Signal (upval), SignalResult (copy), sessionCancel (upval), SessionId (copy)
-			if not FFlagBuildExperienceModelPickerData or Signal(false) == SignalResult then
+			-- upvalues: FFlagDataHydrationAccountReset (upval), Signal (upval), SignalResult (copy), sessionCancel (upval), SessionId (copy)
+			if not FFlagDataHydrationAccountReset or Signal(false) == SignalResult then
 				sessionCancel(SessionId)
 			end
 		end, p2, p3)
@@ -436,7 +604,7 @@ return function(p1)
 		if RequestId ~= nil then
 			Signal(false).activeByRequestId[tostring(RequestId)] = TurnHandleModule2
 		end
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			function TurnHandleModule.isCurrentOwner(): boolean
 				-- upvalues: Signal (upval), SignalResult (copy)
 				return Signal(false) == SignalResult
@@ -446,11 +614,11 @@ return function(p1)
 	end
 	
 	local function sessionPrompt(p2)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), p1 (copy), Count (ref), registerTurnHandle (copy), Signal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), p1 (copy), Count (ref), registerTurnHandle (copy), Signal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
 		assert(p2 and (typeof(p2.sessionId) == "string" and p2.sessionId ~= ""), "sessionId is required")
 		assert(p2.prompt, "prompt is required")
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			local Model = p2.model
 			assert(Model == nil or (Model == "default" or Model == "advanced"), "invalid model tier")
 			local Model1 = p2._meta and (p2._meta._roblox and p2._meta._roblox.model)
@@ -472,20 +640,20 @@ return function(p1)
 			sessionId = SessionId,
 			prompt = if typeof(Prompt) == "string" then { { type = "text", text = Prompt } } else Prompt,
 			meta = p2._meta,
-			model = if FFlagBuildExperienceModelPickerData then p2.model else nil,
-			experiment = if FFlagBuildExperienceModelPickerData or ExperimentOverrideModule.isEnabled() then p2.experiment else nil
+			model = if FFlagDataHydrationAccountReset then p2.model else nil,
+			experiment = if FFlagDataHydrationAccountReset or ExperimentOverrideModule.isEnabled() then p2.experiment else nil
 		})))
 		OnTerminalModule(RpcCallResult.state, if FFlagBuildExperienceLibrary then ActiveBySessionEntry.markAccepted else nil, function(p3, p4)
-			-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), RpcCallResult (copy), ActiveBySessionEntry (copy), FFlagBuildExperienceModelPickerData (upval), GetFundingErrorModule (upval), unregisterHandle (upval)
+			-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), RpcCallResult (copy), ActiveBySessionEntry (copy), FFlagDataHydrationAccountReset (upval), GetFundingErrorModule (upval), unregisterHandle (upval)
 			local ClassifyRequestFailureModuleResult = if FFlagBuildExperiencePromptFailureTelemetry then ClassifyRequestFailureModule(RpcCallResult.state(false)) else nil
 			task.defer(function()
-				-- upvalues: ActiveBySessionEntry (upval), FFlagBuildExperienceModelPickerData (upval), GetFundingErrorModule (upval), RpcCallResult (upval), p3 (copy), p4 (copy), ClassifyRequestFailureModuleResult (copy), unregisterHandle (upval)
+				-- upvalues: ActiveBySessionEntry (upval), FFlagDataHydrationAccountReset (upval), GetFundingErrorModule (upval), RpcCallResult (upval), p3 (copy), p4 (copy), ClassifyRequestFailureModuleResult (copy), unregisterHandle (upval)
 				if ActiveBySessionEntry.isDone() then return end
 				local v3 = nil
 				local v4 = nil
 				
-				if FFlagBuildExperienceModelPickerData then
-					v3, v121 = GetFundingErrorModule(RpcCallResult.state(false))
+				if FFlagDataHydrationAccountReset then
+					v3, v143 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)
 				
@@ -496,6 +664,19 @@ return function(p1)
 		end)
 		
 		return RegisterTurnHandleResult
+	end
+	
+	local function resumeTurnFromHistory(p2, p3, p4)
+		-- upvalues: Signal (copy), registerTurnHandle (copy)
+		assert(typeof(p2) == "string" and p2 ~= "", "sessionId is required")
+		
+		if p3.isDone then
+			return nil
+		else
+			local PublicBySessionEntry = Signal(false).publicBySession[p2]
+			
+			return if PublicBySessionEntry == nil then registerTurnHandle(p2, nil, p3, p4) else PublicBySessionEntry
+		end
 	end
 	
 	local function getActiveTurnHandle(p2)
@@ -514,10 +695,25 @@ return function(p1)
 		}, p2, p3, p4)
 	end
 	
+	local Callback = nil
+	local Callback1 = nil
+	
+	if FFlagBuildExperienceGameListLiveHeader then
+		Callback, Callback1 = SignalsModule.createSignal(0)
+	end
 	local SessionRegistry = SessionRegistryModule.createSessionRegistry({
+		onCasSessionRegistered = if FFlagBuildExperienceGameListLiveHeader then function()
+			-- upvalues: Callback1 (ref), Callback (ref)
+			task.defer(function()
+				-- upvalues: Callback1 (upval), Callback (upval)
+				Callback1(Callback(false) + 1)
+			end)
+		end else nil,
+		createSessionScopedSignal = p1.createSessionScopedSignal,
 		initialize = initialize,
 		sessionNew = sessionNew,
 		sessionLoad = sessionLoad,
+		sessionSync = sessionSync,
 		sessionPrompt = sessionPrompt,
 		ingestSessionHistory = ingestSessionHistory,
 		submitToolResult = submitToolResult,
@@ -528,108 +724,32 @@ return function(p1)
 	
 	return {
 		initialize = initialize,
+		unreadSummary = unreadSummary,
+		unreadList = unreadList,
+		unreadAck = unreadAck,
 		sessionNew = sessionNew,
 		sessionList = sessionList,
 		getSessionListStore = function()
 			-- upvalues: config1 (copy)
 			return config1
 		end,
-		sessionFindByUniverse = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "sessionFindByUniverse requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId ~= 0, "universeId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionFindByUniverse, p2)
-		end,
+		sessionFindByUniverse = sessionFindByUniverse,
 		sessionLoad = sessionLoad,
-		sessionReadTasks = function(SessionId)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionReadTasks, { sessionId = SessionId })
-		end,
+		sessionSync = sessionSync,
+		sessionReadTasks = sessionReadTasks,
+		queueGet = queueGet,
+		queueApply = queueApply,
+		getRtnConnectionState = GetRtnConnectionState,
+		noteRtnConnectionState = NoteRtnConnectionState,
 		sessionPrompt = sessionPrompt,
 		submitToolResult = submitToolResult,
 		sessionCancel = sessionCancel,
-		sessionDelete = function(SessionId)
-			-- upvalues: AcpProtocolModule (upval), rpcCall (copy), p1 (copy), Count (ref), OnTerminalModule (upval), Signal (copy), unregisterHandle (copy)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			local SessionDelete = AcpProtocolModule.Methods.SessionDelete
-			local config = { sessionId = SessionId }
-			local RequestId = nil
-			
-			if p1.generateRequestId then
-				RequestId = p1.generateRequestId()
-			else
-				Count += 1
-				RequestId = Count
-			end
-			local RpcCallResult = rpcCall(RequestId, SessionDelete, config, nil)
-			OnTerminalModule(RpcCallResult.state, function()
-				-- upvalues: Signal (upval), SessionId (copy), AcpProtocolModule (upval), unregisterHandle (upval)
-				local ActiveBySessionEntry = Signal(false).activeBySession[SessionId]
-				
-				if ActiveBySessionEntry then
-					ActiveBySessionEntry.fail("Session deleted before prompt response", AcpProtocolModule.ErrorCodes.Gone)
-					unregisterHandle(ActiveBySessionEntry)
-				end
-			end)
-			
-			return RpcCallResult
-		end,
-		sessionUpdateInfo = function(SessionId, Title)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionUpdateInfo, { sessionId = SessionId, title = Title })
-		end,
-		sessionSaveAndPublish = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "sessionSaveAndPublish requires params")
-			assert(typeof(p2.placeId) == "number" and p2.placeId > 0, "placeId must be a positive number")
-			assert(p2.title == nil or typeof(p2.title) == "string", "title must be a string")
-			assert(p2.description == nil or typeof(p2.description) == "string", "description must be a string")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionSaveAndPublish, p2)
-		end,
-		adCampaignEligibility = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignEligibility requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignEligibility, p2, (require(script.Parent.decodeAdCampaignEligibilityResult)))
-		end,
-		adCampaignCheckFunds = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignCheckFunds requires params")
-			assert(p2.campaignOption == "feedback" or p2.campaignOption == "plays", "campaignOption must be feedback or plays")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCheckFunds, p2, (require(script.Parent.decodeAdCampaignCheckFundsResult)))
-		end,
-		adCampaignCreate = function(p2)
-			-- upvalues: FFlagBuildAgentAdCampaignCard (upval), rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignCreate requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
-			assert(typeof(p2.idempotencyKey) == "string" and p2.idempotencyKey ~= "", "idempotencyKey is required")
-			local DecodeAdCampaignCreateResultModule = require(script.Parent.decodeAdCampaignCreateResult)
-			
-			if FFlagBuildAgentAdCampaignCard and p2.toolCallId ~= nil then
-				assert(typeof(p2.toolCallId) == "string" and p2.toolCallId ~= "", "toolCallId is required")
-				
-				return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, function(p3)
-					-- upvalues: DecodeAdCampaignCreateResultModule (copy), p2 (copy)
-					local DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2 = DecodeAdCampaignCreateResultModule(p3)
-					
-					if DecodeAdCampaignCreateResultModuleResult == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == p2.toolCallId then
-						return DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2
-					else
-						return nil, "Ad campaign create response does not match the requested tool call"
-					end
-				end)
-			else
-				return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, DecodeAdCampaignCreateResultModule)
-			end
-		end,
+		sessionDelete = sessionDelete,
+		sessionUpdateInfo = sessionUpdateInfo,
+		sessionSaveAndPublish = sessionSaveAndPublish,
+		adCampaignEligibility = adCampaignEligibility,
+		adCampaignCheckFunds = adCampaignCheckFunds,
+		adCampaignCreate = adCampaignCreate,
 		adCampaignToolCallStatus = if FFlagBuildAgentAdCampaignToolCallStatusFallback then adCampaignToolCallStatus else nil,
 		ingestSessionHistory = ingestSessionHistory,
 		ingestFrame = function(p2, p3)
@@ -649,19 +769,14 @@ return function(p1)
 				onTurnDone = unregisterHandle
 			}, p2, p3)
 		end,
-		resumeTurnFromHistory = function(p2, p3, p4)
-			-- upvalues: Signal (copy), registerTurnHandle (copy)
-			assert(typeof(p2) == "string" and p2 ~= "", "sessionId is required")
-			
-			if p3.isDone then
-				return nil
-			else
-				local PublicBySessionEntry = Signal(false).publicBySession[p2]
-				
-				return if PublicBySessionEntry == nil then registerTurnHandle(p2, nil, p3, p4) else PublicBySessionEntry
-			end
-		end,
+		resumeTurnFromHistory = resumeTurnFromHistory,
 		getActiveTurnHandle = getActiveTurnHandle,
-		getSessionForProject = SessionRegistry.getSessionForProject
+		getSessionForProject = SessionRegistry.getSessionForProject,
+		findChatSession = if FFlagBuildExperienceGameListLiveHeader then function(p2, p3)
+			-- upvalues: Callback (ref), SessionRegistry (copy)
+			Callback(p3)
+			
+			return SessionRegistry.getSessionByCasSessionId(p2, p3)
+		end else nil
 	}
 end

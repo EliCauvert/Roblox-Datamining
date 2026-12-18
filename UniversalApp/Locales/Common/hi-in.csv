@@ -3794,8 +3794,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,{num} दिनों के ल
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} आइटम की समय-सीमा खत्म हो चुकी है
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,चुनें कि आपको कितने दिनों तक आइटम का मालिक बनना है. खरीदने के बाद टाइमर शुरू होता है.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,"आपके पास यह चुनने का विकल्प है कि आइटम कब तक रखना है. क्लॉक आइकॉन समयसीमा वाले विकल्प दिखाता है, जो कम कीमत पर ज़्यादा फ़्लेक्सिबिलिटी देते हैं."
 Feature.Durables.InfoModal.Title,पेश हैं समयसीमा वाले विकल्प
@@ -3893,7 +3891,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,चैट का 
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,चैट करने के लिए आपको जल्द ही उम्र का वेरिफ़िकेशन करना होगा
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,आपकी सुरक्षा ज़रूरी है; आइए आपकी उम्र वेरिफ़ाई करें
 Feature.FaceChat.Subtitle.FeatureDisabled,फ़ेशियल ऐनिमेशन अभी उपलब्ध नहीं है. थोड़ी देर बाद कोशिश करें.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"कैमरे का इस्तेमाल करके अपने अवतार को ऐनिमेट करने के लिए, अपनी OS सेटिंग्स पर जाएँ. साथ ही, Roblox को कैमरे का इस्तेमाल करने की परमिशन दें."
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,पसंदीदा बन गया
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

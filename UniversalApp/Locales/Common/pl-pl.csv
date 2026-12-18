@@ -3813,8 +3813,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,Na {num} dni
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,"Liczba przedmiotów, które wygasły: {number}"
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,"{number} przedmiot, który wygasł"
 Feature.Durables.FTUX.Tooltip,"Wybierz, przez ile dni chcesz posiadać ten przedmiot. Licznik czasu uruchamia się po zakupie."
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Tylko opcje czasowe
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,"Możesz wybrać, przez jaki okres chcesz zachować dany przedmiot. Ikona zegara wskazuje opcje czasowe, które dają więcej elastyczności za niższą cenę."
 Feature.Durables.InfoModal.Title,Przedstawiamy opcje czasowe
@@ -3912,7 +3910,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,"Aby pozwolić Ci
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,Wkrótce do prowadzenia rozmów na czacie będzie wymagana weryfikacja wieku
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,"Twoje bezpieczeństwo to ważna sprawa – sprawdźmy, ile masz lat"
 Feature.FaceChat.Subtitle.FeatureDisabled,Animacja twarzy jest tymczasowo niedostępna. Spróbuj ponownie później.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Aby animować awatara przy użyciu kamery, przejdź do ustawień systemu operacyjnego w celu zezwolenia na użycie kamery przez aplikację Roblox"
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

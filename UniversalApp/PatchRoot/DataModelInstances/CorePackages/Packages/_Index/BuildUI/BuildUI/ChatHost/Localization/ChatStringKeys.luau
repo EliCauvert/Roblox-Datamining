@@ -1,4 +1,5 @@
-﻿local config = {
+﻿local v1 = require(script:FindFirstAncestor("BuildUI").Parent.SafeFlags).createGetFFlag("BuildExperienceSavePlaceTool")()
+local config = {
 	ask_for_logs = "Feature.Build.Label.ToolLogsRunning",
 	ask_user = "Feature.Build.Label.ToolQuestionRunning",
 	check_ad_campaign_eligibility = "Feature.Build.Label.ToolAdEligibilityRunning",
@@ -81,8 +82,25 @@ return {
 	CHAT_STOP_CONFIRMATION_DESCRIPTION = "Feature.Build.Description.StopBuild",
 	CHAT_STOP_CONFIRMATION_ACTION = "Feature.Build.Action.Stop",
 	CHAT_STOP_CONFIRMATION_CANCEL = "Feature.Build.Action.KeepBuilding",
+	MODEL_PICKER_TITLE = "Feature.Build.Title.ChooseModel",
+	MODEL_PICKER_UNAVAILABLE = "Feature.Build.Label.ModelUnavailable",
+	MODEL_PICKER_DEFAULT_LABEL = "Feature.Build.Label.DefaultModel",
+	MODEL_PICKER_DEFAULT_DESCRIPTION = "Feature.Build.Description.DefaultModel",
+	MODEL_PICKER_ADVANCED_LABEL = "Feature.Build.Label.AdvancedModel",
+	MODEL_PICKER_ADVANCED_DESCRIPTION = "Feature.Build.Description.AdvancedModel",
+	CHAT_ATTACHMENT_MENU_FILES = "Feature.Build.Action.Files",
+	CHAT_ATTACHMENT_MENU_PHOTOS = "Feature.Build.Action.Photos",
+	CHAT_PASTED_TEXT_TITLE = "Feature.Build.Title.PastedText",
+	CHAT_IMAGE_UPLOAD_FAILED = "Feature.Build.Message.ImageUploadFailed",
+	CHAT_IMAGE_UPLOAD_FAILED_CLICK_RETRY = "Feature.Build.Message.ImageUploadFailedClickRetry",
+	CHAT_IMAGE_MOD_REJECTED = "Feature.Build.Message.ImageModRejected",
+	CHAT_ATTACHMENT_FILE_TYPES_NOT_SUPPORTED = "Feature.Build.Message.FileTypesNotSupported",
+	CHAT_ATTACHMENT_FILES_EXCEED_SIZE_LIMIT = "Feature.Build.Message.FilesExceedSizeLimit",
+	CHAT_ATTACHMENTS_LOAD_FAILED = "Feature.Build.Message.AttachmentsLoadFailed",
+	CHAT_ATTACHMENT_MAX_FILES = "Feature.Build.Message.MaxFiles",
+	CHAT_ATTACHMENT_MAX_IMAGES = "Feature.Build.Message.MaxImages",
 	getChatToolRunningKey = function(p1)
-		-- upvalues: config (copy)
-		return if typeof(p1) == "string" then config[p1] else nil
+		-- upvalues: v1 (copy), config (copy)
+		return if typeof(p1) == "string" then if v1 and p1 == "save_place" then "Feature.Build.Label.ToolGameSaveRunning" else config[p1] else nil
 	end
 }

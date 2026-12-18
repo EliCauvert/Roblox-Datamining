@@ -3813,8 +3813,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,Por {num} dias
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} itens expirados
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,{number} item expirado
 Feature.Durables.FTUX.Tooltip,Escolha por quantos dias você quer ter o item. A contagem de tempo começa após a compra.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Apenas opções por tempo
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,Você pode escolher por quanto tempo ficar com um item. O ícone de relógio mostra opções com tempo que oferecem mais flexibilidade por um preço mais em conta.
 Feature.Durables.InfoModal.Title,Apresentamos as opções com tempo
@@ -3912,7 +3910,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,Você precisa ver
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,Em breve uma verificação de idade será necessária para usar o chat
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,Sua segurança é importante. Vamos verificar sua idade
 Feature.FaceChat.Subtitle.FeatureDisabled,A animação facial está temporariamente indisponível. Tente novamente mais tarde.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Para animar seu avatar usando a câmera, vá para as configurações do seu sistema operacional para permitir que o aplicativo Roblox use a câmera"
 Feature.Favorites.Label.Favorite,Favorito
 Feature.Favorites.Label.Favorited,
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

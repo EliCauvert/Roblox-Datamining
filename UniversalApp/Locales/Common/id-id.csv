@@ -3811,8 +3811,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} Item kedaluwarsa
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,Pilih berapa hari kamu ingin memiliki item tersebut. Timer dimulai setelah pembelian.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Hanya opsi berbatas waktu
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,Kamu dapat memilih berapa lama kamu menyimpan item. Ikon jam menunjukkan opsi berbasis waktu yang menawarkan fleksibilitas lebih tinggi dengan harga lebih rendah.
 Feature.Durables.InfoModal.Title,Memperkenalkan opsi dengan batas waktu
@@ -3910,7 +3908,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,Kamu harus melaku
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,"Dalam waktu dekat, kamu harus melakukan pemeriksaan usia untuk chat"
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,Keselamatanmu penting bagi kami; ayo kita periksa usiamu
 Feature.FaceChat.Subtitle.FeatureDisabled,Animasi wajah tidak tersedia untuk sementara. Coba lagi nanti.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Untuk menganimasi avatarmu, buka Pengaturan perangkat untuk memungkinkan Roblox menggunakan camera"
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,Difavoritkan
 Feature.FlyoutSidePanel.Action.ContinuePlaying,Lanjutkan Bermain

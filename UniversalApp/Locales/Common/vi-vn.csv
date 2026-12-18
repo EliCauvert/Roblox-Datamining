@@ -3813,8 +3813,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} vật phẩm đã hết hạn
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,Chọn số ngày bạn muốn sở hữu vật phẩm. Bắt đầu tính thời gian từ thời điểm mua.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Chỉ tùy chọn dùng thử
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,"Bạn có thể chọn thời gian muốn sử dụng vật phẩm. Biểu tượng đồng hồ thể hiện các tùy chọn tính phí theo thời gian, giúp bạn có nhiều phương án linh hoạt hơn với mức giá thấp hơn."
 Feature.Durables.InfoModal.Title,Giới thiệu tùy chọn tính phí theo thời gian
@@ -3912,7 +3910,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,Bạn cần xác 
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,"Sắp tới, bạn sẽ cần xác minh tuổi để trò chuyện"
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,An toàn của bạn là trên hết; hãy cùng xác minh tuổi nhé
 Feature.FaceChat.Subtitle.FeatureDisabled,Hiệu ứng động khuôn mặt tạm thời không khả dụng. Vui lòng thử lại sau.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Để tạo hiệu ứng động cho avatar bằng camera, hãy đi đến Cài Đặt OS của bạn để cho phép Roblox sử dụng camera"
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,Đã Yêu Thích
 Feature.FlyoutSidePanel.Action.ContinuePlaying,

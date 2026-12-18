@@ -3817,8 +3817,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number}個のアイテムが有効期限切れ
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,アイテムを所有する日数を選択してください。タイマーは購入後に開始されます。
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,時間制オプションのみ
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,アイテムを保持する期間を選択できます。時計アイコンは、低価格でより柔軟に利用できる期間指定のオプションを示しています。
 Feature.Durables.InfoModal.Title,期間限定オプションの紹介
@@ -3916,7 +3914,6 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,チャットの�
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,まもなく、チャットの利用に年齢チェックが必要になります。
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,安全第一です。年齢チェックをしましょう
 Feature.FaceChat.Subtitle.FeatureDisabled,表情アニメーションが一時的に利用できません。後ほどお試しください。
-Feature.FaceChat.Subtitle.UnableToAccessCamera,カメラを使用してアバターを動かすには、OS設定ページでRobloxがカメラを使えるように許可を出してください。
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,お気に入りに登録済み
 Feature.FlyoutSidePanel.Action.ContinuePlaying,
