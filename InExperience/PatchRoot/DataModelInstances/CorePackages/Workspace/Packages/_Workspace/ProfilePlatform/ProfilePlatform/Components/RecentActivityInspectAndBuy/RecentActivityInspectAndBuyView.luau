@@ -3,7 +3,7 @@ local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local DashModule = require(Parent.Dash)
-local BuyActionBar = require(Parent.AvatarExperienceInspectAndBuy).Components.BuyActionBar
+local BuyActionBarModule = require(Parent.AvatarExperienceInspectAndBuy.BuyActionBar)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local _ = require(ProfilePlatform.Common.Types)
 local InspectAvatarUtilsModule = require(ProfilePlatform.Components.InspectAvatar.InspectAvatarUtils)
@@ -20,7 +20,7 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IsItemPurchasableFunction = InspectAvatarUtilsModule.isItemPurchasable
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ItemDisplayHelpersModule (copy), ReactModule (copy), DashModule (copy), CatalogItemRowCardContainerModule (copy), IsItemPurchasableFunction (copy), Skeleton (copy), Sheet (copy), DialogSize (copy), Text (copy), View (copy), BuyActionBar (copy), ButtonVariant (copy), RecentActivityPurchaseConfirmationDialogModule (copy), RecentActivityInsufficientRobuxDialogModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ItemDisplayHelpersModule (copy), ReactModule (copy), DashModule (copy), CatalogItemRowCardContainerModule (copy), IsItemPurchasableFunction (copy), Skeleton (copy), Sheet (copy), DialogSize (copy), Text (copy), View (copy), BuyActionBarModule (copy), ButtonVariant (copy), RecentActivityPurchaseConfirmationDialogModule (copy), RecentActivityInsufficientRobuxDialogModule (copy)
 	local FeatureCatalogLabelBuyItems = UseLocalizationFunction({
 		title = "Feature.Catalog.Label.BuyItems",
 		buyWholeLook = "Feature.Profile.Header.BuyWholeLook",
@@ -92,7 +92,7 @@ return function(p1)
 			}),
 			Actions = ReactModule.createElement(Sheet.Actions, nil, {
 				ActionBar = ReactModule.createElement(View, { tag = "size-full-2500" }, {
-					BuyBar = ReactModule.createElement(BuyActionBar, {
+					BuyBar = ReactModule.createElement(BuyActionBarModule, {
 						priceLabel = {
 							leftLabel = FeatureCatalogLabelBuyItems.buyHeader,
 							priceInRobux = tostring(p1.purchaseSummary.totalPrice)

@@ -3,6 +3,7 @@ local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.HttpClient)
+local FFlagBuildAnalyticsPeriodSummaryModule = require(script.Parent.FFlagBuildAnalyticsPeriodSummary)
 local FFlagBuildExperienceAnalyticsBreakdownsModule = require(DataHydration.CreatorAnalytics.FFlagBuildExperienceAnalyticsBreakdowns)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -59,8 +60,8 @@ local function decodeBreakdowns(List)
 end
 
 local function paramsKey(CachedUniverseMetricParams)
-	-- upvalues: encodeFilters (copy), encodeBreakdowns (copy), HttpService (copy)
-	return HttpService:JSONEncode({
+	-- upvalues: encodeFilters (copy), encodeBreakdowns (copy), FFlagBuildAnalyticsPeriodSummaryModule (copy), HttpService (copy)
+	local List = {
 		CachedUniverseMetricParams.resourceType, CachedUniverseMetricParams.resourceId,
 		CachedUniverseMetricParams.metric, CachedUniverseMetricParams.granularity,
 		CachedUniverseMetricParams.lookbackSeconds, CachedUniverseMetricParams.endTime,
@@ -68,11 +69,16 @@ local function paramsKey(CachedUniverseMetricParams)
 		encodeBreakdowns(CachedUniverseMetricParams.breakdowns or {}),
 		CachedUniverseMetricParams.includeAdvancedFields,
 		CachedUniverseMetricParams.analyticsKey
-	})
+	}
+	
+	if FFlagBuildAnalyticsPeriodSummaryModule and CachedUniverseMetricParams.requestSummary then
+		table.insert(List, true)
+	end
+	return HttpService:JSONEncode(List)
 end
 
 local function paramsFromKey(Input)
-	-- upvalues: HttpService (copy), decodeFilters (copy), decodeBreakdowns (copy)
+	-- upvalues: HttpService (copy), decodeFilters (copy), decodeBreakdowns (copy), FFlagBuildAnalyticsPeriodSummaryModule (copy)
 	local Data = HttpService:JSONDecode(Input)
 	
 	return {
@@ -85,12 +91,15 @@ local function paramsFromKey(Input)
 		filters = if Data[7] then decodeFilters(Data[7]) else nil,
 		breakdowns = if Data[8] then decodeBreakdowns(Data[8]) else nil,
 		includeAdvancedFields = Data[9],
-		analyticsKey = Data[10]
+		analyticsKey = Data[10],
+		requestSummary = if FFlagBuildAnalyticsPeriodSummaryModule then Data[11] else nil
 	}
 end
 
 local function toCachedUniverseMetricParams(CachedUniverseMetricParams)
-	-- upvalues: CreatorAnalyticsStoreTypesModule (copy), FFlagBuildExperienceAnalyticsBreakdownsModule (copy)
+	-- upvalues: FFlagBuildExperienceAnalyticsBreakdownsModule (copy), FFlagBuildAnalyticsPeriodSummaryModule (copy), CreatorAnalyticsStoreTypesModule (copy)
+	local FFlagBuildExperienceAnalyticsBreakdownsModule1 = FFlagBuildExperienceAnalyticsBreakdownsModule or FFlagBuildAnalyticsPeriodSummaryModule and CachedUniverseMetricParams.metric == CreatorAnalyticsStoreTypesModule.MetricId.AverageSessionLengthMinutes
+	
 	return {
 		analyticsKey = "build-experience.experience-analytics-metric",
 		resourceType = CreatorAnalyticsStoreTypesModule.ResourceType.Universe,
@@ -99,13 +108,15 @@ local function toCachedUniverseMetricParams(CachedUniverseMetricParams)
 		granularity = CachedUniverseMetricParams.granularity,
 		lookbackSeconds = CachedUniverseMetricParams.lookbackSeconds,
 		endTime = CachedUniverseMetricParams.endTime,
-		filters = if FFlagBuildExperienceAnalyticsBreakdownsModule then CachedUniverseMetricParams.filters else nil,
+		requestSummary = if FFlagBuildAnalyticsPeriodSummaryModule then CachedUniverseMetricParams.requestSummary else nil,
+		filters = if FFlagBuildExperienceAnalyticsBreakdownsModule1 then CachedUniverseMetricParams.filters else nil,
 		breakdowns = if FFlagBuildExperienceAnalyticsBreakdownsModule then CachedUniverseMetricParams.breakdowns else nil,
-		includeAdvancedFields = FFlagBuildExperienceAnalyticsBreakdownsModule
+		includeAdvancedFields = FFlagBuildExperienceAnalyticsBreakdownsModule1
 	}
 end
 
 local function toCachedResourceMetricParams(CachedUniverseMetricParams)
+	-- upvalues: FFlagBuildAnalyticsPeriodSummaryModule (copy)
 	return {
 		includeAdvancedFields = true,
 		analyticsKey = "data-hydration.resource-analytics-metric",
@@ -115,6 +126,7 @@ local function toCachedResourceMetricParams(CachedUniverseMetricParams)
 		granularity = CachedUniverseMetricParams.granularity,
 		lookbackSeconds = CachedUniverseMetricParams.lookbackSeconds,
 		endTime = CachedUniverseMetricParams.endTime,
+		requestSummary = if FFlagBuildAnalyticsPeriodSummaryModule then CachedUniverseMetricParams.requestSummary else nil,
 		filters = CachedUniverseMetricParams.filters,
 		breakdowns = CachedUniverseMetricParams.breakdowns
 	}
@@ -129,7 +141,7 @@ local function metricsKey(Tbl)
 end
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), paramsFromKey (copy), FetchResourceMetricModule (copy), paramsKey (copy), toCachedResourceMetricParams (copy), toCachedUniverseMetricParams (copy), FetchMetricMetadataModule (copy), HttpService (copy), metricsKey (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), FFlagBuildAnalyticsPeriodSummaryModule (copy), paramsFromKey (copy), FetchResourceMetricModule (copy), paramsKey (copy), toCachedResourceMetricParams (copy), toCachedUniverseMetricParams (copy), FetchMetricMetadataModule (copy), HttpService (copy), metricsKey (copy)
 	local P10 = p1 or {}
 	local t = {}
 	
@@ -147,6 +159,7 @@ return function(p1)
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		cache = CreateDataCacheModule(P10.seriesTtlSeconds or 86400, P10.failedTtlSeconds),
+		replaceItems = FFlagBuildAnalyticsPeriodSummaryModule,
 		fetchFn = function(p2, _)
 			-- upvalues: paramsFromKey (upval), FetchResourceMetricModule (upval), P10 (copy), t (ref)
 			local ParamsFromKeyResult = paramsFromKey(p2)

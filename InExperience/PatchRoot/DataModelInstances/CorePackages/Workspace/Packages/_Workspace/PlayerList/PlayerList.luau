@@ -9,7 +9,6 @@ return {
 	Flags = {
 		FFlagEnableMobilePlayerListOnGamepad = require(script.Flags.FFlagEnableMobilePlayerListOnGamepad),
 		FFlagPlayerListFoundationSubscriptionIcon = require(script.Flags.FFlagPlayerListFoundationSubscriptionIcon),
-		FFlagPlayerListFixPlatformLeaderboardSizing = require(script.Flags.FFlagPlayerListFixPlatformLeaderboardSizing),
 		FFlagPlayerListReskin = require(script.Flags.FFlagPlayerListReskin),
 		FFlagPlayerListTwoTabsOnLegacy = require(script.Flags.FFlagPlayerListTwoTabsOnLegacy),
 		FFlagPlayerListLocalizeGameText = require(script.Flags.FFlagPlayerListLocalizeGameText),

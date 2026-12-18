@@ -5222,6 +5222,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 외 {N}명
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,이 게임에서는 더 이상 무료 비공개 서버를 추가할 수 없습니다.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,더 이상 무료 비공개 서버를 활성화할 수 없습니다. 먼저 다른 서버를 비활성화하세요.
 Feature.VerificationUpsell.Action.AddPhone,휴대폰 번호 추가

@@ -3809,6 +3809,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}さんが信頼す
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信頼する友達が削除されました
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,信頼する友達リクエストが送信されました
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,最近のアクティビティを表示
+Feature.FriendsCalling.Label.CantCall,現在、通話できません
+Feature.FriendsCalling.Label.CantConnect,通話が接続できません
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,通話が終了しました
 Feature.FriendsMenu.Label.SelectedFriendsCount,選択済みの友達（ {numerator}/{denominator} ）
@@ -5231,6 +5233,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + その他{N}件
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,保存数
 Feature.VIPServer.Message.TooManyFreeServersOnGame,このゲーム上では、これ以上は無料のプライベートサーバーを持つことができません。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,これ以上、無料プライベートサーバーを持つことはできません。まず、他のサーバーを無効化してください。
 Feature.VerificationUpsell.Action.AddPhone,電話番号を追加

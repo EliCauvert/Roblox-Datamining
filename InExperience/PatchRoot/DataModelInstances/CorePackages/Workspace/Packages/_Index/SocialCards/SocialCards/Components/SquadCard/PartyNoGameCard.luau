@@ -1,6 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local PartyStatesInChatModule = require(Parent.Squads.PartyStatesInChat)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
@@ -10,6 +11,7 @@ local PartyMembersSheetModule = require(script.Parent.PartyMembersSheet)
 local AvatarGroup = FoundationModule.AvatarGroup
 local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
 local InputSize = FoundationModule.Enums.InputSize
+local Strings = PartyStatesInChatModule.Strings
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 local function capFaces(ParticipantUserIds)
@@ -17,10 +19,10 @@ local function capFaces(ParticipantUserIds)
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), capFaces (copy), FoundationModule (copy), AvatarGroup (copy), InputSize (copy), AvatarGroupType (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy), PartyMembersSheetModule (copy)
+	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), Strings (copy), ReactModule (copy), capFaces (copy), FoundationModule (copy), AvatarGroup (copy), InputSize (copy), AvatarGroupType (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy), PartyMembersSheetModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction({ partyStarted = "Feature.Squads.Label.PartyStartedText" })
+	local UseLocalizationResult = UseLocalizationFunction({ partyStarted = Strings.PartyStarted.key })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local v1 = #p1.participantUserIds > 4
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -84,7 +86,9 @@ return function(p1)
 					UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
 				end,
 				squadButtonSource = SquadButtonSourceEnum.PartyStartedCard,
-				squadLocation = p1.squadLocation
+				squadLocation = p1.squadLocation,
+				analyticsInfo = p1.analyticsInfo,
+				logPendingImpression = p1.logPendingImpression
 			})
 		}),
 		MembersSheet = if v1 or UseStateResult then ReactModule.createElement(PartyMembersSheetModule, {

@@ -1,4 +1,5 @@
 ﻿local _ = require(script.Utils.getPasskeyAssertion)
+local _ = require(script.Analytics.PasskeyHungRequestTelemetry)
 local _ = require(script.Components.SwitchAccountGuardContext)
 
 return {
@@ -23,6 +24,7 @@ return {
 	Flags = {
 		FFlagEnableCrossDeviceApproverDialog = require(script.Flags.FFlagEnableCrossDeviceApproverDialog),
 		FFlagCrossDeviceLoginRejectEmptyResponse = require(script.Flags.FFlagCrossDeviceLoginRejectEmptyResponse),
-		FFlagEnableDeferredSignupAccountCreation = require(script.Flags.FFlagEnableDeferredSignupAccountCreation)
+		FFlagEnableDeferredSignupAccountCreation = require(script.Flags.FFlagEnableDeferredSignupAccountCreation),
+		FFlagLoginPasskeyHungRequestTelemetry = require(script.Flags.FFlagLoginPasskeyHungRequestTelemetry)
 	}
 }

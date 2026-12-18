@@ -8,9 +8,7 @@ local CreateBackFuncModule = require(script.Parent.createBackFunc)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local HeaderBarTitleLeftAlignedModule = require(AppChat.Components.ChatConversation.HeaderBarTitleLeftAligned)
 local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
-local UsePinConversationModule = require(AppChat.Hooks.usePinConversation)
 local FoundationModule = require(Parent.Foundation)
-local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -36,7 +34,7 @@ local function noOp()
 end
 
 return function(p1)
-	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UsePinConversationModule (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), BugBashReportButtonModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), BuilderIconsModule (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
+	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), BugBashReportButtonModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
 	local ScreenName = p1.screenName
 	local Navigation = p1.navigation
 	local UseSignalStateResult = UseSignalStateFunction((GetTopBarStoreModule(false).getScreenTopBar(ScreenName)))
@@ -49,7 +47,6 @@ return function(p1)
 	local NavigateToChatDetails = UseSignalStateResult.navigateToChatDetails
 	local RightPaddingOverride = UseSignalStateResult.rightPaddingOverride
 	local UseChatPlacementContextResult = UseChatPlacementContextFunction()
-	local UsePinConversationModuleResult = UsePinConversationModule(ConversationId)
 	local UseLocalizationResult = UseLocalizationFunction({
 		headerText = HeaderText.shouldLocalize and HeaderText.raw or nil
 	})
@@ -70,10 +67,9 @@ return function(p1)
 	end, { ConversationId })
 	local UseIsCallButtonEligibleModuleResult1 = FFlagFriendsCallingClientGateDEV and (ConversationId ~= nil and (UseIsCallButtonEligibleModuleResult or FFlagFriendsCallingAlwaysShowCallButton))
 	local HasConversationId: boolean = not FFlagFriendsCallingClientGateDEV and (GetFFlagIsSquadEnabledFunction() and ConversationId ~= nil)
-	local HasUseResult: boolean = UseIsCallButtonEligibleModuleResult1 and UseResult ~= nil
-	local RenderRight = if HasUseResult or HasConversationId or UsePinConversationModuleResult.canPin then function()
-		-- upvalues: HasUseResult (copy), ReactModule (upval), FoundationModule (upval), FFlagFriendsCallingBugBashReportInChatModule (upval), UseResult (copy), UseIsCallButtonDisabledModuleResult (copy), FFlagFriendsCallingAlwaysShowCallButton (upval), UseIsCallButtonEligibleModuleResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), BugBashReportButtonModule (upval), HasConversationId (copy), SquadComponentAccessWrapperModule (upval), ConversationId (copy), SquadJoinButtonModule (upval), Navigation (copy), EnumScreensModule (upval), SquadButtonSourceEnum (upval), UseChatPlacementContextResult (copy), UsePinConversationModuleResult (copy), BuilderIconsModule (upval)
-		local Element = if HasUseResult then ReactModule.createElement(FoundationModule.View, {
+	local RenderRight = if UseIsCallButtonEligibleModuleResult1 and UseResult then function()
+		-- upvalues: ReactModule (upval), FoundationModule (upval), FFlagFriendsCallingBugBashReportInChatModule (upval), UseResult (copy), UseIsCallButtonDisabledModuleResult (copy), FFlagFriendsCallingAlwaysShowCallButton (upval), UseIsCallButtonEligibleModuleResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), BugBashReportButtonModule (upval)
+		return ReactModule.createElement(FoundationModule.View, {
 			tag = if FFlagFriendsCallingBugBashReportInChatModule then "row align-x-right align-y-center gap-xsmall auto-xy" else "row align-x-right align-y-center auto-xy"
 		}, {
 			CallButton = ReactModule.createElement(FoundationModule.IconButton, {
@@ -86,7 +82,10 @@ return function(p1)
 				LayoutOrder = if FFlagFriendsCallingBugBashReportInChatModule then 1 else nil
 			}),
 			BugBashReport = if FFlagFriendsCallingBugBashReportInChatModule and BugBashReportButtonModule then ReactModule.createElement(BugBashReportButtonModule, { LayoutOrder = 2 }) else nil
-		}) elseif HasConversationId then ReactModule.createElement(FoundationModule.View, { tag = "row align-x-right auto-xy" }, {
+		})
+	end elseif HasConversationId then function()
+		-- upvalues: ReactModule (upval), FoundationModule (upval), SquadComponentAccessWrapperModule (upval), ConversationId (copy), SquadJoinButtonModule (upval), Navigation (copy), EnumScreensModule (upval), SquadButtonSourceEnum (upval), UseChatPlacementContextResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval)
+		return ReactModule.createElement(FoundationModule.View, { tag = "row align-x-right auto-xy" }, {
 			GroupUpButton = ReactModule.createElement(SquadComponentAccessWrapperModule, { parentChannelId = ConversationId }, ReactModule.createElement(SquadJoinButtonModule, {
 				isFullWidth = false,
 				isInCard = false,
@@ -99,23 +98,10 @@ return function(p1)
 					Navigation.navigate(EnumScreensModule.SquadLobby, { conversationId = ConversationId })
 				end,
 				squadButtonSource = SquadButtonSourceEnum.ChatConversationScreen,
-				squadLocation = UseChatPlacementContextResult.chatPlacement
+				squadLocation = UseChatPlacementContextResult.chatPlacement,
+				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatConversationTopBarButton("squad") else nil
 			}))
-		}) else nil
-		
-		return if UsePinConversationModuleResult.canPin then ReactModule.createElement(FoundationModule.View, {
-			tag = "row align-x-right align-y-center auto-xy gap-small"
-		}, {
-			PinButton = ReactModule.createElement(FoundationModule.IconButton, {
-				isCircular = true,
-				LayoutOrder = 1,
-				testId = "chat-conversation-top-bar-pin",
-				icon = if UsePinConversationModuleResult.isPinned then BuilderIconsModule.Icon.PinSlash else BuilderIconsModule.Icon.Pin,
-				size = FoundationModule.Enums.InputSize.Medium,
-				onActivated = UsePinConversationModuleResult.onTogglePin
-			}),
-			Actions = Element
-		}) else Element
+		})
 	end else nil
 	
 	return ReactModule.createElement(ChatTopBarBaseModule, {

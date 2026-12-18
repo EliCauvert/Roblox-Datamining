@@ -1,6 +1,8 @@
 ﻿local config = {
 	["Feature.FriendsCalling.Label.YourCallEnded"] = "Your call ended",
 	["Feature.FriendsCalling.Label.SomethingWentWrong"] = "Something went wrong",
+	["Feature.FriendsCalling.Label.CantCall"] = "You can't call right now",
+	["Feature.FriendsCalling.Label.CantConnect"] = "Your call can't connect",
 	["Feature.FriendsCalling.Label.LeftPreviousCall"] = "You left your previous call to join this one.",
 	["Feature.FriendsCalling.Label.LeftPreviousParty"] = "You left your previous party to join this one."
 }

@@ -204,7 +204,6 @@
 	FFlagAXFavoritesSavedLogging = require(script.FFlagAXFavoritesSavedLogging),
 	FFlagAXDurablesFooter = require(script.FFlagAXDurablesFooter),
 	FFlagAXTimedOptionsPopoverSkipFocusOnCursor = require(script.FFlagAXTimedOptionsPopoverSkipFocusOnCursor),
-	FFlagAXDurables2Option = require(script.FFlagAXDurables2Option),
 	FFlagAvatarSwitcherWarningLayoutFix = require(script.FFlagAvatarSwitcherWarningLayoutFix),
 	FFlagAvatarSwitcherUiFixes = require(script.FFlagAvatarSwitcherUiFixes),
 	FFlagAvatarSwitcherCounters = require(script.FFlagAvatarSwitcherCounters),

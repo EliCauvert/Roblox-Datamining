@@ -2,6 +2,7 @@
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local LocalizationRoactContext = require(Parent.Localization).LocalizationRoactContext
+local PartyStatesInChatModule = require(Parent.Squads.PartyStatesInChat)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local LoggerModule = require(Parent.Squads.Logger)
 local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
@@ -10,17 +11,18 @@ local SquadJoinButtonModule = require(Parent.Squads.SquadJoinButton)
 local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
 local AvatarIconGroup = FoundationModule.AvatarIconGroup
 local AvatarIconSize = FoundationModule.Enums.AvatarIconSize
+local Strings = PartyStatesInChatModule.Strings
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local t = {}
 
-local function formatOrFallback(UseContextResult, Key, p1, p2)
+local function formatOrFallback(UseContextResult, Key, English, p1)
 	-- upvalues: t (copy), LoggerModule (copy)
 	if UseContextResult == nil then
-		return p1
+		return English
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: UseContextResult (copy), Key (copy), p2 (copy)
-		return UseContextResult:Format(Key, p2)
+		-- upvalues: UseContextResult (copy), Key (copy), p1 (copy)
+		return UseContextResult:Format(Key, p1)
 	end)
 	
 	if Success and Result ~= "" then
@@ -30,17 +32,17 @@ local function formatOrFallback(UseContextResult, Key, p1, p2)
 		t[Key] = true
 		LoggerModule:warning("PartyGameCard: no translation for {}, showing the en-US copy", Key)
 	end
-	return p1
+	return English
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), LocalizationRoactContext (copy), formatOrFallback (copy), FoundationModule (copy), AvatarIconGroup (copy), AvatarIconSize (copy), AvatarGroupType (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy)
+	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), LocalizationRoactContext (copy), formatOrFallback (copy), Strings (copy), FoundationModule (copy), AvatarIconGroup (copy), AvatarIconSize (copy), AvatarGroupType (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local config = {
-		partyInGame = formatOrFallback(UseContextResult, "Feature.Squads.Label.PartyInGame", "Party in " .. p1.gameName, { gameName = p1.gameName }),
-		playing = if #p1.playingUserIds > 1 then formatOrFallback(UseContextResult, "Feature.Squads.Label.ArePlaying", "are playing") elseif UseContextResult then UseContextResult:Format("Feature.Friends.Text.IsPlaying") else ""
+		partyInGame = formatOrFallback(UseContextResult, Strings.PartyInGame.key, "Party in " .. p1.gameName, { gameName = p1.gameName }),
+		playing = if #p1.playingUserIds > 1 then formatOrFallback(UseContextResult, Strings.ArePlaying.key, Strings.ArePlaying.english) elseif UseContextResult then UseContextResult:Format(Strings.IsPlaying.key) else ""
 	}
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -139,7 +141,9 @@ return function(p1)
 					UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
 				end,
 				squadButtonSource = SquadButtonSourceEnum.PartyStartedCard,
-				squadLocation = p1.squadLocation
+				squadLocation = p1.squadLocation,
+				analyticsInfo = p1.analyticsInfo,
+				logPendingImpression = p1.logPendingImpression
 			})
 		})
 	})

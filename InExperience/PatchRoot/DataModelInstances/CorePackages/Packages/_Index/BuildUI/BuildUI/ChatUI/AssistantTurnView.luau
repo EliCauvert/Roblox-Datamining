@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local AgentTurnActionsModule = require(script.Parent.AgentTurnActions)
 local ChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local _ = require(BuildUI.ChatCore.chatTypes)
 local _ = require(script.Parent.types)
@@ -29,7 +30,7 @@ local config = {
 }
 
 local function ErrorMessageRow(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy)
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-xsmall size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder,
@@ -45,8 +46,8 @@ local function ErrorMessageRow(Frame)
 		}),
 		Text = ReactModule.createElement(Text, {
 			LayoutOrder = 2,
-			tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
 			Text = Frame.text,
+			tag = `fill auto-y {ChatDensityContextModule.useChatTypographyTags().body} text-wrap text-align-x-left content-emphasis`,
 			testId = `{Frame.testId}.Text`
 		})
 	})
@@ -106,6 +107,7 @@ return function(Frame: Frame)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: TurnState (copy), ChatCoreModule (upval), Turn (copy), IsIsLatestPublishTurn (copy), HasRenderDevProductCard (copy)
 		return if TurnState == nil then {} else ChatCoreModule.turnProjection.projectActiveTurnSegments(TurnState, {
+			includeServerEmittedTime = true,
 			turnKey = Turn.turnKey,
 			universeId = Turn.universeId,
 			sessionId = TurnState.sessionId,

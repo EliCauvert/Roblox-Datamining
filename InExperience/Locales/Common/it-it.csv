@@ -3790,6 +3790,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} è ora un tuo ami
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Amico affidabile rimosso
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Richiesta come amico affidabile inviata
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Visualizza attività recenti
+Feature.FriendsCalling.Label.CantCall,Non puoi chiamare in questo momento
+Feature.FriendsCalling.Label.CantConnect,Impossibile stabilire la connessione per la tua chiamata
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,La tua chiamata è terminata
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} amici selezionati
@@ -5213,6 +5215,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,I messaggi sono stat
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + altri {N}
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,Salvataggi
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Non puoi avere più server privati gratuiti su questo gioco.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Non puoi avere più server attivi privati gratuiti. Prima disattiva alcuni dei server.
 Feature.VerificationUpsell.Action.AddPhone,Aggiungi Telefono

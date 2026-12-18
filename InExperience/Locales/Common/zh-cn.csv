@@ -3788,6 +3788,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}现已成为你的
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信赖的好友已移除
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,“信赖的好友”请求已发送
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,查看近期活动
+Feature.FriendsCalling.Label.CantCall,你当前无法通话
+Feature.FriendsCalling.Label.CantConnect,你的通话无法接通
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,你的通话已结束
 Feature.FriendsMenu.Label.SelectedFriendsCount,已选择 {numerator}/{denominator} 位好友
@@ -5209,6 +5211,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
 Feature.UserLibrary.Action.Save,收藏
 Feature.UserLibrary.Label.Library,资源库
+Feature.UserLibrary.Label.Saves,收藏人数
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机

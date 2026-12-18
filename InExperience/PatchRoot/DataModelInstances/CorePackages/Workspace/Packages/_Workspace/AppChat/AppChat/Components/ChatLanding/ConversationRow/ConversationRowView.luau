@@ -74,6 +74,7 @@ local function SquadButtonHost(p1)
 				onActivated = p1.onActivated,
 				squadButtonSource = SquadButtonSourceEnum.ConversationEntry,
 				squadLocation = p1.squadLocation,
+				analyticsInfo = p1.analyticsInfo,
 				testId = if FFlagDebugAppChatEnableDomLocatorsModule and p1.locatorTitle then DomLocatorsModule.chatLandingConversationEntrySquadButton(p1.locatorTitle) else nil
 			})
 		})
@@ -160,7 +161,8 @@ return ReactModule.memo(function(p1)
 								itemSignal = p1.itemSignal,
 								locatorTitle = p1.locatorTitle,
 								onActivated = p1.onSquadActivated,
-								squadLocation = p1.squadLocation
+								squadLocation = p1.squadLocation,
+								analyticsInfo = p1.squadAnalyticsInfo
 							}) else nil,
 							timestampCluster = ReactModule.createElement(FoundationModule.View, {
 								tag = "row align-y-center gap-xsmall auto-xy",

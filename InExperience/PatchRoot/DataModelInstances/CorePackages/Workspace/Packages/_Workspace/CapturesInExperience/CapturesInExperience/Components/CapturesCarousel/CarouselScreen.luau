@@ -29,12 +29,15 @@ local DeleteWarningModalModule = require(Parent.Components.Common.DeleteWarningM
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetTimestampFromCaptureModule = require(Parent.Utils.getTimestampFromCapture)
 local PermissionModalModule = require(Parent.Components.Common.PermissionModal)
+local Scene3DBackdropModule = require(Parent.Components.Scene3DViewer.Scene3DBackdrop)
 local ToastContainerModule = require(Parent.Components.Common.ToastContainer)
 local ToastTriggeredModule = require(Parent.Actions.ToastTriggered)
 local _ = require(Parent.Types)
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
+local UseScene3DShownCaptureModule = require(Parent.Hooks.useScene3DShownCapture)
 local FFlagUseMediaPlayerInCarousel = require(Parent1.SharedFlags).FFlagUseMediaPlayerInCarousel
 local FFlagCapturesCarouselMomentsButtonModule = require(Parent.Flags.FFlagCapturesCarouselMomentsButton)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local FStringSocialCaptureTakenIXPLayer = require(Parent1.SharedFlags).FStringSocialCaptureTakenIXPLayer
 local _UDim2 = UDim2.fromOffset(32, 32)
 
@@ -54,7 +57,7 @@ local function getTitle(p1): string
 end
 
 return function(_)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), UseRefFunction (copy), Signal (copy), UseStateFunction (copy), UseScreenSizeFunction (copy), UseEffectOnceFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), UseEffectFunction (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), UseCallbackFunction (copy), EventNamesModule (copy), CarouselClosedModule (copy), DeleteCaptureModule (copy), ContextActionService (copy), getTitle (copy), ReactModule (copy), FFlagUseMediaPlayerInCarousel (copy), ImageSetButton (copy), Images (copy), _UDim2 (copy), NormalizeFontFaceFunction (copy), CapturesCarouselModule (copy), CarouselCTAContainerModule (copy), DeleteWarningModalModule (copy), PermissionModalModule (copy), ToastContainerModule (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), UseRefFunction (copy), Signal (copy), UseStateFunction (copy), UseScreenSizeFunction (copy), UseEffectOnceFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), UseEffectFunction (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), UseCallbackFunction (copy), EventNamesModule (copy), CarouselClosedModule (copy), DeleteCaptureModule (copy), ContextActionService (copy), FFlagCapturesGalleryScene3DViewerModule (copy), UseScene3DShownCaptureModule (copy), getTitle (copy), ReactModule (copy), Scene3DBackdropModule (copy), FFlagUseMediaPlayerInCarousel (copy), ImageSetButton (copy), Images (copy), _UDim2 (copy), NormalizeFontFaceFunction (copy), CapturesCarouselModule (copy), CarouselCTAContainerModule (copy), DeleteWarningModalModule (copy), PermissionModalModule (copy), ToastContainerModule (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStyleResult = UseStyleFunction()
@@ -142,6 +145,7 @@ return function(_)
 		UseCallbackResult1,
 		UseSelectorResult5
 	})
+	local HasUseScene3DShownCaptureModuleResult: boolean = if FFlagCapturesGalleryScene3DViewerModule then UseScene3DShownCaptureModule() ~= nil else false
 	
 	if UseSelectorResult1 then
 		local YDelta = UseScreenSizeResult.Y - 32 - 40 - 8 - 16 - 16
@@ -151,10 +155,16 @@ return function(_)
 			Active = true,
 			BorderSizePixel = 0,
 			BackgroundColor3 = UseStyleResult.Theme.BackgroundContrast.Color,
-			BackgroundTransparency = UseStyleResult.Theme.BackgroundContrast.Transparency,
+			BackgroundTransparency = if FFlagCapturesGalleryScene3DViewerModule and HasUseScene3DShownCaptureModuleResult then 1 else UseStyleResult.Theme.BackgroundContrast.Transparency,
 			Position = UDim2.fromOffset(0, 0),
 			Size = UDim2.fromScale(1, 1)
 		}, {
+			Scene3DBackdrop = if FFlagCapturesGalleryScene3DViewerModule and HasUseScene3DShownCaptureModuleResult then ReactModule.createElement(Scene3DBackdropModule, {
+				ZIndex = 0,
+				color = UseStyleResult.Theme.BackgroundContrast.Color,
+				transparency = UseStyleResult.Theme.BackgroundContrast.Transparency,
+				displayOrder = ConstantsModule.CarouselDisplayOrder
+			}) else nil,
 			CarouselContainer = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 				UIListLayout = ReactModule.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Vertical,

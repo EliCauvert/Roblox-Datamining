@@ -8,6 +8,7 @@ local BuildExperienceEventThrottleHundredthsPercent = SafeFlagsModule.createGetF
 local BuildExperiencePromptFirstResponseMsThrottleHundredthsPercent = SafeFlagsModule.createGetFInt("BuildExperiencePromptFirstResponseMsThrottleHundredthsPercent", 10000)
 local BuildExperienceTurnActivityGapMsThrottleHundredthsPercent = SafeFlagsModule.createGetFInt("BuildExperienceTurnActivityGapMsThrottleHundredthsPercent", 0)
 local BuildChatMarkdownErrorThrottleHundredthsPercent = SafeFlagsModule.createGetFInt("BuildChatMarkdownErrorThrottleHundredthsPercent", 0)
+local AgentTurnFeedbackEventThrottleHundredthsPercent = SafeFlagsModule.createGetFInt("AgentTurnFeedbackEventThrottleHundredthsPercent", 0)
 
 local function _()
 	local Success, Result = pcall(function()
@@ -33,7 +34,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: BuildExperienceEventThrottleHundredthsPercent (copy), BuildChatMarkdownErrorThrottleHundredthsPercent (copy), BuildExperiencePromptFirstResponseMsThrottleHundredthsPercent (copy), BuildExperienceTurnActivityGapMsThrottleHundredthsPercent (copy), ChatOpenTelemetry (copy), HttpService (copy)
+	-- upvalues: BuildExperienceEventThrottleHundredthsPercent (copy), BuildChatMarkdownErrorThrottleHundredthsPercent (copy), AgentTurnFeedbackEventThrottleHundredthsPercent (copy), BuildExperiencePromptFirstResponseMsThrottleHundredthsPercent (copy), BuildExperienceTurnActivityGapMsThrottleHundredthsPercent (copy), ChatOpenTelemetry (copy), HttpService (copy)
 	local P3 = p1 or {}
 	local TelemetryService = P3.telemetryService
 	
@@ -70,6 +71,13 @@ return function(p1)
 		backends = { "EventIngest" },
 		throttlingPercentage = BuildChatMarkdownErrorThrottleHundredthsPercent(),
 		lastUpdated = { 2026, 12, 2 }
+	}
+	local config4 = {
+		eventName = "agentTurnFeedback",
+		description = "Fires when a user interacts with an agent turn (thumbs up, thumbs down, copy, or revert).",
+		backends = { "Points", "EventIngest" },
+		throttlingPercentage = AgentTurnFeedbackEventThrottleHundredthsPercent(),
+		lastUpdated = { 2026, 12, 18 }
 	}
 	local FirstResponseSampleHundredthsPercent = P3.firstResponseSampleHundredthsPercent or BuildExperiencePromptFirstResponseMsThrottleHundredthsPercent
 	local TurnActivityGapSampleHundredthsPercent = P3.turnActivityGapSampleHundredthsPercent or BuildExperienceTurnActivityGapMsThrottleHundredthsPercent
@@ -355,6 +363,24 @@ return function(p1)
 						turnId = p3.turnId,
 						markdownLength = #p4,
 						errorMessage = tostring(p5)
+					}
+				})
+				
+				return
+			end
+		end,
+		onAgentTurnFeedback = function(p3, Action, p4)
+			-- upvalues: TelemetryService (copy), config4 (copy)
+			if TelemetryService ~= nil then
+				TelemetryService:LogEvent(config4, {
+					customFields = {
+						action = Action,
+						application = p3.application,
+						universeid = p4.universeId or p3.universeId,
+						placeid = p4.placeId or p3.placeId,
+						sessionid = p4.sessionId or p3.sessionId,
+						sequenceId = p4.sequenceId,
+						turnId = p4.turnId or p3.turnId
 					}
 				})
 				

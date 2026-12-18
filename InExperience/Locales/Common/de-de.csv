@@ -3734,6 +3734,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ist jetzt ein ver
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrauter Freund entfernt
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Anfrage zum Hinzufügen als vertrauter Freund gesendet
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Kürzliche Aktivität anzeigen
+Feature.FriendsCalling.Label.CantCall,Du kannst derzeit nicht anrufen
+Feature.FriendsCalling.Label.CantConnect,Dein Anruf kann nicht verbunden werden
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Dein Anruf wurde beendet
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} Freunde ausgewählt
@@ -5154,6 +5156,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,Nachrichten wurden g
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} weitere
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,Gespeichert
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Du kannst keine zusätzlichen kostenlosen privaten Server für dieses Spiel haben.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Du kannst keine zusätzlichen aktiven kostenlosen privaten Server haben. Bitte deaktiviere erst einige deiner anderen Server.
 Feature.VerificationUpsell.Action.AddPhone,Handy hinzufügen

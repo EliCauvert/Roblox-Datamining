@@ -57,6 +57,7 @@ local TakeCaptureModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil e
 local _ = require(Parent.Types)
 local FFlagCapturesVideoCaptureTriggerHandlerEnabledModule = require(Parent.Flags.FFlagCapturesVideoCaptureTriggerHandlerEnabled)
 local FFlagCapturesControlsGalleryButtonModule = require(Parent.Flags.FFlagCapturesControlsGalleryButton)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local FFlagCreateMomentsToastModule = require(Parent.Flags.FFlagCreateMomentsToast)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
@@ -66,7 +67,7 @@ local SSUIMetaLuaEngineFeature = game:GetEngineFeature("SSUIMetaLua")
 
 return {
 	createApp = function(p1)
-		-- upvalues: DashModule (copy), AnalyticsServiceModule (copy), AppStorageService (copy), CaptureService (copy), LocalizationService (copy), NotificationService (copy), Players (copy), RbxAnalyticsService (copy), RobloxReplicatedStorage (copy), StarterGui (copy), SetupFireEventModule (copy), ConstantsModule (copy), GetLocalUserIdModule (copy), InstallReducerModule (copy), NetworkingModule (copy), ScreenSizeModule (copy), ServerTypeModule (copy), RoduxModule (copy), RetrieveCapturesModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), Parent (copy), CheckMomentsEligibilityModule (copy), MakeCaptureSavedHandlerModule (copy), FFlagCapturesVideoCaptureTriggerHandlerEnabledModule (copy), MakeVideoCaptureInProgressHandlerModule (copy), GetUserIdsFromStringModule (copy), CapturesActivatedModule (copy), CapturesDeactivatedModule (copy), ServerTypeDetectedModule (copy), MenuClosedModule (copy), MenuOpenedModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), TakeCaptureModule (copy), FIntCapturesCoreGuiEventsPerMyriadModule (copy), EventNamesModule (copy), CapturesCoreGuiEnabledModule (copy), CapturesCoreGuiDisabledModule (copy), Signal (copy), SSUIMetaLuaEngineFeature (copy), FFlagCapturesInExpReportMomentsCreationUIModule (copy), OnViewportSizeChangedFunction (copy), ScreenSizeChangedModule (copy), OnToggleActivationModule (copy), MakeWrapWithProvidersModule (copy), CapturesPolicyModule (copy), RoactModule (copy), Parent1 (copy), MomentsCreationFlowClosedModule (copy), ReactModule (copy), CaptureManagerScreenModule (copy), CaptureOverlayModule (copy), CarouselScreenModule (copy), EngineStateTrackerModule (copy), CoreUIListenersModule (copy), CapturesToastTypeModule (copy), CaptureServicePromptsModule (copy), CapturesCoreUIModule (copy), CapturesPageModule (copy), MomentsCreationFlowScreenModule (copy)
+		-- upvalues: DashModule (copy), AnalyticsServiceModule (copy), AppStorageService (copy), CaptureService (copy), LocalizationService (copy), NotificationService (copy), Players (copy), RbxAnalyticsService (copy), RobloxReplicatedStorage (copy), StarterGui (copy), SetupFireEventModule (copy), ConstantsModule (copy), GetLocalUserIdModule (copy), InstallReducerModule (copy), NetworkingModule (copy), ScreenSizeModule (copy), ServerTypeModule (copy), RoduxModule (copy), RetrieveCapturesModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), Parent (copy), CheckMomentsEligibilityModule (copy), MakeCaptureSavedHandlerModule (copy), FFlagCapturesVideoCaptureTriggerHandlerEnabledModule (copy), MakeVideoCaptureInProgressHandlerModule (copy), GetUserIdsFromStringModule (copy), CapturesActivatedModule (copy), CapturesDeactivatedModule (copy), ServerTypeDetectedModule (copy), MenuClosedModule (copy), MenuOpenedModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), TakeCaptureModule (copy), FIntCapturesCoreGuiEventsPerMyriadModule (copy), EventNamesModule (copy), CapturesCoreGuiEnabledModule (copy), CapturesCoreGuiDisabledModule (copy), Signal (copy), SSUIMetaLuaEngineFeature (copy), FFlagCapturesInExpReportMomentsCreationUIModule (copy), OnViewportSizeChangedFunction (copy), ScreenSizeChangedModule (copy), OnToggleActivationModule (copy), MakeWrapWithProvidersModule (copy), CapturesPolicyModule (copy), RoactModule (copy), Parent1 (copy), MomentsCreationFlowClosedModule (copy), ReactModule (copy), CaptureManagerScreenModule (copy), CaptureOverlayModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), CarouselScreenModule (copy), EngineStateTrackerModule (copy), CoreUIListenersModule (copy), CapturesToastTypeModule (copy), CaptureServicePromptsModule (copy), CapturesCoreUIModule (copy), CapturesPageModule (copy), MomentsCreationFlowScreenModule (copy)
 		local config = {
 			_momentsCreationFlowDestroyingConnection = nil,
 			_momentsCreationFlowHandle = nil,
@@ -362,14 +363,26 @@ return {
 			end
 		end
 		
+		local Callback1 = nil
+		
 		function config.mountCarousel(p2)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), config1 (copy), ReactModule (upval), Parent (upval), CarouselScreenModule (upval)
+			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesGalleryScene3DViewerModule (upval), Callback1 (ref), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), Parent (upval), CarouselScreenModule (upval)
 			if not EligibleForCapturesFeatureResult then return end
+			local config1 = {
+				fireAnalyticsEvent = SetupFireEventModuleResult,
+				closeSettingsMenu = if FFlagCapturesGalleryScene3DViewerModule then function()
+					-- upvalues: Callback1 (upval)
+					if Callback1 ~= nil then
+						Callback1()
+					end
+				end else nil
+			}
+			
 			if FFlagCapturesInExpLoadUIOnFirstUseModule then
 				mountWhenNeeded(function(p3)
 					return p3.Carousel.IsOpen
 				end, function()
-					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (upval), ReactModule (upval), Parent (upval)
+					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (copy), ReactModule (upval), Parent (upval)
 					config._carouselHandle = WrapWithProvidersModule(p2, config1, {
 						CarouselScreen = ReactModule.createElement(require(Parent.Components.CapturesCarousel.CarouselScreen))
 					})
@@ -418,13 +431,16 @@ return {
 		end
 		
 		function config.mountMenuPage(p2, CloseSettingsMenu, ChromeEnabled)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), EngineStateTrackerModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), Parent (upval), CapturesPageModule (upval)
+			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesGalleryScene3DViewerModule (upval), Callback1 (ref), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), EngineStateTrackerModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), Parent (upval), CapturesPageModule (upval)
 			if not EligibleForCapturesFeatureResult then return end
 			local config1 = {
 				chromeEnabled = ChromeEnabled,
 				fireAnalyticsEvent = SetupFireEventModuleResult
 			}
 			
+			if FFlagCapturesGalleryScene3DViewerModule then
+				Callback1 = CloseSettingsMenu
+			end
 			if FFlagCapturesInExpLoadUIOnFirstUseModule then
 				EngineStateTrackerModule.start()
 				mountWhenNeeded(function(p3)

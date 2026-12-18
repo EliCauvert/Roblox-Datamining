@@ -150,6 +150,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 											onActivated = UseConversationRowPresentationModuleResult.onSquadActivated,
 											squadButtonSource = SquadButtonSourceEnum.ConversationEntry,
 											squadLocation = UseConversationRowPresentationModuleResult.squadLocation,
+											analyticsInfo = UseConversationRowPresentationModuleResult.squadAnalyticsInfo,
 											testId = if FFlagDebugAppChatEnableDomLocatorsModule and UseConversationRowPresentationModuleResult.locatorTitle then DomLocatorsModule.chatLandingConversationEntrySquadButton(UseConversationRowPresentationModuleResult.locatorTitle) else nil
 										})
 									})

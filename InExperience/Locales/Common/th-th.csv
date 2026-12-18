@@ -3792,6 +3792,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} เป็นเ�
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,ลบเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,ส่งคำขอเป็นเพื่อนที่เชื่อได้แล้ว
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,ดูกิจกรรมล่าสุด
+Feature.FriendsCalling.Label.CantCall,คุณโทรไม่ได้ในตอนนี้
+Feature.FriendsCalling.Label.CantConnect,ไม่สามารถต่อสายได้
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,การโทรสิ้นสุดแล้ว
 Feature.FriendsMenu.Label.SelectedFriendsCount,เลือกเพื่อนแล้ว {numerator} จาก {denominator} คน
@@ -5215,6 +5217,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + อีก {N} คน
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,ไลบรารี
+Feature.UserLibrary.Label.Saves,รายการที่บันทึกไว้
 Feature.VIPServer.Message.TooManyFreeServersOnGame,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีในเกมนี้ได้อีก
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีที่เปิดใช้งานอยู่ได้อีก โปรดปิดใช้งานบางเซิร์ฟเวอร์ก่อน
 Feature.VerificationUpsell.Action.AddPhone,เพิ่มหมายเลขโทรศัพท์

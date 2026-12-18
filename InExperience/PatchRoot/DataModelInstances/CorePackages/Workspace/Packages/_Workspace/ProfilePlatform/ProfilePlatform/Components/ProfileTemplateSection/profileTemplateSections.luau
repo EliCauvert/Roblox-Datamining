@@ -11,6 +11,7 @@ local ProfileTemplateSectionsModule = {
 }
 
 if FFlagProfileExistingCarouselsToTDUI then
+	ProfileTemplateSectionsModule[EnumsModule.Components.Store] = require(script.Parent.Sections.Store)
 	ProfileTemplateSectionsModule[EnumsModule.Components.Experiences] = require(script.Parent.Sections.Experiences)
 	ProfileTemplateSectionsModule[EnumsModule.Components.CurrentlyWearing] = require(script.Parent.Sections.CurrentlyWearing)
 end

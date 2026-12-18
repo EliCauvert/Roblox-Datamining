@@ -1,6 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("BuildUI").Parent
 local _ = require(Parent.Foundation)
 local _ = require(Parent.Markdown)
+local _ = require(script.Parent.ChatDensityContext)
 local _Font = Font.new("rbxasset://fonts/families/BuilderMono.json", Enum.FontWeight.Regular)
 
 local function _(p1)
@@ -35,15 +36,24 @@ local function typographyToTextStyles(TitleMedium, Emphasis)
 	return config
 end
 
-return function(p1, p2)
+return function(p1, p2, p3)
 	-- upvalues: typographyToTextStyles (copy), _Font (copy)
 	local Typography = p1.Typography
 	local Content = p1.Color.Content
 	local Surface300 = p1.Color.Surface.Surface_300
+	local IsCompact = p3 == "Compact"
+	local BodySmall = if IsCompact then Typography.BodySmall else Typography.BodyMedium
 	
 	return {
-		textStyles = typographyToTextStyles(Typography.BodyMedium, p2),
-		headerStyles = {
+		textStyles = typographyToTextStyles(BodySmall, p2),
+		headerStyles = if IsCompact then {
+			typographyToTextStyles(Typography.HeadingSmall, Content.Emphasis),
+			typographyToTextStyles(Typography.TitleLarge, Content.Emphasis),
+			typographyToTextStyles(Typography.TitleMedium, Content.Emphasis),
+			typographyToTextStyles(Typography.TitleSmall, Content.Emphasis),
+			typographyToTextStyles(Typography.TitleSmall, Content.Emphasis),
+			(typographyToTextStyles(Typography.TitleSmall, Content.Emphasis))
+		} else {
 			typographyToTextStyles(Typography.HeadingLarge, Content.Emphasis),
 			typographyToTextStyles(Typography.HeadingMedium, Content.Emphasis),
 			typographyToTextStyles(Typography.HeadingSmall, Content.Emphasis),
@@ -53,8 +63,8 @@ return function(p1, p2)
 		},
 		codeStyles = {
 			fontFace = _Font,
-			textSize = Typography.BodyMedium.FontSize,
-			lineHeight = Typography.BodyMedium.LineHeight,
+			textSize = BodySmall.FontSize,
+			lineHeight = BodySmall.LineHeight,
 			color = `#{Content.Emphasis.Color3:ToHex()}`,
 			transparency = Content.Emphasis.Transparency
 		},

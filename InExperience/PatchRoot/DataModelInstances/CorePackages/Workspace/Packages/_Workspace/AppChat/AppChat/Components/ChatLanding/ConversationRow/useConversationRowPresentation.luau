@@ -7,6 +7,7 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
+local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
@@ -29,10 +30,10 @@ local v1 = nil
 
 local function _()
 	-- upvalues: v1 (ref), ReactModule (copy)
-	local V22 = v1 or ReactModule.createBinding("")
-	v1 = V22
+	local V23 = v1 or ReactModule.createBinding("")
+	v1 = V23
 	
-	return V22
+	return V23
 end
 
 local _ = function(p1, p2, Enabled)
@@ -40,7 +41,7 @@ local _ = function(p1, p2, Enabled)
 end
 
 return function(p1)
-	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), UseConversationRowActivationModule (copy), PartyStatesInChat (copy), UseCurrentSquadParentChannelIdFunction (copy), UsePartyRowStringsModule (copy), ResolvePartyRowStateModule (copy), v1 (ref), UseIsChatListFocusedModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), UseConversationRowActivationModule (copy), PartyStatesInChat (copy), UseCurrentSquadParentChannelIdFunction (copy), UsePartyRowStringsModule (copy), ResolvePartyRowStateModule (copy), v1 (ref), UseIsChatListFocusedModule (copy), SquadExternalContractContext (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
 	local ConversationStoreModule = GetConversationStoreModule(false)
 	local ConversationViewModelStoreModule = GetConversationViewModelStoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -104,7 +105,7 @@ return function(p1)
 	local PendingSubtitleText = if HasUseSignalStateResult and UseSignalStateResult3 then UseLocalizationResult.pendingSubtitleText elseif HasUseSignalStateResult then UseSignalStateResult2 else ""
 	local FFlagPartyStatesInChat = PartyStatesInChat.FFlagPartyStatesInChat
 	local FFlagPartyStatesInChatIxpEnabled = PartyStatesInChat.FFlagPartyStatesInChatIxpEnabled
-	local UseCurrentSquadParentChannelIdResult = if FFlagPartyStatesInChat then UseCurrentSquadParentChannelIdFunction() else nil
+	local UseCurrentSquadParentChannelIdResult = if FFlagPartyStatesInChat or FFlagPartyStatesInChatIxpEnabled then UseCurrentSquadParentChannelIdFunction() else nil
 	local UsePartyRowStringsModuleResult = if FFlagPartyStatesInChat then UsePartyRowStringsModule() else nil
 	local ResolvePartyRowStateResult = if FFlagPartyStatesInChat or FFlagPartyStatesInChatIxpEnabled then ResolvePartyRowStateModule.resolvePartyRowState({
 		hasConversation = HasUseSignalStateResult,
@@ -115,6 +116,15 @@ return function(p1)
 		isPreviewPartyMessage = SignalsReactModule.useSignalState(ConversationViewModelStoreModule.getIsPreviewPartyMessage(p1.conversationId)) == true,
 		isPreviewPartyEnded = SignalsReactModule.useSignalState(ConversationViewModelStoreModule.getIsPreviewPartyEnded(p1.conversationId)) == true
 	}) else nil
+	local UseMemoResult1 = nil
+	
+	if FFlagPartyStatesInChatIxpEnabled then
+		local PartyRowAnalyticsState = if ResolvePartyRowStateResult and not UseSignalStateResult3 then ResolvePartyRowStateModule.getPartyRowAnalyticsState(ResolvePartyRowStateResult) else nil
+		UseMemoResult1 = ReactModule.useMemo(function()
+			-- upvalues: PartyRowAnalyticsState (ref), PartyStatesInChat (upval)
+			return if PartyRowAnalyticsState then PartyStatesInChat.buildAnalyticsInfo(PartyRowAnalyticsState, "row") else nil
+		end, { PartyRowAnalyticsState })
+	end
 	local TimestampText = UseRelativeTimestampBindingModuleResult
 	local PartyRowSubtitle = if FFlagPartyStatesInChat and UsePartyRowStringsModuleResult ~= nil then ResolvePartyRowStateModule.getPartyRowSubtitle(ResolvePartyRowStateResult, UsePartyRowStringsModuleResult) else nil
 	
@@ -135,6 +145,8 @@ return function(p1)
 	if FFlagPartyStatesInChatIxpEnabled then
 		local UseIsChatListFocusedModuleResult = UseIsChatListFocusedModule()
 		PartyStatesInChat.useLogExposure(ResolvePartyRowStateResult ~= nil and (not UseSignalStateResult3 and UseIsChatListFocusedModuleResult), UseRefResult)
+		local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
+		PartyStatesInChat.useLogImpression(if UseContextResult then UseContextResult.fireSquadAnalytics else nil, p1.conversationId, UseMemoResult1, nil, UseRefResult, UseIsChatListFocusedModuleResult)
 	end
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseConversationRowActivationModuleResult (copy)
@@ -209,6 +221,7 @@ return function(p1)
 		participants = if UseSignalStateResult == nil then nil else UseSignalStateResult.participants,
 		rowRef = UseRefResult,
 		onRowActivated = UseResult,
-		onSquadActivated = UseConversationRowActivationModuleResult.onSquadActivated
+		onSquadActivated = UseConversationRowActivationModuleResult.onSquadActivated,
+		squadAnalyticsInfo = UseMemoResult1
 	}
 end

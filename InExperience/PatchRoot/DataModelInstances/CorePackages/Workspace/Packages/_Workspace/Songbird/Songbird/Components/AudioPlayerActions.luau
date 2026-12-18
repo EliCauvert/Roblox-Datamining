@@ -10,6 +10,7 @@ local SendAudioPlayerAnalyticsModule = require(Songbird.Analytics.sendAudioPlaye
 local _ = require(Songbird.types)
 local ReportSongDialogModule = require(Songbird.Components.ReportSongDialog)
 local GetFFlagSongDetailsPageDesignPassFunction = require(Songbird.Parent.SharedFlags).GetFFlagSongDetailsPageDesignPass
+local FFlagLuaAppSaveRename = require(Songbird.Parent.SharedFlags).FFlagLuaAppSaveRename
 local FFlagUserLibrary = require(Songbird.Parent.SharedFlags).FFlagUserLibrary
 local UseLocalizationFunction = require(Songbird.Parent.Localization).Hooks.useLocalization
 local UseCallbackFunction = ReactModule.useCallback
@@ -17,10 +18,10 @@ local UseStateFunction = ReactModule.useState
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), UseStateFunction (copy), CreateNextOrderFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), FFlagUserLibrary (copy), AnalyticActionsModule (copy), ReactModule (copy), FoundationModule (copy), GetFFlagSongDetailsPageDesignPassFunction (copy), CustomFoundationChipModule (copy), ReactRobloxModule (copy), ReportSongDialogModule (copy), CoreGui (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagLuaAppSaveRename (copy), UseStateFunction (copy), CreateNextOrderFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), FFlagUserLibrary (copy), AnalyticActionsModule (copy), ReactModule (copy), FoundationModule (copy), GetFFlagSongDetailsPageDesignPassFunction (copy), CustomFoundationChipModule (copy), ReactRobloxModule (copy), ReportSongDialogModule (copy), CoreGui (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
-		favorite = "Feature.SongDetails.Action.Favorite",
-		report = "Feature.SongDetails.Action.Report"
+		report = "Feature.SongDetails.Action.Report",
+		favorite = if FFlagLuaAppSaveRename then "Feature.UserLibrary.Action.Save" else "Feature.SongDetails.Action.Favorite"
 	})
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)
 	local NextOrder = CreateNextOrderFunction()
@@ -76,7 +77,7 @@ return function(Frame)
 		Favorite = if GetFFlagSongDetailsPageDesignPassFunction() then ReactModule.createElement(FoundationModule.Chip, {
 			text = UseLocalizationResult.favorite,
 			leading = {
-				iconName = FoundationModule.Enums.IconName.Star,
+				iconName = if FFlagLuaAppSaveRename then FoundationModule.Enums.IconName.Bookmark else FoundationModule.Enums.IconName.Star,
 				iconVariant = if Frame.audio.isLiked then FoundationModule.Enums.IconVariant.Filled else nil
 			},
 			onActivated = UseCallbackResult1,
@@ -84,7 +85,7 @@ return function(Frame)
 		}) else ReactModule.createElement(CustomFoundationChipModule, {
 			LayoutOrder = NextOrder(),
 			text = UseLocalizationResult.favorite,
-			icon = if Frame.audio.isLiked then "icons/actions/favoriteOn" else "icons/actions/favoriteOff",
+			icon = if FFlagLuaAppSaveRename then if Frame.audio.isLiked then "icons/actions/favoriteList_fill" else "icons/actions/favoriteList" elseif Frame.audio.isLiked then "icons/actions/favoriteOn" else "icons/actions/favoriteOff",
 			onActivated = UseCallbackResult1
 		}),
 		Report = if GetFFlagSongDetailsPageDesignPassFunction() then ReactModule.createElement(FoundationModule.Chip, {

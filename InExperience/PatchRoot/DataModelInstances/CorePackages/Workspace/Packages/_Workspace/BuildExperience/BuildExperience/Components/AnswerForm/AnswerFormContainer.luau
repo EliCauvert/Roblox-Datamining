@@ -4,16 +4,17 @@ local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local FFlagBuildExperienceUseFoundationComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceUseFoundationComposer)
 local FFlagBuildExperienceAnswerFormStableInputModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerFormStableInput)
 local BuildUIModule = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI) else nil
-local Composer = if FFlagBuildExperienceUseBuildUIModule then require(Parent.AppBlox).Composer else nil
+local Composer = if FFlagBuildExperienceUseBuildUIModule and not FFlagBuildExperienceUseFoundationComposerModule then require(Parent.AppBlox).Composer else nil
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local AnswerFormViewModule = require(script.Parent.AnswerFormView)
 local UseAnswerFormViewModelModule = require(script.Parent.useAnswerFormViewModel)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 local function BuildUIAnswerForm(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), Composer (copy), FoundationModule (copy), BuildUIModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FFlagBuildExperienceUseFoundationComposerModule (copy), FoundationModule (copy), Composer (copy), BuildUIModule (copy)
 	local State = Frame.state
 	local UseLocalizationResult = UseLocalizationFunction({
 		customOption = LocalizationStringsModule.ANSWER_FORM_CUSTOM_OPTION,
@@ -23,9 +24,19 @@ local function BuildUIAnswerForm(Frame)
 			["total:int"] = if State then State.questionCount else 0
 		}
 	})
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: Composer (upval), ReactModule (upval), FoundationModule (upval)
-		return if Composer == nil then nil else ReactModule.createElement(Composer, {
+	local UseResult = ReactModule.useCallback(function(Frame: Frame)
+		-- upvalues: FFlagBuildExperienceUseFoundationComposerModule (upval), ReactModule (upval), FoundationModule (upval), Composer (upval)
+		return if FFlagBuildExperienceUseFoundationComposerModule then ReactModule.createElement(FoundationModule.Composer, {
+			placeholder = "",
+			maxLines = 5,
+			LayoutOrder = Frame.LayoutOrder,
+			text = Frame.text,
+			onChanged = Frame.onChanged,
+			onReturnPressed = Frame.onReturnPressed,
+			isDisabled = Frame.isDisabled,
+			width = UDim.new(1, 0),
+			testId = Frame.testId
+		}) elseif Composer == nil then nil else ReactModule.createElement(Composer, {
 			label = "",
 			placeholder = "",
 			maxLines = 5,
@@ -54,7 +65,7 @@ local function BuildUIAnswerForm(Frame)
 			return UseLocalizationResult.progress
 		end, { UseLocalizationResult.progress }),
 		customLabel = UseLocalizationResult.customOption,
-		renderCustomInput = if Composer == nil then nil else UseResult
+		renderCustomInput = if FFlagBuildExperienceUseFoundationComposerModule or Composer ~= nil then UseResult else nil
 	})
 end
 

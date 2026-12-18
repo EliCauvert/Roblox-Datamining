@@ -1,1 +1,1 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.Squads.Squads.PartyStatesInChat)
+﻿return (require(script.Parent.Parent.Parent.Parent._Index.Squads.Squads.PartyStatesInChat))

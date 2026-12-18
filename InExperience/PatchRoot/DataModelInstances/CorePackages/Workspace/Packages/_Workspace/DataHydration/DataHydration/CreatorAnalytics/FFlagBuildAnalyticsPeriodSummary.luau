@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("BuildAnalyticsPeriodSummary", false)

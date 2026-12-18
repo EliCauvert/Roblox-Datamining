@@ -117,35 +117,52 @@ return function(p1)
 	})
 	local FFlagPartyStatesInChat = PartyStatesInChatModule.FFlagPartyStatesInChat
 	local IsOneToOnePartyModule1 = if FFlagPartyStatesInChat then IsOneToOnePartyModule(UseStateResult1, UseLocalUserIdResult, p1.otherParticipantIds) else false
+	local UseMemoResult = if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then ReactModule.useMemo(function()
+		-- upvalues: UseStateResult (copy), PartyStatesInChatModule (upval), IsSquadIdMatch (copy)
+		return if UseStateResult then PartyStatesInChatModule.buildAnalyticsInfo(if IsSquadIdMatch then "live_in" else "live_not_in", "card") else PartyStatesInChatModule.buildAnalyticsInfo("ended", "card", "ended")
+	end, { UseStateResult, IsSquadIdMatch }) else nil
 	
+	if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then
+		PartyStatesInChatModule.useLogImpression(UseContextResult.fireSquadAnalytics, p1.conversation_id, if FFlagPartyStatesInChat and UseStateResult then nil else UseMemoResult, p1.group_up_id, UseLogExposureResult, UseNavigationFocusResult)
+	end
 	return ReactModule.createElement(FoundationModule.View, {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.new(0, ConstantsModule.CARD_WIDTH, 0, 0),
 		ref = UseLogExposureResult
 	}, (ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), FFlagPartyStatesInChat (copy), ReactModule (upval), PartyLiveCardModule (upval), p1 (copy), UseStateResult1 (copy), IsOneToOnePartyModule1 (copy), UseLocalUserIdResult (copy), SquadStartedCardModule (upval), PartyEndedCardModule (upval), SquadEndedCardModule (upval)
+		-- upvalues: UseStateResult (copy), FFlagPartyStatesInChat (copy), ReactModule (upval), PartyLiveCardModule (upval), p1 (copy), UseStateResult1 (copy), IsOneToOnePartyModule1 (copy), UseLocalUserIdResult (copy), PartyStatesInChatModule (upval), IsSquadIdMatch (copy), UseLogExposureResult (copy), UseNavigationFocusResult (copy), SquadStartedCardModule (upval), UseMemoResult (copy), PartyEndedCardModule (upval), SquadEndedCardModule (upval)
 		return if UseStateResult and FFlagPartyStatesInChat then ReactModule.createElement(PartyLiveCardModule, {
 			conversationId = p1.conversation_id,
 			participantUserIds = UseStateResult1,
 			isOneToOneParty = IsOneToOnePartyModule1,
 			viewerUserId = UseLocalUserIdResult,
-			squadLocation = p1.moduleLocation
+			isInParty = if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then IsSquadIdMatch else false,
+			groupUpId = p1.group_up_id,
+			squadLocation = p1.moduleLocation,
+			impressionRootRef = UseLogExposureResult,
+			isScreenFocused = if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then UseNavigationFocusResult else nil
 		}) elseif UseStateResult then ReactModule.createElement(SquadStartedCardModule, {
 			conversationId = p1.conversation_id,
 			participantUserIds = UseStateResult1,
-			squadLocation = p1.moduleLocation
+			squadLocation = p1.moduleLocation,
+			analyticsInfo = UseMemoResult
 		}) elseif FFlagPartyStatesInChat then ReactModule.createElement(PartyEndedCardModule, {
 			participantUserIds = nil,
 			conversationId = p1.conversation_id,
 			startedByUserId = p1.created_by_user_id,
-			squadLocation = p1.moduleLocation
+			squadLocation = p1.moduleLocation,
+			analyticsInfo = UseMemoResult
 		}) else ReactModule.createElement(SquadEndedCardModule, {
 			conversationId = p1.conversation_id,
-			squadLocation = p1.moduleLocation
+			squadLocation = p1.moduleLocation,
+			analyticsInfo = UseMemoResult
 		})
 	end, {
-		UseStateResult, IsOneToOnePartyModule1, FFlagPartyStatesInChat,
-		UseLocalUserIdResult, UseStateResult1, p1.conversation_id,
+		UseMemoResult, UseLogExposureResult, UseStateResult,
+		if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then IsSquadIdMatch else nil,
+		if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then UseNavigationFocusResult else nil,
+		IsOneToOnePartyModule1, FFlagPartyStatesInChat, UseLocalUserIdResult,
+		UseStateResult1, p1.conversation_id,
 		if FFlagPartyStatesInChat then p1.created_by_user_id else nil, p1.group_up_id,
 		p1.moduleLocation
 	})))

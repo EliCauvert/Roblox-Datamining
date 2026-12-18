@@ -29,6 +29,16 @@ local _ = function(p1): string
 	return if p1 == nil or p1 == "" then "—" else tostring(p1)
 end
 
+local _ = function(p1)
+	if p1.userName then
+		return p1.userName
+	else
+		local UserId = p1.userId
+		
+		return if UserId == nil or UserId == "" then "—" else tostring(UserId)
+	end
+end
+
 local _ = function(p1): string
 	return if type(p1) == "boolean" then if p1 then "Yes" else "No" else "—"
 end
@@ -75,7 +85,7 @@ local function SubscriptionsTable(p1)
 	for LayoutOrder1, value in p1.subscriptions or {} do
 		local IsCulled = value.culled == true
 		local Text = "subscription" .. LayoutOrder1
-		local CreateElementFunction2 = RoactModule.createElement
+		local CreateElementFunction = RoactModule.createElement
 		local v1 = "Frame"
 		local config = {
 			BorderSizePixel = 0,
@@ -92,29 +102,36 @@ local function SubscriptionsTable(p1)
 		}
 		local FeedReferenceId = value.feedReferenceId
 		local config2 = {
-			text = if FeedReferenceId == nil or FeedReferenceId == "" then "—" else tostring(FeedReferenceId),
-			size = UDim2.new(_UDim1, UDim.new(1, 0)),
-			pos = UDim2.new(_UDim, UDim.new(0, 0))
-		}
-		local UserId = value.userId
-		local config3 = {
-			text = if UserId == nil or UserId == "" then "—" else tostring(UserId),
-			size = UDim2.new(_UDim2, UDim.new(1, 0)),
-			pos = UDim2.new(XScale, UDim.new(0, 0))
-		}
-		local AudioMid = value.audioMid
-		local config4 = {
 			AudioSsrc = RoactModule.createElement(CellLabelModule, config1),
-			FeedId = RoactModule.createElement(CellLabelModule, config2),
-			UserId = RoactModule.createElement(CellLabelModule, config3),
-			AudioMid = RoactModule.createElement(CellLabelModule, {
-				text = if AudioMid == nil or AudioMid == "" then "—" else tostring(AudioMid),
-				size = UDim2.new(_UDim3, UDim.new(1, 0)),
-				pos = UDim2.new(NewXScale, UDim.new(0, 0)),
-				textTruncate = Enum.TextTruncate.AtEnd
+			FeedId = RoactModule.createElement(CellLabelModule, {
+				text = if FeedReferenceId == nil or FeedReferenceId == "" then "—" else tostring(FeedReferenceId),
+				size = UDim2.new(_UDim1, UDim.new(1, 0)),
+				pos = UDim2.new(_UDim, UDim.new(0, 0))
 			})
 		}
-		local CreateElementFunction = RoactModule.createElement
+		local CreateElementFunction2 = RoactModule.createElement
+		local config3 = { textWrapped = false }
+		local UserName = nil
+		
+		if value.userName then
+			UserName = value.userName
+		else
+			local UserId = value.userId
+			UserName = if UserId == nil or UserId == "" then "—" else tostring(UserId)
+		end
+		config3.text = UserName
+		config3.size = UDim2.new(_UDim2, UDim.new(1, 0))
+		config3.pos = UDim2.new(XScale, UDim.new(0, 0))
+		config3.textTruncate = Enum.TextTruncate.AtEnd
+		config2.UserId = CreateElementFunction2(CellLabelModule, config3)
+		local AudioMid = value.audioMid
+		config2.AudioMid = RoactModule.createElement(CellLabelModule, {
+			text = if AudioMid == nil or AudioMid == "" then "—" else tostring(AudioMid),
+			size = UDim2.new(_UDim3, UDim.new(1, 0)),
+			pos = UDim2.new(NewXScale, UDim.new(0, 0)),
+			textTruncate = Enum.TextTruncate.AtEnd
+		})
+		local CreateElementFunction3 = RoactModule.createElement
 		local t1 = {}
 		local Formatted = nil
 		
@@ -127,7 +144,7 @@ local function SubscriptionsTable(p1)
 		t1.text = Formatted
 		t1.size = UDim2.new(_UDim4, UDim.new(1, 0))
 		t1.pos = UDim2.new(XScale1, UDim.new(0, 0))
-		config4.Bitrate = CreateElementFunction(CellLabelModule, t1)
+		config2.Bitrate = CreateElementFunction3(CellLabelModule, t1)
 		local CreateElementFunction1 = RoactModule.createElement
 		local t2 = {}
 		local Text1 = nil
@@ -142,26 +159,26 @@ local function SubscriptionsTable(p1)
 		t2.size = UDim2.new(_UDim5, UDim.new(1, 0))
 		t2.pos = UDim2.new(NewXScale1, UDim.new(0, 0))
 		t2.textTruncate = Enum.TextTruncate.AtEnd
-		config4.Codec = CreateElementFunction1(CellLabelModule, t2)
+		config2.Codec = CreateElementFunction1(CellLabelModule, t2)
 		local Culled = value.culled
-		config4.Culled = RoactModule.createElement(CellLabelModule, {
+		config2.Culled = RoactModule.createElement(CellLabelModule, {
 			text = if type(Culled) == "boolean" then if Culled then "Yes" else "No" else "—",
 			size = UDim2.new(_UDim6, UDim.new(1, 0)),
 			pos = UDim2.new(XScale2, UDim.new(0, 0))
 		})
 		local IsMuted = value.isMuted
-		config4.Muted = RoactModule.createElement(CellLabelModule, {
+		config2.Muted = RoactModule.createElement(CellLabelModule, {
 			text = if type(IsMuted) == "boolean" then if IsMuted then "Yes" else "No" else "—",
 			size = UDim2.new(_UDim7, UDim.new(1, 0)),
 			pos = UDim2.new(NewXScale2, UDim.new(0, 0))
 		})
 		local IsMutedLocally = value.isMutedLocally
-		config4.MutedLocally = RoactModule.createElement(CellLabelModule, {
+		config2.MutedLocally = RoactModule.createElement(CellLabelModule, {
 			text = if type(IsMutedLocally) == "boolean" then if IsMutedLocally then "Yes" else "No" else "—",
 			size = UDim2.new(_UDim8, UDim.new(1, 0)),
 			pos = UDim2.new(XScale3, UDim.new(0, 0))
 		})
-		t[Text] = CreateElementFunction2(v1, config, config4)
+		t[Text] = CreateElementFunction(v1, config, config2)
 	end
 	if next(t) == nil then
 		t.placeholder = RoactModule.createElement(CellLabelModule, {
@@ -194,7 +211,7 @@ local function SubscriptionsTable(p1)
 				pos = UDim2.new(_UDim, UDim.new(0, 0))
 			}),
 			UserId = RoactModule.createElement(HeaderCell, {
-				text = "User ID",
+				text = "User",
 				size = UDim2.new(_UDim2, UDim.new(1, 0)),
 				pos = UDim2.new(XScale, UDim.new(0, 0))
 			}),

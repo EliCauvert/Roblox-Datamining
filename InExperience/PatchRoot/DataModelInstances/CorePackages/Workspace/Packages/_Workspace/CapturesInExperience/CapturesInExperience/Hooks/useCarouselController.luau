@@ -6,6 +6,7 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local UserInputService = game:GetService("UserInputService")
 local OtterModule = require(Parent1.Otter)
 local ReactModule = require(Parent1.React)
+local ResponsiveModule = require(Parent1.Responsive)
 local SocialCommonModule = require(Parent1.SocialCommon)
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
 local UseBindingFunction = ReactModule.useBinding
@@ -13,10 +14,11 @@ local UseEffectOnceFunction = require(Parent1.RoactUtils).Hooks.useEffectOnce
 local UseEventConnectionFunction = require(Parent1.ReactUtils).useEventConnection
 local UseIsHoveredFunction = SocialCommonModule.Hooks.useIsHovered
 local UseIsTouchDownFunction = SocialCommonModule.Hooks.useIsTouchDown
-local UseLastInputFunction = require(Parent1.Responsive).useLastInput
+local UseLastInputFunction = ResponsiveModule.useLastInput
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetClosestItemToCenterModule = require(Parent.Utils.getClosestItemToCenter)
 local FFlagUseMediaPlayerInCarousel = require(Parent1.SharedFlags).FFlagUseMediaPlayerInCarousel
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local config = { dampingRatio = 1, frequency = 4 }
 
 local function _(p1, p2, p3): boolean
@@ -315,6 +317,15 @@ local function createController(CarouselRef, UseRefResult, Callback)
 				end)
 			end
 		end,
+		markTouched = function()
+			-- upvalues: IsNavigationLocked (ref), Flag (ref), Flag1 (ref)
+			if not IsNavigationLocked then
+				Flag = true
+				Flag1 = true
+				
+				return
+			end
+		end,
 		onInputBegan = function(_, Input)
 			-- upvalues: IsNavigationLocked (ref), Flag (ref), Flag1 (ref)
 			if IsNavigationLocked then return end
@@ -345,7 +356,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 end
 
 return function(p1, p2, Callback)
-	-- upvalues: UseAnalyticsModule (copy), UseBindingFunction (copy), ReactModule (copy), UseIsHoveredFunction (copy), UseIsTouchDownFunction (copy), UseLastInputFunction (copy), createController (copy), UserGameSettings (copy), UseEffectOnceFunction (copy), GetClosestItemToCenterModule (copy), UseEventConnectionFunction (copy), UserInputService (copy), ContextActionService (copy), EventNamesModule (copy), FFlagUseMediaPlayerInCarousel (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseBindingFunction (copy), ReactModule (copy), UseIsHoveredFunction (copy), UseIsTouchDownFunction (copy), UseLastInputFunction (copy), createController (copy), UserGameSettings (copy), UseEffectOnceFunction (copy), GetClosestItemToCenterModule (copy), UseEventConnectionFunction (copy), UserInputService (copy), ContextActionService (copy), EventNamesModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), ResponsiveModule (copy), FFlagUseMediaPlayerInCarousel (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseBindingResult, UseBindingResult2 = UseBindingFunction(1)
 	local UseBindingResult1, UseBindingResult2_1 = UseBindingFunction(1)
@@ -473,12 +484,16 @@ return function(p1, p2, Callback)
 			end
 		end, { Current.onInputBegan, UseIsHoveredResult2 }),
 		carouselInputEnded = ReactModule.useCallback(function(p3, Input)
-			-- upvalues: FFlagUseMediaPlayerInCarousel (upval), UseLastInputResult (copy), Current (copy), UseIsHoveredResult3 (copy)
-			if FFlagUseMediaPlayerInCarousel and UseLastInputResult == "Touch" and not Current.getWasTouched() then
+			-- upvalues: FFlagCapturesGalleryScene3DViewerModule (upval), UseLastInputResult (copy), ResponsiveModule (upval), Current (copy), FFlagUseMediaPlayerInCarousel (upval), UseIsHoveredResult3 (copy)
+			if FFlagCapturesGalleryScene3DViewerModule then
+				if UseLastInputResult == ResponsiveModule.Input.Touch and not Current.getWasTouched() then
+					Current.markTouched()
+				end
+			elseif FFlagUseMediaPlayerInCarousel and UseLastInputResult == "Touch" and not Current.getWasTouched() then
 				Current.onInputBegan(p3, Input)
 			end
 			UseIsHoveredResult3(p3, Input)
-		end, { UseIsHoveredResult3 }),
+		end, if FFlagCapturesGalleryScene3DViewerModule then { UseIsHoveredResult3, UseLastInputResult } else { UseIsHoveredResult3 }),
 		carouselRef = UseRefResult,
 		deleteSelectedItem = ReactModule.useCallback(function(p3)
 			-- upvalues: Current (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), p1 (copy), p2 (copy)

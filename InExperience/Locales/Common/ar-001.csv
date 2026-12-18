@@ -3745,6 +3745,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,أصبح {name} الآن
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,تم إزالة الصديق الموثوق
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,تم إرسال طلب إضافة كصديق موثوق
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,عرض النشاط الأخير
+Feature.FriendsCalling.Label.CantCall,لا يمكنك إجراء مكالمة الآن
+Feature.FriendsCalling.Label.CantConnect,تعذَّر توصيل مكالمتك
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,انتهت مكالمتك
 Feature.FriendsMenu.Label.SelectedFriendsCount,تم تحديد {numerator}/{denominator} من الأصدقاء
@@ -5167,6 +5169,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,تم إرسال ال
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} من الأشخاص الآخرين
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,مرات الحفظ
 Feature.VIPServer.Message.TooManyFreeServersOnGame,لا يمكنك امتلاك المزيد من الخوادم الخاصة المجانية في هذه اللعبة.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,لا يمكنك الحصول على خوادم خاصة نشطة مجانية أكثر مما لديك. يرجى إلغاء تنشيط بعض الخوادم الأخرى أولاً.
 Feature.VerificationUpsell.Action.AddPhone,إضافة هاتف

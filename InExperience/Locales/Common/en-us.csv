@@ -3811,6 +3811,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is a trusted frie
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Trusted friend removed
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Trusted friend request sent
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,View Recent Activity
+Feature.FriendsCalling.Label.CantCall,You can't call right now
+Feature.FriendsCalling.Label.CantConnect,Your call can’t connect
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Your call ended
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} friends selected
@@ -5241,6 +5243,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,Messages were sent
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} others
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,Saves
 Feature.VIPServer.Message.TooManyFreeServersOnGame,You cannot have more free private servers on this game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,You cannot have more active free private servers. Please deactivate some other servers first.
 Feature.VerificationUpsell.Action.AddPhone,Add Phone

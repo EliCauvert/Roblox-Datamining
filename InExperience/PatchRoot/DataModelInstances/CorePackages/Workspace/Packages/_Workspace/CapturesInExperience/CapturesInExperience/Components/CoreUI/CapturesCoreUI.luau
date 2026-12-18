@@ -12,6 +12,8 @@ local ConstantsModule = require(Parent.Constants)
 local MakeVideoCaptureFailedHandlerModule = require(Parent.Utils.makeVideoCaptureFailedHandler)
 local MakeVideoCaptureStartFailedHandlerModule = require(Parent.Utils.makeVideoCaptureStartFailedHandler)
 local ToastContainerModule = require(Parent.Components.Common.ToastContainer)
+local UseScene3DShownCaptureModule = require(Parent.Hooks.useScene3DShownCapture)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
@@ -19,13 +21,13 @@ local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), GetSideSheetVisibilityModule (copy), SignalsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), UseCallbackFunction (copy), MakeVideoCaptureStartFailedHandlerModule (copy), UseEventConnectionFunction (copy), CaptureService (copy), MakeVideoCaptureFailedHandlerModule (copy), CaptureControlsViewModule (copy), ToastContainerModule (copy)
+	-- upvalues: UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), GetSideSheetVisibilityModule (copy), SignalsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), UseScene3DShownCaptureModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), UseCallbackFunction (copy), MakeVideoCaptureStartFailedHandlerModule (copy), UseEventConnectionFunction (copy), CaptureService (copy), MakeVideoCaptureFailedHandlerModule (copy), CaptureControlsViewModule (copy), ToastContainerModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
-	local IsHidden = false
+	local v1 = false
 	
 	if FFlagKeepSideSheetOpenBesideMenu then
 		local UseStateResult2 = nil
-		IsHidden, UseStateResult2 = ReactModule.useState(function()
+		v1, UseStateResult2 = ReactModule.useState(function()
 			-- upvalues: GetSideSheetVisibilityModule (upval)
 			return GetSideSheetVisibilityModule(false)
 		end)
@@ -45,13 +47,17 @@ return function()
 		-- upvalues: ConstantsModule (upval)
 		return p1[ConstantsModule.RoduxKey].IsCapturesCoreGuiEnabled
 	end)
+	local HasUseScene3DShownCaptureModuleResult: boolean = if FFlagCapturesGalleryScene3DViewerModule then UseScene3DShownCaptureModule() ~= nil else false
 	
 	if not FFlagCapturesInExpLoadUIOnFirstUseModule then
 		UseEventConnectionFunction(CaptureService.UserVideoCaptureStartFailed, (UseCallbackFunction(MakeVideoCaptureStartFailedHandlerModule(UseDispatchResult), {})))
 		UseEventConnectionFunction(CaptureService.UserVideoCaptureFailed, (UseCallbackFunction(MakeVideoCaptureFailedHandlerModule(UseDispatchResult), {})))
 	end
 	return ReactModule.createElement(ReactModule.Fragment, {}, {
-		CaptureControlsView = if UseSelectorResult1 then ReactModule.createElement(CaptureControlsViewModule, if FFlagKeepSideSheetOpenBesideMenu then { isHidden = IsHidden } else nil) else nil,
+		CaptureControlsView = if UseSelectorResult1 then ReactModule.createElement(CaptureControlsViewModule, if FFlagKeepSideSheetOpenBesideMenu or FFlagCapturesGalleryScene3DViewerModule then {
+			isHidden = if FFlagKeepSideSheetOpenBesideMenu then v1 else nil,
+			isHiddenForScene3D = if FFlagCapturesGalleryScene3DViewerModule then HasUseScene3DShownCaptureModuleResult else nil
+		} else nil) else nil,
 		ToastsFrame = if UseSelectorResult then nil else ReactModule.createElement("Frame", {
 			Active = false,
 			BackgroundTransparency = 1,

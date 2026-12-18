@@ -4,7 +4,7 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local CatalogRowItemCard = require(Parent.AvatarExperienceCommon).Components.CatalogItemCard.CatalogRowItemCard
 local ItemCardThumbnail = require(Parent.AvatarExperienceUIKit).ItemCardComponents.ItemCardThumbnail
-local GetPriceLineContentFunction = require(Parent.AvatarExperienceInspectAndBuy).Utils.getPriceLineContent
+local GetPriceLineContentModule = require(Parent.AvatarExperienceInspectAndBuy.getPriceLineContent)
 local View = FoundationModule.View
 local Checkbox = FoundationModule.Checkbox
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -15,7 +15,7 @@ local _ = require(ProfilePlatform.Common.Types)
 local ItemDisplayHelpersModule = require(script.Parent.ItemDisplayHelpers)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ItemDisplayHelpersModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), FFlagProfileInspectAvatarBuyAllModule (copy), Checkbox (copy), InputSize (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), GetPriceLineContentFunction (copy)
+	-- upvalues: UseTokensFunction (copy), ItemDisplayHelpersModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), FFlagProfileInspectAvatarBuyAllModule (copy), Checkbox (copy), InputSize (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), GetPriceLineContentModule (copy)
 	local Asset = p1.asset
 	local Id = Asset.id
 	
@@ -51,7 +51,7 @@ return function(p1)
 						count = Asset.bundlePartsCount
 					}
 				} else {}).bundleParts,
-				priceLineContent = GetPriceLineContentFunction(Asset, UseTokensFunction(), p1.priceStatusLocalized, { isShopContext = true }),
+				priceLineContent = GetPriceLineContentModule(Asset, UseTokensFunction(), p1.priceStatusLocalized, { isShopContext = true }),
 				headerSize = UDim2.fromOffset(p1.rowHeight, p1.rowHeight),
 				footerSize = UDim2.fromScale(0, 1),
 				footerAutomaticSize = Enum.AutomaticSize.X,

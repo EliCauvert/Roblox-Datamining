@@ -10,6 +10,7 @@ local KeystoreTelemetryThrottlingHundredthsPercent = game:DefineFastInt("Keystor
 local TimeToLoginThrottlingHundredthsPercent = game:DefineFastInt("TimeToLoginThrottlingHundredthsPercent", 0)
 local AccountUpgradeTelemetryThrottlingHundredthsPercent = game:DefineFastInt("AccountUpgradeTelemetryThrottlingHundredthsPercent", 0)
 local AuthEntryIxpTelemetryThrottlingHundredthsPercent = game:DefineFastInt("AuthEntryIxpTelemetryThrottlingHundredthsPercent", 0)
+local LoginPasskeyHungRequestThrottlingHundredthsPercent = game:DefineFastInt("LoginPasskeyHungRequestThrottlingHundredthsPercent", 10000)
 local List = if game:DefineFastFlag("FixIosAuthServiceCredentialSheetBackends", false) then { LoggingProtocolModule.TelemetryBackends.Counter } else {
 	LoggingProtocolModule.TelemetryBackends.Counter,
 	LoggingProtocolModule.TelemetryBackends.EventIngest
@@ -552,5 +553,21 @@ return {
 		backends = { LoggingProtocolModule.TelemetryBackends.Stats },
 		throttlingPercentage = AuthEntryIxpTelemetryThrottlingHundredthsPercent,
 		lastUpdated = { 26, 11, 12 }
+	},
+	LoginV2PasskeyTapInFlightRequestConfig = {
+		eventName = "luaLoginV2PasskeyTapInFlightRequest",
+		description = "Report a LoginV2 passkey tap that finds a getCredentials request that Android has not answered. Tagged with action (cancelled or blocked), inFlight (mount, mountRetry, tap, or other) and age (lt2s, 2to10s, 10to60s, gte60s, or unknown).",
+		links = "https://roblox.atlassian.net/browse/AA-8226",
+		backends = { LoggingProtocolModule.TelemetryBackends.Counter },
+		throttlingPercentage = LoginPasskeyHungRequestThrottlingHundredthsPercent,
+		lastUpdated = { 26, 12, 16 }
+	},
+	LoginPasskeyRequestResultConfig = {
+		eventName = "luaLoginPasskeyRequestResult",
+		description = "Report how a login credential request ends. Tagged with request (mount for the automatic request when a login screen opens, mountRetry for the full credential sheet that follows when the device has no device-bound credential, tap for a passkey tap that finds no hung request, tapAfterCancel for the passkey request that a tap sends after it cancels a hung request), surface (loginV1 or loginV2), result (answered when a credential came back, answeredError, timeout, cancelledByTap, or rejected) and error (for answeredError, the CredentialsProtocolErrorCodes name, UNMAPPED, or EMPTY_REPLY; otherwise none). A timeout counts only when the app is still open at the timeout.",
+		links = "https://roblox.atlassian.net/browse/AA-8226",
+		backends = { LoggingProtocolModule.TelemetryBackends.Counter },
+		throttlingPercentage = LoginPasskeyHungRequestThrottlingHundredthsPercent,
+		lastUpdated = { 26, 12, 16 }
 	}
 }

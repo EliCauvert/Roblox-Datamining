@@ -2,10 +2,8 @@
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local UseStyleSheetFunction = require(CorePackages.Packages.Foundation).Hooks.useStyleSheet
-local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local Parent = script.Parent
-local GetFFlagExtraInviteModalStringValidationModule = require(Modules.Flags.GetFFlagExtraInviteModalStringValidation)
-local FFlagFixPromptGameInviteUIButtonScalingModule = require(Modules.Flags.FFlagFixPromptGameInviteUIButtonScaling)
+local GetFFlagExtraInviteModalStringValidationModule = require(game:GetService("CoreGui").RobloxGui.Modules.Flags.GetFFlagExtraInviteModalStringValidation)
 local ShareGameContainerModule = require(Parent.ShareGameContainer)
 local ModalShareGamePageFrameModule = require(Parent.ModalShareGamePageFrame)
 local LayoutProviderModule = require(Parent.LayoutProvider)
@@ -20,7 +18,7 @@ end
 local FullModalShareGameComponent = RoactModule.PureComponent:extend("FullModalShareGameComponent")
 
 function FullModalShareGameComponent.render(p1)
-	-- upvalues: GetFFlagExtraInviteModalStringValidationModule (copy), RoactModule (copy), RoactRoduxModule (copy), FFlagFixPromptGameInviteUIButtonScalingModule (copy), FoundationStyleLink (copy), LoadingModalModule (copy), LayoutProviderModule (copy), ShareGameContainerModule (copy), InviteSingleUserContainerModule (copy), ModalShareGamePageFrameModule (copy)
+	-- upvalues: GetFFlagExtraInviteModalStringValidationModule (copy), RoactModule (copy), RoactRoduxModule (copy), FoundationStyleLink (copy), LoadingModalModule (copy), LayoutProviderModule (copy), ShareGameContainerModule (copy), InviteSingleUserContainerModule (copy), ModalShareGamePageFrameModule (copy)
 	local IsVisible = p1.props.isVisible
 	local Analytics = p1.props.analytics
 	local OnAfterClosePageFunction = p1.props.onAfterClosePage
@@ -47,7 +45,7 @@ function FullModalShareGameComponent.render(p1)
 			Enabled = IsVisible,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		}, {
-			foundationStyleLink = if FFlagFixPromptGameInviteUIButtonScalingModule then RoactModule.createElement(FoundationStyleLink) else nil,
+			foundationStyleLink = RoactModule.createElement(FoundationStyleLink),
 			loadingIndicator = IsLoading and RoactModule.createElement(LoadingModalModule),
 			layoutProvider = not IsLoading and RoactModule.createElement(LayoutProviderModule, nil, {
 				ShareGameContainer = RoactModule.createElement(ShareGameContainerModule, {

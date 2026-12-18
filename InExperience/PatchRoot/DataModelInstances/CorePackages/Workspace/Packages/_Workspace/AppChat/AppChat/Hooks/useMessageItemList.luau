@@ -7,6 +7,7 @@ local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local _DateTime = require(Parent.Time).DateTime
 local FilterForLinksWithPolicyModule = require(AppChat.Components.ChatConversation.Utils.filterForLinksWithPolicy)
+local AttachTextToLinkCardModule = require(AppChat.Components.ChatConversation.Utils.attachTextToLinkCard)
 local PartyMessageVisibilityModule = require(AppChat.Components.ChatConversation.PartyCards.partyMessageVisibility)
 local PopulateMessageWithStateModule = require(AppChat.Conversations.populateMessageWithState)
 local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
@@ -17,6 +18,7 @@ local _ = require(AppChat.MessageData.Types)
 local EnumsModule = require(AppChat.MessageData.Enums)
 local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local FFlagAppChatReactionChipOnLastSegmentModule = require(AppChat.Flags.FFlagAppChatReactionChipOnLastSegment)
+local FFlagAppChatAttachTextToLinkCardModule = require(AppChat.Flags.FFlagAppChatAttachTextToLinkCard)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local MessageStatus = EnumsModule.MessageStatus
 local MessageType = EnumsModule.MessageType
@@ -219,8 +221,12 @@ local function buildPopulatedMessage(p1, First, p2, p3, p4, Users, LocalUserId, 
 end
 
 local function buildMessageRows(LegacyMessage, LegacyMessage1, Row, GroupedVariant, p1, Users, LocalUserId)
-	-- upvalues: FilterForLinksWithPolicyModule (copy), buildPopulatedMessage (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
+	-- upvalues: FilterForLinksWithPolicyModule (copy), FFlagAppChatAttachTextToLinkCardModule (copy), AttachTextToLinkCardModule (copy), buildPopulatedMessage (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
 	local FilterForLinksWithPolicyModuleResult = FilterForLinksWithPolicyModule(LegacyMessage)
+	
+	if FFlagAppChatAttachTextToLinkCardModule then
+		FilterForLinksWithPolicyModuleResult = AttachTextToLinkCardModule(FilterForLinksWithPolicyModuleResult, LegacyMessage.content or "")
+	end
 	local Buffer = table.create(#FilterForLinksWithPolicyModuleResult)
 	
 	for i, value in FilterForLinksWithPolicyModuleResult do
@@ -475,7 +481,7 @@ return {
 					local v3 = nil
 					
 					if FFlagAppChatFilterPartyMessagesModule and GetFFlagEnableSocialCardsFunction() then
-						OrderedIds, v126 = PartyMessageVisibilityModule.filterPartyMessageIds(OrderedIds, MessagesResult, PartyStatesInChat.FFlagPartyStatesInChat)
+						OrderedIds, v128 = PartyMessageVisibilityModule.filterPartyMessageIds(OrderedIds, MessagesResult, PartyStatesInChat.FFlagPartyStatesInChat)
 					end
 					local Conversation = UseItemListInputsResult.getConversation(p11)
 					UseItemListInputsResult.getKnownSenderIds(p11)

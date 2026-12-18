@@ -87,7 +87,6 @@ ChatConversation.defaultProps = {
 	chatIsVisible = true,
 	moreMenuEnabled = false,
 	keyboardOffset = nil,
-	shouldOffsetForKeyboard = true,
 	replyingToMessageId = nil,
 	shouldShowChatInputBar = true,
 	shouldDisableChatInputBar = false,
@@ -147,10 +146,7 @@ function ChatConversation.init(p1)
 	end
 	
 	function p1.getKeyboardOffset()
-		-- upvalues: p1 (copy), UserInputService (upval)
-		if not p1.props.shouldOffsetForKeyboard then
-			return 0
-		end
+		-- upvalues: UserInputService (upval), p1 (copy)
 		if UserInputService.OnScreenKeyboardVisible and p1.inputBoxRef:getValue() and p1.inputBoxRef:getValue():IsFocused() then
 			if p1.props.keyboardOffset ~= nil then
 				return p1.props.keyboardOffset
@@ -176,7 +172,7 @@ function ChatConversation.init(p1)
 	
 	function p1.onKeyboardOffsetChanged(KeyboardOffset: number)
 		-- upvalues: p1 (copy)
-		if not p1.isMounted or not p1.props.shouldOffsetForKeyboard then return end
+		if not p1.isMounted then return end
 		if not p1.inputBoxRef:getValue() or not p1.inputBoxRef:getValue():IsFocused() then
 			KeyboardOffset = 0
 		end
@@ -223,13 +219,13 @@ function ChatConversation.init(p1)
 		})
 	end
 	
-	p1.onSendChat = MemoizeFunction(function(Callback1, p2, Callback3, p3, p4, Callback2, Callback, p5)
+	p1.onSendChat = MemoizeFunction(function(Callback1, p2, Callback3, p3, p4, Callback, Callback2, p5)
 		-- upvalues: NewResult (upval), AppChatPerfTrackerModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 		return function(p6)
-			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback2 (copy), p3 (copy), Callback (copy), AppChatPerfTrackerModule (upval), p1 (upval), Callback1 (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback (copy), p3 (copy), Callback2 (copy), AppChatPerfTrackerModule (upval), p1 (upval), Callback1 (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 			if p4 and p4.source == "friends" then
 				NewResult:info("Creating a conversation for friend conversation {} via onSendChat", p2)
-				local v1, v2 = Callback2(p2, p3):await()
+				local v1, v2 = Callback(p2, p3):await()
 				
 				if not v1 or not v2 then
 					NewResult:error("Could not create conversation. Error: {}", (tostring(v2)))
@@ -238,7 +234,7 @@ function ChatConversation.init(p1)
 				end
 				NewResult:debug("Created conversation {} for friend conversation {} via onSendChat", v2.id, p2)
 				p2 = v2.id
-				Callback(v2.id)
+				Callback2(v2.id)
 			end
 			NewResult:info("Sending message '{}' to conversationId {} via onSendChat", p6, p2)
 			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendTTI, { conversationId = tostring(p2) })

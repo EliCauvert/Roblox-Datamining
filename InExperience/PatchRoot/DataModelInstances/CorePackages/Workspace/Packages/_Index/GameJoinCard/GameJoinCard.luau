@@ -1,5 +1,6 @@
 ﻿local AnalyticsConstantsModule = require(script.Analytics.AnalyticsConstants)
 local UseJoinCardSurfaceModule = require(script.Hooks.useJoinCardSurface)
+local _ = require(script.Components.Actions.Types)
 local FFlagSocialCarouselBuildPresence = require(script.Parent.SharedFlags).FFlagSocialCarouselBuildPresence
 
 return {

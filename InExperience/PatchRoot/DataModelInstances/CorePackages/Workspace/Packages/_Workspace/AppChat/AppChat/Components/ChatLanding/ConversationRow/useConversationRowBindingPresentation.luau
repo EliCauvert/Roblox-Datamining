@@ -25,7 +25,7 @@ local UseConversationRowActivationModule = require(script.Parent.useConversation
 local UseRelativeTimestampSignalBindingModule = require(script.Parent.useRelativeTimestampSignalBinding)
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
 local ResolvePartyRowStateModule = require(script.Parent.resolvePartyRowState)
-local UseIsChatListFocusedModule = require(script.Parent.useIsChatListFocused)
+local UsePartyRowImpressionModule = require(script.Parent.usePartyRowImpression)
 local UsePartyRowStringsModule = require(script.Parent.usePartyRowStrings)
 
 local function useSubscriptionBadgeVisibility(Callback, p1)
@@ -71,7 +71,7 @@ local function useSubscriptionBadgeVisibility(Callback, p1)
 end
 
 return function(p1)
-	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), UseLocalizationFunction (copy), PartyStatesInChat (copy), UseCurrentSquadParentChannelIdFunction (copy), UsePartyRowStringsModule (copy), ReactModule (copy), ResolvePartyRowStateModule (copy), SignalsModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), SignalsReactModule (copy), UseRelativeTimestampSignalBindingModule (copy), useSubscriptionBadgeVisibility (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseConversationRowActivationModule (copy), UseIsChatListFocusedModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), UseLocalizationFunction (copy), PartyStatesInChat (copy), UseCurrentSquadParentChannelIdFunction (copy), UsePartyRowStringsModule (copy), ReactModule (copy), ResolvePartyRowStateModule (copy), SignalsModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), SignalsReactModule (copy), UseRelativeTimestampSignalBindingModule (copy), UsePartyRowImpressionModule (copy), useSubscriptionBadgeVisibility (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseConversationRowActivationModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
 	local ConversationStoreModule = GetConversationStoreModule(false)
 	local ConversationViewModelStoreModule = GetConversationViewModelStoreModule(false)
 	local PendingSubtitleText = UseLocalizationFunction({
@@ -79,7 +79,7 @@ return function(p1)
 	}).pendingSubtitleText
 	local FFlagPartyStatesInChat = PartyStatesInChat.FFlagPartyStatesInChat
 	local FFlagPartyStatesInChatIxpEnabled = PartyStatesInChat.FFlagPartyStatesInChatIxpEnabled
-	local UseCurrentSquadParentChannelIdResult = if FFlagPartyStatesInChat then UseCurrentSquadParentChannelIdFunction() else nil
+	local UseCurrentSquadParentChannelIdResult = if FFlagPartyStatesInChat or FFlagPartyStatesInChatIxpEnabled then UseCurrentSquadParentChannelIdFunction() else nil
 	local UsePartyRowStringsModuleResult = if FFlagPartyStatesInChat then UsePartyRowStringsModule() else nil
 	local UseResult = if FFlagPartyStatesInChat or FFlagPartyStatesInChatIxpEnabled then ReactModule.useCallback(function(p2, p3)
 		-- upvalues: ResolvePartyRowStateModule (upval), ConversationViewModelStoreModule (copy), UseCurrentSquadParentChannelIdResult (copy)
@@ -241,6 +241,13 @@ return function(p1)
 	end
 	local UseSignalStateResult7_1 = UseSignalStateResult7 or IsUseSignalStateResult
 	local UseMemoResult1_1 = UseMemoResult1 or UseRelativeTimestampSignalBindingModuleResult
+	local UseRefResult = ReactModule.useRef(nil)
+	local SquadAnalyticsInfo = nil
+	local v1 = false
+	
+	if FFlagPartyStatesInChatIxpEnabled then
+		SquadAnalyticsInfo, v73 = UsePartyRowImpressionModule(p1.itemSignal, UseResult, UseRefResult)
+	end
 	local NoUseSignalStateResult7_1 = not UseSignalStateResult7_1
 	local UseSubscriptionBadgeVisibilityResult = useSubscriptionBadgeVisibility(p1.itemSignal, ConversationStoreModule)
 	local UseSignalBindingResult4 = SignalsReactModule.useSignalBinding(function(p2)
@@ -278,10 +285,9 @@ return function(p1)
 			}
 		end, { ConversationViewModelStoreModule, p1.itemSignal })
 	})
-	local UseRefResult = ReactModule.useRef(nil)
 	
 	if FFlagPartyStatesInChatIxpEnabled then
-		local UseSignalStateResult8 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		PartyStatesInChat.useLogExposure(SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), p1 (copy), UseResult (copy), ConversationViewModelStoreModule (copy)
 			return SignalsModule.createComputed(function(p2): boolean
 				-- upvalues: p1 (upval), UseResult (upval), ConversationViewModelStoreModule (upval)
@@ -293,9 +299,7 @@ return function(p1)
 			UseResult,
 			p1.itemSignal,
 			ConversationViewModelStoreModule
-		})))
-		local UseIsChatListFocusedModuleResult = UseIsChatListFocusedModule()
-		PartyStatesInChat.useLogExposure(UseSignalStateResult8 == true and UseIsChatListFocusedModuleResult, UseRefResult)
+		}))) == true and v1, UseRefResult)
 	end
 	local OnActivatedFunction = UseConversationRowActivationModuleResult.onActivated
 	local IsIsWideMode = UseSignalStateResult.isWideMode == true
@@ -369,6 +373,7 @@ return function(p1)
 		rowRef = UseRefResult,
 		onRowActivated = OnActivatedFunction,
 		onSquadActivated = UseConversationRowActivationModuleResult.onSquadActivated,
+		squadAnalyticsInfo = SquadAnalyticsInfo,
 		showBackground = if UseSignalStateResult.showBackground == nil then not ChatPlacementContextModule.isPlacementInExperience(UseChatPlacementContextResult.chatPlacement) and not HasUseThemeBackgroundResult else UseSignalStateResult.showBackground,
 		debugCellValue = if UseSignalStateResult.isDebugEnabled then UseSignalBindingResult4 else nil
 	}

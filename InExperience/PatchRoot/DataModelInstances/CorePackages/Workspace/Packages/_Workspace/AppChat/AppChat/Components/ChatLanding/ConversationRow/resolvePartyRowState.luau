@@ -10,5 +10,8 @@
 	end,
 	shouldHideTimestamp = function(p1): boolean
 		return p1 == "invited" or p1 == "ongoing"
+	end,
+	getPartyRowAnalyticsState = function(p1): string
+		return if p1 == "ended" then "ended" elseif p1 == "ongoing" then "live_in" else "live_not_in"
 	end
 }

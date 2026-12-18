@@ -10,6 +10,7 @@
 		TotalSessionsEndedInBucket = "TotalSessionsEndedInBucket",
 		FunnelUserChurnRate = "FunnelUserChurnRate",
 		AveragePlayTimeMinutesPerDAU = "AveragePlayTimeMinutesPerDAU",
+		AverageSessionLengthMinutes = "AverageSessionLengthMinutes",
 		ForwardD7Retention = "ForwardD7Retention",
 		DailyRevenue = "DailyRevenue"
 	},

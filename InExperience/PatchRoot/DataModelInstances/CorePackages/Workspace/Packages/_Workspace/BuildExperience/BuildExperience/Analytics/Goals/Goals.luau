@@ -93,14 +93,8 @@ return {
 					id = "NewUserSessionTime",
 					titleKey = AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_NEW_USER_SESSION_TIME,
 					source = GoalMetricSummarySourcesModule.summary({
-						metric = MetricId.AveragePlayTimeMinutesPerDAU,
-						filters = {
-							{
-								dimension = "IsNewUser",
-								operation = "Equals",
-								values = { "New" }
-							}
-						}
+						metric = AnalyticsMetricModule.NewUserSessionTime.id,
+						filters = AnalyticsMetricModule.NewUserSessionTime.filters
 					}),
 					format = { unit = AnalyticsUnitModule.Minutes }
 				},
@@ -153,14 +147,20 @@ return {
 					kind = "number",
 					id = "ForwardD1Retention",
 					titleKey = AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_D1_RETENTION,
-					source = GoalMetricSummarySourcesModule.summary({ endOffsetDays = 1, metric = MetricId.ForwardD1Retention }),
+					source = GoalMetricSummarySourcesModule.summary({
+						metric = MetricId.ForwardD1Retention,
+						endOffsetDays = AnalyticsMetricModule.D1Retention.endOffsetDays
+					}),
 					format = { unit = AnalyticsUnitModule.Percent }
 				},
 				{
 					kind = "number",
 					id = "ForwardD7Retention",
 					titleKey = AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_D7_RETENTION,
-					source = GoalMetricSummarySourcesModule.summary({ endOffsetDays = 7, metric = MetricId.ForwardD7Retention }),
+					source = GoalMetricSummarySourcesModule.summary({
+						metric = MetricId.ForwardD7Retention,
+						endOffsetDays = AnalyticsMetricModule.D7Retention.endOffsetDays
+					}),
 					format = { unit = AnalyticsUnitModule.Percent }
 				}
 			},

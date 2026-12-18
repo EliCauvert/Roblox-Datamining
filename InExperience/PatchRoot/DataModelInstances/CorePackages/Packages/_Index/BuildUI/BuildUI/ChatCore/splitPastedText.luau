@@ -21,8 +21,8 @@ end
 
 return function(p3, Text: string, Total: number, p4, p5)
 	-- upvalues: getByteOffsetFromUtf16 (copy)
-	local P5 = p4 or 500
-	local P6 = p5 or 100000
+	local P5 = p4 or 4096
+	local P6 = p5 or 8192
 	local v1 = #Text - #p3
 	
 	if v1 < P5 or Total < 1 then

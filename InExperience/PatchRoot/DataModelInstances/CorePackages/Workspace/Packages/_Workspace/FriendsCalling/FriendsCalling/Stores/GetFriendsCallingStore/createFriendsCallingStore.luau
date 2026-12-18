@@ -16,20 +16,28 @@ local IsRingingForSomeoneElseModule = require(FriendsCalling.Utils.isRingingForS
 local FriendsCallingEndReason = Enum.FriendsCallingEndReason
 local _ = Enum.FriendsCallingParticipantStatus
 local FriendsCallingPhase = Enum.FriendsCallingPhase
+local config = {
+	Failed = true,
+	FailedCallLeg = true,
+	FailedConnection = true,
+	FailedNonConnection = true,
+	RemoteHangup = true,
+	NoReason = true
+}
 
-local function shouldShowCallEndedSnackbar(EndReason, InitiatorUserId, p1): boolean
-	-- upvalues: FriendsCallingEndReason (copy), GetLocalUserIdModule (copy)
-	return EndReason == FriendsCallingEndReason.Failed or EndReason == FriendsCallingEndReason.RemoteHangup or EndReason == FriendsCallingEndReason.NoReason or (if EndReason == FriendsCallingEndReason.Declined then InitiatorUserId ~= 0 and InitiatorUserId == GetLocalUserIdModule() else EndReason == FriendsCallingEndReason.Canceled and (not p1 and (InitiatorUserId ~= 0 and InitiatorUserId ~= GetLocalUserIdModule())))
+local function _(Canceled, p1, p2): boolean
+	-- upvalues: config (copy), FriendsCallingEndReason (copy), GetLocalUserIdModule (copy)
+	return if config[Canceled.Name] then true elseif Canceled == FriendsCallingEndReason.Declined then p1 ~= 0 and p1 == GetLocalUserIdModule() else Canceled == FriendsCallingEndReason.Canceled and (not p2 and (p1 ~= 0 and p1 ~= GetLocalUserIdModule()))
 end
 
-local config = {
+local config1 = {
 	Phase = true,
 	EndReason = true,
 	IsDeafened = true,
 	ConversationId = true
 }
 
-local function _(p1)
+local _ = function(p1)
 	if typeof(p1) == "EnumItem" then
 		return p1.Name
 	end
@@ -115,7 +123,7 @@ local function disconnectObservedCall(p1)
 end
 
 return function(Object, p2)
-	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FriendsCallingPhase (copy), readCall (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), shouldShowCallEndedSnackbar (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), GetCallEndedSnackbarMessageModule (copy), GetCallSnackbarStoreModule (copy), config (copy)
+	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FriendsCallingPhase (copy), readCall (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), config (copy), FriendsCallingEndReason (copy), GetLocalUserIdModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), GetCallEndedSnackbarMessageModule (copy), GetCallSnackbarStoreModule (copy), config1 (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(true)
@@ -172,10 +180,20 @@ return function(Object, p2)
 	end
 	
 	local function unobserveCall(FriendsCallingInstance)
-		-- upvalues: List (copy), v1 (ref), FFlagFriendsCallingCallEndedSnackbarModule (upval), FriendsCallingPhase (upval), shouldShowCallEndedSnackbar (upval), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), disconnectObservedCall (upval), GetCallEndedSnackbarMessageModule (upval), p2 (copy), GetCallSnackbarStoreModule (upval), publish (copy)
+		-- upvalues: List (copy), v1 (ref), FFlagFriendsCallingCallEndedSnackbarModule (upval), FriendsCallingPhase (upval), config (upval), FriendsCallingEndReason (upval), GetLocalUserIdModule (upval), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), disconnectObservedCall (upval), GetCallEndedSnackbarMessageModule (upval), p2 (copy), GetCallSnackbarStoreModule (upval), publish (copy)
 		for i, value in List do
 			if value.instance == FriendsCallingInstance then
-				local EndReason = if FFlagFriendsCallingCallEndedSnackbarModule and FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and shouldShowCallEndedSnackbar(FriendsCallingInstance.EndReason, FriendsCallingInstance.InitiatorUserId, v1 ~= nil and v1 ~= value) then FriendsCallingInstance.EndReason else nil
+				local EndReason = nil
+				local IsNotValueMatch: boolean = v1 ~= nil and v1 ~= value
+				
+				if FFlagFriendsCallingCallEndedSnackbarModule and FriendsCallingInstance.Phase == FriendsCallingPhase.Ended then
+					local EndReason1 = FriendsCallingInstance.EndReason
+					local InitiatorUserId = FriendsCallingInstance.InitiatorUserId
+					
+					if if config[EndReason1.Name] then true elseif EndReason1 == FriendsCallingEndReason.Declined then InitiatorUserId ~= 0 and InitiatorUserId == GetLocalUserIdModule() else EndReason1 == FriendsCallingEndReason.Canceled and (not IsNotValueMatch and (InitiatorUserId ~= 0 and InitiatorUserId ~= GetLocalUserIdModule())) then
+						EndReason = FriendsCallingInstance.EndReason
+					end
+				end
 				LoggerModule:debug("{} - unobserveCall: callId={}, phase={}", script.Name, FriendsCallingInstance.CallId or "", FriendsCallingInstance.Phase.Name)
 				
 				if FFlagFriendsCallingDebugTraceLuaModule then
@@ -203,22 +221,22 @@ return function(Object, p2)
 						Name = tostring(Phase)
 					until true
 					t.phase = Name
-					local EndReason1 = FriendsCallingInstance.EndReason
+					local EndReason2 = FriendsCallingInstance.EndReason
 					local Name2 = nil
 					repeat
-						if typeof(EndReason1) == "EnumItem" then
-							Name2 = EndReason1.Name
+						if typeof(EndReason2) == "EnumItem" then
+							Name2 = EndReason2.Name
 							break
 						end
-						if typeof(EndReason1) == "table" then
-							local Name3 = EndReason1.Name
+						if typeof(EndReason2) == "table" then
+							local Name3 = EndReason2.Name
 							
 							if typeof(Name3) == "string" then
 								Name2 = Name3
 								break
 							end
 						end
-						Name2 = tostring(EndReason1)
+						Name2 = tostring(EndReason2)
 					until true
 					t.endReason = Name2
 					LogFriendsCallingTelemetryModule(FriendsCallingStore, CallUnobserved, CheckPoint, CallId1, t)
@@ -240,7 +258,7 @@ return function(Object, p2)
 	end
 	
 	local function observeCall(FriendsCallingInstance)
-		-- upvalues: List (copy), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), ArrivalOrder (ref), publish (copy), config (upval)
+		-- upvalues: List (copy), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), ArrivalOrder (ref), publish (copy), config1 (upval)
 		for _, value in List do
 			if value.instance == FriendsCallingInstance then return end
 		end
@@ -292,18 +310,18 @@ return function(Object, p2)
 			LogFriendsCallingTelemetryModule(FriendsCallingStore, CallObserved, CheckPoint, CallId1, t)
 		end
 		ArrivalOrder += 1
-		local config1 = {
+		local config = {
 			instance = FriendsCallingInstance,
 			arrivalOrder = ArrivalOrder,
 			connections = {},
 			participantConnections = {}
 		}
-		table.insert(List, config1)
+		table.insert(List, config)
 		
 		local function _(FriendsCallingParticipant)
-			-- upvalues: config1 (copy), LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
-			if FriendsCallingParticipant.ClassName == "FriendsCallingParticipant" and not config1.participantConnections[FriendsCallingParticipant] then
-				config1.participantConnections[FriendsCallingParticipant] = FriendsCallingParticipant.Changed:Connect(function(Property)
+			-- upvalues: config (copy), LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
+			if FriendsCallingParticipant.ClassName == "FriendsCallingParticipant" and not config.participantConnections[FriendsCallingParticipant] then
+				config.participantConnections[FriendsCallingParticipant] = FriendsCallingParticipant.Changed:Connect(function(Property)
 					-- upvalues: LoggerModule (upval), FriendsCallingParticipant (copy), FriendsCallingInstance (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
 					LoggerModule:debug("{} - child.Changed: property {}, userId={}, callId={}", script.Name, Property, FriendsCallingParticipant.UserId, FriendsCallingInstance.CallId or "")
 					
@@ -340,26 +358,26 @@ return function(Object, p2)
 		end
 		
 		local _ = function(p3)
-			-- upvalues: config1 (copy)
-			local ParticipantConnection = config1.participantConnections[p3]
+			-- upvalues: config (copy)
+			local ParticipantConnection = config.participantConnections[p3]
 			
 			if ParticipantConnection then
 				ParticipantConnection:Disconnect()
-				config1.participantConnections[p3] = nil
+				config.participantConnections[p3] = nil
 			end
 		end
 		
-		table.insert(config1.connections, FriendsCallingInstance.Changed:Connect(function(Property)
-			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), config (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
+		table.insert(config.connections, FriendsCallingInstance.Changed:Connect(function(Property)
+			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), config1 (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
 			LoggerModule:debug("{} - call.Changed: property {}, callId={}, phase={}", script.Name, Property, FriendsCallingInstance.CallId or "", FriendsCallingInstance.Phase.Name)
 			
-			if FFlagFriendsCallingDebugTraceLuaModule and config[Property] then
+			if FFlagFriendsCallingDebugTraceLuaModule and config1[Property] then
 				local FriendsCallingStore = FriendsCallingTelemetrySurfaceModule.FriendsCallingStore
 				local CallPropertyChanged = FriendsCallingTelemetryEventModule.CallPropertyChanged
 				local CheckPoint = FriendsCallingTelemetryEventTypeModule.CheckPoint
 				local CallId = FriendsCallingInstance.CallId
 				local CallId1 = if typeof(CallId) == "string" then CallId else ""
-				local config1 = { property = Property }
+				local config = { property = Property }
 				local FriendsCallingInstanceEntry = FriendsCallingInstance[Property]
 				local Name = nil
 				repeat
@@ -377,13 +395,13 @@ return function(Object, p2)
 					end
 					Name = tostring(FriendsCallingInstanceEntry)
 				until true
-				config1.value = Name
-				LogFriendsCallingTelemetryModule(FriendsCallingStore, CallPropertyChanged, CheckPoint, CallId1, config1)
+				config.value = Name
+				LogFriendsCallingTelemetryModule(FriendsCallingStore, CallPropertyChanged, CheckPoint, CallId1, config)
 			end
 			publish()
 		end))
-		table.insert(config1.connections, FriendsCallingInstance.ChildAdded:Connect(function(Child: Player)
-			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), config1 (copy), publish (upval)
+		table.insert(config.connections, FriendsCallingInstance.ChildAdded:Connect(function(Child: Player)
+			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), config (copy), publish (upval)
 			if Child.ClassName == "FriendsCallingParticipant" then
 				LoggerModule:debug("{} - call.ChildAdded: userId={}, callId={}", script.Name, Child.UserId, FriendsCallingInstance.CallId or "")
 				
@@ -423,8 +441,8 @@ return function(Object, p2)
 					LogFriendsCallingTelemetryModule(FriendsCallingStore, ParticipantAdded, CheckPoint, CallId1, t)
 				end
 			end
-			if Child.ClassName == "FriendsCallingParticipant" and not config1.participantConnections[Child] then
-				config1.participantConnections[Child] = Child.Changed:Connect(function(Property)
+			if Child.ClassName == "FriendsCallingParticipant" and not config.participantConnections[Child] then
+				config.participantConnections[Child] = Child.Changed:Connect(function(Property)
 					-- upvalues: LoggerModule (upval), Child (copy), FriendsCallingInstance (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
 					LoggerModule:debug("{} - child.Changed: property {}, userId={}, callId={}", script.Name, Property, Child.UserId, FriendsCallingInstance.CallId or "")
 					
@@ -454,8 +472,8 @@ return function(Object, p2)
 			end
 			publish()
 		end))
-		table.insert(config1.connections, FriendsCallingInstance.ChildRemoved:Connect(function(Child)
-			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), config1 (copy), publish (upval)
+		table.insert(config.connections, FriendsCallingInstance.ChildRemoved:Connect(function(Child)
+			-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), config (copy), publish (upval)
 			if Child.ClassName == "FriendsCallingParticipant" then
 				LoggerModule:debug("{} - call.ChildRemoved: userId={}, callId={}", script.Name, Child.UserId, FriendsCallingInstance.CallId or "")
 				
@@ -495,18 +513,18 @@ return function(Object, p2)
 					LogFriendsCallingTelemetryModule(FriendsCallingStore, ParticipantRemoved, CheckPoint, CallId1, t)
 				end
 			end
-			local ParticipantConnection = config1.participantConnections[Child]
+			local ParticipantConnection = config.participantConnections[Child]
 			
 			if ParticipantConnection then
 				ParticipantConnection:Disconnect()
-				config1.participantConnections[Child] = nil
+				config.participantConnections[Child] = nil
 			end
 			publish()
 		end))
 		
 		for _, FriendsCallingParticipant in FriendsCallingInstance:GetChildren() do
-			if FriendsCallingParticipant.ClassName == "FriendsCallingParticipant" and not config1.participantConnections[FriendsCallingParticipant] then
-				config1.participantConnections[FriendsCallingParticipant] = FriendsCallingParticipant.Changed:Connect(function(Property)
+			if FriendsCallingParticipant.ClassName == "FriendsCallingParticipant" and not config.participantConnections[FriendsCallingParticipant] then
+				config.participantConnections[FriendsCallingParticipant] = FriendsCallingParticipant.Changed:Connect(function(Property)
 					-- upvalues: LoggerModule (upval), FriendsCallingParticipant (copy), FriendsCallingInstance (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), publish (upval)
 					LoggerModule:debug("{} - child.Changed: property {}, userId={}, callId={}", script.Name, Property, FriendsCallingParticipant.UserId, FriendsCallingInstance.CallId or "")
 					

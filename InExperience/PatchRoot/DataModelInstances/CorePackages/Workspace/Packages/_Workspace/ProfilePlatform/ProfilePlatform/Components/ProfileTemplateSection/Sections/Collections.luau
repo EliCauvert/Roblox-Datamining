@@ -46,7 +46,7 @@ return {
 		for _, item in p2.items do
 			local DataResult = if item.item_type == EnumsModule.ItemTypes.Bundle then MarketplaceBundleStore.getMarketplaceBundleInfo(item.item_id).data(false) else MarketplaceAssetStore.getMarketplaceAssetInfo(item.item_id).data(false)
 			
-			if not DataResult or not DataResult.name or not DataResult.itemRestrictions then
+			if not DataResult or not DataResult.name or not DataResult.itemRestrictions or DataResult.price == nil and DataResult.isOffSale == nil then
 				table.insert(Items, { id = tonumber(item.item_id), itemType = item.item_type })
 			end
 		end
@@ -61,7 +61,10 @@ return {
 					local config = {
 						id = Text,
 						name = value.name,
-						itemRestrictions = value.itemRestrictions
+						itemRestrictions = value.itemRestrictions,
+						price = value.price,
+						isOffSale = value.isOffSale,
+						lowestResalePrice = value.lowestResalePrice
 					}
 					
 					if value.itemType == EnumsModule.ItemTypes.Bundle then

@@ -13,6 +13,7 @@ local SystemMessageModule = require(AppChat.Components.ChatConversation.SystemMe
 local SystemMessageContainerModule = require(AppChat.Components.ChatConversation.SystemMessageContainer)
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
 local FFlagAppChatReactionChipOnLastSegmentModule = require(AppChat.Flags.FFlagAppChatReactionChipOnLastSegment)
+local FFlagAppChatAttachTextToLinkCardModule = require(AppChat.Flags.FFlagAppChatAttachTextToLinkCard)
 
 local function _(Custom, System): boolean
 	-- upvalues: MessageModelModule (copy), EnumMessageTypesModule (copy)
@@ -25,7 +26,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MessageListContextModule (copy), IsPartyExposureAnchorEnabledModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), PartyExposureAnchorModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
+	-- upvalues: ReactModule (copy), MessageListContextModule (copy), IsPartyExposureAnchorEnabledModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), PartyExposureAnchorModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), FFlagAppChatAttachTextToLinkCardModule (copy), ChatMessageModule (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
 	local UseContextResult = ReactModule.useContext(MessageListContextModule)
 	assert(UseContextResult ~= nil, "MessageRow must be rendered inside a MessageListContext provider")
 	local Item = p1.item
@@ -69,7 +70,8 @@ return function(p1)
 				onDetailsOpened = if Item.additionalProps == nil then nil else UseContextResult.onDetailsOpened,
 				openGameDetailsPage = UseContextResult.openGameDetailsPage,
 				openMomentsDeepLink = UseContextResult.openMomentsDeepLink,
-				shareLink = Item.shareLink
+				shareLink = Item.shareLink,
+				attachedLinkCards = if FFlagAppChatAttachTextToLinkCardModule then Item.attachedLinkCards else nil
 			}),
 			content = Item.content,
 			debugElement = StringValue,

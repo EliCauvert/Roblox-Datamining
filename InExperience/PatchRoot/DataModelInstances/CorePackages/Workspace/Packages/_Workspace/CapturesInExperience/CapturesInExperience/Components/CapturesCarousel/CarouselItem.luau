@@ -6,19 +6,24 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local MemoizeFunction = require(Parent1.AppCommonLib).memoize
 local UseScreenSizeFunction = require(Parent1.RobloxAppHooks).useScreenSize
 local UseStyleFunction = require(Parent1.UIBlox).Core.Style.useStyle
+local CanViewScene3DModule = require(Parent.Scene3DViewer.canViewScene3D)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local GetContentFromObjectFunction = CapturesCommonModule.Utils.getContentFromObject
 local GetCaptureSizeModule = require(Parent.Utils.getCaptureSize)
+local InlineScene3DContainerModule = require(Parent.Components.Scene3DViewer.InlineScene3DContainer)
 local MediaPlayer = CapturesCommonModule.Components.MediaPlayer
 local Scene3DSnapshotLabelModule = require(Parent.Components.Common.Scene3DSnapshotLabel)
+local Scene3DViewerControlModule = require(Parent.Components.Scene3DViewer.Scene3DViewerControl)
 local _ = require(Parent.Types)
 local UseHasScene3DSnapshotModule = require(Parent.Hooks.useHasScene3DSnapshot)
 local UseLoadedImageAspectRatioFunction = require(Parent.Hooks.useLoadedImageAspectRatio).useLoadedImageAspectRatio
+local UseScene3DViewerToggleModule = require(Parent.Components.Scene3DViewer.useScene3DViewerToggle)
 local FFlagUseMediaPlayerInCarousel = require(Parent1.SharedFlags).FFlagUseMediaPlayerInCarousel
 local FFlagUseRbxstorageInGalleryModule = require(Parent.Flags.FFlagUseRbxstorageInGallery)
 local FFlagCapturesCarouselMomentsButtonModule = require(Parent.Flags.FFlagCapturesCarouselMomentsButton)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
 local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local MemoizeResult = MemoizeFunction(function(Vector, Vector1): Vector2
 	local XRatio = Vector.X / Vector.Y
 	local X = Vector1.X
@@ -53,7 +58,7 @@ local _ = function(Vector, Vector1): UDim2
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseScreenSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetCaptureSizeModule (copy), MemoizeResult (copy), UserGameSettings (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagUseMediaPlayerInCarousel (copy), GetContentFromObjectFunction (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), UseHasScene3DSnapshotModule (copy), UseLoadedImageAspectRatioFunction (copy), getCapturesItemSize (copy), MediaPlayer (copy), FFlagUseRbxstorageInGalleryModule (copy), getDeleteTransitionTransparency (copy), Scene3DSnapshotLabelModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseScreenSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetCaptureSizeModule (copy), MemoizeResult (copy), UserGameSettings (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagUseMediaPlayerInCarousel (copy), GetContentFromObjectFunction (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), UseHasScene3DSnapshotModule (copy), CanViewScene3DModule (copy), UseScene3DViewerToggleModule (copy), UseLoadedImageAspectRatioFunction (copy), getCapturesItemSize (copy), MediaPlayer (copy), FFlagUseRbxstorageInGalleryModule (copy), getDeleteTransitionTransparency (copy), InlineScene3DContainerModule (copy), Scene3DViewerControlModule (copy), Scene3DSnapshotLabelModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local ItemSize = p1.itemSize
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
@@ -228,9 +233,15 @@ return function(p1)
 		end, { IsIsPlaybackPaused })
 	end
 	local ContentFromObject = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then GetContentFromObjectFunction(p1.capture) else p1.capture.contentId
-	local UseHasScene3DSnapshotModuleResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then UseHasScene3DSnapshotModule(p1.capture, p1.isSelected == true) else false
+	local UseHasScene3DSnapshotModuleResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule or FFlagCapturesGalleryScene3DViewerModule then UseHasScene3DSnapshotModule(p1.capture, p1.isSelected == true) else false
+	local UseMemoResult1 = if FFlagCapturesGalleryScene3DViewerModule then ReactModule.useMemo(function()
+		-- upvalues: UseHasScene3DSnapshotModuleResult (copy), CanViewScene3DModule (upval), p1 (copy)
+		return UseHasScene3DSnapshotModuleResult and CanViewScene3DModule(p1.capture)
+	end, { UseHasScene3DSnapshotModuleResult, p1.capture }) else false
+	local UseScene3DViewerToggleModuleResult = if FFlagCapturesGalleryScene3DViewerModule then UseScene3DViewerToggleModule(p1.capture, UseMemoResult1 and (IsCaptureTypeMatch and not p1.isDisabled), UseBindingResult) else nil
+	local IsShown = UseScene3DViewerToggleModuleResult ~= nil and UseScene3DViewerToggleModuleResult.isShown
 	local Capture = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then p1.capture else p1.capture.videoCapture
-	local UseLoadedImageAspectRatioResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then UseLoadedImageAspectRatioFunction(FFlagEnableCapturesGalleryRetrievalCoreScriptModule and (UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch)) else nil
+	local UseLoadedImageAspectRatioResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule or FFlagCapturesGalleryScene3DViewerModule then UseLoadedImageAspectRatioFunction(FFlagEnableCapturesGalleryRetrievalCoreScriptModule and (UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch)) else nil
 	local CreateElementFunction = ReactModule.createElement
 	local v1 = "Frame"
 	local config = {
@@ -275,7 +286,7 @@ return function(p1)
 			Position = UDim2.fromScale(0.5, 0.5),
 			ScaleType = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then Enum.ScaleType.Fit else Enum.ScaleType.Crop,
 			Size = if p1.fadeOutBinding then p1.fadeOutBinding:map(getCapturesItemSize) else UDim2.fromScale(1, 1),
-			Visible = UseStateResult ~= Vector2.new(0, 0)
+			Visible = UseStateResult ~= Vector2.new(0, 0) and not IsShown
 		}) else nil,
 		CaptureVideo = if IsCaptureTypeMatch1 then if FFlagUseMediaPlayerInCarousel then ReactModule.createElement(MediaPlayer, {
 			BorderSizePixel = 0,
@@ -339,7 +350,7 @@ return function(p1)
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromScale(1, 1)
 		}),
-		Scene3DSnapshotBounds = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule and UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch then ReactModule.createElement("Frame", {
+		Scene3DSnapshotBounds = if (FFlagCapturesGalleryScene3DSnapshotIndicatorModule or FFlagCapturesGalleryScene3DViewerModule) and (UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch) then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ZIndex = 4,
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -356,7 +367,13 @@ return function(p1)
 					return p2 or UseScreenSizeResult.X / UseScreenSizeResult.Y
 				end) else UseScreenSizeResult.X / UseScreenSizeResult.Y
 			}) else nil,
-			Scene3DSnapshotIndicator = ReactModule.createElement(Scene3DSnapshotLabelModule, {})
+			InlineScene3D = if IsShown and ContentFromObject ~= nil then ReactModule.createElement(InlineScene3DContainerModule, {
+				ZIndex = 0,
+				capture = p1.capture,
+				thumbnail = ContentFromObject
+			}) else nil,
+			Scene3DViewerControl = if FFlagCapturesGalleryScene3DViewerModule and UseScene3DViewerToggleModuleResult then ReactModule.createElement(Scene3DViewerControlModule, { ZIndex = 2, toggle = UseScene3DViewerToggleModuleResult }) else nil,
+			Scene3DSnapshotIndicator = if FFlagCapturesGalleryScene3DViewerModule and not FFlagCapturesGalleryScene3DSnapshotIndicatorModule then nil else ReactModule.createElement(Scene3DSnapshotLabelModule, {})
 		}) else nil,
 		FullScreenBackground = if FFlagUseMediaPlayerInCarousel and UseStateResult1 then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0,

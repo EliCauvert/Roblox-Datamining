@@ -13,6 +13,7 @@ local ConstantsModule = require(Parent.Constants)
 local GetAvatarAssetsModule = require(Parent.Utils.getAvatarAssets)
 local GetScreenshotHudModule = require(Parent.Utils.getScreenshotHud)
 local GetUserMetadataModule = require(Parent.Utils.getUserMetadata)
+local GetScene3DViewerStoreModule = require(Parent.Stores.GetScene3DViewerStore)
 local IsEligibleForMomentsModule = require(Parent.Utils.isEligibleForMoments)
 local IXPServiceWrapper = require(Parent1.IXPServiceWrapper).IXPServiceWrapper
 local LogCaptureEndLayerExposureModule = require(Parent.Utils.logCaptureEndLayerExposure)
@@ -31,6 +32,9 @@ local FFlagBuildExperienceInGameCaptureToChat = require(Parent1.SharedFlags).FFl
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
 local FFlagCapturesInExpAttachScene3DSnapshotModule = require(Parent.Flags.FFlagCapturesInExpAttachScene3DSnapshot)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
+local FFlagCapturesInExpScene3DSnapshotEnvironmentModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotEnvironment)
+local FFlagCapturesInExpScene3DSnapshotTerrainModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotTerrain)
 local FFlagCapturesInExpScene3DSnapshotExperienceGuiModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotExperienceGui)
 local FFlagCapturesInExpScene3DSnapshotAdornedGuisModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotAdornedGuis)
 local FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboards)
@@ -78,9 +82,10 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (copy), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (copy), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy)
+	-- upvalues: FFlagCapturesGalleryScene3DViewerModule (copy), GetScene3DViewerStoreModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (copy), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (copy), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (copy), FFlagCapturesInExpScene3DSnapshotEnvironmentModule (copy), FFlagCapturesInExpScene3DSnapshotTerrainModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy)
 	return function(p2)
-		-- upvalues: FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (upval), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (upval), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval)
+		-- upvalues: FFlagCapturesGalleryScene3DViewerModule (upval), GetScene3DViewerStoreModule (upval), FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (upval), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (upval), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (upval), FFlagCapturesInExpScene3DSnapshotEnvironmentModule (upval), FFlagCapturesInExpScene3DSnapshotTerrainModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval)
+		if FFlagCapturesGalleryScene3DViewerModule and GetScene3DViewerStoreModule(false).getShownCapture(false) ~= nil then return end
 		local Flag = false
 		local Flag1 = false
 		
@@ -161,6 +166,12 @@ return function(p1)
 			end
 			if FFlagCapturesInExpScene3DSnapshotAdornedGuisModule then
 				t.includeAdornedGuis = true
+			end
+			if FFlagCapturesInExpScene3DSnapshotEnvironmentModule then
+				t.includeEnvironment = true
+			end
+			if FFlagCapturesInExpScene3DSnapshotTerrainModule then
+				t.includeTerrain = true
 			end
 			local Success, Result = pcall(CaptureSnapshotTree, t)
 			

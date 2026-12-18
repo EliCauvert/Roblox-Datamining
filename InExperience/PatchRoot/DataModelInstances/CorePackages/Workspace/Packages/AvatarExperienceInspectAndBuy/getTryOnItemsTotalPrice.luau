@@ -1,0 +1,1 @@
+﻿return (require(script.Parent.Parent._Workspace.AvatarExperienceInspectAndBuy.AvatarExperienceInspectAndBuy.Utils.getTryOnItemsTotalPrice))

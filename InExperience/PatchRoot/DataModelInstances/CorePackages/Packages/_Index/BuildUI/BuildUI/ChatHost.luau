@@ -10,5 +10,6 @@ return {
 	Translator = require(script.Localization.Translator),
 	chatTelemetry = require(script.chatTelemetry),
 	copyToClipboard = require(script.copyToClipboard),
-	createBuildTelemetryObserver = require(script.createBuildTelemetryObserver)
+	createBuildTelemetryObserver = require(script.createBuildTelemetryObserver),
+	sendAgentTurnFeedback = require(script.sendAgentTurnFeedback)
 }

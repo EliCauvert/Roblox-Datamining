@@ -24,6 +24,7 @@ local GetDeepLinkStoreModule = require(Moments.Stores.GetDeepLinkStore)
 local CreateUserMomentsFeedSourceModule = require(Moments.Stores.GetMomentsStore.createUserMomentsFeedSource)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 local UseCreationEntryModule = require(Moments.Hooks.useCreationEntry)
+local UseResetTeleportingOnGameLeaveModule = require(Moments.Hooks.useResetTeleportingOnGameLeave)
 local UseUploadHostModule = require(Moments.Hooks.useUploadHost)
 local LogCreateIntentModule = require(Moments.Analytics.logCreateIntent)
 local LogMomentsLayerExposureFunction = MomentsCommonModule.Utils.logMomentsLayerExposure
@@ -34,6 +35,7 @@ local MomentsFeedTypeModule = require(Moments.Enums.MomentsFeedType)
 local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
 local FFlagMomentsPersonalizedRecommendationsEntryPoint = SharedFlagsModule.FFlagMomentsPersonalizedRecommendationsEntryPoint
 local MomentsImmersiveNavigationMenu = game:DefineFastFlag("MomentsImmersiveNavigationMenu", false)
+local MomentsImmersiveResetTeleportOnLeave = game:DefineFastFlag("MomentsImmersiveResetTeleportOnLeave", false)
 local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRenderAvatarPostsInFeed
 local CreateSignalTrackerFunction = require(Moments.SignalTracker).createSignalTracker
 local View = FoundationModule.View
@@ -63,7 +65,7 @@ local function PushedFeedSafeAreaProvider(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), FFlagEnableArgus (copy), CreateSignalTrackerFunction (copy), FFlagMomentsOptimisticProfilePending (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), LogCreateIntentModule (copy), FunnelEventNames (copy), UseMomentsGatingFunction (copy), ImmersiveFeedKind (copy), GetDeepLinkStoreModule (copy), FFlagMomentsStatsDeepLink (copy), CreateUserMomentsFeedSourceModule (copy), IsStudioModule (copy), SharedFlagsModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), FFlagMomentsSurfaceEngagementTelemetry (copy), CreateRecommendationTelemetryFunction (copy), MomentsFeedTypeModule (copy), LogMomentsLayerExposureFunction (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), UseNavigationFocusFunction (copy), UseSignalStateFunction (copy), FeedPlaybackSuspension (copy), GetMomentsPreferencesStoreModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPoint (copy), AccountSettingsCoveringModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), FFlagMomentsFlushDwellBeforeNavigation (copy), UseNavigationFunction (copy), RoactNavigationModule (copy), MomentsImmersiveNavigationMenu (copy), MomentsBackHeaderModule (copy), MomentsFeedSurfaceModule (copy), PushedFeedSafeAreaProvider (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ConstantsModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy), MomentsHostShellModule (copy), FFlagMomentsAvatarLookTryOn (copy)
+	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), FFlagEnableArgus (copy), CreateSignalTrackerFunction (copy), FFlagMomentsOptimisticProfilePending (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), LogCreateIntentModule (copy), FunnelEventNames (copy), UseMomentsGatingFunction (copy), ImmersiveFeedKind (copy), GetDeepLinkStoreModule (copy), FFlagMomentsStatsDeepLink (copy), CreateUserMomentsFeedSourceModule (copy), IsStudioModule (copy), SharedFlagsModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), FFlagMomentsSurfaceEngagementTelemetry (copy), CreateRecommendationTelemetryFunction (copy), MomentsFeedTypeModule (copy), LogMomentsLayerExposureFunction (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), UseNavigationFocusFunction (copy), UseSignalStateFunction (copy), FeedPlaybackSuspension (copy), GetMomentsPreferencesStoreModule (copy), MomentsImmersiveResetTeleportOnLeave (copy), UseResetTeleportingOnGameLeaveModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPoint (copy), AccountSettingsCoveringModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), FFlagMomentsFlushDwellBeforeNavigation (copy), UseNavigationFunction (copy), RoactNavigationModule (copy), MomentsImmersiveNavigationMenu (copy), MomentsBackHeaderModule (copy), MomentsFeedSurfaceModule (copy), PushedFeedSafeAreaProvider (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ConstantsModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy), MomentsHostShellModule (copy), FFlagMomentsAvatarLookTryOn (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
@@ -213,6 +215,10 @@ return ReactModule.memo(function(p1)
 	local UseNavigationFocusResult = UseNavigationFocusFunction()
 	local UseSignalStateResult = UseSignalStateFunction(FeedPlaybackSuspension.getSuspended)
 	local UseSignalStateResult1 = UseSignalStateFunction(GetMomentsPreferencesStoreModule(false).getIsTeleporting)
+	
+	if MomentsImmersiveResetTeleportOnLeave then
+		UseResetTeleportingOnGameLeaveModule()
+	end
 	local UseSignalStateResult2 = UseSignalStateFunction(ReportModalCovering.getCovering)
 	local UseSignalStateResult3 = if FFlagMomentsPersonalizedRecommendationsEntryPoint then UseSignalStateFunction(AccountSettingsCoveringModule.getCovering) else false
 	local NoUseSignalStateResult3: boolean = UseNavigationFocusResult and (not UseSignalStateResult and (not UseSignalStateResult1 and (not UseSignalStateResult2 and (not IsCreating and not UseSignalStateResult3))))

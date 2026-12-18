@@ -3,7 +3,7 @@ local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local DisplayBackground = require(Parent.EditProfileBackground).DisplayBackground
-local BuyActionBar = require(Parent.AvatarExperienceInspectAndBuy).Components.BuyActionBar
+local BuyActionBarModule = require(Parent.AvatarExperienceInspectAndBuy.BuyActionBar)
 local DashModule = require(Parent.Dash)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local AppFocusRoot = FocusNavigationUtilsModule.AppFocusRoot
@@ -37,7 +37,7 @@ local _ = require(script.Parent.SpinnableAvatarViewport.Types)
 local IsItemPurchasableFunction = require(script.Parent.InspectAvatarUtils).isItemPurchasable
 
 return function(p1)
-	-- upvalues: FFlagProfileInspectAvatarSpin (copy), UseLocalizationFunction (copy), ItemDisplayHelpersModule (copy), FFlagProfileInspectAvatarBackgroundModule (copy), UseTokensFunction (copy), ReactModule (copy), DashModule (copy), CatalogItemRowCardContainerModule (copy), IsItemPurchasableFunction (copy), FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav (copy), InputHandlersModule (copy), View (copy), Image (copy), SpinnableAvatarViewportContainerModule (copy), DisplayBackground (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy), Text (copy), Skeleton (copy), Divider (copy), BuyActionBar (copy), FFlagProfileInspectAvatarBuyAllModule (copy), FFlagProfileInspectAvatarSlideIn (copy), ScrollView (copy), ScrollBarVisibility (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy)
+	-- upvalues: FFlagProfileInspectAvatarSpin (copy), UseLocalizationFunction (copy), ItemDisplayHelpersModule (copy), FFlagProfileInspectAvatarBackgroundModule (copy), UseTokensFunction (copy), ReactModule (copy), DashModule (copy), CatalogItemRowCardContainerModule (copy), IsItemPurchasableFunction (copy), FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav (copy), InputHandlersModule (copy), View (copy), Image (copy), SpinnableAvatarViewportContainerModule (copy), DisplayBackground (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy), Text (copy), Skeleton (copy), Divider (copy), BuyActionBarModule (copy), FFlagProfileInspectAvatarBuyAllModule (copy), FFlagProfileInspectAvatarSlideIn (copy), ScrollView (copy), ScrollBarVisibility (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy)
 	local OnBuyItem = if FFlagProfileInspectAvatarSpin then p1.onBuyItem else nil
 	local UseLocalizationResult = UseLocalizationFunction({
 		buyItems = "Feature.Catalog.Label.BuyItems",
@@ -223,7 +223,7 @@ return function(p1)
 	config2.ScrollWrapper = CreateElementFunction6(View, config3, t)
 	config2.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
 	config2.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
-		ActionBar = ReactModule.createElement(BuyActionBar, {
+		ActionBar = ReactModule.createElement(BuyActionBarModule, {
 			priceLabel = {
 				leftLabel = UseLocalizationResult.buyHeader,
 				priceInRobux = tostring(p1.purchaseSummary.totalPrice)
@@ -284,7 +284,7 @@ return function(p1)
 		config7.ScrollWrapper = CreateElementFunction3(View, config71, t1)
 		config7.FooterDivider = ReactModule.createElement(Divider, { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 1) })
 		config7.Footer = ReactModule.createElement(View, { tag = "size-full-2500 bg-surface-0", LayoutOrder = 5 }, {
-			ActionBar = ReactModule.createElement(BuyActionBar, {
+			ActionBar = ReactModule.createElement(BuyActionBarModule, {
 				priceLabel = {
 					leftLabel = UseLocalizationResult.buyHeader,
 					priceInRobux = tostring(p1.purchaseSummary.totalPrice)

@@ -1,6 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local _ = require(Parent.Squads.PartyStatesInChat)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseStartPartyFromEndedCardModule = require(script.Parent.useStartPartyFromEndedCard)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -12,7 +13,7 @@ return function(p1)
 		tapToStartNewParty = "Feature.Squads.Action.TapToStartNewParty"
 	})
 	local UseTokensResult = UseTokensFunction()
-	local UseStartPartyFromEndedCardModuleResult = UseStartPartyFromEndedCardModule(p1.conversationId, p1.squadLocation)
+	local UseStartPartyFromEndedCardModuleResult = UseStartPartyFromEndedCardModule(p1.conversationId, p1.squadLocation, p1.analyticsInfo)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		AutomaticSize = Enum.AutomaticSize.Y,

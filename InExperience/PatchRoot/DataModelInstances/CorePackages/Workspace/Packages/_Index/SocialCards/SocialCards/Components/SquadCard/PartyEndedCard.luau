@@ -1,6 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local _ = require(Parent.Squads.PartyStatesInChat)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local GetEndedCardFacesModule = require(script.Parent.getEndedCardFaces)
@@ -20,7 +21,7 @@ return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseStartPartyFromEndedCardModule (copy), UseSelectorFunction (copy), selectIsBlockedByMe (copy), ReactModule (copy), GetEndedCardFacesModule (copy), FoundationModule (copy), AvatarGroup (copy), InputSize (copy), AvatarGroupType (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ party = "Feature.Squads.Label.Party" })
-	local UseStartPartyFromEndedCardModuleResult = UseStartPartyFromEndedCardModule(p1.conversationId, p1.squadLocation)
+	local UseStartPartyFromEndedCardModuleResult = UseStartPartyFromEndedCardModule(p1.conversationId, p1.squadLocation, p1.analyticsInfo)
 	local UseSelectorResult = UseSelectorFunction(selectIsBlockedByMe)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GetEndedCardFacesModule (upval), p1 (copy), UseSelectorResult (copy)

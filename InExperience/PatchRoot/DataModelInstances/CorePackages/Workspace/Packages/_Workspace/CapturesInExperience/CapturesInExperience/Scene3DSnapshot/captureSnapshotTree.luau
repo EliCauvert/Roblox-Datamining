@@ -1,7 +1,10 @@
 ﻿local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local FFlagCapturesInExpScene3DSnapshotEnvironmentModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotEnvironment)
 local SelectSnapshotSourcesModule = require(script.Parent.selectSnapshotSources)
+local FFlagCapturesInExpScene3DSnapshotTerrainModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotTerrain)
+local FIntCapturesInExpScene3DSnapshotTerrainMaxCellsModule = require(Parent.Flags.FIntCapturesInExpScene3DSnapshotTerrainMaxCells)
 local FFlagCapturesInExpScene3DSnapshotExperienceGuiModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotExperienceGui)
 local FFlagCapturesInExpScene3DSnapshotAdornedGuisModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotAdornedGuis)
 local FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboards)
@@ -9,6 +12,57 @@ local CaptureServiceModule = require(Parent.Services.CaptureService)
 
 local function _(Vector): Vector3
 	return (Vector3.new(math.floor(Vector.X / 4) * 4, math.floor(Vector.Y / 4) * 4, math.floor(Vector.Z / 4) * 4))
+end
+
+local _ = function(p1)
+	local SizeRatio = p1.Size / 2
+	local CeilResultDelta = ((p1.CFrame.Position + SizeRatio) / 4):Ceil() - ((p1.CFrame.Position - SizeRatio) / 4):Floor()
+	
+	return CeilResultDelta.X * CeilResultDelta.Y * CeilResultDelta.Z
+end
+
+local function frustumBox(p1, Tangent, Tangent1, ScaledSmallest): Region3
+	local X = ScaledSmallest * Tangent
+	local Y = ScaledSmallest * Tangent1
+	local PositionDelta = p1.Position - vector.create(30, 30, 30)
+	local NewPosition = p1.Position + vector.create(30, 30, 30)
+	
+	for _, value in {
+		Vector3.new(X, Y, -ScaledSmallest),
+		Vector3.new(-X, Y, -ScaledSmallest),
+		Vector3.new(X, -Y, -ScaledSmallest),
+		(Vector3.new(-X, -Y, -ScaledSmallest))
+	} do
+		local v1 = p1 * value
+		PositionDelta = PositionDelta:Min(v1)
+		NewPosition = NewPosition:Max(v1)
+	end
+	return Region3.new(PositionDelta, NewPosition)
+end
+
+local function terrainRegionFor(CameraCFrame, FieldOfView: number, XRatio, Degrees: number, MaxDepth)
+	-- upvalues: frustumBox (copy), FIntCapturesInExpScene3DSnapshotTerrainMaxCellsModule (copy)
+	local Radians = math.rad(Degrees)
+	local Radians1 = math.rad(FieldOfView / 2)
+	local Tangent = math.tan((math.min(math.atan(math.tan(Radians1) * XRatio) + Radians, 1.53588974175501)))
+	local Tangent1 = math.tan((math.min(Radians1 + Radians, 1.53588974175501)))
+	local FrustumBoxResult = frustumBox(CameraCFrame, Tangent, Tangent1, 0)
+	local SizeRatio = FrustumBoxResult.Size / 2
+	local CeilResultDelta = ((FrustumBoxResult.CFrame.Position + SizeRatio) / 4):Ceil() - ((FrustumBoxResult.CFrame.Position - SizeRatio) / 4):Floor()
+	local Largest = math.max(FIntCapturesInExpScene3DSnapshotTerrainMaxCellsModule, CeilResultDelta.X * CeilResultDelta.Y * CeilResultDelta.Z)
+	local ScaledSmallest = MaxDepth
+	local FrustumBoxResult1 = frustumBox(CameraCFrame, Tangent, Tangent1, ScaledSmallest)
+	local SizeRatio1 = FrustumBoxResult1.Size / 2
+	local CeilResultDelta1 = ((FrustumBoxResult1.CFrame.Position + SizeRatio1) / 4):Ceil() - ((FrustumBoxResult1.CFrame.Position - SizeRatio1) / 4):Floor()
+	local ScaledX = CeilResultDelta1.X * CeilResultDelta1.Y * CeilResultDelta1.Z
+	while Largest < ScaledX do
+		ScaledSmallest *= math.min((Largest / ScaledX) ^ 0.3333333333333333, 0.95)
+		FrustumBoxResult1 = frustumBox(CameraCFrame, Tangent, Tangent1, ScaledSmallest)
+		local SizeRatio2 = FrustumBoxResult1.Size / 2
+		local CeilResultDelta2 = ((FrustumBoxResult1.CFrame.Position + SizeRatio2) / 4):Ceil() - ((FrustumBoxResult1.CFrame.Position - SizeRatio2) / 4):Floor()
+		ScaledX = CeilResultDelta2.X * CeilResultDelta2.Y * CeilResultDelta2.Z
+	end
+	return FrustumBoxResult1
 end
 
 local _ = function(Object)
@@ -87,24 +141,24 @@ local function experienceScreenGuis(ExperienceGuiRoot)
 	return List
 end
 
-local _ = function(Parent, p1)
+local _ = function(Parent, p2)
 	local Parent1 = Parent
-	local v1 = nil
+	local v2 = nil
 	while Parent1 ~= nil do
-		v1 = p1[Parent1]
+		v2 = p2[Parent1]
 		
-		if v1 ~= nil then
-			return v1, Parent1
+		if v2 ~= nil then
+			return v2, Parent1
 		end
 		Parent1 = Parent1.Parent
 	end
 	return nil, nil
 end
 
-local function pathFromSource(p2, Adornee)
+local function pathFromSource(p3, Adornee)
 	local List = {}
 	local Adornee1 = Adornee
-	while Adornee1 ~= p2 do
+	while Adornee1 ~= p3 do
 		local Parent = Adornee1.Parent
 		local Ordinal = 0
 		
@@ -124,28 +178,28 @@ local function pathFromSource(p2, Adornee)
 	return List
 end
 
-local function resolvePath(p3, Path)
-	local Object = p3
-	local v2 = nil
+local function resolvePath(p4, Path)
+	local Object = p4
+	local v3 = nil
 	
 	for _, value in Path do
 		local Count = 0
-		v2 = nil
+		v3 = nil
 		
 		for _, child in Object:GetChildren() do
 			if child.Name == value.name and child.ClassName == value.className then
 				Count += 1
 				
 				if Count == value.ordinal then
-					v2 = child
+					v3 = child
 					break
 				end
 			end
 		end
-		if v2 == nil then
+		if v3 == nil then
 			return nil
 		end
-		Object = v2
+		Object = v3
 	end
 	return Object
 end
@@ -161,64 +215,64 @@ local function collectPlayerGuiSurfaceGuis(ExperienceGuiRoot, List)
 	end
 end
 
-local function collectAdornedGuis(SurfaceGuis, p4, List, List1)
+local function collectAdornedGuis(SurfaceGuis, p5, List, List1)
 	-- upvalues: pathFromSource (copy)
 	for _, surfaceGui in SurfaceGuis do
 		local Adornee = surfaceGui.Adornee
 		
 		if surfaceGui.Enabled and Adornee ~= nil then
 			local Parent = surfaceGui
-			local v3 = nil
 			local v4 = nil
+			local v5 = nil
 			while Parent ~= nil do
-				v3 = p4[Parent]
+				v4 = p5[Parent]
 				
-				if v3 == nil then
+				if v4 == nil then
 					Parent = Parent.Parent
 					continue
 				end
-				v4 = v3
-				if v4 == nil and surfaceGui:FindFirstAncestorWhichIsA("LayerCollector") == nil then
+				v5 = v4
+				if v5 == nil and surfaceGui:FindFirstAncestorWhichIsA("LayerCollector") == nil then
 					local Parent1 = Adornee
-					local v5 = nil
 					local v6 = nil
+					local v7 = nil
 					local SourceIndex = nil
 					while Parent1 ~= nil do
-						v5 = p4[Parent1]
+						v6 = p5[Parent1]
 						
-						if v5 == nil then
+						if v6 == nil then
 							Parent1 = Parent1.Parent
 							continue
 						end
-						SourceIndex = v5
-						v6 = Parent1
-						if SourceIndex ~= nil and v6 ~= nil then
+						SourceIndex = v6
+						v7 = Parent1
+						if SourceIndex ~= nil and v7 ~= nil then
 							table.insert(List, surfaceGui)
 							table.insert(List1, {
 								gui = surfaceGui,
 								guiIndex = #List,
 								sourceIndex = SourceIndex,
-								path = pathFromSource(v6, Adornee)
+								path = pathFromSource(v7, Adornee)
 							})
 						end
 					end
 					SourceIndex = nil
-					v6 = nil
+					v7 = nil
 				end
 			end
-			v4 = nil
+			v5 = nil
 		end
 	end
 end
 
-local _ = function(p5, p6): boolean
-	return p5 ~= nil and (p5.ClassName == p6.ClassName and p5.Name == p6.Name)
+local _ = function(p6, p7): boolean
+	return p6 ~= nil and (p6.ClassName == p7.ClassName and p6.Name == p7.Name)
 end
 
-local function mayBeRemoved(Parent, p5, p6): boolean
+local function mayBeRemoved(Parent, p6, p7): boolean
 	local Object = Parent
-	while Object ~= nil and Object ~= p5 do
-		if Object:IsA("Sound") or Object:IsA("AudioPlayer") or Object:IsA("Explosion") or p6 and Object:IsA("BillboardGui") then
+	while Object ~= nil and Object ~= p6 do
+		if Object:IsA("Sound") or Object:IsA("AudioPlayer") or Object:IsA("Explosion") or p7 and Object:IsA("BillboardGui") then
 			return true
 		end
 		Object = Object.Parent
@@ -226,15 +280,15 @@ local function mayBeRemoved(Parent, p5, p6): boolean
 	return false
 end
 
-local function pruneGuiClone(GetPlayerGui)
-	for _, descendant in GetPlayerGui:GetDescendants() do
+local function pruneGuiClone(Object)
+	for _, descendant in Object:GetDescendants() do
 		if descendant:IsA("GuiObject") and not descendant.Visible or descendant:IsA("LayerCollector") then
 			descendant:Destroy()
 		end
 	end
 end
 
-local function attachAdornedGuis(List, p7, Roots, IsHideNameplatesAndBillboards)
+local function attachAdornedGuis(List, p8, Roots, IsHideNameplatesAndBillboards)
 	-- upvalues: resolvePath (copy), mayBeRemoved (copy), pruneGuiClone (copy)
 	local Root1 = nil
 	for _, value in List do
@@ -248,9 +302,9 @@ local function attachAdornedGuis(List, p7, Roots, IsHideNameplatesAndBillboards)
 				local Parent = nil
 				repeat
 					if Root1 ~= nil then
-						local v7 = p7[value.sourceIndex]
+						local v8 = p8[value.sourceIndex]
 						
-						if Root1 ~= nil and (Root1.ClassName == v7.ClassName and Root1.Name == v7.Name) then
+						if Root1 ~= nil and (Root1.ClassName == v8.ClassName and Root1.Name == v8.Name) then
 							Parent = resolvePath(Root1, value.path)
 							break
 						end
@@ -273,19 +327,19 @@ end
 return {
 	HEADER_NAME = "SnapshotHeader",
 	AVATAR_DESCRIPTION_NAME = "Scene3DInspectDescription",
-	captureSnapshotTree = function(p8)
-		-- upvalues: Workspace (copy), Players (copy), SelectSnapshotSourcesModule (copy), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (copy), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (copy), experienceScreenGuis (copy), collectPlayerGuiSurfaceGuis (copy), collectAdornedGuis (copy), CaptureServiceModule (copy), attachAdornedGuis (copy), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (copy), pruneGuiClone (copy), freeze (copy)
-		local P27 = p8 or {}
-		local Camera = P27.camera or Workspace.CurrentCamera
+	captureSnapshotTree = function(p9)
+		-- upvalues: Workspace (copy), Players (copy), SelectSnapshotSourcesModule (copy), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (copy), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (copy), experienceScreenGuis (copy), collectPlayerGuiSurfaceGuis (copy), collectAdornedGuis (copy), FFlagCapturesInExpScene3DSnapshotEnvironmentModule (copy), FFlagCapturesInExpScene3DSnapshotTerrainModule (copy), terrainRegionFor (copy), CaptureServiceModule (copy), attachAdornedGuis (copy), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (copy), pruneGuiClone (copy), freeze (copy)
+		local P36 = p9 or {}
+		local Camera = P36.camera or Workspace.CurrentCamera
 		
 		if Camera == nil then
 			return nil
 		end
 		local LocalPlayer = Players.LocalPlayer
 		
-		local function getPlayerGui()
-			-- upvalues: P27 (copy), LocalPlayer (copy)
-			local ExperienceGuiRoot = P27.experienceGuiRoot
+		local function _()
+			-- upvalues: P36 (copy), LocalPlayer (copy)
+			local ExperienceGuiRoot = P36.experienceGuiRoot
 			
 			if not ExperienceGuiRoot then
 				if LocalPlayer ~= nil then
@@ -296,26 +350,27 @@ return {
 			return ExperienceGuiRoot
 		end
 		
-		local MaxDepth = P27.maxDepth or 800
-		local FovMargin = P27.fovMargin or 25
+		local MaxDepth = P36.maxDepth or 800
+		local FovMargin = P36.fovMargin or 25
 		local CameraCFrame = Camera.CFrame
 		local FieldOfView = Camera.FieldOfView
 		local XRatio = Camera.ViewportSize.X / math.max(Camera.ViewportSize.Y, 1)
 		local SelectSnapshotSourcesModuleResult = SelectSnapshotSourcesModule({
 			nearRadius = 30,
-			root = P27.sceneRoot or Workspace,
+			root = P36.sceneRoot or Workspace,
 			cameraCFrame = CameraCFrame,
 			fieldOfView = FieldOfView,
 			aspect = XRatio,
 			maxDepth = MaxDepth,
 			fovMargin = FovMargin,
-			localCharacter = P27.localCharacter or (if LocalPlayer == nil then nil else LocalPlayer.Character),
-			collectSurfaceGuis = FFlagCapturesInExpScene3DSnapshotAdornedGuisModule and P27.includeAdornedGuis == true
+			localCharacter = P36.localCharacter or (if LocalPlayer == nil then nil else LocalPlayer.Character),
+			collectSurfaceGuis = FFlagCapturesInExpScene3DSnapshotAdornedGuisModule and P36.includeAdornedGuis == true
 		})
 		
 		if #SelectSnapshotSourcesModuleResult.looseParts == 0 and #SelectSnapshotSourcesModuleResult.characters == 0 then
 			return nil
 		end
+		local IsIncludeTerrain = P36.includeTerrain == true
 		local SnapshotHeader = Instance.new("Configuration")
 		SnapshotHeader.Name = "SnapshotHeader"
 		local Position = CameraCFrame.Position
@@ -326,14 +381,14 @@ return {
 		SnapshotHeader:SetAttribute("SelectionFovMarginDeg", FovMargin)
 		SnapshotHeader:SetAttribute("SelectionMaxDepth", MaxDepth)
 		SnapshotHeader:SetAttribute("SelectionNearRadius", 30)
-		local ExperienceScreenGuisResult = if FFlagCapturesInExpScene3DSnapshotExperienceGuiModule and P27.includeExperienceGui then experienceScreenGuis(P27.experienceGuiRoot or (if LocalPlayer == nil then nil else LocalPlayer:FindFirstChildOfClass("PlayerGui"))) else {}
+		local ExperienceScreenGuisResult = if FFlagCapturesInExpScene3DSnapshotExperienceGuiModule and P36.includeExperienceGui then experienceScreenGuis(P36.experienceGuiRoot or (if LocalPlayer == nil then nil else LocalPlayer:FindFirstChildOfClass("PlayerGui"))) else {}
 		
 		if #ExperienceScreenGuisResult > 0 then
 			SnapshotHeader:SetAttribute("GuiViewportSize", Camera.ViewportSize)
 			SnapshotHeader:SetAttribute("GuiInsetTopLeft", (game:GetService("GuiService"):GetGuiInset()))
 		end
 		local Copy = table.clone(SelectSnapshotSourcesModuleResult.looseParts)
-		local v8 = #Copy + 1
+		local v9 = #Copy + 1
 		
 		for _, character in SelectSnapshotSourcesModuleResult.characters do
 			table.insert(Copy, character)
@@ -343,14 +398,14 @@ return {
 		end
 		local t = {}
 		
-		if FFlagCapturesInExpScene3DSnapshotAdornedGuisModule and P27.includeAdornedGuis then
+		if FFlagCapturesInExpScene3DSnapshotAdornedGuisModule and P36.includeAdornedGuis then
 			local t1 = {}
 			
-			for i = 1, v8 + #SelectSnapshotSourcesModuleResult.characters - 1 do
+			for i = 1, v9 + #SelectSnapshotSourcesModuleResult.characters - 1 do
 				t1[Copy[i]] = i
 			end
 			local t2 = {}
-			local ExperienceGuiRoot = P27.experienceGuiRoot or (if LocalPlayer == nil then nil else LocalPlayer:FindFirstChildOfClass("PlayerGui"))
+			local ExperienceGuiRoot = P36.experienceGuiRoot or (if LocalPlayer == nil then nil else LocalPlayer:FindFirstChildOfClass("PlayerGui"))
 			
 			if ExperienceGuiRoot ~= nil then
 				collectPlayerGuiSurfaceGuis(ExperienceGuiRoot, t2)
@@ -360,7 +415,43 @@ return {
 		end
 		table.insert(Copy, SnapshotHeader)
 		local Success, Result = pcall(function()
-			-- upvalues: CaptureServiceModule (upval), Copy (copy)
+			-- upvalues: FFlagCapturesInExpScene3DSnapshotEnvironmentModule (upval), P36 (copy), FFlagCapturesInExpScene3DSnapshotTerrainModule (upval), IsIncludeTerrain (copy), terrainRegionFor (upval), CameraCFrame (copy), FieldOfView (copy), XRatio (copy), FovMargin (copy), MaxDepth (copy), CaptureServiceModule (upval), Copy (copy)
+			local IsIncludeEnvironment: boolean = FFlagCapturesInExpScene3DSnapshotEnvironmentModule and P36.includeEnvironment == true
+			
+			if FFlagCapturesInExpScene3DSnapshotTerrainModule and IsIncludeTerrain then
+				local TerrainRegionForResult = terrainRegionFor(CameraCFrame, FieldOfView, XRatio, FovMargin, MaxDepth)
+				debug.profilebegin("captureSnapshotTree CloneForSnapshot terrain")
+				local Success, Result = pcall(function()
+					-- upvalues: CaptureServiceModule (upval), Copy (upval), IsIncludeEnvironment (copy), TerrainRegionForResult (copy)
+					return CaptureServiceModule:CloneForSnapshot(Copy, true, IsIncludeEnvironment, TerrainRegionForResult)
+				end)
+				debug.profileend()
+				
+				if not Success and IsIncludeEnvironment then
+					warn("CloneForSnapshot with the environment and terrain failed, retrying without the environment:", Result)
+					debug.profilebegin("captureSnapshotTree CloneForSnapshot terrain")
+					Success, Result = pcall(function()
+						-- upvalues: CaptureServiceModule (upval), Copy (upval), TerrainRegionForResult (copy)
+						return CaptureServiceModule:CloneForSnapshot(Copy, true, false, TerrainRegionForResult)
+					end)
+					debug.profileend()
+				end
+				if Success then
+					return Result
+				end
+				warn("CloneForSnapshot with terrain failed, retrying without it:", Result)
+			end
+			if IsIncludeEnvironment then
+				local Success1, Result1 = pcall(function()
+					-- upvalues: CaptureServiceModule (upval), Copy (upval)
+					return CaptureServiceModule:CloneForSnapshot(Copy, true, true)
+				end)
+				
+				if Success1 then
+					return Result1
+				end
+				warn("CloneForSnapshot with the environment failed, retrying without it:", Result1)
+			end
 			return CaptureServiceModule:CloneForSnapshot(Copy, true)
 		end)
 		SnapshotHeader:Destroy()
@@ -370,19 +461,22 @@ return {
 			
 			return nil
 		end
+		if Result == nil then
+			return nil
+		end
 		local Roots = Result:GetRoots()
 		
 		if FFlagCapturesInExpScene3DSnapshotAdornedGuisModule and #t > 0 then
-			attachAdornedGuis(t, Copy, Roots, FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule and P27.hideNameplatesAndBillboards == true)
+			attachAdornedGuis(t, Copy, Roots, FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule and P36.hideNameplatesAndBillboards == true)
 		end
 		if FFlagCapturesInExpScene3DSnapshotExperienceGuiModule then
-			local v9 = v8 + #SelectSnapshotSourcesModuleResult.characters
+			local v10 = v9 + #SelectSnapshotSourcesModuleResult.characters
 			
-			for i1, value1 in ExperienceScreenGuisResult do
-				getPlayerGui = Roots[v9 + i1 - 1]
+			for i2, value1 in ExperienceScreenGuisResult do
+				local Root = Roots[v10 + i2 - 1]
 				
-				if getPlayerGui ~= nil and (getPlayerGui ~= nil and (getPlayerGui.ClassName == value1.ClassName and getPlayerGui.Name == value1.Name)) then
-					pruneGuiClone(getPlayerGui)
+				if Root ~= nil and (Root ~= nil and (Root.ClassName == value1.ClassName and Root.Name == value1.Name)) then
+					pruneGuiClone(Root)
 				end
 			end
 		end
@@ -392,7 +486,7 @@ return {
 			end
 			freeze(root)
 		end
-		if FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule and P27.hideNameplatesAndBillboards then
+		if FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule and P36.hideNameplatesAndBillboards then
 			for _, root1 in Roots do
 				for _, descendant1 in root1:GetDescendants() do
 					if descendant1:IsA("BillboardGui") then
@@ -408,8 +502,8 @@ return {
 				end
 			end
 		end
-		for i2, character1 in SelectSnapshotSourcesModuleResult.characters do
-			local Root = Roots[v8 + i2 - 1]
+		for i1, character1 in SelectSnapshotSourcesModuleResult.characters do
+			local Root = Roots[v9 + i1 - 1]
 			
 			if Root ~= nil and Root.ClassName == character1.ClassName and Root.Name == character1.Name then
 				local Humanoid = character1:FindFirstChildOfClass("Humanoid")

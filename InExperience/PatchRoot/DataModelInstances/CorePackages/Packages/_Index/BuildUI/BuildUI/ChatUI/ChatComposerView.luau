@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local ChatAttachmentMenuModule = require(script.Parent.ChatAttachmentMenu)
 local ChatComposerAttachmentRowModule = require(script.Parent.ChatComposerAttachmentRow)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local ChatTypesModule = require(BuildUI.ChatCore.chatTypes)
 local ModelPickerViewModule = require(script.Parent.ModelPickerView)
@@ -22,7 +23,9 @@ local function _(Text: string): string
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), ChatHostModule (copy), SplitPastedTextFunction (copy), ButtonVariant (copy), ChatTypesModule (copy), View (copy), ChatComposerAttachmentRowModule (copy), ChatAttachmentMenuModule (copy), ModelPickerViewModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Composer (copy), Text (copy)
+	-- upvalues: ChatDensityContextModule (copy), ReactModule (copy), ChatHostModule (copy), SplitPastedTextFunction (copy), ButtonVariant (copy), ChatTypesModule (copy), View (copy), ChatComposerAttachmentRowModule (copy), ChatAttachmentMenuModule (copy), ModelPickerViewModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Composer (copy), Text (copy)
+	local UseChatDensityResult = ChatDensityContextModule.useChatDensity()
+	local Density = Frame.density or UseChatDensityResult
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
 		-- upvalues: Frame (copy)
 		return string.gsub(Frame.composerText:getValue(), "^%s*(.-)%s*$", "%1") ~= ""
@@ -82,10 +85,12 @@ return function(Frame)
 	local UseStateResult1 = not IsIsReadOnly and (NoIsAssistantResponding and (Frame.isSendBlocked ~= true and (UseStateResult or IsHasSendableAttachments)))
 	local CHATQUESTIONCOMPOSERANSWER = if IsCanSendWhileResponding then ChatHostModule.ChatStringKeys.CHAT_QUESTION_COMPOSER_ANSWER else ChatHostModule.ChatStringKeys.CHAT_COMPOSER_PLACEHOLDER
 	local Placeholder = Frame.placeholder or ChatHostModule.Translator:FormatByKey(CHATQUESTIONCOMPOSERANSWER)
+	local UseRefResult1 = ReactModule.useRef(nil)
+	local TextBoxRef = Frame.textBoxRef or UseRefResult1
 	local UseResult = ReactModule.useCallback(function(Text: string)
-		-- upvalues: Frame (copy), SplitPastedTextFunction (upval), UseRefResult (copy), UseStateResult2 (copy)
-		if Frame.onTextPasted ~= nil and Frame.textBoxRef ~= nil and Frame.textBoxRef.current ~= nil then
-			local Current = Frame.textBoxRef.current
+		-- upvalues: Frame (copy), TextBoxRef (copy), SplitPastedTextFunction (upval), UseRefResult (copy), UseStateResult2 (copy)
+		if Frame.onTextPasted ~= nil and TextBoxRef.current ~= nil then
+			local Current = TextBoxRef.current
 			local Value = Frame.composerText:getValue()
 			local SplitPastedTextResult = SplitPastedTextFunction(Value, Text, Current.getCursorPosition() or -1)
 			
@@ -111,7 +116,7 @@ return function(Frame)
 		Frame.onComposerChanged,
 		Frame.onTextPasted,
 		Frame.composerText,
-		Frame.textBoxRef
+		TextBoxRef
 	})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: Frame (copy), IsHasSendableAttachments (copy), IsIsReadOnly (copy), NoIsAssistantResponding (copy), UseRefResult (copy), UseStateResult2 (copy)
@@ -251,13 +256,13 @@ return function(Frame)
 			onChanged = UseResult,
 			onReturnPressed = UseResult1,
 			placeholder = Placeholder,
-			density = Frame.density,
+			density = Density,
 			isDisabled = IsIsReadOnly1,
 			hasError = IsNotComposerErrorTextMatch,
 			layout = Inline,
 			minLines = Frame.minLines,
 			maxLines = Frame.maxLines,
-			textBoxRef = Frame.textBoxRef,
+			textBoxRef = TextBoxRef,
 			header = Element,
 			leading = Element1,
 			trailing = Element2

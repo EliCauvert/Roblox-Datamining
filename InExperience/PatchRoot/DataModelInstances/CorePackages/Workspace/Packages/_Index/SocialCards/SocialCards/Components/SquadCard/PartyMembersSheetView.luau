@@ -3,6 +3,7 @@ local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
+local Strings = require(Parent.Squads.PartyStatesInChat).Strings
 local _ = require(Parent.ReactFocusNavigation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local Avatar = FoundationModule.Avatar
@@ -18,7 +19,7 @@ local EventMap = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), Avatar (copy), Text (copy), Sheet (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), Strings (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), Avatar (copy), Text (copy), Sheet (copy), FoundationModule (copy)
 	local OnCloseFunction = p1.onClose
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactModule (upval), View (upval), Avatar (upval), Text (upval)
@@ -76,7 +77,7 @@ return function(p1)
 			Title = ReactModule.createElement(Text, {
 				tag = "size-full-0 auto-y text-heading-medium text-align-x-left text-truncate-end",
 				testId = "party-members-sheet--title",
-				Text = UseLocalizationFunction({ party = "Feature.Squads.Label.Party" }).party
+				Text = UseLocalizationFunction({ party = Strings.Party.key }).party
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, {}, {

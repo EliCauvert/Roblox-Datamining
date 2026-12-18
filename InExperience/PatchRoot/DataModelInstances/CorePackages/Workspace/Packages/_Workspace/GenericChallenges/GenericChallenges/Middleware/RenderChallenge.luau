@@ -10,10 +10,11 @@ local BuildCredentialsProtocolHookModule = require(script.Parent.Hooks.BuildCred
 local ErrorKindModule = require(GenericChallenges.Types.ErrorKind)
 local CompletionDataToRawHeadersModule = require(GenericChallenges.Utils.completionDataToRawHeaders)
 local EnableRejectPromiseOnWebviewClosed = game:DefineFastFlag("EnableRejectPromiseOnWebviewClosed", false)
+local FFlagDisconnectChallengeWebViewOnDismissModule = require(script.Parent.Flags.FFlagDisconnectChallengeWebViewOnDismiss)
 local _ = require(GenericChallenges.Parent.LuauPolyfill)
 
 return function(p1)
-	-- upvalues: ChallengeWebViewModule (copy), GetLocalizedTitleModule (copy), EnableRejectPromiseOnWebviewClosed (copy), ConstantsModule (copy), BuildHybridCallbackModule (copy), BuildCredentialsProtocolHookModule (copy), ChallengeErrorModule (copy), ErrorKindModule (copy), CompletionDataToRawHeadersModule (copy), InitializeHybridCallbackModule (copy)
+	-- upvalues: ChallengeWebViewModule (copy), GetLocalizedTitleModule (copy), EnableRejectPromiseOnWebviewClosed (copy), ConstantsModule (copy), BuildHybridCallbackModule (copy), BuildCredentialsProtocolHookModule (copy), ChallengeErrorModule (copy), ErrorKindModule (copy), CompletionDataToRawHeadersModule (copy), FFlagDisconnectChallengeWebViewOnDismissModule (copy), InitializeHybridCallbackModule (copy)
 	if p1.rawResponseHeaders == nil then
 		assert(p1.callbacks ~= nil, "Callbacks must be specified in manual challenge mode")
 		assert(p1.challengeParameters ~= nil, "Challenge parameters must be specified in manual challenge mode")
@@ -107,9 +108,13 @@ return function(p1)
 				end
 			}))
 			NewChallengeWebView:setCloseCallback(function()
-				-- upvalues: Flag1 (ref), p1 (copy), ChallengeErrorModule (upval), ErrorKindModule (upval), RawResponseHeader (copy)
+				-- upvalues: Flag1 (ref), p1 (copy), ChallengeErrorModule (upval), ErrorKindModule (upval), RawResponseHeader (copy), FFlagDisconnectChallengeWebViewOnDismissModule (upval), NewChallengeWebView (copy)
 				if not Flag1 then
 					p1.reject(ChallengeErrorModule.new(ErrorKindModule.Invalidated, { challengeType = RawResponseHeader }))
+					
+					if FFlagDisconnectChallengeWebViewOnDismissModule then
+						NewChallengeWebView:disconnect()
+					end
 				end
 			end)
 		else

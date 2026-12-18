@@ -1,66 +1,28 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
 local AddMessageModule = require(script.Parent.Parent.Parent.Utils.addMessage)
-local ConstantsModule = require(script.Parent.Constants)
+local GetRobloxUrlMatchesModule = require(script.Parent.getRobloxUrlMatches)
 local FFlagAppChatFullPlaintextBeforeGameCardsModule = require(AppChat.Flags.FFlagAppChatFullPlaintextBeforeGameCards)
-local UrlMatchingModule = require(Parent.UrlMatching)
-local CryoModule = require(Parent.Cryo)
-local Text = require(Parent.AppCommonLib).Text
-local Regex = UrlMatchingModule.Regex
-local ZeroOrOneOfResult = Regex.zeroOrOneOf(Regex.SLASH .. ConstantsModule.LOCALE_LANGUAGE_PATTERN .. Regex.zeroOrOneOf(Regex.DASH .. ConstantsModule.LOCALE_COUNTRY_PATTERN))
-local NewResult = UrlMatchingModule.UrlProcessor.new({
-	protocolStrict = false,
-	subdomainStrict = false,
-	trimPunctuation = true,
-	domainsPatterns = CryoModule.List.map(ConstantsModule.ROBLOX_DOMAIN_PATTERNS, function(Text): string
-		-- upvalues: ZeroOrOneOfResult (copy)
-		return Text .. ZeroOrOneOfResult
-	end),
-	subdomainPatterns = { UrlMatchingModule.Constants.ANY_DOMAIN_NAME }
-}, (require(script.Parent.RobloxUrlMap)))
-
-local function _(p1, Text)
-	-- upvalues: CryoModule (copy)
-	return CryoModule.List.filterMap(p1, function(p2)
-		-- upvalues: CryoModule (upval), Text (copy)
-		local Result = p2.result
-		
-		return if Result == nil then nil elseif Result.shareLink and Result.shareLink.version == 2 then CryoModule.Dictionary.join(p2, {
-			result = CryoModule.Dictionary.join(Result, {
-				shareLink = CryoModule.Dictionary.join(Result.shareLink, { url = Text:sub(p2.startIndex, p2.endIndex) })
-			})
-		}) else p2
-	end)
-end
+local Text = require(AppChat.Parent.AppCommonLib).Text
 
 return function(Text1: string)
-	-- upvalues: NewResult (copy), CryoModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), AddMessageModule (copy), Text (copy)
+	-- upvalues: GetRobloxUrlMatchesModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), AddMessageModule (copy), Text (copy)
 	local List = {}
-	local FilterMapResult = CryoModule.List.filterMap(NewResult:process(Text1), function(p1)
-		-- upvalues: CryoModule (upval), Text1 (copy)
-		local Result = p1.result
-		
-		return if Result == nil then nil elseif Result.shareLink and Result.shareLink.version == 2 then CryoModule.Dictionary.join(p1, {
-			result = CryoModule.Dictionary.join(Result, {
-				shareLink = CryoModule.Dictionary.join(Result.shareLink, { url = Text1:sub(p1.startIndex, p1.endIndex) })
-			})
-		}) else p1
-	end)
+	local RobloxUrlMatchesModule = GetRobloxUrlMatchesModule(Text1)
 	
 	if FFlagAppChatFullPlaintextBeforeGameCardsModule then
 		List = AddMessageModule(List, Text1)
 		
-		for _, value in FilterMapResult do
+		for _, value in RobloxUrlMatchesModule do
 			table.insert(List, value.result)
 		end
 		return List
 	else
-		if FilterMapResult == nil or #FilterMapResult == 0 then
+		if RobloxUrlMatchesModule == nil or #RobloxUrlMatchesModule == 0 then
 			return AddMessageModule(List, Text1)
 		end
 		local NewEndIndex = 1
 		
-		for _, value1 in FilterMapResult do
+		for _, value1 in RobloxUrlMatchesModule do
 			List = AddMessageModule(List, Text.Trim(Text1:sub(NewEndIndex, value1.startIndex - 1)))
 			table.insert(List, value1.result)
 			NewEndIndex = value1.endIndex + 1

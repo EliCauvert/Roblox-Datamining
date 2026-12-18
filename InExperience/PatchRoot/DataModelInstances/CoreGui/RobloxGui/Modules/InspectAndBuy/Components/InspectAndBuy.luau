@@ -53,9 +53,8 @@ local GetCharacterModelFromUserIdModule = require(Parent.Thunks.GetCharacterMode
 local GetPlayerNameModule = require(Parent.Thunks.GetPlayerName)
 local InspectAndBuyContextModule = require(Parent.Components.InspectAndBuyContext)
 local CloseOverlayModule = require(Parent.Actions.CloseOverlay)
-local AvatarExperienceInspectAndBuyModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
-local GetViewTypeFunction = AvatarExperienceInspectAndBuyModule.Utils.getViewType
-local InspectAndBuyVersion = AvatarExperienceInspectAndBuyModule.Enums.InspectAndBuyVersion
+local GetViewTypeModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.getViewType)
+local InspectAndBuyVersion = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy).Enums.InspectAndBuyVersion
 local AvatarExperienceFlagsModule = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local FFlagEnableInspectAndBuyV2RootFlag = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag
 local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlagsModule.FFlagAXEnableInspectAndBuyFocusNavigation
@@ -93,11 +92,11 @@ function InspectAndBuy.configureInputType(p1, p2)
 end
 
 function InspectAndBuy.updateView(p1)
-	-- upvalues: FFlagAXEnableNewInspectAndBuyContainerModule (copy), SetViewModule (copy), GetViewTypeFunction (copy), ConstantsModule (copy)
+	-- upvalues: FFlagAXEnableNewInspectAndBuyContainerModule (copy), SetViewModule (copy), GetViewTypeModule (copy), ConstantsModule (copy)
 	local ViewportSize = workspace.CurrentCamera.ViewportSize
 	
 	if FFlagAXEnableNewInspectAndBuyContainerModule then
-		p1.state.store:dispatch(SetViewModule(GetViewTypeFunction(ViewportSize)))
+		p1.state.store:dispatch(SetViewModule(GetViewTypeModule(ViewportSize)))
 		
 		return
 	else

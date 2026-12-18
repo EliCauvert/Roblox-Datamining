@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local AnswerFormModule = require(script.Parent.AnswerForm)
 local AssistantTurnViewModule = require(script.Parent.AssistantTurnView)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHistoryLoadingStateModule = require(script.Parent.ChatHistoryLoadingState)
 local ChatHostModule = require(BuildUI.ChatHost)
 local ChatScrollAnchorContextModule = require(script.Parent.ChatScrollAnchorContext)
@@ -84,8 +85,9 @@ end, function(Frame, Frame1)
 end)
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ChatCoreModule (copy), ChatHistoryLoadingStateModule (copy), Text (copy), ChatHostModule (copy), MemoResult (copy), View (copy), AnswerFormModule (copy), ChatScrollAnchorContextModule (copy), ScrollView (copy), Visibility (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), ReactModule (copy), ChatCoreModule (copy), ChatHistoryLoadingStateModule (copy), Text (copy), ChatHostModule (copy), MemoResult (copy), View (copy), AnswerFormModule (copy), ChatScrollAnchorContextModule (copy), ScrollView (copy), Visibility (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local HasAnswerForm = Frame.answerForm ~= nil
 	local IsShowScrollToBottom = Frame.showScrollToBottom ~= false
 	local UseRefResult = ReactModule.useRef(nil)
@@ -165,9 +167,9 @@ return function(Frame)
 		elseif Frame.renderEmptyState == nil then
 			Elements.EmptyState = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "auto-xy text-body-medium content-muted text-wrap",
 				testId = "ChatUI.MessageList.EmptyState",
-				Text = ChatHostModule.Translator:FormatByKey(ChatHostModule.ChatStringKeys.CHAT_COMPOSER_PLACEHOLDER)
+				Text = ChatHostModule.Translator:FormatByKey(ChatHostModule.ChatStringKeys.CHAT_COMPOSER_PLACEHOLDER),
+				tag = `auto-xy {UseChatTypographyTagsResult.body} content-muted text-wrap`
 			})
 		else
 			Elements.EmptyState = Frame.renderEmptyState()

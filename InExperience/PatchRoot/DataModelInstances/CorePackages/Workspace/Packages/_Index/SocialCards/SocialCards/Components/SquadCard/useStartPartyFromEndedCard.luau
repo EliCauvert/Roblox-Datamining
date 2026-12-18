@@ -1,5 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local ReactModule = require(Parent.React)
+local PartyStatesInChatModule = require(Parent.Squads.PartyStatesInChat)
 local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -13,8 +14,8 @@ local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = require(Parent.SharedFlags).FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 
-return function(ConversationId, SquadLocation)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseCurrentSquadIdFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseCanAccessPartyModule (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), SquadButtonClickIntentionEnum (copy), EventNamesModule (copy), SquadButtonSourceEnum (copy), LeaveSquadFunction (copy), SquadPromptType (copy)
+return function(ConversationId, SquadLocation, p1)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseCurrentSquadIdFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseCanAccessPartyModule (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), SquadButtonClickIntentionEnum (copy), PartyStatesInChatModule (copy), EventNamesModule (copy), SquadButtonSourceEnum (copy), LeaveSquadFunction (copy), SquadPromptType (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseCurrentSquadIdResult = UseCurrentSquadIdFunction()
@@ -27,19 +28,21 @@ return function(ConversationId, SquadLocation)
 	local IsUseCurrentSquadParentChannelIdResultMatch = UseCurrentSquadParentChannelIdResult == ConversationId
 	local View = if IsUseCurrentSquadParentChannelIdResultMatch then SquadButtonClickIntentionEnum.View elseif UseParentChannelHasGroupUpResult then SquadButtonClickIntentionEnum.Join else SquadButtonClickIntentionEnum.Create
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseContextResult (copy), EventNamesModule (upval), ConversationId (copy), SquadButtonSourceEnum (upval), UseCurrentSquadIdResult (copy), SquadLocation (copy), View (copy)
+		-- upvalues: PartyStatesInChatModule (upval), p1 (copy), UseContextResult (copy), EventNamesModule (upval), ConversationId (copy), SquadButtonSourceEnum (upval), UseCurrentSquadIdResult (copy), SquadLocation (copy), View (copy)
+		local v1 = if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then p1 else nil
 		UseContextResult.fireSquadAnalytics(EventNamesModule.EnterSquadButtonPressed, {
 			conversationId = ConversationId,
 			squadButtonSource = SquadButtonSourceEnum.PartyEndedCard,
 			squadId = UseCurrentSquadIdResult,
 			squadLocation = SquadLocation,
-			userIntention = View
+			userIntention = View,
+			partyState = if v1 then v1.partyState else nil,
+			cardVariant = if v1 then v1.cardVariant else nil,
+			surface = if v1 then v1.surface else nil,
+			partyStatesCell = if v1 then v1.partyStatesCell else nil
 		})
 	end, {
-		View,
-		UseCurrentSquadIdResult,
-		ConversationId,
-		SquadLocation,
+		p1, View, UseCurrentSquadIdResult, ConversationId, SquadLocation,
 		UseContextResult.fireSquadAnalytics
 	})
 	local UseResult1 = ReactModule.useCallback(function()

@@ -1,14 +1,12 @@
 ﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(AvatarExperienceCatalog.Stores.createAXShoppingCartStore)
-local UseTimedOptionsFtuxModule = require(AvatarExperienceCatalog.Hooks.useTimedOptionsFtux)
-local FFlagAXMISWithBlackbird = require(Parent.SharedFlags).FFlagAXMISWithBlackbird
-local FFlagAXDurables2Option = require(Parent.AvatarExperienceFlags).FFlagAXDurables2Option
-local _2OptionOfferPillTooltipTimeout = game:DefineFastInt("2OptionOfferPillTooltipTimeout", 5)
+local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagAXMISWithBlackbird (copy), FFlagAXDurables2Option (copy), UseTimedOptionsFtuxModule (copy), _2OptionOfferPillTooltipTimeout (copy)
+	-- upvalues: ReactModule (copy), FFlagAXMISWithBlackbird (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: p1 (copy)
 		if p1.timedOptions then
@@ -44,31 +42,9 @@ return function(p1)
 		p1.selectedTimedOptionIndexInReducer,
 		if FFlagAXMISWithBlackbird then p1.timedOptions else nil
 	})
-	local v1 = nil
-	local UseStateResult2_1 = nil
 	
-	if FFlagAXDurables2Option then
-		local UseTimedOptionsFtuxModuleResult = UseTimedOptionsFtuxModule()
-		v1, UseStateResult2_1 = ReactModule.useState(UseTimedOptionsFtuxModuleResult.shouldShow2OptionOfferPillTooltip())
-		ReactModule.useEffect(function()
-			-- upvalues: v1 (ref), _2OptionOfferPillTooltipTimeout (upval), UseStateResult2_1 (ref), UseTimedOptionsFtuxModuleResult (copy)
-			local DelayedThread = if v1 then task.delay(_2OptionOfferPillTooltipTimeout, function()
-				-- upvalues: UseStateResult2_1 (upval), UseTimedOptionsFtuxModuleResult (upval)
-				UseStateResult2_1(false)
-				UseTimedOptionsFtuxModuleResult.hide2OptionOfferPillTooltip()
-			end) else nil
-			
-			return function()
-				-- upvalues: DelayedThread (copy)
-				if DelayedThread then
-					task.cancel(DelayedThread)
-				end
-			end
-		end, { v1, UseStateResult2_1, UseTimedOptionsFtuxModuleResult })
-	end
 	return {
 		selectedTimedOptionPrice = UseStateResult,
-		setSelectedTimedOptionPrice = UseStateResult2,
-		showOfferPillTooltip = if FFlagAXDurables2Option then v1 else nil
+		setSelectedTimedOptionPrice = UseStateResult2
 	}
 end

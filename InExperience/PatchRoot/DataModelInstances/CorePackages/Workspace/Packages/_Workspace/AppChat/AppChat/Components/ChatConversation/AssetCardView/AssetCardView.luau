@@ -19,8 +19,10 @@ local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseTextSizeOffsetFunction = FoundationModule.Hooks.useTextSizeOffset
 local ConstantsModule = require(AppChat.Constants)
 local FFlagAppChatGenericShareLinkPreviewModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkPreview)
+local FFlagAppChatAttachTextToLinkCardModule = require(AppChat.Flags.FFlagAppChatAttachTextToLinkCard)
 local GetGroupCornerRadiiModule = require(AppChat.Components.ChatConversation.Grouping.getGroupCornerRadii)
 local LoadFoundationCloudAssetModule = require(AppChat.Utils.loadFoundationCloudAsset)
+local UseRegisterCardOpenActionModule = require(script.Parent.useRegisterCardOpenAction)
 local Status = require(script.Parent.AssetCardTypes).Status
 local Frozen = table.freeze({ Transparency = 1, Color3 = Color3.new(1, 1, 1) })
 
@@ -231,7 +233,7 @@ local function ActionButton(Frame: Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), ConstantsModule (copy), Status (copy), GetGroupCornerRadiiModule (copy), ReactModule (copy), View (copy), ErrorContent (copy), Media (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), Title (copy), Subtitle (copy), GameStats (copy), ActionButton (copy)
+	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), ConstantsModule (copy), Status (copy), FFlagAppChatAttachTextToLinkCardModule (copy), UseRegisterCardOpenActionModule (copy), GetGroupCornerRadiiModule (copy), ReactModule (copy), View (copy), ErrorContent (copy), Media (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), Title (copy), Subtitle (copy), GameStats (copy), ActionButton (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseScaledValueResult = UseScaledValueFunction(ConstantsModule.AssetCard.WIDTH)
 	local Size500 = UseTokensResult.Size.Size_500
@@ -241,6 +243,10 @@ return ReactModule.memo(function(Frame)
 	local IsStatusMatch = Frame.status == Status.Ready
 	local IsStatusMatch1 = Frame.status == Status.Error
 	local IsSelectable = IsStatusMatch and Media1.isSelectable
+	
+	if FFlagAppChatAttachTextToLinkCardModule then
+		UseRegisterCardOpenActionModule(if IsStatusMatch then if Footer and Footer.onActivated then Footer.onActivated else Media1.onActivated else nil)
+	end
 	local GroupCornerRadiiModule = GetGroupCornerRadiiModule(Frame.groupShape, Size500)
 	local Config = if Footer then {
 		bottomLeft = 0,

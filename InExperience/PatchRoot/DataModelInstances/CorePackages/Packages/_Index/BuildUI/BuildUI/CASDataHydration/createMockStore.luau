@@ -819,6 +819,20 @@ return function(p1)
 				}
 			end
 		end,
+		[AcpProtocolModule.Methods.PromoActive] = function()
+			return { promo = nil }, nil
+		end,
+		[AcpProtocolModule.Methods.PromoDismiss] = function(p10)
+			-- upvalues: AcpProtocolModule (upval)
+			if typeof(p10.promoId) == "string" and p10.promoId ~= "" then
+				return {}, nil
+			else
+				return nil, {
+					message = "promoId is required",
+					code = AcpProtocolModule.ErrorCodes.InvalidParams
+				}
+			end
+		end,
 		[AcpProtocolModule.Methods.AdCampaignCreate] = function(p10)
 			-- upvalues: AcpProtocolModule (upval)
 			if typeof(p10.universeId) ~= "number" or p10.universeId <= 0 then

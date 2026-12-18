@@ -3791,6 +3791,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is nu een vertrou
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrouwde vriend verwijderd
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Recente activiteit bekijken
+Feature.FriendsCalling.Label.CantCall,Je kunt nu niet bellen
+Feature.FriendsCalling.Label.CantConnect,Je gesprek kan niet worden verbonden
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Je gesprek is beëindigd
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} vrienden geselecteerd
@@ -5214,6 +5216,7 @@ Feature.UniversalShareSheet.Response.SharedMultipleMessages,Berichten zijn verzo
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} anderen
 Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Saves,Keer opgeslagen
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Je kunt niet nog meer gratis privéservers hebben voor deze game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Je kunt niet meer actieve gratis privéservers hebben. Deactiveer eerst een aantal andere servers.
 Feature.VerificationUpsell.Action.AddPhone,Telefoonnummer toevoegen
