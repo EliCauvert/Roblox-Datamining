@@ -402,7 +402,8 @@
 @media (max-width:991px) and (min-width:767px) {
 
     .game-main-content.follow-button-enabled .favorite-follow-vote-share,
-    .builder-font .game-main-content .game-calls-to-action .game-title-container {
+    .builder-font .game-main-content .game-calls-to-action .game-title-container,
+    .builder-font .game-main-content .game-calls-to-action .game-buttons-container {
         padding-left: 12px;
         padding-right: 12px
     }
@@ -640,4 +641,4 @@
     font-weight: var(--font-weight-700)
 }
 
-/*# sourceMappingURL=https://sourcemaps.rbxcdn.com/builder-a069fe31a0d8121b.css.map*/
+/*# sourceMappingURL=https://sourcemaps.rbxcdn.com/builder-6f2d05141fb3f1c2.css.map*/
