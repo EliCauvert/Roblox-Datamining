@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(script.Parent.MessageComposer)
@@ -6,6 +7,7 @@ local _ = require(script.Parent.Parent.Types)
 local PlainTextContentModelModule = require(script.Parent.Parent.ContentKinds.PlainText.PlainTextContentModel)
 local PresetContentModelModule = require(script.Parent.Parent.ContentKinds.Preset.PresetContentModel)
 local EmojiContentModelModule = require(script.Parent.Parent.ContentKinds.Emoji.EmojiContentModel)
+local FFlagExpChatComposerAppChatFeaturesModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerAppChatFeatures)
 local StorySupportModule = {
 	noopDelivery = { sendMessageDraft = function(_) end },
 	draftLabel = function(p1): string
@@ -102,12 +104,12 @@ function StorySupportModule.LogPanel(Frame)
 end
 
 function StorySupportModule.Layout(p2)
-	-- upvalues: ReactModule (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), FFlagExpChatComposerAppChatFeaturesModule (copy)
 	return ReactModule.createElement(FoundationModule.View, { tag = "row gap-large auto-xy" }, {
 		composerColumn = ReactModule.createElement(FoundationModule.View, {
 			tag = "col gap-medium auto-y",
 			LayoutOrder = 1,
-			Size = UDim2.fromOffset(400, 0)
+			Size = UDim2.fromOffset(FFlagExpChatComposerAppChatFeaturesModule and p2.composerWidth or 400, 0)
 		}, {
 			toolbar = if p2.toolbar then ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 1 }, p2.toolbar) else nil,
 			composer = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, p2.composer)

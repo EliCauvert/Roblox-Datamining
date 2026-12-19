@@ -35,6 +35,7 @@ return {
 		FFlagExpChatMessageListScrollParity = require(script.Flags.FFlagExpChatMessageListScrollParity),
 		FFlagExpChatMessageListFinishIntervals = require(script.Flags.FFlagExpChatMessageListFinishIntervals),
 		FFlagExpChatMessageListInlineMetrics = require(script.Flags.FFlagExpChatMessageListInlineMetrics),
+		FFlagExpChatMessageListThreadsAndReactions = require(script.Flags.FFlagExpChatMessageListThreadsAndReactions),
 		FFlagTCWTranslationSupport = require(script.Flags.FFlagTCWTranslationSupport)
 	}
 }

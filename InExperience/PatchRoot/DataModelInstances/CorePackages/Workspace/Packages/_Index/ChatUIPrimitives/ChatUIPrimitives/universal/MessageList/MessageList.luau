@@ -12,14 +12,34 @@ local ObservingUserContextModule = require(script.Parent.ObservingUserContext)
 local TranslationSettingContextModule = require(script.Parent.TranslationSettingContext)
 local InlineAvatarsContextModule = require(script.Parent.InlineAvatarsContext)
 local DisplayModule = require(script.Parent.Display)
+local ReactionActivationContextModule = require(script.Parent.ReactionActivationContext)
+local ThreadActivationContextModule = require(script.Parent.ThreadActivationContext)
 local FFlagExpChatMessageListFinishIntervalsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListFinishIntervals)
 local FFlagExpChatMessageListInlineMetricsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListInlineMetrics)
+local FFlagExpChatMessageListThreadsAndReactionsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListThreadsAndReactions)
 local FFlagExpChatMessageListTranslationAndRephraseModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListTranslationAndRephrase)
 local UseMessageListViewModelModule = require(script.Parent.useMessageListViewModel)
 
 local function MessageListContent(p1)
-	-- upvalues: UseMessageListViewModelModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), ReactModule (copy), SizingModule (copy), MessageListClockModule (copy), HeaderItemModule (copy), FoundationModule (copy), ResponsiveModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), MessageRenderedContextModule (copy), MessageListViewModule (copy), ObservingUserContextModule (copy), FFlagExpChatMessageListTranslationAndRephraseModule (copy), TranslationSettingContextModule (copy)
+	-- upvalues: UseMessageListViewModelModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), FFlagExpChatMessageListThreadsAndReactionsModule (copy), ReactModule (copy), SizingModule (copy), MessageListClockModule (copy), HeaderItemModule (copy), FoundationModule (copy), ResponsiveModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), MessageRenderedContextModule (copy), MessageListViewModule (copy), ThreadActivationContextModule (copy), ReactionActivationContextModule (copy), ObservingUserContextModule (copy), FFlagExpChatMessageListTranslationAndRephraseModule (copy), TranslationSettingContextModule (copy)
 	local UseMessageListViewModelModuleResult = UseMessageListViewModelModule(p1)
+	local ObservingUserId = if p1.observingUserId == "" then nil else p1.observingUserId
+	local UseMemoResult = if FFlagExpChatMessageListThreadsAndReactionsModule then ReactModule.useMemo(function()
+		-- upvalues: p1 (copy)
+		return { onThreadActivated = p1.onThreadActivated }
+	end, { p1.onThreadActivated }) else nil
+	local UseMemoResult1 = if FFlagExpChatMessageListThreadsAndReactionsModule then ReactModule.useMemo(function()
+		-- upvalues: p1 (copy)
+		return {
+			onReactionToggled = p1.onReactionToggled,
+			reactionOptions = p1.reactionOptions,
+			canAddReactions = p1.canAddReactions
+		}
+	end, {
+		p1.onReactionToggled,
+		p1.reactionOptions,
+		p1.canAddReactions
+	}) else nil
 	local Element = ReactModule.createElement(SizingModule.Context.Provider, { value = UseMessageListViewModelModuleResult.sizing }, {
 		Clock = ReactModule.createElement(MessageListClockModule, {
 			enabled = (if FFlagExpChatMessageListInlineMetricsModule then DisplayModule.getMode(p1.display, p1.displayMode) else p1.displayMode) == "discussion"
@@ -39,9 +59,12 @@ local function MessageListContent(p1)
 		})
 	})
 	
-	return ReactModule.createElement(ObservingUserContextModule.Context.Provider, {
-		value = if p1.observingUserId == "" then nil else p1.observingUserId
-	}, {
+	if FFlagExpChatMessageListThreadsAndReactionsModule and UseMemoResult ~= nil and UseMemoResult1 ~= nil then
+		Element = ReactModule.createElement(ThreadActivationContextModule.Context.Provider, { value = UseMemoResult }, {
+			Reactions = ReactModule.createElement(ReactionActivationContextModule.Context.Provider, { value = UseMemoResult1 }, { Sizing = Element })
+		})
+	end
+	return ReactModule.createElement(ObservingUserContextModule.Context.Provider, { value = ObservingUserId }, {
 		Content = if FFlagExpChatMessageListTranslationAndRephraseModule then ReactModule.createElement(TranslationSettingContextModule.Context.Provider, { value = p1.isTranslationSettingEnabled == true }, { Sizing = Element }) else Element
 	})
 end

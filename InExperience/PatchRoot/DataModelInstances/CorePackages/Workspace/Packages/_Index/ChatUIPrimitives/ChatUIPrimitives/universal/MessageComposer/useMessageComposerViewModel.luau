@@ -13,6 +13,7 @@ local GetTextLengthIfValidUtf8Module = require(ChatUIPrimitives.Components.ChatI
 local ModerationTimeoutModule = require(script.Parent.ModerationTimeout)
 local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
 local FFlagExpChatComposerTextWrap = require(Parent.SharedFlags).FFlagExpChatComposerTextWrap
+local FFlagExpChatComposerAppChatFeaturesModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerAppChatFeatures)
 local UseChatInputBarDictationModule = require(ChatUIPrimitives.Components.ChatInputBar.Dictation.useChatInputBarDictation)
 local ComponentsModule = require(Parent.DictationCore.Components)
 local _ = require(Parent.DictationCore.Constants)
@@ -20,7 +21,7 @@ local GetDictationInputModeModule = require(ChatUIPrimitives.Components.ChatInpu
 local DictationWaveformOverlayModule = require(ChatUIPrimitives.Components.ChatInputBar.Dictation.DictationWaveformOverlay)
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), MessageDraftModelModule (copy), MessageDraftFromExpressionContentModule (copy), ModerationTimeoutModule (copy), GetTextLengthIfValidUtf8Module (copy), UseChatInputBarDictationModule (copy), GetDictationInputModeModule (copy), ComponentsModule (copy), DictationWaveformOverlayModule (copy), FFlagExpChatTypingIndicators (copy), FFlagExpChatComposerTextWrap (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), MessageDraftModelModule (copy), MessageDraftFromExpressionContentModule (copy), ModerationTimeoutModule (copy), GetTextLengthIfValidUtf8Module (copy), UseChatInputBarDictationModule (copy), GetDictationInputModeModule (copy), ComponentsModule (copy), DictationWaveformOverlayModule (copy), FFlagExpChatComposerAppChatFeaturesModule (copy), FFlagExpChatTypingIndicators (copy), FFlagExpChatComposerTextWrap (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseCursorResult = FoundationModule.Hooks.useCursor(FoundationModule.Enums.CursorType.RoundedRect)
 	local ModerationTimeout = p1.moderationTimeout
@@ -205,56 +206,124 @@ return function(p1)
 	}) else nil
 	local IsAudioActive = if NoIsNotNone2 then UseChatInputBarDictationModuleResult2.isAudioActive else nil
 	local NoUseChatInputBarDictationModuleResult3 = if NoIsNotNone2 then not UseChatInputBarDictationModuleResult3 else nil
+	local UseMemoResult7 = nil
+	local UseMemoResult5 = nil
+	local UseMemoResult6 = nil
+	
+	if FFlagExpChatComposerAppChatFeaturesModule then
+		local UseRefResult2 = ReactModule.useRef(nil)
+		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
+		local MoreButtonOptions = p1.moreButtonOptions
+		local NoIsNotNone3: boolean = MoreButtonOptions ~= nil and (MoreButtonOptions.enabled ~= false and (NoIsNotNone or UseMemoResult3 == nil))
+		local UseResult7 = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy)
+			UseStateResult2_1(function(p2): boolean
+				return not p2
+			end)
+		end, {})
+		local UseResult8 = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy)
+			UseStateResult2_1(false)
+		end, {})
+		local UseResult9 = ReactModule.useCallback(function(p2)
+			-- upvalues: UseStateResult2_1 (copy), MoreButtonOptions (copy)
+			UseStateResult2_1(false)
+			
+			if MoreButtonOptions ~= nil then
+				MoreButtonOptions.onActivated(p2)
+			end
+		end, { MoreButtonOptions })
+		ReactModule.useEffect(function()
+			-- upvalues: NoIsNotNone3 (copy), UseStateResult2_1 (copy)
+			if not NoIsNotNone3 then
+				UseStateResult2_1(false)
+			end
+		end, { NoIsNotNone3 })
+		UseMemoResult7 = ReactModule.useMemo(function()
+			-- upvalues: NoIsNotNone3 (copy), ReactModule (upval), FoundationModule (upval), UseStateResult1 (copy), UseResult7 (copy), UseRefResult2 (copy)
+			return if NoIsNotNone3 then ReactModule.createElement(FoundationModule.IconButton, {
+				testId = "--social-exp-chat-composer-more-button",
+				isCircular = true,
+				icon = FoundationModule.Enums.IconName.PlusLarge,
+				variant = if UseStateResult1 then FoundationModule.Enums.ButtonVariant.Standard else FoundationModule.Enums.ButtonVariant.Utility,
+				size = FoundationModule.Enums.InputSize.Small,
+				onActivated = UseResult7,
+				ref = UseRefResult2
+			}) else nil
+		end, { NoIsNotNone3, UseStateResult1, UseResult7 })
+		UseMemoResult5 = ReactModule.useMemo(function()
+			-- upvalues: NoIsNotNone3 (copy), MoreButtonOptions (copy), ReactModule (upval), FoundationModule (upval), UseRefResult2 (copy), UseStateResult1 (copy), UseResult9 (copy), UseResult8 (copy)
+			return if NoIsNotNone3 and MoreButtonOptions ~= nil then ReactModule.createElement(FoundationModule.Menu, {
+				anchorRef = UseRefResult2,
+				items = MoreButtonOptions.items,
+				isOpen = UseStateResult1,
+				onActivated = UseResult9,
+				onPressedOutside = UseResult8,
+				side = FoundationModule.Enums.PopoverSide.Top,
+				align = FoundationModule.Enums.PopoverAlign.End
+			}) else nil
+		end, {
+			NoIsNotNone3,
+			MoreButtonOptions,
+			UseStateResult1,
+			UseResult9,
+			UseResult8
+		})
+		UseMemoResult6 = ReactModule.useMemo(function()
+			-- upvalues: UseMemoResult7 (ref)
+			return if UseMemoResult7 == nil then nil else { UseMemoResult7 }
+		end, { UseMemoResult7 })
+	end
 	local OnChange = UseResult4
 	
 	if FFlagExpChatTypingIndicators then
 		local OnDraftChanged = p1.onDraftChanged
-		local UseRefResult2 = ReactModule.useRef(OnDraftChanged)
-		UseRefResult2.current = OnDraftChanged
-		local UseRefResult3 = ReactModule.useRef("")
-		local UseResult7 = ReactModule.useCallback(function(Current)
-			-- upvalues: UseResult4 (copy), UseRefResult3 (copy), UseRefResult2 (copy)
+		local UseRefResult3 = ReactModule.useRef(OnDraftChanged)
+		UseRefResult3.current = OnDraftChanged
+		local UseRefResult4 = ReactModule.useRef("")
+		local UseResult10 = ReactModule.useCallback(function(Current)
+			-- upvalues: UseResult4 (copy), UseRefResult4 (copy), UseRefResult3 (copy)
 			if UseResult4 then
 				UseResult4(Current)
 			end
-			if Current == UseRefResult3.current then return end
-			UseRefResult3.current = Current
-			local CurrentFunction: (any) -> () = UseRefResult2.current
+			if Current == UseRefResult4.current then return end
+			UseRefResult4.current = Current
+			local CurrentFunction: (any) -> () = UseRefResult3.current
 			
 			if CurrentFunction then
 				CurrentFunction(Current)
 			end
 		end, { UseResult4 })
-		local UseResult8 = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult3 (copy), UseRefResult2 (copy)
-			if UseRefResult3.current == "" then return end
-			UseRefResult3.current = ""
-			local CurrentFunction: (any) -> () = UseRefResult2.current
+		local UseResult11 = ReactModule.useCallback(function()
+			-- upvalues: UseRefResult4 (copy), UseRefResult3 (copy)
+			if UseRefResult4.current == "" then return end
+			UseRefResult4.current = ""
+			local CurrentFunction: (any) -> () = UseRefResult3.current
 			
 			if CurrentFunction then
 				CurrentFunction("")
 			end
 		end, {})
 		ReactModule.useEffect(function()
-			-- upvalues: NoIsNotNone (copy), UseResult8 (copy)
+			-- upvalues: NoIsNotNone (copy), UseResult11 (copy)
 			if not NoIsNotNone then
-				UseResult8()
+				UseResult11()
 			end
-		end, { NoIsNotNone, UseResult8 })
+		end, { NoIsNotNone, UseResult11 })
 		ReactModule.useEffect(function()
-			-- upvalues: UseResult8 (copy)
-			return UseResult8
-		end, { UseResult8 })
+			-- upvalues: UseResult11 (copy)
+			return UseResult11
+		end, { UseResult11 })
 		local HasOnDraftChanged = OnDraftChanged ~= nil
 		ReactModule.useEffect(function()
-			-- upvalues: HasOnDraftChanged (copy), UseRefResult3 (copy)
+			-- upvalues: HasOnDraftChanged (copy), UseRefResult4 (copy)
 			if not HasOnDraftChanged then
-				UseRefResult3.current = ""
+				UseRefResult4.current = ""
 			end
 		end, { HasOnDraftChanged })
 		
 		if HasOnDraftChanged then
-			OnChange = UseResult7
+			OnChange = UseResult10
 		end
 	end
 	return {
@@ -271,6 +340,9 @@ return function(p1)
 		placeholderText = p1.placeholderText,
 		maximumCharacterLimit = p1.maximumCharacterLimit,
 		textWrapped = if FFlagExpChatComposerTextWrap then p1.textWrapped else nil,
+		secondaryActions = UseMemoResult6,
+		floatingContent = UseMemoResult5,
+		releaseFocusOnSend = if FFlagExpChatComposerAppChatFeaturesModule then p1.releaseFocusOnSend else nil,
 		autocompleteOptions = UseMemoResult,
 		textBoxRef = TextBoxRef,
 		selectionImageObject = UseCursorResult,
