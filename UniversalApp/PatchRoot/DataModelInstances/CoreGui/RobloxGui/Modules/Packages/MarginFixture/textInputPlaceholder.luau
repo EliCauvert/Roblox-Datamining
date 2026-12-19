@@ -1,0 +1,1 @@
+﻿return "Type here; Back and the bumpers are off while typing"

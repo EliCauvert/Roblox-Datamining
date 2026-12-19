@@ -1,0 +1,80 @@
+﻿local SduiBuilder = script:FindFirstAncestor("SduiBuilder")
+local Parent = SduiBuilder.Parent
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local DefaultHostFlagsModule = require(Parent.Dev.HostDev.defaultHostFlags)
+local AllOnHostFlagsModule = require(Parent.Dev.HostDev.allOnHostFlags)
+local BeforeEachFunction: (any) -> () = JestGlobalsModule.beforeEach
+local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction = JestGlobalsModule.it
+local Jest = JestGlobalsModule.jest
+local Callback = require(Parent.Dev.HostDev.fakeRuntimeHosts)(JestGlobalsModule.afterEach)
+local SduiErrorsModule = require(SduiBuilder.SduiErrors)
+local Callback2 = nil
+local v1 = nil
+local Callback1 = nil
+local FnResult = Jest.fn()
+local config = {
+	appPage = "Home",
+	dependencies = { logger = { reportError = FnResult } }
+}
+local config1 = { analyticsData = {} }
+BeforeEachFunction(function()
+	-- upvalues: Jest (copy), Callback (copy), AllOnHostFlagsModule (copy), DefaultHostFlagsModule (copy), Parent (copy), v1 (ref), SduiBuilder (copy), Callback1 (ref), Callback2 (ref), FnResult (copy)
+	Jest.isolateModules(function()
+		-- upvalues: Callback (upval), AllOnHostFlagsModule (upval), DefaultHostFlagsModule (upval), Parent (upval), v1 (upval), SduiBuilder (upval), Callback1 (upval), Callback2 (upval)
+		Callback({ flags = AllOnHostFlagsModule(DefaultHostFlagsModule()) }, require(Parent.Host.RuntimeHost))
+		v1 = require(SduiBuilder.getSduiTelemetryHandlerNameRegistry)()
+		Callback1 = require(SduiBuilder.getSduiDefaultActionHandler)
+		Callback2 = require(SduiBuilder.Analytics.logActionTelemetry)
+	end)
+	FnResult.mockClear()
+end)
+DescribeFunction("logActionTelemetry", function()
+	-- upvalues: ItFunction (copy), Jest (copy), v1 (ref), Callback1 (ref), Callback2 (ref), config1 (copy), config (copy), ExpectFunction (copy), FnResult (copy), SduiErrorsModule (copy)
+	ItFunction("SHOULD call the named handler instead of the per-type one, then the default action handler", function()
+		-- upvalues: Jest (upval), v1 (upval), Callback1 (upval), Callback2 (upval), config1 (upval), config (upval), ExpectFunction (upval)
+		local FnResult = Jest.fn()
+		local FnResult1 = Jest.fn()
+		local FnResult2 = Jest.fn()
+		v1.register("custom", { handler = FnResult })
+		Callback1().set(FnResult2)
+		local config2 = { actionType = "Link" }
+		Callback2("custom", { telemetryHandler = FnResult1 }, config2, config1, config)
+		ExpectFunction(FnResult).toHaveBeenCalledWith(config2, config1, config)
+		ExpectFunction(FnResult1).never.toHaveBeenCalled()
+		ExpectFunction(FnResult2).toHaveBeenCalledWith(config, config2, config1)
+	end)
+	ItFunction("SHOULD report InvalidActionParams for an unknown handler name", function()
+		-- upvalues: Callback2 (upval), config1 (upval), config (upval), ExpectFunction (upval), FnResult (upval), SduiErrorsModule (upval)
+		Callback2("missing", {}, { actionType = "Link" }, config1, config)
+		ExpectFunction(FnResult).toHaveBeenCalledTimes(1)
+		ExpectFunction(FnResult.mock.calls[1][1]).toBe(SduiErrorsModule.SduiErrorType.InvalidActionParams)
+	end)
+	ItFunction("SHOULD skip the default action handler WHEN its registration sets skipDefaultActionReport or the action sets skipUnifiedLogging", function()
+		-- upvalues: Jest (upval), Callback1 (upval), Callback2 (upval), config1 (upval), config (upval), ExpectFunction (upval)
+		local FnResult = Jest.fn()
+		Callback1().set(FnResult)
+		Callback2(nil, { skipDefaultActionReport = true }, { actionType = "Link" }, config1, config)
+		Callback2(nil, {}, { actionType = "Link", skipUnifiedLogging = true }, config1, config)
+		ExpectFunction(FnResult).never.toHaveBeenCalled()
+	end)
+	ItFunction("SHOULD report NilAnalyticsContext and send nothing WHEN there is no analytics context", function()
+		-- upvalues: Jest (upval), Callback1 (upval), Callback2 (upval), config (upval), ExpectFunction (upval), FnResult (upval), SduiErrorsModule (upval)
+		local FnResult1 = Jest.fn()
+		Callback1().set(FnResult1)
+		Callback2(nil, {}, { actionType = "Link" }, nil, config)
+		ExpectFunction(FnResult.mock.calls[1][1]).toBe(SduiErrorsModule.SduiErrorType.NilAnalyticsContext)
+		ExpectFunction(FnResult1).never.toHaveBeenCalled()
+	end)
+	ItFunction("SHOULD send nothing WHEN no default action handler is registered", function()
+		-- upvalues: Jest (upval), ExpectFunction (upval), Callback2 (upval), config1 (upval), config (upval), FnResult (upval)
+		local FnResult1 = Jest.fn()
+		ExpectFunction(function()
+			-- upvalues: Callback2 (upval), FnResult1 (copy), config1 (upval), config (upval)
+			Callback2(nil, { telemetryHandler = FnResult1 }, { actionType = "Link" }, config1, config)
+		end).never.toThrow()
+		ExpectFunction(FnResult1).toHaveBeenCalledTimes(1)
+		ExpectFunction(FnResult).never.toHaveBeenCalled()
+	end)
+end)

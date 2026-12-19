@@ -1,0 +1,27 @@
+﻿local MarketplaceItems = script:FindFirstAncestor("MarketplaceItems")
+local Parent = MarketplaceItems.Parent
+local FakeRuntimeHostsModule = require(Parent.Dev.HostDev.fakeRuntimeHosts)
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local MarketplaceAssetDataStoreModule = require(MarketplaceItems.Generated.DataStores.MarketplaceAssetDataStore)
+local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction = JestGlobalsModule.it
+local Callback = FakeRuntimeHostsModule(JestGlobalsModule.afterEach)
+DescribeFunction("MarketplaceAsset getCreatingUniverseId", function()
+	-- upvalues: ItFunction (copy), MarketplaceAssetDataStoreModule (copy), Callback (copy), ExpectFunction (copy)
+	ItFunction("reads the creating universe id as a string, nil when uncached, missing or empty", function()
+		-- upvalues: MarketplaceAssetDataStoreModule (upval), Callback (upval), ExpectFunction (upval)
+		local NewMarketplaceAssetDataStore = MarketplaceAssetDataStoreModule.create(Callback())
+		local Asset1CreatingUniverseId = NewMarketplaceAssetDataStore.getCreatingUniverseId("asset1")
+		ExpectFunction(Asset1CreatingUniverseId(false)).toBeNil()
+		NewMarketplaceAssetDataStore.update("asset1", { id = "asset1", creatingUniverseId = "123" })
+		ExpectFunction(Asset1CreatingUniverseId(false)).toBe("123")
+		NewMarketplaceAssetDataStore.update("asset1", { creatingUniverseId = 456 })
+		ExpectFunction(Asset1CreatingUniverseId(false)).toBe("456")
+		NewMarketplaceAssetDataStore.update("asset2", { id = "asset2" })
+		ExpectFunction(NewMarketplaceAssetDataStore.getCreatingUniverseId("asset2")(false)).toBeNil()
+		NewMarketplaceAssetDataStore.update("asset3", { id = "asset3", creatingUniverseId = "" })
+		ExpectFunction(NewMarketplaceAssetDataStore.getCreatingUniverseId("asset3")(false)).toBeNil()
+		NewMarketplaceAssetDataStore.dispose()
+	end)
+end)

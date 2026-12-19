@@ -1,0 +1,8 @@
+﻿local ErrorRecoveryTelemetryModule = require(script.Parent.Generated.ErrorRecoveryTelemetry)
+
+return table.freeze({
+	sendLuaAppErrorRecovery_PageBoundaryCaught = ErrorRecoveryTelemetryModule.sendLuaAppErrorRecovery_PageBoundaryCaught,
+	sendLuaAppRootErrorBoundaryCaught = ErrorRecoveryTelemetryModule.sendLuaAppRootErrorBoundaryCaught,
+	sendLuaAppStartupFatalError = ErrorRecoveryTelemetryModule.sendLuaAppStartupFatalError,
+	sendLuaAppRootUnmountQuitTiming = ErrorRecoveryTelemetryModule.sendLuaAppRootUnmountQuitTiming
+})

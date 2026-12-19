@@ -12,12 +12,10 @@ local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local MeasureAncestorScaleModule = require(Foundation.Utility.measureAncestorScale)
 local UseBindableModule = require(Foundation.Utility.useBindable)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseComposedRefFunction = require(Parent.ReactUtils).useComposedRef
-local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
 local _ = require(Foundation.Enums.InputSize)
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
@@ -34,25 +32,18 @@ local function _(IconName)
 	return if IconName == nil then nil elseif type(IconName) == "string" then { iconName = IconName } else IconName
 end
 
-local function MenuItemDescription(Frame)
-	-- upvalues: ReactModule (copy), MeasureAncestorScaleModule (copy), ViewModule (copy), TextModule (copy)
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.new())
-	
-	return ReactModule.createElement(ViewModule, {
-		tag = "auto-y",
-		LayoutOrder = Frame.LayoutOrder,
-		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: MeasureAncestorScaleModule (upval), UseBindingResult2 (copy)
-			UseBindingResult2(UDim2.fromOffset(Frame.AbsoluteSize.X / MeasureAncestorScaleModule(Frame), 0))
-		end, {})
-	}, {
-		Label = ReactModule.createElement(TextModule, {
-			Text = Frame.text,
-			Size = UseBindingResult,
-			tag = Frame.tag,
-			testId = Frame.testId
-		})
-	})
+local function measureAncestorScale(Frame): number
+	local ScaledScale = 1
+	local Parent = Frame
+	while Parent ~= nil do
+		local UIScale = Parent:FindFirstChildOfClass("UIScale")
+		
+		if UIScale ~= nil and UIScale:IsA("UIScale") then
+			ScaledScale *= UIScale.Scale
+		end
+		Parent = Parent.Parent
+	end
+	return if ScaledScale > 0 then ScaledScale else 1
 end
 
 local function getContainerPadding(Container, IsIsChecked)
@@ -84,7 +75,7 @@ local function SubmenuContextProvider(p1)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), FlagsModule (copy), UseBaseMenuItemVariantsModule (copy), MeasureAncestorScaleModule (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), getContainerPadding (copy), ViewModule (copy), IconModule (copy), BuilderIconsModule (copy), BaseMenuItemAccessoryModule (copy), AccessoryTypeModule (copy), TextModule (copy), MenuItemDescription (copy), WithCommonPropsModule (copy), ConstantsModule (copy), SubmenuContextProvider (copy), BaseMenuScrollContainerModule (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), UseBaseMenuItemVariantsModule (copy), FlagsModule (copy), measureAncestorScale (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), getContainerPadding (copy), ViewModule (copy), IconModule (copy), BuilderIconsModule (copy), BaseMenuItemAccessoryModule (copy), TextModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), SubmenuContextProvider (copy), BaseMenuScrollContainerModule (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseContextResult = ReactModule.useContext(BaseMenuContextModule)
 	local IsHasLeading = if WithDefaultsModuleResult.menuHasLeading == nil then UseContextResult.hasLeading == true else WithDefaultsModuleResult.menuHasLeading
@@ -98,7 +89,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local Config = if Leading == nil then nil elseif type(Leading) == "string" then { iconName = Leading } else Leading
 	local Trailing = WithDefaultsModuleResult.trailing
 	local Config1 = if Trailing == nil then nil elseif type(Trailing) == "string" then { iconName = Trailing } else Trailing
-	local IsNotDescriptionMatch: boolean = if FlagsModule.FoundationBaseMenuItemDescription then WithDefaultsModuleResult.description ~= nil and WithDefaultsModuleResult.description ~= "" else false
 	local HasConfig: boolean = Config1 ~= nil or HasChildren
 	local IsHasTrailing = if WithDefaultsModuleResult.menuHasTrailing == nil then UseContextResult.hasTrailing == true else WithDefaultsModuleResult.menuHasTrailing
 	local HasMaxHeight = UseContextResult.maxHeight ~= nil
@@ -146,15 +136,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		})
 	end
 	local UseResult1 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useCallback(function(Frame)
-		-- upvalues: MeasureAncestorScaleModule (upval), UseRefResult2 (copy), UseContextResult (copy), UseRefResult1 (copy), NoMenuHasTrailing (copy)
-		local XRatio = Frame.AbsoluteSize.X / MeasureAncestorScaleModule(Frame)
+		-- upvalues: measureAncestorScale (upval), UseRefResult2 (copy), UseContextResult (copy), UseRefResult1 (copy), NoMenuHasTrailing (copy)
+		local XRatio = Frame.AbsoluteSize.X / measureAncestorScale(Frame)
 		UseRefResult2.current = XRatio
 		
 		if UseContextResult.setTrailingItemWidth then
 			UseContextResult.setTrailingItemWidth(UseRefResult1.current, XRatio, NoMenuHasTrailing)
 		end
 	end, { UseContextResult.setTrailingItemWidth, NoMenuHasTrailing }) else nil
-	local UseMemoResult1 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useMemo(function()
+	local UseMemoResult = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useMemo(function()
 		-- upvalues: UseContextResult (copy)
 		return if UseContextResult.trailingColumnWidth then UseContextResult.trailingColumnWidth:map(function(XOffset): UDim2
 			return UDim2.fromOffset(XOffset, 0)
@@ -204,7 +194,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		end
 	end, { UseContextResult.hoverReset })
 	local UseBindableModuleResult = UseBindableModule(UseContextResult.maxHeight)
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseTokensModuleResult (copy)
 		return {
 			radius = UDim.new(0, UseTokensModuleResult.Radius.Small),
@@ -214,22 +204,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end, { UseTokensModuleResult })
 	local UseComposedRefResult = UseComposedRefFunction(UseRefResult, p2)
 	local ContainerPadding = getContainerPadding(UseBaseMenuItemVariantsModuleResult.container, IsIsChecked)
-	
-	if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then
-		local _UDim = UDim.new(0, UseBaseMenuItemVariantsModuleResult.descriptionContainer.paddingY)
-		ContainerPadding.top = _UDim
-		ContainerPadding.bottom = _UDim
-	end
-	local Layout = {
-		FillDirection = Enum.FillDirection.Horizontal,
-		VerticalAlignment = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Center,
-		Padding = UDim.new(0, 0),
-		SortOrder = Enum.SortOrder.LayoutOrder
-	}
-	local Gap = UseBaseMenuItemVariantsModuleResult.wrapper and UseBaseMenuItemVariantsModuleResult.wrapper.gap or 0
 	local Element = if IsIsChecked then ReactModule.createElement(ViewModule, {
 		LayoutOrder = 1,
-		tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then UseBaseMenuItemVariantsModuleResult.descriptionCheck.tag else UseBaseMenuItemVariantsModuleResult.check.tag}`,
+		tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {UseBaseMenuItemVariantsModuleResult.check.tag}`,
 		testId = `{WithDefaultsModuleResult.testId}--check-column`
 	}, {
 		Check = if NoHasChildren then ReactModule.createElement(IconModule, {
@@ -239,47 +216,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			testId = `{WithDefaultsModuleResult.testId}--checkmark`
 		}) else nil
 	}) else nil
-	local Element2 = nil
-	
-	if Config == nil then
-		if IsHasLeading then
-			Element2 = ReactModule.createElement(ViewModule, {
-				LayoutOrder = 1,
-				tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {UseBaseMenuItemVariantsModuleResult.icon.tag}`
-			})
-		end
-	else
-		Element2 = ReactModule.createElement(BaseMenuItemAccessoryModule, {
-			LayoutOrder = 1,
-			accessory = Config,
-			iconVariant = UseBaseMenuItemVariantsModuleResult.icon,
-			size = Size,
-			tokens = UseTokensModuleResult,
-			testId = `{WithDefaultsModuleResult.testId}--leading`
-		})
-	end
-	if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch and not HasChildren and WithDefaultsModuleResult.trailing and WithDefaultsModuleResult.trailing.type == AccessoryTypeModule.Badge then
-		local config1 = {
-			LayoutOrder = 1,
-			tag = "row align-y-center size-0-600 auto-x"
-		}
-		
-		if Element then
-			Element = ReactModule.createElement(ViewModule, config1, { Check = Element })
-		end
-		if Element2 then
-			Element2 = ReactModule.createElement(ViewModule, config1, { Leading = Element2 })
-		end
-	end
-	local Element1 = ReactModule.createElement(TextModule, {
-		LayoutOrder = 2,
-		Text = WithDefaultsModuleResult.text,
-		tag = UseBaseMenuItemVariantsModuleResult.text.tag,
-		sizeConstraint = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then {
-			MinSize = Vector2.new(0, UseBaseMenuItemVariantsModuleResult.descriptionContainer.slotHeight)
-		} else nil
-	})
-	local Element3 = if HasChildren then ReactModule.createElement(IconModule, {
+	local Element1 = if HasChildren then ReactModule.createElement(IconModule, {
 		LayoutOrder = if FlagsModule.FoundationBaseMenuTrailingColumn then 1 else 3,
 		name = BuilderIconsModule.Icon.ChevronSmallRight,
 		style = UseBaseMenuItemVariantsModuleResult.check.style,
@@ -293,75 +230,32 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		tokens = UseTokensModuleResult,
 		testId = `{WithDefaultsModuleResult.testId}--trailing`
 	})
-	local Element4 = nil
-	
-	if FlagsModule.FoundationBaseMenuTrailingColumn then
-		if IsHasTrailing or HasConfig then
-			Element4 = ReactModule.createElement(ViewModule, {
-				LayoutOrder = 3,
-				tag = "row align-x-right align-y-center auto-xy",
-				flexItem = if FlagsModule.FoundationBaseMenuItemDescription and (IsNotDescriptionMatch and HasChildren) then { ItemLineAlignment = Enum.ItemLineAlignment.Center } else nil,
-				Size = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch and HasChildren then nil else UseMemoResult1,
-				testId = `{WithDefaultsModuleResult.testId}--trailing-column`
-			}, {
-				Measure = if Element3 then ReactModule.createElement(ViewModule, {
-					LayoutOrder = 1,
-					tag = "auto-xy",
-					onAbsoluteSizeChanged = UseResult1
-				}, { Content = Element3 }) else nil
-			})
-		end
-	elseif FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch and HasChildren then
-		Element3 = ReactModule.createElement(ViewModule, {
-			LayoutOrder = 3,
+	local Element2 = if FlagsModule.FoundationBaseMenuTrailingColumn and (IsHasTrailing or HasConfig) then ReactModule.createElement(ViewModule, {
+		LayoutOrder = 3,
+		tag = "row align-x-right align-y-center auto-xy",
+		Size = UseMemoResult,
+		testId = `{WithDefaultsModuleResult.testId}--trailing-column`
+	}, {
+		Measure = if Element1 then ReactModule.createElement(ViewModule, {
+			LayoutOrder = 1,
 			tag = "auto-xy",
-			flexItem = { ItemLineAlignment = Enum.ItemLineAlignment.Center }
-		}, { Content = Element3 })
-	end
-	local Trailing1 = if FlagsModule.FoundationBaseMenuTrailingColumn then Element4 else Element3
-	
-	if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then
-		Element1 = ReactModule.createElement(ViewModule, {
-			LayoutOrder = 2,
-			tag = UseBaseMenuItemVariantsModuleResult.textStack.tag
-		}, {
-			TitleRow = ReactModule.createElement(ViewModule, {
-				LayoutOrder = 1,
-				tag = "auto-xy",
-				layout = {
-					FillDirection = Enum.FillDirection.Horizontal,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					Padding = UDim.new(0, Gap),
-					SortOrder = Enum.SortOrder.LayoutOrder
-				}
-			}, {
-				Title = Element1,
-				Trailing = if HasChildren then nil else Trailing1
-			}),
-			Description = ReactModule.createElement(MenuItemDescription, {
-				LayoutOrder = 2,
-				text = WithDefaultsModuleResult.description,
-				tag = UseBaseMenuItemVariantsModuleResult.description.tag,
-				testId = `{WithDefaultsModuleResult.testId}--description`
-			})
-		})
-		
-		if not HasChildren then
-			Trailing1 = nil
-		end
-	end
-	local Element11 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			onAbsoluteSizeChanged = UseResult1
+		}, { Content = Element1 }) else nil
+	}) else nil
+	local Element3 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
 		isDisabled = WithDefaultsModuleResult.isDisabled,
 		onActivated = UseResult2,
 		selection = { Selectable = not WithDefaultsModuleResult.isDisabled },
-		cursor = UseMemoResult2,
-		tag = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then UseBaseMenuItemVariantsModuleResult.descriptionContainer.tag else UseBaseMenuItemVariantsModuleResult.container.tag,
-		sizeConstraint = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then {
-			MinSize = Vector2.new(0, UseBaseMenuItemVariantsModuleResult.descriptionContainer.minHeight)
-		} else nil,
+		cursor = UseMemoResult1,
+		tag = UseBaseMenuItemVariantsModuleResult.container.tag,
 		padding = ContainerPadding,
-		layout = Layout,
+		layout = {
+			FillDirection = Enum.FillDirection.Horizontal,
+			VerticalAlignment = Enum.VerticalAlignment.Center,
+			Padding = UDim.new(0, 0),
+			SortOrder = Enum.SortOrder.LayoutOrder
+		},
 		ref = UseComposedRefResult
 	}), {
 		Check = Element,
@@ -372,17 +266,31 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			layout = {
 				FillDirection = Enum.FillDirection.Horizontal,
 				HorizontalFlex = Enum.UIFlexAlignment.SpaceBetween,
-				VerticalAlignment = if FlagsModule.FoundationBaseMenuItemDescription and IsNotDescriptionMatch then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Center,
-				Padding = UDim.new(0, Gap),
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				Padding = UDim.new(0, UseBaseMenuItemVariantsModuleResult.wrapper and UseBaseMenuItemVariantsModuleResult.wrapper.gap or 0),
 				SortOrder = Enum.SortOrder.LayoutOrder
 			}
 		}, {
-			Leading = Element2,
-			Title = Element1,
-			Trailing = Trailing1
+			Leading = if Config == nil then if IsHasLeading then ReactModule.createElement(ViewModule, {
+				LayoutOrder = 1,
+				tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {UseBaseMenuItemVariantsModuleResult.icon.tag}`
+			}) else nil else ReactModule.createElement(BaseMenuItemAccessoryModule, {
+				LayoutOrder = 1,
+				accessory = Config,
+				iconVariant = UseBaseMenuItemVariantsModuleResult.icon,
+				size = Size,
+				tokens = UseTokensModuleResult,
+				testId = `{WithDefaultsModuleResult.testId}--leading`
+			}),
+			Title = ReactModule.createElement(TextModule, {
+				LayoutOrder = 2,
+				Text = WithDefaultsModuleResult.text,
+				tag = UseBaseMenuItemVariantsModuleResult.text.tag
+			}),
+			Trailing = if FlagsModule.FoundationBaseMenuTrailingColumn then Element2 else Element1
 		})
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseContextResult (copy), Size (copy), UseStateResult (copy), UseResult (copy), Depth (copy)
 		return {
 			onActivated = UseContextResult.onActivated,
@@ -406,10 +314,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	
 	if HasChildren then
 		local Size1: number = UseBaseMenuItemVariantsModuleResult.groupPadding.size
-		local Element5 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.createElement(SubmenuContextProvider, { baseContextValue = UseMemoResult }, WithDefaultsModuleResult.children) else ReactModule.createElement(BaseMenuContextModule.Provider, { value = UseMemoResult }, WithDefaultsModuleResult.children)
+		local Element4 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.createElement(SubmenuContextProvider, { baseContextValue = UseMemoResult2 }, WithDefaultsModuleResult.children) else ReactModule.createElement(BaseMenuContextModule.Provider, { value = UseMemoResult2 }, WithDefaultsModuleResult.children)
 		
 		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Item = Element11,
+			Item = Element3,
 			Submenu = ReactModule.createElement(PopoverModule.Root, {
 				isOpen = IsHoverOpenPathEntryMatch,
 				testId = `{WithDefaultsModuleResult.testId}--submenu`
@@ -430,12 +338,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 					scrollViewProps = {
 						tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
 					}
-				}, Element5) else ReactModule.createElement(ViewModule, {
+				}, Element4) else ReactModule.createElement(ViewModule, {
 					tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
-				}, Element5))
+				}, Element4))
 			})
 		})
 	else
-		return Element11
+		return Element3
 	end
 end))

@@ -1,0 +1,32 @@
+﻿local Games = script:FindFirstAncestor("Games")
+local Parent = Games.Parent
+local GamesStateStoreFakesModule = require(Parent.Dev.GamesDev.Generated.GamesStateStoreFakes)
+local FakeRuntimeHostsModule = require(Parent.Dev.HostDev.fakeRuntimeHosts)
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local AfterEach = JestGlobalsModule.afterEach
+local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction = JestGlobalsModule.it
+local GameTileHiddenModule = require(Games.StoreExtensions.GameTileHidden)
+local Callback = FakeRuntimeHostsModule(AfterEach)
+DescribeFunction("GameTileHidden", function()
+	-- upvalues: ItFunction (copy), GamesStateStoreFakesModule (copy), GameTileHiddenModule (copy), ExpectFunction (copy), Callback (copy), Games (copy)
+	ItFunction("sets one game hidden and keeps the rest", function()
+		-- upvalues: GamesStateStoreFakesModule (upval), GameTileHiddenModule (upval), ExpectFunction (upval)
+		local GameTileHiddenResult = GamesStateStoreFakesModule.GameTileHidden({ hiddenGames = { ["1"] = true } })
+		local HiddenGames = GameTileHiddenResult.getHiddenGames(false)
+		local VersionResult: number = GameTileHiddenResult.hiddenGamesMap.version(false)
+		GameTileHiddenModule.api(GameTileHiddenResult, nil).setGameHidden("2", true)
+		ExpectFunction(GameTileHiddenResult.getHiddenGames(false)).toEqual({ ["1"] = true, ["2"] = true })
+		ExpectFunction(GameTileHiddenResult.getHiddenGames(false)).toBe(HiddenGames)
+		ExpectFunction(GameTileHiddenResult.hiddenGamesMap.version(false)).toBe(VersionResult + 1)
+	end)
+	ItFunction("keeps one store per collection id across a user change", function()
+		-- upvalues: Callback (upval), Games (upval), ExpectFunction (upval)
+		local CallbackResult = Callback()
+		require(Games.Generated.StateStores.GameTileHiddenStateStore).get("a").setGameHidden("1", true)
+		ExpectFunction(require(Games.Generated.StateStores.GameTileHiddenStateStore).get("b").getHiddenGames(false)).toEqual({})
+		CallbackResult.set.userId(2)
+		ExpectFunction(require(Games.Generated.StateStores.GameTileHiddenStateStore).get("a").getHiddenGames(false)).toEqual({ ["1"] = true })
+	end)
+end)

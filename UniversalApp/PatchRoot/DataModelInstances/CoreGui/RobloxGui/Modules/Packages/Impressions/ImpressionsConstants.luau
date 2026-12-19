@@ -1,0 +1,1 @@
+﻿return table.freeze({ ItemIndex = "ITEMINDEX", SCAN_INTERVAL_SEC = 1 })

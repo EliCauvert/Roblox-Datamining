@@ -1,0 +1,1 @@
+﻿return (table.freeze({ Routes = table.freeze({ JoinFriends = "PlacesList" }) }))
