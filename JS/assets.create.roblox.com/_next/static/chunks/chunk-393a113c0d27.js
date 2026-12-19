@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "764a16cb-0ace-9f93-1152-c5ecfc277b66")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "89ecd538-3ca3-0f7f-fb6e-949737877d61")
     } catch (e) {}
 }();
 (() => {
@@ -1442,7 +1442,7 @@
                     color: "secondary",
                     component: "span",
                     children: [P, (0, b.jsx)("img", {
-                        src: "".concat("https://assets.create.roblox.com/66a667766a42b32b7b9305ce10028c0111cd97b4/assets", "/navigation/privacy_icon.webp"),
+                        src: "".concat("https://assets.create.roblox.com/8dc8ab9396ecbc7bd4fdfe77fe353093fff3d271/assets", "/navigation/privacy_icon.webp"),
                         alt: "",
                         style: {
                             marginLeft: "8px",
@@ -1500,5 +1500,5 @@
     }]);
 })()
 
-//# debugId=764a16cb-0ace-9f93-1152-c5ecfc277b66
-//# sourceMappingURL=3t8qckub02hpy.js.map
+//# debugId=89ecd538-3ca3-0f7f-fb6e-949737877d61
+//# sourceMappingURL=3y_-shzuvgbu_.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "472d82ae-a46b-fc17-c03c-a2a532c991e9")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "cce32028-3333-3250-8675-edbd50564c52")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 798731, 372617, a => {
@@ -5864,10 +5864,10 @@
         }
         static async getDataset(a) {
             let c;
-            if ("titles" === b.default.env.recommendedSearchType) c = dN("https://assets.create.roblox.com/66a667766a42b32b7b9305ce10028c0111cd97b4", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
+            if ("titles" === b.default.env.recommendedSearchType) c = dN("https://assets.create.roblox.com/8dc8ab9396ecbc7bd4fdfe77fe353093fff3d271", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
             else {
                 if (!dP()) return [];
-                c = dN("https://assets.create.roblox.com/66a667766a42b32b7b9305ce10028c0111cd97b4", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
+                c = dN("https://assets.create.roblox.com/8dc8ab9396ecbc7bd4fdfe77fe353093fff3d271", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
             }
             let d = await fetch(c),
                 e = await d.json();
@@ -9949,5 +9949,5 @@
     }, "l", 0, fF], 798731)
 }]);
 
-//# debugId=472d82ae-a46b-fc17-c03c-a2a532c991e9
-//# sourceMappingURL=3r1pmf9dzelg0.js.map
+//# debugId=cce32028-3333-3250-8675-edbd50564c52
+//# sourceMappingURL=275241tsga6gv.js.map
