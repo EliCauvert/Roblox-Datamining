@@ -32,5 +32,20 @@ return table.freeze({
 	Home = { level2a = "Home", name = "Home" },
 	Landing = { level2a = "Landing", name = "Landing" },
 	Moments = { level2a = "Moments", name = "Moments" },
+	SearchGamesPage = {
+		detail = "searchUuid",
+		level2b = "SearchPage",
+		name = "SearchPage"
+	},
+	SearchPage = {
+		detail = "searchUuid",
+		level2b = "SearchPage",
+		name = "SearchPage"
+	},
+	SearchPeoplePage = {
+		detail = "searchUuid",
+		level2b = "SearchPage",
+		name = "SearchPage"
+	},
 	Startup = { level2a = "Startup", name = "Startup" }
 })

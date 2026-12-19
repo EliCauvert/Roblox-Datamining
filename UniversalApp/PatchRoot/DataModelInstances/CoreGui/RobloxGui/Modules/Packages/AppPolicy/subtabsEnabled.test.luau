@@ -38,7 +38,7 @@ local function visibleRoutes(List)
 end
 
 DescribeFunction("subtabsEnabled", function()
-	-- upvalues: ItFunction (copy), ExpectFunction (copy), visibleRoutes (copy)
+	-- upvalues: ItFunction (copy), ExpectFunction (copy), visibleRoutes (copy), PagesSubtabsModule (copy), SubtabsEnabledModule (copy), DefaultHostFlagsModule (copy), PagesNavigationStructureDefaultsModule (copy)
 	ItFunction("shows For you and Charts by default", function()
 		-- upvalues: ExpectFunction (upval), visibleRoutes (upval)
 		ExpectFunction((visibleRoutes({}))).toEqual({ "Home", "Games" })
@@ -61,5 +61,21 @@ DescribeFunction("subtabsEnabled", function()
 			FFlagEnableIsChartsInSubTab = true,
 			FFlagEnableChartsInFlyout = true
 		}))).toEqual({ "Home" })
+	end)
+	ItFunction("shows Top, Games and People in the search results container in the declared order", function()
+		-- upvalues: PagesSubtabsModule (upval), SubtabsEnabledModule (upval), DefaultHostFlagsModule (upval), PagesNavigationStructureDefaultsModule (upval), ExpectFunction (upval)
+		local function HomeDebugSubtab(): boolean
+			return false
+		end
+		
+		local EnabledByIdResult = PagesSubtabsModule.enabledById(SubtabsEnabledModule(DefaultHostFlagsModule()), { HomeDebugSubtab = HomeDebugSubtab })
+		local List = {}
+		
+		for _, subtab in PagesNavigationStructureDefaultsModule.create({ HomeDebugSubtab = HomeDebugSubtab }).containers.SearchResultsContainer.subtabs do
+			if EnabledByIdResult.SearchResultsContainer[subtab.id] ~= false then
+				table.insert(List, subtab.route)
+			end
+		end
+		ExpectFunction(List).toEqual({ "SearchPage", "SearchGamesPage", "SearchPeoplePage" })
 	end)
 end)

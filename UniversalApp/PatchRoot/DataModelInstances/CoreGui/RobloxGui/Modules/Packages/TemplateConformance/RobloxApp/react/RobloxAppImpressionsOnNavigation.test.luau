@@ -267,7 +267,11 @@ local config = {
 	PortPlaceholder = false,
 	ProfilePlatform = false,
 	SduiDialogRoute = false,
+	SearchGamesPage = false,
 	SearchLandingPage = false,
+	SearchPage = false,
+	SearchPeoplePage = false,
+	SearchResultsContainer = false,
 	Startup = false,
 	TextFeedbackFormModal = false
 }

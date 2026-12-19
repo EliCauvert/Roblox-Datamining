@@ -52,7 +52,11 @@ for _, value in {
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoPortPlaceholder),
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoProfilePlatform),
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSduiDialogRoute),
+	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSearchGamesPage),
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSearchLandingPage),
+	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSearchPage),
+	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSearchPeoplePage),
+	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoSearchResultsContainer),
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoStartup),
 	require(script.Parent.AppFrameworkDemoRoutes.AppFrameworkDemoTextFeedbackFormModal)
 } do

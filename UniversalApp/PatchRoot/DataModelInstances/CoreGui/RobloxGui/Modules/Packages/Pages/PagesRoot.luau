@@ -79,9 +79,40 @@ return table.freeze({
 		local DebugSettings = PagesModule.DebugSettings
 		local GameDetails = PagesModule.GameDetails
 		local Home = PagesModule.Home
+		local Home1 = AppLayoutsModule.page("Home", {
+			chrome = { hasThemeBackground = true, shouldScrollAway = true },
+			header = {
+				hasThemeArt = true,
+				leadingAction = "back",
+				titleKey = "CommonUI.Features.Label.Home"
+			},
+			layout = { composition = "discovery" }
+		}, PagesModule.Home.load, nil, function(p1, p2)
+			-- upvalues: Home (copy)
+			return Home.load().createEntryViewModel(p1, p2)
+		end)
 		local HomeSubtabs = PagesModule.HomeSubtabs
 		local Landing = PagesModule.Landing
 		local Moments = PagesModule.Moments
+		local SearchGamesPage = PagesModule.SearchGamesPage
+		local SearchPeoplePage = PagesModule.SearchPeoplePage
+		local SearchResultsContainer = PagesModule.SearchResultsContainer
+		local SearchResultsContainer1 = AppLayoutsModule.page("SearchResultsContainer", {
+			layout = { composition = "discovery" },
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" },
+				subtab = { type = "string" },
+				subtabs = { type = "string" }
+			}
+		}, PagesModule.SearchResultsContainer.load, nil, function(p1, p2)
+			-- upvalues: SearchResultsContainer (copy)
+			return SearchResultsContainer.load().createEntryViewModel(p1, p2)
+		end)
+		local SearchResultsPage = PagesModule.SearchResultsPage
+		local SearchResultsPage1 = PagesModule.SearchResultsPage
 		local Startup = PagesModule.Startup
 		local Pages = {
 			AppLayoutsModule.page("AvatarExperienceRoot", {
@@ -183,18 +214,7 @@ return table.freeze({
 				-- upvalues: GameDetails (copy)
 				return GameDetails.load().createEntryViewModel(p1, p2)
 			end),
-			AppLayoutsModule.page("Home", {
-				chrome = { hasThemeBackground = true, shouldScrollAway = true },
-				header = {
-					hasThemeArt = true,
-					leadingAction = "back",
-					titleKey = "CommonUI.Features.Label.Home"
-				},
-				layout = { composition = "discovery" }
-			}, PagesModule.Home.load, nil, function(p1, p2)
-				-- upvalues: Home (copy)
-				return Home.load().createEntryViewModel(p1, p2)
-			end),
+			Home1,
 			AppLayoutsModule.page("HomeContainer", {
 				header = {
 					hasThemeArt = true,
@@ -237,6 +257,53 @@ return table.freeze({
 			}, PagesModule.Moments.load, nil, function(p1, p2)
 				-- upvalues: Moments (copy)
 				return Moments.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchGamesPage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, PagesModule.SearchGamesPage.load, nil, function(p1, p2)
+				-- upvalues: SearchGamesPage (copy)
+				return SearchGamesPage.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchPeoplePage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, PagesModule.SearchPeoplePage.load, nil, function(p1, p2)
+				-- upvalues: SearchPeoplePage (copy)
+				return SearchPeoplePage.load().createEntryViewModel(p1, p2)
+			end),
+			SearchResultsContainer1,
+			AppLayoutsModule.page("SearchPage", {
+				chrome = { shouldScrollAway = true },
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, PagesModule.SearchResultsPage.load, function(p1, At)
+				-- upvalues: SearchResultsPage (copy)
+				SearchResultsPage.load().preload({
+					source = "navigate",
+					key = p1.key,
+					at = At,
+					scope = p1.scope,
+					routeParameters = p1.routeParameters
+				})
+			end, function(p1, p2)
+				-- upvalues: SearchResultsPage1 (copy)
+				return SearchResultsPage1.load().createEntryViewModel(p1, p2)
 			end),
 			AppLayoutsModule.page("Startup", {
 				chrome = {

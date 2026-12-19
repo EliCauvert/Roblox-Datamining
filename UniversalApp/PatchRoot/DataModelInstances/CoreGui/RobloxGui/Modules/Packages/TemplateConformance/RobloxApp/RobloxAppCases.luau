@@ -21,6 +21,7 @@ for _, value in {
 	require(script.Parent.RobloxAppRoutes.RobloxAppProfilePlatform),
 	require(script.Parent.RobloxAppRoutes.RobloxAppSduiDialogRoute),
 	require(script.Parent.RobloxAppRoutes.RobloxAppSearchLandingPage),
+	require(script.Parent.RobloxAppRoutes.RobloxAppSearchResultsContainer),
 	require(script.Parent.RobloxAppRoutes.RobloxAppStartup),
 	require(script.Parent.RobloxAppRoutes.RobloxAppTextFeedbackFormModal)
 } do

@@ -51,6 +51,7 @@ for _, value in {
 	require(script.Parent.DevRoutes.DevPagesProfilePlatform),
 	require(script.Parent.DevRoutes.DevPagesSduiDialogRoute),
 	require(script.Parent.DevRoutes.DevPagesSearchLandingPage),
+	require(script.Parent.DevRoutes.DevPagesSearchResultsContainer),
 	require(script.Parent.DevRoutes.DevPagesStartup),
 	require(script.Parent.DevRoutes.DevPagesTextFeedbackFormModal)
 } do

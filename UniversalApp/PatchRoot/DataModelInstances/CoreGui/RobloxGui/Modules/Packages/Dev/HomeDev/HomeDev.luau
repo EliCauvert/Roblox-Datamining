@@ -1,1 +1,1 @@
-﻿return {}
+﻿return require(script.Parent.Generated.HomeDevFixtures)

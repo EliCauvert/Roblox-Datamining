@@ -17,7 +17,11 @@ for _, value in {
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsPortPlaceholder),
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsProfilePlatform),
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSduiDialogRoute),
+	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSearchGamesPage),
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSearchLandingPage),
+	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSearchPage),
+	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSearchPeoplePage),
+	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsSearchResultsContainer),
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsStartup),
 	require(script.Parent.RobloxCoreScriptsRoutes.RobloxCoreScriptsTextFeedbackFormModal)
 } do

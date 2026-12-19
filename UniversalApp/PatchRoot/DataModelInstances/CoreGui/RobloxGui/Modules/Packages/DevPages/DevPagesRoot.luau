@@ -268,8 +268,44 @@ return table.freeze({
 		end)
 		local MockTemplateApiPage = DevPagesModule.MockTemplateApiPage
 		local MockTemplateApiPage1 = DevPagesModule.MockTemplateApiPage
+		local MockTemplateApiPage2 = AppLayoutsModule.page("MockTemplateApiPage", {
+			header = {
+				leadingAction = "close",
+				titleKey = "LuaAppsNext.MockTemplateApiPage.Title"
+			},
+			layout = { composition = "discovery" }
+		}, DevPagesModule.MockTemplateApiPage.load, function(p1, At)
+			-- upvalues: MockTemplateApiPage (copy)
+			MockTemplateApiPage.load().preload({
+				source = "navigate",
+				key = p1.key,
+				at = At,
+				scope = p1.scope,
+				routeParameters = p1.routeParameters
+			})
+		end, function(p1, p2)
+			-- upvalues: MockTemplateApiPage1 (copy)
+			return MockTemplateApiPage1.load().createEntryViewModel(p1, p2)
+		end)
 		local MockViewSwitching = DevPagesModule.MockViewSwitching
 		local MockViewSwitchingPeer = DevPagesModule.MockViewSwitchingPeer
+		local SearchGamesPage = DevPagesModule.SearchGamesPage
+		local SearchPeoplePage = DevPagesModule.SearchPeoplePage
+		local SearchResultsContainer = DevPagesModule.SearchResultsContainer
+		local SearchResultsContainer1 = AppLayoutsModule.page("SearchResultsContainer", {
+			layout = { composition = "discovery" },
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		}, DevPagesModule.SearchResultsContainer.load, nil, function(p1, p2)
+			-- upvalues: SearchResultsContainer (copy)
+			return SearchResultsContainer.load().createEntryViewModel(p1, p2)
+		end)
+		local SearchResultsPage = DevPagesModule.SearchResultsPage
+		local SearchResultsPage1 = DevPagesModule.SearchResultsPage
 		local Startup = DevPagesModule.Startup
 		t.pages = {
 			Games,
@@ -534,25 +570,7 @@ return table.freeze({
 				return MockSortDetailList1.load().createEntryViewModel(p1, p2)
 			end),
 			MockSubtabs1,
-			AppLayoutsModule.page("MockTemplateApiPage", {
-				header = {
-					leadingAction = "close",
-					titleKey = "LuaAppsNext.MockTemplateApiPage.Title"
-				},
-				layout = { composition = "discovery" }
-			}, DevPagesModule.MockTemplateApiPage.load, function(p1, At)
-				-- upvalues: MockTemplateApiPage (copy)
-				MockTemplateApiPage.load().preload({
-					source = "navigate",
-					key = p1.key,
-					at = At,
-					scope = p1.scope,
-					routeParameters = p1.routeParameters
-				})
-			end, function(p1, p2)
-				-- upvalues: MockTemplateApiPage1 (copy)
-				return MockTemplateApiPage1.load().createEntryViewModel(p1, p2)
-			end),
+			MockTemplateApiPage2,
 			AppLayoutsModule.page("MockViewSwitching", {
 				header = {
 					leadingAction = "back",
@@ -572,6 +590,53 @@ return table.freeze({
 			}, DevPagesModule.MockViewSwitchingPeer.load, nil, function(p1, p2)
 				-- upvalues: MockViewSwitchingPeer (copy)
 				return MockViewSwitchingPeer.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchGamesPage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, DevPagesModule.SearchGamesPage.load, nil, function(p1, p2)
+				-- upvalues: SearchGamesPage (copy)
+				return SearchGamesPage.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchPeoplePage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, DevPagesModule.SearchPeoplePage.load, nil, function(p1, p2)
+				-- upvalues: SearchPeoplePage (copy)
+				return SearchPeoplePage.load().createEntryViewModel(p1, p2)
+			end),
+			SearchResultsContainer1,
+			AppLayoutsModule.page("SearchPage", {
+				chrome = { shouldScrollAway = true },
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, DevPagesModule.SearchResultsPage.load, function(p1, At)
+				-- upvalues: SearchResultsPage (copy)
+				SearchResultsPage.load().preload({
+					source = "navigate",
+					key = p1.key,
+					at = At,
+					scope = p1.scope,
+					routeParameters = p1.routeParameters
+				})
+			end, function(p1, p2)
+				-- upvalues: SearchResultsPage1 (copy)
+				return SearchResultsPage1.load().createEntryViewModel(p1, p2)
 			end),
 			AppLayoutsModule.page("Startup", {
 				chrome = {

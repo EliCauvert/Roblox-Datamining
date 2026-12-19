@@ -41,6 +41,15 @@
 			routeParameters = { universeId = "sample" }
 		},
 		{
+			route = "SearchResultsContainer",
+			open = "push",
+			routeParameters = {
+				globalSessionId = "sample",
+				searchKeyword = "sample",
+				searchUuid = "sample"
+			}
+		},
+		{
 			route = "GameDetailsSquad",
 			open = "present",
 			routeParameters = { universeId = "sample" }
@@ -117,7 +126,7 @@
 		{
 			screen = "HomeContainer",
 			subtabs = { "Home", "Games", "DebugSettings" },
-			focusSubtabs = { "Games" },
+			focusSubtabs = { "Home", "Games" },
 			opens = {
 				{
 					view = "Games",
@@ -131,6 +140,15 @@
 					press = "--debug-settings--theme--control",
 					draws = "--debug-settings--theme--menu"
 				}
+			}
+		},
+		{
+			screen = "SearchResultsContainer",
+			subtabs = { "SearchPage", "SearchGamesPage", "SearchPeoplePage" },
+			routeParameters = {
+				globalSessionId = "sample",
+				searchKeyword = "sample",
+				searchUuid = "sample"
 			}
 		}
 	},

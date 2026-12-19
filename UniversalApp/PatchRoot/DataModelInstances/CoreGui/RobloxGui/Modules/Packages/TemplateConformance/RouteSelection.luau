@@ -17,8 +17,9 @@ local list = {
 	"MockSnackbar", "MockSortDetailList", "MockSubtabs", "MockTemplateApiPage",
 	"MockViewSwitching", "MockViewSwitchingPeer", "Moments", "PlacesList",
 	"PlayButtonUpsellDialog", "PortPlaceholder", "ProfilePlatform",
-	"RoseSideSheet", "SduiDialogRoute", "SduiTemplatePreview", "SearchLandingPage",
-	"Startup", "TextFeedbackFormModal"
+	"RoseSideSheet", "SduiDialogRoute", "SduiTemplatePreview", "SearchGamesPage",
+	"SearchLandingPage", "SearchPage", "SearchPeoplePage",
+	"SearchResultsContainer", "Startup", "TextFeedbackFormModal"
 }
 local list1 = {
 	{
@@ -28,6 +29,10 @@ local list1 = {
 	{
 		screen = "HomeContainer",
 		subtabs = if require(script:FindFirstAncestor("TemplateConformance").Parent.UniversalAppRoot.UniversalAppRootPatches).HomeDebugSubtab() then { "Home", "Games", "DebugSettings" } else { "Home", "Games" }
+	},
+	{
+		screen = "SearchResultsContainer",
+		subtabs = { "SearchPage", "SearchGamesPage", "SearchPeoplePage" }
 	}
 }
 local LAYOUTROUTES: string = _G.LAYOUT_ROUTES

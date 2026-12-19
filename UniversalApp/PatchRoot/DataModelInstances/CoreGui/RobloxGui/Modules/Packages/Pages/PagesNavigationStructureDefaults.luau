@@ -70,6 +70,26 @@ return table.freeze({
 							route = "DebugSettings"
 						}
 					}
+				},
+				SearchResultsContainer = {
+					initial = "SearchPage",
+					subtabs = {
+						{
+							id = "top",
+							labelKey = "Search.GlobalSearch.TopResultsLabel",
+							route = "SearchPage"
+						},
+						{
+							id = "games",
+							labelKey = "CommonUI.Features.Label.Games",
+							route = "SearchGamesPage"
+						},
+						{
+							id = "people",
+							labelKey = "CommonUI.Features.Label.Players",
+							route = "SearchPeoplePage"
+						}
+					}
 				}
 			},
 			routes = {
@@ -140,6 +160,26 @@ return table.freeze({
 							id = "charts",
 							labelKey = "CommonUI.Features.Label.Charts",
 							route = "Games"
+						}
+					}
+				},
+				SearchResultsContainer = {
+					initial = "SearchPage",
+					subtabs = {
+						{
+							id = "top",
+							labelKey = "Search.GlobalSearch.TopResultsLabel",
+							route = "SearchPage"
+						},
+						{
+							id = "games",
+							labelKey = "CommonUI.Features.Label.Games",
+							route = "SearchGamesPage"
+						},
+						{
+							id = "people",
+							labelKey = "CommonUI.Features.Label.Players",
+							route = "SearchPeoplePage"
 						}
 					}
 				}

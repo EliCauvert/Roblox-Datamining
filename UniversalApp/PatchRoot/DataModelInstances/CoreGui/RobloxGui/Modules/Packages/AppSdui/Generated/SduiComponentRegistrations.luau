@@ -26,6 +26,7 @@ return function()
 			}
 		},
 		[SduiComponentTypeModule.GameTileHiddenState] = {},
+		[SduiComponentTypeModule.HeroUnit] = {},
 		[SduiComponentTypeModule.HeroUnitBottomRow] = { propBuilders = { position = "UDim2TokenValueProp" } },
 		[SduiComponentTypeModule.SongTile] = {
 			propBuilders = { thumbnailBackgroundStyle = "ColorStyleFromColorProp" }
@@ -281,7 +282,10 @@ return function()
 			propBuilders = { backgroundStyle = "ColorStyleFromColorProp" }
 		},
 		[SduiComponentTypeModule.VideoPlayer] = {},
-		[SduiComponentTypeModule.SearchAutocompleteSuggestion] = {}
+		[SduiComponentTypeModule.SearchAutocompleteSuggestion] = {},
+		[SduiComponentTypeModule.FriendCarousel] = {},
+		[SduiComponentTypeModule.FriendRequestButton] = {},
+		[SduiComponentTypeModule.PymkCarousel] = {}
 	})
 	GetSduiNodeDefinitionsModule().registerAll({
 		[SduiComponentTypeModule.AgeCheckUpsellRow] = function()
@@ -304,6 +308,9 @@ return function()
 		end,
 		[SduiComponentTypeModule.GameTileHiddenState] = function()
 			return require(script.Parent.SduiDefinitions.GameTileHiddenStateDefinition)()
+		end,
+		[SduiComponentTypeModule.HeroUnit] = function()
+			return require(script.Parent.SduiDefinitions.HeroUnitDefinition)()
 		end,
 		[SduiComponentTypeModule.HeroUnitBottomRow] = function()
 			return require(script.Parent.SduiDefinitions.HeroUnitBottomRowDefinition)()
@@ -475,6 +482,15 @@ return function()
 		end,
 		[SduiComponentTypeModule.SearchAutocompleteSuggestion] = function()
 			return require(script.Parent.SduiDefinitions.SearchAutocompleteSuggestionDefinition)()
+		end,
+		[SduiComponentTypeModule.FriendCarousel] = function()
+			return require(script.Parent.SduiDefinitions.FriendCarouselDefinition)()
+		end,
+		[SduiComponentTypeModule.FriendRequestButton] = function()
+			return require(script.Parent.SduiDefinitions.FriendRequestButtonDefinition)()
+		end,
+		[SduiComponentTypeModule.PymkCarousel] = function()
+			return require(script.Parent.SduiDefinitions.PymkCarouselDefinition)()
 		end
 	})
 end

@@ -99,7 +99,7 @@ local PagesStringsModule = require(Parent.Pages.PagesStrings)
 local PagesRootModule = require(Parent.Pages.PagesRoot)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
-local Callback = require(Parent.Dev.HostDev.createSettle)(ReactTestingLibraryModule.waitFor)
+local Callback1 = require(Parent.Dev.HostDev.createSettle)(ReactTestingLibraryModule.waitFor)
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
 local BeforeEachFunction: (any) -> () = JestGlobalsModule.beforeEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
@@ -118,7 +118,7 @@ local function _()
 	return table.clone(assert(PagesStringsModule.load("en-us")))
 end
 
-local list1 = { "ContentPane", "AppTopBar", "BlankPageView" }
+local list1 = { "ContentPane", "AppTopBar", "--page-home" }
 local List = {}
 BeforeEachFunction(function()
 	-- upvalues: v1 (ref), CreateFakeInputStoreModule (copy)
@@ -134,7 +134,7 @@ AfterEachFunction(function()
 	table.clear(List)
 	Insets1 = Insets
 end)
-local Callback1 = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
+local Callback = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
 
 local _ = function(Value)
 	-- upvalues: Insets1 (ref), Tbl (copy)
@@ -163,6 +163,11 @@ local function geometry(p1)
 	for _, value in list do
 		t[value] = rect(p1, value)
 	end
+	local PageCanvas = t.PageCanvas
+	
+	if PageCanvas then
+		PageCanvas.size = Vector2.new(PageCanvas.size.X, 0)
+	end
 	local PageScrollerByTestId = p1.getByTestId("PageScroller")
 	t.PageScroller = {
 		scrollingEnabled = PageScrollerByTestId.ScrollingEnabled,
@@ -174,10 +179,7 @@ end
 
 local _ = function(p2)
 	-- upvalues: geometry (copy), rect (copy)
-	return {
-		geometry = geometry(p2),
-		page = rect(p2, "BlankPageView")
-	}
+	return { geometry = geometry(p2), page = rect(p2, "--page-home") }
 end
 
 local function kept(p2)
@@ -203,7 +205,7 @@ local _ = function(p3)
 end
 
 local function mount(From)
-	-- upvalues: Insets1 (ref), Tbl (copy), v1 (ref), Callback1 (copy), PagesStringsModule (copy), CreateAppModule (copy), PagesRootModule (copy), List (copy), TypedReactModule (copy), UniversalAppRootModule (copy), ReactTestingLibraryModule (copy), Callback (copy), ExpectFunction (copy)
+	-- upvalues: Insets1 (ref), Tbl (copy), v1 (ref), Callback (copy), PagesStringsModule (copy), CreateAppModule (copy), PagesRootModule (copy), List (copy), TypedReactModule (copy), UniversalAppRootModule (copy), ReactTestingLibraryModule (copy), Callback1 (copy), ExpectFunction (copy)
 	Insets1 = From.insets
 	
 	for i in table.clone(Tbl) do
@@ -211,7 +213,7 @@ local function mount(From)
 	end
 	v1.setTouchEnabled(From.isTouch)
 	v1.setLastInputMode(From.inputMode)
-	local CallbackResult, CallbackResult2 = Callback1({ viewport = From.viewport, orientation = From.orientation }, {
+	local CallbackResult, CallbackResult2 = Callback({ viewport = From.viewport, orientation = From.orientation }, {
 		localeTables = {
 			["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 		}
@@ -238,9 +240,9 @@ local function mount(From)
 			App = TypedReactModule.createElement(UniversalAppRootModule, { app = AppModule })
 		})
 	end)())
-	Callback(function()
+	Callback1(function()
 		-- upvalues: ExpectFunction (upval), RenderResult (copy)
-		ExpectFunction(RenderResult.getByTestId("BlankPageView").AbsoluteSize.X > 0).toBe(true)
+		ExpectFunction(RenderResult.getByTestId("--page-home").AbsoluteSize.X > 0).toBe(true)
 	end)
 	
 	return {
@@ -262,7 +264,7 @@ local _ = function(p4)
 	local Result = mount(p4).result
 	local config = {
 		geometry = geometry(Result),
-		page = rect(Result, "BlankPageView")
+		page = rect(Result, "--page-home")
 	}
 	ReactTestingLibraryModule.cleanup()
 	
@@ -377,28 +379,28 @@ Tbl3[3] = config2
 Tbl3[4] = config11
 Tbl3[5] = config21
 DescribeFunction("adaptive updates", function()
-	-- upvalues: Tbl3 (copy), ItFunction (copy), mount (copy), geometry (copy), rect (copy), ReactTestingLibraryModule (copy), ExpectFunction (copy), Tbl1 (copy), ActFunction (copy), Tbl2 (copy), Callback (copy), kept (copy)
+	-- upvalues: Tbl3 (copy), ItFunction (copy), mount (copy), geometry (copy), rect (copy), ReactTestingLibraryModule (copy), ExpectFunction (copy), Tbl1 (copy), ActFunction (copy), Tbl2 (copy), Callback1 (copy), kept (copy)
 	for _, value in Tbl3 do
 		ItFunction(`draws a fresh build's frame after {value.name}, in the same tick and with no re-render`, function()
 			-- upvalues: value (copy), mount (upval), geometry (upval), rect (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), Tbl1 (upval), ActFunction (upval)
 			local Result = mount(value.to).result
 			local config = {
 				geometry = geometry(Result),
-				page = rect(Result, "BlankPageView")
+				page = rect(Result, "--page-home")
 			}
 			ReactTestingLibraryModule.cleanup()
 			local MountResult = mount(value.from)
 			local Result1 = MountResult.result
 			ExpectFunction({
 				geometry = geometry(Result1),
-				page = rect(Result1, "BlankPageView")
+				page = rect(Result1, "--page-home")
 			}).never.toEqual(config)
 			table.clear(Tbl1)
 			value.change(MountResult)
 			local Result2 = MountResult.result
 			ExpectFunction({
 				geometry = geometry(Result2),
-				page = rect(Result2, "BlankPageView")
+				page = rect(Result2, "--page-home")
 			}).toEqual(config)
 			ActFunction(function() end)
 			
@@ -430,38 +432,38 @@ DescribeFunction("adaptive updates", function()
 		local Result = mount(Copy).result
 		local config = {
 			geometry = geometry(Result),
-			page = rect(Result, "BlankPageView")
+			page = rect(Result, "--page-home")
 		}
 		ReactTestingLibraryModule.cleanup()
 		local Result1 = mount(Copy1).result
 		local config1 = {
 			geometry = geometry(Result1),
-			page = rect(Result1, "BlankPageView")
+			page = rect(Result1, "--page-home")
 		}
 		ReactTestingLibraryModule.cleanup()
 		local MountResult = mount(Copy)
 		local Result2 = MountResult.result
 		ExpectFunction({
 			geometry = geometry(Result2),
-			page = rect(Result2, "BlankPageView")
+			page = rect(Result2, "--page-home")
 		}).toEqual(config)
 		MountResult.setViewport(Copy1.viewport, Copy1.orientation)
 		task.wait()
 		local Result3 = MountResult.result
 		ExpectFunction({
 			geometry = geometry(Result3),
-			page = rect(Result3, "BlankPageView")
+			page = rect(Result3, "--page-home")
 		}).toEqual(config1)
 		MountResult.setViewport(Copy.viewport, Copy.orientation)
 		task.wait()
 		local Result4 = MountResult.result
 		ExpectFunction({
 			geometry = geometry(Result4),
-			page = rect(Result4, "BlankPageView")
+			page = rect(Result4, "--page-home")
 		}).toEqual(config)
 	end)
 	ItFunction("draws a fresh build's frame after a token-scale change, rendering each chrome and shell component at most once", function()
-		-- upvalues: Tbl2 (upval), mount (upval), geometry (upval), rect (upval), ReactTestingLibraryModule (upval), Tbl1 (upval), ActFunction (upval), ExpectFunction (upval), Callback (upval)
+		-- upvalues: Tbl2 (upval), mount (upval), geometry (upval), rect (upval), ReactTestingLibraryModule (upval), Tbl1 (upval), ActFunction (upval), ExpectFunction (upval), Callback1 (upval)
 		local Copy = table.clone(Tbl2)
 		
 		for i, value in { scale = 1.5 } do
@@ -470,7 +472,7 @@ DescribeFunction("adaptive updates", function()
 		local Result = mount(Copy).result
 		local config = {
 			geometry = geometry(Result),
-			page = rect(Result, "BlankPageView")
+			page = rect(Result, "--page-home")
 		}
 		ReactTestingLibraryModule.cleanup()
 		local MountResult = mount(Tbl2)
@@ -510,14 +512,14 @@ DescribeFunction("adaptive updates", function()
 		local Result1 = MountResult.result
 		ExpectFunction((columns({
 			geometry = geometry(Result1),
-			page = rect(Result1, "BlankPageView")
+			page = rect(Result1, "--page-home")
 		}))).toEqual((columns(config)))
-		Callback(function()
+		Callback1(function()
 			-- upvalues: ExpectFunction (upval), MountResult (copy), geometry (upval), rect (upval), config (copy)
 			local Result = MountResult.result
 			ExpectFunction({
 				geometry = geometry(Result),
-				page = rect(Result, "BlankPageView")
+				page = rect(Result, "--page-home")
 			}).toEqual(config)
 		end)
 	end)

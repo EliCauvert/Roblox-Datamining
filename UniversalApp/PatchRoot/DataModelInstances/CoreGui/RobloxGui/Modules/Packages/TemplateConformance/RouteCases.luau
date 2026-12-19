@@ -21,6 +21,7 @@ for _, value in {
 	require(script.Parent.Routes.PagesProfilePlatform),
 	require(script.Parent.Routes.PagesSduiDialogRoute),
 	require(script.Parent.Routes.PagesSearchLandingPage),
+	require(script.Parent.Routes.PagesSearchResultsContainer),
 	require(script.Parent.Routes.PagesStartup),
 	require(script.Parent.Routes.PagesTextFeedbackFormModal)
 } do

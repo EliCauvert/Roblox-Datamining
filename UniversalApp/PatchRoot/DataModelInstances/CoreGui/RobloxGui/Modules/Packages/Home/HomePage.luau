@@ -1,19 +1,13 @@
 ﻿local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 
-return require(Parent.PageRuntime.routePage)(require(Home.Generated.HomeDefinition), {
+return require(Parent.SduiPage.routeSduiPage)(require(Home.Generated.HomeDefinition), {
 	viewModel = require(Parent.PageRuntime.emptyViewModel),
-	view = {
-		react = function()
-			-- upvalues: Parent (copy)
-			return require(Parent.PageRuntime.View.React.blankView)
-		end
-	},
+	extensions = require(Home.HomePageExtensions),
 	runtime = {
 		react = function()
 			-- upvalues: Parent (copy)
-			return require(Parent.PageRuntime.View.React.pageRuntimeReact)
+			return require(Parent.SduiPage.View.React.sduiPageRuntimeReact)
 		end
-	},
-	extensions = {}
+	}
 })

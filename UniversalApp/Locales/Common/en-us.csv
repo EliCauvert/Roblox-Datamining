@@ -11,9 +11,11 @@ CommonUI.Features.Label.ControllerBar.Search,Search
 CommonUI.Features.Label.ControllerBar.ToPlaySuffix,to play
 CommonUI.Features.Label.CreationCenter,Creation Center
 CommonUI.Features.Label.ForYou,For you
+CommonUI.Features.Label.Games,Games
 CommonUI.Features.Label.Home,Home
 CommonUI.Features.Label.Me,Me
 CommonUI.Features.Label.Moments,Moments
+CommonUI.Features.Label.Players,People
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.NavBar.Build,Build
 CommonUI.Features.StudioCTA.Tooltip.Body,Download Studio for FREE!
@@ -118,3 +120,4 @@ Feature.Toast.NetworkingError.Unauthorized,You are no longer logged in. Please l
 Feature.VirtualEvents.Label.EarlyAccess,Early access
 InGame.CommonUI.Button.Retry,
 Purchasing.PurchaseDialog.Message.PendingDeveloperProductOnHome,Join to redeem your purchase
+Search.GlobalSearch.TopResultsLabel,Top

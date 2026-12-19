@@ -892,7 +892,7 @@ local function contentHits(List, ContentName, p7, p8, List1)
 	end
 end
 
-local function openHits(List, OpenName, PushAndPop, Tbl, p9, WithinResult, Draws)
+local function openHits(List, OpenName, PushAndPop, Tbl, p9, p10, Draws)
 	-- upvalues: zoomStart (copy), LayoutComparisonModule (copy), Tbl5 (copy), Parent (copy)
 	if not Tbl.isSettledInFrames then
 		table.insert(List, `{OpenName}: never settled in {120} frames`)
@@ -928,14 +928,14 @@ local function openHits(List, OpenName, PushAndPop, Tbl, p9, WithinResult, Draws
 		Tbl1 = table.clone(Tbl)
 		Tbl1.frames = table.move(Tbl.frames, ZoomStartResult, #Tbl.frames, 1, {})
 	end
-	local BothResult = if WithinResult then LayoutComparisonModule.both(LayoutComparisonModule.notSlot, WithinResult) else LayoutComparisonModule.notSlot
+	local BothResult = if p10 then LayoutComparisonModule.both(LayoutComparisonModule.notSlot, p10) else LayoutComparisonModule.notSlot
 	for i1 = 1, #Tbl1.frames - 1 do
-		LayoutComparisonModule.sameFrame(List, `{OpenName} F{i1} vs settled`, Tbl1.frames[i1], Tbl1.settled, if Draws == nil or ZoomStartResult - 1 + i1 >= CountFrames then BothResult else LayoutComparisonModule.both(BothResult, function(p10): boolean
+		LayoutComparisonModule.sameFrame(List, `{OpenName} F{i1} vs settled`, Tbl1.frames[i1], Tbl1.settled, if Draws == nil or ZoomStartResult - 1 + i1 >= CountFrames then BothResult else LayoutComparisonModule.both(BothResult, function(p11): boolean
 			-- upvalues: LayoutComparisonModule (upval), Draws (copy)
-			return not LayoutComparisonModule.isIn(p10.instance, Draws)
+			return not LayoutComparisonModule.isIn(p11.instance, Draws)
 		end), p9, LayoutComparisonModule.containsSlot(Tbl1.frames[i1], Tbl1.settled))
 	end
-	LayoutComparisonModule.checkSlot(List, OpenName, Tbl1, p9, WithinResult)
+	LayoutComparisonModule.checkSlot(List, OpenName, Tbl1, p9, p10)
 	LayoutComparisonModule.add(List, `{OpenName} unstable read`, Tbl1.unstable)
 	local List1 = {}
 	
@@ -962,11 +962,11 @@ end
 
 
 
-local function openAt(p10, Inputs)
+local function openAt(p11, Inputs)
 	-- upvalues: mount (copy), advance (copy)
 	local MountResult = mount(Inputs)
 	local AdvanceResult = advance(MountResult, nil)
-	local Case = p10.case
+	local Case = p11.case
 	
 	if Case ~= nil and Case.open ~= "initial" then
 		AdvanceResult = advance(MountResult, function()
@@ -1003,11 +1003,11 @@ local function inChrome(Frame): boolean
 	return false
 end
 
-local function contentSelectables(p10): number
+local function contentSelectables(p11): number
 	-- upvalues: v2 (ref), inChrome (copy)
 	local Count = 0
 	
-	for _, Frame in v2.coreGui.navigable(p10.holder) do
+	for _, Frame in v2.coreGui.navigable(p11.holder) do
 		if Frame.AbsoluteSize.X > 0 and not inChrome(Frame) then
 			Count += 1
 		end
@@ -1015,21 +1015,21 @@ local function contentSelectables(p10): number
 	return Count
 end
 
-local function afterAutoFocus(p11, To, p12)
+local function afterAutoFocus(p12, To, p13)
 	-- upvalues: contentSelectables (copy), WaitUntilModule (copy), v2 (ref), WaitFrame (copy), advance (copy)
-	if To.inputMode == "Focus" and contentSelectables(p11) ~= 0 then
+	if To.inputMode == "Focus" and contentSelectables(p12) ~= 0 then
 		WaitUntilModule(function()
-			-- upvalues: v2 (upval), p11 (copy)
+			-- upvalues: v2 (upval), p12 (copy)
 			local Selection = v2.coreGui.getSelection()
 			
-			return Selection ~= nil and Selection:IsDescendantOf(p11.holder)
+			return Selection ~= nil and Selection:IsDescendantOf(p12.holder)
 		end, "auto-focus's selection in the content", nil, WaitFrame)
-		local Copy = table.clone((advance(p11, nil)))
-		Copy.isSettledInFrames = p12.isSettledInFrames and Copy.isSettledInFrames
+		local Copy = table.clone((advance(p12, nil)))
+		Copy.isSettledInFrames = p13.isSettledInFrames and Copy.isSettledInFrames
 		
 		return Copy
 	else
-		return p12
+		return p13
 	end
 end
 
@@ -1060,15 +1060,15 @@ t2[4] = Copy81
 
 local function hoverInputOf(Press)
 	-- upvalues: GetFunction (copy)
-	local function find(p11)
+	local function find(p12)
 		-- upvalues: Press (copy), find (copy)
-		local ViewModel = p11.viewModel
+		local ViewModel = p12.viewModel
 		
 		if ViewModel ~= nil and typeof(ViewModel.hoverTestId) == "function" and ViewModel.hoverTestId(false) == Press and typeof(ViewModel.onMouseEnter) == "function" and typeof(ViewModel.onMouseLeave) == "function" then
 			return ViewModel
 		end
 		local FindResult = nil
-		for _, child in p11.children do
+		for _, child in p12.children do
 			FindResult = find(child)
 			
 			if FindResult then
@@ -1132,7 +1132,7 @@ local function matrixName(Inputs): string
 	return `{Inputs.viewport.X}x{Inputs.viewport.Y}` .. (if Inputs.insets.top > 0 then ` top inset {Inputs.insets.top}` else "") .. (if Inputs.tokenScale == nil then "" else ` scale {Inputs.tokenScale}`)
 end
 
-local function scrollLow(p12, Frame: Frame): boolean
+local function scrollLow(p13, Frame: Frame): boolean
 	-- upvalues: advance (copy)
 	local ScrollingFrame = Frame:FindFirstAncestorWhichIsA("ScrollingFrame")
 	while ScrollingFrame ~= nil and ScrollingFrame.AbsoluteCanvasSize.Y <= ScrollingFrame.AbsoluteSize.Y do
@@ -1146,8 +1146,8 @@ local function scrollLow(p12, Frame: Frame): boolean
 		return false
 	else
 		local Y: number = Frame.AbsolutePosition.Y
-		local ClampedValue = math.clamp(ScrollingFrame.CanvasPosition.Y + (Y - p12.holder.AbsolutePosition.Y - p12.holder.AbsoluteSize.Y * 0.7), 0, ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteSize.Y)
-		advance(p12, function()
+		local ClampedValue = math.clamp(ScrollingFrame.CanvasPosition.Y + (Y - p13.holder.AbsolutePosition.Y - p13.holder.AbsoluteSize.Y * 0.7), 0, ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteSize.Y)
+		advance(p13, function()
 			-- upvalues: ScrollingFrame (copy), ClampedValue (copy)
 			ScrollingFrame.CanvasPosition = Vector2.new(ScrollingFrame.CanvasPosition.X, ClampedValue)
 		end)
@@ -1156,9 +1156,9 @@ local function scrollLow(p12, Frame: Frame): boolean
 	end
 end
 
-local function opensRun(Opens, Route, p13, X, p14, p15)
+local function opensRun(Opens, Route, p14, X, p15, p16)
 	-- upvalues: LayoutComparisonModule (copy), scrollLow (copy), hoverInputOf (copy), advance (copy), Callback (copy), Tbl5 (copy), openHits (copy), contentHits (copy)
-	local Press = p13.press or p13.hover
+	local Press = p14.press or p14.hover
 	local List = {}
 	local v8 = nil
 	local v9 = nil
@@ -1172,17 +1172,17 @@ local function opensRun(Opens, Route, p13, X, p14, p15)
 	local Frame = v8
 	
 	if Frame == nil then
-		table.insert(List, `{p13.name} {X}: no visible {Press} in Surface-{Route}`)
+		table.insert(List, `{p14.name} {X}: no visible {Press} in Surface-{Route}`)
 		
 		return List
 	end
-	if p15 and not scrollLow(Opens, Frame) then
+	if p16 and not scrollLow(Opens, Frame) then
 		return List
 	end
-	local HoverInputOfResult = if p13.hover then hoverInputOf(Press) else nil
+	local HoverInputOfResult = if p14.hover then hoverInputOf(Press) else nil
 	
-	if p13.hover and HoverInputOfResult == nil then
-		table.insert(List, `{p13.name} {X}: no ViewModel declares hoverTestId {Press}`)
+	if p14.hover and HoverInputOfResult == nil then
+		table.insert(List, `{p14.name} {X}: no ViewModel declares hoverTestId {Press}`)
 		
 		return List
 	end
@@ -1195,12 +1195,12 @@ local function opensRun(Opens, Route, p13, X, p14, p15)
 		else
 			Callback(Frame)
 		end
-	end, nil, if p13.hover then p13.draws else nil)
+	end, nil, if p14.hover then p14.draws else nil)
 	
 	if HoverInputOfResult then
 		HoverInputOfResult.onMouseLeave()
 	end
-	local Draws = p13.draws
+	local Draws = p14.draws
 	local Flag = false
 	
 	for _, value1 in (Tbl5[AdvanceResult] or AdvanceResult.settled).byInstance do
@@ -1210,13 +1210,14 @@ local function opensRun(Opens, Route, p13, X, p14, p15)
 		end
 	end
 	if not Flag then
-		table.insert(List, `{p13.name} {X}: {p13.draws} is not drawn once opened`)
+		table.insert(List, `{p14.name} {X}: {p14.draws} is not drawn once opened`)
 	end
-	openHits(List, `{p13.name} {X}`, Opens, AdvanceResult, p14, nil, if p13.hover then p13.draws else nil)
-	contentHits(List, `{p13.name} {X} content`, Opens, AdvanceResult, { p13.draws })
+	openHits(List, `{p14.name} {X}`, Opens, AdvanceResult, p15, nil, if p14.hover then p14.draws else nil)
+	contentHits(List, `{p14.name} {X} content`, Opens, AdvanceResult, { p14.draws })
 	
 	return List
 end
+
 
 
 
@@ -1273,13 +1274,13 @@ local function resetStateOf(M)
 		end
 		AttachedNames[`element {i1}`] = VisibleName
 	end
-	local function walkTree(p16, p17)
+	local function walkTree(p17, p18)
 		-- upvalues: AttachedNames (copy), walkTree (copy)
-		local AttachedFunction = p16.attached
-		AttachedNames[`viewModel {p17}`] = `{p16.name} attached {if AttachedFunction == nil then "root" else tostring(AttachedFunction(false))} children {#p16.children}`
+		local AttachedFunction = p17.attached
+		AttachedNames[`viewModel {p18}`] = `{p17.name} attached {if AttachedFunction == nil then "root" else tostring(AttachedFunction(false))} children {#p17.children}`
 		
-		for _, child in p16.children do
-			walkTree(child, `{p17}/{child.key}`)
+		for _, child in p17.children do
+			walkTree(child, `{p18}/{child.key}`)
 		end
 	end
 	
@@ -1342,17 +1343,17 @@ end
 local Amounts = {}
 local Count2 = 0
 
-local function borrow(p18, Key, p19)
+local function borrow(p19, Key, p20)
 	-- upvalues: stateChanges (copy), resetStateOf (copy), Amounts (copy), nameOf (copy), destroy (copy), openStart (copy)
-	local M = p18.m
+	local M = p19.m
 	local Message: string? = nil
 	
 	if M == nil then
 		Message = "its app was released (a case before this one remounted, or did not hand it back)"
-	elseif p19 == "reads" and p18.changed then
+	elseif p20 == "reads" and p19.changed then
 		Message = "a case before this one changed it, and this one reads its construction"
 	else
-		local StateChangesResult = stateChanges(p18.state, (resetStateOf(M)))
+		local StateChangesResult = stateChanges(p19.state, (resetStateOf(M)))
 		
 		if #StateChangesResult > 0 then
 			Message = `its state is not its construction ({#StateChangesResult} differences): {table.concat(table.move(StateChangesResult, 1, math.min(#StateChangesResult, 3), 1, {}), "; ")}`
@@ -1360,23 +1361,23 @@ local function borrow(p18, Key, p19)
 	end
 	if M == nil or Message ~= nil then
 		Amounts[Key] = (Amounts[Key] or 0) + 1
-		local Inputs = p18.inputs
-		print(`LayoutStability: remount ({Key}) at {p18.start.key} {if Inputs.tokenScale == nil then nameOf(Inputs) else `{nameOf(Inputs)} scale {Inputs.tokenScale}`}: {Message}`)
+		local Inputs = p19.inputs
+		print(`LayoutStability: remount ({Key}) at {p19.start.key} {if Inputs.tokenScale == nil then nameOf(Inputs) else `{nameOf(Inputs)} scale {Inputs.tokenScale}`}: {Message}`)
 		destroy()
 		
-		return openStart(p18.start, p18.inputs)
+		return openStart(p19.start, p19.inputs)
 	else
-		p18.inUse = true
+		p19.inUse = true
 		
-		if p19 ~= "reads" then
-			p18.changed = true
+		if p20 ~= "reads" then
+			p19.changed = true
 		end
-		return M, p18.opened, p18.run
+		return M, p19.opened, p19.run
 	end
 end
 
 
-local function sharedMount(p20, Start, Inputs, p21)
+local function sharedMount(p21, Start, Inputs, p22)
 	-- upvalues: DescribeFunction (copy), BeforeAllFunction (copy), t4 (copy), nameOf (copy), openStart (copy), destroy (copy), Count2 (ref), resetStateOf (copy), v6 (ref), Input (ref), AfterAllFunction (copy), releaseRuns (copy), ItFunction (copy)
 	local config = {
 		m = nil,
@@ -1388,11 +1389,11 @@ local function sharedMount(p20, Start, Inputs, p21)
 		inputs = Inputs,
 		state = {}
 	}
-	DescribeFunction(p20, function()
-		-- upvalues: BeforeAllFunction (upval), p21 (copy), Start (copy), t4 (upval), nameOf (upval), openStart (upval), destroy (upval), Inputs (copy), Count2 (upval), config (copy), resetStateOf (upval), v6 (upval), Input (upval), AfterAllFunction (upval), releaseRuns (upval), ItFunction (upval)
+	DescribeFunction(p21, function()
+		-- upvalues: BeforeAllFunction (upval), p22 (copy), Start (copy), t4 (upval), nameOf (upval), openStart (upval), destroy (upval), Inputs (copy), Count2 (upval), config (copy), resetStateOf (upval), v6 (upval), Input (upval), AfterAllFunction (upval), releaseRuns (upval), ItFunction (upval)
 		BeforeAllFunction(function()
-			-- upvalues: p21 (upval), Start (upval), t4 (upval), nameOf (upval), openStart (upval), destroy (upval), Inputs (upval), Count2 (upval), config (upval), resetStateOf (upval), v6 (upval), Input (upval)
-			for _, value in p21 do
+			-- upvalues: p22 (upval), Start (upval), t4 (upval), nameOf (upval), openStart (upval), destroy (upval), Inputs (upval), Count2 (upval), config (upval), resetStateOf (upval), v6 (upval), Input (upval)
+			for _, value in p22 do
 				for _, reference in value.references do
 					if t4[`{Start.key}|{if reference.tokenScale == nil then nameOf(reference) else `{nameOf(reference)} scale {reference.tokenScale}`}`] == nil then
 						openStart(Start, reference)
@@ -1418,7 +1419,7 @@ local function sharedMount(p20, Start, Inputs, p21)
 			releaseRuns()
 		end)
 		
-		for _, value in p21 do
+		for _, value in p22 do
 			ItFunction(value.title, function()
 				-- upvalues: value (copy), config (upval)
 				value.run(config)
@@ -1438,14 +1439,14 @@ local function startOf(Case)
 	}
 end
 
-local Start = { key = "initial", title = "the initial route", case = nil }
+local Start1 = { key = "initial", title = "the initial route", case = nil }
 
-for _, cas1 in LayoutCasesModule.cases do
-	if cas1.open == "initial" then
-		Start = startOf(cas1)
+for _, cas3 in LayoutCasesModule.cases do
+	if cas3.open == "initial" then
+		Start1 = startOf(cas3)
 	end
 end
-local function lend(Start, Inputs, p22)
+local function lend(Start, Inputs, p23)
 	-- upvalues: t6 (copy), List3 (copy), nameOf (copy)
 	local Entry = t6[Start.key]
 	
@@ -1464,24 +1465,24 @@ local function lend(Start, Inputs, p22)
 		table.insert(Entry.order, NameOfResult)
 		ByInput = config
 	end
-	table.insert(ByInput.borrowers, p22)
+	table.insert(ByInput.borrowers, p23)
 end
 
-local function dependencyOrder(p22)
+local function dependencyOrder(p23)
 	-- upvalues: nameOf (copy)
 	local Keys = {}
 	local t = {}
 	
 	local function visit(Key)
-		-- upvalues: t (copy), p22 (copy), nameOf (upval), visit (copy), Keys (copy)
+		-- upvalues: t (copy), p23 (copy), nameOf (upval), visit (copy), Keys (copy)
 		if t[Key] ~= nil then return end
 		t[Key] = "visiting"
 		
-		for _, borrower in p22.byInputs[Key].borrowers do
+		for _, borrower in p23.byInputs[Key].borrowers do
 			for _, reference in borrower.references do
 				local NameOfResult = if reference.tokenScale == nil then nameOf(reference) else `{nameOf(reference)} scale {reference.tokenScale}`
 				
-				if NameOfResult ~= Key and p22.byInputs[NameOfResult] ~= nil then
+				if NameOfResult ~= Key and p23.byInputs[NameOfResult] ~= nil then
 					visit(NameOfResult)
 				end
 			end
@@ -1490,121 +1491,156 @@ local function dependencyOrder(p22)
 		table.insert(Keys, Key)
 	end
 	
-	for _, value in p22.order do
+	for _, value in p23.order do
 		visit(value)
 	end
 	return Keys
 end
 
-local function joinedRun(p23, Tbl)
+local function joinedRun(p24, Tbl)
 	-- upvalues: Tbl5 (copy), Tbl6 (copy)
 	local Copy = table.clone(Tbl)
-	Copy.frames = table.clone(p23.frames)
+	Copy.frames = table.clone(p24.frames)
 	table.move(Tbl.frames, 1, #Tbl.frames, #Copy.frames + 1, Copy.frames)
-	Copy.frameCount = p23.frameCount + Tbl.frameCount
-	Copy.isSettledInFrames = p23.isSettledInFrames and Tbl.isSettledInFrames
-	Copy.unstable = table.clone(p23.unstable)
+	Copy.frameCount = p24.frameCount + Tbl.frameCount
+	Copy.isSettledInFrames = p24.isSettledInFrames and Tbl.isSettledInFrames
+	Copy.unstable = table.clone(p24.unstable)
 	table.move(Tbl.unstable, 1, #Tbl.unstable, #Copy.unstable + 1, Copy.unstable)
-	Copy.oscillating = table.clone(p23.oscillating)
+	Copy.oscillating = table.clone(p24.oscillating)
 	table.move(Tbl.oscillating, 1, #Tbl.oscillating, #Copy.oscillating + 1, Copy.oscillating)
 	Tbl5[Copy] = Tbl5[Tbl]
-	local Copy1 = table.clone(Tbl6[p23] or p23.frames)
+	local Copy1 = table.clone(Tbl6[p24] or p24.frames)
 	table.move(Tbl6[Tbl] or Tbl.frames, 1, #Tbl.frames, #Copy1 + 1, Copy1)
 	Tbl6[Copy] = Copy1
 	
 	return Copy
 end
 
-for _, cas in LayoutCasesModule.cases do
+for _, cas2 in LayoutCasesModule.cases do
 	for _, Inputs in t2 do
-		local Text: string = `{Inputs.viewport.X}{if Inputs.textSize == nil then "" else ` {Inputs.textSize.Name} text`}`
+		local Text1: string = `{Inputs.viewport.X}{if Inputs.textSize == nil then "" else ` {Inputs.textSize.Name} text`}`
 		
-		if cas.open == "push" then
-			if RouteSelectionModule.isPushSelected(cas) then
-				lend(Start, Inputs, {
+		if cas2.open == "push" then
+			if RouteSelectionModule.isPushSelected(cas2) then
+				lend(Start1, Inputs, {
 					block = "push and pop",
 					kind = "ends",
-					title = `{cas.route} (push and pop) at {Text}`,
+					title = `{cas2.route} (push and pop) at {Text1}`,
 					references = {},
-					run = function(p23)
-						-- upvalues: borrow (copy), advance (copy), LayoutComparisonModule (copy), cas (copy), motionOf (copy), Text (copy), DiffLayoutFunction (copy), MissingLayoutFunction (copy), openHits (copy), joinedRun (copy), settleCase (copy)
-						local PushAndPop = borrow(p23, "push and pop", "ends")
+					run = function(p24)
+						-- upvalues: borrow (copy), advance (copy), LayoutComparisonModule (copy), cas2 (copy), LayoutCasesModule (copy), motionOf (copy), Text1 (copy), DiffLayoutFunction (copy), MissingLayoutFunction (copy), openHits (copy), joinedRun (copy), settleCase (copy)
+						local PushAndPop = borrow(p24, "push and pop", "ends")
 						advance(PushAndPop, nil)
 						local SampledResult = LayoutComparisonModule.sampled(PushAndPop.holder, { shouldIncludeHidden = true })
-						local SurfacesOfResult = LayoutComparisonModule.surfacesOf(SampledResult, cas.route)
-						local CoveredFunction = SurfacesOfResult.covered
-						local MotionOfResult = motionOf(cas)
-						local t = {}
-						PushAndPop.hold.active = true
-						local AdvanceResult = advance(PushAndPop, function()
-							-- upvalues: PushAndPop (copy), cas (upval)
-							if cas.open ~= "initial" then
-								PushAndPop.app.shell.commands.navigate(cas.route, cas.routeParameters)
+						local SurfacesOfFunction1 = LayoutComparisonModule.surfacesOf
+						local Route = cas2.route
+						local Initial = nil
+						
+						for _, container in LayoutCasesModule.containers do
+							if container.screen == Route then
+								Initial = container.initial or container.subtabs[1]
+								local SurfacesOfResult = SurfacesOfFunction1(SampledResult, Initial)
+								local CoveredFunction = SurfacesOfResult.covered
+								local MotionOfResult = motionOf(cas2)
+								local t = {}
+								PushAndPop.hold.active = true
+								local AdvanceResult = advance(PushAndPop, function()
+									-- upvalues: PushAndPop (copy), cas2 (upval)
+									if cas2.open ~= "initial" then
+										PushAndPop.app.shell.commands.navigate(cas2.route, cas2.routeParameters)
+									end
+								end, true)
+								local BothResult = LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction)
+								
+								for i, frame in AdvanceResult.frames do
+									LayoutComparisonModule.add(t, `push {cas2.route} {Text1} covered F{i}`, LayoutComparisonModule.changeLines(DiffLayoutFunction(LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(SampledResult, MotionOfResult), BothResult), LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(frame, MotionOfResult), BothResult), "instance")))
+								end
+								local function _(p25)
+									-- upvalues: LayoutComparisonModule (upval)
+									return string.find(p25.path, "/HeaderBar/", 1, true) ~= nil or LayoutComparisonModule.within("AppTopBar")(p25)
+								end
+								
+								local FilteredResult = LayoutComparisonModule.filtered(SampledResult, function(p25)
+									-- upvalues: LayoutComparisonModule (upval), CoveredFunction (copy)
+									return not LayoutComparisonModule.isSlot(p25) and (CoveredFunction(p25) or (string.find(p25.path, "/HeaderBar/", 1, true) ~= nil or LayoutComparisonModule.within("AppTopBar")(p25)))
+								end)
+								
+								for i1, frame1 in AdvanceResult.frames do
+									local List = {}
+									
+									for _, value in MissingLayoutFunction(FilteredResult, frame1) do
+										table.insert(List, value)
+									end
+									LayoutComparisonModule.add(t, `push {cas2.route} {Text1} covered F{i1} element removed`, List)
+								end
+								PushAndPop.hold.active = false
+								
+								for _, value1 in PushAndPop.held do
+									table.insert(PushAndPop.pending, value1)
+								end
+								table.clear(PushAndPop.held)
+								local PushName: string = `push {cas2.route} {Text1}`
+								local JoinedRunResult = joinedRun(AdvanceResult, (advance(PushAndPop, nil, true, nil, cas2.route)))
+								local WithinFunction = LayoutComparisonModule.within
+								local v10 = "Surface-%*"
+								local Route1 = cas2.route
+								local Initial1 = nil
+								
+								for _, container2 in LayoutCasesModule.containers do
+									if container2.screen == Route1 then
+										Initial1 = container2.initial or container2.subtabs[1]
+										openHits(t, PushName, PushAndPop, JoinedRunResult, MotionOfResult, WithinFunction((v10:format(Initial1))))
+										local SampledResult1 = LayoutComparisonModule.sampled(PushAndPop.holder, { shouldIncludeHidden = true })
+										local SurfacesOfFunction = LayoutComparisonModule.surfacesOf
+										local Route11 = cas2.route
+										local Initial2 = nil
+										
+										for _, container1 in LayoutCasesModule.containers do
+											if container1.screen == Route11 then
+												Initial2 = container1.initial or container1.subtabs[1]
+												local Covered = SurfacesOfFunction(SampledResult1, Initial2).covered
+												local AdvanceResult1 = advance(PushAndPop, function()
+													-- upvalues: PushAndPop (copy)
+													PushAndPop.app.shell.commands.goBack()
+												end, true)
+												
+												for _, value2 in {
+													{ label = "R1", sample = AdvanceResult1.frames[1] },
+													{ label = "Rs", sample = AdvanceResult1.settled }
+												} do
+													LayoutComparisonModule.sameFrame(t, `pop {cas2.route} {Text1} window B {value2.label} vs after the release`, SampledResult1, value2.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered), MotionOfResult)
+													LayoutComparisonModule.sameFrame(t, `pop {cas2.route} {Text1} window B shell {value2.label} vs before the push`, SampledResult, value2.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside), MotionOfResult)
+												end
+												LayoutComparisonModule.remounted(t, `pop {cas2.route} {Text1} window B`, SampledResult1, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered))
+												LayoutComparisonModule.remounted(t, `pop {cas2.route} {Text1} window B shell`, SampledResult, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside))
+												settleCase(`{cas2.route} (push and pop) at {Text1}`, t)
+												
+												return
+											end
+										end
+										Initial2 = Route11
+									end
+								end
+								Initial1 = Route1
 							end
-						end, true)
-						local BothResult = LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction)
-						
-						for i, frame in AdvanceResult.frames do
-							LayoutComparisonModule.add(t, `push {cas.route} {Text} covered F{i}`, LayoutComparisonModule.changeLines(DiffLayoutFunction(LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(SampledResult, MotionOfResult), BothResult), LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(frame, MotionOfResult), BothResult), "instance")))
 						end
-						local function _(p24)
-							-- upvalues: LayoutComparisonModule (upval)
-							return string.find(p24.path, "/HeaderBar/", 1, true) ~= nil or LayoutComparisonModule.within("AppTopBar")(p24)
-						end
-						
-						local FilteredResult = LayoutComparisonModule.filtered(SampledResult, function(p24)
-							-- upvalues: LayoutComparisonModule (upval), CoveredFunction (copy)
-							return not LayoutComparisonModule.isSlot(p24) and (CoveredFunction(p24) or (string.find(p24.path, "/HeaderBar/", 1, true) ~= nil or LayoutComparisonModule.within("AppTopBar")(p24)))
-						end)
-						
-						for i1, frame1 in AdvanceResult.frames do
-							local List = {}
-							
-							for _, value in MissingLayoutFunction(FilteredResult, frame1) do
-								table.insert(List, value)
-							end
-							LayoutComparisonModule.add(t, `push {cas.route} {Text} covered F{i1} element removed`, List)
-						end
-						PushAndPop.hold.active = false
-						
-						for _, value2 in PushAndPop.held do
-							table.insert(PushAndPop.pending, value2)
-						end
-						table.clear(PushAndPop.held)
-						openHits(t, `push {cas.route} {Text}`, PushAndPop, joinedRun(AdvanceResult, (advance(PushAndPop, nil, true, nil, cas.route))), MotionOfResult, LayoutComparisonModule.within(`Surface-{cas.route}`))
-						local SampledResult1 = LayoutComparisonModule.sampled(PushAndPop.holder, { shouldIncludeHidden = true })
-						local Covered = LayoutComparisonModule.surfacesOf(SampledResult1, cas.route).covered
-						local AdvanceResult1 = advance(PushAndPop, function()
-							-- upvalues: PushAndPop (copy)
-							PushAndPop.app.shell.commands.goBack()
-						end, true)
-						
-						for _, value1 in {
-							{ label = "R1", sample = AdvanceResult1.frames[1] },
-							{ label = "Rs", sample = AdvanceResult1.settled }
-						} do
-							LayoutComparisonModule.sameFrame(t, `pop {cas.route} {Text} window B {value1.label} vs after the release`, SampledResult1, value1.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered), MotionOfResult)
-							LayoutComparisonModule.sameFrame(t, `pop {cas.route} {Text} window B shell {value1.label} vs before the push`, SampledResult, value1.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside), MotionOfResult)
-						end
-						LayoutComparisonModule.remounted(t, `pop {cas.route} {Text} window B`, SampledResult1, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered))
-						LayoutComparisonModule.remounted(t, `pop {cas.route} {Text} window B shell`, SampledResult, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside))
-						settleCase(`{cas.route} (push and pop) at {Text}`, t)
+						Initial = Route
 					end
 				})
 			end
-		elseif RouteSelectionModule.isCaseSelected(cas) then
-			lend(startOf(cas), Inputs, {
+		elseif RouteSelectionModule.isCaseSelected(cas2) then
+			lend(startOf(cas2), Inputs, {
 				block = "open",
 				kind = "reads",
-				title = `{cas.route} ({cas.open}) at {Text}`,
+				title = `{cas2.route} ({cas2.open}) at {Text1}`,
 				references = {},
-				run = function(p24)
-					-- upvalues: borrow (copy), cas (copy), Tbl5 (copy), Text (copy), openHits (copy), motionOf (copy), settleCase (copy)
-					local Open, Open2 = borrow(p24, "open", "reads")
+				run = function(p25)
+					-- upvalues: borrow (copy), cas2 (copy), Tbl5 (copy), Text1 (copy), openHits (copy), motionOf (copy), settleCase (copy)
+					local Open, Open2 = borrow(p25, "open", "reads")
 					local List = {}
 					
-					if cas.open == "present" then
-						local TransientBodyName: string = `TransientBody-{cas.route}`
+					if cas2.open == "present" then
+						local TransientBodyName: string = `TransientBody-{cas2.route}`
 						local Flag = false
 						
 						for _, value in (Tbl5[Open2] or Open2.settled).byInstance do
@@ -1614,56 +1650,56 @@ for _, cas in LayoutCasesModule.cases do
 							end
 						end
 						if not Flag then
-							table.insert(List, `open {cas.route} {Text}: TransientBody-{cas.route} not in the sampled frame`)
+							table.insert(List, `open {cas2.route} {Text1}: TransientBody-{cas2.route} not in the sampled frame`)
 						end
 					end
-					openHits(List, `open {cas.route} {Text}`, Open, Open2, (motionOf(cas)))
-					p24.inUse = false
-					settleCase(`{cas.route} ({cas.open}) at {Text}`, List)
+					openHits(List, `open {cas2.route} {Text1}`, Open, Open2, (motionOf(cas2)))
+					p25.inUse = false
+					settleCase(`{cas2.route} ({cas2.open}) at {Text1}`, List)
 				end
 			})
 		end
 	end
 end
-for _, cas3 in LayoutCases.cases do
-	local StartOfResult = startOf(cas3)
+for _, cas in LayoutCases.cases do
+	local Start = startOf(cas)
 	
 	for _, value23 in t1 do
-		local Text1: string = `{cas3.route} ({cas3.open}): {value23.name}`
-		lend(StartOfResult, value23.from, {
+		local Text: string = `{cas.route} ({cas.open}): {value23.name}`
+		lend(Start, value23.from, {
 			block = "adapted",
 			kind = "ends",
-			title = Text1,
+			title = Text,
 			references = { value23.to },
-			run = function(p24)
-				-- upvalues: motionOf (copy), cas3 (copy), LayoutComparisonModule (copy), StartOfResult (copy), value23 (copy), nameOf (copy), t4 (copy), RelativeToRegionsResults (copy), t5 (copy), borrow (copy), unstableStory (copy), Tbl5 (copy), advance (copy), SignalsExperimentalModule (copy), Insets1 (ref), Tbl (copy), v2 (ref), afterAutoFocus (copy), Count1 (ref), Text1 (copy), ExpectFunction (copy)
-				local MotionOfResult = motionOf(cas3)
+			run = function(p25)
+				-- upvalues: motionOf (copy), cas (copy), LayoutComparisonModule (copy), Start (copy), value23 (copy), nameOf (copy), t4 (copy), RelativeToRegionsResults (copy), t5 (copy), borrow (copy), unstableStory (copy), Tbl5 (copy), advance (copy), SignalsExperimentalModule (copy), Insets1 (ref), Tbl (copy), v2 (ref), afterAutoFocus (copy), Count1 (ref), Text (copy), ExpectFunction (copy)
+				local MotionOfResult = motionOf(cas)
 				local NotSlot = LayoutComparisonModule.notSlot
 				local To = value23.to
-				local Text: string = `{StartOfResult.key}|{if To.tokenScale == nil then nameOf(To) else `{nameOf(To)} scale {To.tokenScale}`}`
-				local Entry = t4[Text]
+				local Text1: string = `{Start.key}|{if To.tokenScale == nil then nameOf(To) else `{nameOf(To)} scale {To.tokenScale}`}`
+				local Entry = t4[Text1]
 				
 				if Entry == nil then
-					error(`no fresh mount at {Text}: a case's references are built in its fixture's beforeAll`)
-				end
-				local RelativeToRegionsResult = RelativeToRegionsResults[Text]
-				local Entry1 = t5[Text]
-				local From = value23.from
-				local Text1: string = `{StartOfResult.key}|{if From.tokenScale == nil then nameOf(From) else `{nameOf(From)} scale {From.tokenScale}`}`
-				local Entry2 = t4[Text1]
-				
-				if Entry2 == nil then
 					error(`no fresh mount at {Text1}: a case's references are built in its fixture's beforeAll`)
 				end
-				local RelativeToRegionsResult1 = RelativeToRegionsResults[Text1]
-				local Entry3 = t5[Text1]
-				local Adapted, Adapted2 = borrow(p24, "adapted", "ends")
+				local RelativeToRegionsResult = RelativeToRegionsResults[Text1]
+				local Entry1 = t5[Text1]
+				local From = value23.from
+				local Text2: string = `{Start.key}|{if From.tokenScale == nil then nameOf(From) else `{nameOf(From)} scale {From.tokenScale}`}`
+				local Entry2 = t4[Text2]
+				
+				if Entry2 == nil then
+					error(`no fresh mount at {Text2}: a case's references are built in its fixture's beforeAll`)
+				end
+				local RelativeToRegionsResult1 = RelativeToRegionsResults[Text2]
+				local Entry3 = t5[Text2]
+				local Adapted, Adapted2 = borrow(p25, "adapted", "ends")
 				local UnstableStoryResult = unstableStory(Tbl5[Adapted2] or Adapted2.settled, value23.name)
 				local List = {}
 				
 				for _, value in {
 					{
-						label = `{cas3.route} {value23.name}`,
+						label = `{cas.route} {value23.name}`,
 						from = value23.from,
 						to = value23.to,
 						fresh = Entry,
@@ -1671,7 +1707,7 @@ for _, cas3 in LayoutCases.cases do
 						scroll = Entry1
 					},
 					{
-						label = `{cas3.route} back`,
+						label = `{cas.route} back`,
 						from = value23.to,
 						to = value23.from,
 						fresh = Entry2,
@@ -1729,11 +1765,11 @@ for _, cas3 in LayoutCases.cases do
 					LayoutComparisonModule.sameElements(List, `{value.label} settled vs fresh mount`, VirtualizedByVisibleResult, value.fresh, NotSlot)
 					LayoutComparisonModule.restsAtTarget(List, value.label, VirtualizedByVisibleResult, value.fresh, MotionOfResult)
 				end
-				p24.inUse = false
+				p25.inUse = false
 				
 				if UnstableStoryResult then
 					Count1 += 1
-					print(`{Text1}: tied to {UnstableStoryResult} ({if #List == 0 then "passed" else `{#List} hits`} this run)`)
+					print(`{Text}: tied to {UnstableStoryResult} ({if #List == 0 then "passed" else `{#List} hits`} this run)`)
 					
 					return
 				else
@@ -1745,38 +1781,38 @@ for _, cas3 in LayoutCases.cases do
 end
 for _, cas4 in LayoutCases.cases do
 	if cas4.open == "present" then
-		for _, value2 in t3 do
-			lend(startOf(cas4), value2, {
+		for _, value in t3 do
+			lend(startOf(cas4), value, {
 				block = "content",
 				kind = "reads",
-				title = `{cas4.route} shows its content at {matrixName(value2)}`,
+				title = `{cas4.route} shows its content at {matrixName(value)}`,
 				references = {},
-				run = function(p25)
+				run = function(p26)
 					-- upvalues: borrow (copy), contentHits (copy), cas4 (copy), ExpectFunction (copy)
-					local Content, Content2 = borrow(p25, "content", "reads")
+					local Content, Content2 = borrow(p26, "content", "reads")
 					local t = {}
 					contentHits(t, `{cas4.route} content`, Content, Content2, { `TransientBody-{cas4.route}`, "SpotlightSurface" })
-					p25.inUse = false
+					p26.inUse = false
 					ExpectFunction(t).toEqual({})
 				end
 			})
 		end
 	end
 end
-for _, cas2 in LayoutCases.cases do
-	local Opens = cas2.opens or {}
-	for _, open in Opens do
-		for _, value in t3 do
-			if open.untriggered == nil and (open.hover == nil or value.inputMode == "Cursor") then
-				for _, value24 in { false, true } do
-					lend(startOf(cas2), value, {
+for _, cas1 in LayoutCases.cases do
+	local Opens = cas1.opens or {}
+	for _, value24 in Opens do
+		for _, value2 in t3 do
+			if value24.untriggered == nil and (value24.hover == nil or value2.inputMode == "Cursor") then
+				for _, value25 in { false, true } do
+					lend(startOf(cas1), value2, {
 						block = "opens",
 						kind = "ends",
-						title = `{cas2.route} opens {open.name} at {matrixName(value)}{if value24 then " scrolled low" else ""}`,
+						title = `{cas1.route} opens {value24.name} at {matrixName(value2)}{if value25 then " scrolled low" else ""}`,
 						references = {},
-						run = function(p25)
-							-- upvalues: borrow (copy), ExpectFunction (copy), opensRun (copy), cas2 (copy), open (copy), value (copy), motionOf (copy), value24 (copy)
-							ExpectFunction((opensRun(borrow(p25, "opens", "ends"), cas2.route, open, value.viewport.X, motionOf(cas2), value24))).toEqual({})
+						run = function(p26)
+							-- upvalues: borrow (copy), ExpectFunction (copy), opensRun (copy), cas1 (copy), value24 (copy), value2 (copy), motionOf (copy), value25 (copy)
+							ExpectFunction((opensRun(borrow(p26, "opens", "ends"), cas1.route, value24, value2.viewport.X, motionOf(cas1), value25))).toEqual({})
 						end
 					})
 				end
@@ -1784,11 +1820,11 @@ for _, cas2 in LayoutCases.cases do
 		end
 	end
 end
-for i21, value25 in List3 do
-	describeIn(i21, value25.start.title, function()
-		-- upvalues: dependencyOrder (copy), value25 (copy), sharedMount (copy)
-		for _, value in dependencyOrder(value25) do
-			local ByInput = value25.byInputs[value]
+for i21, value26 in List3 do
+	describeIn(i21, value26.start.title, function()
+		-- upvalues: dependencyOrder (copy), value26 (copy), sharedMount (copy)
+		for _, value in dependencyOrder(value26) do
+			local ByInput = value26.byInputs[value]
 			local List = {}
 			local List1 = {}
 			
@@ -1812,7 +1848,7 @@ for i21, value25 in List3 do
 				end
 			end
 			for i1, value2 in List2 do
-				sharedMount(`at {value}{if i1 > 1 then ` (mount {i1})` else ""}`, value25.start, ByInput.inputs, value2)
+				sharedMount(`at {value}{if i1 > 1 then ` (mount {i1})` else ""}`, value26.start, ByInput.inputs, value2)
 			end
 		end
 	end)
@@ -1853,105 +1889,127 @@ describeIn(1, "first frame equals settled frame, a covered page keeps its layout
 		end
 	end
 	for _, container1 in LayoutCasesModule.containers do
-		for i = 2, #container1.subtabs do
-			local Subtab = container1.subtabs[i]
-			
-			for _, cas in LayoutCasesModule.cases do
-				if cas.open == "push" and RouteSelectionModule.isCoveredSelected(container1, cas) then
-					for _, value1 in t2 do
-						local Message: string = `{Subtab} covered by {cas.route} (push and Back) at {`{value1.viewport.X}{if value1.textSize == nil then "" else ` {value1.textSize.Name} text`}`}`
-						ItFunction(Message, function()
-							-- upvalues: mount (upval), value1 (copy), advance (upval), ActFunction (upval), container1 (copy), Subtab (copy), LayoutComparisonModule (upval), cas (copy), motionOf (upval), Message (copy), DiffLayoutFunction (upval), MissingLayoutFunction (upval), settleCase (upval)
-							local MountResult = mount(value1)
-							advance(MountResult, nil)
-							ActFunction(function()
-								-- upvalues: MountResult (copy), container1 (upval)
-								MountResult.app.shell.commands.navigate(container1.screen, container1.routeParameters)
-							end)
-							advance(MountResult, function()
-								-- upvalues: MountResult (copy), Subtab (upval), container1 (upval)
-								MountResult.app.shell.commands.navigate(Subtab, container1.routeParameters)
-							end)
-							advance(MountResult, nil)
-							local SampledResult = LayoutComparisonModule.sampled(MountResult.holder, { shouldIncludeHidden = true })
-							local SurfacesOfResult = LayoutComparisonModule.surfacesOf(SampledResult, cas.route)
-							local Covered = SurfacesOfResult.covered
-							local FilteredResult = LayoutComparisonModule.filtered(SampledResult, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered))
-							MountResult.stepRequestCap = 1
-							local MotionOfResult = motionOf(cas)
-							local t = {}
-							MountResult.hold.active = true
-							local AdvanceResult = advance(MountResult, function()
-								-- upvalues: MountResult (copy), cas (upval)
-								if cas.open ~= "initial" then
-									MountResult.app.shell.commands.navigate(cas.route, cas.routeParameters)
-								end
-							end, true)
-							local Copy = table.clone(AdvanceResult.frames)
-							table.insert(Copy, AdvanceResult.settled)
-							
-							for i, value in Copy do
-								LayoutComparisonModule.add(t, `{Message} window A F{i}`, LayoutComparisonModule.changeLines(DiffLayoutFunction(LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(SampledResult, MotionOfResult), Covered), LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(value, MotionOfResult), Covered), "instance")))
-								LayoutComparisonModule.add(t, `{Message} window A F{i} element removed`, MissingLayoutFunction(FilteredResult, value))
-							end
-							MountResult.hold.active = false
-							
-							for _, value2 in MountResult.held do
-								table.insert(MountResult.pending, value2)
-							end
-							table.clear(MountResult.held)
-							advance(MountResult, nil, true, nil, cas.route)
-							local SampledResult1 = LayoutComparisonModule.sampled(MountResult.holder, { shouldIncludeHidden = true })
-							local CoveredFunction = LayoutComparisonModule.surfacesOf(SampledResult1, cas.route).covered
-							
-							local function scrollState(SampledResult)
-								-- upvalues: CoveredFunction (copy)
-								local Messages = {}
+		for _, subtab in container1.subtabs do
+			if subtab ~= (container1.initial or container1.subtabs[1]) then
+				for _, cas in LayoutCasesModule.cases do
+					if cas.open == "push" and cas.route ~= container1.screen and RouteSelectionModule.isCoveredSelected(container1, cas) then
+						for _, value1 in t2 do
+							local Message: string = `{subtab} covered by {cas.route} (push and Back) at {`{value1.viewport.X}{if value1.textSize == nil then "" else ` {value1.textSize.Name} text`}`}`
+							ItFunction(Message, function()
+								-- upvalues: mount (upval), value1 (copy), advance (upval), ActFunction (upval), container1 (copy), subtab (copy), LayoutComparisonModule (upval), cas (copy), LayoutCasesModule (upval), motionOf (upval), Message (copy), DiffLayoutFunction (upval), MissingLayoutFunction (upval), settleCase (upval)
+								local MountResult = mount(value1)
+								advance(MountResult, nil)
+								ActFunction(function()
+									-- upvalues: MountResult (copy), container1 (upval)
+									MountResult.app.shell.commands.navigate(container1.screen, container1.routeParameters)
+								end)
+								advance(MountResult, function()
+									-- upvalues: MountResult (copy), subtab (upval), container1 (upval)
+									MountResult.app.shell.commands.navigate(subtab, container1.routeParameters)
+								end)
+								advance(MountResult, nil)
+								local SampledResult = LayoutComparisonModule.sampled(MountResult.holder, { shouldIncludeHidden = true })
+								local SurfacesOfFunction = LayoutComparisonModule.surfacesOf
+								local Route = cas.route
+								local Initial = nil
 								
-								for i, value in SampledResult.byPath do
-									if value.instance.ClassName == "ScrollingFrame" and CoveredFunction(value) then
-										local ValueInstance = value.instance
-										Messages[i] = `position {ValueInstance.CanvasPosition.Y} canvas {ValueInstance.AbsoluteCanvasSize.Y} window {ValueInstance.AbsoluteWindowSize.Y}`
+								for _, container in LayoutCasesModule.containers do
+									if container.screen == Route then
+										Initial = container.initial or container.subtabs[1]
+										local SurfacesOfResult = SurfacesOfFunction(SampledResult, Initial)
+										local Covered = SurfacesOfResult.covered
+										local FilteredResult = LayoutComparisonModule.filtered(SampledResult, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, Covered))
+										MountResult.stepRequestCap = 1
+										local MotionOfResult = motionOf(cas)
+										local t = {}
+										MountResult.hold.active = true
+										local AdvanceResult = advance(MountResult, function()
+											-- upvalues: MountResult (copy), cas (upval)
+											if cas.open ~= "initial" then
+												MountResult.app.shell.commands.navigate(cas.route, cas.routeParameters)
+											end
+										end, true)
+										local Copy = table.clone(AdvanceResult.frames)
+										table.insert(Copy, AdvanceResult.settled)
+										
+										for i1, value2 in Copy do
+											LayoutComparisonModule.add(t, `{Message} window A F{i1}`, LayoutComparisonModule.changeLines(DiffLayoutFunction(LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(SampledResult, MotionOfResult), Covered), LayoutComparisonModule.filtered(LayoutComparisonModule.relativeToRegions(value2, MotionOfResult), Covered), "instance")))
+											LayoutComparisonModule.add(t, `{Message} window A F{i1} element removed`, MissingLayoutFunction(FilteredResult, value2))
+										end
+										MountResult.hold.active = false
+										
+										for _, value4 in MountResult.held do
+											table.insert(MountResult.pending, value4)
+										end
+										table.clear(MountResult.held)
+										advance(MountResult, nil, true, nil, cas.route)
+										local SampledResult1 = LayoutComparisonModule.sampled(MountResult.holder, { shouldIncludeHidden = true })
+										local SurfacesOfFunction1 = LayoutComparisonModule.surfacesOf
+										local Route1 = cas.route
+										local Initial1 = nil
+										
+										for _, container2 in LayoutCasesModule.containers do
+											if container2.screen == Route1 then
+												Initial1 = container2.initial or container2.subtabs[1]
+												local CoveredFunction = SurfacesOfFunction1(SampledResult1, Initial1).covered
+												
+												local function scrollState(SampledResult)
+													-- upvalues: CoveredFunction (copy)
+													local Messages = {}
+													
+													for i, value in SampledResult.byPath do
+														if value.instance.ClassName == "ScrollingFrame" and CoveredFunction(value) then
+															local ValueInstance = value.instance
+															Messages[i] = `position {ValueInstance.CanvasPosition.Y} canvas {ValueInstance.AbsoluteCanvasSize.Y} window {ValueInstance.AbsoluteWindowSize.Y}`
+														end
+													end
+													return Messages
+												end
+												
+												local ScrollStateResult = scrollState(SampledResult1)
+												local Copy1 = table.clone(MountResult.requested)
+												local AdvanceResult1 = advance(MountResult, function()
+													-- upvalues: MountResult (copy)
+													MountResult.app.shell.commands.goBack()
+												end, true)
+												
+												for _, value3 in {
+													{ label = "R1", sample = AdvanceResult1.frames[1] },
+													{ label = "Rs", sample = AdvanceResult1.settled }
+												} do
+													LayoutComparisonModule.sameFrame(t, `{Message} window B {value3.label} vs after the release`, SampledResult1, value3.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction), MotionOfResult)
+													LayoutComparisonModule.sameFrame(t, `{Message} window B shell {value3.label} vs before the push`, SampledResult, value3.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside), MotionOfResult)
+												end
+												LayoutComparisonModule.remounted(t, `{Message} window B`, SampledResult1, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction))
+												LayoutComparisonModule.remounted(t, `{Message} window B shell`, SampledResult, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside))
+												local ScrollStateResult1 = scrollState(AdvanceResult1.settled)
+												local List = {}
+												
+												for i2, value5 in ScrollStateResult do
+													if ScrollStateResult1[i2] ~= value5 then
+														table.insert(List, `{i2}: {value5} -> {ScrollStateResult1[i2] or "gone"}`)
+													end
+												end
+												LayoutComparisonModule.add(t, `{Message} scroll extents`, List)
+												local List1 = {}
+												
+												for i, value in MountResult.requested do
+													if value ~= (Copy1[i] or 0) then
+														table.insert(List1, `{i} x{value - (Copy1[i] or 0)}`)
+													end
+												end
+												LayoutComparisonModule.add(t, `{Message} requests on Back`, List1)
+												settleCase(Message, t)
+												
+												return
+											end
+										end
+										Initial1 = Route1
 									end
 								end
-								return Messages
-							end
-							
-							local ScrollStateResult = scrollState(SampledResult1)
-							local Copy1 = table.clone(MountResult.requested)
-							local AdvanceResult1 = advance(MountResult, function()
-								-- upvalues: MountResult (copy)
-								MountResult.app.shell.commands.goBack()
-							end, true)
-							
-							for _, value4 in {
-								{ label = "R1", sample = AdvanceResult1.frames[1] },
-								{ label = "Rs", sample = AdvanceResult1.settled }
-							} do
-								LayoutComparisonModule.sameFrame(t, `{Message} window B {value4.label} vs after the release`, SampledResult1, value4.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction), MotionOfResult)
-								LayoutComparisonModule.sameFrame(t, `{Message} window B shell {value4.label} vs before the push`, SampledResult, value4.sample, LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside), MotionOfResult)
-							end
-							LayoutComparisonModule.remounted(t, `{Message} window B`, SampledResult1, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, CoveredFunction))
-							LayoutComparisonModule.remounted(t, `{Message} window B shell`, SampledResult, AdvanceResult1.frames[1], LayoutComparisonModule.both(LayoutComparisonModule.notSlot, SurfacesOfResult.outside))
-							local ScrollStateResult1 = scrollState(AdvanceResult1.settled)
-							local List = {}
-							
-							for i1, value3 in ScrollStateResult do
-								if ScrollStateResult1[i1] ~= value3 then
-									table.insert(List, `{i1}: {value3} -> {ScrollStateResult1[i1] or "gone"}`)
-								end
-							end
-							LayoutComparisonModule.add(t, `{Message} scroll extents`, List)
-							local List1 = {}
-							
-							for i2, value5 in MountResult.requested do
-								if value5 ~= (Copy1[i2] or 0) then
-									table.insert(List1, `{i2} x{value5 - (Copy1[i2] or 0)}`)
-								end
-							end
-							LayoutComparisonModule.add(t, `{Message} requests on Back`, List1)
-							settleCase(Message, t)
-						end, 900000)
+								Initial = Route
+							end, 900000)
+						end
 					end
 				end
 			end
@@ -2017,11 +2075,11 @@ describeIn(2, "a virtualized list is compared by what is visible", function()
 		return config
 	end
 	
-	local function changes(p25, p26)
+	local function changes(p26, p27)
 		-- upvalues: DiffLayoutFunction (upval), LayoutComparisonModule (upval)
 		local List = {}
 		
-		for _, value in DiffLayoutFunction(LayoutComparisonModule.virtualizedByVisible(p25), LayoutComparisonModule.virtualizedByVisible(p26), "key") do
+		for _, value in DiffLayoutFunction(LayoutComparisonModule.virtualizedByVisible(p26), LayoutComparisonModule.virtualizedByVisible(p27), "key") do
 			table.insert(List, value.name)
 		end
 		return List
@@ -2068,7 +2126,7 @@ describeIn(2, "a virtualized list is compared by what is visible", function()
 	end)
 end)
 
-local function firstSelectionHits(Route, Inputs, p25, Callback)
+local function firstSelectionHits(Route, Inputs, p26, Callback)
 	-- upvalues: mount (copy), advance (copy), v2 (ref), v3 (ref), contentSelectables (copy), WaitUntilModule (copy), WaitFrame (copy), inChrome (copy)
 	local List = {}
 	local MountResult = mount(Inputs)
@@ -2085,7 +2143,7 @@ local function firstSelectionHits(Route, Inputs, p25, Callback)
 			table.insert(List1, Selection)
 		end
 	end)
-	v3 = p25
+	v3 = p26
 	advance(MountResult, function()
 		-- upvalues: Callback (copy), MountResult (copy)
 		Callback(MountResult)
@@ -2132,10 +2190,10 @@ describeIn(4, "a page that declares default focus selects inside its content fir
 			if cas.declaresFocus then
 				ItFunction(`{cas.route} ({cas.open}{Data025SLate})`, function()
 					-- upvalues: ExpectFunction (upval), firstSelectionHits (upval), cas (copy), Copy (copy), value1 (copy)
-					ExpectFunction((firstSelectionHits(cas.route, Copy, value1, function(p25)
+					ExpectFunction((firstSelectionHits(cas.route, Copy, value1, function(p26)
 						-- upvalues: cas (upval)
 						if cas.open ~= "initial" then
-							p25.app.shell.commands.navigate(cas.route, cas.routeParameters)
+							p26.app.shell.commands.navigate(cas.route, cas.routeParameters)
 						end
 					end))).toEqual({})
 				end, 900000)
@@ -2146,10 +2204,10 @@ describeIn(4, "a page that declares default focus selects inside its content fir
 			for _, focusSubtab in FocusSubtabs do
 				ItFunction(`{container.screen} view {focusSubtab}{Data025SLate}`, function()
 					-- upvalues: ExpectFunction (upval), firstSelectionHits (upval), container (copy), focusSubtab (copy), Copy (copy), value1 (copy)
-					ExpectFunction((firstSelectionHits(`{container.screen} {focusSubtab}`, Copy, value1, function(p25)
+					ExpectFunction((firstSelectionHits(`{container.screen} {focusSubtab}`, Copy, value1, function(p26)
 						-- upvalues: container (upval), focusSubtab (upval)
-						p25.app.shell.commands.navigate(container.screen, container.routeParameters)
-						p25.app.shell.commands.navigate(focusSubtab, container.routeParameters)
+						p26.app.shell.commands.navigate(container.screen, container.routeParameters)
+						p26.app.shell.commands.navigate(focusSubtab, container.routeParameters)
 					end))).toEqual({})
 				end, 900000)
 			end
@@ -2158,10 +2216,10 @@ describeIn(4, "a page that declares default focus selects inside its content fir
 end)
 local Pages = ScrollCasesModule.pages
 
-local function scrollerOf(p25, p26)
+local function scrollerOf(p26, p27)
 	-- upvalues: Tbl4 (copy)
-	for _, value in p25.byPath do
-		if value.testId == "PageScroller" and Tbl4[value.instance] == p26 then
+	for _, value in p26.byPath do
+		if value.testId == "PageScroller" and Tbl4[value.instance] == p27 then
 			return value.instance
 		end
 	end
@@ -2169,21 +2227,21 @@ local function scrollerOf(p25, p26)
 end
 
 
-local function scrollerHits(List, OpenName, p27, Route, p28)
+local function scrollerHits(List, OpenName, p28, Route, p29)
 	-- upvalues: Tbl6 (copy), scrollerOf (copy), Tbl5 (copy)
-	local v10 = p28
+	local v11 = p29
 	local Flag = false
-	local Entry = Tbl6[p27] or p27.frames
+	local Entry = Tbl6[p28] or p28.frames
 	local Flag1 = nil
 	for i, value in Entry do
 		local ScrollerOfResult = scrollerOf(value, Route)
 		
 		if ScrollerOfResult ~= nil then
-			if v10 ~= nil and ScrollerOfResult ~= v10 then
+			if v11 ~= nil and ScrollerOfResult ~= v11 then
 				table.insert(List, `{OpenName} F{i}: the scroller is a new instance`)
 			end
-			v10 = v10 or ScrollerOfResult
-		elseif v10 == nil then
+			v11 = v11 or ScrollerOfResult
+		elseif v11 == nil then
 			if not Flag then
 				Flag1 = false
 				
@@ -2202,12 +2260,12 @@ local function scrollerHits(List, OpenName, p27, Route, p28)
 			table.insert(List, `{OpenName} F{i}: the scroller is gone`)
 		end
 	end
-	local ScrollerOfResult = scrollerOf(Tbl5[p27] or p27.settled, Route)
+	local ScrollerOfResult = scrollerOf(Tbl5[p28] or p28.settled, Route)
 	
-	if ScrollerOfResult == nil or v10 ~= nil and ScrollerOfResult ~= v10 then
+	if ScrollerOfResult == nil or v11 ~= nil and ScrollerOfResult ~= v11 then
 		table.insert(List, `{OpenName}: the settled frame has {if ScrollerOfResult == nil then "no scroller" else "a new scroller"}`)
 	end
-	return v10
+	return v11
 end
 
 describeIn(3, "a Scroll page keeps its scroller", function()
@@ -2392,7 +2450,7 @@ describeIn(1, "a Foundation tie lasts while its story is open", function()
 	end)
 end)
 describeInAnyOf({ 3, 4, 5 }, "seeded: the harness's own guards", function()
-	-- upvalues: AfterEachFunction (copy), destroy (copy), Mounts (ref), Destroyed (ref), Amounts (copy), WaitForLayoutModule (copy), LayoutComparisonModule (copy), ExpectFunction (copy), ItFunction (copy), openStart (copy), Start (ref), Tbl3 (copy), resetStateOf (copy), v6 (ref), borrow (copy), TypedReactModule (copy), ReactTestingLibraryModule (copy), ActFunction (copy)
+	-- upvalues: AfterEachFunction (copy), destroy (copy), Mounts (ref), Destroyed (ref), Amounts (copy), WaitForLayoutModule (copy), LayoutComparisonModule (copy), ExpectFunction (copy), ItFunction (copy), openStart (copy), Start1 (ref), Tbl3 (copy), resetStateOf (copy), v6 (ref), borrow (copy), TypedReactModule (copy), ReactTestingLibraryModule (copy), ActFunction (copy)
 	local List = {}
 	local Config = nil
 	AfterEachFunction(function()
@@ -2443,7 +2501,7 @@ describeInAnyOf({ 3, 4, 5 }, "seeded: the harness's own guards", function()
 		return t, SampledResult.byInstance[Box] ~= nil
 	end
 	
-	local function v463()
+	local function v476()
 		-- upvalues: firstVisibleHits (copy), ExpectFunction (upval)
 		local FirstVisibleHitsResult, FirstVisibleHitsResult2 = firstVisibleHits(20)
 		ExpectFunction(FirstVisibleHitsResult2).toBe(false)
@@ -2453,23 +2511,23 @@ describeInAnyOf({ 3, 4, 5 }, "seeded: the harness's own guards", function()
 	end
 	
 	ItFunction("a stale rect on an element that becomes visible still fails", function()
-		-- upvalues: v463 (copy)
-		v463()
+		-- upvalues: v476 (copy)
+		v476()
 	end)
 	
 	local function _()
-		-- upvalues: Amounts (upval), Config (ref), Mounts (upval), Destroyed (upval), openStart (upval), Start (upval), Tbl3 (upval), resetStateOf (upval), v6 (upval), ExpectFunction (upval), borrow (upval)
+		-- upvalues: Amounts (upval), Config (ref), Mounts (upval), Destroyed (upval), openStart (upval), Start1 (upval), Tbl3 (upval), resetStateOf (upval), v6 (upval), ExpectFunction (upval), borrow (upval)
 		local Seeded = Amounts.seeded
 		Config = {
 			mounts = Mounts,
 			destroyed = Destroyed,
 			remounts = Seeded
 		}
-		local OpenStartResult, OpenStartResult2, OpenStartResult3 = openStart(Start, Tbl3)
+		local OpenStartResult, OpenStartResult2, OpenStartResult3 = openStart(Start1, Tbl3)
 		local config = {
 			changed = false,
 			inUse = true,
-			start = Start,
+			start = Start1,
 			inputs = Tbl3,
 			m = OpenStartResult,
 			opened = OpenStartResult2,
@@ -2501,14 +2559,14 @@ describeInAnyOf({ 3, 4, 5 }, "seeded: the harness's own guards", function()
 		local config = { first = 0, second = 0 }
 		local t = {}
 		
-		local function Counter(p29)
+		local function Counter(p30)
 			-- upvalues: TypedReactModule (upval), config (copy), t (copy)
 			local UseStateResult, UseStateResult2 = TypedReactModule.useState(0)
-			local Name = p29.name
+			local Name = p30.name
 			config[Name] += 1
-			t[p29.name] = UseStateResult2
+			t[p30.name] = UseStateResult2
 			
-			return TypedReactModule.createElement("Frame", { Name = `{p29.name}{UseStateResult}` })
+			return TypedReactModule.createElement("Frame", { Name = `{p30.name}{UseStateResult}` })
 		end
 		
 		ReactTestingLibraryModule.render(TypedReactModule.createElement(Counter, { name = "first" })).unmount()

@@ -196,14 +196,15 @@ DescribeFunction("SduiContentRatingLabel mapping", function()
 			descriptors = Descriptors,
 			interactiveElements = { "Chat" }
 		})).toBe("Violence, Chat")
+		local InteractiveElements = { "Voice" }
 		ExpectFunction(text({
 			descriptors = Descriptors,
-			interactiveElements = { "Voice" }
+			interactiveElements = InteractiveElements
 		})).toBe("Violence, Voice")
 		ExpectFunction(text({
 			descriptionSeparator = "/",
 			descriptors = Descriptors,
-			interactiveElements = { "Voice" }
+			interactiveElements = InteractiveElements
 		})).toBe("Violence/Voice")
 		ExpectFunction(text({ descriptionSeparator = "/", descriptors = Descriptors })).toBe("Violence")
 		ExpectFunction(text({ descriptionSeparator = "/", descriptors = { "Blood" } })).toBe("Blood")

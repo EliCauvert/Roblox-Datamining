@@ -302,7 +302,11 @@ local config = {
 	ProfilePlatform = false,
 	SduiDialogRoute = false,
 	SduiTemplatePreview = false,
+	SearchGamesPage = false,
 	SearchLandingPage = false,
+	SearchPage = false,
+	SearchPeoplePage = false,
+	SearchResultsContainer = false,
 	Startup = false,
 	TextFeedbackFormModal = false
 }
@@ -324,10 +328,10 @@ local config1 = {
 	itemsPerRow = true,
 	totalNumberOfItems = true
 }
-local Callback = nil
+local Callback1 = nil
 
 local function columnOf(Text: string)
-	-- upvalues: Callback (ref)
+	-- upvalues: Callback1 (ref)
 	if type(Text) == "string" and string.find(Text, ",", 1, true) ~= nil then
 		return string.split(Text, ",")
 	end
@@ -337,13 +341,13 @@ local function columnOf(Text: string)
 	local List = {}
 	
 	for _, value in Text do
-		table.insert(List, Callback(value))
+		table.insert(List, Callback1(value))
 	end
 	return List
 end
 
-Callback = function(List): string
-	-- upvalues: config1 (copy), Callback (ref)
+Callback1 = function(List): string
+	-- upvalues: config1 (copy), Callback1 (ref)
 	if type(List) ~= "table" then
 		return (tostring(List))
 	end
@@ -351,7 +355,7 @@ Callback = function(List): string
 	
 	for i, value in List do
 		if config1[tostring(i)] == nil then
-			table.insert(List1, if #List > 0 then Callback(value) else `{i}={Callback(value)}`)
+			table.insert(List1, if #List > 0 then Callback1(value) else `{i}={Callback1(value)}`)
 		end
 	end
 	table.sort(List1)
@@ -382,7 +386,7 @@ local function collectHolders(List1, Path, List)
 end
 
 local function flatten(List1, p2, Path, Count, List, p3)
-	-- upvalues: config1 (copy), columnOf (copy), flatten (copy), Callback (ref)
+	-- upvalues: config1 (copy), columnOf (copy), flatten (copy), Callback1 (ref)
 	for i, value in List1 do
 		if config1[tostring(i)] == nil then
 			local Text: string = if p2 == "" then tostring(i) else `{p2}.{i}`
@@ -393,16 +397,16 @@ local function flatten(List1, p2, Path, Count, List, p3)
 			elseif type(value) == "table" and #value == 0 then
 				flatten(value, Text, Path, Count, List, p3)
 			else
-				table.insert(List, `{Text}={Callback(value)}`)
+				table.insert(List, `{Text}={Callback1(value)}`)
 			end
 		end
 	end
 end
 
 local function eventKeys(EventName, p4)
-	-- upvalues: Callback (ref), collectHolders (copy), config1 (copy), columnOf (copy), flatten (copy)
+	-- upvalues: Callback1 (ref), collectHolders (copy), config1 (copy), columnOf (copy), flatten (copy)
 	if type(p4) ~= "table" or #p4 > 0 then
-		return { `{EventName} [{Callback(p4)}]` }
+		return { `{EventName} [{Callback1(p4)}]` }
 	end
 	local List = {}
 	collectHolders(p4, "", List)
@@ -444,13 +448,13 @@ local function eventKeys(EventName, p4)
 end
 
 local List4 = {}
-local Callback1 = createRobloxAppHost
+local Callback = createRobloxAppHost
 
 createRobloxAppHost = function(p5)
-	-- upvalues: RecordedFixturesModule (copy), DevPagesModule (copy), Callback1 (copy), List4 (copy), eventKeys (copy)
+	-- upvalues: RecordedFixturesModule (copy), DevPagesModule (copy), Callback (copy), List4 (copy), eventKeys (copy)
 	local Copy = table.clone(p5 or {})
 	Copy.fixtures = Copy.fixtures or RecordedFixturesModule(DevPagesModule)
-	local CallbackResult = Callback1(Copy)
+	local CallbackResult = Callback(Copy)
 	local LogEventFunction = CallbackResult.analytics.logEvent
 	
 	function CallbackResult.analytics.logEvent(p6, p7)

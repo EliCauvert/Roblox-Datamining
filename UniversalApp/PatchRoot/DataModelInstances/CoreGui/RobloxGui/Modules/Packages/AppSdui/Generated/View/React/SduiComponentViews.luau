@@ -48,6 +48,12 @@ return function()
 				component = require(Parent.GameTile.Components.GameTileHiddenState).react()
 			}
 		end,
+		[SduiComponentTypeModule.HeroUnit] = function()
+			-- upvalues: Parent (upval)
+			return {
+				component = require(Parent.HeroUnit.Components.HeroUnit).react()
+			}
+		end,
 		[SduiComponentTypeModule.HeroUnitBottomRow] = function()
 			-- upvalues: Parent (upval)
 			return {
@@ -390,6 +396,24 @@ return function()
 			-- upvalues: Parent (upval)
 			return {
 				component = require(Parent.SearchAutocomplete.Components.SearchAutocompleteSuggestion).react()
+			}
+		end,
+		[SduiComponentTypeModule.FriendCarousel] = function()
+			-- upvalues: Parent (upval)
+			return {
+				component = require(Parent.FriendsCarousel.Components.FriendsCarousel).react()
+			}
+		end,
+		[SduiComponentTypeModule.FriendRequestButton] = function()
+			-- upvalues: Parent (upval)
+			return {
+				component = require(Parent.SocialSdui.Components.FriendRequestButton).react()
+			}
+		end,
+		[SduiComponentTypeModule.PymkCarousel] = function()
+			-- upvalues: Parent (upval)
+			return {
+				component = require(Parent.PymkCarousel.Components.PymkCarousel).react()
 			}
 		end
 	})

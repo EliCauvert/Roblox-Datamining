@@ -260,7 +260,11 @@ local config1 = {
 	ProfilePlatform = false,
 	RoseSideSheet = false,
 	SduiDialogRoute = false,
+	SearchGamesPage = false,
 	SearchLandingPage = false,
+	SearchPage = false,
+	SearchPeoplePage = false,
+	SearchResultsContainer = false,
 	Startup = false,
 	TextFeedbackFormModal = false
 }

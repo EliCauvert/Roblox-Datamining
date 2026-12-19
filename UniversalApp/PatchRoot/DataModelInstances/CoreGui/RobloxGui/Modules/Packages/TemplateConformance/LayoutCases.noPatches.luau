@@ -52,6 +52,15 @@
 			routeParameters = { universeId = "sample" }
 		},
 		{
+			route = "SearchResultsContainer",
+			open = "push",
+			routeParameters = {
+				globalSessionId = "sample",
+				searchKeyword = "sample",
+				searchUuid = "sample"
+			}
+		},
+		{
 			route = "GameDetailsSquad",
 			open = "present",
 			routeParameters = { universeId = "sample" }
@@ -128,7 +137,7 @@
 		{
 			screen = "HomeContainer",
 			subtabs = { "Home", "Games" },
-			focusSubtabs = { "Games" },
+			focusSubtabs = { "Home", "Games" },
 			opens = {
 				{
 					view = "Games",
@@ -136,6 +145,15 @@
 					press = "--game-filter-pill--control",
 					draws = "--game-filter-pill--menu"
 				}
+			}
+		},
+		{
+			screen = "SearchResultsContainer",
+			subtabs = { "SearchPage", "SearchGamesPage", "SearchPeoplePage" },
+			routeParameters = {
+				globalSessionId = "sample",
+				searchKeyword = "sample",
+				searchUuid = "sample"
 			}
 		}
 	},

@@ -141,6 +141,10 @@ return function()
 			-- upvalues: Parent (upval)
 			return require(Parent.SettingsSdui.Generated.Actions.SduiOpenAccountSettingsAction)
 		end),
+		[SduiActionTypeModule.HideProfileCompletion] = SduiRegistrationModule.lazyActionHandlerConfig(function()
+			-- upvalues: Parent (upval)
+			return require(Parent.SocialSdui.Generated.Actions.SduiHideProfileCompletionAction)
+		end),
 		[SduiActionTypeModule.OpenAddConnectionsPage] = SduiRegistrationModule.lazyActionHandlerConfig(function()
 			-- upvalues: Parent (upval)
 			return require(Parent.SocialSdui.Generated.Actions.SduiOpenAddConnectionsPageAction)
@@ -152,6 +156,10 @@ return function()
 		[SduiActionTypeModule.OpenProfileFramesEditor] = SduiRegistrationModule.lazyActionHandlerConfig(function()
 			-- upvalues: Parent (upval)
 			return require(Parent.SocialSdui.Generated.Actions.SduiOpenProfileFramesEditorAction)
+		end),
+		[SduiActionTypeModule.RequestFriendship] = SduiRegistrationModule.lazyActionHandlerConfig(function()
+			-- upvalues: Parent (upval)
+			return require(Parent.SocialSdui.Generated.Actions.SduiRequestFriendshipAction)
 		end),
 		[SduiActionTypeModule.OpenFaeTrialUpsell] = SduiRegistrationModule.lazyActionHandlerConfig(function()
 			-- upvalues: Parent (upval)

@@ -7,7 +7,6 @@
 		DebugSettings = { "LPLAT-289", "LPLAT-366" },
 		DemoList = { "H7" },
 		GameDetails = { "GD1", "gameDetailsOwnClose" },
-		Home = { "RC-Home" },
 		Landing = { "RC-Auth" },
 		MockGlobalPage = { "H7" },
 		Moments = { "RC-Moments" },
@@ -22,7 +21,10 @@
 			"search-results-port", "settings-pages"
 		},
 		SduiTemplatePreview = { "LPLAT-137" },
+		SearchGamesPage = { "search-results-games-tab" },
 		SearchLanding = { "SR1" },
+		SearchPeoplePage = { "search-results-players-tab" },
+		SearchResultsPage = { "search-results-port" },
 		Startup = { "RC-Auth" }
 	},
 	templateWide = { "LPLAT-138", "LPLAT-300" }

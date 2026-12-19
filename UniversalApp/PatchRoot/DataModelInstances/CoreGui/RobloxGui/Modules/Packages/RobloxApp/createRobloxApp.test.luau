@@ -220,7 +220,8 @@ DescribeFunction("createRobloxApp", function()
 		for container in Containers do
 			table.insert(List, container)
 		end
-		ExpectFunction(List).toEqual({ "HomeContainer" })
+		table.sort(List)
+		ExpectFunction(List).toEqual({ "HomeContainer", "SearchResultsContainer" })
 		local HomeContainer = Containers.HomeContainer
 		ExpectFunction(HomeContainer.initial).toBe("Home")
 		local List1 = {}

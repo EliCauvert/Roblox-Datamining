@@ -434,6 +434,26 @@ return {
 			return require(Parent.SduiDialogRoute.SduiDialogRoutePage)
 		end
 	},
+	SearchGamesPage = {
+		name = "SearchGamesPage",
+		kind = "page",
+		templateVersion = 3,
+		route = {
+			kind = "page",
+			name = "SearchGamesPage",
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		},
+		flags = {},
+		load = function()
+			-- upvalues: Parent (copy)
+			return require(Parent.SearchGamesPage.SearchGamesPage)
+		end
+	},
 	SearchLanding = {
 		name = "SearchLanding",
 		kind = "page",
@@ -451,6 +471,68 @@ return {
 		load = function()
 			-- upvalues: Parent (copy)
 			return require(Parent.SearchLanding.SearchLandingPage)
+		end
+	},
+	SearchPeoplePage = {
+		name = "SearchPeoplePage",
+		kind = "page",
+		templateVersion = 3,
+		route = {
+			kind = "page",
+			name = "SearchPeoplePage",
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		},
+		flags = {},
+		load = function()
+			-- upvalues: Parent (copy)
+			return require(Parent.SearchPeoplePage.SearchPeoplePage)
+		end
+	},
+	SearchResultsContainer = {
+		name = "SearchResultsContainer",
+		kind = "page",
+		templateVersion = 3,
+		route = {
+			kind = "page",
+			name = "SearchResultsContainer",
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		},
+		flags = {},
+		load = function()
+			-- upvalues: Parent (copy)
+			return require(Parent.SearchResultsContainer.SearchResultsContainerPage)
+		end
+	},
+	SearchResultsPage = {
+		name = "SearchResultsPage",
+		kind = "page",
+		templateVersion = 3,
+		route = {
+			kind = "page",
+			loadTimerStart = "navigate",
+			name = "SearchPage",
+			chrome = { shouldScrollAway = true },
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		},
+		flags = {},
+		load = function()
+			-- upvalues: Parent (copy)
+			return require(Parent.SearchResultsPage.SearchResultsPage)
 		end
 	},
 	Startup = {

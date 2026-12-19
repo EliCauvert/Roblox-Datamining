@@ -61,9 +61,37 @@ return table.freeze({
 		local ChartsSortDetail1 = RobloxCoreScriptsPagesModule.ChartsSortDetail
 		local DebugSettings = RobloxCoreScriptsPagesModule.DebugSettings
 		local ExperienceSurface = RobloxCoreScriptsPagesModule.ExperienceSurface
+		local ExperienceSurface1 = AppLayoutsModule.page("ExperienceSurface", {
+			chrome = {
+				doesRevealSceneBehind = true,
+				hasHeaderBar = false,
+				navBar = "hidden"
+			},
+			layout = { composition = "none" }
+		}, RobloxCoreScriptsPagesModule.ExperienceSurface.load, nil, function(p1, p2)
+			-- upvalues: ExperienceSurface (copy)
+			return ExperienceSurface.load().createEntryViewModel(p1, p2)
+		end)
 		local GameDetails = RobloxCoreScriptsPagesModule.GameDetails
 		local Home = RobloxCoreScriptsPagesModule.Home
 		local Landing = RobloxCoreScriptsPagesModule.Landing
+		local SearchGamesPage = RobloxCoreScriptsPagesModule.SearchGamesPage
+		local SearchPeoplePage = RobloxCoreScriptsPagesModule.SearchPeoplePage
+		local SearchResultsContainer = RobloxCoreScriptsPagesModule.SearchResultsContainer
+		local SearchResultsContainer1 = AppLayoutsModule.page("SearchResultsContainer", {
+			layout = { composition = "discovery" },
+			parameters = {
+				globalSessionId = { required = true, type = "string" },
+				searchKeyword = { required = true, type = "string" },
+				searchType = { type = "string" },
+				searchUuid = { required = true, type = "string" }
+			}
+		}, RobloxCoreScriptsPagesModule.SearchResultsContainer.load, nil, function(p1, p2)
+			-- upvalues: SearchResultsContainer (copy)
+			return SearchResultsContainer.load().createEntryViewModel(p1, p2)
+		end)
+		local SearchResultsPage = RobloxCoreScriptsPagesModule.SearchResultsPage
+		local SearchResultsPage1 = RobloxCoreScriptsPagesModule.SearchResultsPage
 		local Startup = RobloxCoreScriptsPagesModule.Startup
 		local Pages = {
 			Games,
@@ -122,17 +150,7 @@ return table.freeze({
 				-- upvalues: DebugSettings (copy)
 				return DebugSettings.load().createEntryViewModel(p1, p2)
 			end),
-			AppLayoutsModule.page("ExperienceSurface", {
-				chrome = {
-					doesRevealSceneBehind = true,
-					hasHeaderBar = false,
-					navBar = "hidden"
-				},
-				layout = { composition = "none" }
-			}, RobloxCoreScriptsPagesModule.ExperienceSurface.load, nil, function(p1, p2)
-				-- upvalues: ExperienceSurface (copy)
-				return ExperienceSurface.load().createEntryViewModel(p1, p2)
-			end),
+			ExperienceSurface1,
 			AppLayoutsModule.page("ExperienceDetail", {
 				layout = { composition = "discovery" },
 				parameters = {
@@ -163,6 +181,53 @@ return table.freeze({
 			}, RobloxCoreScriptsPagesModule.Landing.load, nil, function(p1, p2)
 				-- upvalues: Landing (copy)
 				return Landing.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchGamesPage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, RobloxCoreScriptsPagesModule.SearchGamesPage.load, nil, function(p1, p2)
+				-- upvalues: SearchGamesPage (copy)
+				return SearchGamesPage.load().createEntryViewModel(p1, p2)
+			end),
+			AppLayoutsModule.page("SearchPeoplePage", {
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, RobloxCoreScriptsPagesModule.SearchPeoplePage.load, nil, function(p1, p2)
+				-- upvalues: SearchPeoplePage (copy)
+				return SearchPeoplePage.load().createEntryViewModel(p1, p2)
+			end),
+			SearchResultsContainer1,
+			AppLayoutsModule.page("SearchPage", {
+				chrome = { shouldScrollAway = true },
+				layout = { composition = "discovery" },
+				parameters = {
+					globalSessionId = { required = true, type = "string" },
+					searchKeyword = { required = true, type = "string" },
+					searchType = { type = "string" },
+					searchUuid = { required = true, type = "string" }
+				}
+			}, RobloxCoreScriptsPagesModule.SearchResultsPage.load, function(p1, At)
+				-- upvalues: SearchResultsPage (copy)
+				SearchResultsPage.load().preload({
+					source = "navigate",
+					key = p1.key,
+					at = At,
+					scope = p1.scope,
+					routeParameters = p1.routeParameters
+				})
+			end, function(p1, p2)
+				-- upvalues: SearchResultsPage1 (copy)
+				return SearchResultsPage1.load().createEntryViewModel(p1, p2)
 			end),
 			AppLayoutsModule.page("Startup", {
 				chrome = {

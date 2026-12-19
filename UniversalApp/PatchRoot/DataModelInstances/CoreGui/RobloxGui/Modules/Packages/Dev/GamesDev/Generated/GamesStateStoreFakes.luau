@@ -55,9 +55,9 @@ return table.freeze({
 		end
 		return Copy
 	end,
-	SearchLandingPageSession = function(p7, p8)
+	HomePageSession = function(p7, p8)
 		-- upvalues: Parent (copy), CreateFakeHostModule (copy)
-		local CreateResult = require(Parent.Games.Generated.StateStores.SearchLandingPageSessionStateStore).create(CreateFakeHostModule())
+		local CreateResult = require(Parent.Games.Generated.StateStores.HomePageSessionStateStore).create(CreateFakeHostModule())
 		local P7 = p7 or {}
 		for Text, value in P7 do
 			CreateResult["set" .. string.upper((string.sub(Text, 1, 1))) .. string.sub(Text, 2)](value)
@@ -65,6 +65,20 @@ return table.freeze({
 		local Copy = table.clone(CreateResult)
 		local P8 = p8 or {}
 		for i, value1 in P8 do
+			Copy[i] = value1
+		end
+		return Copy
+	end,
+	SearchLandingPageSession = function(p9, p10)
+		-- upvalues: Parent (copy), CreateFakeHostModule (copy)
+		local CreateResult = require(Parent.Games.Generated.StateStores.SearchLandingPageSessionStateStore).create(CreateFakeHostModule())
+		local P9 = p9 or {}
+		for Text, value in P9 do
+			CreateResult["set" .. string.upper((string.sub(Text, 1, 1))) .. string.sub(Text, 2)](value)
+		end
+		local Copy = table.clone(CreateResult)
+		local P10 = p10 or {}
+		for i, value1 in P10 do
 			Copy[i] = value1
 		end
 		return Copy

@@ -5,6 +5,7 @@ return function(p1)
 		HomeContainer = {
 			home = true,
 			charts = not p1.FFlagEnableIsChartsInSubTab or not p1.FFlagSubTabHideChartsForNonArgo and not p1.FFlagEnableChartsInFlyout
-		}
+		},
+		SearchResultsContainer = { top = true, games = true, people = true }
 	}
 end

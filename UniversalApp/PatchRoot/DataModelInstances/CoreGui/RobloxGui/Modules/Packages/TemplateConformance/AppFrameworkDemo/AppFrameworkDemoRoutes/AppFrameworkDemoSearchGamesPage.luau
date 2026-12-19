@@ -1,0 +1,12 @@
+﻿return table.freeze({
+	{
+		route = "SearchGamesPage",
+		open = "push",
+		topBarBack = false,
+		routeParameters = {
+			globalSessionId = "sample",
+			searchKeyword = "sample",
+			searchUuid = "sample"
+		}
+	}
+})
