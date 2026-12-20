@@ -1,1 +1,0 @@
-﻿return "Text input"

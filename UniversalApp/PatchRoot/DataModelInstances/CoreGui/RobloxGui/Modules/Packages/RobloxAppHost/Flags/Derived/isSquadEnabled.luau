@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("SquadEnabled", false) or game:DefineFastFlag("LuaAppEnableSquadPage4", false) and game:DefineFastFlag("ForceEnableSquad", false)

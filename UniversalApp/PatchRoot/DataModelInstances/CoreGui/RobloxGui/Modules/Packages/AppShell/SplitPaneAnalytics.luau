@@ -1,9 +1,0 @@
-﻿local SplitPaneTelemetryModule = require(script.Parent.Generated.SplitPaneTelemetry)
-
-return table.freeze({
-	sendSplitPane_PaneControlPressed = SplitPaneTelemetryModule.sendSplitPane_PaneControlPressed,
-	sendSplitPane_StateChanged = SplitPaneTelemetryModule.sendSplitPane_StateChanged,
-	sendSplitPane_SupportRouteOpened = SplitPaneTelemetryModule.sendSplitPane_SupportRouteOpened,
-	sendAppLaunchViewport = SplitPaneTelemetryModule.sendAppLaunchViewport,
-	sendSplitPaneViewChange = SplitPaneTelemetryModule.sendSplitPaneViewChange
-})

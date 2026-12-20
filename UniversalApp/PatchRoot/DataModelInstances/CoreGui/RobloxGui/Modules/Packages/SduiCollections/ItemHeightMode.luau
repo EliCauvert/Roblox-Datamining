@@ -1,1 +1,0 @@
-﻿return table.freeze({ Default = "Default", Auto = "Auto", Uniform = "Uniform" })

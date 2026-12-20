@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("Communities").Parent.Data.hostScopedEntityStore)({ name = "Communities.Community" })

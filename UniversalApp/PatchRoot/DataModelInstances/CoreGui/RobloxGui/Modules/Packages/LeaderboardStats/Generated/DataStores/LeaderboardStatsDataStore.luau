@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("LeaderboardStats").Parent.Data.hostScopedEntityStore)({ name = "LeaderboardStats.LeaderboardStats" })

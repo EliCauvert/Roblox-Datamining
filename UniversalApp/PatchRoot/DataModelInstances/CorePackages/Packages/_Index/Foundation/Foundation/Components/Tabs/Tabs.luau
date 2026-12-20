@@ -14,6 +14,12 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseAnimatedHighlightModule = require(Foundation.Utility.useAnimatedHighlight)
 local config = {
+	[InputSizeModule.XSmall] = "gap-small",
+	[InputSizeModule.Small] = "gap-medium",
+	[InputSizeModule.Medium] = "gap-large",
+	[InputSizeModule.Large] = "gap-xlarge"
+}
+local config1 = {
 	testId = "--foundation-tabs",
 	ZIndex = 1,
 	fillBehavior = FillBehaviorModule.Fill,
@@ -21,9 +27,9 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseTokensModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), FillBehaviorModule (copy), UseAnimatedHighlightModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy), FlagsModule (copy), InputSizeModule (copy), TabItemModule (copy)
+	-- upvalues: UseTokensModule (copy), WithDefaultsModule (copy), config1 (copy), ReactModule (copy), DashModule (copy), FillBehaviorModule (copy), UseAnimatedHighlightModule (copy), ViewModule (copy), WithCommonPropsModule (copy), FlagsModule (copy), OverflowScrollContainerModule (copy), config (copy), InputSizeModule (copy), TabItemModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.defaultActiveTabId or DashModule.get(WithDefaultsModuleResult, { 1, "id" }))
 	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)
@@ -67,7 +73,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "auto-y no-clip",
 		Size = UDim2.fromScale(1, 0),
-		sizeConstraint = if IsFillBehaviorMatch then nil else {
+		sizeConstraint = if FlagsModule.FoundationTabsSpecRefresh then nil elseif IsFillBehaviorMatch then nil else {
 			MaxSize = UseBindingResult:map(function(X): Vector2
 				return Vector2.new(X, 1e999)
 			end)
@@ -92,7 +98,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				}, {
 					TabList = ReactModule.createElement(ViewModule, {
 						onAbsoluteSizeChanged = UseResult1,
-						tag = if FlagsModule.FoundationFixTabsFitGap then "row flex-y-fill auto-xy" else {
+						tag = if FlagsModule.FoundationTabsSpecRefresh then {
+							["row flex-y-fill auto-xy"] = true,
+							[config[Size]] = not IsFillBehaviorMatch
+						} elseif FlagsModule.FoundationFixTabsFitGap then "row flex-y-fill auto-xy" else {
 							["row flex-y-fill auto-xy"] = true,
 							["gap-large"] = not IsFillBehaviorMatch and (Size == InputSizeModule.Small or Size == InputSizeModule.XSmall)
 						},

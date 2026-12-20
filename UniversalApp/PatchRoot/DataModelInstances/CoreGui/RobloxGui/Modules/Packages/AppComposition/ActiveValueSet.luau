@@ -1,1 +1,0 @@
-﻿return (require(script.Parent.ValueSets).get((require(script.Parent.LayoutValueSet))))

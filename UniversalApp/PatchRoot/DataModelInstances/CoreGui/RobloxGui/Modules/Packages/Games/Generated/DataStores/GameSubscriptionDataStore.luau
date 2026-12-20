@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("Games").Parent.Data.hostScopedEntityStore)({ name = "Games.GameSubscription" })

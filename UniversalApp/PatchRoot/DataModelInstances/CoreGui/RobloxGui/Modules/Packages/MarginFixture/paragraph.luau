@@ -1,1 +1,0 @@
-﻿return "This frame fills the page content area margin to margin. Its left and right edges should line up with the top bar's title and last action."

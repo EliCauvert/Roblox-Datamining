@@ -1,1 +1,0 @@
-﻿return if require(script:FindFirstAncestor("TemplateConformance").Parent.UniversalAppRoot.UniversalAppRootPatches).HomeDebugSubtab() then require(script.Parent["LayoutCases.UniversalAppRoot_HomeDebugSubtab"]) else require(script.Parent["LayoutCases.noPatches"])

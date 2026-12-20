@@ -1,6 +1,7 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local DialogSizeModule = require(Foundation.Enums.DialogSize)
+local FlagsModule = require(Foundation.Utility.Flags)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
@@ -11,6 +12,7 @@ local config = {
 	[DialogSizeModule.Medium] = 480,
 	[DialogSizeModule.Large] = 640
 }
+local config1 = { inner = { tag = "stroke-position-inner" } }
 
 local function variantsFactory(p1)
 	-- upvalues: DialogSizeModule (copy), config (copy)
@@ -84,10 +86,11 @@ local function variantsFactory(p1)
 end
 
 function useDialogVariants()
-	-- upvalues: UseTokensModule (copy), VariantsContextModule (copy), variantsFactory (copy), UseDialogModule (copy), ComposeStyleVariantModule (copy)
+	-- upvalues: UseTokensModule (copy), VariantsContextModule (copy), variantsFactory (copy), UseDialogModule (copy), FlagsModule (copy), ComposeStyleVariantModule (copy), config1 (copy)
 	local Dialog = VariantsContextModule.useVariants("Dialog", variantsFactory, (UseTokensModule()))
+	local UseDialogModuleResult = UseDialogModule()
 	
-	return ComposeStyleVariantModule(Dialog.common, Dialog.size[UseDialogModule().responsiveSize])
+	return if FlagsModule.FoundationDialogInnerStroke and not UseDialogModuleResult.hasHeroMedia then ComposeStyleVariantModule(Dialog.common, Dialog.size[UseDialogModuleResult.responsiveSize], config1) else ComposeStyleVariantModule(Dialog.common, Dialog.size[UseDialogModuleResult.responsiveSize])
 end
 
 return {

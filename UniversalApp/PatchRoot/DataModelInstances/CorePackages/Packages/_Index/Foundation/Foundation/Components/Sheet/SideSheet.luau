@@ -141,6 +141,7 @@ local function DrawerSideSheet(p1, Ref)
 				variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
 				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 				AnchorPoint = Vector2.new(1, 0),
+				ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 				Visible = UseBindingResult1:map(function(p2): boolean
 					return not p2
 				end),
@@ -152,6 +153,7 @@ local function DrawerSideSheet(p1, Ref)
 				variant = if ChildrenHasFullBleedModuleResult then CloseAffordanceVariantModule.OverMedia else CloseAffordanceVariantModule.Utility,
 				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 				AnchorPoint = Vector2.new(1, 0),
+				ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 				Visible = UseBindingResult1:map(function(p2): boolean
 					return not p2
 				end),
@@ -295,6 +297,7 @@ local function SideSheet(p1, Ref)
 				variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
 				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 				AnchorPoint = Vector2.new(1, 0),
+				ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 				Visible = UseBindingResult1:map(function(p2): boolean
 					return not p2
 				end),
@@ -306,6 +309,7 @@ local function SideSheet(p1, Ref)
 				variant = if ChildrenHasFullBleedModuleResult then CloseAffordanceVariantModule.OverMedia else CloseAffordanceVariantModule.Utility,
 				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 				AnchorPoint = Vector2.new(1, 0),
+				ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 				Visible = UseBindingResult1:map(function(p2): boolean
 					return not p2
 				end),

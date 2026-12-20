@@ -46,7 +46,7 @@ local function DeclarativeBaseMenuContent(p1)
 			menuHasLeading = Entry,
 			menuHasCheck = MenuHasCheck
 		}, DashModule.map(p2.items, function(p3, LayoutOrder)
-			-- upvalues: ReactModule (upval), BaseMenuItemModule (upval), Entry (copy), MenuHasCheck (upval), FlagsModule (upval), Flag (upval), DeclarativeBaseMenuContent (upval)
+			-- upvalues: ReactModule (upval), BaseMenuItemModule (upval), FlagsModule (upval), Entry (copy), MenuHasCheck (upval), Flag (upval), DeclarativeBaseMenuContent (upval)
 			return ReactModule.createElement(BaseMenuItemModule, {
 				LayoutOrder = LayoutOrder,
 				key = p3.id,
@@ -56,6 +56,7 @@ local function DeclarativeBaseMenuContent(p1)
 				isChecked = p3.isChecked,
 				isDisabled = p3.isDisabled,
 				text = p3.text,
+				description = if FlagsModule.FoundationBaseMenuItemDescription then p3.description else nil,
 				onActivated = p3.onActivated,
 				id = p3.id,
 				testId = if p3.items then "--foundation-menu-submenu-item" else "--foundation-menu-item",
