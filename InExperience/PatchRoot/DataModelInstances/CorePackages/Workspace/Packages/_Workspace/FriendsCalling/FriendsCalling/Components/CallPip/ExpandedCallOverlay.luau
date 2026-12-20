@@ -3,8 +3,10 @@ local Parent = FriendsCalling.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local CallParticipantCardModule = require(FriendsCalling.Components.CallParticipant.CallParticipantCard)
+local CallReportMenuModule = require(script.Parent.CallReportMenu)
 local _ = require(FriendsCalling.Stores.GetFriendsCallingStore)
 local PassInputThroughModule = require(FriendsCalling.Utils.passInputThrough)
+local FFlagFriendsCallingCallReportModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallReport)
 local FFlagFriendsCallingIncludeNameRingingStateModule = require(FriendsCalling.Flags.FFlagFriendsCallingIncludeNameRingingState)
 local FriendsCallingParticipantStatus = Enum.FriendsCallingParticipantStatus
 local HeaderBar = FoundationModule.HeaderBar
@@ -52,8 +54,35 @@ local function useElapsedText(ConnectedAt)
 	return UseStateResult
 end
 
+local function useCenterBinding(Frame: Frame, Frame1: Frame)
+	-- upvalues: ReactModule (copy)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(0, 0))
+	ReactModule.useLayoutEffect(function()
+		-- upvalues: Frame (copy), Frame1 (copy), UseBindingResult2 (copy)
+		if Frame == nil or Frame1 == nil then return end
+		local function sync()
+			-- upvalues: Frame1 (copy), Frame (copy), UseBindingResult2 (upval)
+			local NewAbsolutePosition = Frame1.AbsolutePosition - Frame.AbsolutePosition + Frame1.AbsoluteSize / 2
+			UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
+		end
+		
+		local NewAbsolutePosition = Frame1.AbsolutePosition - Frame.AbsolutePosition + Frame1.AbsoluteSize / 2
+		UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
+		local Connection = Frame1:GetPropertyChangedSignal("AbsolutePosition"):Connect(sync)
+		local Connection1 = Frame1:GetPropertyChangedSignal("AbsoluteSize"):Connect(sync)
+		
+		return function()
+			-- upvalues: Connection (copy), Connection1 (copy)
+			Connection:Disconnect()
+			Connection1:Disconnect()
+		end
+	end, { Frame, Frame1 })
+	
+	return UseBindingResult
+end
+
 return function(p1)
-	-- upvalues: FFlagFriendsCallingIncludeNameRingingStateModule (copy), UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), SpatialLayer (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy)
+	-- upvalues: FFlagFriendsCallingIncludeNameRingingStateModule (copy), UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), useCenterBinding (copy), FFlagFriendsCallingCallReportModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), SpatialLayer (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy), CallReportMenuModule (copy)
 	local Participant = p1.participants[1]
 	local NoFFlagFriendsCallingIncludeNameRingingStateModule: boolean = p1.isRinging and not FFlagFriendsCallingIncludeNameRingingStateModule
 	local UseTokensResult = UseTokensFunction()
@@ -63,28 +92,15 @@ return function(p1)
 	local UseElapsedTextResult = useElapsedText(p1.connectedAt)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(0, 0))
-	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseBindingResult2 (copy)
-		if UseStateResult == nil or UseStateResult1 == nil then return end
-		local function sync()
-			-- upvalues: UseStateResult1 (copy), UseStateResult (copy), UseBindingResult2 (upval)
-			local NewAbsolutePosition = UseStateResult1.AbsolutePosition - UseStateResult.AbsolutePosition + UseStateResult1.AbsoluteSize / 2
-			UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
-		end
-		
-		local NewAbsolutePosition = UseStateResult1.AbsolutePosition - UseStateResult.AbsolutePosition + UseStateResult1.AbsoluteSize / 2
-		UseBindingResult2(UDim2.fromOffset(NewAbsolutePosition.X, NewAbsolutePosition.Y))
-		local Connection = UseStateResult1:GetPropertyChangedSignal("AbsolutePosition"):Connect(sync)
-		local Connection1 = UseStateResult1:GetPropertyChangedSignal("AbsoluteSize"):Connect(sync)
-		
-		return function()
-			-- upvalues: Connection (copy), Connection1 (copy)
-			Connection:Disconnect()
-			Connection1:Disconnect()
-		end
-	end, { UseStateResult, UseStateResult1 })
+	local UseCenterBindingResult = useCenterBinding(UseStateResult, UseStateResult1)
+	local Ref = nil
+	local Position = nil
 	
+	if FFlagFriendsCallingCallReportModule then
+		local UseStateResult3
+		UseStateResult3, Ref = ReactModule.useState(nil)
+		Position = useCenterBinding(UseStateResult, UseStateResult3)
+	end
 	return ReactModule.createElement(View, {
 		ref = UseStateResult2,
 		tag = {
@@ -146,7 +162,12 @@ return function(p1)
 					isSpeaking = Participant.isSpeaking,
 					isDimmed = Participant.isDimmed,
 					showStatusAnimation = Participant.showStatusAnimation
-				})
+				}),
+				MoreSlot = if FFlagFriendsCallingCallReportModule and p1.onReport ~= nil and Participant ~= nil and Participant.canReport then ReactModule.createElement(View, {
+					tag = "anchor-top-right size-1000-1000",
+					Position = UDim2.new(1, -UseTokensResult.Padding.Medium, 0, UseTokensResult.Padding.Medium),
+					ref = Ref
+				}) else nil
 			}),
 			Actions = ReactModule.createElement(View, {
 				LayoutOrder = 3,
@@ -204,9 +225,16 @@ return function(p1)
 		Collapse = ReactModule.createElement(IconButton, {
 			ZIndex = 2,
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UseBindingResult,
+			Position = UseCenterBindingResult,
 			icon = IconName.TwoArrowsToCenter,
 			onActivated = p1.onCollapse
-		})
+		}),
+		More = if FFlagFriendsCallingCallReportModule and p1.onReport ~= nil and Participant ~= nil and (Participant.canReport and Position ~= nil) then ReactModule.createElement(ReactModule.Fragment, nil, {
+			[`More_{Participant.userId}`] = ReactModule.createElement(CallReportMenuModule, {
+				onReport = p1.onReport,
+				position = Position,
+				userId = Participant.userId
+			})
+		}) else nil
 	})
 end

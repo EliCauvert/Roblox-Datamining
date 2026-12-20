@@ -5,8 +5,10 @@ local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local CallPipModule = require(CorePackages.Workspace.Packages.FriendsCalling.CallPip)
+local CallPipDisplayOrderModule = require(CorePackages.Workspace.Packages.FriendsCalling.CallPipDisplayOrder)
 local FFlagFriendsCallingCallEndedSnackbarModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallEndedSnackbar)
 local FFlagFriendsCallingCallPipExclusiveThemesModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallPipExclusiveThemes)
+local FFlagFriendsCallingCallReportModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallReport)
 local FriendsCallingExternalContextModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingExternalContext)
 local VoiceCallReceivedEventReceiverModule = require(CorePackages.Workspace.Packages.FriendsCalling.VoiceCallReceivedEventReceiver)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
@@ -19,13 +21,13 @@ FriendsCalling.Parent = CoreGui
 local Host = {
 	isInExperience = true,
 	followsAppColorMode = false,
-	displayOrder = require(CorePackages.Workspace.Packages.FriendsCalling.CallPipDisplayOrder).InExperience
+	displayOrder = CallPipDisplayOrderModule.InExperience
 }
 local Element = nil
 
 if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallPip) then
 	local Default = require(CoreGui:WaitForChild("RobloxGui").Modules.VoiceChat.VoiceChatServiceManager).default
-	local NewLocalization = if FFlagFriendsCallingCallEndedSnackbarModule then Localization.new(LocalizationService.RobloxLocaleId) else nil
+	local NewLocalization = if FFlagFriendsCallingCallEndedSnackbarModule or FFlagFriendsCallingCallReportModule then Localization.new(LocalizationService.RobloxLocaleId) else nil
 	local OnOpenChat: ((any) -> ())? = nil
 	
 	if require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableAppChatInExperience() then
@@ -37,9 +39,103 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 			OpenConversationRequestSignalModule:fire(p1, ChatEntryPointNames.CallingPip)
 		end
 	end
+	local FFlagAbuseReportAttributes = false
+	local v1: ((any) -> any)? = nil
+	
+	if FFlagFriendsCallingCallReportModule then
+		FFlagAbuseReportAttributes = require(CorePackages.Workspace.Packages.SharedFlags).FFlagAbuseReportAttributes
+		local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
+		local DynamicReportContainerModule = require(CorePackages.Workspace.Packages.GenericAbuseReporting.DynamicReportContainer)
+		local AbuseVectorModule = require(CorePackages.Workspace.Packages.GenericAbuseReporting.AbuseVector)
+		local FocusNavigationUtilsModule = require(CorePackages.Workspace.Packages.FocusNavigationUtils)
+		local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+		local FocusRoot = FocusNavigationUtilsModule.FocusRoot
+		local RoactNavigationModule = require(CorePackages.Packages.RoactNavigation)
+		local RoactServices = require(CorePackages.Workspace.Packages.RoactServices).RoactServices
+		local config = {
+			isFocused = function(): boolean
+				return true
+			end,
+			addListener = function(_, _)
+				return { remove = function() end }
+			end
+		}
+		local Services = {
+			[require(CorePackages.Workspace.Packages.RoactServiceTags).RoactNetworking] = require(CorePackages.Workspace.Packages.Http).NetworkLayers.requestInternalWrapper((game:GetService("HttpService")))
+		}
+		local FrameProps = { Size = UDim2.fromScale(1, 1) }
+		
+		v1 = function(p1)
+			-- upvalues: ReactModule (copy), CallPipDisplayOrderModule (copy), CoreScriptsRootProvider (copy), RoactNavigationModule (copy), config (copy), RoactServices (copy), Services (copy), FocusRoot (copy), FrameProps (copy), FocusNavigableSurfaceIdentifierEnum (copy), DynamicReportContainerModule (copy), AbuseVectorModule (copy)
+			local Report = p1.report
+			
+			return ReactModule.createElement("ScreenGui", {
+				IgnoreGuiInset = true,
+				ResetOnSpawn = false,
+				DisplayOrder = CallPipDisplayOrderModule.InExperience + 1,
+				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+			}, {
+				Providers = ReactModule.createElement(CoreScriptsRootProvider, nil, {
+					Navigation = ReactModule.createElement(RoactNavigationModule.Provider, { value = config }, {
+						Services = ReactModule.createElement(RoactServices.ServiceProvider, { services = Services }, {
+							FocusNavigationCoreScriptsWrapper = ReactModule.createElement(FocusRoot, {
+								isIsolated = true,
+								isAutoFocusRoot = true,
+								frameProps = FrameProps,
+								surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
+							}, {
+								DynamicReport = ReactModule.createElement(DynamicReportContainerModule, {
+									abuseVector = AbuseVectorModule.FriendsCall,
+									attributes = ReactModule.useMemo(function()
+										-- upvalues: Report (copy)
+										return {
+											targetId = Report.targetId,
+											voiceChannelId = Report.voiceChannelId,
+											openedAtMs = Report.openedAtMs
+										}
+									end, { Report }),
+									analyticsTargetId = Report.targetId,
+									onClose = p1.onClose
+								})
+							})
+						})
+					})
+				})
+			})
+		end
+	end
+	local function renderPipElement(UseMemoResult)
+		-- upvalues: ReactModule (copy), CallPipModule (copy), Host (copy), FFlagFriendsCallingCallPipExclusiveThemesModule (copy), FoundationProvider (copy), ColorMode (copy), FriendsCallingExternalContextModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), FFlagFriendsCallingCallReportModule (copy), NewLocalization (copy), LocalizationProvider (copy)
+		local Element = ReactModule.createElement(CallPipModule, { host = Host })
+		local Element1 = ReactModule.createElement(FriendsCallingExternalContextModule.Context.Provider, { value = UseMemoResult }, {
+			CallPip = if FFlagFriendsCallingCallPipExclusiveThemesModule then ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, { Content = Element }) else Element
+		})
+		
+		if (FFlagFriendsCallingCallEndedSnackbarModule or FFlagFriendsCallingCallReportModule) and NewLocalization then
+			return (ReactModule.createElement(LocalizationProvider, { localization = NewLocalization }, { FriendsCalling = Element1 }))
+		else
+			return Element1
+		end
+	end
+	
 	Element = ReactModule.createElement(function()
-		-- upvalues: ReactModule (copy), Default (copy), OnOpenChat (ref), CallPipModule (copy), Host (copy), FFlagFriendsCallingCallPipExclusiveThemesModule (copy), FoundationProvider (copy), ColorMode (copy), FriendsCallingExternalContextModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), NewLocalization (copy), LocalizationProvider (copy)
-		local UseResult = ReactModule.useCallback(function(p1)
+		-- upvalues: FFlagFriendsCallingCallReportModule (copy), ReactModule (copy), Default (copy), OnOpenChat (ref), FFlagAbuseReportAttributes (ref), renderPipElement (copy), v1 (ref)
+		local Report = nil
+		local v2 = nil
+		local UseResult = nil
+		
+		if FFlagFriendsCallingCallReportModule then
+			local UseStateResult2
+			Report, UseStateResult2 = ReactModule.useState(function()
+				return nil
+			end)
+			v2 = UseStateResult2
+			UseResult = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(nil)
+			end, {})
+		end
+		local UseResult1 = ReactModule.useCallback(function(p1)
 			-- upvalues: Default (upval)
 			local FriendsCallingUnmute = if p1 then "FriendsCallingUnmute" else nil
 			local MicManager = Default:GetMicManager()
@@ -56,20 +152,22 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 				MicManager:SetMicActiveForAllConsumers(false, FriendsCallingUnmute)
 			end
 		end, {})
-		local Element = ReactModule.createElement(CallPipModule, { host = Host })
-		local Element1 = ReactModule.createElement(FriendsCallingExternalContextModule.Context.Provider, {
-			value = ReactModule.useMemo(function()
-				-- upvalues: UseResult (copy), OnOpenChat (upval)
-				return {
-					tryMuteExperienceVoice = UseResult,
-					onOpenChat = OnOpenChat
-				}
-			end, { UseResult })
-		}, {
-			CallPip = if FFlagFriendsCallingCallPipExclusiveThemesModule then ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, { Content = Element }) else Element
-		})
+		local UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: UseResult1 (copy), OnOpenChat (upval), FFlagFriendsCallingCallReportModule (upval), FFlagAbuseReportAttributes (upval), v2 (ref)
+			return {
+				tryMuteExperienceVoice = UseResult1,
+				onOpenChat = OnOpenChat,
+				onOpenCallReport = if FFlagFriendsCallingCallReportModule and FFlagAbuseReportAttributes then v2 else nil
+			}
+		end, { UseResult1, v2 })
 		
-		return if FFlagFriendsCallingCallEndedSnackbarModule and NewLocalization then ReactModule.createElement(LocalizationProvider, { localization = NewLocalization }, { FriendsCalling = Element1 }) else Element1
+		return if FFlagFriendsCallingCallReportModule then ReactModule.createElement(ReactModule.Fragment, nil, {
+			CallPip = ReactModule.useMemo(function()
+				-- upvalues: renderPipElement (upval), UseMemoResult (copy)
+				return (renderPipElement(UseMemoResult))
+			end, { UseMemoResult }),
+			CallReport = if Report == nil or UseResult == nil or v1 == nil then nil else ReactModule.createElement(v1, { report = Report, onClose = UseResult })
+		}) else renderPipElement(UseMemoResult)
 	end)
 end
 ReactRobloxModule.createRoot(FriendsCalling):render(ReactModule.createElement(ReactModule.Fragment, nil, {

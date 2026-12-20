@@ -1,4 +1,5 @@
 ﻿local config = {
+	["Feature.Catalog.Action.Report"] = "Report",
 	["Feature.FriendsCalling.Label.YourCallEnded"] = "Your call ended",
 	["Feature.FriendsCalling.Label.SomethingWentWrong"] = "Something went wrong",
 	["Feature.FriendsCalling.Label.CantCall"] = "You can't call right now",
