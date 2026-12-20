@@ -1,7 +1,7 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local FlagsModule = require(Foundation.Utility.Flags)
-local MeasureAncestorScaleModule = require(Foundation.Utility.measureAncestorScale)
+local MeasureAncestorScaleModule = require(script.Parent.measureAncestorScale)
 
 return function(p1, p2)
 	-- upvalues: ReactModule (copy), FlagsModule (copy), MeasureAncestorScaleModule (copy)

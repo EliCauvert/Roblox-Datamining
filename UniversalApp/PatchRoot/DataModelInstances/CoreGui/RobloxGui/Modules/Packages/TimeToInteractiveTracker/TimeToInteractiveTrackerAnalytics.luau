@@ -1,0 +1,8 @@
+﻿local TimeToInteractiveTrackerTelemetryModule = require(script.Parent.Generated.TimeToInteractiveTrackerTelemetry)
+
+return table.freeze({
+	sendLatencyStat = TimeToInteractiveTrackerTelemetryModule.sendLatencyStat,
+	sendLuaAppNavTTIDiscarded = TimeToInteractiveTrackerTelemetryModule.sendLuaAppNavTTIDiscarded,
+	sendMetricsEvent = TimeToInteractiveTrackerTelemetryModule.sendMetricsEvent,
+	sendUa_page_load_time = TimeToInteractiveTrackerTelemetryModule.sendUa_page_load_time
+})

@@ -1,0 +1,28 @@
+﻿local Parent = script:FindFirstAncestor("RobloxAppHost").Parent
+local DefaultHostFlagsModule = require(Parent.Dev.HostDev.defaultHostFlags)
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local CreateTestRobloxAppHostModule = require(Parent.RobloxAppHost.createTestRobloxAppHost)
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction = JestGlobalsModule.it
+JestGlobalsModule.describe("RobloxAppHost flags", function()
+	-- upvalues: ItFunction (copy), CreateTestRobloxAppHostModule (copy), ExpectFunction (copy), DefaultHostFlagsModule (copy)
+	ItFunction("carries its own Flags by default", function()
+		-- upvalues: CreateTestRobloxAppHostModule (upval), ExpectFunction (upval)
+		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule()
+		ExpectFunction(TestRobloxAppHostModule.flags).toBe(require(script.Parent.Flags))
+		ExpectFunction(table.isfrozen(TestRobloxAppHostModule.flags)).toBe(true)
+	end)
+	ItFunction("keeps the Windows handheld scale off whatever the engine flag says", function()
+		-- upvalues: ExpectFunction (upval), CreateTestRobloxAppHostModule (upval)
+		ExpectFunction(CreateTestRobloxAppHostModule().flags.FFlagLuaAppEnableWindowsHandheldScale).toBe(false)
+	end)
+	ItFunction("carries the flags option as a frozen copy", function()
+		-- upvalues: DefaultHostFlagsModule (upval), CreateTestRobloxAppHostModule (upval), ExpectFunction (upval)
+		local DefaultHostFlagsModuleResult = DefaultHostFlagsModule()
+		DefaultHostFlagsModuleResult.FFlagSduiReactionsComponent = true
+		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({ flags = DefaultHostFlagsModuleResult })
+		ExpectFunction(TestRobloxAppHostModule.flags).toEqual(DefaultHostFlagsModuleResult)
+		ExpectFunction(TestRobloxAppHostModule.flags).never.toBe(DefaultHostFlagsModuleResult)
+		ExpectFunction(table.isfrozen(TestRobloxAppHostModule.flags)).toBe(true)
+	end)
+end)

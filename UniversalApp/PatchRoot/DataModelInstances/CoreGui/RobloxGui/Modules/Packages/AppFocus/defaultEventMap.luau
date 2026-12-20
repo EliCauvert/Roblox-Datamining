@@ -1,0 +1,1 @@
+﻿return require(script:FindFirstAncestor("AppFocus").Parent.Adaptivity.Input.actionMap).eventMap({ "NavigateBack", "Search", "ScrollUp", "ScrollDown" })

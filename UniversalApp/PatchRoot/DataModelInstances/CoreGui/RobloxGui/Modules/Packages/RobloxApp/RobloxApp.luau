@@ -1,0 +1,1 @@
+﻿return { createRobloxApp = require(script.Parent.createRobloxApp) }

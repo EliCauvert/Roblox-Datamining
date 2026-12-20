@@ -1,0 +1,32 @@
+﻿local Parent = script:FindFirstAncestor("VideoAutoplay").Parent
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local CreateFakeRunServiceModule = require(Parent.Dev.HostDev.createFakeRunService)
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction: (any, any) -> () = JestGlobalsModule.it
+local Jest = JestGlobalsModule.jest
+local Callback = require(Parent.Dev.HostDev.fakeRuntimeHosts)(JestGlobalsModule.afterEach)
+ItFunction("turns the throttle off while videos play and restores the preference when none does", function()
+	-- upvalues: Callback (copy), CreateFakeRunServiceModule (copy), Jest (copy), ExpectFunction (copy)
+	Callback()
+	local GetServiceFunction = game.GetService
+	local FakeRunServiceModule = CreateFakeRunServiceModule((GetServiceFunction(game, "RunService")))
+	Jest.spyOn(game, "GetService").mockImplementation(function(_, p1)
+		-- upvalues: FakeRunServiceModule (copy), GetServiceFunction (copy)
+		return if p1 == "RunService" then FakeRunServiceModule.service else GetServiceFunction(game, p1)
+	end)
+	Jest.resetModules()
+	local VideoFramerateThrottleModule = require(script.Parent.videoFramerateThrottle)
+	VideoFramerateThrottleModule.onPlaybackStarted(false)
+	ExpectFunction(FakeRunServiceModule.throttleCalls).toEqual({})
+	VideoFramerateThrottleModule.setIsAllowedByPolicy(true)
+	VideoFramerateThrottleModule.setPreferred(true)
+	VideoFramerateThrottleModule.onPlaybackStarted(false)
+	VideoFramerateThrottleModule.onPlaybackStarted(false)
+	VideoFramerateThrottleModule.onPlaybackEnded()
+	VideoFramerateThrottleModule.restoreIfIdle()
+	ExpectFunction(FakeRunServiceModule.throttleCalls).toEqual({ false, false })
+	VideoFramerateThrottleModule.onPlaybackEnded()
+	VideoFramerateThrottleModule.onPlaybackEnded()
+	VideoFramerateThrottleModule.restoreIfIdle()
+	ExpectFunction(FakeRunServiceModule.throttleCalls).toEqual({ false, false, true })
+end)

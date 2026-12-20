@@ -1,0 +1,19 @@
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+local GamePlayButtonTelemetryModule = require(script.Parent.Generated.GamePlayButtonTelemetry)
+local SendPlayButtonContextualMessageImpressionFunction = GamePlayButtonTelemetryModule.sendPlayButtonContextualMessageImpression
+local PlayButtonContextualMessageImpressionValidators = GamePlayButtonTelemetryModule.playButtonContextualMessageImpressionValidators
+
+return table.freeze({
+	experienceParentalControlsUpsellUnexpectedContentMaturityRatingConfig = GamePlayButtonTelemetryModule.experienceParentalControlsUpsellUnexpectedContentMaturityRatingConfig,
+	sendExperienceParentalControlsUpsellUnexpectedContentMaturityRating = GamePlayButtonTelemetryModule.sendExperienceParentalControlsUpsellUnexpectedContentMaturityRating,
+	sendPlayButtonContextualMessageImpression = function(p1, p2)
+		-- upvalues: PlayButtonContextualMessageImpressionValidators (copy), Parent (copy), SendPlayButtonContextualMessageImpressionFunction (copy)
+		local DefaultResult, DefaultResult2 = PlayButtonContextualMessageImpressionValidators.Default(p2)
+		
+		if not DefaultResult then
+			require(Parent.DiscoveryAnalytics.Telemetry.DiscoveryEventErrorAnalytics).reportError("PlayButtonContextualMessageImpressionInvalidInterface", DefaultResult2)
+		end
+		SendPlayButtonContextualMessageImpressionFunction(p1, p2)
+	end,
+	sendUnlockPlayIntent = GamePlayButtonTelemetryModule.sendUnlockPlayIntent
+})
