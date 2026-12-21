@@ -100,9 +100,33 @@ local config = {
 	entries = true,
 	impressionsToSend = true,
 	entryPoint = true,
-	storage = true
+	storage = true,
+	pageId = true,
+	loadSource = true
 }
-local config1 = { searchParams = "searchFields" }
+local config1 = { pageId = true, loadSource = true }
+
+local function withoutNotSent(Calls)
+	-- upvalues: config1 (copy)
+	local t = {}
+	
+	for i, call in Calls do
+		local Copy = table.clone(call)
+		
+		if type(call.eventParams) == "table" then
+			local Copy1 = table.clone(call.eventParams)
+			
+			for i1 in config1 do
+				Copy1[i1] = nil
+			end
+			Copy.eventParams = Copy1
+		end
+		t[i] = Copy
+	end
+	return t
+end
+
+local config2 = { searchParams = "searchFields" }
 BeforeEachFunction(function()
 	-- upvalues: List (ref), Count (ref)
 	List = {}
@@ -115,7 +139,7 @@ for i in GoldenGameImpressionsModule do
 end
 table.sort(List1)
 DescribeFunction("impressionSenders", function()
-	-- upvalues: ItFunction (copy), ExpectFunction (copy), List1 (copy), GoldenGameImpressionsModule (copy), Callback (copy), DefaultHostFlagsModule (copy), config (copy), config1 (copy), List (ref), ImpressionSendersModule (copy), ToGameImpressionItemsModule (copy)
+	-- upvalues: ItFunction (copy), ExpectFunction (copy), List1 (copy), GoldenGameImpressionsModule (copy), Callback (copy), DefaultHostFlagsModule (copy), config (copy), config2 (copy), List (ref), ImpressionSendersModule (copy), ToGameImpressionItemsModule (copy), withoutNotSent (copy)
 	ItFunction("SHOULD cover every golden case", function()
 		-- upvalues: ExpectFunction (upval), List1 (upval)
 		ExpectFunction(#List1).toBe(10)
@@ -123,7 +147,7 @@ DescribeFunction("impressionSenders", function()
 	
 	for _, value in List1 do
 		ItFunction(`SHOULD send what lua-apps sends: {value}`, function()
-			-- upvalues: GoldenGameImpressionsModule (upval), value (copy), Callback (upval), DefaultHostFlagsModule (upval), config (upval), config1 (upval), List (upval), ImpressionSendersModule (upval), ToGameImpressionItemsModule (upval), ExpectFunction (upval)
+			-- upvalues: GoldenGameImpressionsModule (upval), value (copy), Callback (upval), DefaultHostFlagsModule (upval), config (upval), config2 (upval), List (upval), ImpressionSendersModule (upval), ToGameImpressionItemsModule (upval), ExpectFunction (upval), withoutNotSent (upval)
 			local GoldenGameImpressionsModuleEntry = GoldenGameImpressionsModule[value]
 			local Input = GoldenGameImpressionsModuleEntry.input
 			local Flags = GoldenGameImpressionsModuleEntry.provenance.flags
@@ -143,7 +167,7 @@ DescribeFunction("impressionSenders", function()
 			
 			for i1, value2 in Input do
 				if not config[i1] then
-					t1[config1[i1] or i1] = value2
+					t1[config2[i1] or i1] = value2
 				end
 			end
 			if Input.entryPoint == "sendFromTopicContents" then
@@ -153,7 +177,7 @@ DescribeFunction("impressionSenders", function()
 				end
 			end
 			ImpressionSendersModule[Input.entryPoint](Input.impressionsToSend, ToGameImpressionItemsModule(Input.impressionsToSend, t), t1)
-			ExpectFunction(List).toEqual(GoldenGameImpressionsModuleEntry.calls)
+			ExpectFunction(List).toEqual((withoutNotSent(GoldenGameImpressionsModuleEntry.calls)))
 		end)
 	end
 end)

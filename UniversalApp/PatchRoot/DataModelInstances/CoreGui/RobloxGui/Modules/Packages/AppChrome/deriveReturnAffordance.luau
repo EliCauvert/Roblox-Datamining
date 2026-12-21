@@ -1,8 +1,9 @@
 ﻿local _ = script:FindFirstAncestor("AppChrome").Parent
 local BackVisibilityModule = require(script.Parent.backVisibility)
+local IsHeaderBarShownModule = require(script.Parent.isHeaderBarShown)
 
 return function(p1, p2)
-	-- upvalues: BackVisibilityModule (copy)
+	-- upvalues: IsHeaderBarShownModule (copy), BackVisibilityModule (copy)
 	local v1 = nil
 	
 	for _, entry in p1.entries do
@@ -20,6 +21,6 @@ return function(p1, p2)
 	else
 		local Chrome = GetResult.options.chrome
 		
-		return (not Chrome or Chrome.hasReturnAffordance ~= false) and ((GetResult.options.header == nil or Chrome ~= nil and Chrome.hasHeaderBar == false) and (p1.isWindow == true and v1.key == p1.entries[1].key or BackVisibilityModule.canGoBack(p1, v1, p2)))
+		return (not Chrome or Chrome.hasReturnAffordance ~= false) and (not IsHeaderBarShownModule(p1.registry, v1, p1.headerEntry) and (p1.isWindow == true and v1.key == p1.entries[1].key or BackVisibilityModule.canGoBack(p1, v1, p2)))
 	end
 end

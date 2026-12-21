@@ -169,7 +169,7 @@ return function(p1)
 		}
 	end
 	
-	local function requestOf(ConfigCacheKey, SurfaceKey1, Request, Callback)
+	local function requestOf(ConfigCacheKey, Name, Request, Callback)
 		-- upvalues: TemplateLocaleModule (upval), SduiFeatureRebuildsModule (upval), SurfaceKey (copy), applyFeatureResponse (copy), GetSduiRetryPolicyFunction (upval), SendSduiSettledTelemetryModule (upval), GetRuntimeHostFunction (upval), t (copy), GetSduiRequestEndpointForCountersModule (upval), BuildRequestModule (upval), onStale (copy)
 		local Callback1 = nil
 		local v1 = false
@@ -218,7 +218,7 @@ return function(p1)
 			end,
 			requestTimeoutSec = GetSduiRetryPolicyFunction().getFetchTimeoutSec(),
 			onSettled = function(p3)
-				-- upvalues: v1 (ref), Callback1 (ref), SendSduiSettledTelemetryModule (upval), SurfaceKey1 (copy), GetRuntimeHostFunction (upval), Request (copy), t (upval), GetSduiRequestEndpointForCountersModule (upval), BuildRequestModule (upval)
+				-- upvalues: v1 (ref), Callback1 (ref), SendSduiSettledTelemetryModule (upval), Name (copy), GetRuntimeHostFunction (upval), Request (copy), t (upval), GetSduiRequestEndpointForCountersModule (upval), BuildRequestModule (upval)
 				if v1 then return end
 				local CallbackResult = if Callback1 then Callback1() else nil
 				local Response = if CallbackResult then CallbackResult.state(false).response else nil
@@ -233,10 +233,11 @@ return function(p1)
 					t[Request.name] = SduiRequestEndpointForCountersModule
 					Entry1 = SduiRequestEndpointForCountersModule
 				end
-				SendSduiSettledTelemetryModule(SurfaceKey1, CurrentRouteResult, Entry1, {
+				SendSduiSettledTelemetryModule(Name, CurrentRouteResult, Entry1, {
 					isOk = p3.isOk,
 					response = Response,
-					isDropped = p3.isDropped
+					isDropped = p3.isDropped,
+					undecodedBody = { name = Name }
 				})
 			end,
 			onStale = onStale

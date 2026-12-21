@@ -3,6 +3,7 @@ local Parent = Components.Parent.Parent
 local FakeRuntimeHostsWithDisplayModule = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local SignalsModule = require(Parent.Signals)
+local UserInfoHeaderWidgetSheetRoutesModule = require(Components.Parent.Generated.UserInfoHeaderWidgetSheetRoutes)
 local UserInfoHeaderWidgetViewModelModule = require(Components.UserInfoHeaderWidget.UserInfoHeaderWidgetViewModel)
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
@@ -53,9 +54,9 @@ local config = {
 	hasRobloxSubscription = false
 }
 DescribeFunction("UserInfoHeaderWidget ViewModel", function()
-	-- upvalues: ItFunction (copy), Callback (copy), config (copy), UserInfoHeaderWidgetViewModelModule (copy), makeContext (copy), ExpectFunction (copy), SignalsModule (copy)
+	-- upvalues: ItFunction (copy), Callback (copy), config (copy), UserInfoHeaderWidgetViewModelModule (copy), makeContext (copy), ExpectFunction (copy), UserInfoHeaderWidgetSheetRoutesModule (copy), SignalsModule (copy)
 	ItFunction("reads the name and marks from the host's local user on the first read, then opens the profile Sheet on press", function()
-		-- upvalues: Callback (upval), config (upval), UserInfoHeaderWidgetViewModelModule (upval), makeContext (upval), ExpectFunction (upval)
+		-- upvalues: Callback (upval), config (upval), UserInfoHeaderWidgetViewModelModule (upval), makeContext (upval), ExpectFunction (upval), UserInfoHeaderWidgetSheetRoutesModule (upval)
 		local CallbackResult = Callback()
 		CallbackResult.set.userId(7)
 		CallbackResult.set.localUser(config)
@@ -74,7 +75,7 @@ DescribeFunction("UserInfoHeaderWidget ViewModel", function()
 		end
 		ExpectFunction(List).toEqual({
 			{
-				"ProfilePlatform",
+				UserInfoHeaderWidgetSheetRoutesModule.Routes.ProfilePeek,
 				{ userId = "7", source = "homePageSelfWidget" }
 			}
 		})

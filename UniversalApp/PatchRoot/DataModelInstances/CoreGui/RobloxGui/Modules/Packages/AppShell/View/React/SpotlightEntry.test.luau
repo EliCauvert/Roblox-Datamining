@@ -29,11 +29,11 @@ local AppShellRootModule = require(Parent.AppShell.View.React.AppShellRoot)
 local FoundationModule = require(Parent.Foundation)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
-local Callback2 = require(Parent.Dev.HostDev.createSettle)(ReactTestingLibraryModule.waitFor)
+local Callback1 = require(Parent.Dev.HostDev.createSettle)(ReactTestingLibraryModule.waitFor)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ActFunction = ReactTestingLibraryModule.act
-local Callback1 = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
+local Callback2 = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
 local AppLayoutsModule = require(Parent.AppShell.AppLayouts)
 local ShellTestStructureModule = require(Parent.Dev.AppShellDev.shellTestStructure)
 local Callback = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)(AfterEachFunction)
@@ -370,7 +370,7 @@ local _ = function(Parent)
 end
 
 DescribeFunction("SpotlightEntry", function()
-	-- upvalues: ItFunction (copy), setup (copy), ActFunction (copy), ExpectFunction (copy), Tbl (copy), transientNames (copy), CoreGui (copy), List (copy), FindLayoutShiftModule (copy), Callback1 (copy), InstallFunction (copy), CreateFakeEngineInterfaceModule (copy), CreateFocusManagerFunction (copy), CreateShellFocusModule (copy), SignalsModule (copy), DescribeFunction (copy), WholePixelsModule (copy), SpotlightCardWidthModule (copy), Parent (copy), ReactTestingLibraryModule (copy), settleSpring (copy), Flag (ref), UserGameSettings (copy), Callback2 (copy), runToRest (copy), Signal2 (copy), WaitUntilModule (copy), OtterModule (copy), Resolved2 (copy), recordUntil (copy), Signal2_1 (copy), Flag1 (ref), StepFramesModule (copy)
+	-- upvalues: ItFunction (copy), setup (copy), ActFunction (copy), ExpectFunction (copy), Tbl (copy), transientNames (copy), CoreGui (copy), List (copy), FindLayoutShiftModule (copy), Callback2 (copy), InstallFunction (copy), CreateFakeEngineInterfaceModule (copy), CreateFocusManagerFunction (copy), CreateShellFocusModule (copy), SignalsModule (copy), DescribeFunction (copy), WholePixelsModule (copy), SpotlightCardWidthModule (copy), Parent (copy), ReactTestingLibraryModule (copy), settleSpring (copy), Flag (ref), UserGameSettings (copy), Callback1 (copy), runToRest (copy), Signal2 (copy), WaitUntilModule (copy), OtterModule (copy), Resolved2 (copy), recordUntil (copy), Signal2_1 (copy), Flag1 (ref), StepFramesModule (copy)
 	ItFunction("gives the data-hold getter to a Spotlight entry only, built for no other entry", function()
 		-- upvalues: setup (upval), ActFunction (upval), ExpectFunction (upval), Tbl (upval)
 		local SetupResult = setup()
@@ -484,7 +484,7 @@ DescribeFunction("SpotlightEntry", function()
 		ExpectFunction(SpotlightScrimCloseAffordanceByTestId.AbsolutePosition).toEqual(ChromeByTestId.AbsolutePosition - Vector2.new(20, 42))
 	end)
 	ItFunction("the scrim press runs the entry's back handler, then dismisses it once", function()
-		-- upvalues: setup (upval), ActFunction (upval), List (upval), Callback1 (upval), ExpectFunction (upval), transientNames (upval)
+		-- upvalues: setup (upval), ActFunction (upval), List (upval), Callback2 (upval), ExpectFunction (upval), transientNames (upval)
 		local SetupResult = setup()
 		local RenderResult = SetupResult.render()
 		ActFunction(function()
@@ -498,14 +498,14 @@ DescribeFunction("SpotlightEntry", function()
 			
 			return false
 		end))
-		Callback1((RenderResult.getByTestId("SpotlightScrim--close-affordance")))
+		Callback2((RenderResult.getByTestId("SpotlightScrim--close-affordance")))
 		ExpectFunction(Count).toBe(1)
 		ExpectFunction((transientNames(SetupResult))).toEqual({})
 		ExpectFunction(RenderResult.queryByTestId("Spotlight-Search")).toBeNil()
 		ExpectFunction(#SetupResult.shell.state.activeContext(false).pageStack).toBe(1)
 	end)
 	ItFunction("the scrim press is the user's Dismissal: the entry's dismiss handler runs once before it closes, as Back does", function()
-		-- upvalues: setup (upval), ActFunction (upval), List (upval), Callback1 (upval), ExpectFunction (upval), transientNames (upval)
+		-- upvalues: setup (upval), ActFunction (upval), List (upval), Callback2 (upval), ExpectFunction (upval), transientNames (upval)
 		local SetupResult = setup()
 		local RenderResult = SetupResult.render()
 		ActFunction(function()
@@ -517,7 +517,7 @@ DescribeFunction("SpotlightEntry", function()
 			-- upvalues: Count (ref)
 			Count += 1
 		end))
-		Callback1((RenderResult.getByTestId("SpotlightScrim--close-affordance")))
+		Callback2((RenderResult.getByTestId("SpotlightScrim--close-affordance")))
 		ExpectFunction(Count).toBe(1)
 		ExpectFunction((transientNames(SetupResult))).toEqual({})
 	end)
@@ -700,7 +700,7 @@ DescribeFunction("SpotlightEntry", function()
 		ExpectFunction(FakeEngineInterfaceModule.getSelection()).toBe(RenderResult.getByTestId("SearchField"))
 	end)
 	DescribeFunction("anchored to a header action's wide form", function()
-		-- upvalues: WholePixelsModule (upval), SpotlightCardWidthModule (upval), Parent (upval), ReactTestingLibraryModule (upval), List (upval), ActFunction (upval), ItFunction (upval), setup (upval), settleSpring (upval), ExpectFunction (upval), Flag (upval), UserGameSettings (upval), Callback2 (upval), runToRest (upval), DescribeFunction (upval), Signal2 (upval), WaitUntilModule (upval), OtterModule (upval), Resolved2 (upval), recordUntil (upval), Tbl (upval), Signal2_1 (upval), Flag1 (upval), StepFramesModule (upval), CoreGui (upval), FindLayoutShiftModule (upval), Callback1 (upval), transientNames (upval)
+		-- upvalues: WholePixelsModule (upval), SpotlightCardWidthModule (upval), Parent (upval), ReactTestingLibraryModule (upval), List (upval), ActFunction (upval), ItFunction (upval), setup (upval), settleSpring (upval), ExpectFunction (upval), Flag (upval), UserGameSettings (upval), Callback1 (upval), runToRest (upval), DescribeFunction (upval), Signal2 (upval), WaitUntilModule (upval), OtterModule (upval), Resolved2 (upval), recordUntil (upval), Tbl (upval), Signal2_1 (upval), Flag1 (upval), StepFramesModule (upval), CoreGui (upval), FindLayoutShiftModule (upval), Callback2 (upval), transientNames (upval)
 		local _Vector2 = Vector2.new(1472, 900)
 		
 		local function cardWidth(X)
@@ -970,7 +970,7 @@ DescribeFunction("SpotlightEntry", function()
 			end)
 		end)
 		ItFunction("opens from the pill: at progress 0 the card is the pill's rect, its insets growing with the spring", function()
-			-- upvalues: UserGameSettings (upval), List (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), Callback2 (upval), ExpectFunction (upval), runToRest (upval)
+			-- upvalues: UserGameSettings (upval), List (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), Callback1 (upval), ExpectFunction (upval), runToRest (upval)
 			local ReducedMotion = UserGameSettings.ReducedMotion
 			UserGameSettings.ReducedMotion = false
 			table.insert(List, function()
@@ -1010,7 +1010,7 @@ DescribeFunction("SpotlightEntry", function()
 			end)
 			local SpotlightSurfaceByTestId = RenderResult.getByTestId("SpotlightSurface")
 			local SpotlightFieldByTestId = RenderResult.getByTestId("SpotlightField")
-			Callback2(function()
+			Callback1(function()
 				-- upvalues: ExpectFunction (upval), SpotlightSurfaceByTestId (copy), config (upval), SpotlightFieldByTestId (copy)
 				ExpectFunction(SpotlightSurfaceByTestId.AbsolutePosition).toEqual(Vector2.new(config.left, config.top))
 				ExpectFunction(SpotlightSurfaceByTestId.AbsoluteSize.X).toBe(config.width)
@@ -2327,6 +2327,10 @@ DescribeFunction("SpotlightEntry", function()
 			end
 		end)
 		
+		local _ = function(p2)
+			return p2.getByTestId("SpotlightCardShadow").Parent
+		end
+		
 		local function cardLook(RenderResult)
 			local SpotlightSurfaceByTestId = RenderResult.getByTestId("SpotlightSurface")
 			local Smallest = 1
@@ -2343,8 +2347,8 @@ DescribeFunction("SpotlightEntry", function()
 			}
 		end
 		
-		ItFunction("draws the card's open look on every opening frame", function()
-			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), runToRest (upval), cardLook (copy), Parent (upval), ExpectFunction (upval)
+		ItFunction("fades the card in over the opening, each layer only clearing less, to the open look at rest", function()
+			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), runToRest (upval), cardLook (copy), ExpectFunction (upval), Parent (upval)
 			local ReducedMotion = UserGameSettings.ReducedMotion
 			UserGameSettings.ReducedMotion = false
 			table.insert(List, function()
@@ -2384,10 +2388,14 @@ DescribeFunction("SpotlightEntry", function()
 				SetupResult.shell.navigation.navigate("AnchoredSearch", {})
 			end)
 			local List1 = {}
+			local Parent1 = RenderResult.getByTestId("SpotlightCardShadow").Parent
 			runToRest(RenderResult.getByTestId("SpotlightSurface"), function()
-				-- upvalues: List1 (copy), cardLook (upval), RenderResult (copy)
-				table.insert(List1, (cardLook(RenderResult)))
+				-- upvalues: Parent1 (copy), List1 (copy), cardLook (upval), RenderResult (copy)
+				if Parent1.Visible then
+					table.insert(List1, (cardLook(RenderResult)))
+				end
 			end)
+			ExpectFunction(#List1 > 1).toBe(true)
 			local Color = require(Parent.DesignTokens.getStore)().getTokens(false).Color
 			
 			local function _(X)
@@ -2398,13 +2406,19 @@ DescribeFunction("SpotlightEntry", function()
 			ExpectFunction(Entry.fill).toBe(Vector3.new(Color.Surface.Surface_100.Transparency, 0, 0).X)
 			ExpectFunction(Entry.stroke).toBe(Vector3.new(Color.Stroke.Default.Transparency, 0, 0).X)
 			ExpectFunction(Entry.shadow < 1).toBe(true)
+			local Entry1 = List1[1]
+			ExpectFunction(Entry.fill < Entry1.fill).toBe(true)
+			ExpectFunction(Entry.stroke < Entry1.stroke).toBe(true)
+			ExpectFunction(Entry.shadow < Entry1.shadow).toBe(true)
 			
-			for _, value in List1 do
-				ExpectFunction(value).toEqual(Entry)
+			for i = 2, #List1 do
+				ExpectFunction(List1[i].fill <= List1[i - 1].fill).toBe(true)
+				ExpectFunction(List1[i].stroke <= List1[i - 1].stroke).toBe(true)
+				ExpectFunction(List1[i].shadow <= List1[i - 1].shadow).toBe(true)
 			end
 		end)
 		ItFunction("fades a card closed mid-open from its look at the close, never popping toward clear", function()
-			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), WaitUntilModule (upval), OtterModule (upval), cardLook (copy), ExpectFunction (upval)
+			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), WaitUntilModule (upval), cardLook (copy), OtterModule (upval), ExpectFunction (upval)
 			local ReducedMotion = UserGameSettings.ReducedMotion
 			UserGameSettings.ReducedMotion = false
 			table.insert(List, function()
@@ -2444,11 +2458,12 @@ DescribeFunction("SpotlightEntry", function()
 				SetupResult.shell.navigation.navigate("AnchoredSearch", {})
 			end)
 			WaitUntilModule(function(): boolean
-				-- upvalues: RenderResult (copy), config (upval)
+				-- upvalues: RenderResult (copy), config (upval), cardLook (upval)
 				local SpotlightField = RenderResult.queryByTestId("SpotlightField")
+				local SpotlightSurface = RenderResult.queryByTestId("SpotlightSurface")
 				
-				return SpotlightField ~= nil and config.width < SpotlightField.AbsoluteSize.X
-			end, "the open spring has started", nil, function()
+				return SpotlightField ~= nil and (config.width < SpotlightField.AbsoluteSize.X and (SpotlightSurface ~= nil and (RenderResult.getByTestId("SpotlightCardShadow").Parent.Visible and cardLook(RenderResult).fill < 1)))
+			end, "the open spring has started and the card is drawing in", nil, function()
 				-- upvalues: ActFunction (upval), OtterModule (upval)
 				ActFunction(function()
 					-- upvalues: OtterModule (upval)
@@ -2860,7 +2875,7 @@ DescribeFunction("SpotlightEntry", function()
 			end
 		end)
 		ItFunction("keeps a full-screen Spotlight at the app area's size on every frame while slow data lands", function()
-			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), anchorFrame (copy), ActFunction (upval), ExpectFunction (upval), Callback2 (upval), StepFramesModule (upval), OtterModule (upval)
+			-- upvalues: UserGameSettings (upval), List (upval), Signal2 (upval), setup (upval), anchorFrame (copy), ActFunction (upval), ExpectFunction (upval), Callback1 (upval), StepFramesModule (upval), OtterModule (upval)
 			local ReducedMotion = UserGameSettings.ReducedMotion
 			UserGameSettings.ReducedMotion = false
 			table.insert(List, function()
@@ -2908,7 +2923,7 @@ DescribeFunction("SpotlightEntry", function()
 				ExpectFunction(SpotlightSurfaceByTestId.AbsoluteSize).toEqual(SpotlightAnchoredSearchByTestId.AbsoluteSize)
 			end
 			
-			Callback2(expectFillsWindow)
+			Callback1(expectFillsWindow)
 			
 			for _, value in { 5000, 100 } do
 				ActFunction(function()
@@ -2991,7 +3006,7 @@ DescribeFunction("SpotlightEntry", function()
 			}))).toEqual({})
 		end)
 		ItFunction("an icon-anchored full-screen Spotlight's field starts at the icon on the first frame", function()
-			-- upvalues: UserGameSettings (upval), List (upval), setup (upval), _Vector2 (copy), anchorFrame (copy), ActFunction (upval), Callback2 (upval), ExpectFunction (upval)
+			-- upvalues: UserGameSettings (upval), List (upval), setup (upval), _Vector2 (copy), anchorFrame (copy), ActFunction (upval), Callback1 (upval), ExpectFunction (upval)
 			local ReducedMotion = UserGameSettings.ReducedMotion
 			UserGameSettings.ReducedMotion = false
 			table.insert(List, function()
@@ -3031,7 +3046,7 @@ DescribeFunction("SpotlightEntry", function()
 				SetupResult.shell.navigation.navigate("AnchoredSearch", {})
 			end)
 			local SpotlightFieldByTestId = RenderResult.getByTestId("SpotlightField")
-			Callback2(function()
+			Callback1(function()
 				-- upvalues: ExpectFunction (upval), SpotlightFieldByTestId (copy)
 				ExpectFunction(SpotlightFieldByTestId.AbsolutePosition.X + SpotlightFieldByTestId.AbsoluteSize.X / 2).toBe(417)
 				ExpectFunction(SpotlightFieldByTestId.AbsolutePosition.Y).toBe(0)
@@ -3088,7 +3103,7 @@ DescribeFunction("SpotlightEntry", function()
 			end, { widths = { 390, 700, 1472 } }))).toEqual({})
 		end)
 		ItFunction("an outside press cancels it once", function()
-			-- upvalues: setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), List (upval), Callback1 (upval), ExpectFunction (upval), transientNames (upval)
+			-- upvalues: setup (upval), _Vector2 (copy), config (copy), anchorFrame (copy), ActFunction (upval), List (upval), Callback2 (upval), ExpectFunction (upval), transientNames (upval)
 			local SetupResult = setup()
 			local RenderResult = SetupResult.render(nil, _Vector2)
 			local config1 = config
@@ -3128,7 +3143,7 @@ DescribeFunction("SpotlightEntry", function()
 				
 				return false
 			end))
-			Callback1(RenderResult.getByTestId("SpotlightScrim--close-affordance"))
+			Callback2(RenderResult.getByTestId("SpotlightScrim--close-affordance"))
 			ExpectFunction(Count).toBe(1)
 			ExpectFunction((transientNames(SetupResult))).toEqual({})
 		end)

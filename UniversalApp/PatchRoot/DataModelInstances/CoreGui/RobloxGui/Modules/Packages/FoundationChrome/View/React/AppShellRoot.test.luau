@@ -132,10 +132,10 @@ local function isShellFrameHook(): boolean
 	return false
 end
 
-local Callback2: (() -> ())? = nil
+local Callback: (() -> ())? = nil
 
 local function countShellEffects()
-	-- upvalues: Parent (copy), isShellFrameHook (copy), Callback2 (ref)
+	-- upvalues: Parent (copy), isShellFrameHook (copy), Callback (ref)
 	local TypedReactModule = require(Parent.TypedReact.TypedReact)
 	local SignalsModule = require(Parent.Signals)
 	local config = { effects = 0, subscriptions = 0 }
@@ -181,18 +181,18 @@ local function countShellEffects()
 		return config1.createEffect(...)
 	end
 	
-	Callback2 = function()
-		-- upvalues: TypedReactModule (copy), config1 (copy), SignalsModule (copy), Callback2 (upval)
+	Callback = function()
+		-- upvalues: TypedReactModule (copy), config1 (copy), SignalsModule (copy), Callback (upval)
 		TypedReactModule.useEffect = config1.useEffect
 		TypedReactModule.useLayoutEffect = config1.useLayoutEffect
 		SignalsModule.createEffect = config1.createEffect
-		Callback2 = nil
+		Callback = nil
 	end
 	
 	return function()
-		-- upvalues: Callback2 (upval), config (copy)
-		if Callback2 ~= nil then
-			Callback2()
+		-- upvalues: Callback (upval), config (copy)
+		if Callback ~= nil then
+			Callback()
 		end
 		return config
 	end
@@ -226,14 +226,14 @@ local ActFunction = ReactTestingLibraryModule.act
 local Callback1 = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
 local AppLayoutsModule = require(Parent.AppShell.AppLayouts)
 local ShellTestStructureModule = require(Parent.Dev.AppShellDev.shellTestStructure)
-local Callback = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)(AfterEachFunction)
+local Callback2 = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)(AfterEachFunction)
 local Tbl = {}
 local Flag = false
 local List = {}
 AfterEachFunction(function()
-	-- upvalues: Callback2 (ref), ReactTestingLibraryModule (copy), List (copy), Tbl (copy), config (copy), Flag (ref)
-	if Callback2 ~= nil then
-		Callback2()
+	-- upvalues: Callback (ref), ReactTestingLibraryModule (copy), List (copy), Tbl (copy), config (copy), Flag (ref)
+	if Callback ~= nil then
+		Callback()
 	end
 	ReactTestingLibraryModule.cleanup()
 	
@@ -268,6 +268,7 @@ local ShellTestStructureModuleResult = ShellTestStructureModule({
 	pageOptions = {
 		Avatar = { header = { titleKey = "Details" } },
 		Feed = { header = { titleKey = "Home" } },
+		Top = { chrome = { hasHeaderBar = false } },
 		Profile = { header = { titleKey = "Profile" } },
 		Friends = { header = { titleKey = "Profile" } }
 	},
@@ -357,9 +358,9 @@ local HeaderBarWidgets = {
 }
 
 local function setup(View, IsTouch, Y, ShouldOpenPagesInWindows)
-	-- upvalues: Callback (copy), CreateTransientRequestsModule (copy), TokenScaleAtPreferenceModule (copy), CreateFakeInputStoreModule (copy), CreateAppShellModule (copy), Registry (copy), ShellTestStructureModuleResult (copy), CreateChromeLayoutStoreModule (copy), TopInset (ref), SideInset (ref), BottomInset (ref), CreateSafeAreaInsetsModule (copy), CreateRootLayoutModule (copy), SignalsModule (copy), List (copy), CreateAppChromeModule (copy), CreateFoundationChromeMetricsModule (copy), CreateVisibleTabsModule (copy), CreateScrollAwayModule (copy), HeaderBarWidgets (copy), CreateTestChromeRenderersModule (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), OverlayStyleLinkModule (copy), AppShellRootModule (copy), renderEntry (copy), AppBackgroundModule (copy), AffixedChromeModule (copy), SettleEntriesModule (copy), Callback3 (copy)
+	-- upvalues: Callback2 (copy), CreateTransientRequestsModule (copy), TokenScaleAtPreferenceModule (copy), CreateFakeInputStoreModule (copy), CreateAppShellModule (copy), Registry (copy), ShellTestStructureModuleResult (copy), CreateChromeLayoutStoreModule (copy), TopInset (ref), SideInset (ref), BottomInset (ref), CreateSafeAreaInsetsModule (copy), CreateRootLayoutModule (copy), SignalsModule (copy), List (copy), CreateAppChromeModule (copy), CreateFoundationChromeMetricsModule (copy), CreateVisibleTabsModule (copy), CreateScrollAwayModule (copy), HeaderBarWidgets (copy), CreateTestChromeRenderersModule (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), OverlayStyleLinkModule (copy), AppShellRootModule (copy), renderEntry (copy), AppBackgroundModule (copy), AffixedChromeModule (copy), SettleEntriesModule (copy), Callback3 (copy)
 	local BindableEvent = Instance.new("BindableEvent")
-	local CallbackResult, CallbackResult2 = Callback({
+	local CallbackResult, CallbackResult2 = Callback2({
 		viewport = View.size,
 		userInputService = {
 			StatusBarSize = Vector2.new(0, Y),
@@ -2491,35 +2492,31 @@ DescribeFunction("page motion", function()
 		ExpectFunction(Cover.Visible).toBe(true)
 		ExpectFunction(Cover.ZIndex < Header.ZIndex).toBe(true)
 		local Parent = SurfaceFreshByTestId.Parent
-		local Vector = {
+		local config = {
 			x = Parent.AbsolutePosition.X,
 			y = Parent.AbsolutePosition.Y,
 			width = Parent.AbsoluteSize.X,
 			height = Parent.AbsoluteSize.Y
 		}
 		local DrawnBarOfResult = drawnBarOf(Header)
-		local Config = if DrawnBarOfResult == nil then {
-			height = 0,
-			x = Vector.x,
-			y = Vector.y,
-			width = Vector.width
-		} else {
+		ExpectFunction(DrawnBarOfResult).never.toBeNil()
+		local config1 = {
 			x = DrawnBarOfResult.AbsolutePosition.X,
 			y = DrawnBarOfResult.AbsolutePosition.Y,
 			width = DrawnBarOfResult.AbsoluteSize.X,
 			height = DrawnBarOfResult.AbsoluteSize.Y
 		}
-		ExpectFunction(Config.height).toBe((SetupResult.layout.chromeLayoutOf(SetupResult.shell.active(false).activePage.key).getHeight(false)))
+		ExpectFunction(config1.height).toBe((SetupResult.layout.chromeLayoutOf(SetupResult.shell.active(false).activePage.key).getHeight(false)))
 		ExpectFunction({
 			x = Cover.AbsolutePosition.X,
 			y = Cover.AbsolutePosition.Y,
 			width = Cover.AbsoluteSize.X,
 			height = Cover.AbsoluteSize.Y
 		}).toEqual({
-			x = Vector.x,
-			y = Vector.y + Config.height,
-			width = Vector.width,
-			height = Vector.height - Config.height
+			x = config.x,
+			y = config.y + config1.height,
+			width = config.width,
+			height = config.height - config1.height
 		})
 	end)
 	ItFunction("animates a push with one motor for its one pane and renders no page while it moves", function()

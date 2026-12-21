@@ -7,6 +7,7 @@ local config = {
 		method = "POST",
 		name = "GetSduiTemplates",
 		path = "/landing-page-api/v1/templates",
+		retry = false,
 		shouldSendAnalytics = false
 	},
 	GetSearchLandingPage = {

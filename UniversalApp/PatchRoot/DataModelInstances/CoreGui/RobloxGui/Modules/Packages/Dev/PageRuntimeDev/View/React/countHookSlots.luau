@@ -11,6 +11,7 @@ local Tbl = {}
 return function()
 	-- upvalues: TypedReactModule (copy), Count (ref), Tbl (copy), list (copy), self (copy)
 	local Calls = {}
+	local Effects = {}
 	local v1 = nil
 	local Flag = false
 	
@@ -31,20 +32,25 @@ return function()
 		local TypedReactModuleEntry = TypedReactModule[value1]
 		
 		if TypedReactModuleEntry ~= nil then
-			local function v10(...)
-				-- upvalues: v1 (ref), Flag (ref), Calls (copy), TypedReactModuleEntry (copy)
+			local function v11(...)
+				-- upvalues: v1 (ref), Flag (ref), Calls (copy), value1 (copy), Effects (copy), TypedReactModuleEntry (copy)
 				if v1 ~= nil and not Flag then
 					Calls[v1] = (Calls[v1] or 0) + 1
+					
+					if value1 == "useEffect" then
+						Effects[v1] = (Effects[v1] or 0) + 1
+					end
 				end
 				return TypedReactModuleEntry(...)
 			end
 			
-			self[v10] = true
-			TypedReactModule[value1] = v10
+			self[v11] = true
+			TypedReactModule[value1] = v11
 		end
 	end
 	return {
 		calls = Calls,
+		effects = Effects,
 		enter = function(p1)
 			-- upvalues: v1 (ref)
 			local v2 = v1

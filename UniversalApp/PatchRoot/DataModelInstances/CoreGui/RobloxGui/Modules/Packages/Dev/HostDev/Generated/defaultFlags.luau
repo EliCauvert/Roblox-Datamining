@@ -44,6 +44,7 @@ local function rolloutDefaults()
 		FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback = false,
 		FFlagMeTabRightOfPartyBottomNav = false,
 		FFlagMobileGameJoinCardVideo2 = false,
+		FFlagNotificationsComplianceShouldRestrictStream = false,
 		FFlagPromptsVideoSheetSupport = false,
 		FFlagReactFixStableKeyMutation = false,
 		FFlagSduiActionsUpdateFiresOwnTelemetry = false,

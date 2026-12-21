@@ -1,19 +1,13 @@
 ﻿local SearchPeoplePage = script:FindFirstAncestor("SearchPeoplePage")
 local Parent = SearchPeoplePage.Parent
 
-return require(Parent.PageRuntime.routePage)(require(SearchPeoplePage.Generated.SearchPeoplePageDefinition), {
+return require(Parent.SduiPage.routeSduiPage)(require(SearchPeoplePage.Generated.SearchPeoplePageDefinition), {
 	viewModel = require(Parent.PageRuntime.emptyViewModel),
-	view = {
-		react = function()
-			-- upvalues: Parent (copy)
-			return require(Parent.PageRuntime.View.React.blankView)
-		end
-	},
+	extensions = require(SearchPeoplePage.SearchPeoplePagePageExtensions),
 	runtime = {
 		react = function()
 			-- upvalues: Parent (copy)
-			return require(Parent.PageRuntime.View.React.pageRuntimeReact)
+			return require(Parent.SduiPage.View.React.sduiPageRuntimeReact)
 		end
-	},
-	extensions = {}
+	}
 })

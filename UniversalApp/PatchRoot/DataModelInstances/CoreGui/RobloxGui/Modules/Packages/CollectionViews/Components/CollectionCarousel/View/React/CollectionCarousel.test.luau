@@ -36,6 +36,7 @@ local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ParityCostsModule = require(Parent.Dev.PageRuntimeDev.Generated.ParityCosts)
 local AssertWithinCostModule = require(Parent.Dev.PageRuntimeDev.assertWithinCost)
 local CountOwnNodesModule = require(Parent.Dev.PageRuntimeDev.countOwnNodes)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local CreateViewModelParentModule = require(Parent.PageRuntime.createViewModelParent)
 local GetCompositionLayoutModule = require(Parent.AppComposition.getCompositionLayout)
 local CalculateItemWidthModule = require(Parent.CollectionLayout.calculateItemWidth)
@@ -382,39 +383,29 @@ DescribeFunction("CollectionCarousel window step padding", function()
 	end)
 end)
 DescribeFunction("CollectionCarousel window step cost", function()
-	-- upvalues: ItFunction (copy), TypedReactModule (copy), FoundationModule (copy), renderCarousel (copy), range (copy), ActFunction (copy), Callback1 (copy), ExpectFunction (copy), ParityCostsModule (copy), AssertWithinCostModule (copy)
+	-- upvalues: ItFunction (copy), MeasureMountModule (copy), renderCarousel (copy), range (copy), TypedReactModule (copy), FoundationModule (copy), ActFunction (copy), Callback1 (copy), ExpectFunction (copy), ParityCostsModule (copy), AssertWithinCostModule (copy)
 	ItFunction("renders at most the scroller and the row once per window step, and the carousel never", function()
-		-- upvalues: TypedReactModule (upval), FoundationModule (upval), renderCarousel (upval), range (upval), ActFunction (upval), Callback1 (upval), ExpectFunction (upval), ParityCostsModule (upval), AssertWithinCostModule (upval)
-		local CreateElementFunction = TypedReactModule.createElement
+		-- upvalues: MeasureMountModule (upval), renderCarousel (upval), range (upval), TypedReactModule (upval), FoundationModule (upval), ActFunction (upval), Callback1 (upval), ExpectFunction (upval), ParityCostsModule (upval), AssertWithinCostModule (upval)
 		local Count = 0
-		local Count1 = 0
-		local Count2 = 0
 		local ScrollingFrameRef = { current = nil }
 		local Flag = false
-		
-		function TypedReactModule.createElement(ScrollView, p3, ...)
-			-- upvalues: Flag (ref), FoundationModule (upval), Count1 (ref), Count2 (ref), CreateElementFunction (copy)
-			if Flag and typeof(p3) == "table" then
-				if ScrollView == FoundationModule.ScrollView then
-					Count1 += 1
-				elseif ScrollView == FoundationModule.View and p3.onAbsoluteSizeChanged ~= nil then
-					Count2 += 1
+		local v4 = nil
+		local MeasureMountModuleResult = MeasureMountModule(function()
+			-- upvalues: v4 (ref), renderCarousel (upval), range (upval), ScrollingFrameRef (copy), Flag (ref), Count (ref), TypedReactModule (upval), FoundationModule (upval)
+			v4 = renderCarousel({
+				columnCount = 2,
+				items = range(60),
+				scrollingFrameRef = ScrollingFrameRef,
+				renderItemOverride = function(_, LayoutOrder, Size)
+					-- upvalues: Flag (upval), Count (upval), TypedReactModule (upval), FoundationModule (upval)
+					if Flag and LayoutOrder == 5 then
+						Count += 1
+					end
+					return TypedReactModule.createElement(FoundationModule.View, { testId = "item", Size = Size, LayoutOrder = LayoutOrder }), "item"
 				end
-			end
-			return CreateElementFunction(ScrollView, p3, ...)
-		end
-		
-		local RenderCarouselResult = renderCarousel({
-			columnCount = 2,
-			items = range(60),
-			scrollingFrameRef = ScrollingFrameRef,
-			renderItemOverride = function(_, LayoutOrder, Size)
-				-- upvalues: Flag (ref), Count (ref), TypedReactModule (upval), FoundationModule (upval)
-				if Flag and LayoutOrder == 5 then
-					Count += 1
-				end
-				return TypedReactModule.createElement(FoundationModule.View, { testId = "item", Size = Size, LayoutOrder = LayoutOrder }), "item"
-			end
+			})
+		end, {
+			ScrollingRowOfCollectionItems = "ScrollingRowOfCollectionItems"
 		})
 		local Current = ScrollingFrameRef.current
 		local OffsetRatio = Current.CanvasSize.X.Offset / 60
@@ -423,10 +414,14 @@ DescribeFunction("CollectionCarousel window step cost", function()
 			Current.CanvasPosition = Vector2.new(OffsetRatio * 2, 0)
 		end)
 		Callback1(function()
-			-- upvalues: ExpectFunction (upval), RenderCarouselResult (copy)
-			ExpectFunction(#RenderCarouselResult.queryAllByTestId("item")).toBeGreaterThan(0)
+			-- upvalues: ExpectFunction (upval), v4 (ref)
+			ExpectFunction(#v4.queryAllByTestId("item")).toBeGreaterThan(0)
 		end)
 		Flag = true
+		local ScrollingRowOfCollectionItems = MeasureMountModuleResult.renders.ScrollingRowOfCollectionItems or 0
+		local CollectionCarouselView = MeasureMountModuleResult.renders.CollectionCarouselView or 0
+		ExpectFunction(CollectionCarouselView).toBeGreaterThan(0)
+		ExpectFunction(ScrollingRowOfCollectionItems).toBeGreaterThan(0)
 		ActFunction(function()
 			-- upvalues: Current (copy), OffsetRatio (copy)
 			Current.CanvasPosition = Vector2.new(OffsetRatio * 3, 0)
@@ -436,13 +431,15 @@ DescribeFunction("CollectionCarousel window step cost", function()
 			ExpectFunction(Count).toBeGreaterThan(0)
 		end)
 		Flag = false
-		TypedReactModule.createElement = CreateElementFunction
-		local NewCount = Count1 + Count
+		MeasureMountModuleResult.stop()
+		local v5 = (MeasureMountModuleResult.renders.ScrollingRowOfCollectionItems or 0) - ScrollingRowOfCollectionItems
+		local v6 = (MeasureMountModuleResult.renders.CollectionCarouselView or 0) - CollectionCarouselView
+		local NewCount = v5 + Count
 		local Scroll = ParityCostsModule["collection-views:modules/discovery/collection-views/src/Carousel/ScrollingRowOfCollectionItems.lua"].scroll
 		AssertWithinCostModule(Scroll, { renders = NewCount })
 		AssertWithinCostModule(ParityCostsModule["collection-views:modules/discovery/collection-views/src/Carousel/useHorizontalWindowStartIndex.lua"].scroll, { renders = NewCount })
 		ExpectFunction(Count).toBeLessThanOrEqual(Scroll.ours.renders or 0)
-		ExpectFunction(Count2).toBe(0)
+		ExpectFunction(v6).toBe(0)
 	end)
 end)
 DescribeFunction("CollectionCarousel items arriving", function()
@@ -995,20 +992,9 @@ DescribeFunction("CollectionCarousel item size", function()
 	end)
 end)
 DescribeFunction("CollectionCarousel uniform item height cost", function()
-	-- upvalues: ItFunction (copy), TypedReactModule (copy), FoundationModule (copy), List (copy), renderCarousel (copy), ItemListOfModule (copy), WaitForLayoutModule (copy), ExpectFunction (copy)
-	ItFunction("SHOULD subscribe no more items to their size and render no more than lua-apps does at mount and on resize", function()
-		-- upvalues: TypedReactModule (upval), FoundationModule (upval), List (upval), renderCarousel (upval), ItemListOfModule (upval), WaitForLayoutModule (upval), ExpectFunction (upval)
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
-		
-		function TypedReactModule.createElement(View, p3, ...)
-			-- upvalues: TypedReactModule (upval), Count (ref), CreateElementFunction (copy)
-			if typeof(p3) == "table" and p3[TypedReactModule.Change.AbsoluteSize] ~= nil then
-				Count += 1
-			end
-			return CreateElementFunction(View, p3, ...)
-		end
-		
+	-- upvalues: ItFunction (copy), TypedReactModule (copy), FoundationModule (copy), List (copy), MeasureMountModule (copy), renderCarousel (copy), ItemListOfModule (copy), WaitForLayoutModule (copy), ExpectFunction (copy)
+	ItFunction("SHOULD subscribe no item to its size and render no more than lua-apps does at mount and on resize", function()
+		-- upvalues: TypedReactModule (upval), FoundationModule (upval), List (upval), MeasureMountModule (upval), renderCarousel (upval), ItemListOfModule (upval), WaitForLayoutModule (upval), ExpectFunction (upval)
 		local t = {}
 		
 		local function renderCounted(_, LayoutOrder: number, p3)
@@ -1036,20 +1022,24 @@ DescribeFunction("CollectionCarousel uniform item height cost", function()
 		Frame.Size = UDim2.fromOffset(500, 600)
 		Frame.BackgroundTransparency = 1
 		Frame.Parent = ScreenGui
+		local v5 = nil
 		local Success, Result = pcall(function()
-			-- upvalues: renderCarousel (upval), ItemListOfModule (upval), renderCounted (copy), Frame (copy), WaitForLayoutModule (upval), ExpectFunction (upval), Count (ref), t (copy)
-			renderCarousel({
-				columnCount = 3,
-				uniformItemHeight = true,
-				items = ItemListOfModule({ [1] = 1, [2] = 2, [3] = 3 }),
-				AutomaticSize = Enum.AutomaticSize.Y,
-				getItemHeight = function(): number
-					return 0
-				end,
-				renderItemOverride = renderCounted
-			}, nil, Frame)
+			-- upvalues: v5 (ref), MeasureMountModule (upval), renderCarousel (upval), ItemListOfModule (upval), renderCounted (copy), Frame (copy), WaitForLayoutModule (upval), ExpectFunction (upval), t (copy)
+			v5 = MeasureMountModule(function()
+				-- upvalues: renderCarousel (upval), ItemListOfModule (upval), renderCounted (upval), Frame (upval)
+				renderCarousel({
+					columnCount = 3,
+					uniformItemHeight = true,
+					items = ItemListOfModule({ [1] = 1, [2] = 2, [3] = 3 }),
+					AutomaticSize = Enum.AutomaticSize.Y,
+					getItemHeight = function(): number
+						return 0
+					end,
+					renderItemOverride = renderCounted
+				}, nil, Frame)
+			end, { RowOfCollectionItems = "RowOfCollectionItems" })
 			WaitForLayoutModule(Frame)
-			ExpectFunction(Count).toBeLessThanOrEqual(3)
+			ExpectFunction(v5.sizeSubscriptions.RowOfCollectionItems or 0).toBe(0)
 			
 			local function _(): number
 				-- upvalues: t (upval)
@@ -1061,9 +1051,12 @@ DescribeFunction("CollectionCarousel uniform item height cost", function()
 			Frame.Size = UDim2.fromOffset(1200, 600)
 			WaitForLayoutModule(Frame)
 			ExpectFunction(math.max(math.max(math.max(0, t[1] or 0), t[2] or 0), t[3] or 0) - Largest).toBeLessThanOrEqual(2)
+			ExpectFunction(v5.sizeSubscriptions.RowOfCollectionItems or 0).toBe(0)
 		end)
-		TypedReactModule.createElement = CreateElementFunction
 		
+		if v5 ~= nil then
+			v5.stop()
+		end
 		if not Success then
 			error(Result, 0)
 		end

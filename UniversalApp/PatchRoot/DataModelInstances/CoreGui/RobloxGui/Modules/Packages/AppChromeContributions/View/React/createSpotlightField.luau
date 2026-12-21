@@ -1,5 +1,8 @@
 ﻿local Parent = script:FindFirstAncestor("AppChromeContributions").Parent
+local GetInputStoreModule = require(Parent.Adaptivity.Input.getInputStore)
 local CaptureFocusOnMountFunction = require(Parent.AppFocus.captureFocusOnMount).captureFocusOnMount
+local ConfirmFieldTextModule = require(script.Parent.confirmFieldText)
+local ConnectSubmitModule = require(script.Parent.connectSubmit)
 local FoundationModule = require(Parent.Foundation)
 local TypedFoundationHooksReactModule = require(Parent.TypedFoundationHooksReact.TypedFoundationHooksReact)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
@@ -8,7 +11,7 @@ local UseSearchHeaderWidgetViewModelModule = require(Parent.AppChromeContributio
 
 local function ignore() end
 
-local function IconStandIn(p1)
+local MemoResult = TypedReactModule.memo(function(p1)
 	-- upvalues: Parent (copy), TypedReactModule (copy), ignore (copy)
 	local CrossFade = p1.crossFade
 	
@@ -16,20 +19,28 @@ local function IconStandIn(p1)
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		GroupTransparency = CrossFade.iconTransparency,
+		Interactable = false,
+		Visible = TypedReactModule.useMemo(function()
+			-- upvalues: CrossFade (copy)
+			return CrossFade.iconTransparency:map(function(p2: number): boolean
+				return p2 < 1
+			end)
+		end, { CrossFade }),
 		Position = CrossFade.iconPosition,
 		Size = CrossFade.iconSize,
 		ZIndex = 2,
 		[TypedReactModule.Tag] = "data-testid=SpotlightIconStandInFade"
 	}, {
-		Icon = TypedReactModule.createElement(require(Parent.SearchHeaderWidget.Components.SearchHeaderWidget.View.React.SearchHeaderWidgetButton), {
+		Icon = TypedReactModule.createElement(require(Parent.SearchIconButton.Components.SearchIconButton).react(), {
 			testId = "--spotlight-search-icon-standin",
+			selectable = false,
 			onActivated = ignore
 		})
 	})
-end
+end)
 
 local function BoundField(p1)
-	-- upvalues: SignalsReactModule (copy), TypedReactModule (copy), CaptureFocusOnMountFunction (copy), TypedFoundationHooksReactModule (copy), FoundationModule (copy), IconStandIn (copy)
+	-- upvalues: SignalsReactModule (copy), TypedReactModule (copy), CaptureFocusOnMountFunction (copy), ConnectSubmitModule (copy), ConfirmFieldTextModule (copy), GetInputStoreModule (copy), TypedFoundationHooksReactModule (copy), FoundationModule (copy), MemoResult (copy)
 	local ViewModel = p1.viewModel
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ViewModel.text)
 	local UseRefResult = TypedReactModule.useRef(UseSignalStateResult)
@@ -39,6 +50,7 @@ local function BoundField(p1)
 	end
 	local Current = if p1.isClosing then UseRefResult.current else UseSignalStateResult
 	local FocusRefFunction = p1.focusRef
+	local UseRefResult1 = TypedReactModule.useRef(nil)
 	local UseTokensResult = TypedFoundationHooksReactModule.useTokens()
 	local UseMemoResult = TypedReactModule.useMemo(function()
 		-- upvalues: UseTokensResult (copy)
@@ -70,14 +82,26 @@ local function BoundField(p1)
 	
 	return TypedReactModule.createElement(FoundationModule.View, {
 		ref = TypedReactModule.useCallback(function(Object)
-			-- upvalues: FocusRefFunction (copy), CaptureFocusOnMountFunction (upval)
+			-- upvalues: FocusRefFunction (copy), UseRefResult1 (copy), CaptureFocusOnMountFunction (upval), ConnectSubmitModule (upval), ConfirmFieldTextModule (upval), GetInputStoreModule (upval)
 			if FocusRefFunction ~= nil then
 				FocusRefFunction(Object)
+			end
+			local CurrentFunction: () -> () = UseRefResult1.current
+			
+			if CurrentFunction ~= nil then
+				CurrentFunction()
+				UseRefResult1.current = nil
 			end
 			local TextBox = if Object == nil then nil else Object:FindFirstChildWhichIsA("TextBox", true)
 			
 			if TextBox ~= nil and FocusRefFunction ~= nil then
 				CaptureFocusOnMountFunction(TextBox)
+			end
+			if TextBox ~= nil then
+				UseRefResult1.current = ConnectSubmitModule(TextBox, ConfirmFieldTextModule, function()
+					-- upvalues: GetInputStoreModule (upval)
+					return GetInputStoreModule().getLastInputMethod(false)
+				end)
 			end
 		end, { FocusRefFunction }),
 		Size = UDim2.fromScale(1, 1)
@@ -89,7 +113,7 @@ local function BoundField(p1)
 			Size = UDim2.fromScale(1, 1),
 			[TypedReactModule.Tag] = "data-testid=SpotlightFieldFade"
 		}, { Input = Element1 }),
-		IconStandIn = if CrossFade == nil or not CrossFade.isClosing then nil else TypedReactModule.createElement(IconStandIn, { crossFade = CrossFade })
+		IconStandIn = if CrossFade == nil then nil else TypedReactModule.createElement(MemoResult, { crossFade = CrossFade })
 	})
 end
 

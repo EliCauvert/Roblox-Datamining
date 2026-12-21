@@ -2,6 +2,7 @@
 local GetRuntimeHostFunction = require(Parent.Host.RuntimeHost).getRuntimeHost
 local CreateFakeHostModule = require(Parent.Dev.HostDev.createFakeHost)
 local CreateDialogRouteModule = require(Parent.Host.createDialogRoute)
+local CreatePageRouteModule = require(Parent.Host.createPageRoute)
 local DefaultHostFlagsModule = require(Parent.Dev.HostDev.defaultHostFlags)
 local DefineIdentityConformanceModule: (any, any, any) -> () = require(Parent.Dev.HostDev.defineIdentityConformance)
 local FakeRuntimeHostsModule = require(Parent.Dev.HostDev.fakeRuntimeHosts)
@@ -12,7 +13,102 @@ local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 local Jest = JestGlobalsModule.jest
 DescribeFunction("createFakeHost", function()
-	-- upvalues: ItFunction (copy), CreateFakeHostModule (copy), ExpectFunction (copy), SignalsModule (copy), DefaultHostFlagsModule (copy), Jest (copy), Parent (copy), CreateDialogRouteModule (copy)
+	-- upvalues: ItFunction (copy), CreateFakeHostModule (copy), ExpectFunction (copy), CreatePageRouteModule (copy), SignalsModule (copy), DefaultHostFlagsModule (copy), Jest (copy), Parent (copy), CreateDialogRouteModule (copy)
+	ItFunction("reports a throwing web view callback and carries on, as the engine reference does", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local List = {}
+		FakeHostModule.webView.onAnyMessage(function(p1)
+			-- upvalues: List (copy)
+			table.insert(List, p1)
+		end)
+		FakeHostModule.webView.open({
+			url = "https://a",
+			onClosed = function()
+				error("closed broke")
+			end,
+			onMessage = function()
+				error("message broke")
+			end
+		})
+		local OpenResult = FakeHostModule.webView.open({ url = "https://b" })
+		FakeHostModule.simulateMessage("hi")
+		FakeHostModule.simulateWindowClosed()
+		ExpectFunction(List).toEqual({ "hi" })
+		ExpectFunction(OpenResult.state()).toBe("open")
+		ExpectFunction(#FakeHostModule.takeReportedErrors()).toBe(2)
+	end)
+	ItFunction("queues web view sessions on one window and tells the user's close from close()", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local List = {}
+		local List1 = {}
+		local OpenResult = FakeHostModule.webView.open({
+			url = "https://b",
+			onClosed = function()
+				-- upvalues: List (copy)
+				table.insert(List, "b")
+			end
+		})
+		ExpectFunction(FakeHostModule.webView.open({
+			url = "https://a",
+			onClosed = function()
+				-- upvalues: List (copy)
+				table.insert(List, "a")
+			end,
+			onMessage = function(p1)
+				-- upvalues: List1 (copy)
+				table.insert(List1, p1)
+			end
+		}).state()).toBe("open")
+		ExpectFunction(OpenResult.state()).toBe("waiting")
+		FakeHostModule.simulateMessage("hi")
+		FakeHostModule.simulateWindowClosed()
+		ExpectFunction(List1).toEqual({ "hi" })
+		ExpectFunction(List).toEqual({ "a" })
+		ExpectFunction(FakeHostModule.calls[#FakeHostModule.calls]).toEqual({
+			hostInterface = "webView",
+			method = "closeWindow",
+			arguments = { "https://a" }
+		})
+		ExpectFunction(OpenResult.state()).toBe("open")
+		OpenResult.close()
+		ExpectFunction(List).toEqual({ "a" })
+		ExpectFunction(FakeHostModule.openWebViewUrls()).toEqual({})
+		ExpectFunction(FakeHostModule.webView.status().isOpen).toBe(true)
+	end)
+	ItFunction("keeps the first openedAt while the status is open and closes it on the user's close", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local OpenedAt = FakeHostModule.webView.status().openedAt
+		FakeHostModule.webView.open({ url = "https://a" }).close()
+		FakeHostModule.advance(5)
+		FakeHostModule.webView.open({ url = "https://b" })
+		ExpectFunction(FakeHostModule.webView.status().isOpen).toBe(true)
+		ExpectFunction(FakeHostModule.webView.status().url).toBe("https://b")
+		ExpectFunction(FakeHostModule.webView.status().openedAt).toBe(OpenedAt)
+		FakeHostModule.simulateWindowClosed()
+		local StatusResult = FakeHostModule.webView.status()
+		ExpectFunction(StatusResult.openedAt).toBe(OpenedAt)
+		ExpectFunction(StatusResult.isOpen).toBe(false)
+		ExpectFunction(StatusResult.closedAt).toBe(FakeHostModule.clock.now())
+	end)
+	ItFunction("records navigateRoute as a navigate to the token's route and holds the payload under the entry key it makes", function()
+		-- upvalues: CreateFakeHostModule (upval), CreatePageRouteModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local WebPage = CreatePageRouteModule("WebPage")
+		FakeHostModule.navigation.navigateRoute(WebPage, { url = "a" }, "payload")
+		ExpectFunction(FakeHostModule.navigation.currentRoute(false)).toBe("WebPage")
+		ExpectFunction(WebPage.payloadOf("WebPage-1")).toBe("payload")
+		ExpectFunction(FakeHostModule.navigation.analyticsRouteNames(false)).toEqual({ "WebPage" })
+		ExpectFunction(FakeHostModule.recorded.navigations).toEqual({
+			{
+				method = "navigate",
+				route = "WebPage",
+				routeParameters = { url = "a" }
+			}
+		})
+	end)
 	ItFunction("records calls in order with their arguments", function()
 		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
 		local FakeHostModule = CreateFakeHostModule()
@@ -439,6 +535,252 @@ DescribeFunction("createFakeHost", function()
 		ExpectFunction(FakeHostModule.lifecycle.isAppVisible(false)).toBe(true)
 	end)
 end)
+DescribeFunction("createFakeHost identity writers", function()
+	-- upvalues: ItFunction (copy), CreateFakeHostModule (copy), ExpectFunction (copy), SignalsModule (copy)
+	local function _(UserId)
+		return {
+			membershipType = 0,
+			isUnder13 = false,
+			isVerified = false,
+			hasRobloxSubscription = false,
+			countryCode = "US",
+			userId = UserId,
+			username = `name{UserId}`,
+			displayName = `Name{UserId}`
+		}
+	end
+	
+	ItFunction("signs in from unknown in place and records the engine calls as the identity interface", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.set.identity(nil, "unknown")
+		ExpectFunction((FakeHostModule.identity.completeSignIn({
+			method = "login",
+			user = {
+				userId = 5,
+				membershipType = 0,
+				isUnder13 = false,
+				isVerified = false,
+				hasRobloxSubscription = false,
+				countryCode = "US",
+				username = `name{5}`,
+				displayName = `Name{5}`
+			}
+		}))).toBe("signedIn")
+		ExpectFunction(FakeHostModule.identity.userId(false)).toBe(5)
+		ExpectFunction(FakeHostModule.identity.signInState(false)).toBe("signedIn")
+		local LocalUserResult = FakeHostModule.identity.localUser(false)
+		ExpectFunction(LocalUserResult and LocalUserResult.displayName).toBe("Name5")
+		local List = {}
+		
+		for _, call in FakeHostModule.calls do
+			if call.hostInterface == "identity" then
+				table.insert(List, call.method)
+			end
+		end
+		ExpectFunction(List).toContain("setLocalPlayer")
+		ExpectFunction(List).toContain("notify")
+	end)
+	ItFunction("signs out and answers the launch check with no user", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.identity.signOut()
+		ExpectFunction(FakeHostModule.identity.signInState(false)).toBe("signedOut")
+		ExpectFunction(FakeHostModule.identity.userId(false)).toBeNil()
+		FakeHostModule.set.identity(nil, "unknown")
+		FakeHostModule.identity.reportSignedOut()
+		ExpectFunction(FakeHostModule.identity.signInState(false)).toBe("signedOut")
+	end)
+	ItFunction("completes an account switch in place, as the fake cannot relaunch", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		ExpectFunction(FakeHostModule.identity.completeSignIn({
+			method = "login",
+			user = {
+				userId = 9,
+				membershipType = 0,
+				isUnder13 = false,
+				isVerified = false,
+				hasRobloxSubscription = false,
+				countryCode = "US",
+				username = `name{9}`,
+				displayName = `Name{9}`
+			}
+		})).toBe("signedIn")
+		ExpectFunction(FakeHostModule.identity.userId(false)).toBe(9)
+	end)
+	ItFunction("reads the signed-in user's facts after a writer, not the set.localUser override", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.set.localUser({
+			displayName = "Override",
+			username = "o",
+			isVerified = false,
+			hasRobloxSubscription = false
+		})
+		ExpectFunction(FakeHostModule.identity.completeSignIn({
+			method = "login",
+			user = {
+				userId = 9,
+				membershipType = 0,
+				isUnder13 = false,
+				isVerified = false,
+				hasRobloxSubscription = false,
+				countryCode = "US",
+				username = `name{9}`,
+				displayName = `Name{9}`
+			}
+		})).toBe("signedIn")
+		local LocalUserResult = FakeHostModule.identity.localUser(false)
+		ExpectFunction(LocalUserResult and LocalUserResult.displayName).toBe("Name9")
+	end)
+	ItFunction("drops the set.localUser override on set.identity", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.set.localUser({
+			displayName = "Override",
+			username = "o",
+			isVerified = false,
+			hasRobloxSubscription = false
+		})
+		FakeHostModule.set.identity(5, "signedIn")
+		local LocalUserResult = FakeHostModule.identity.localUser(false)
+		ExpectFunction(LocalUserResult and LocalUserResult.displayName).toBe("User5")
+	end)
+	ItFunction("does not rerun identity readers when a set repeats the same identity", function()
+		-- upvalues: CreateFakeHostModule (upval), SignalsModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local List = {}
+		local List1 = {}
+		local List2 = {}
+		local list = {
+			SignalsModule.createEffect(function(p1)
+				-- upvalues: List (copy), FakeHostModule (copy)
+				table.insert(List, (tostring(FakeHostModule.identity.userId(p1))))
+			end),
+			SignalsModule.createEffect(function(p1)
+				-- upvalues: List1 (copy), FakeHostModule (copy)
+				table.insert(List1, FakeHostModule.identity.signInState(p1))
+			end),
+			SignalsModule.createEffect(function(p1)
+				-- upvalues: FakeHostModule (copy), List2 (copy)
+				local LocalUserResult = FakeHostModule.identity.localUser(p1)
+				table.insert(List2, if LocalUserResult then LocalUserResult.displayName else "nil")
+			end)
+		}
+		FakeHostModule.set.userId(1)
+		FakeHostModule.set.signInState("signedIn")
+		FakeHostModule.set.identity(1, "signedIn")
+		ExpectFunction(table.concat(List, "|")).toBe("1")
+		ExpectFunction(table.concat(List1, "|")).toBe("signedIn")
+		ExpectFunction(table.concat(List2, "|")).toBe("User1")
+		FakeHostModule.set.userId(2)
+		ExpectFunction(table.concat(List, "|")).toBe("1|2")
+		ExpectFunction(table.concat(List2, "|")).toBe("User1|User2")
+		
+		for _, value in list do
+			value()
+		end
+	end)
+	ItFunction("logs and keeps the first writer's write when a reader effect throws, as the real hosts do", function()
+		-- upvalues: CreateFakeHostModule (upval), SignalsModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		local Effect: () -> () = SignalsModule.createEffect(function(p1)
+			-- upvalues: FakeHostModule (copy)
+			if FakeHostModule.identity.userId(p1) == nil then
+				error("reader effect throws once signed out")
+			end
+		end)
+		ExpectFunction(function()
+			-- upvalues: FakeHostModule (copy)
+			FakeHostModule.identity.signOut()
+		end).never.toThrow()
+		ExpectFunction(FakeHostModule.identity.signInState(false)).toBe("signedOut")
+		ExpectFunction(#FakeHostModule.recorded.logs).toBe(1)
+		ExpectFunction(FakeHostModule.recorded.logs[1].level).toBe("Warning")
+		ExpectFunction(FakeHostModule.recorded.logs[1].message).toContain("reader effect throws")
+		Effect()
+	end)
+	ItFunction("records a refused write in the log", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		ExpectFunction(FakeHostModule.identity.completeSignIn({
+			method = "login",
+			user = {
+				userId = 0,
+				membershipType = 0,
+				isUnder13 = false,
+				isVerified = false,
+				hasRobloxSubscription = false,
+				countryCode = "US",
+				username = `name{0}`,
+				displayName = `Name{0}`
+			}
+		})).toBe("refused")
+		ExpectFunction(#FakeHostModule.recorded.logs).toBe(1)
+		ExpectFunction(FakeHostModule.recorded.logs[1].level).toBe("Warning")
+		ExpectFunction(FakeHostModule.recorded.logs[1].message).toContain("not a positive integer")
+	end)
+	ItFunction("answers takeLaunchSwitch from set.launchSwitch once", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		ExpectFunction(FakeHostModule.identity.takeLaunchSwitch()).toBe(false)
+		FakeHostModule.set.launchSwitch(true)
+		ExpectFunction(FakeHostModule.identity.takeLaunchSwitch()).toBe(true)
+		ExpectFunction(FakeHostModule.identity.takeLaunchSwitch()).toBe(false)
+	end)
+	ItFunction("answers takeLaunchSwitch without dropping the set.localUser override", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.set.localUser({
+			displayName = "Override",
+			username = "o",
+			isVerified = false,
+			hasRobloxSubscription = false
+		})
+		FakeHostModule.set.launchSwitch(true)
+		ExpectFunction(FakeHostModule.identity.takeLaunchSwitch()).toBe(true)
+		local LocalUserResult = FakeHostModule.identity.localUser(false)
+		ExpectFunction(LocalUserResult and LocalUserResult.displayName).toBe("Override")
+	end)
+	ItFunction("keeps the override's facts when the first writer is a same-user sign-in", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		FakeHostModule.set.localUser({
+			displayName = "Override",
+			username = "o",
+			isVerified = false,
+			hasRobloxSubscription = false
+		})
+		ExpectFunction(FakeHostModule.identity.completeSignIn({
+			method = "startup",
+			user = {
+				userId = 1,
+				username = "o",
+				displayName = "Override",
+				membershipType = 0,
+				isUnder13 = false,
+				isVerified = false,
+				hasRobloxSubscription = false,
+				countryCode = "US"
+			}
+		})).toBe("unchanged")
+		local LocalUserResult = FakeHostModule.identity.localUser(false)
+		ExpectFunction(LocalUserResult and LocalUserResult.displayName).toBe("Override")
+	end)
+	ItFunction("keeps set.identity's invariant", function()
+		-- upvalues: CreateFakeHostModule (upval), ExpectFunction (upval)
+		local FakeHostModule = CreateFakeHostModule()
+		ExpectFunction(function()
+			-- upvalues: FakeHostModule (copy)
+			FakeHostModule.set.identity(nil, "signedIn")
+		end).toThrow()
+		ExpectFunction(function()
+			-- upvalues: FakeHostModule (copy)
+			FakeHostModule.set.identity(3, "signedOut")
+		end).toThrow()
+	end)
+end)
 DescribeFunction("fakeRuntimeHosts", function()
 	-- upvalues: ItFunction (copy), CreateFakeHostModule (copy), ExpectFunction (copy), FakeRuntimeHostsModule (copy), GetRuntimeHostFunction (copy)
 	ItFunction("counts restartApp calls and changes nothing else", function()
@@ -451,11 +793,11 @@ DescribeFunction("fakeRuntimeHosts", function()
 	end)
 	ItFunction("installs a fresh fake on this and the given Host modules, and resets them all after each test", function()
 		-- upvalues: FakeRuntimeHostsModule (upval), ExpectFunction (upval), GetRuntimeHostFunction (upval)
-		local function v57() end
+		local function v95() end
 		
 		local FakeRuntimeHostsModuleResult = FakeRuntimeHostsModule(function(p1)
-			-- upvalues: v57 (ref)
-			v57 = p1
+			-- upvalues: v95 (ref)
+			v95 = p1
 		end)
 		local config = { current = nil }
 		local FakeRuntimeHostsModuleResultResult = FakeRuntimeHostsModuleResult(nil, {
@@ -467,7 +809,7 @@ DescribeFunction("fakeRuntimeHosts", function()
 		ExpectFunction(GetRuntimeHostFunction()).toBe(FakeRuntimeHostsModuleResultResult)
 		ExpectFunction(config.current).toBe(FakeRuntimeHostsModuleResultResult)
 		ExpectFunction(FakeRuntimeHostsModuleResult()).never.toBe(FakeRuntimeHostsModuleResultResult)
-		v57()
+		v95()
 		ExpectFunction(function()
 			-- upvalues: GetRuntimeHostFunction (upval)
 			GetRuntimeHostFunction()

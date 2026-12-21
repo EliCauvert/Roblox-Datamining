@@ -3,6 +3,7 @@ local VersionModule = require(Parent.Host.Version)
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local CallGuardedModule = require(Parent.Host.callGuarded)
+local CreateHostIdentityModule = require(Parent.Host.createHostIdentity)
 local ReportedErrorsModule = require(script.Parent.reportedErrors)
 local TelemetrySinkCheckModule = require(script.Parent.telemetrySinkCheck)
 local config = {
@@ -17,7 +18,7 @@ local ApplyAllOnModule = require(script.Parent.applyAllOn)
 local DefaultFlagsModule = require(script.Parent.Generated.defaultFlags)
 
 return function(LinkingAnswers)
-	-- upvalues: config1 (copy), config (copy), SignalsModule (copy), SignalsExperimentalModule (copy), VersionModule (copy), ReportedErrorsModule (copy), TelemetrySinkCheckModule (copy), Parent (copy), ApplyAllOnModule (copy), DefaultFlagsModule (copy), CallGuardedModule (copy)
+	-- upvalues: config1 (copy), config (copy), SignalsModule (copy), CreateHostIdentityModule (copy), SignalsExperimentalModule (copy), VersionModule (copy), ReportedErrorsModule (copy), TelemetrySinkCheckModule (copy), Parent (copy), ApplyAllOnModule (copy), DefaultFlagsModule (copy), CallGuardedModule (copy)
 	local CreateDisplayStore = if LinkingAnswers then LinkingAnswers.createDisplayStore else nil
 	local CreateTransientRequests = if LinkingAnswers then LinkingAnswers.createTransientRequests else nil
 	local config2 = { name = "Default", colorMode = "Dark" }
@@ -43,11 +44,11 @@ return function(LinkingAnswers)
 	local MemoryValues = {}
 	local t = {}
 	
-	local function v30(_)
+	local function v31(_)
 		return { ok = false, status = 404, body = "", headers = {} }
 	end
 	
-	local function v31(_)
+	local function v32(_)
 		return nil
 	end
 	
@@ -103,116 +104,310 @@ return function(LinkingAnswers)
 	local t1 = {}
 	local Signal3, Signal2_2 = SignalsModule.createSignal(not (LinkingAnswers and LinkingAnswers.shouldStartHidden))
 	local Tbl = {}
-	local Signal4, Signal2_3 = SignalsModule.createSignal((table.freeze({})))
+	
+	local _ = function(LocalUser)
+		return {
+			displayName = LocalUser.displayName,
+			username = LocalUser.username,
+			isVerified = LocalUser.isVerified,
+			hasRobloxSubscription = LocalUser.hasRobloxSubscription
+		}
+	end
+	
+	local _ = function(UserId)
+		return {
+			membershipType = 0,
+			isUnder13 = false,
+			isVerified = false,
+			hasRobloxSubscription = false,
+			countryCode = "US",
+			userId = UserId,
+			username = `user{UserId}`,
+			displayName = `User{UserId}`
+		}
+	end
+	
+	local t2 = {}
+	local Flag = false
+	local config5 = {
+		setLocalPlayer = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "setLocalPlayer", p1)
+		end,
+		writeCachedUser = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "writeCachedUser", p1)
+		end,
+		writeAccountBlob = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "writeAccountBlob", p1)
+		end,
+		writeSwitchStatus = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "writeSwitchStatus", p1)
+		end,
+		initializeUserLayers = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "initializeUserLayers", p1)
+		end,
+		clearUserLayers = function()
+			-- upvalues: record (copy)
+			record("identity", "clearUserLayers")
+		end,
+		flush = function()
+			-- upvalues: record (copy)
+			record("identity", "flush")
+		end,
+		notify = function(p1, p2, p3)
+			-- upvalues: record (copy)
+			record("identity", "notify", p1, p2, p3)
+		end,
+		hasSavedAccounts = function(): boolean
+			return false
+		end,
+		takeSwitch = function(): boolean
+			-- upvalues: record (copy), Flag (ref)
+			record("identity", "takeSwitch")
+			local Flag1: boolean = Flag
+			Flag = false
+			
+			return Flag1
+		end,
+		writeSwitchStartupQueryParameters = function(p1)
+			-- upvalues: record (copy)
+			record("identity", "writeSwitchStartupQueryParameters", p1)
+		end,
+		canRelaunch = function(): boolean
+			return false
+		end,
+		log = function(Message)
+			-- upvalues: t2 (copy)
+			t2.log({ level = "Warning", tag = "Identity", message = Message })
+		end
+	}
+	local Signal4, Signal2_3 = SignalsModule.createSignal({ userId = 1, state = "signedIn", identity = nil })
+	local Signal5, Signal2_4 = SignalsModule.createSignal({ user = nil })
+	
+	local function userFor(UserId, LocalUser)
+		local config = {
+			membershipType = 0,
+			isUnder13 = false,
+			isVerified = false,
+			hasRobloxSubscription = false,
+			countryCode = "US",
+			userId = UserId,
+			username = `user{UserId}`,
+			displayName = `User{UserId}`
+		}
+		
+		return if LocalUser == nil then config else {
+			userId = UserId,
+			username = LocalUser.username,
+			displayName = LocalUser.displayName,
+			membershipType = config.membershipType,
+			isUnder13 = config.isUnder13,
+			isVerified = LocalUser.isVerified,
+			hasRobloxSubscription = LocalUser.hasRobloxSubscription,
+			countryCode = config.countryCode
+		}
+	end
+	
+	local function withWriters(Callback)
+		-- upvalues: Signal4 (copy), CreateHostIdentityModule (upval), config5 (copy), userFor (copy), Signal5 (copy), Signal2_3 (copy), t2 (copy)
+		local SignalResult = Signal4(false)
+		
+		if SignalResult.identity ~= nil then
+			return Callback(SignalResult.identity)
+		end
+		local HostIdentityModule = CreateHostIdentityModule(config5, {
+			state = SignalResult.state,
+			cachedUser = if SignalResult.userId == nil then nil else userFor(SignalResult.userId, Signal5(false).user)
+		})
+		local Success, Result = pcall(Signal2_3, {
+			userId = SignalResult.userId,
+			state = SignalResult.state,
+			identity = HostIdentityModule
+		})
+		
+		if not Success then
+			t2.log({
+				level = "Warning",
+				tag = "Identity",
+				message = `a reader failed on the {SignalResult.state} write: {Result}`
+			})
+		end
+		return Callback(HostIdentityModule)
+	end
+	
+	local Signal6, Signal2_5 = SignalsModule.createSignal((table.freeze({})))
 	
 	local _ = function()
-		-- upvalues: Signal2_3 (copy), Tbl (copy)
-		Signal2_3(table.freeze(table.clone(Tbl)))
+		-- upvalues: Signal2_5 (copy), Tbl (copy)
+		Signal2_5(table.freeze(table.clone(Tbl)))
 	end
 	
-	local Signal5, Signal2_4 = SignalsModule.createSignal(1)
-	local SignedIn, SignedIn2 = SignalsModule.createSignal("signedIn")
-	
-	local function setIdentity(p1: number, Unknown)
-		-- upvalues: SignalsExperimentalModule (upval), Signal2_4 (copy), SignedIn2 (copy)
-		if Unknown == "signedIn" then
-			assert(p1 ~= nil and (p1 > 0 and p1 % 1 == 0), "a signedIn identity has a positive integer user id")
+	local function setIdentity(UserId: number, State)
+		-- upvalues: Signal4 (copy), SignalsExperimentalModule (upval), Signal2_3 (copy)
+		if State == "signedIn" then
+			assert(UserId ~= nil and (UserId > 0 and UserId % 1 == 0), "a signedIn identity has a positive integer user id")
 		else
-			assert(p1 == nil, `a {Unknown} identity has no user id`)
+			assert(UserId == nil, `a {State} identity has no user id`)
 		end
-		SignalsExperimentalModule.batch(function()
-			-- upvalues: Signal2_4 (upval), p1 (copy), SignedIn2 (upval), Unknown (copy)
-			Signal2_4(p1)
-			SignedIn2(Unknown)
-		end)
-	end
-	
-	local Signal6, Signal2_5 = SignalsModule.createSignal(if LinkingAnswers and LinkingAnswers.policies then LinkingAnswers.policies else {})
-	local Signal7, Signal2_6 = SignalsModule.createSignal(nil)
-	local Signal8, Signal2_7 = SignalsModule.createSignal({ user = nil })
-	local Computed = SignalsModule.createComputed(function(p1)
-		-- upvalues: Signal5 (copy), Signal8 (copy)
-		local SignalResult = Signal5(p1)
+		local SignalResult = Signal4(false)
 		
-		if SignalResult == nil then
-			return nil
-		else
-			local User = Signal8(p1).user
+		if SignalResult.identity ~= nil or SignalResult.userId ~= UserId or SignalResult.state ~= State then
+			SignalsExperimentalModule.batch(function()
+				-- upvalues: Signal2_3 (upval), UserId (copy), State (copy)
+				Signal2_3({ identity = nil, userId = UserId, state = State })
+			end)
 			
-			return if User then User else {
-				isVerified = false,
-				hasRobloxSubscription = false,
-				displayName = `User{SignalResult}`,
-				username = `user{SignalResult}`
-			}
+			return
 		end
+	end
+	
+	local function userId(p1)
+		-- upvalues: Signal4 (copy)
+		local SignalResult = Signal4(p1)
+		
+		return if SignalResult.identity == nil then SignalResult.userId else SignalResult.identity.userId(p1)
+	end
+	
+	local function signInState(p1)
+		-- upvalues: Signal4 (copy)
+		local SignalResult = Signal4(p1)
+		
+		return if SignalResult.identity == nil then SignalResult.state else SignalResult.identity.signInState(p1)
+	end
+	
+	local Signal7, Signal2_6 = SignalsModule.createSignal(if LinkingAnswers and LinkingAnswers.policies then LinkingAnswers.policies else {})
+	local Signal8, Signal2_7 = SignalsModule.createSignal(nil)
+	local Computed = SignalsModule.createComputed(function(p1)
+		-- upvalues: Signal4 (copy), Signal5 (copy)
+		local SignalResult = Signal4(p1)
+		local UserId = SignalResult.userId
+		local LocalUserResult = nil
+		
+		if SignalResult.identity == nil then
+			if UserId == nil then
+				LocalUserResult = nil
+			else
+				local config = {
+					membershipType = 0,
+					isUnder13 = false,
+					isVerified = false,
+					hasRobloxSubscription = false,
+					countryCode = "US",
+					userId = UserId,
+					username = `user{UserId}`,
+					displayName = `User{UserId}`
+				}
+				LocalUserResult = {
+					displayName = config.displayName,
+					username = config.username,
+					isVerified = config.isVerified,
+					hasRobloxSubscription = config.hasRobloxSubscription
+				}
+			end
+		else
+			LocalUserResult = SignalResult.identity.localUser(p1)
+		end
+		return if LocalUserResult == nil then nil else SignalResult.identity == nil and Signal5(p1).user or LocalUserResult
 	end)
 	local At = 0
 	local WallTimeMillis = 0
 	local List2 = {}
 	local Tbl1 = {}
+	t2.version = VersionModule
+	t2.calls = Calls
 	local List3 = {}
-	local config5 = {
-		version = VersionModule,
-		calls = Calls,
-		takeReportedErrors = function()
-			-- upvalues: List3 (copy)
-			local Copy = table.clone(List3)
-			table.clear(List3)
-			
-			return Copy
-		end
-	}
-	ReportedErrorsModule.register(config5.takeReportedErrors)
+	
+	function t2.takeReportedErrors()
+		-- upvalues: List3 (copy)
+		local Copy = table.clone(List3)
+		table.clear(List3)
+		
+		return Copy
+	end
+	
+	ReportedErrorsModule.register(t2.takeReportedErrors)
 	local Logs = {}
-	config5.recorded = {
+	t2.recorded = {
 		navigations = List1,
 		telemetry = Telemetry,
 		exposures = Exposures,
 		logs = Logs
 	}
 	
-	function config5.log(p1)
+	function t2.log(p1)
 		-- upvalues: Logs (copy)
 		table.insert(Logs, p1)
 	end
 	
-	config5.set = {
+	t2.set = {
 		route = function(p1)
-			-- upvalues: Tbl (copy), Signal2_3 (copy), Signal2_1 (copy)
+			-- upvalues: Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
 			table.clear(Tbl)
 			
 			if p1 ~= nil then
 				Tbl[1] = p1
 			end
-			Signal2_3(table.freeze(table.clone(Tbl)))
+			Signal2_5(table.freeze(table.clone(Tbl)))
 			Signal2_1(p1)
 		end,
-		userId = function(p1)
-			-- upvalues: setIdentity (copy), SignedIn (copy)
-			setIdentity(p1, if p1 == nil then if SignedIn(false) == "unknown" then "unknown" else "signedOut" else "signedIn")
+		userId = function(UserId)
+			-- upvalues: setIdentity (copy), Signal4 (copy)
+			local Unknown = nil
+			if UserId == nil then
+				local SignalResult = Signal4(false)
+				local State = if SignalResult.identity == nil then SignalResult.state else SignalResult.identity.signInState(false)
+				Unknown = if State == "unknown" then "unknown" else "signedOut"
+			else
+				Unknown = "signedIn"
+			end
+			setIdentity(UserId, Unknown)
 		end,
-		signInState = function(p1)
-			-- upvalues: setIdentity (copy), Signal5 (copy)
-			setIdentity(if p1 == "signedIn" then Signal5(false) or 1 else nil, p1)
+		signInState = function(State)
+			-- upvalues: setIdentity (copy), Signal4 (copy)
+			local UserId = nil
+			if State == "signedIn" then
+				local SignalResult = Signal4(false)
+				UserId = (if SignalResult.identity == nil then SignalResult.userId else SignalResult.identity.userId(false)) or 1
+			else
+				UserId = nil
+			end
+			setIdentity(UserId, State)
 		end,
-		identity = setIdentity,
+		identity = function(UserId, State)
+			-- upvalues: SignalsExperimentalModule (upval), setIdentity (copy), Signal5 (copy), Signal2_4 (copy)
+			SignalsExperimentalModule.batch(function()
+				-- upvalues: setIdentity (upval), UserId (copy), State (copy), Signal5 (upval), Signal2_4 (upval)
+				setIdentity(UserId, State)
+				
+				if Signal5(false).user ~= nil then
+					Signal2_4({ user = nil })
+				end
+			end)
+		end,
+		launchSwitch = function(p1)
+			-- upvalues: Flag (ref)
+			Flag = p1
+		end,
 		localUser = function(User)
-			-- upvalues: Signal2_7 (copy)
-			Signal2_7({ user = User })
+			-- upvalues: Signal2_4 (copy)
+			Signal2_4({ user = User })
 		end,
 		policies = function(p1)
-			-- upvalues: Signal2_5 (copy)
-			Signal2_5(p1)
+			-- upvalues: Signal2_6 (copy)
+			Signal2_6(p1)
 		end,
 		policyUserId = function(p1, p2)
-			-- upvalues: SignalsExperimentalModule (upval), Signal2_5 (copy), Signal2_6 (copy)
+			-- upvalues: SignalsExperimentalModule (upval), Signal2_6 (copy), Signal2_7 (copy)
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: p2 (copy), Signal2_5 (upval), Signal2_6 (upval), p1 (copy)
+				-- upvalues: p2 (copy), Signal2_6 (upval), Signal2_7 (upval), p1 (copy)
 				if p2 ~= nil then
-					Signal2_5(p2)
+					Signal2_6(p2)
 				end
-				Signal2_6(p1)
+				Signal2_7(p1)
 			end)
 		end,
 		session = function(Key, p1)
@@ -235,10 +430,10 @@ return function(LinkingAnswers)
 			Count = p2 or 0
 		end
 	}
-	config5.storageValues = StorageValues
-	config5.storageExpiries = StorageExpiries
-	config5.memoryValues = MemoryValues
-	config5.clock = {
+	t2.storageValues = StorageValues
+	t2.storageExpiries = StorageExpiries
+	t2.memoryValues = MemoryValues
+	t2.clock = {
 		now = function()
 			-- upvalues: At (ref)
 			return At
@@ -259,14 +454,14 @@ return function(LinkingAnswers)
 		end
 	}
 	
-	function config5.setWallTimeMillis(Value)
+	function t2.setWallTimeMillis(Value)
 		-- upvalues: WallTimeMillis (ref)
 		WallTimeMillis = Value
 	end
 	
-	config5.restarts = 0
+	t2.restarts = 0
 	
-	function config5.advance(p1)
+	function t2.advance(p1)
 		-- upvalues: At (ref), List2 (copy)
 		local NewAt = At + p1
 		while true do
@@ -284,10 +479,37 @@ return function(LinkingAnswers)
 		At = NewAt
 	end
 	
-	config5.identity = {
-		userId = Signal5,
-		signInState = SignedIn,
-		localUser = Computed
+	t2.identity = {
+		userId = userId,
+		signInState = signInState,
+		localUser = Computed,
+		completeSignIn = function(p2)
+			-- upvalues: withWriters (copy)
+			return withWriters(function(p3)
+				-- upvalues: p2 (copy)
+				return p3.completeSignIn(p2)
+			end)
+		end,
+		signOut = function()
+			-- upvalues: withWriters (copy)
+			withWriters(function(p2)
+				p2.signOut()
+				
+				return nil
+			end)
+		end,
+		reportSignedOut = function()
+			-- upvalues: withWriters (copy)
+			withWriters(function(p2)
+				p2.reportSignedOut()
+				
+				return nil
+			end)
+		end,
+		takeLaunchSwitch = function()
+			-- upvalues: config5 (copy)
+			return config5.takeSwitch()
+		end
 	}
 	
 	local _ = function(Method, Route, RouteParameters)
@@ -300,9 +522,10 @@ return function(LinkingAnswers)
 		})
 	end
 	
-	config5.navigation = {
+	local Count1 = 0
+	t2.navigation = {
 		navigate = function(Route, RouteParameters)
-			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_3 (copy), Signal2_1 (copy)
+			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
 			record("navigation", "navigate", Route, RouteParameters)
 			table.insert(List1, {
 				method = "navigate",
@@ -310,11 +533,26 @@ return function(LinkingAnswers)
 				routeParameters = RouteParameters
 			})
 			table.insert(Tbl, Route)
-			Signal2_3(table.freeze(table.clone(Tbl)))
+			Signal2_5(table.freeze(table.clone(Tbl)))
 			Signal2_1(Route)
 		end,
+		navigateRoute = function(p2, RouteParameters, p3)
+			-- upvalues: record (copy), List1 (copy), Count1 (ref), Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
+			local Route = p2.route
+			record("navigation", "navigate", Route, RouteParameters)
+			table.insert(List1, {
+				method = "navigate",
+				route = Route,
+				routeParameters = RouteParameters
+			})
+			Count1 += 1
+			p2.attach(p3)(`{p2.route}-{Count1}`)
+			table.insert(Tbl, p2.route)
+			Signal2_5(table.freeze(table.clone(Tbl)))
+			Signal2_1(p2.route)
+		end,
 		replace = function(Route, RouteParameters)
-			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_3 (copy), Signal2_1 (copy)
+			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
 			record("navigation", "replace", Route, RouteParameters)
 			table.insert(List1, {
 				method = "replace",
@@ -327,16 +565,16 @@ return function(LinkingAnswers)
 			else
 				table.insert(Tbl, Route)
 			end
-			Signal2_3(table.freeze(table.clone(Tbl)))
+			Signal2_5(table.freeze(table.clone(Tbl)))
 			Signal2_1(Route)
 		end,
 		goBack = function()
-			-- upvalues: record (copy), Tbl (copy), Signal2_3 (copy), Signal2_1 (copy)
+			-- upvalues: record (copy), Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
 			record("navigation", "goBack")
 			
 			if #Tbl > 1 then
 				table.remove(Tbl)
-				Signal2_3(table.freeze(table.clone(Tbl)))
+				Signal2_5(table.freeze(table.clone(Tbl)))
 				Signal2_1(Tbl[#Tbl])
 			end
 		end,
@@ -347,7 +585,7 @@ return function(LinkingAnswers)
 			return false
 		end,
 		resetTo = function(Route, RouteParameters)
-			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_3 (copy), Signal2_1 (copy)
+			-- upvalues: record (copy), List1 (copy), Tbl (copy), Signal2_5 (copy), Signal2_1 (copy)
 			record("navigation", "resetTo", Route, RouteParameters)
 			table.insert(List1, {
 				method = "resetTo",
@@ -356,11 +594,11 @@ return function(LinkingAnswers)
 			})
 			table.clear(Tbl)
 			table.insert(Tbl, Route)
-			Signal2_3(table.freeze(table.clone(Tbl)))
+			Signal2_5(table.freeze(table.clone(Tbl)))
 			Signal2_1(Route)
 		end,
 		currentRoute = Signal1,
-		analyticsRouteNames = Signal4,
+		analyticsRouteNames = Signal6,
 		isOnScreen = function(Key)
 			-- upvalues: t1 (copy), SignalsModule (upval), Signal1 (copy)
 			local Entry = t1[Key]
@@ -411,7 +649,7 @@ return function(LinkingAnswers)
 	end
 	
 	local v6 = "experienceLeave"
-	config5.lifecycle = {
+	t2.lifecycle = {
 		markReadyToRender = function()
 			-- upvalues: record (copy)
 			record("lifecycle", "markReadyToRender")
@@ -442,9 +680,9 @@ return function(LinkingAnswers)
 			end
 		end,
 		restartApp = function()
-			-- upvalues: record (copy), config5 (copy)
+			-- upvalues: record (copy), t2 (copy)
 			record("lifecycle", "restartApp")
-			config5.restarts += 1
+			t2.restarts += 1
 		end,
 		onScriptError = function(Key)
 			-- upvalues: Tbl1 (copy)
@@ -457,7 +695,7 @@ return function(LinkingAnswers)
 		end
 	}
 	local config6 = { level1 = {} }
-	config5.session = {
+	t2.session = {
 		setSession = function(p2, Key, p3)
 			-- upvalues: record (copy), config6 (copy)
 			record("session", "setSession", p2, Key, p3)
@@ -507,7 +745,7 @@ return function(LinkingAnswers)
 			return if Entry == nil then nil else Entry[p4]
 		end
 	}
-	config5.storage = {
+	t2.storage = {
 		get = function(Key)
 			-- upvalues: Callback (ref), v3 (ref), Count (ref), StorageExpiries (copy), WallTimeMillis (ref), StorageValues (copy)
 			if Callback ~= nil then
@@ -557,7 +795,7 @@ return function(LinkingAnswers)
 		end
 	}
 	local Copy = if LinkingAnswers and LinkingAnswers.prefetchSessionIds then table.clone(LinkingAnswers.prefetchSessionIds) else {}
-	config5.prefetch = {
+	t2.prefetch = {
 		popPendingSessionId = function(Key)
 			-- upvalues: record (copy), Copy (copy)
 			record("prefetch", "popPendingSessionId", Key)
@@ -572,7 +810,7 @@ return function(LinkingAnswers)
 	}
 	
 	local function recordTelemetry(Text: string, Config, Data, Value)
-		-- upvalues: record (copy), CreateResult (ref), TelemetrySinkCheckModule (upval), Parent (upval), List3 (copy), config5 (copy), Telemetry (copy)
+		-- upvalues: record (copy), CreateResult (ref), TelemetrySinkCheckModule (upval), Parent (upval), List3 (copy), t2 (copy), Telemetry (copy)
 		record("analytics", `log{string.sub(Text, 4)}`, Config, Data, Value)
 		
 		if CreateResult == nil then
@@ -580,8 +818,8 @@ return function(LinkingAnswers)
 				-- upvalues: List3 (upval)
 				table.insert(List3, p3)
 			end, true, function(p3)
-				-- upvalues: config5 (upval)
-				local Flag = config5.flags[p3]
+				-- upvalues: t2 (upval)
+				local Flag = t2.flags[p3]
 				
 				return if typeof(Flag) == "string" then Flag else nil
 			end)
@@ -595,7 +833,7 @@ return function(LinkingAnswers)
 		})
 	end
 	
-	config5.analytics = {
+	t2.analytics = {
 		logEvent = function(p3, p4)
 			-- upvalues: recordTelemetry (copy)
 			recordTelemetry("LogEvent", p3, p4, nil)
@@ -615,13 +853,13 @@ return function(LinkingAnswers)
 		end
 	}
 	local List4 = {}
-	local t2 = {}
-	config5.content = {
+	local t3 = {}
+	t2.content = {
 		watchAssetFetchFailure = function(Uri, Callback: (any) -> ())
-			-- upvalues: record (copy), t2 (copy), List4 (copy)
+			-- upvalues: record (copy), t3 (copy), List4 (copy)
 			record("content", "watchAssetFetchFailure", Uri)
 			local config = { uri = Uri, onFailure = Callback }
-			local Entry = t2[Uri]
+			local Entry = t3[Uri]
 			
 			if Entry == nil then
 				table.insert(List4, config)
@@ -642,9 +880,9 @@ return function(LinkingAnswers)
 		end
 	}
 	
-	function config5.failAssetFetch(Key, p3)
-		-- upvalues: t2 (copy), List4 (copy)
-		t2[Key] = p3
+	function t2.failAssetFetch(Key, p3)
+		-- upvalues: t3 (copy), List4 (copy)
+		t3[Key] = p3
 		
 		for _, value in table.clone(List4) do
 			local FoundIndex: number? = table.find(List4, value)
@@ -656,12 +894,12 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.assetWatchCount(): number
+	function t2.assetWatchCount(): number
 		-- upvalues: List4 (copy)
 		return #List4
 	end
 	
-	config5.device = {
+	t2.device = {
 		systemInfo = if LinkingAnswers and LinkingAnswers.systemInfo then LinkingAnswers.systemInfo else function()
 			return {
 				platform = "test",
@@ -677,8 +915,8 @@ return function(LinkingAnswers)
 			return LinkingAnswers ~= nil and LinkingAnswers.defaultsToGridPageLayout == true
 		end
 	}
-	config5.flags = table.freeze(table.clone(if LinkingAnswers and LinkingAnswers.flags then LinkingAnswers.flags else ApplyAllOnModule(DefaultFlagsModule.defaultFlags())))
-	config5.experiments = {
+	t2.flags = table.freeze(table.clone(if LinkingAnswers and LinkingAnswers.flags then LinkingAnswers.flags else ApplyAllOnModule(DefaultFlagsModule.defaultFlags())))
+	t2.experiments = {
 		variant = function(p4, p5)
 			-- upvalues: record (copy), LinkingAnswers (copy)
 			record("experiments", "variant", p4, p5)
@@ -692,19 +930,19 @@ return function(LinkingAnswers)
 			table.insert(Exposures, { layer = Layer, kind = Kind })
 		end,
 		policy = function(p4, p5)
-			-- upvalues: record (copy), Signal6 (copy)
+			-- upvalues: record (copy), Signal7 (copy)
 			record("experiments", "policy", p4)
 			
-			return Signal6(p5)[p4]
+			return Signal7(p5)[p4]
 		end,
 		policyUserId = function(p4)
-			-- upvalues: Signal7 (copy)
-			return Signal7(p4)
+			-- upvalues: Signal8 (copy)
+			return Signal8(p4)
 		end
 	}
 	local v7 = nil
 	
-	function config5.showSnackbar(p4)
+	function t2.showSnackbar(p4)
 		-- upvalues: record (copy), v7 (ref)
 		record("transients", "showSnackbar", p4)
 		
@@ -713,7 +951,7 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.showDialog(p4)
+	function t2.showDialog(p4)
 		-- upvalues: record (copy), v7 (ref)
 		record("transients", "showDialog", p4)
 		local ShowDialogResult = if v7 then v7.showDialog(p4) else function() end
@@ -725,7 +963,7 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.showSheet(p4, p5, p6)
+	function t2.showSheet(p4, p5, p6)
 		-- upvalues: record (copy), v7 (ref)
 		record("transients", "showSheet", p4, p5, p6)
 		local ShowSheetResult = if v7 then v7.showSheet(p4, p5, p6) else function() end
@@ -737,7 +975,7 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.showDialogRoute(p4, p5, p6, p7)
+	function t2.showDialogRoute(p4, p5, p6, p7)
 		-- upvalues: record (copy), v7 (ref)
 		record("transients", "showDialog", p4, p5, p6, p7)
 		local ShowDialogRouteResult = if v7 then v7.showDialogRoute(p4, p5, p6, p7) else function() end
@@ -749,7 +987,7 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.showSheetRoute(p4, p5, p6, p7)
+	function t2.showSheetRoute(p4, p5, p6, p7)
 		-- upvalues: record (copy), v7 (ref)
 		record("transients", "showSheet", p4, p5, p6, p7)
 		local ShowSheetRouteResult = if v7 then v7.showSheetRoute(p4, p5, p6, p7) else function() end
@@ -773,8 +1011,8 @@ return function(LinkingAnswers)
 			LinkingAnswers1.registeredUrls[registeredUrl] = true
 		end
 	end
-	config5.linkingAnswers = LinkingAnswers1
-	config5.linking = {
+	t2.linkingAnswers = LinkingAnswers1
+	t2.linking = {
 		isRegistered = function(p4)
 			-- upvalues: record (copy), LinkingAnswers1 (copy)
 			record("linking", "isRegistered", p4)
@@ -798,19 +1036,137 @@ return function(LinkingAnswers)
 			return LinkingAnswers1.browserOpenResult
 		end
 	}
+	local List5 = {}
+	local t4 = {}
+	local Count2 = 0
+	local config7 = { isOpen = false }
+	local Callback1 = nil
 	
-	function config5.launchExperience(p4, p5)
-		-- upvalues: record (copy)
-		record("launch", "launchExperience", p4, p5)
+	local function finishWebView(Value, p4)
+		-- upvalues: config7 (ref), t2 (copy), List5 (copy), CallGuardedModule (upval), Callback1 (ref)
+		if Value.state == "closed" then return end
+		if Value.state == "open" and p4 then
+			config7 = {
+				isOpen = false,
+				url = config7.url,
+				openedAt = config7.openedAt,
+				closedAt = if config7.isOpen or config7.closedAt == nil then t2.clock.now() else config7.closedAt
+			}
+		end
+		Value.state = "closed"
+		table.remove(List5, table.find(List5, Value))
+		
+		if p4 and Value.request.onClosed then
+			CallGuardedModule(t2.analytics.reportError, "FakeHost.webView", Value.request.onClosed)
+		end
+		Callback1()
 	end
 	
-	config5.transport = {
-		request = function(p4, Callback: (any) -> ())
-			-- upvalues: record (copy), v30 (ref), v31 (ref), List (ref)
-			record("transport", "request", p4)
-			local v8 = v30(p4)
-			local v9 = v31(p4)
-			local OnMessageFunction: (any) -> () = p4.onMessage
+	Callback1 = function()
+		-- upvalues: List5 (copy), config7 (ref), t2 (copy)
+		local Entry = List5[1]
+		
+		if Entry ~= nil and Entry.state == "waiting" then
+			Entry.state = "open"
+			config7 = {
+				isOpen = true,
+				url = Entry.request.url,
+				openedAt = if config7.isOpen and config7.openedAt ~= nil then config7.openedAt else t2.clock.now(),
+				closedAt = config7.closedAt
+			}
+		end
+	end
+	
+	t2.webView = {
+		open = function(Request)
+			-- upvalues: record (copy), List5 (copy), Callback1 (ref), finishWebView (copy)
+			record("webView", "open", Request.url)
+			local config = {
+				state = "waiting",
+				request = Request,
+				isVisible = Request.isVisible ~= false
+			}
+			table.insert(List5, config)
+			Callback1()
+			
+			return {
+				setVisible = function(IsVisible)
+					-- upvalues: record (upval), Request (copy), config (copy)
+					record("webView", "setVisible", Request.url, IsVisible)
+					config.isVisible = IsVisible
+				end,
+				close = function()
+					-- upvalues: record (upval), Request (copy), finishWebView (upval), config (copy)
+					record("webView", "close", Request.url)
+					finishWebView(config, false)
+				end,
+				state = function()
+					-- upvalues: config (copy)
+					return config.state
+				end
+			}
+		end,
+		onAnyMessage = function(p4)
+			-- upvalues: Count2 (ref), t4 (copy)
+			Count2 += 1
+			local Count: number = Count2
+			t4[Count] = p4
+			
+			return function()
+				-- upvalues: t4 (upval), Count (copy)
+				t4[Count] = nil
+			end
+		end,
+		status = function()
+			-- upvalues: config7 (ref)
+			return config7
+		end
+	}
+	
+	function t2.openWebViewUrls()
+		-- upvalues: List5 (copy)
+		local List = {}
+		
+		for _, value in List5 do
+			table.insert(List, value.request.url)
+		end
+		return List
+	end
+	
+	function t2.simulateWindowClosed()
+		-- upvalues: List5 (copy), record (copy), finishWebView (copy)
+		local Entry = List5[1]
+		
+		if Entry ~= nil and Entry.state == "open" then
+			record("webView", "closeWindow", Entry.request.url)
+			finishWebView(Entry, true)
+		end
+	end
+	
+	function t2.simulateMessage(p4)
+		-- upvalues: List5 (copy), CallGuardedModule (upval), t2 (copy), t4 (copy)
+		local Entry = List5[1]
+		
+		if Entry ~= nil and Entry.state == "open" and Entry.request.onMessage then
+			CallGuardedModule(t2.analytics.reportError, "FakeHost.webView", Entry.request.onMessage, p4)
+		end
+		for _, value in t4 do
+			CallGuardedModule(t2.analytics.reportError, "FakeHost.webView", value, p4)
+		end
+	end
+	
+	function t2.launchExperience(p5, p6)
+		-- upvalues: record (copy)
+		record("launch", "launchExperience", p5, p6)
+	end
+	
+	t2.transport = {
+		request = function(p5, Callback: (any) -> ())
+			-- upvalues: record (copy), v31 (ref), v32 (ref), List (ref)
+			record("transport", "request", p5)
+			local v8 = v31(p5)
+			local v9 = v32(p5)
+			local OnMessageFunction: (any) -> () = p5.onMessage
 			
 			if v9 and OnMessageFunction then
 				for _, value in v9 do
@@ -828,10 +1184,10 @@ return function(LinkingAnswers)
 			return function() end
 		end
 	}
-	config5.getTheme = if LinkingAnswers and LinkingAnswers.getTheme then LinkingAnswers.getTheme else SignalsModule.createSignal(config2)
+	t2.getTheme = if LinkingAnswers and LinkingAnswers.getTheme then LinkingAnswers.getTheme else SignalsModule.createSignal(config2)
 	local v10 = nil
 	
-	function config5.getDisplayStore()
+	function t2.getDisplayStore()
 		-- upvalues: v10 (ref), CreateDisplayStore (copy)
 		if v10 == nil then
 			if CreateDisplayStore == nil then
@@ -842,15 +1198,15 @@ return function(LinkingAnswers)
 		return v10
 	end
 	
-	function config5.loadTable(p5)
+	function t2.loadTable(p6)
 		-- upvalues: LocaleTables (copy)
-		return LocaleTables[p5]
+		return LocaleTables[p6]
 	end
 	
 	if CreateTransientRequests then
-		v7 = CreateTransientRequests(config5)
+		v7 = CreateTransientRequests(t2)
 	end
-	function config5.hold()
+	function t2.hold()
 		-- upvalues: List (ref)
 		local t = {}
 		List = t
@@ -866,59 +1222,59 @@ return function(LinkingAnswers)
 		end
 	end
 	
-	function config5.respond(p5)
-		-- upvalues: v30 (ref)
-		v30 = p5
-	end
-	
-	function config5.respondChunks(p5)
+	function t2.respond(p6)
 		-- upvalues: v31 (ref)
-		v31 = p5
+		v31 = p6
 	end
 	
-	function config5.emit(p5, p6)
-		-- upvalues: config3 (copy), CallGuardedModule (upval), config5 (copy), config4 (copy), Signal2 (copy)
+	function t2.respondChunks(p6)
+		-- upvalues: v32 (ref)
+		v32 = p6
+	end
+	
+	function t2.emit(p6, p7)
+		-- upvalues: config3 (copy), CallGuardedModule (upval), t2 (copy), config4 (copy), Signal2 (copy)
 		local CloneFunction = table.clone
-		local Entry = config3[p5] or {}
+		local Entry = config3[p6] or {}
 		for _, value in CloneFunction(Entry) do
-			CallGuardedModule(config5.analytics.reportError, "FakeHost.emit", value)
+			CallGuardedModule(t2.analytics.reportError, "FakeHost.emit", value)
 		end
 		local CloneFunction1 = table.clone
-		local Entry1 = config4[p5] or {}
+		local Entry1 = config4[p6] or {}
 		for _, value1 in CloneFunction1(Entry1) do
-			CallGuardedModule(config5.analytics.reportError, "FakeHost.emit", value1, p6 or 1818)
+			CallGuardedModule(t2.analytics.reportError, "FakeHost.emit", value1, p7 or 1818)
 		end
-		if p5 == "experienceJoin" then
+		if p6 == "experienceJoin" then
 			Signal2(true)
 			
 			return
 		end
-		if p5 == "experienceLeave" then
+		if p6 == "experienceLeave" then
 			Signal2(false)
 		end
 	end
 	
-	function config5.hide()
-		-- upvalues: Signal3 (copy), config5 (copy), Signal2_2 (copy)
+	function t2.hide()
+		-- upvalues: Signal3 (copy), t2 (copy), Signal2_2 (copy)
 		if Signal3(false) then
-			config5.emit("hide")
+			t2.emit("hide")
 			Signal2_2(false)
 			
 			return
 		end
 	end
 	
-	function config5.show()
+	function t2.show()
 		-- upvalues: Signal2_2 (copy)
 		Signal2_2(true)
 	end
 	
-	function config5.fire(p7, p8)
+	function t2.fire(p8, p9)
 		-- upvalues: Tbl1 (copy)
 		for i in table.clone(Tbl1) do
-			i(p7, p8)
+			i(p8, p9)
 		end
 	end
 	
-	return config5
+	return t2
 end

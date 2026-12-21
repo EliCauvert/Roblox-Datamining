@@ -6,7 +6,8 @@ local config = {
 		method = "POST",
 		name = "AcceptFriendRequestFromUserId",
 		path = "/v1/users/{targetUserId}/accept-friend-request",
-		shouldSendAnalytics = false
+		shouldSendAnalytics = false,
+		retry = { maxRetryCount = 3 }
 	},
 	ClearNewFriendRequests = {
 		analyticsKey = "friends.clear-new-friend-requests",
@@ -14,7 +15,8 @@ local config = {
 		from = "modules/app-common/data-hydration/src/FriendsRequests/Requests/ClearNewFriendRequests.lua:13-23",
 		method = "DELETE",
 		name = "ClearNewFriendRequests",
-		path = "/v1/my/new-friend-requests"
+		path = "/v1/my/new-friend-requests",
+		retry = { maxRetryCount = 4 }
 	},
 	DeclineFriendRequestFromUserId = {
 		base = "friends",
@@ -22,7 +24,8 @@ local config = {
 		method = "POST",
 		name = "DeclineFriendRequestFromUserId",
 		path = "/v1/users/{targetUserId}/decline-friend-request",
-		shouldSendAnalytics = false
+		shouldSendAnalytics = false,
+		retry = { maxRetryCount = 3 }
 	},
 	GetFindFriendsPage = {
 		base = "friends",
@@ -125,7 +128,8 @@ local config = {
 		method = "POST",
 		name = "RequestFriendshipFromContactId",
 		path = "/v1/contacts/{contactId}/request-friendship",
-		shouldSendAnalytics = false
+		shouldSendAnalytics = false,
+		retry = { maxRetryCount = 3 }
 	},
 	RequestFriendshipFromUserId = {
 		base = "friends",
@@ -136,7 +140,8 @@ local config = {
 		shouldSendAnalytics = false,
 		body = {
 			friendshipOriginSourceType = { field = "source", kind = "field" }
-		}
+		},
+		retry = { maxRetryCount = 3 }
 	}
 }
 

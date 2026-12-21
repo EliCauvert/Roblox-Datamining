@@ -532,3 +532,30 @@ ItFunction("SHOULD end a transport failure with no kind at once", function()
 	StartSduiLaunchPrewarmModuleResult()
 	ExpectFunction(Count).toBe(1)
 end)
+ItFunction("SHOULD report FailedToDecodeResponse when the Template API answers a 2xx JSON body", function()
+	-- upvalues: SduiLoggerModule (copy), v2 (ref), SignalsModule (copy), StartSduiLaunchPrewarmModule (copy), config (copy), ExpectFunction (copy)
+	SduiLoggerModule.reportError.mockClear()
+	v2.respond(function(_)
+		return {
+			ok = true,
+			status = 200,
+			body = "{}",
+			headers = { ["Content-Type"] = "application/json" }
+		}
+	end)
+	local StartSduiLaunchPrewarmModuleResult: () -> () = StartSduiLaunchPrewarmModule(SignalsModule.createSignal(true), config)
+	local List = {}
+	
+	for _, call in SduiLoggerModule.reportError.mock.calls do
+		table.insert(List, call[1])
+	end
+	local Count = 0
+	
+	for _, value in List do
+		if value == "FailedToDecodeResponse" then
+			Count += 1
+		end
+	end
+	ExpectFunction(Count).toBe(1)
+	StartSduiLaunchPrewarmModuleResult()
+end)

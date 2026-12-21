@@ -33,9 +33,9 @@ local function tablesReachableFrom(Key, p1): number
 end
 
 DescribeFunction("buildFeedItems cost per config", function()
-	-- upvalues: ItFunction (copy), BuildFeedItemsModule (copy), tablesReachableFrom (copy), ExpectFunction (copy), TypedReactModule (copy), RenderFeedRowsModule (copy)
+	-- upvalues: ItFunction (copy), BuildFeedItemsModule (copy), tablesReachableFrom (copy), ExpectFunction (copy), RenderFeedRowsModule (copy)
 	ItFunction("SHOULD build no more tables and elements per config than lua-apps does", function()
-		-- upvalues: BuildFeedItemsModule (upval), tablesReachableFrom (upval), ExpectFunction (upval), TypedReactModule (upval), RenderFeedRowsModule (upval)
+		-- upvalues: BuildFeedItemsModule (upval), tablesReachableFrom (upval), ExpectFunction (upval), RenderFeedRowsModule (upval)
 		local v1 = (function(p2)
 			-- upvalues: BuildFeedItemsModule (upval)
 			local Configs = {}
@@ -73,29 +73,30 @@ DescribeFunction("buildFeedItems cost per config", function()
 		end
 		ExpectFunction(Total).toBeGreaterThan(0)
 		ExpectFunction(Total / #v1).toBeLessThanOrEqual(4)
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
-		
-		function TypedReactModule.createElement(...)
-			-- upvalues: Count (ref), CreateElementFunction (copy)
-			Count += 1
-			
-			return CreateElementFunction(...)
-		end
-		
 		local List = {}
 		
 		for i = 1, #v1 do
-			table.insert(List, { key = `row{i}`, layoutOrder = i * 2 })
+			table.insert(List, { spacingAfter = 8, key = `row{i}`, layoutOrder = i * 2 })
 		end
-		local Success, Result = pcall(RenderFeedRowsModule, List)
-		TypedReactModule.createElement = CreateElementFunction
+		local function elementsIn(Children): number
+			-- upvalues: elementsIn (copy)
+			if typeof(Children) ~= "table" then
+				return 0
+			end
+			if Children["$$typeof"] ~= nil then
+				return elementsIn(if Children.props == nil then nil else Children.props.children) + 1
+			end
+			local Total = 0
+			
+			for _, child in Children do
+				Total += elementsIn(child)
+			end
+			return Total
+		end
 		
-		if not Success then
-			error(Result, 0)
-		end
-		ExpectFunction(Count).toBeGreaterThan(0)
-		ExpectFunction(Count / #List).toBeLessThanOrEqual(2)
+		local ElementsInResult: number = elementsIn(RenderFeedRowsModule(List))
+		ExpectFunction(ElementsInResult).toBeGreaterThan(0)
+		ExpectFunction(ElementsInResult / #List).toBeLessThanOrEqual(2)
 	end)
 end)
 DescribeFunction("SduiEntryFrame cost", function()

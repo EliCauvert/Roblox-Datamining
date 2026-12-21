@@ -67,10 +67,14 @@ local _ = function(p2)
 	-- upvalues: CodecsModule (copy), asBuffer (copy)
 	return function(p3)
 		-- upvalues: CodecsModule (upval), p2 (copy), asBuffer (upval)
-		if CodecsModule.isSuccess(p3.statusCode) then
-			return p2(asBuffer(p3.responseBody)), nil, nil
+		if not CodecsModule.isSuccess(p3.statusCode) then
+			local JsonEnvelopeFailureResult, JsonEnvelopeFailureResult2 = CodecsModule.jsonEnvelopeFailure(p3)
+			
+			return nil, JsonEnvelopeFailureResult or `http {p3.statusCode}`, JsonEnvelopeFailureResult2 or p3.statusCode
+		elseif CodecsModule.isJsonResponse(p3) then
+			return nil, `http {p3.statusCode}: response is JSON, not Protobuf`, p3.statusCode
 		else
-			return nil, `http {p3.statusCode}`, p3.statusCode
+			return p2(asBuffer(p3.responseBody)), nil, nil
 		end
 	end
 end
@@ -158,10 +162,14 @@ return function(p2)
 				
 				local function DecodeJsonResult(p5)
 					-- upvalues: CodecsModule (upval), DecodeFunction (copy), asBuffer (upval)
-					if CodecsModule.isSuccess(p5.statusCode) then
-						return DecodeFunction(asBuffer(p5.responseBody)), nil, nil
+					if not CodecsModule.isSuccess(p5.statusCode) then
+						local JsonEnvelopeFailureResult, JsonEnvelopeFailureResult2 = CodecsModule.jsonEnvelopeFailure(p5)
+						
+						return nil, JsonEnvelopeFailureResult or `http {p5.statusCode}`, JsonEnvelopeFailureResult2 or p5.statusCode
+					elseif CodecsModule.isJsonResponse(p5) then
+						return nil, `http {p5.statusCode}: response is JSON, not Protobuf`, p5.statusCode
 					else
-						return nil, `http {p5.statusCode}`, p5.statusCode
+						return DecodeFunction(asBuffer(p5.responseBody)), nil, nil
 					end
 				end
 			else

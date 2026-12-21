@@ -163,7 +163,9 @@ DescribeFunction("createSduiAdapter", function()
 		})
 		table.freeze(Copy)
 		ExpectFunction(Copy.query).toBeNil()
-		local FetchOptions = require(Parent.HttpClient.buildRequest).buildFetchOptions(Copy, CreateSduiAdapterModule(Protobuf, {
+		local Copy1 = table.clone(Protobuf)
+		Copy1.data = table.freeze({ request = Copy })
+		local FetchOptions = require(Parent.HttpClient.buildRequest).buildFetchOptions(Copy, CreateSduiAdapterModule(table.freeze(Copy1), {
 			requestFields = function()
 				return { session_id = "session-1" }
 			end

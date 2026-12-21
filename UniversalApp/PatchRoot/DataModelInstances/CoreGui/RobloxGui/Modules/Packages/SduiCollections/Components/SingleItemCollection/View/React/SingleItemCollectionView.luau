@@ -12,38 +12,15 @@ local config = {
 }
 local _UDim2 = UDim2.new(1, 0, 0, 0)
 
-local function noInstanceReport(_) end
-
 local function _(AutomaticSize)
-	-- upvalues: noInstanceReport (copy)
-	return {
-		index = 1,
-		automaticSize = AutomaticSize,
-		ref = noInstanceReport
-	}
+	return { index = 1, automaticSize = AutomaticSize }
 end
 
 local Frozen = table.freeze({
-	[Enum.AutomaticSize.None] = {
-		index = 1,
-		automaticSize = Enum.AutomaticSize.None,
-		ref = noInstanceReport
-	},
-	[Enum.AutomaticSize.X] = {
-		index = 1,
-		automaticSize = Enum.AutomaticSize.X,
-		ref = noInstanceReport
-	},
-	[Enum.AutomaticSize.Y] = {
-		index = 1,
-		automaticSize = Enum.AutomaticSize.Y,
-		ref = noInstanceReport
-	},
-	[Enum.AutomaticSize.XY] = {
-		index = 1,
-		automaticSize = Enum.AutomaticSize.XY,
-		ref = noInstanceReport
-	}
+	[Enum.AutomaticSize.None] = { index = 1, automaticSize = Enum.AutomaticSize.None },
+	[Enum.AutomaticSize.X] = { index = 1, automaticSize = Enum.AutomaticSize.X },
+	[Enum.AutomaticSize.Y] = { index = 1, automaticSize = Enum.AutomaticSize.Y },
+	[Enum.AutomaticSize.XY] = { index = 1, automaticSize = Enum.AutomaticSize.XY }
 })
 
 return function(p1)

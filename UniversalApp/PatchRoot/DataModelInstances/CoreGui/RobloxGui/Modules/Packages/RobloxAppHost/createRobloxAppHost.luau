@@ -6,6 +6,8 @@ local HoldThemeForFontsModule = require(Parent.LayoutCore.holdThemeForFonts)
 local VersionModule = require(Parent.Host.Version)
 local CallGuardedModule = require(Parent.Host.callGuarded)
 local CreateEngineLinkingModule = require(Parent.Host.createEngineLinking)
+local CreateEngineWebViewModule = require(Parent.Host.createEngineWebView)
+local CreateHostIdentityModule = require(Parent.Host.createHostIdentity)
 local CreateReportErrorModule = require(Parent.Host.createReportError)
 local SignalsModule = require(Parent.Signals)
 local MessageBusModule = require(Parent.MessageBus.messageBus)
@@ -19,12 +21,24 @@ local FormatReportedErrorModule = require(script.Parent.formatReportedError)
 local LogAllowlistedResponseModule = require(script.Parent.logAllowlistedResponse)
 local CaptureModule = require(script.Parent.Flags.Capture)
 local CreateSduiCaptureModule = require(script.Parent.createSduiCapture)
+local CreateExternalIdentityWritersModule = require(script.Parent.createExternalIdentityWriters)
+local CreateStubIdentityEngineModule = require(script.Parent.createStubIdentityEngine)
 local MountCapturePanelModule = require(script.Parent.mountCapturePanel)
 local Frozen = table.freeze({
 	displayName = "Roblox",
 	username = "Roblox",
 	isVerified = true,
 	hasRobloxSubscription = false
+})
+local Frozen1 = table.freeze({
+	userId = 1,
+	membershipType = 0,
+	isUnder13 = false,
+	countryCode = "US",
+	username = Frozen.username,
+	displayName = Frozen.displayName,
+	isVerified = Frozen.isVerified,
+	hasRobloxSubscription = Frozen.hasRobloxSubscription
 })
 
 local function log(_, ...) end
@@ -43,7 +57,7 @@ local function _(p1, p2)
 			local v2 = nil
 			
 			if TelemetrySinkCheck ~= nil then
-				v1, v31 = pcall(require, TelemetrySinkCheck)
+				v1, v36 = pcall(require, TelemetrySinkCheck)
 			end
 			if not v1 then
 				CreateResult = false
@@ -58,7 +72,7 @@ local function _(p1, p2)
 				local v4 = nil
 				
 				if ReportedErrors ~= nil then
-					v3, v35 = pcall(require, ReportedErrors)
+					v3, v40 = pcall(require, ReportedErrors)
 				end
 				if v3 then
 					v4.register(function()
@@ -90,7 +104,7 @@ local _ = function(Text: string): string
 end
 
 return function(p1)
-	-- upvalues: CaptureModule (copy), CreateSduiCaptureModule (copy), MountCapturePanelModule (copy), SignalsModule (copy), log (copy), CreateDisplayStoreModule (copy), FlagsModule (copy), Parent (copy), Frozen (copy), BindAppPolicyModule (copy), VersionModule (copy), CreateEngineLinkingModule (copy), ConnectScriptErrorsModule (copy), CreateReportErrorModule (copy), FormatReportedErrorModule (copy), MessageBusModule (copy), list (copy), IsSubjectToDesktopPoliciesModule (copy), FormatLogEntryModule (copy), LogAllowlistedResponseModule (copy), HoldThemeForFontsModule (copy), ThemeSourceModule (copy), CreateTransientRequestsModule (copy), CallGuardedModule (copy)
+	-- upvalues: CaptureModule (copy), CreateSduiCaptureModule (copy), MountCapturePanelModule (copy), SignalsModule (copy), log (copy), CreateDisplayStoreModule (copy), FlagsModule (copy), Parent (copy), CreateHostIdentityModule (copy), CreateStubIdentityEngineModule (copy), Frozen1 (copy), Frozen (copy), CreateExternalIdentityWritersModule (copy), BindAppPolicyModule (copy), VersionModule (copy), CreateEngineLinkingModule (copy), CreateEngineWebViewModule (copy), ConnectScriptErrorsModule (copy), CreateReportErrorModule (copy), FormatReportedErrorModule (copy), MessageBusModule (copy), list (copy), IsSubjectToDesktopPoliciesModule (copy), FormatLogEntryModule (copy), LogAllowlistedResponseModule (copy), HoldThemeForFontsModule (copy), ThemeSourceModule (copy), CreateTransientRequestsModule (copy), CallGuardedModule (copy)
 	local Fixtures = if p1 and p1.fixtures then p1.fixtures else {}
 	local FixtureChunks = if p1 and p1.fixtureChunks then p1.fixtureChunks else {}
 	local Transport = if p1 then p1.transport else nil
@@ -131,27 +145,12 @@ return function(p1)
 		Signal2_1(true)
 	end)
 	local v1 = nil
-	
-	local function getOrCreateDisplayStore()
-		-- upvalues: v1 (ref), p1 (copy), CreateDisplayStoreModule (upval)
-		local v2 = v1
-		
-		if v2 == nil then
-			local DisplayStore = if p1 and p1.createDisplayStore then p1.createDisplayStore() else CreateDisplayStoreModule()
-			v1 = DisplayStore
-			
-			return DisplayStore
-		else
-			return v2
-		end
-	end
-	
 	local v2 = nil
 	local v3 = nil
 	local Copy = if p1 and p1.flags then table.clone(p1.flags) else FlagsModule
-	local IsInTest: boolean = p1 ~= nil and p1.inTest == true
+	local v4: boolean = p1 ~= nil and p1.inTest == true
 	
-	local function v63(p2)
+	local function v67(p2)
 		-- upvalues: Copy (copy)
 		local Entry = Copy[p2]
 		
@@ -160,35 +159,35 @@ return function(p1)
 	
 	local Enabled = nil
 	
-	local function v64(p2, p3, p4)
-		-- upvalues: Enabled (ref), Parent (upval), IsInTest (copy), v63 (copy)
+	local function v68(p2, p3, p4)
+		-- upvalues: Enabled (ref), Parent (upval), v4 (copy), v67 (copy)
 		if Enabled == nil then
 			local Dev = Parent:FindFirstChild("Dev")
 			local HostDev = if Dev == nil then nil else Dev:FindFirstChild("HostDev")
 			local TelemetrySinkCheck = if HostDev == nil then nil else HostDev:FindFirstChild("telemetrySinkCheck")
-			local v4 = false
-			local v5 = nil
+			local v5 = false
+			local v6 = nil
 			
 			if TelemetrySinkCheck ~= nil then
-				v4, v31 = pcall(require, TelemetrySinkCheck)
+				v5, v36 = pcall(require, TelemetrySinkCheck)
 			end
-			if not v4 then
+			if not v5 then
 				Enabled = false
 				
 				return
 			end
 			local Tbl = {}
 			
-			if IsInTest then
+			if v4 then
 				local ReportedErrors = HostDev:FindFirstChild("reportedErrors")
-				local v6 = false
-				local v7 = nil
+				local v7 = false
+				local v8 = nil
 				
 				if ReportedErrors ~= nil then
-					v6, v35 = pcall(require, ReportedErrors)
+					v7, v40 = pcall(require, ReportedErrors)
 				end
-				if v6 then
-					v7.register(function()
+				if v7 then
+					v8.register(function()
 						-- upvalues: Tbl (copy)
 						local Copy = table.clone(Tbl)
 						table.clear(Tbl)
@@ -197,61 +196,37 @@ return function(p1)
 					end)
 				end
 			end
-			Enabled = v5.create(v5.declarations(Parent), function(p5)
-				-- upvalues: IsInTest (upval), Tbl (copy)
+			Enabled = v6.create(v6.declarations(Parent), function(p5)
+				-- upvalues: v4 (upval), Tbl (copy)
 				warn(`[RobloxAppHost] analytics parity: {p5}`)
 				
-				if IsInTest then
+				if v4 then
 					table.insert(Tbl, `analytics parity: {p5}`)
 				end
-			end, IsInTest, v63)
+			end, v4, v67)
 		end
 		if Enabled ~= false then
 			Enabled.sent(p2, p3, p4)
 		end
 	end
 	
-	local LocalUserId = if p1 then p1.localUserId else nil
+	v4 = nil
 	
-	local _ = function()
-		-- upvalues: LocalUserId (copy)
-		if LocalUserId == nil then
-			return 1
-		else
-			local LocalUserIdResult: number = LocalUserId()
+	local function logIdentity(Message)
+		-- upvalues: v4 (ref), log (upval)
+		if v4 == nil then
+			log(Message)
 			
-			return if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
+			return
+		else
+			v4.log({
+				level = "Warning",
+				tag = "RobloxAppHost",
+				message = Message
+			})
 		end
 	end
-	local SignInStateFunction = nil
 	
-	if p1 and p1.signInState then
-		SignInStateFunction = p1.signInState
-	else
-		local CreateSignalFunction = SignalsModule.createSignal
-		local v4 = nil
-		
-		if LocalUserId == nil then
-			v4 = 1
-		else
-			local LocalUserIdResult: number = LocalUserId()
-			v4 = if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
-		end
-		SignInStateFunction = CreateSignalFunction(if v4 == nil then "signedOut" else "signedIn")
-	end
-	local Computed = SignalsModule.createComputed(function(p2)
-		-- upvalues: SignInStateFunction (copy), LocalUserId (copy)
-		if SignInStateFunction(p2) ~= "signedIn" then
-			return nil
-		elseif LocalUserId == nil then
-			return 1
-		else
-			local LocalUserIdResult: number = LocalUserId()
-			
-			return if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
-		end
-	end)
-	local LocalUser = if p1 then p1.localUser else nil
 	local Flag1 = false
 	local Flag2 = false
 	local config1 = {
@@ -336,23 +311,22 @@ return function(p1)
 	
 	local _ = function()
 		-- upvalues: v5 (ref), BindAppPolicyModule (upval), config1 (copy)
-		local V72 = v5 or BindAppPolicyModule(config1, warn)
-		v5 = V72
+		local V74 = v5 or BindAppPolicyModule(config1, warn)
+		v5 = V74
 		
-		return V72
+		return V74
 	end
 	
-	local v6 = nil
-	local v7 = "experienceJoin"
+	local v6 = "experienceJoin"
 	
 	local function OnExperienceJoin(_)
-		-- upvalues: log (upval), v7 (copy)
-		log(`listen {v7}`)
+		-- upvalues: log (upval), v6 (copy)
+		log(`listen {v6}`)
 		
 		return function() end
 	end
 	
-	local v8 = "experienceLeave"
+	local v7 = "experienceLeave"
 	local config2 = {
 		version = VersionModule,
 		clock = {
@@ -376,22 +350,92 @@ return function(p1)
 				end
 			end
 		},
-		identity = {
-			userId = Computed,
-			signInState = SignInStateFunction,
-			localUser = SignalsModule.createComputed(function(p2)
+		identity = (function()
+			-- upvalues: p1 (copy), CreateHostIdentityModule (upval), CreateStubIdentityEngineModule (upval), logIdentity (copy), Frozen1 (upval), SignalsModule (upval), Frozen (upval), CreateExternalIdentityWritersModule (upval)
+			if p1 == nil or p1.signInState == nil and p1.localUserId == nil and p1.localUser == nil then
+				return CreateHostIdentityModule(CreateStubIdentityEngineModule(logIdentity), { state = "signedIn", cachedUser = Frozen1 })
+			end
+			local LocalUserId = if p1 then p1.localUserId else nil
+			
+			local function _()
+				-- upvalues: LocalUserId (copy)
+				if LocalUserId == nil then
+					return 1
+				else
+					local LocalUserIdResult: number = LocalUserId()
+					
+					return if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
+				end
+			end
+			local SignInStateFunction = nil
+			
+			if p1 and p1.signInState then
+				SignInStateFunction = p1.signInState
+			else
+				local CreateSignalFunction = SignalsModule.createSignal
+				local v8 = nil
+				
+				if LocalUserId == nil then
+					v8 = 1
+				else
+					local LocalUserIdResult: number = LocalUserId()
+					v8 = if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
+				end
+				SignInStateFunction = CreateSignalFunction(if v8 == nil then "signedOut" else "signedIn")
+			end
+			local Computed = SignalsModule.createComputed(function(p2)
+				-- upvalues: SignInStateFunction (copy), LocalUserId (copy)
+				if SignInStateFunction(p2) ~= "signedIn" then
+					return nil
+				elseif LocalUserId == nil then
+					return 1
+				else
+					local LocalUserIdResult: number = LocalUserId()
+					
+					return if LocalUserIdResult == nil or LocalUserIdResult <= 0 then nil else LocalUserIdResult
+				end
+			end)
+			local LocalUser = if p1 then p1.localUser else nil
+			local Computed1 = SignalsModule.createComputed(function(p2)
 				-- upvalues: Computed (copy), LocalUserId (copy), Frozen (upval), LocalUser (copy)
 				return if Computed(p2) == nil then nil elseif LocalUserId == nil then Frozen elseif LocalUser then LocalUser() else nil
 			end)
-		},
+			local ExternalIdentityWritersModule = CreateExternalIdentityWritersModule(logIdentity)
+			
+			return {
+				userId = Computed,
+				signInState = SignInStateFunction,
+				localUser = Computed1,
+				completeSignIn = ExternalIdentityWritersModule.completeSignIn,
+				signOut = ExternalIdentityWritersModule.signOut,
+				reportSignedOut = ExternalIdentityWritersModule.reportSignedOut,
+				takeLaunchSwitch = ExternalIdentityWritersModule.takeLaunchSwitch
+			}
+		end)(),
 		linking = CreateEngineLinkingModule(function(Name)
 			return game:GetEngineFeature(Name)
+		end),
+		webView = CreateEngineWebViewModule(function(Name)
+			return game:GetEngineFeature(Name)
+		end, function()
+			-- upvalues: v4 (ref)
+			return if v4 == nil then os.clock() else v4.clock.now()
+		end, function(p2, p3)
+			-- upvalues: v4 (ref)
+			if v4 ~= nil then
+				v4.analytics.reportError(p2, p3)
+			end
 		end),
 		navigation = {
 			navigate = function(p2, p3)
 				-- upvalues: log (upval), Signal2 (copy)
 				log(`navigate {p2}`, p3)
 				Signal2(p2)
+			end,
+			navigateRoute = function(p2, p3)
+				-- upvalues: log (upval), Signal2 (copy)
+				log(`navigateRoute {p2.route}`, p3)
+				Signal2(p2.route)
 			end,
 			replace = function(p2, p3)
 				-- upvalues: log (upval), Signal2 (copy)
@@ -468,8 +512,8 @@ return function(p1)
 			isInExperience = Signal3,
 			onExperienceJoin = OnExperienceJoin,
 			onExperienceLeave = function(_)
-				-- upvalues: log (upval), v8 (copy)
-				log(`listen {v8}`)
+				-- upvalues: log (upval), v7 (copy)
+				log(`listen {v7}`)
 				
 				return function() end
 			end,
@@ -571,19 +615,19 @@ return function(p1)
 		},
 		analytics = {
 			logEvent = function(p3, p4)
-				-- upvalues: log (upval), v64 (copy)
+				-- upvalues: log (upval), v68 (copy)
 				log(`telemetry LogEvent {p3.eventName}`, p4)
-				v64("LogEvent", p3, p4)
+				v68("LogEvent", p3, p4)
 			end,
 			logCounter = function(p3, Data, Value)
-				-- upvalues: log (upval), v64 (copy)
+				-- upvalues: log (upval), v68 (copy)
 				log(`telemetry LogCounter {p3.eventName}`, { data = Data, value = Value })
-				v64("LogCounter", p3, Data)
+				v68("LogCounter", p3, Data)
 			end,
 			logStat = function(p3, Data, Value)
-				-- upvalues: log (upval), v64 (copy)
+				-- upvalues: log (upval), v68 (copy)
 				log(`telemetry LogStat {p3.eventName}`, { data = Data, value = Value })
-				v64("LogStat", p3, Data)
+				v68("LogStat", p3, Data)
 			end,
 			reportError = CreateReportErrorModule({
 				report = function(p3, p4)
@@ -602,7 +646,7 @@ return function(p1)
 		},
 		content = {
 			watchAssetFetchFailure = function(Text: string, Callback)
-				-- upvalues: v6 (ref)
+				-- upvalues: v4 (ref)
 				local ContentProvider = game:GetService("ContentProvider")
 				local Flag = false
 				local Connection = nil
@@ -653,8 +697,8 @@ return function(p1)
 						Connection:Disconnect()
 						Connection = nil
 					end
-					if v6 ~= nil then
-						v6.analytics.reportError(Result, {
+					if v4 ~= nil then
+						v4.analytics.reportError(Result, {
 							source = "RobloxAppHost.watchAssetFetchFailure",
 							uri = string.match(Text, "^[^?&]*")
 						})
@@ -694,10 +738,10 @@ return function(p1)
 				if p1 and p1.policies then
 					return p1.policies[p3]
 				else
-					local V72 = v5 or BindAppPolicyModule(config1, warn)
-					v5 = V72
+					local V74 = v5 or BindAppPolicyModule(config1, warn)
+					v5 = V74
 					
-					return V72.policy(p3, p4)
+					return V74.policy(p3, p4)
 				end
 			end,
 			policyUserId = function(p3)
@@ -705,10 +749,10 @@ return function(p1)
 				if p1 and p1.policies then
 					return nil
 				else
-					local V72 = v5 or BindAppPolicyModule(config1, warn)
-					v5 = V72
+					local V74 = v5 or BindAppPolicyModule(config1, warn)
+					v5 = V74
 					
-					return V72.policyUserId(p3)
+					return V74.policyUserId(p3)
 				end
 			end
 		},
@@ -781,13 +825,13 @@ return function(p1)
 			request = function(p3, Callback3: (any) -> ())
 				-- upvalues: Transport (copy), SduiCaptureModule (copy), log (upval), LogAllowlistedResponseModule (upval), Fixtures (copy), FixtureChunks (copy)
 				if Transport then
-					local v9 = p3
+					local v8 = p3
 					local OnMessage = nil
 					
 					if SduiCaptureModule then
-						v9, OnMessage = SduiCaptureModule.prepare(p3)
+						v8, OnMessage = SduiCaptureModule.prepare(p3)
 					end
-					return Transport.request(v9, function(p4)
+					return Transport.request(v8, function(p4)
 						-- upvalues: log (upval), p3 (copy), LogAllowlistedResponseModule (upval), SduiCaptureModule (upval), OnMessage (ref), Callback3 (copy)
 						log(`request {p3.method} {p3.url}: {p4.status}`)
 						LogAllowlistedResponseModule.log(string.gsub(string.gsub(p3.url, "^%a+://[^/]*", ""), "%?.*$", ""), p4.body)
@@ -830,27 +874,39 @@ return function(p1)
 				end
 			end
 		},
-		getDisplayStore = getOrCreateDisplayStore,
+		getDisplayStore = function()
+			-- upvalues: v1 (ref), p1 (copy), CreateDisplayStoreModule (upval)
+			local v9 = v1
+			
+			if v9 == nil then
+				local DisplayStore = if p1 and p1.createDisplayStore then p1.createDisplayStore() else CreateDisplayStoreModule()
+				v1 = DisplayStore
+				
+				return DisplayStore
+			else
+				return v9
+			end
+		end,
 		getTheme = function(p4)
 			-- upvalues: v2 (ref), HoldThemeForFontsModule (upval), ThemeSourceModule (upval), v1 (ref), p1 (copy), CreateDisplayStoreModule (upval)
-			local v10 = v2
+			local v9 = v2
 			
-			if v10 == nil then
+			if v9 == nil then
 				local GetTheme = ThemeSourceModule.getTheme
-				local v11 = v1
-				local v12 = nil
+				local v10 = v1
+				local v11 = nil
 				
-				if v11 == nil then
+				if v10 == nil then
 					local DisplayStore = if p1 and p1.createDisplayStore then p1.createDisplayStore() else CreateDisplayStoreModule()
 					v1 = DisplayStore
-					v12 = DisplayStore
+					v11 = DisplayStore
 				else
-					v12 = v11
+					v11 = v10
 				end
-				v10 = HoldThemeForFontsModule(GetTheme, v12)
-				v2 = v10
+				v9 = HoldThemeForFontsModule(GetTheme, v11)
+				v2 = v9
 			end
-			return v10.getTheme(p4)
+			return v9.getTheme(p4)
 		end,
 		loadTable = function(ChildName)
 			local RobloxGui = game:GetService("CoreGui"):FindFirstChild("RobloxGui")
@@ -862,7 +918,7 @@ return function(p1)
 			return if ChildName1 == nil or not ChildName1:IsA("ModuleScript") then nil else require(ChildName1)
 		end
 	}
-	v6 = config2
+	v4 = config2
 	
 	if not table.isfrozen(config2.flags) then
 		table.freeze(config2.flags)

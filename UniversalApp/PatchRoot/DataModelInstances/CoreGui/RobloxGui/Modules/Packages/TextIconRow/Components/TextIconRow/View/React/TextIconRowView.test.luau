@@ -7,6 +7,7 @@ local FoundationImagesModule = require(Parent.FoundationImages)
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local TextIconRowViewModule = require(Components.TextIconRow.View.React.TextIconRowView)
 local UnsnappedIconsModule = require(Components.TextIconRow.View.React.UnsnappedIcons)
 local AfterEachFunction = JestGlobalsModule.afterEach
@@ -69,7 +70,7 @@ local _ = function(p1, IconWidth)
 end
 
 DescribeFunction("TextIconRowView", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), ItFunction (copy), Uiblox (copy), FoundationImagesModule (copy), render (copy), recordIcon (copy), ExpectFunction (copy), BuilderIconsModule (copy), DescribeFunction (copy), UseTokensResult (ref), UnsnappedIconsModule (copy), TypedReactModule (copy), FoundationModule (copy), TextIconRowViewModule (copy)
+	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), ItFunction (copy), Uiblox (copy), FoundationImagesModule (copy), render (copy), recordIcon (copy), ExpectFunction (copy), BuilderIconsModule (copy), DescribeFunction (copy), UseTokensResult (ref), UnsnappedIconsModule (copy), TypedReactModule (copy), FoundationModule (copy), TextIconRowViewModule (copy), MeasureMountModule (copy)
 	AfterEachFunction(function()
 		-- upvalues: ReactTestingLibraryModule (upval)
 		ReactTestingLibraryModule.cleanup()
@@ -151,23 +152,8 @@ DescribeFunction("TextIconRowView", function()
 		ExpectFunction(RowIconByTestId1.TextColor3).toBe(Color3.new(0, 1, 0))
 		ExpectFunction(RowIconByTestId1.TextTransparency).toBe(0.5)
 	end)
-	ItFunction("SHOULD render the row and its icon once per parent render and build one style table per render", function()
-		-- upvalues: TypedReactModule (upval), FoundationModule (upval), TextIconRowViewModule (upval), recordIcon (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval)
-		local config = { rows = 0, icons = 0 }
-		local t = {}
-		local CreateElementFunction = TypedReactModule.createElement
-		
-		function TypedReactModule.createElement(FoundationProvider, p1, ...)
-			-- upvalues: TypedReactModule (upval), config (copy), FoundationModule (upval), t (copy), CreateElementFunction (copy)
-			if FoundationProvider == "TextLabel" and p1[TypedReactModule.Tag] == "data-testid=row-text" then
-				config.rows += 1
-			elseif FoundationProvider == FoundationModule.Icon then
-				config.icons += 1
-				t[p1.style] = true
-			end
-			return CreateElementFunction(FoundationProvider, p1, ...)
-		end
-		
+	ItFunction("SHOULD render the row and its icon once per parent render", function()
+		-- upvalues: TypedReactModule (upval), FoundationModule (upval), TextIconRowViewModule (upval), recordIcon (upval), MeasureMountModule (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval)
 		local function mount()
 			-- upvalues: TypedReactModule (upval), FoundationModule (upval), TextIconRowViewModule (upval), recordIcon (upval)
 			return TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, TypedReactModule.createElement(TextIconRowViewModule, {
@@ -184,25 +170,16 @@ DescribeFunction("TextIconRowView", function()
 			}))
 		end
 		
-		local Success, Result = pcall(function()
+		local MeasureMountModuleResult = MeasureMountModule(function()
 			-- upvalues: ReactTestingLibraryModule (upval), mount (copy)
 			local RenderResult = ReactTestingLibraryModule.render(mount())
 			RenderResult.rerender(mount())
 			RenderResult.rerender(mount())
-		end)
-		TypedReactModule.createElement = CreateElementFunction
-		
-		if not Success then
-			error(Result)
-		end
-		local Count = 0
-		
-		for _ in t do
-			Count += 1
-		end
-		ExpectFunction(config.rows).toBe(3)
-		ExpectFunction(config.icons).toBe(3)
-		ExpectFunction(Count).toBe(3)
+		end, { LegacyIcon = "LegacyIcon" })
+		MeasureMountModuleResult.stop()
+		ExpectFunction(MeasureMountModuleResult.renders.TextIconRowView).toBe(3)
+		ExpectFunction(MeasureMountModuleResult.renders.LegacyIcon).toBe(3)
+		ExpectFunction(MeasureMountModuleResult.styleTables.LegacyIcon).toBe(3)
 	end)
 	ItFunction("SHOULD keep drawing a real image with the plain ImageLabel", function()
 		-- upvalues: render (upval), ExpectFunction (upval)

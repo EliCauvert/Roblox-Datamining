@@ -14,6 +14,7 @@ BeforeEachFunction(function()
 	-- upvalues: Callback (copy), AllOnHostFlagsModule (copy), DefaultHostFlagsModule (copy)
 	Callback({ flags = AllOnHostFlagsModule(DefaultHostFlagsModule()) })
 end)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local FindLayoutShiftModule = require(Parent.Dev.LayoutCoreDev.findLayoutShift)
 local FoundationModule = require(Parent.Foundation)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
@@ -30,8 +31,13 @@ local function render(Element)
 	return ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, {}, { Subject = Element }))
 end
 
+local List = {}
 AfterEachFunction(function()
-	-- upvalues: ReactTestingLibraryModule (copy)
+	-- upvalues: List (copy), ReactTestingLibraryModule (copy)
+	for _, value in List do
+		value.stop()
+	end
+	table.clear(List)
 	ReactTestingLibraryModule.cleanup()
 end)
 DescribeFunction("SduiCard", function()
@@ -156,82 +162,57 @@ DescribeFunction("generated SduiText and SduiIcon", function()
 	end)
 end)
 DescribeFunction("generated SduiImage and SduiText cost", function()
-	-- upvalues: TypedReactModule (copy), FoundationModule (copy), ReactTestingLibraryModule (copy), ItFunction (copy), Parent (copy), ExpectFunction (copy), SduiTextModule (copy)
-	local function rendersOnChange(SduiImageModule, Image, p1, p2, p3): number
-		-- upvalues: TypedReactModule (upval), FoundationModule (upval), ReactTestingLibraryModule (upval)
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
-		
-		function TypedReactModule.createElement(p4, ...)
-			-- upvalues: Image (copy), Count (ref), CreateElementFunction (copy)
-			if p4 == Image then
-				Count += 1
-			end
-			return CreateElementFunction(p4, ...)
+	-- upvalues: TypedReactModule (copy), FoundationModule (copy), MeasureMountModule (copy), ReactTestingLibraryModule (copy), List (copy), ItFunction (copy), Parent (copy), ExpectFunction (copy), SduiTextModule (copy)
+	local function rendersOnChange(SduiImageModule, p1, p2, p3, p4)
+		-- upvalues: TypedReactModule (upval), FoundationModule (upval), MeasureMountModule (upval), ReactTestingLibraryModule (upval), List (upval)
+		local function subject(p5)
+			-- upvalues: TypedReactModule (upval), FoundationModule (upval), SduiImageModule (copy), p2 (copy)
+			return TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
+				Subject = TypedReactModule.createElement(SduiImageModule, { [p2] = p5, testId = "subject" })
+			})
 		end
 		
-		local Success, Result = pcall(function()
-			-- upvalues: TypedReactModule (upval), FoundationModule (upval), SduiImageModule (copy), p1 (copy), ReactTestingLibraryModule (upval), p2 (copy), Count (ref), p3 (copy)
-			local function subject(p4)
-				-- upvalues: TypedReactModule (upval), FoundationModule (upval), SduiImageModule (upval), p1 (upval)
-				return TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
-					Subject = TypedReactModule.createElement(SduiImageModule, { [p1] = p4, testId = "subject" })
-				})
-			end
-			
-			local RenderResult = ReactTestingLibraryModule.render(subject(p2))
-			Count = 0
-			RenderResult.rerender(subject(p3))
-		end)
-		TypedReactModule.createElement = CreateElementFunction
+		local RenderResult = nil
+		local MeasureMountModuleResult = MeasureMountModule(function()
+			-- upvalues: RenderResult (ref), ReactTestingLibraryModule (upval), subject (copy), p3 (copy)
+			RenderResult = ReactTestingLibraryModule.render(subject(p3))
+		end, { [p1] = p1 })
+		table.insert(List, MeasureMountModuleResult)
+		local Render = MeasureMountModuleResult.renders[p1] or 0
+		RenderResult.rerender(subject(p4))
+		MeasureMountModuleResult.stop()
 		
-		if not Success then
-			error(Result, 0)
-		end
-		return Count
+		return (MeasureMountModuleResult.renders[p1] or 0) - Render
 	end
 	
 	ItFunction("SHOULD render the Image once for a new image, as lua-apps' SduiImage does", function()
-		-- upvalues: Parent (upval), rendersOnChange (copy), FoundationModule (upval), ExpectFunction (upval)
-		local Image = rendersOnChange(require(Parent.SduiFoundation.Generated.View.React.Components.SduiImage), FoundationModule.Image, "image", "rbxassetid://1", "rbxassetid://2")
-		ExpectFunction(Image).toBeGreaterThan(0)
-		ExpectFunction(Image).toBeLessThanOrEqual(1)
+		-- upvalues: Parent (upval), rendersOnChange (copy), ExpectFunction (upval)
+		local SduiImage = rendersOnChange(require(Parent.SduiFoundation.Generated.View.React.Components.SduiImage), "SduiImage", "image", "rbxassetid://1", "rbxassetid://2")
+		ExpectFunction(SduiImage).toBeGreaterThan(0)
+		ExpectFunction(SduiImage).toBeLessThanOrEqual(1)
 	end)
 	ItFunction("SHOULD render the Text once for a new text, no more than lua-apps' wrapper-driven 1", function()
-		-- upvalues: rendersOnChange (copy), SduiTextModule (upval), FoundationModule (upval), ExpectFunction (upval)
-		local Text = rendersOnChange(SduiTextModule, FoundationModule.Text, "text", "one", "two")
-		ExpectFunction(Text).toBeGreaterThan(0)
-		ExpectFunction(Text).toBeLessThanOrEqual(1)
+		-- upvalues: rendersOnChange (copy), SduiTextModule (upval), ExpectFunction (upval)
+		local SduiText = rendersOnChange(SduiTextModule, "SduiText", "text", "one", "two")
+		ExpectFunction(SduiText).toBeGreaterThan(0)
+		ExpectFunction(SduiText).toBeLessThanOrEqual(1)
 	end)
 end)
 DescribeFunction("generated SduiButton cost", function()
-	-- upvalues: ItFunction (copy), Parent (copy), TypedReactModule (copy), FoundationModule (copy), render (copy), ExpectFunction (copy)
+	-- upvalues: ItFunction (copy), Parent (copy), MeasureMountModule (copy), render (copy), TypedReactModule (copy), FoundationModule (copy), List (copy), ExpectFunction (copy)
 	ItFunction("SHOULD render no more at mount than lua-apps' SduiButton (1)", function()
-		-- upvalues: Parent (upval), TypedReactModule (upval), FoundationModule (upval), render (upval), ExpectFunction (upval)
+		-- upvalues: Parent (upval), MeasureMountModule (upval), render (upval), TypedReactModule (upval), FoundationModule (upval), List (upval), ExpectFunction (upval)
 		local SduiButtonModule = require(Parent.SduiFoundation.Generated.View.React.Components.SduiButton)
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
-		
-		function TypedReactModule.createElement(SduiCardModule, ...)
-			-- upvalues: FoundationModule (upval), Count (ref), CreateElementFunction (copy)
-			if SduiCardModule == FoundationModule.Button then
-				Count += 1
-			end
-			return CreateElementFunction(SduiCardModule, ...)
-		end
-		
-		local Success, Result = pcall(function()
+		local MeasureMountModuleResult = MeasureMountModule(function()
 			-- upvalues: render (upval), TypedReactModule (upval), FoundationModule (upval), SduiButtonModule (copy)
 			render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
 				Button = TypedReactModule.createElement(SduiButtonModule, { text = "Go", testId = "button" })
 			}))
-		end)
-		TypedReactModule.createElement = CreateElementFunction
-		
-		if not Success then
-			error(Result, 0)
-		end
-		ExpectFunction(Count).toBeGreaterThan(0)
-		ExpectFunction(Count).toBeLessThanOrEqual(1)
+		end, { SduiButton = "SduiButton" })
+		table.insert(List, MeasureMountModuleResult)
+		MeasureMountModuleResult.stop()
+		local SduiButton = MeasureMountModuleResult.renders.SduiButton or 0
+		ExpectFunction(SduiButton).toBeGreaterThan(0)
+		ExpectFunction(SduiButton).toBeLessThanOrEqual(1)
 	end)
 end)

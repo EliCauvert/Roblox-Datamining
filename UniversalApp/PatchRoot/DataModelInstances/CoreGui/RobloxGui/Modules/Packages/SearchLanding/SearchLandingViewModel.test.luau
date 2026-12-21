@@ -293,26 +293,47 @@ DescribeFunction("Search landing autocomplete switch", function()
 		MountViewModelResult.dispose()
 		MountViewModelResult1.dispose()
 	end)
-	ItFunction("SHOULD close the layer and open the results placeholder with the query when a suggestion is confirmed", function()
+	ItFunction("SHOULD close the layer and submit the search with the query when a search is confirmed", function()
 		-- upvalues: Callback (upval), mountViewModel (upval), LatestSearchConfirmHostModule (upval), ExpectFunction (upval)
 		local CallbackResult = Callback()
 		local MountViewModelResult = mountViewModel()
 		local AttachResult: () -> () = MountViewModelResult.attach()
-		LatestSearchConfirmHostModule()("roblox", "Games", "ro", 2)
+		LatestSearchConfirmHostModule()("roblox", "Games", "", 0)
 		local List = {}
 		
 		for _, call in CallbackResult.calls do
 			table.insert(List, call.method)
 		end
-		ExpectFunction(List).toEqual({ "goBack", "showDialog" })
-		ExpectFunction(CallbackResult.calls[2].arguments[1]).toEqual({
-			route = "PortPlaceholder",
-			routeParameters = {
-				surface = "SearchResults",
-				searchQuery = "roblox",
-				searchType = "Games"
-			}
-		})
+		ExpectFunction(List[1]).toBe("goBack")
+		ExpectFunction(List[#List]).toBe("navigate")
+		local Call = CallbackResult.calls[#CallbackResult.calls]
+		ExpectFunction(Call.arguments[1]).toBe("SearchResultsContainer")
+		ExpectFunction(Call.arguments[2].searchKeyword).toBe("roblox")
+		ExpectFunction(Call.arguments[2].searchType).toBe("Games")
+		AttachResult()
+		MountViewModelResult.dispose()
+	end)
+	ItFunction("SHOULD submit with the layer's search type when the confirm names none (the field's Enter)", function()
+		-- upvalues: Callback (upval), mountViewModel (upval), LatestSearchConfirmHostModule (upval), ExpectFunction (upval)
+		local CallbackResult = Callback()
+		local MountViewModelResult = mountViewModel()
+		local AttachResult: () -> () = MountViewModelResult.attach()
+		LatestSearchConfirmHostModule()("roblox", "", "", 0)
+		local Call = CallbackResult.calls[#CallbackResult.calls]
+		ExpectFunction(Call.arguments[1]).toBe("SearchResultsContainer")
+		ExpectFunction(Call.arguments[2].searchType).toBe("Games")
+		AttachResult()
+		MountViewModelResult.dispose()
+	end)
+	ItFunction("SHOULD submit a suggestion with the layer's search type when the action names another", function()
+		-- upvalues: Callback (upval), mountViewModel (upval), LatestSearchConfirmHostModule (upval), ExpectFunction (upval)
+		local CallbackResult = Callback()
+		local MountViewModelResult = mountViewModel()
+		local AttachResult: () -> () = MountViewModelResult.attach()
+		LatestSearchConfirmHostModule()("roblox", "Players", "ro", 2)
+		local Call = CallbackResult.calls[#CallbackResult.calls]
+		ExpectFunction(Call.arguments[1]).toBe("SearchResultsContainer")
+		ExpectFunction(Call.arguments[2].searchType).toBe("Games")
 		AttachResult()
 		MountViewModelResult.dispose()
 	end)

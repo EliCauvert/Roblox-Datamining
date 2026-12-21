@@ -1,12 +1,10 @@
 ﻿local Parent = script.Parent.Parent.Parent.Parent.Parent.Parent
-local FoundationModule = require(Parent.Foundation)
+local SearchIconButtonModule = require(Parent.SearchIconButton.Components.SearchIconButton)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 
 return function(p1)
-	-- upvalues: TypedReactModule (copy), FoundationModule (copy)
-	return TypedReactModule.createElement(FoundationModule.IconButton, {
-		isCircular = true,
-		icon = FoundationModule.Enums.IconName.MagnifyingGlass,
+	-- upvalues: TypedReactModule (copy), SearchIconButtonModule (copy)
+	return TypedReactModule.createElement(SearchIconButtonModule.react(), {
 		onActivated = p1.onActivated,
 		testId = p1.testId or "--topbar-button-search"
 	})

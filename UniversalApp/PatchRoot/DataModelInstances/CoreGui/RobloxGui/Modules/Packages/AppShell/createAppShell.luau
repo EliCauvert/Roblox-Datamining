@@ -924,9 +924,9 @@ return function(p1)
 	end
 	
 	local Commands = {
-		navigate = function(p9, p10)
+		navigate = function(p9, p10, p11)
 			-- upvalues: NavigationStateModule2 (copy)
-			return NavigationStateModule2.navigate(p9, p10, "navigate")
+			return NavigationStateModule2.navigate(p9, p10, "navigate", p11)
 		end,
 		replace = function(p9, p10)
 			-- upvalues: NavigationStateModule2 (copy)
@@ -1259,6 +1259,10 @@ return function(p1)
 			navigate = function(p12, p13)
 				-- upvalues: Commands (copy)
 				Commands.navigate(p12, p13)
+			end,
+			navigateRoute = function(p12, p13, p14)
+				-- upvalues: Commands (copy)
+				Commands.navigate(p12.route, p13, p12.attach(p14))
 			end,
 			replace = function(p12, p13)
 				-- upvalues: Commands (copy)

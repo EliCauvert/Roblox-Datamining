@@ -6,7 +6,7 @@ local FakeRuntimeHostsModule = require(Parent.Dev.HostDev.fakeRuntimeHosts)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
 local SearchAutocompleteSuggestionViewModule = require(SearchAutocomplete.Components.SearchAutocompleteSuggestion.View.React.SearchAutocompleteSuggestionView)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
-local CountNodesModule = require(Parent.Dev.PageRuntimeDev.countNodes)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local ParityCostsModule = require(Parent.Dev.PageRuntimeDev.Generated.ParityCosts)
 local AssertWithinCostModule = require(Parent.Dev.PageRuntimeDev.assertWithinCost)
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
@@ -20,43 +20,36 @@ AfterEachFunction(function()
 end)
 
 local function mountRows(p1)
-	-- upvalues: Callback (copy), TypedReactModule (copy), SearchAutocompleteSuggestionViewModule (copy), CountNodesModule (copy), ReactTestingLibraryModule (copy), FoundationModule (copy)
+	-- upvalues: Callback (copy), MeasureMountModule (copy), TypedReactModule (copy), SearchAutocompleteSuggestionViewModule (copy), ReactTestingLibraryModule (copy), FoundationModule (copy)
 	Callback({ localeTables = { ["en-us"] = {} } })
-	local CreateElementFunction = TypedReactModule.createElement
-	local Count = 0
-	
-	function TypedReactModule.createElement(...)
-		-- upvalues: Count (ref), CreateElementFunction (copy)
-		Count += 1
+	local MeasureMountModuleResult = MeasureMountModule(function()
+		-- upvalues: p1 (copy), TypedReactModule (upval), SearchAutocompleteSuggestionViewModule (upval), ReactTestingLibraryModule (upval), FoundationModule (upval)
+		local Elements = {}
 		
-		return CreateElementFunction(...)
-	end
-	
-	local Elements = {}
-	
-	for i = 1, p1 do
-		Elements["Row" .. i] = TypedReactModule.createElement(SearchAutocompleteSuggestionViewModule, { isRich = false, title = "obby " .. i, layoutOrder = i })
-	end
-	TypedReactModule.createElement = CreateElementFunction
-	
-	return Count, (CountNodesModule(function()
-		-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), Elements (copy)
+		for i = 1, p1 do
+			Elements["Row" .. i] = TypedReactModule.createElement(SearchAutocompleteSuggestionViewModule, { isRich = false, title = "obby " .. i, layoutOrder = i })
+		end
 		ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
 			Rows = TypedReactModule.createElement("Frame", { Size = UDim2.fromOffset(500, 500) }, Elements)
 		}))
-	end))
+	end)
+	MeasureMountModuleResult.stop()
+	
+	return MeasureMountModuleResult.renders.SearchAutocompleteSuggestionView or 0, MeasureMountModuleResult.nodes
 end
 
 DescribeFunction("SearchAutocompleteSuggestion cost", function()
 	-- upvalues: ItFunction (copy), mountRows (copy), ExpectFunction (copy), AssertWithinCostModule (copy), ParityCostsModule (copy)
-	ItFunction("SHOULD make no reactive nodes per row and the same createElement count for every added row", function()
+	ItFunction("SHOULD make no reactive nodes per row and draw the row once for every added row", function()
 		-- upvalues: mountRows (upval), ExpectFunction (upval), AssertWithinCostModule (upval), ParityCostsModule (upval)
 		local MountRowsResult, MountRowsResult2 = mountRows(1)
 		local MountRowsResult1, MountRowsResult2_1 = mountRows(3)
 		local MountRowsResult3, MountRowsResult2_2 = mountRows(6)
 		ExpectFunction(MountRowsResult2_1).toEqual(MountRowsResult2)
 		ExpectFunction(MountRowsResult2_2).toEqual(MountRowsResult2)
-		ExpectFunction((MountRowsResult1 - MountRowsResult) / 2).toBe((MountRowsResult3 - MountRowsResult1) / 3)
+		ExpectFunction(MountRowsResult).toBe(1)
+		ExpectFunction(MountRowsResult1).toBe(3)
+		ExpectFunction(MountRowsResult3).toBe(6)
 		AssertWithinCostModule(ParityCostsModule["search-autocomplete:modules/discovery/server-driven-ui/src/Content/SduiSearchAutocompleteSuggestion.lua"].mount, {
 			signals = (MountRowsResult2_1.signals - MountRowsResult2.signals) / 2,
 			effects = (MountRowsResult2_1.effects - MountRowsResult2.effects) / 2

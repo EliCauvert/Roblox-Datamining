@@ -12,7 +12,7 @@
 	Label.TextColor3 = Color3.new(1, 1, 1)
 	Label.TextSize = 11
 	Label.TextXAlignment = Enum.TextXAlignment.Left
-	Label.Text = "preview\n883a5c5451a\n12-20 19:40 UTC"
+	Label.Text = "lua-apps-next\n60662da3382\n12-21 11:34 PST"
 	Label.Parent = PreviewBuildStamp
 	PreviewBuildStamp.Parent = game:GetService("CoreGui")
 	task.delay(10, function()

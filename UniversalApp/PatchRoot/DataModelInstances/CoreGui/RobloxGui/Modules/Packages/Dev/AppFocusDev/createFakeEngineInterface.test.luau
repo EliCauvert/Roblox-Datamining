@@ -215,7 +215,7 @@ local function row(Enabled)
 end
 
 DescribeFunction("createFakeEngineInterface: a directional press", function()
-	-- upvalues: ItFunction (copy), CreateFakeEngineInterfaceModule (copy), List (copy), row (copy), ExpectFunction (copy)
+	-- upvalues: ItFunction (copy), CreateFakeEngineInterfaceModule (copy), List (copy), row (copy), ExpectFunction (copy), buttons (copy)
 	ItFunction("ranks a button over an adjacent Selectable Frame, then the nearest", function()
 		-- upvalues: CreateFakeEngineInterfaceModule (upval), List (upval), row (upval), ExpectFunction (upval)
 		local FakeEngineInterfaceModule = CreateFakeEngineInterfaceModule()
@@ -310,6 +310,23 @@ DescribeFunction("createFakeEngineInterface: a directional press", function()
 		FakeEngineInterfaceModule.navigate(Enum.KeyCode.Right)
 		ExpectFunction(FakeEngineInterfaceModule.getSelection()).toBe(RowResult3)
 		ExpectFunction(table.find(FakeEngineInterfaceModule.navigable(RowResult), RowResult4)).toBeNil()
+	end)
+	ItFunction("navigable skips an object under an ancestor that is not Interactable", function()
+		-- upvalues: buttons (upval), CreateFakeEngineInterfaceModule (upval), List (upval), ExpectFunction (upval)
+		local Parent = buttons().Parent
+		local FakeEngineInterfaceModule = CreateFakeEngineInterfaceModule()
+		table.insert(List, FakeEngineInterfaceModule.destroy)
+		local Frame = Instance.new("Frame")
+		Frame.Parent = Parent
+		local CanvasGroup = Instance.new("CanvasGroup")
+		CanvasGroup.Parent = Frame
+		local Button = Instance.new("TextButton")
+		Button.Parent = CanvasGroup
+		ExpectFunction(table.find(FakeEngineInterfaceModule.navigable(Frame), Button)).never.toBeNil()
+		CanvasGroup.Interactable = false
+		ExpectFunction(table.find(FakeEngineInterfaceModule.navigable(Frame), Button)).toBeNil()
+		Button.Interactable = true
+		ExpectFunction(table.find(FakeEngineInterfaceModule.navigable(Frame), Button)).toBeNil()
 	end)
 end)
 DescribeFunction("createFakeEngineInterface: keyboard Return", function()

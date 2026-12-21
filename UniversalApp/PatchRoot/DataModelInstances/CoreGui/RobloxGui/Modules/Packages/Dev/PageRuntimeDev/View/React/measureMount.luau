@@ -14,83 +14,81 @@ local function labelOf(Key)
 	end
 end
 
-return function(p1)
-	-- upvalues: TypedReactModule (copy), CountHookSlotsModule (copy), labelOf (copy), CountNodesModule (copy)
+local self = setmetatable({}, { __mode = "k" })
+
+return function(p1, p2)
+	-- upvalues: TypedReactModule (copy), CountHookSlotsModule (copy), labelOf (copy), self (copy), CountNodesModule (copy)
 	local CreateElementFunction = TypedReactModule.createElement
 	local Renders = {}
 	local HookSlots = {}
+	local Providers = {}
+	local Listeners = {}
+	local SizeSubscriptions = {}
+	local StyleTables = {}
+	local self1 = setmetatable({}, { __mode = "k" })
+	local ElementProps = {}
+	local self2 = setmetatable({}, { __mode = "k" })
+	local v1 = nil
 	local CountHookSlotsModuleResult = CountHookSlotsModule()
-	local self = setmetatable({}, { __mode = "k" })
+	local self3 = setmetatable({}, { __mode = "k" })
 	local Typeof = TypedReactModule.memo(function()
 		return nil
 	end)["$$typeof"]
+	local P2 = p2 or {}
 	
-	local function _(Key)
-		-- upvalues: self (copy), labelOf (upval), Renders (copy), CountHookSlotsModuleResult (copy), HookSlots (copy)
-		local SelfEntry = self[Key]
+	local function wrapFunction(Key, p3)
+		-- upvalues: self3 (copy), P2 (copy), labelOf (upval), Renders (copy), CountHookSlotsModuleResult (copy), v1 (ref), HookSlots (copy), self2 (copy)
+		local SelfEntry = self3[Key]
 		
-		if SelfEntry == nil then
-			local LabelOfResult = labelOf(Key)
-			local Key1 = if LabelOfResult == nil then Key else function(p2, p3)
-				-- upvalues: Renders (upval), LabelOfResult (copy), CountHookSlotsModuleResult (upval), Key (copy), HookSlots (upval)
-				Renders[LabelOfResult] = (Renders[LabelOfResult] or 0) + 1
-				local Call = CountHookSlotsModuleResult.calls[LabelOfResult] or 0
-				local Packed = table.pack(pcall(Key, p2, p3))
-				CountHookSlotsModuleResult.leave((CountHookSlotsModuleResult.enter(LabelOfResult)))
-				HookSlots[LabelOfResult] = math.max(HookSlots[LabelOfResult] or 0, (CountHookSlotsModuleResult.calls[LabelOfResult] or 0) - Call)
-				
-				if not Packed[1] then
-					error(Packed[2], 0)
-				end
-				return table.unpack(Packed, 2, Packed.n)
-			end
-			self[Key] = Key1
-			
-			return Key1
-		else
+		if SelfEntry ~= nil then
 			return SelfEntry
 		end
+		local DebugInfo: string = debug.info(Key, "s")
+		local P4 = p3 or (P2[string.match(DebugInfo, "([^%.]+)$") or ""] or (P2[debug.info(Key, "n")] or labelOf(Key)))
+		local Key1 = if P4 == nil then Key else function(p4, p5)
+			-- upvalues: Renders (upval), P4 (copy), CountHookSlotsModuleResult (upval), v1 (upval), Key (copy), HookSlots (upval)
+			Renders[P4] = (Renders[P4] or 0) + 1
+			local Call = CountHookSlotsModuleResult.calls[P4] or 0
+			local v2 = v1
+			v1 = P4
+			local Packed = table.pack(pcall(Key, p4, p5))
+			v1 = v2
+			CountHookSlotsModuleResult.leave((CountHookSlotsModuleResult.enter(P4)))
+			HookSlots[P4] = math.max(HookSlots[P4] or 0, (CountHookSlotsModuleResult.calls[P4] or 0) - Call)
+			
+			if not Packed[1] then
+				error(Packed[2], 0)
+			end
+			return table.unpack(Packed, 2, Packed.n)
+		end
+		self3[Key] = Key1
+		
+		if P4 ~= nil then
+			self2[Key1] = P4
+		end
+		return Key1
 	end
 	
 	local _ = nil
 	
-	local function v13(Callback)
-		-- upvalues: self (copy), labelOf (upval), Renders (copy), CountHookSlotsModuleResult (copy), HookSlots (copy), Typeof (copy), v13 (ref), TypedReactModule (copy)
+	local function v23(Callback, p3)
+		-- upvalues: P2 (copy), wrapFunction (copy), Typeof (copy), self3 (copy), v23 (ref), TypedReactModule (copy), self2 (copy)
+		local P7 = p3 or P2[Callback]
+		
 		if type(Callback) == "function" then
-			local SelfEntry = self[Callback]
-			
-			if SelfEntry == nil then
-				local LabelOfResult = labelOf(Callback)
-				local Callback1 = if LabelOfResult == nil then Callback else function(p2, p3)
-					-- upvalues: Renders (upval), LabelOfResult (copy), CountHookSlotsModuleResult (upval), Callback (copy), HookSlots (upval)
-					Renders[LabelOfResult] = (Renders[LabelOfResult] or 0) + 1
-					local Call = CountHookSlotsModuleResult.calls[LabelOfResult] or 0
-					local Packed = table.pack(pcall(Callback, p2, p3))
-					CountHookSlotsModuleResult.leave((CountHookSlotsModuleResult.enter(LabelOfResult)))
-					HookSlots[LabelOfResult] = math.max(HookSlots[LabelOfResult] or 0, (CountHookSlotsModuleResult.calls[LabelOfResult] or 0) - Call)
-					
-					if not Packed[1] then
-						error(Packed[2], 0)
-					end
-					return table.unpack(Packed, 2, Packed.n)
-				end
-				self[Callback] = Callback1
-				
-				return Callback1
-			else
-				return SelfEntry
-			end
+			return (wrapFunction(Callback, P7))
 		elseif type(Callback) ~= "table" or Callback["$$typeof"] ~= Typeof then
 			return Callback
 		else
-			local SelfEntry = self[Callback]
+			local SelfEntry = self3[Callback]
 			
 			if SelfEntry == nil then
-				local Type = v13(Callback.type)
-				local Callback2 = if Type == Callback.type then Callback else TypedReactModule.memo(Type, Callback.compare)
-				self[Callback] = Callback2
+				local Type = v23(Callback.type, P7)
+				local Callback1 = if Type == Callback.type then Callback else TypedReactModule.memo(Type, Callback.compare)
+				self3[Callback] = Callback1
+				self2[Callback1] = self2[Type]
 				
-				return Callback2
+				return Callback1
 			else
 				return SelfEntry
 			end
@@ -98,17 +96,54 @@ return function(p1)
 	end
 	
 	local Flag = false
+	local CreateElement = nil
 	
-	function TypedReactModule.createElement(Key, ...)
-		-- upvalues: CreateElementFunction (copy), v13 (ref)
-		return CreateElementFunction(v13(Key), ...)
+	CreateElement = function(p3, List, ...)
+		-- upvalues: Flag (ref), CreateElementFunction (copy), v1 (ref), Providers (copy), Listeners (copy), TypedReactModule (upval), SizeSubscriptions (copy), self1 (copy), StyleTables (copy), v23 (ref), self2 (copy), ElementProps (copy)
+		if Flag then
+			return CreateElementFunction(p3, List, ...)
+		end
+		if v1 ~= nil and type(p3) == "table" and p3._context ~= nil then
+			Providers[v1] = (Providers[v1] or 0) + 1
+		end
+		if v1 ~= nil and type(p3) == "string" and type(List) == "table" then
+			for i in List do
+				if type(i) == "table" then
+					Listeners[v1] = (Listeners[v1] or 0) + 1
+				end
+			end
+		end
+		if v1 ~= nil and type(List) == "table" and (List[TypedReactModule.Change.AbsoluteSize] ~= nil or List.onAbsoluteSizeChanged ~= nil) then
+			SizeSubscriptions[v1] = (SizeSubscriptions[v1] or 0) + 1
+		end
+		if v1 ~= nil and type(List) == "table" and type(List.style) == "table" and not self1[List.style] then
+			self1[List.style] = true
+			StyleTables[v1] = (StyleTables[v1] or 0) + 1
+		end
+		local v2 = v23(p3)
+		local SelfEntry = self2[v2]
+		
+		if SelfEntry ~= nil then
+			ElementProps[SelfEntry] = List
+		end
+		return CreateElementFunction(v2, List, ...)
 	end
 	
+	TypedReactModule.createElement = CreateElement
+	
 	local function stop()
-		-- upvalues: Flag (ref), TypedReactModule (copy), CreateElementFunction (copy), CountHookSlotsModuleResult (copy)
+		-- upvalues: Flag (ref), self (upval), CreateElement (ref), CreateElementFunction (copy), TypedReactModule (copy), CountHookSlotsModuleResult (copy)
 		if not Flag then
 			Flag = true
-			TypedReactModule.createElement = CreateElementFunction
+			self[CreateElement] = CreateElementFunction
+			
+			if TypedReactModule.createElement == CreateElement then
+				local CreateElement1 = CreateElementFunction
+				while self[CreateElement1] ~= nil do
+					CreateElement1 = self[CreateElement1]
+				end
+				TypedReactModule.createElement = CreateElement1
+			end
 			CountHookSlotsModuleResult.stop()
 		end
 	end
@@ -118,7 +153,15 @@ return function(p1)
 	if not Success then
 		if not Flag then
 			Flag = true
-			TypedReactModule.createElement = CreateElementFunction
+			self[CreateElement] = CreateElementFunction
+			
+			if TypedReactModule.createElement == CreateElement then
+				local CreateElement1 = CreateElementFunction
+				while self[CreateElement1] ~= nil do
+					CreateElement1 = self[CreateElement1]
+				end
+				TypedReactModule.createElement = CreateElement1
+			end
 			CountHookSlotsModuleResult.stop()
 		end
 		error(Result, 0)
@@ -126,6 +169,12 @@ return function(p1)
 	return {
 		renders = Renders,
 		hookSlots = HookSlots,
+		providers = Providers,
+		listeners = Listeners,
+		sizeSubscriptions = SizeSubscriptions,
+		styleTables = StyleTables,
+		elementProps = ElementProps,
+		effects = CountHookSlotsModuleResult.effects,
 		nodes = Result,
 		stop = stop
 	}

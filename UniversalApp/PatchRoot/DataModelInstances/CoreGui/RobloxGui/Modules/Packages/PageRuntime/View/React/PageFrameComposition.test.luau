@@ -15,6 +15,7 @@ local JsonAdapterModule = require(Parent.PageRuntime.jsonAdapter)
 local PageOfModule = require(Parent.PageRuntime.pageOf)
 local SignalsModule = require(Parent.Signals)
 local PageFrameModule = require(Parent.PageRuntime.View.React.PageFrame)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -48,8 +49,13 @@ local function entryFor(Resource, p1, p2, p3, Height)
 	})
 end
 
+local List = {}
 AfterEachFunction(function()
-	-- upvalues: ReactTestingLibraryModule (copy)
+	-- upvalues: List (copy), ReactTestingLibraryModule (copy)
+	for _, value in List do
+		value.stop()
+	end
+	table.clear(List)
 	ReactTestingLibraryModule.cleanup()
 end)
 local Callback1 = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
@@ -267,9 +273,9 @@ DescribeFunction("PageFrame canvas margin", function()
 	end
 end)
 DescribeFunction("PageFrame scroller cost", function()
-	-- upvalues: ItFunction (copy), Callback1 (copy), CreatePageFunction (copy), JsonAdapterModule (copy), Parent (copy), TypedReactModule (copy), entryFor (copy), ReactTestingLibraryModule (copy), FoundationModule (copy), PageFrameModule (copy), TestFieldReadersModule (copy), Body (copy), ExpectFunction (copy), SignalsModule (copy), Callback (copy), CreateEntryViewModelModule (copy)
+	-- upvalues: ItFunction (copy), Callback1 (copy), CreatePageFunction (copy), JsonAdapterModule (copy), Parent (copy), entryFor (copy), MeasureMountModule (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), PageFrameModule (copy), TestFieldReadersModule (copy), Body (copy), ExpectFunction (copy), SignalsModule (copy), Callback (copy), CreateEntryViewModelModule (copy), List (copy)
 	ItFunction("SHOULD render the scroller no more at mount than lua-apps' PageWholeContent (2)", function()
-		-- upvalues: Callback1 (upval), CreatePageFunction (upval), JsonAdapterModule (upval), Parent (upval), TypedReactModule (upval), entryFor (upval), ReactTestingLibraryModule (upval), FoundationModule (upval), PageFrameModule (upval), TestFieldReadersModule (upval), Body (upval), ExpectFunction (upval)
+		-- upvalues: Callback1 (upval), CreatePageFunction (upval), JsonAdapterModule (upval), Parent (upval), entryFor (upval), MeasureMountModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), PageFrameModule (upval), TestFieldReadersModule (upval), Body (upval), ExpectFunction (upval)
 		Callback1({ viewport = Vector2.new(1920, 1080) })
 		local Page = CreatePageFunction({
 			definition = table.freeze({
@@ -279,19 +285,8 @@ DescribeFunction("PageFrame scroller cost", function()
 			adapter = JsonAdapterModule
 		})
 		local PageScrollerModule = require(Parent.PageRuntime.View.React.PageScroller)
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
 		local EntryForResult = entryFor(Page, nil, 500)
-		
-		function TypedReactModule.createElement(PageScrollerModule1, ...)
-			-- upvalues: PageScrollerModule (copy), Count (ref), CreateElementFunction (copy)
-			if PageScrollerModule1 == PageScrollerModule then
-				Count += 1
-			end
-			return CreateElementFunction(PageScrollerModule1, ...)
-		end
-		
-		local Success, Result = pcall(function()
+		local MeasureMountModuleResult = MeasureMountModule(function()
 			-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), PageFrameModule (upval), TestFieldReadersModule (upval), EntryForResult (copy), Page (copy), Body (upval)
 			ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, {}, {
 				Page = TypedReactModule.createElement("Frame", { Size = UDim2.fromOffset(500, 600) }, {
@@ -304,17 +299,14 @@ DescribeFunction("PageFrame scroller cost", function()
 					})
 				})
 			}))
-		end)
-		TypedReactModule.createElement = CreateElementFunction
-		
-		if not Success then
-			error(Result, 0)
-		end
-		ExpectFunction(Count).toBeGreaterThan(0)
-		ExpectFunction(Count).toBeLessThanOrEqual(2)
+		end, { [PageScrollerModule] = "PageScroller" })
+		local PageScroller = MeasureMountModuleResult.renders.PageScroller
+		MeasureMountModuleResult.stop()
+		ExpectFunction(PageScroller).toBeGreaterThan(0)
+		ExpectFunction(PageScroller).toBeLessThanOrEqual(2)
 	end)
 	ItFunction("SHOULD NOT render the frame again when the shell's margin changes: the margin is bound to the one padding", function()
-		-- upvalues: Callback1 (upval), CreatePageFunction (upval), JsonAdapterModule (upval), Parent (upval), SignalsModule (upval), Callback (upval), CreateEntryViewModelModule (upval), TestFieldReadersModule (upval), TypedReactModule (upval), ReactTestingLibraryModule (upval), FoundationModule (upval), PageFrameModule (upval), Body (upval), ExpectFunction (upval)
+		-- upvalues: Callback1 (upval), CreatePageFunction (upval), JsonAdapterModule (upval), SignalsModule (upval), Callback (upval), CreateEntryViewModelModule (upval), TestFieldReadersModule (upval), MeasureMountModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), PageFrameModule (upval), Body (upval), List (upval), ExpectFunction (upval)
 		Callback1({ viewport = Vector2.new(1920, 1080) })
 		local Page = CreatePageFunction({
 			definition = table.freeze({
@@ -323,7 +315,6 @@ DescribeFunction("PageFrame scroller cost", function()
 			}),
 			adapter = JsonAdapterModule
 		})
-		local PageScrollerModule = require(Parent.PageRuntime.View.React.PageScroller)
 		local Signal, Signal2 = SignalsModule.createSignal(24)
 		local CallbackResult = Callback({
 			createEntryViewModel = function(Entry, ShellContext)
@@ -339,19 +330,8 @@ DescribeFunction("PageFrame scroller cost", function()
 				})
 			end
 		}, { width = SignalsModule.createSignal(800), margin = Signal })
-		local CreateElementFunction = TypedReactModule.createElement
-		local Count = 0
-		
-		function TypedReactModule.createElement(FoundationProvider, ...)
-			-- upvalues: PageScrollerModule (copy), Count (ref), CreateElementFunction (copy)
-			if FoundationProvider == PageScrollerModule then
-				Count += 1
-			end
-			return CreateElementFunction(FoundationProvider, ...)
-		end
-		
-		local Success, Result = pcall(function()
-			-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), PageFrameModule (upval), TestFieldReadersModule (upval), CallbackResult (copy), Page (copy), Body (upval), Count (ref), Signal2 (copy), ExpectFunction (upval)
+		local MeasureMountModuleResult = MeasureMountModule(function()
+			-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), PageFrameModule (upval), TestFieldReadersModule (upval), CallbackResult (copy), Page (copy), Body (upval)
 			ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, {}, {
 				Page = TypedReactModule.createElement("Frame", { Size = UDim2.fromOffset(800, 600) }, {
 					Frame = TypedReactModule.createElement(PageFrameModule, {
@@ -363,19 +343,18 @@ DescribeFunction("PageFrame scroller cost", function()
 					})
 				})
 			}))
-			local Count1 = Count
-			ReactTestingLibraryModule.act(function()
-				-- upvalues: Signal2 (upval)
-				Signal2(32)
-			end)
-			task.wait()
-			ExpectFunction(Count).toBe(Count1)
+		end, { PageFrame = "PageFrame" })
+		table.insert(List, MeasureMountModuleResult)
+		local PageFrame = MeasureMountModuleResult.renders.PageFrame
+		ReactTestingLibraryModule.act(function()
+			-- upvalues: Signal2 (copy)
+			Signal2(32)
 		end)
-		TypedReactModule.createElement = CreateElementFunction
-		
-		if not Success then
-			error(Result, 0)
-		end
+		task.wait()
+		local PageFrame1 = MeasureMountModuleResult.renders.PageFrame
+		MeasureMountModuleResult.stop()
+		ExpectFunction(PageFrame).toBeGreaterThan(0)
+		ExpectFunction(PageFrame1).toBe(PageFrame)
 	end)
 end)
 DescribeFunction("PageFrame collection layout", function()

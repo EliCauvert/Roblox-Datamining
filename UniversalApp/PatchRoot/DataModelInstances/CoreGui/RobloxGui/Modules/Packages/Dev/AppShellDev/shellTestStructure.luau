@@ -11,6 +11,14 @@ local Identity = {
 	end,
 	localUser = function(_)
 		return nil
+	end,
+	completeSignIn = function(_): string
+		return "refused"
+	end,
+	signOut = function() end,
+	reportSignedOut = function() end,
+	takeLaunchSwitch = function(): boolean
+		return false
 	end
 }
 

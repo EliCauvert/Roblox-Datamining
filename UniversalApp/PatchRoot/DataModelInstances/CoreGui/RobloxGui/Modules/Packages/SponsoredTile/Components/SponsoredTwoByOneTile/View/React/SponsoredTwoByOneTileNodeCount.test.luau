@@ -183,7 +183,7 @@ DescribeFunction("a sponsored 2x1 tile's reactive nodes", function()
 end)
 
 local function mountTile()
-	-- upvalues: v1 (copy), CreateViewModelParentModule (copy), createFeedPlayback (copy), SponsoredTwoByOneTileModule (copy), tileInputs (copy), TypedReactModule (copy), MeasureMountModule (copy), CountSubscriptionsModule (copy), ReactTestingLibraryModule (copy), FoundationModule (copy)
+	-- upvalues: v1 (copy), CreateViewModelParentModule (copy), createFeedPlayback (copy), SponsoredTwoByOneTileModule (copy), tileInputs (copy), MeasureMountModule (copy), CountSubscriptionsModule (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), ExpectFunction (copy)
 	v1.installHost()
 	local ViewModelParentModule, ViewModelParentModule2 = CreateViewModelParentModule()
 	table.insert(v1.disposers, ViewModelParentModule2)
@@ -197,52 +197,30 @@ local function mountTile()
 		return (tileInputs(1, FeedPlayback))
 	end)()
 	local ReactResult = SponsoredTwoByOneTileModule.react()
-	local EventProps = 0
-	local CreateElementFunction = TypedReactModule.createElement
-	
-	function TypedReactModule.createElement(FoundationProvider, Button, ...)
-		-- upvalues: EventProps (ref), CreateElementFunction (copy)
-		if FoundationProvider == "TextButton" and type(Button) == "table" and Button.AutoButtonColor == false then
-			for i in Button do
-				if type(i) == "table" then
-					EventProps += 1
-				end
-			end
-		end
-		return CreateElementFunction(FoundationProvider, Button, ...)
-	end
-	
 	local MountReads = 0
-	local v3 = nil
-	local Success, Result = pcall(function()
-		-- upvalues: v3 (ref), MeasureMountModule (upval), MountReads (ref), CountSubscriptionsModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (copy), ViewModel (copy)
-		v3 = MeasureMountModule(function()
-			-- upvalues: MountReads (upval), CountSubscriptionsModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (upval), ViewModel (upval)
-			MountReads += CountSubscriptionsModule(function()
-				-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (upval), ViewModel (upval)
-				ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
-					Tile = TypedReactModule.createElement(ReactResult, { viewModel = ViewModel })
-				}))
-			end)
+	local MeasureMountModuleResult = nil
+	MeasureMountModuleResult = MeasureMountModule(function()
+		-- upvalues: MountReads (ref), CountSubscriptionsModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (copy), ViewModel (copy)
+		MountReads += CountSubscriptionsModule(function()
+			-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (upval), ViewModel (upval)
+			ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
+				Tile = TypedReactModule.createElement(ReactResult, { viewModel = ViewModel })
+			}))
 		end)
 	end)
-	TypedReactModule.createElement = CreateElementFunction
-	
-	if not Success then
-		error(Result, 0)
-	end
-	table.insert(v1.disposers, v3.stop)
+	table.insert(v1.disposers, MeasureMountModuleResult.stop)
+	ExpectFunction(MeasureMountModuleResult.renders.SponsoredTwoByOneTileView).toBe(1)
 	
 	return {
 		viewModel = ViewModel,
-		eventProps = EventProps,
+		eventProps = MeasureMountModuleResult.listeners.SponsoredTwoByOneTileView or 0,
 		renders = function()
-			-- upvalues: v3 (ref)
-			return v3.renders.SponsoredTwoByOneTileView
+			-- upvalues: MeasureMountModuleResult (ref)
+			return MeasureMountModuleResult.renders.SponsoredTwoByOneTileView
 		end,
 		change = function(p3)
-			-- upvalues: v3 (ref), CountSubscriptionsModule (upval), ReactTestingLibraryModule (upval)
-			return v3.renders.SponsoredTwoByOneTileView - v3.renders.SponsoredTwoByOneTileView, (CountSubscriptionsModule(function()
+			-- upvalues: MeasureMountModuleResult (ref), CountSubscriptionsModule (upval), ReactTestingLibraryModule (upval)
+			return MeasureMountModuleResult.renders.SponsoredTwoByOneTileView - MeasureMountModuleResult.renders.SponsoredTwoByOneTileView, (CountSubscriptionsModule(function()
 				-- upvalues: ReactTestingLibraryModule (upval), p3 (copy)
 				ReactTestingLibraryModule.act(p3)
 			end))

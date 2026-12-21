@@ -82,7 +82,7 @@ DescribeFunction("createHttpClient", function()
 	end)
 end)
 DescribeFunction("fetch request building", function()
-	-- upvalues: ItFunction (copy), setup (copy), ExpectFunction (copy), identity (copy)
+	-- upvalues: ItFunction (copy), setup (copy), ExpectFunction (copy), identity (copy), json (copy)
 	ItFunction("settles as failed, and sends nothing, when the body cannot be encoded", function()
 		-- upvalues: setup (upval), ExpectFunction (upval), identity (upval)
 		local _, SetupResult2, SetupResult3 = setup()
@@ -141,6 +141,116 @@ DescribeFunction("fetch request building", function()
 		ExpectFunction(SetupResult3[1].body).toBe("ping")
 		ExpectFunction((SetupResult3[1].headers or {})["Content-Type"]).toBe("application/x-protobuf")
 		ExpectFunction(FetchResult.state(false).result).toBe("pong")
+	end)
+	ItFunction("reads the JSON error envelopes of a failed Protobuf request", function()
+		-- upvalues: setup (upval), json (upval), ExpectFunction (upval)
+		local _, SetupResult2, _, SetupResult4 = setup()
+		table.insert(SetupResult4, (json(400, { errors = { { code = 3, message = "bad name" } } })))
+		table.insert(SetupResult4, (json(503, { code = 14, message = "unavailable" })))
+		
+		local function send()
+			-- upvalues: SetupResult2 (copy)
+			return SetupResult2.fetch({
+				method = "POST",
+				url = "https://apis.roblox.com/pb",
+				analyticsKey = "pb",
+				body = "ping",
+				retry = false,
+				requestEncoding = "protobuf",
+				responseEncoding = "protobuf",
+				decode = function(Buf): string
+					return buffer.tostring(Buf)
+				end
+			}).state(false)
+		end
+		
+		local SendResult = send()
+		ExpectFunction(SendResult.status).toBe("failed")
+		ExpectFunction(SendResult.error).toBe("api error 3: bad name")
+		ExpectFunction(SendResult.errorCode).toBe(3)
+		local SendResult1 = send()
+		ExpectFunction(SendResult1.error).toBe("api error 14: unavailable")
+		ExpectFunction(SendResult1.errorCode).toBe(14)
+	end)
+	ItFunction("keeps http N for a failed Protobuf request without a JSON envelope", function()
+		-- upvalues: setup (upval), identity (upval), ExpectFunction (upval)
+		local _, SetupResult2, _, SetupResult4 = setup()
+		table.insert(SetupResult4, {
+			ok = false,
+			status = 500,
+			body = "\0\1binary",
+			headers = {}
+		})
+		local StateResult = SetupResult2.fetch({
+			method = "GET",
+			url = "u",
+			analyticsKey = "pb",
+			retry = false,
+			responseEncoding = "protobuf",
+			decode = identity
+		}).state(false)
+		ExpectFunction(StateResult.error).toBe("http 500")
+		ExpectFunction(StateResult.errorCode).toBe(500)
+	end)
+	ItFunction("fails a 2xx JSON body of a Protobuf request, never feeding it to the Protobuf decoder", function()
+		-- upvalues: setup (upval), json (upval), ExpectFunction (upval)
+		local _, SetupResult2, _, SetupResult4 = setup()
+		local Flag = false
+		table.insert(SetupResult4, (json(200, { name = "Ada" }, { ["Content-Type"] = "application/json" })))
+		local StateResult = SetupResult2.fetch({
+			method = "GET",
+			url = "u",
+			analyticsKey = "pb",
+			retry = false,
+			responseEncoding = "protobuf",
+			decode = function(_)
+				-- upvalues: Flag (ref)
+				Flag = true
+				
+				return nil
+			end
+		}).state(false)
+		ExpectFunction(StateResult.status).toBe("failed")
+		ExpectFunction(StateResult.error).toBe("http 200: response is JSON, not Protobuf")
+		ExpectFunction(StateResult.errorCode).toBe(200)
+		ExpectFunction(Flag).toBe(false)
+	end)
+	ItFunction("keeps http N for a failed Protobuf request whose JSON body is not an error envelope", function()
+		-- upvalues: setup (upval), json (upval), identity (upval), ExpectFunction (upval)
+		local _, SetupResult2, _, SetupResult4 = setup()
+		table.insert(SetupResult4, (json(502, { foo = 1 }, { ["Content-Type"] = "application/json" })))
+		local StateResult = SetupResult2.fetch({
+			method = "GET",
+			url = "u",
+			analyticsKey = "pb",
+			retry = false,
+			responseEncoding = "protobuf",
+			decode = identity
+		}).state(false)
+		ExpectFunction(StateResult.error).toBe("http 502")
+		ExpectFunction(StateResult.errorCode).toBe(502)
+	end)
+	ItFunction("still decodes a 2xx application/x-protobuf body", function()
+		-- upvalues: setup (upval), ExpectFunction (upval)
+		local _, SetupResult2, _, SetupResult4 = setup()
+		table.insert(SetupResult4, {
+			ok = true,
+			status = 200,
+			body = "pong",
+			headers = { ["Content-Type"] = "application/x-protobuf" }
+		})
+		local StateResult = SetupResult2.fetch({
+			method = "GET",
+			url = "u",
+			analyticsKey = "pb",
+			retry = false,
+			responseEncoding = "protobuf",
+			decode = function(Buf): string
+				return buffer.tostring(Buf)
+			end
+		}).state(false)
+		ExpectFunction(StateResult.status).toBe("succeeded")
+		ExpectFunction(StateResult.result).toBe("pong")
 	end)
 end)
 DescribeFunction("fetch decoding", function()

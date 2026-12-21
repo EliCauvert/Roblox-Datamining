@@ -45,11 +45,12 @@ local CreateTestDisplayStoreModule = require(Parent.Dev.AdaptivityDev.createTest
 local CreateFakeHostModule = require(Parent.Dev.HostDev.createFakeHost)
 local ShellTestStructureModule = require(Parent.Dev.AppShellDev.shellTestStructure)
 local RuntimeHostModule = require(Parent.Host.RuntimeHost)
+local CreatePageRouteModule = require(Parent.Host.createPageRoute)
 local SignalsModule = require(Parent.Signals)
 local AppLayoutsModule = require(Parent.AppShell.AppLayouts)
 local Callback = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)(AfterEachFunction)
 
-local function setup(List1, p1)
+local function setup(List1, p1, ShouldOpenPagesInWindows)
 	-- upvalues: List (ref), Callback (copy), CreateTransientRequestsModule (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy)
 	List = p1
 	local CallbackResult, CallbackResult2 = Callback(nil, { createTransientRequests = CreateTransientRequestsModule })
@@ -94,7 +95,8 @@ local function setup(List1, p1)
 	local AppShellModule = CreateAppShellModule({
 		registry = ShellTestStructureModuleResult.registry,
 		navigationStructure = ShellTestStructureModuleResult.structure,
-		display = CallbackResult2
+		display = CallbackResult2,
+		shouldOpenPagesInWindows = ShouldOpenPagesInWindows
 	})
 	CallbackResult.navigation = AppShellModule.navigation
 	
@@ -111,7 +113,74 @@ local function names(p1)
 end
 
 DescribeFunction("host.navigation", function()
-	-- upvalues: ItFunction (copy), setup (copy), ExpectFunction (copy), Callback (copy), CreateTransientRequestsModule (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy), CountNodesModule (copy)
+	-- upvalues: ItFunction (copy), setup (copy), CreatePageRouteModule (copy), ExpectFunction (copy), Callback (copy), CreateTransientRequestsModule (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy), CountNodesModule (copy)
+	ItFunction("navigateRoute pushes the page and holds its payload for the entry's life, then releases it", function()
+		-- upvalues: setup (upval), CreatePageRouteModule (upval), ExpectFunction (upval)
+		local SetupResult, SetupResult2 = setup()
+		local Settings = CreatePageRouteModule("Settings")
+		SetupResult2.navigation.navigateRoute(Settings, { tab = "a" }, "payload")
+		local PageStackResultEntry = SetupResult.state.pageStack(false)[#SetupResult.state.pageStack(false)]
+		ExpectFunction(PageStackResultEntry.name).toBe("Settings")
+		ExpectFunction(PageStackResultEntry.routeParameters).toEqual({ tab = "a" })
+		ExpectFunction(Settings.payloadOf(PageStackResultEntry.key)).toBe("payload")
+		SetupResult2.navigation.goBack()
+		ExpectFunction(Settings.payloadOf(PageStackResultEntry.key)).toBeNil()
+		SetupResult.destroy()
+	end)
+	ItFunction("navigateRoute holds nothing for a call that opens no entry (identical to the top page)", function()
+		-- upvalues: setup (upval), CreatePageRouteModule (upval), ExpectFunction (upval)
+		local SetupResult, SetupResult2 = setup()
+		local Settings = CreatePageRouteModule("Settings")
+		SetupResult2.navigation.navigateRoute(Settings, nil, "first")
+		local Count = #SetupResult.state.pageStack(false)
+		SetupResult2.navigation.navigateRoute(Settings, nil, "second")
+		ExpectFunction(#SetupResult.state.pageStack(false)).toBe(Count)
+		ExpectFunction(Settings.payloadOf(SetupResult.state.pageStack(false)[Count].key)).toBe("first")
+		SetupResult.destroy()
+	end)
+	
+	local function recordingRoute(p2)
+		-- upvalues: CreatePageRouteModule (upval)
+		local PageRouteModule = CreatePageRouteModule(p2)
+		local List = {}
+		
+		return {
+			route = PageRouteModule.route,
+			payloadOf = PageRouteModule.payloadOf,
+			attach = function(p3)
+				-- upvalues: PageRouteModule (copy), List (copy)
+				local AttachResult = PageRouteModule.attach(p3)
+				
+				return function(p4)
+					-- upvalues: List (upval), AttachResult (copy)
+					table.insert(List, p4)
+					
+					return AttachResult(p4)
+				end
+			end
+		}, List
+	end
+	
+	ItFunction("navigateRoute holds nothing for a route that is not a pushed page (a bar tab, a transient)", function()
+		-- upvalues: setup (upval), recordingRoute (copy), ExpectFunction (upval)
+		local SetupResult, SetupResult2 = setup()
+		
+		for _, value in { "Chat", "Share" } do
+			local RecordingRouteResult, RecordingRouteResult2 = recordingRoute(value)
+			SetupResult2.navigation.navigateRoute(RecordingRouteResult, nil, "payload")
+			ExpectFunction(#RecordingRouteResult2).toBe(0)
+		end
+		SetupResult.destroy()
+	end)
+	ItFunction("navigateRoute holds the payload on the window's root entry when pages open in windows", function()
+		-- upvalues: setup (upval), recordingRoute (copy), ExpectFunction (upval)
+		local SetupResult, SetupResult2 = setup(nil, nil, true)
+		local Settings, Settings2 = recordingRoute("Settings")
+		SetupResult2.navigation.navigateRoute(Settings, nil, "payload")
+		ExpectFunction(#Settings2).toBe(1)
+		ExpectFunction(Settings.payloadOf(Settings2[1])).toBe("payload")
+		SetupResult.destroy()
+	end)
 	ItFunction("reports the active route and which routes are on screen in split view", function()
 		-- upvalues: setup (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2 = setup()

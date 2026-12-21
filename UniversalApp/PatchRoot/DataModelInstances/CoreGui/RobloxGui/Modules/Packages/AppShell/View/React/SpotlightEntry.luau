@@ -19,6 +19,12 @@ local function _(p1: number, p2): number
 	return p1 + (1 - p1) * p2
 end
 
+local _ = function(p1: number, p2: number): number
+	local v1 = 1 - p2
+	
+	return if v1 <= 0 then 0 else math.clamp(1 - (p1 - p2) / (v1 * 0.3), 0, 1)
+end
+
 local _ = function(p1)
 	local _Rect = p1.rect
 	
@@ -706,15 +712,13 @@ return function(p2)
 	end, { UseMemoResult4 })
 	local NoIsInline: boolean = v1 ~= nil and not v1.isInline
 	local UseMemoResult10 = TypedReactModule.useMemo(function()
-		-- upvalues: NoIsInline (copy), UseAnimatedBindingResult (copy), IsIsClosing (copy), TypedReactModule (upval), UseSignalBindingResult2 (copy), UseMemoResult4 (copy)
+		-- upvalues: NoIsInline (copy), UseAnimatedBindingResult (copy), TypedReactModule (upval), UseSignalBindingResult2 (copy), UseMemoResult4 (copy)
 		if NoIsInline then
 			local MapResult = UseAnimatedBindingResult:map(function(p3: number): number
-				-- upvalues: IsIsClosing (upval)
-				return if IsIsClosing then math.clamp(1 - p3 / 0.2, 0, 1) else 0
+				return (math.clamp(1 - p3 / 0.2, 0, 1))
 			end)
 			
 			return {
-				isClosing = IsIsClosing,
 				fieldTransparency = MapResult,
 				iconTransparency = MapResult:map(function(p3: number): number
 					return 1 - p3
@@ -735,21 +739,50 @@ return function(p2)
 			return nil
 		end
 	end, {
-		IsIsClosing,
 		NoIsInline,
 		UseAnimatedBindingResult,
 		UseSignalBindingResult2,
 		UseMemoResult4
 	})
+	local UseSignalBindingResult4 = SignalsReactModule.useSignalBinding(UseMemoResult2.isShown)
+	local UseRefResult4 = TypedReactModule.useRef(nil)
 	local UseMemoResult11 = TypedReactModule.useMemo(function()
-		-- upvalues: IsIsClosing (copy), UseAnimatedBindingResult (copy)
+		-- upvalues: IsIsClosing (copy), UseAnimatedBindingResult (copy), UseRefResult4 (copy), TypedReactModule (upval), UseSignalBindingResult4 (copy)
 		local Value = if IsIsClosing then UseAnimatedBindingResult:getValue() else 1
+		local Current: number = UseRefResult4.current
+		local ClampedValue = nil
 		
-		return UseAnimatedBindingResult:map(function(p3): number
-			-- upvalues: IsIsClosing (upval), Value (copy)
-			return if IsIsClosing then if Value > 0 then math.clamp(1 - p3 / Value, 0, 1) else 1 else 0
+		if Current == nil then
+			ClampedValue = 1
+		else
+			local v2 = 1 - Current
+			ClampedValue = if v2 <= 0 then 0 else math.clamp(1 - (Value - Current) / (v2 * 0.3), 0, 1)
+		end
+		return if IsIsClosing then UseAnimatedBindingResult:map(function(p3): number
+			-- upvalues: Value (copy), ClampedValue (copy)
+			return ClampedValue + (1 - ClampedValue) * (if Value > 0 then math.clamp(1 - p3 / Value, 0, 1) else 1)
+		end) else TypedReactModule.joinBindings({
+			value = UseAnimatedBindingResult,
+			visible = UseSignalBindingResult4
+		}):map(function(p3): number
+			-- upvalues: UseRefResult4 (upval)
+			if not p3.visible then
+				return 1
+			end
+			if UseRefResult4.current == nil then
+				UseRefResult4.current = p3.value
+			end
+			local Value: number = p3.value
+			local Current: number = UseRefResult4.current
+			local v3 = 1 - Current
+			
+			return if v3 <= 0 then 0 else math.clamp(1 - (Value - Current) / (v3 * 0.3), 0, 1)
 		end)
-	end, { UseAnimatedBindingResult, IsIsClosing })
+	end, {
+		UseAnimatedBindingResult,
+		IsIsClosing,
+		UseSignalBindingResult4
+	})
 	TypedReactModule.useEffect(function()
 		-- upvalues: IsIsClosing (copy), UseRefResult2 (copy), SpotlightClosedFunction (copy), Key (copy), UseRefResult1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config1 (upval), FieldFunction (copy), IsSpotlightContained (copy), UseResult1 (copy)
 		if IsIsClosing then

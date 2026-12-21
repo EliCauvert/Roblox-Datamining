@@ -44,6 +44,7 @@ return {
 	FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback = game:DefineFastFlag("LuaAppVideoAutoplayOneByTwoConcurrentPlayback", false),
 	FFlagMeTabRightOfPartyBottomNav = game:DefineFastFlag("MeTabRightOfPartyBottomNav", false),
 	FFlagMobileGameJoinCardVideo2 = game:DefineFastFlag("MobileGameJoinCardVideo2", false),
+	FFlagNotificationsComplianceShouldRestrictStream = game:DefineFastFlag("NotificationsComplianceShouldRestrictStream", false),
 	FFlagPromptsVideoSheetSupport = game:DefineFastFlag("PromptsVideoSheetSupport", false),
 	FFlagReactFixStableKeyMutation = game:DefineFastFlag("ReactFixStableKeyMutation", false),
 	FFlagSduiActionsUpdateFiresOwnTelemetry = game:DefineFastFlag("SduiActionsUpdateFiresOwnTelemetry", false),

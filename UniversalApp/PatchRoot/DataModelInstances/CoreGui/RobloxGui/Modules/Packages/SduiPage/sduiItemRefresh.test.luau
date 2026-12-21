@@ -116,6 +116,15 @@ local function _(p2)
 				-- upvalues: Callback (copy)
 				Callback({ isOk = false, status = 0, body = "", headers = {} })
 			end,
+			completeJson = function()
+				-- upvalues: Callback (copy)
+				Callback({
+					isOk = true,
+					status = 200,
+					body = "{\"kill\":\"switch\"}",
+					headers = { ["Content-Type"] = "application/json" }
+				})
+			end,
 			garble = function()
 				-- upvalues: Callback (copy)
 				Callback({
@@ -238,6 +247,15 @@ DescribeFunction("SDUI item send", function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
 				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end,
 				garble = function()
 					-- upvalues: Callback (copy)
 					Callback({
@@ -357,6 +375,15 @@ DescribeFunction("SDUI item send failure", function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
 				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end,
 				garble = function()
 					-- upvalues: Callback (copy)
 					Callback({
@@ -422,6 +449,15 @@ DescribeFunction("SDUI item send failure", function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
 				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end,
 				garble = function()
 					-- upvalues: Callback (copy)
 					Callback({
@@ -479,6 +515,15 @@ DescribeFunction("SDUI item send failure", function()
 				lose = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end,
 				garble = function()
 					-- upvalues: Callback (copy)
@@ -595,6 +640,15 @@ DescribeFunction("SDUI item send failure timer", function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
 				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end,
 				garble = function()
 					-- upvalues: Callback (copy)
 					Callback({
@@ -641,6 +695,102 @@ DescribeFunction("SDUI item send failure timer", function()
 		ExpectFunction(t.requestStatus).toBe("FailedToLoad")
 	end)
 end)
+DescribeFunction("SDUI item send answered with a 2xx JSON body", function()
+	-- upvalues: ItFunction (copy), installHost (copy), Frozen (copy), definition (copy), CreatePageFunction (copy), CreateSduiAdapterModule (copy), responseBytes (copy), ExpectFunction (copy), SduiErrorsModule (copy)
+	ItFunction("SHOULD report FailedToDecodeResponse once and mark the item's own timer FailedToLoad", function()
+		-- upvalues: installHost (upval), Frozen (upval), definition (upval), CreatePageFunction (upval), CreateSduiAdapterModule (upval), responseBytes (upval), ExpectFunction (upval), SduiErrorsModule (upval)
+		local InstallHostResult, InstallHostResult2 = installHost()
+		local List = {}
+		
+		function InstallHostResult.transport:request(Callback)
+			-- upvalues: List (copy)
+			table.insert(List, {
+				complete = function(Body)
+					-- upvalues: Callback (copy)
+					Callback({ isOk = true, status = 200, body = Body, headers = {} })
+				end,
+				fail = function()
+					-- upvalues: Callback (copy)
+					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				lose = function()
+					-- upvalues: Callback (copy)
+					Callback({ isOk = false, status = 0, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end,
+				garble = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = buffer.fromstring("\255\255 not a response"),
+						headers = {}
+					})
+				end
+			})
+			
+			return function() end
+		end
+		
+		local DefinitionResult = definition({
+			surfaceKey = "HooksJsonItemSurface",
+			itemRefresh = { entries = "entry_map" }
+		}, {
+			request = table.freeze({
+				responseEncoding = "protobuf",
+				name = Frozen.name,
+				method = Frozen.method,
+				base = Frozen.base,
+				path = Frozen.path,
+				bodyField = Frozen.bodyField,
+				encoding = Frozen.encoding
+			})
+		})
+		local Page = CreatePageFunction({
+			definition = DefinitionResult,
+			adapter = CreateSduiAdapterModule(DefinitionResult)
+		})
+		local t = {}
+		local Timer = {
+			start = function() end,
+			finish = function() end,
+			mark = function() end,
+			markedAt = function()
+				return nil
+			end,
+			set = function(Key, p2)
+				-- upvalues: t (copy)
+				t[Key] = p2
+			end,
+			get = function(p2)
+				-- upvalues: t (copy)
+				return t[p2]
+			end
+		}
+		Page.load()
+		List[1].complete(responseBytes("One", nil, { alpha = { title = "a1" } }))
+		InstallHostResult2.mockClear()
+		Page.refreshItem({ key = "alpha", timer = Timer })
+		List[2].completeJson()
+		ExpectFunction(t.requestStatus).toBe("FailedToLoad")
+		local Count = 0
+		
+		for _, call in InstallHostResult2.mock.calls do
+			if call[1] == SduiErrorsModule.SduiErrorType.FailedToDecodeResponse then
+				Count += 1
+			end
+		end
+		ExpectFunction(Count).toBe(1)
+	end)
+end)
 DescribeFunction("SDUI item send report rule", function()
 	-- upvalues: installHost (copy), definition (copy), Frozen (copy), CreatePageFunction (copy), CreateSduiAdapterModule (copy), responseBytes (copy), SduiErrorsModule (copy), ItFunction (copy), ExpectFunction (copy)
 	local function pageWithAlpha(SurfaceKey)
@@ -662,6 +812,15 @@ DescribeFunction("SDUI item send report rule", function()
 				lose = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = false, status = 0, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end,
 				garble = function()
 					-- upvalues: Callback (copy)

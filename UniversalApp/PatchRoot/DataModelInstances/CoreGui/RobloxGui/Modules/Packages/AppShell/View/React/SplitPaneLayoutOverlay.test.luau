@@ -78,23 +78,17 @@ Jest.mock(Parent.AppShell.View.React.usePageMotion, function()
 		return Entry
 	end
 end)
-local TypedReactModule = require(Parent.TypedReact.TypedReact)
-local CreateElementFunction = TypedReactModule.createElement
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
+local v2 = nil
+local Total = 0
 BeforeEachFunction(function()
-	-- upvalues: TypedReactModule (copy), config (copy), CreateElementFunction (copy)
-	function TypedReactModule.createElement(AppShellRootModule, p1, ...)
-		-- upvalues: TypedReactModule (upval), config (upval), CreateElementFunction (upval)
-		local Text = p1 ~= nil and p1[TypedReactModule.Tag]
-		
-		if type(Text) == "string" and string.find(Text, "data-testid=PageScrim-", 1, true) == 1 then
-			config.pageScrim += 1
-		end
-		return CreateElementFunction(AppShellRootModule, p1, ...)
-	end
+	-- upvalues: Total (ref), v2 (ref), MeasureMountModule (copy)
+	Total = 0
+	v2 = MeasureMountModule(function() end, { PageScrim = "PageScrim" })
 end)
 AfterEachFunction(function()
-	-- upvalues: TypedReactModule (copy), CreateElementFunction (copy)
-	TypedReactModule.createElement = CreateElementFunction
+	-- upvalues: v2 (ref)
+	v2.stop()
 end)
 local ShellTestStructureModule = require(Parent.Dev.AppShellDev.shellTestStructure)
 local AppLayoutsModule = require(Parent.AppShell.AppLayouts)
@@ -104,7 +98,7 @@ local CreateChromeLayoutStoreModule = require(Parent.AppShell.createChromeLayout
 local CreateRootLayoutModule = require(Parent.AppShell.createRootLayout)
 local FoundationModule = require(Parent.Foundation)
 local TypedFoundationHooksReactModule = require(Parent.TypedFoundationHooksReact.TypedFoundationHooksReact)
-local TypedReactModule1 = require(Parent.TypedReact.TypedReact)
+local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
 local SignalsModule = require(Parent.Signals)
 local ShellHealthTelemetryModule = require(script.Parent.Parent.Parent.Generated.ShellHealthTelemetry)
@@ -129,8 +123,8 @@ AfterEachFunction(function()
 end)
 
 local function renderEntry(p1)
-	-- upvalues: TypedReactModule1 (copy)
-	return TypedReactModule1.createElement("TextLabel", { Text = p1.name, Size = UDim2.fromOffset(100, 40) })
+	-- upvalues: TypedReactModule (copy)
+	return TypedReactModule.createElement("TextLabel", { Text = p1.name, Size = UDim2.fromOffset(100, 40) })
 end
 
 local function BackdropProbe(p1)
@@ -141,7 +135,7 @@ local function BackdropProbe(p1)
 end
 
 local function setup(Vector, p1)
-	-- upvalues: Callback (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy), CreateChromeLayoutStoreModule (copy), CreateRootLayoutModule (copy), SignalsModule (copy), List (copy), v1 (copy), ReactTestingLibraryModule (copy), TypedReactModule1 (copy), FoundationModule (copy), BackdropProbe (copy), AppShellRootModule (copy), renderEntry (copy)
+	-- upvalues: Callback (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy), CreateChromeLayoutStoreModule (copy), CreateRootLayoutModule (copy), SignalsModule (copy), List (copy), v1 (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), BackdropProbe (copy), AppShellRootModule (copy), renderEntry (copy)
 	local CallbackResult, CallbackResult2 = Callback({ viewport = Vector }, nil)
 	local ShellTestStructureModuleResult = ShellTestStructureModule({
 		bar = { "Home", "Chat" },
@@ -194,9 +188,9 @@ local function setup(Vector, p1)
 	v1.install()
 	local Into = { value = nil }
 	
-	return AppShellModule, ReactTestingLibraryModule.render(TypedReactModule1.createElement(FoundationModule.FoundationProvider, nil, {
-		Probe = TypedReactModule1.createElement(BackdropProbe, { into = Into }),
-		Root = TypedReactModule1.createElement(AppShellRootModule, { layout = RootLayoutModule, renderEntry = renderEntry })
+	return AppShellModule, ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, {
+		Probe = TypedReactModule.createElement(BackdropProbe, { into = Into }),
+		Root = TypedReactModule.createElement(AppShellRootModule, { layout = RootLayoutModule, renderEntry = renderEntry })
 	})), Into.value, RootLayoutModule, {
 		host = CallbackResult,
 		chromeLayout = ChromeLayoutStoreModule
@@ -258,26 +252,26 @@ local function expectScrimOver(p1, Key, Key1, p2)
 end
 
 DescribeFunction("the scrim under an overlay page", function()
-	-- upvalues: ItFunction (copy), setup (copy), ExpectFunction (copy), ActFunction (copy), expectScrimOver (copy), config1 (copy), DescribeFunction (copy), ShellHealthTelemetryModule (copy), config (copy)
+	-- upvalues: ItFunction (copy), setup (copy), ExpectFunction (copy), ActFunction (copy), expectScrimOver (copy), config1 (copy), DescribeFunction (copy), ShellHealthTelemetryModule (copy), v2 (ref), Total (ref), config (copy)
 	ItFunction("draws a withoutSupportSlot = overlay route over the page below, scrimmed, when it is not in the support pane", function()
 		-- upvalues: setup (upval), ExpectFunction (upval), ActFunction (upval), expectScrimOver (upval)
 		local SetupResult, SetupResult2, SetupResult3 = setup(Vector2.new(600, 1000))
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack[#PageStack].key
 		ExpectFunction(SetupResult2.queryByTestId(`PageScrim-{Key}`)).toBeNil()
-		local v2 = "ProfilePlatform"
+		local v3 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		local Key1 = PageStack1[#PageStack1].key
 		expectScrimOver(SetupResult2, Key1, Key, SetupResult3)
 		ExpectFunction(SetupResult2.getByTestId("Surface-ProfilePlatform").ZIndex > 0).toBe(true)
-		local v3 = "Settings"
+		local v4 = "Settings"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v3 (copy)
-			SetupResult.commands.navigate(v3)
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		ExpectFunction(SetupResult2.queryByTestId(`PageScrim-{Key1}`)).toBeNil()
 		local PageStack2 = SetupResult.state.activeContext(false).pageStack
@@ -286,10 +280,10 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("covers the page's body, bleed included, while content scrolls under the device insets", function()
 		-- upvalues: setup (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2, _, _, SetupResult5 = setup(Vector2.new(600, 1000))
-		local v2 = "Prompt"
+		local v3 = "Prompt"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack[#PageStack].key
@@ -308,10 +302,10 @@ DescribeFunction("the scrim under an overlay page", function()
 		local SetupResult, SetupResult2, SetupResult3 = setup(Vector2.new(600, 1000))
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack[#PageStack].key
-		local v2 = "Prompt"
+		local v3 = "Prompt"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		expectScrimOver(SetupResult2, PageStack1[#PageStack1].key, Key, SetupResult3)
@@ -319,10 +313,10 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("draws none while the route is in the support pane", function()
 		-- upvalues: setup (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2 = setup(Vector2.new(1500, 1000))
-		local v2 = "ProfilePlatform"
+		local v3 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack[#PageStack].key
@@ -335,10 +329,10 @@ DescribeFunction("the scrim under an overlay page", function()
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local ByTestId = SetupResult2.getByTestId(`HeaderKey-{PageStack[#PageStack].key}`)
 		ExpectFunction(ByTestId.Interactable).toBe(true)
-		local v2 = "ProfilePlatform"
+		local v3 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		local ByTestId1 = SetupResult2.getByTestId(`HeaderKey-{PageStack1[#PageStack1].key}`)
@@ -347,10 +341,10 @@ DescribeFunction("the scrim under an overlay page", function()
 			ByTestId.Interactable,
 			ByTestId1.Interactable
 		}).toEqual({ true, false, true })
-		local v3 = "Prompt"
+		local v4 = "Prompt"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v3 (copy)
-			SetupResult.commands.navigate(v3)
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local PageStack2 = SetupResult.state.activeContext(false).pageStack
 		ExpectFunction({
@@ -374,19 +368,19 @@ DescribeFunction("the scrim under an overlay page", function()
 		local SetupResult, SetupResult2, SetupResult3 = setup(Vector2.new(1500, 1000), config1)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local ByTestId = SetupResult2.getByTestId(`HeaderKey-{PageStack[#PageStack].key}`)
-		local v2 = "ExperienceDetail"
+		local v3 = "ExperienceDetail"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack1[#PageStack1].key
 		local ByTestId1 = SetupResult2.getByTestId(`HeaderKey-{Key}`)
 		ExpectFunction(SetupResult.panes(false).support).toEqual({ Key })
-		local v3 = "ProfilePlatform"
+		local v4 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v3 (copy)
-			SetupResult.commands.navigate(v3)
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local PageStack2 = SetupResult.state.activeContext(false).pageStack
 		local Key1 = PageStack2[#PageStack2].key
@@ -442,18 +436,18 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("lays an overlay over both panes out at both panes' width and leaves the covered support page inactive until it goes", function()
 		-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2, _, SetupResult4 = setup(Vector2.new(1500, 1000), config1)
-		local v2 = "ExperienceDetail"
+		local v3 = "ExperienceDetail"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local IsEntryActive = SetupResult.isEntryActive(PageStack[#PageStack].key)
 		ExpectFunction(IsEntryActive(false)).toBe(true)
-		local v3 = "ProfilePlatform"
+		local v4 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v3 (copy)
-			SetupResult.commands.navigate(v3)
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		local PageStackEntry = PageStack1[#PageStack1]
@@ -477,15 +471,15 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("keeps a suspended overlay over both panes on their rect while another tab is shown", function()
 		-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2, _, SetupResult4 = setup(Vector2.new(1500, 1000), config1)
-		local v2 = "ExperienceDetail"
-		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
-		end)
-		local v3 = "ProfilePlatform"
+		local v3 = "ExperienceDetail"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v3 (copy)
 			SetupResult.commands.navigate(v3)
+		end)
+		local v4 = "ProfilePlatform"
+		ActFunction(function()
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local PageStackEntry = PageStack[#PageStack]
@@ -506,15 +500,15 @@ DescribeFunction("the scrim under an overlay page", function()
 			ByTestId.AbsoluteSize,
 			EntryWidthOfResult(false)
 		}
-		local v4 = "Chat"
-		ActFunction(function()
-			-- upvalues: SetupResult (copy), v4 (copy)
-			SetupResult.commands.navigate(v4)
-		end)
-		local v5 = "ExperienceDetail"
+		local v5 = "Chat"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v5 (copy)
 			SetupResult.commands.navigate(v5)
+		end)
+		local v6 = "ExperienceDetail"
+		ActFunction(function()
+			-- upvalues: SetupResult (copy), v6 (copy)
+			SetupResult.commands.navigate(v6)
 		end)
 		ExpectFunction(SetupResult.panes(false).mode).toBe("split")
 		ExpectFunction({
@@ -522,10 +516,10 @@ DescribeFunction("the scrim under an overlay page", function()
 			ByTestId.AbsoluteSize,
 			EntryWidthOfResult(false)
 		}).toEqual(Place)
-		local v6 = "Home"
+		local v7 = "Home"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v6 (copy)
-			SetupResult.commands.navigate(v6)
+			-- upvalues: SetupResult (copy), v7 (copy)
+			SetupResult.commands.navigate(v7)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		ExpectFunction({
@@ -540,26 +534,26 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("leaves another tab's support pane controls interactable while a suspended overlay is over both panes", function()
 		-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2 = setup(Vector2.new(1500, 1000), config1)
-		local v2 = "ExperienceDetail"
-		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
-		end)
-		local v3 = "ProfilePlatform"
+		local v3 = "ExperienceDetail"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v3 (copy)
 			SetupResult.commands.navigate(v3)
 		end)
-		ExpectFunction(SetupResult2.getByTestId("SupportPane").Interactable).toBe(false)
-		local v4 = "Chat"
+		local v4 = "ProfilePlatform"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v4 (copy)
 			SetupResult.commands.navigate(v4)
 		end)
-		local v5 = "ExperienceDetail"
+		ExpectFunction(SetupResult2.getByTestId("SupportPane").Interactable).toBe(false)
+		local v5 = "Chat"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v5 (copy)
 			SetupResult.commands.navigate(v5)
+		end)
+		local v6 = "ExperienceDetail"
+		ActFunction(function()
+			-- upvalues: SetupResult (copy), v6 (copy)
+			SetupResult.commands.navigate(v6)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local Key = PageStack[#PageStack].key
@@ -568,27 +562,27 @@ DescribeFunction("the scrim under an overlay page", function()
 			supportPane = SetupResult2.getByTestId("SupportPane").Interactable,
 			detail = SetupResult2.getByTestId(`HeaderKey-{Key}`).Interactable
 		}).toEqual({ supportPane = true, detail = true, support = { Key } })
-		local v6 = "Home"
+		local v7 = "Home"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v6 (copy)
-			SetupResult.commands.navigate(v6)
+			-- upvalues: SetupResult (copy), v7 (copy)
+			SetupResult.commands.navigate(v7)
 		end)
 		ExpectFunction(SetupResult2.getByTestId("SupportPane").Interactable).toBe(false)
 	end)
 	ItFunction("draws a support route pushed above an overlay with no split below it as a page over the overlay", function()
 		-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2 = setup(Vector2.new(1500, 1000), config1)
-		local v2 = "ProfilePlatform"
-		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
-		end)
-		local PageStack = SetupResult.state.activeContext(false).pageStack
-		local Key = PageStack[#PageStack].key
-		local v3 = "ExperienceDetail"
+		local v3 = "ProfilePlatform"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v3 (copy)
 			SetupResult.commands.navigate(v3)
+		end)
+		local PageStack = SetupResult.state.activeContext(false).pageStack
+		local Key = PageStack[#PageStack].key
+		local v4 = "ExperienceDetail"
+		ActFunction(function()
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local PageStack1 = SetupResult.state.activeContext(false).pageStack
 		local Key1 = PageStack1[#PageStack1].key
@@ -611,20 +605,20 @@ DescribeFunction("the scrim under an overlay page", function()
 	ItFunction("draws a container over both panes on the rect its selected subtab is laid out at, after another subtab", function()
 		-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2, _, SetupResult4 = setup(Vector2.new(1500, 1000), config1)
-		local v2 = "ExperienceDetail"
-		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
-		end)
-		local v3 = "ProfilePlatform"
+		local v3 = "ExperienceDetail"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v3 (copy)
 			SetupResult.commands.navigate(v3)
 		end)
-		local v4 = "Friends"
+		local v4 = "ProfilePlatform"
 		ActFunction(function()
 			-- upvalues: SetupResult (copy), v4 (copy)
 			SetupResult.commands.navigate(v4)
+		end)
+		local v5 = "Friends"
+		ActFunction(function()
+			-- upvalues: SetupResult (copy), v5 (copy)
+			SetupResult.commands.navigate(v5)
 		end)
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local PageStackEntry = PageStack[#PageStack]
@@ -675,46 +669,46 @@ DescribeFunction("the scrim under an overlay page", function()
 		ItFunction("does not count it when another tab's split changes the content width only", function()
 			-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval), coveredRoutes (copy)
 			local SetupResult, _, _, _, SetupResult5 = setup(Vector2.new(1500, 1000), config1)
-			local v2 = "ExperienceDetail"
-			ActFunction(function()
-				-- upvalues: SetupResult (copy), v2 (copy)
-				SetupResult.commands.navigate(v2)
-			end)
-			local v3 = "ProfilePlatform"
+			local v3 = "ExperienceDetail"
 			ActFunction(function()
 				-- upvalues: SetupResult (copy), v3 (copy)
 				SetupResult.commands.navigate(v3)
 			end)
-			local v4 = "Chat"
+			local v4 = "ProfilePlatform"
 			ActFunction(function()
 				-- upvalues: SetupResult (copy), v4 (copy)
 				SetupResult.commands.navigate(v4)
 			end)
-			table.clear(SetupResult5.host.recorded.telemetry)
-			local v5 = "ExperienceDetail"
+			local v5 = "Chat"
 			ActFunction(function()
 				-- upvalues: SetupResult (copy), v5 (copy)
 				SetupResult.commands.navigate(v5)
+			end)
+			table.clear(SetupResult5.host.recorded.telemetry)
+			local v6 = "ExperienceDetail"
+			ActFunction(function()
+				-- upvalues: SetupResult (copy), v6 (copy)
+				SetupResult.commands.navigate(v6)
 			end)
 			ExpectFunction((coveredRoutes(SetupResult5.host))).toEqual({ "ExperienceDetail", "Home" })
 		end)
 		ItFunction("counts it when both panes' rect changes with no resize", function()
 			-- upvalues: setup (upval), config1 (upval), ActFunction (upval), ExpectFunction (upval), coveredRoutes (copy)
 			local SetupResult, _, _, _, SetupResult5 = setup(Vector2.new(1500, 1000), config1)
-			local v2 = "ExperienceDetail"
-			ActFunction(function()
-				-- upvalues: SetupResult (copy), v2 (copy)
-				SetupResult.commands.navigate(v2)
-			end)
-			local v3 = "ProfilePlatform"
+			local v3 = "ExperienceDetail"
 			ActFunction(function()
 				-- upvalues: SetupResult (copy), v3 (copy)
 				SetupResult.commands.navigate(v3)
 			end)
-			local v4 = "Chat"
+			local v4 = "ProfilePlatform"
 			ActFunction(function()
 				-- upvalues: SetupResult (copy), v4 (copy)
 				SetupResult.commands.navigate(v4)
+			end)
+			local v5 = "Chat"
+			ActFunction(function()
+				-- upvalues: SetupResult (copy), v5 (copy)
+				SetupResult.commands.navigate(v5)
 			end)
 			table.clear(SetupResult5.host.recorded.telemetry)
 			ActFunction(function()
@@ -725,11 +719,14 @@ DescribeFunction("the scrim under an overlay page", function()
 		end)
 	end)
 	ItFunction("renders no covered frame when a page covers an overlay or a pop returns to it", function()
-		-- upvalues: setup (upval), config (upval), ActFunction (upval), ExpectFunction (upval)
+		-- upvalues: setup (upval), v2 (upval), Total (upval), config (upval), ActFunction (upval), ExpectFunction (upval)
 		local SetupResult, SetupResult2 = setup(Vector2.new(600, 1000))
 		
 		local function take()
-			-- upvalues: config (upval)
+			-- upvalues: v2 (upval), Total (upval), config (upval)
+			local PageScrim = (v2.renders.PageScrim or 0) - Total
+			Total += PageScrim
+			config.pageScrim = PageScrim
 			local NewSplitPaneLayout = config.splitPaneLayout + config.headerKeyFrame + config.pageScrim
 			
 			for _, value in config.entryFrame do
@@ -745,25 +742,24 @@ DescribeFunction("the scrim under an overlay page", function()
 			}
 			config.splitPaneLayout = 0
 			config.headerKeyFrame = 0
-			config.pageScrim = 0
 			table.clear(config.entryFrame)
 			
 			return config1
 		end
 		
 		take()
-		local v2 = "ProfilePlatform"
+		local v3 = "ProfilePlatform"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v2 (copy)
-			SetupResult.commands.navigate(v2)
+			-- upvalues: SetupResult (copy), v3 (copy)
+			SetupResult.commands.navigate(v3)
 		end)
 		local TakeResult = take()
 		local PageStack = SetupResult.state.activeContext(false).pageStack
 		local ByTestId = SetupResult2.getByTestId(`PageScrim-{PageStack[#PageStack].key}`)
-		local v3 = "Prompt"
+		local v4 = "Prompt"
 		ActFunction(function()
-			-- upvalues: SetupResult (copy), v3 (copy)
-			SetupResult.commands.navigate(v3)
+			-- upvalues: SetupResult (copy), v4 (copy)
+			SetupResult.commands.navigate(v4)
 		end)
 		local TakeResult1 = take()
 		local Visible = ByTestId.Visible

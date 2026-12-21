@@ -81,7 +81,7 @@ DescribeFunction("createChromePolicy", function()
 		Callback()
 		local IsActionAvailableFunction = CreateChromePolicyModule((experiments({}))).isActionAvailable
 		local Collapsed = context("collapsed", true, "Pointer")
-		ExpectFunction(IsActionAvailableFunction("notifications", Collapsed, false)).toBe(true)
+		ExpectFunction(IsActionAvailableFunction("notifications", Collapsed, false)).toBe(false)
 		ExpectFunction(IsActionAvailableFunction("search", Collapsed, false)).toBe(false)
 		ExpectFunction(CreateChromePolicyModule((experiments({ SearchBar = true }))).isActionAvailable("search", Collapsed, false)).toBe(true)
 		ExpectFunction(IsActionAvailableFunction("splitPane", Collapsed, false)).toBe(true)
@@ -126,6 +126,49 @@ DescribeFunction("createChromePolicy", function()
 		ExpectFunction(userInfoAvailable({}, false)).toBe(false)
 		ExpectFunction(userInfoAvailable({ UseGridPageLayout = false }, true)).toBe(false)
 		ExpectFunction(userInfoAvailable({ UseGridPageLayout = true }, false)).toBe(true)
+	end)
+	ItFunction("shows the bell by the Notifications policy, hidden by notificationsCanAccessStream only with FFlagNotificationsComplianceShouldRestrictStream", function()
+		-- upvalues: DefaultHostFlagsModule (upval), Callback (upval), CreateChromePolicyModule (upval), experiments (upval), context (upval), ExpectFunction (upval)
+		local function available(FFlagNotificationsComplianceShouldRestrictStream, p1)
+			-- upvalues: DefaultHostFlagsModule (upval), Callback (upval), CreateChromePolicyModule (upval), experiments (upval), context (upval)
+			local DefaultHostFlagsModuleResult = DefaultHostFlagsModule()
+			DefaultHostFlagsModuleResult.FFlagNotificationsComplianceShouldRestrictStream = FFlagNotificationsComplianceShouldRestrictStream
+			Callback({ flags = DefaultHostFlagsModuleResult })
+			
+			return CreateChromePolicyModule((experiments(p1))).isActionAvailable("notifications", context("collapsed", true, "Pointer"), false)
+		end
+		
+		ExpectFunction(available(false, {})).toBe(false)
+		ExpectFunction(available(false, { Notifications = false })).toBe(false)
+		ExpectFunction(available(true, {})).toBe(false)
+		ExpectFunction(available(false, { Notifications = true })).toBe(true)
+		ExpectFunction(available(false, {
+			Notifications = true,
+			notificationsCanAccessStream = true
+		})).toBe(true)
+		ExpectFunction(available(true, {
+			Notifications = true,
+			notificationsCanAccessStream = true
+		})).toBe(false)
+		ExpectFunction(available(true, {
+			Notifications = true,
+			notificationsCanAccessStream = false
+		})).toBe(true)
+		ExpectFunction(available(true, { Notifications = true })).toBe(true)
+	end)
+	ItFunction("reads the Notifications policy on every call, so a policy write shows at once", function()
+		-- upvalues: Callback (upval), CreateChromePolicyModule (upval), experiments (upval), context (upval), ExpectFunction (upval)
+		Callback()
+		local config = { Notifications = true }
+		local IsActionAvailableFunction = CreateChromePolicyModule((experiments(config))).isActionAvailable
+		local Collapsed = context("collapsed", true, "Pointer")
+		ExpectFunction(IsActionAvailableFunction("notifications", Collapsed, false)).toBe(true)
+		config.Notifications = false
+		ExpectFunction(IsActionAvailableFunction("notifications", Collapsed, false)).toBe(false)
+	end)
+	ItFunction("keeps buyRobux available whatever the policies read", function()
+		-- upvalues: CreateChromePolicyModule (upval), experiments (upval), ExpectFunction (upval), context (upval)
+		ExpectFunction(CreateChromePolicyModule((experiments({ Notifications = false }))).isActionAvailable("buyRobux", context("collapsed", true, "Pointer"), false)).toBe(true)
 	end)
 	ItFunction("hides userInfo while the host has no local user, so the bar never counts it", function()
 		-- upvalues: context (upval), Callback (upval), CreateChromePolicyModule (upval), experiments (upval), ExpectFunction (upval)

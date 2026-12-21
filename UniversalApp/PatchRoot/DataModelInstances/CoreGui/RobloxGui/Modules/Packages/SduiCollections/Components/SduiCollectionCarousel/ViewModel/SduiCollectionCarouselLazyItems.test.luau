@@ -19,17 +19,13 @@ Jest.mock(Parent.SduiCollections.createItemRecords, function()
 	return function(Tbl)
 		-- upvalues: Count (upval), RequireActualResult (copy)
 		local Copy = table.clone(Tbl)
+		local ZIndexOfFunction = Tbl.zIndexOf
 		
-		function Copy.tags()
-			-- upvalues: Count (upval)
-			return (setmetatable({}, {
-				__index = function()
-					-- upvalues: Count (upval)
-					Count += 1
-					
-					return nil
-				end
-			}))
+		function Copy.zIndexOf(p1)
+			-- upvalues: Count (upval), ZIndexOfFunction (copy)
+			Count += 1
+			
+			return if ZIndexOfFunction then ZIndexOfFunction(p1) else nil
 		end
 		
 		return RequireActualResult(Copy)

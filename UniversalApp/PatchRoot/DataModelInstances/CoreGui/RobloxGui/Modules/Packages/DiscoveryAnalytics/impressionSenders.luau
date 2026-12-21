@@ -93,11 +93,9 @@ return table.freeze({
 					sortPos = p8.sortPos,
 					gameSetTypeId = p8.gameSortId,
 					gameSetTargetId = p8.gameSetTargetId,
-					pageId = p8.pageId,
 					componentType = p8.componentType,
 					locale = require(Parent.Localization.createLocalizationStore).getLocalizationStore().getLocaleId(false),
 					appliedFilters = p8.appliedFilters,
-					loadSource = p8.loadSource,
 					sortSubId = p8.sortSubId
 				},
 				mobileAdvertisingId = if HostFlagsModule().FFlagLuaAppGameImpressionsMobileAdsId then DeviceIdsModule.mobileAdvertisingId() else nil
@@ -149,7 +147,6 @@ return table.freeze({
 					seeAllFlag = 1,
 					gameSetTypeId = p8.gameSortId,
 					gameSetTargetId = p8.gameSetTargetId,
-					pageId = p8.pageId,
 					locale = require(Parent.Localization.createLocalizationStore).getLocalizationStore().getLocaleId(false),
 					appliedFilters = p8.appliedFilters
 				},

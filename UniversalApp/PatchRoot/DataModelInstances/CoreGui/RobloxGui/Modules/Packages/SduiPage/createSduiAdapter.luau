@@ -1,6 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("SduiPage").Parent
 local GetRuntimeHostFunction = require(Parent.Host.RuntimeHost).getRuntimeHost
 local CommitPageSessionModule = require(Parent.PageRuntime.commitPageSession)
+local CodecsModule = require(Parent.HttpClient.codecs)
 local InjectMrRouterHeadersFunction = require(Parent.HttpClient.mrRouterHeaders).injectMrRouterHeaders
 local SduiRequestUrlFunction = require(Parent.HttpClient.buildRequest).sduiRequestUrl
 local TypedCryoModule = require(Parent.TypedCryo.TypedCryo)
@@ -43,7 +44,7 @@ local ResolvePackageFunction = SduiProtoModule.resolvePackage
 local Frozen = table.freeze({})
 
 return function(p1, p2, p3, p4)
-	-- upvalues: GetSduiDefinitionModule (copy), ResolveDataKeyModule (copy), ResolveSduiRouteIdentityModule (copy), GetSduiClientPageScopeModule (copy), CreateSduiRouteInfoModule (copy), SduiRequestSourcesModule (copy), Frozen (copy), SduiTemplateRequestModule (copy), ReadHostFlagsModule (copy), GetRuntimeHostFunction (copy), BuildPageRequestModule (copy), AddSduiProtocolFieldsModule (copy), GetSduiLoggerFunction (copy), SduiErrorsModule (copy), GetSduiParseHelpersFunction (copy), CommitPageSessionModule (copy), SduiRequestUrlFunction (copy), GetSduiRequestEndpointForCountersModule (copy), GetSduiPageAnalyticsFunction (copy), GetSduiLoadTimerFunction (copy), SduiLoadTimerModule (copy), GetSduiRetryPolicyFunction (copy), ResolvePackageFunction (copy), DecodeSduiResponseModule (copy), BodyDecoderFunction (copy), TemplateLocaleModule (copy), HostFlagsModule (copy), InjectMrRouterHeadersFunction (copy), CreateSduiStreamingResponseHandlerModule (copy), Tbl (copy), DeriveSduiDataModule (copy), GetSduiTemplateStoreModule (copy), InputDataHooksModule (copy), HandleSduiApiResponseModule (copy), GetSduiProtobufResponseHelpersFunction (copy), TypedCryoModule (copy), ProcessClientHintsModule (copy), ResolveSduiCacheEntryModule (copy), ResolveRootEntryModule (copy), SendSduiSettledTelemetryModule (copy)
+	-- upvalues: GetSduiDefinitionModule (copy), ResolveDataKeyModule (copy), ResolveSduiRouteIdentityModule (copy), GetSduiClientPageScopeModule (copy), CreateSduiRouteInfoModule (copy), SduiRequestSourcesModule (copy), Frozen (copy), SduiTemplateRequestModule (copy), ReadHostFlagsModule (copy), GetRuntimeHostFunction (copy), BuildPageRequestModule (copy), AddSduiProtocolFieldsModule (copy), GetSduiLoggerFunction (copy), SduiErrorsModule (copy), GetSduiParseHelpersFunction (copy), CommitPageSessionModule (copy), SduiRequestUrlFunction (copy), GetSduiRequestEndpointForCountersModule (copy), GetSduiPageAnalyticsFunction (copy), GetSduiLoadTimerFunction (copy), SduiLoadTimerModule (copy), GetSduiRetryPolicyFunction (copy), ResolvePackageFunction (copy), DecodeSduiResponseModule (copy), BodyDecoderFunction (copy), TemplateLocaleModule (copy), HostFlagsModule (copy), InjectMrRouterHeadersFunction (copy), CreateSduiStreamingResponseHandlerModule (copy), Tbl (copy), DeriveSduiDataModule (copy), GetSduiTemplateStoreModule (copy), InputDataHooksModule (copy), HandleSduiApiResponseModule (copy), GetSduiProtobufResponseHelpersFunction (copy), TypedCryoModule (copy), ProcessClientHintsModule (copy), ResolveSduiCacheEntryModule (copy), ResolveRootEntryModule (copy), SendSduiSettledTelemetryModule (copy), CodecsModule (copy)
 	local SduiDefinitionModule = GetSduiDefinitionModule(p1)
 	assert(SduiDefinitionModule, `page {p1.name}: an sdui adapter needs the definition's "sduiPage" block`)
 	local Data = p1.data
@@ -197,11 +198,11 @@ return function(p1, p2, p3, p4)
 	local SduiPageAnalytics = GetSduiPageAnalyticsFunction()
 	local Route = p1.route
 	local SduiRequestStatus = GetSduiLoadTimerFunction().SduiRequestStatus
+	local Timer = nil
 	local v5 = nil
-	local v6 = nil
 	local PresentResult = SduiLoadTimerModule.present(function()
-		-- upvalues: v6 (ref)
-		return v6
+		-- upvalues: v5 (ref)
+		return v5
 	end)
 	local ResolveResult = GetSduiRetryPolicyFunction().resolve(nil)
 	
@@ -211,25 +212,25 @@ return function(p1, p2, p3, p4)
 			SduiPageAnalytics.sendRequestRetryCounter(SurfaceKey, Route, SduiRequestEndpointForCountersModule1, p7)
 		end
 	end
+	local v6 = nil
 	local v7 = nil
-	local v8 = nil
 	
 	local function resolveMessages()
-		-- upvalues: v7 (ref), ResolvePackageFunction (upval), SduiDefinitionModule (copy), v8 (ref)
-		if v7 == nil then
+		-- upvalues: v6 (ref), ResolvePackageFunction (upval), SduiDefinitionModule (copy), v7 (ref)
+		if v6 == nil then
 			local ResolvePackageResult = ResolvePackageFunction(SduiDefinitionModule.proto.package)
-			v7 = ResolvePackageResult[SduiDefinitionModule.proto.response]
-			assert(v7, `ServiceContractsProto {SduiDefinitionModule.proto.package} has no {SduiDefinitionModule.proto.response}`)
+			v6 = ResolvePackageResult[SduiDefinitionModule.proto.response]
+			assert(v6, `ServiceContractsProto {SduiDefinitionModule.proto.package} has no {SduiDefinitionModule.proto.response}`)
 			
 			if SduiDefinitionModule.proto.request then
-				v8 = ResolvePackageResult[SduiDefinitionModule.proto.request]
-				assert(v8, `ServiceContractsProto {SduiDefinitionModule.proto.package} has no {SduiDefinitionModule.proto.request}`)
+				v7 = ResolvePackageResult[SduiDefinitionModule.proto.request]
+				assert(v7, `ServiceContractsProto {SduiDefinitionModule.proto.package} has no {SduiDefinitionModule.proto.request}`)
 			end
 		end
-		return v7, v8
+		return v6, v7
 	end
 	
-	local v9 = nil
+	local v8 = nil
 	
 	local function asRequest(Tbl, p7)
 		-- upvalues: IsJson (copy)
@@ -300,7 +301,7 @@ return function(p1, p2, p3, p4)
 	end
 	
 	local function encodeRequest(_, p7, p8, p9)
-		-- upvalues: encodeItemRequest (copy), SduiRequestEndpointForCountersModule1 (ref), SduiRequestEndpointForCountersModule (copy), CurrentResult (ref), TemplateLocaleModule (upval), SduiLoadTimerModule (upval), v5 (ref), resolveMessages (copy), IsJson (copy), Flag (ref), v2 (ref), v3 (ref), v4 (ref), Templates (copy), SduiTemplateRequestModule (upval), SurfaceKey (copy), BuildPageRequestModule (upval), RequestOptions (copy), config1 (copy), AddSduiProtocolFieldsModule (upval), config (copy), SduiRequestSourcesModuleResult (copy), GetResult (ref), v9 (ref), IsIsStreaming (copy), CreateSduiStreamingResponseHandlerModule (upval), ConfigKey (copy), decodeFrame (copy), asRequest (copy), HostFlagsModule (upval), InjectMrRouterHeadersFunction (upval)
+		-- upvalues: encodeItemRequest (copy), SduiRequestEndpointForCountersModule1 (ref), SduiRequestEndpointForCountersModule (copy), CurrentResult (ref), TemplateLocaleModule (upval), SduiLoadTimerModule (upval), Timer (ref), resolveMessages (copy), IsJson (copy), Flag (ref), v2 (ref), v3 (ref), v4 (ref), Templates (copy), SduiTemplateRequestModule (upval), SurfaceKey (copy), BuildPageRequestModule (upval), RequestOptions (copy), config1 (copy), AddSduiProtocolFieldsModule (upval), config (copy), SduiRequestSourcesModuleResult (copy), GetResult (ref), v8 (ref), IsIsStreaming (copy), CreateSduiStreamingResponseHandlerModule (upval), ConfigKey (copy), decodeFrame (copy), asRequest (copy), HostFlagsModule (upval), InjectMrRouterHeadersFunction (upval)
 		if p9 and p9.item then
 			return (encodeItemRequest(p9.item, p8))
 		end
@@ -313,7 +314,7 @@ return function(p1, p2, p3, p4)
 			WrapResult.logUiRequestQueued()
 			WrapResult.logUiRequestSent()
 		end
-		v5 = WrapResult
+		Timer = WrapResult
 		local _, ResolveMessagesResult2 = resolveMessages()
 		local HasResolveMessagesResult = ResolveMessagesResult2 ~= nil or IsJson
 		local PostBody = nil
@@ -350,13 +351,13 @@ return function(p1, p2, p3, p4)
 			PostBody = Fields
 		end
 		local t = {}
-		local v10 = v9
+		local v9 = v8
 		
-		if v10 then
-			v10.isDone = true
+		if v9 then
+			v9.isDone = true
 		end
-		v9 = nil
-		local v11 = nil
+		v8 = nil
+		local v10 = nil
 		
 		if IsIsStreaming and p9 then
 			local PublishFunction = p9.publish
@@ -390,18 +391,18 @@ return function(p1, p2, p3, p4)
 					end
 				})
 			}
-			v11 = Stream
-			v9 = Stream
+			v10 = Stream
+			v8 = Stream
 		end
 		return {
 			request = asRequest(PostBody, ResolveMessagesResult2),
-			onMessage = if v11 then v11.handler.handleChunk else nil,
+			onMessage = if v10 then v10.handler.handleChunk else nil,
 			headers = if HostFlagsModule().FFlagSduiMrRouterHeaders then InjectMrRouterHeadersFunction(t) else nil
 		}
 	end
 	
 	local function decode(Body, _, p7)
-		-- upvalues: resolveMessages (copy), SduiLoadTimerModule (upval), SduiRequestStatus (copy), DecodeSduiResponseModule (upval), IsJson1 (copy), BodyDecoderFunction (upval), SurfaceKey (copy), ConfigKey (copy), v5 (ref), v9 (ref), Tbl (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), GetSduiParseHelpersFunction (upval)
+		-- upvalues: resolveMessages (copy), SduiLoadTimerModule (upval), SduiRequestStatus (copy), DecodeSduiResponseModule (upval), IsJson1 (copy), BodyDecoderFunction (upval), SurfaceKey (copy), ConfigKey (copy), Timer (ref), v8 (ref), Tbl (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), GetSduiParseHelpersFunction (upval)
 		local ResolveMessagesResult = resolveMessages()
 		
 		if p7 then
@@ -422,18 +423,18 @@ return function(p1, p2, p3, p4)
 				configCacheKey = ConfigKey
 			})
 		else
-			local LoadTimer = v5
+			local LoadTimer = Timer
 			
 			if LoadTimer then
 				LoadTimer.logUiResponseReceived()
 				LoadTimer.updateRequestStatus(SduiRequestStatus.LoadedFromNetwork)
 			end
-			local v10 = v9
+			local v9 = v8
 			
-			if v10 then
-				local FinalizeResult = v10.handler.finalize(Body)
-				v10.isDone = true
-				v9 = nil
+			if v9 then
+				local FinalizeResult = v9.handler.finalize(Body)
+				v9.isDone = true
+				v8 = nil
 				
 				if FinalizeResult.isOk then
 					return Tbl
@@ -466,8 +467,8 @@ return function(p1, p2, p3, p4)
 	local HasDataRequest: boolean = DataRequest ~= nil or DerivedFrom ~= nil or SduiDefinitionModule.noData == true
 	local BuildEntry = if p2 then p2.buildEntry else nil
 	local OnEntryFailed = if p2 then p2.onEntryFailed else nil
-	local v10 = nil
-	local v11 = if DataRequest then require(script.Parent.createDataRequestSource)(DataRequest, ConfigKey, p2, P2, RequestOptions, function(p7)
+	local v9 = nil
+	local v10 = if DataRequest then require(script.Parent.createDataRequestSource)(DataRequest, ConfigKey, p2, P2, RequestOptions, function(p7)
 		-- upvalues: reportHookError (copy)
 		reportHookError("session commit", p7)
 	end, function(p7, p8)
@@ -479,36 +480,36 @@ return function(p1, p2, p3, p4)
 		end
 	end) else nil
 	local DeriveSduiDataModuleResult = if DerivedFrom then DeriveSduiDataModule(DerivedFrom, function()
-		-- upvalues: v10 (ref)
-		v10 = "data"
+		-- upvalues: v9 (ref)
+		v9 = "data"
 	end) else nil
 	
 	local function readData(p7)
-		-- upvalues: v11 (copy), DeriveSduiDataModuleResult (copy)
-		return if v11 then v11.read(p7) elseif DeriveSduiDataModuleResult then DeriveSduiDataModuleResult.readData(p7) else nil
+		-- upvalues: v10 (copy), DeriveSduiDataModuleResult (copy)
+		return if v10 then v10.read(p7) elseif DeriveSduiDataModuleResult then DeriveSduiDataModuleResult.readData(p7) else nil
 	end
 	
 	local function buildEntries(_)
-		-- upvalues: BuildEntry (copy), readData (copy), P2 (copy), reportHookError (copy), v10 (ref), SurfaceKey (copy)
-		local v12 = true
-		local v13 = nil
+		-- upvalues: BuildEntry (copy), readData (copy), P2 (copy), reportHookError (copy), v9 (ref), SurfaceKey (copy)
+		local v11 = true
+		local v12 = nil
 		
 		if BuildEntry then
-			v12, v153 = pcall(BuildEntry, readData, P2)
+			v11, v154 = pcall(BuildEntry, readData, P2)
 		end
-		if not v12 then
-			reportHookError("buildEntry", v13)
+		if not v11 then
+			reportHookError("buildEntry", v12)
 		end
-		if not v12 or v13 == nil then
-			v10 = "entry"
+		if not v11 or v12 == nil then
+			v9 = "entry"
 			error(`{SurfaceKey}: buildEntry built no entry`, 0)
 		end
 		return {
 			{
-				robloxComponentType = v13.robloxComponentType,
-				identifier = v13.identifier,
-				componentInputData = v13.componentInputData,
-				componentInputDataGetter = v13.componentInputDataGetter
+				robloxComponentType = v12.robloxComponentType,
+				identifier = v12.identifier,
+				componentInputData = v12.componentInputData,
+				componentInputDataGetter = v12.componentInputDataGetter
 			}
 		}
 	end
@@ -601,7 +602,7 @@ return function(p1, p2, p3, p4)
 	end
 	
 	local function applyResponse(p7, p8, p9, p10, IsStoredCopy)
-		-- upvalues: Tbl (upval), InputDataHooksModule (upval), Flag1 (ref), HandleSduiApiResponseModule (upval), SurfaceKey (copy), ConfigKey (copy), GetSduiProtobufResponseHelpersFunction (upval), Templates (copy), parseTemplates (copy), HasDataRequest (copy), buildEntries (copy), BuildNextPageUrl (ref), BuildNextPagePostBody (ref), SduiDefinitionModule (copy), createSduiRouteInfo (copy), ProcessClientHintsModule (upval), v1 (ref), CurrentResult (ref), v5 (ref), GetSduiParseHelpersFunction (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), SduiRequestUrlResult (copy), SurfaceRevision (copy), self1 (copy), TypedCryoModule (upval), PresentResult (copy), SduiClientPageScopeModule (copy), rebuildStale (copy)
+		-- upvalues: Tbl (upval), InputDataHooksModule (upval), Flag1 (ref), HandleSduiApiResponseModule (upval), SurfaceKey (copy), ConfigKey (copy), GetSduiProtobufResponseHelpersFunction (upval), Templates (copy), parseTemplates (copy), HasDataRequest (copy), buildEntries (copy), BuildNextPageUrl (ref), BuildNextPagePostBody (ref), SduiDefinitionModule (copy), createSduiRouteInfo (copy), ProcessClientHintsModule (upval), v1 (ref), CurrentResult (ref), Timer (ref), GetSduiParseHelpersFunction (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), SduiRequestUrlResult (copy), SurfaceRevision (copy), self1 (copy), TypedCryoModule (upval), PresentResult (copy), SduiClientPageScopeModule (copy), rebuildStale (copy)
 		if p7 == Tbl then
 			return p8
 		end
@@ -614,7 +615,7 @@ return function(p1, p2, p3, p4)
 		local NoShouldMergeIntoPreviousResponse = if p10 then true elseif Stream then Stream.shouldMergeIntoPreviousResponse == nil or Stream.shouldMergeIntoPreviousResponse else nil
 		Flag1 = true
 		local Success, Result = pcall(function()
-			-- upvalues: HandleSduiApiResponseModule (upval), StreamFrame (copy), SurfaceKey (upval), ConfigKey (upval), GetSduiProtobufResponseHelpersFunction (upval), Templates (upval), parseTemplates (upval), HasDataRequest (upval), buildEntries (upval), InputDataHooksModuleResult (copy), InputDataHooksModuleResult2 (copy), BuildNextPageUrl (upval), BuildNextPagePostBody (upval), NoShouldMergeIntoPreviousResponse (copy), IsStoredCopy (copy), p9 (copy), SduiDefinitionModule (upval), createSduiRouteInfo (upval), ProcessClientHintsModule (upval), p10 (copy), v1 (upval), CurrentResult (upval), Stream (copy), v5 (upval)
+			-- upvalues: HandleSduiApiResponseModule (upval), StreamFrame (copy), SurfaceKey (upval), ConfigKey (upval), GetSduiProtobufResponseHelpersFunction (upval), Templates (upval), parseTemplates (upval), HasDataRequest (upval), buildEntries (upval), InputDataHooksModuleResult (copy), InputDataHooksModuleResult2 (copy), BuildNextPageUrl (upval), BuildNextPagePostBody (upval), NoShouldMergeIntoPreviousResponse (copy), IsStoredCopy (copy), p9 (copy), SduiDefinitionModule (upval), createSduiRouteInfo (upval), ProcessClientHintsModule (upval), p10 (copy), v1 (upval), CurrentResult (upval), Stream (copy), Timer (upval)
 			return HandleSduiApiResponseModule(StreamFrame, {
 				surfaceKey = SurfaceKey,
 				configCacheKey = ConfigKey,
@@ -637,7 +638,7 @@ return function(p1, p2, p3, p4)
 				enableTemplateCache = SduiDefinitionModule.enableTemplateCache,
 				isTemplateApiResponse = Templates ~= nil,
 				requestLocale = if p10 then p10.locale else CurrentResult,
-				loadTimer = if p10 then p10.timer elseif Stream then Stream.timer else v5
+				loadTimer = if p10 then p10.timer elseif Stream then Stream.timer else Timer
 			})
 		end)
 		Flag1 = false
@@ -811,18 +812,19 @@ return function(p1, p2, p3, p4)
 		return ApplyResponseResult, Flag
 	end
 	
-	local function sendSettledEvents(p14, p15, WrapResult)
-		-- upvalues: SduiRequestStatus (copy), SendSduiSettledTelemetryModule (upval), SurfaceKey (copy), Route (copy)
+	local function sendSettledEvents(p14, p15, Timer, p16)
+		-- upvalues: SduiRequestStatus (copy), SendSduiSettledTelemetryModule (upval), SurfaceKey (copy), Route (copy), IsJson1 (copy), ConfigKey (copy)
 		local Response = p14.response
 		local StatusCode = if Response then Response.statusCode else nil
 		
-		if WrapResult and (StatusCode ~= nil and StatusCode >= 400 or not p14.isOk and Response == nil) then
-			WrapResult.updateRequestStatus(SduiRequestStatus.FailedToLoad)
+		if Timer and (StatusCode ~= nil and StatusCode >= 400 or not p14.isOk and Response == nil) then
+			Timer.updateRequestStatus(SduiRequestStatus.FailedToLoad)
 		end
 		SendSduiSettledTelemetryModule(SurfaceKey, Route, p15, {
 			isOk = p14.isOk,
 			response = Response,
-			isDropped = p14.isDropped
+			isDropped = p14.isDropped,
+			undecodedBody = if IsJson1 or p16 then nil else { name = ConfigKey, timer = Timer }
 		})
 	end
 	
@@ -869,7 +871,7 @@ return function(p1, p2, p3, p4)
 			return if p14 == Tbl then nil elseif type(p14) == "table" and p14.streamFrame ~= nil then p14.streamFrame else p14
 		end,
 		recover = function(p14)
-			-- upvalues: GetSduiLoggerFunction (upval), SduiErrorsModule (upval), SurfaceKey (copy), applyResponse (copy), GetSduiParseHelpersFunction (upval), v5 (ref), SduiLoadTimerModule (upval), SduiRequestStatus (copy)
+			-- upvalues: GetSduiLoggerFunction (upval), SduiErrorsModule (upval), SurfaceKey (copy), applyResponse (copy), GetSduiParseHelpersFunction (upval), Timer (ref), SduiLoadTimerModule (upval), SduiRequestStatus (copy)
 			local function _(Message)
 				-- upvalues: GetSduiLoggerFunction (upval), SduiErrorsModule (upval), SurfaceKey (upval)
 				GetSduiLoggerFunction().reportError(SduiErrorsModule.SduiErrorType.FailedToApplyFallbackResponse, { message = Message, name = SurfaceKey }, SurfaceKey)
@@ -898,23 +900,23 @@ return function(p1, p2, p3, p4)
 				
 				return nil
 			end
-			local v12 = v5
+			local Timer1 = Timer
 			
-			if v12 then
-				SduiLoadTimerModule.wrap(v12.timer).updateRequestStatus(SduiRequestStatus.LoadedFromCache)
+			if Timer1 then
+				SduiLoadTimerModule.wrap(Timer1.timer).updateRequestStatus(SduiRequestStatus.LoadedFromCache)
 			end
 			return Result
 		end,
 		nextPage = function(p14, p15)
 			-- upvalues: ResolveSduiCacheEntryModule (upval), ConfigKey (copy)
-			local P70 = p15 or {}
-			local ResolveSduiCacheEntryModuleResult = ResolveSduiCacheEntryModule(if p14 then p14.entries else nil, ConfigKey, P70.identifier)
+			local P71 = p15 or {}
+			local ResolveSduiCacheEntryModuleResult = ResolveSduiCacheEntryModule(if p14 then p14.entries else nil, ConfigKey, P71.identifier)
 			local NextPageUrl = if ResolveSduiCacheEntryModuleResult then ResolveSduiCacheEntryModuleResult.nextPageUrl else nil
 			
 			if NextPageUrl == nil or NextPageUrl == "" then
 				return nil
 			else
-				local LoadTimer = P70.loadTimer
+				local LoadTimer = P71.loadTimer
 				
 				return {
 					payload = {
@@ -925,14 +927,14 @@ return function(p1, p2, p3, p4)
 			end
 		end,
 		deriveData = if DeriveSduiDataModuleResult then DeriveSduiDataModuleResult.deriveData else nil,
-		applyWith = if v11 then v11.applyWith else nil,
+		applyWith = if v10 then v10.applyWith else nil,
 		beginItem = if ItemRefresh then beginItem else nil,
 		applyItem = if ItemRefresh then applyItem else nil,
 		retry = ResolveResult,
 		priority = GetSduiRetryPolicyFunction().getRequestPriority(),
 		requestTimeoutSec = GetSduiRetryPolicyFunction().getFetchTimeoutSec(),
 		onSettled = function(Tbl)
-			-- upvalues: sendSettledEvents (copy), SduiRequestEndpointForCountersModule (copy), SduiLoadTimerModule (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), Replaced (copy), SurfaceKey (copy), HasDataRequest (copy), v10 (ref), v11 (copy), v5 (ref), SduiRequestStatus (copy), OnEntryFailed (copy), P2 (copy), reportHookError (copy), Flag (ref), Templates (copy), CommitPageSessionModule (upval), RequestOptions (copy), v2 (ref), GetResult (ref), v3 (ref), v4 (ref), OnResponse (copy), v9 (ref), SduiRequestEndpointForCountersModule1 (ref)
+			-- upvalues: sendSettledEvents (copy), SduiRequestEndpointForCountersModule (copy), SduiLoadTimerModule (upval), GetSduiLoggerFunction (upval), SduiErrorsModule (upval), Replaced (copy), SurfaceKey (copy), HasDataRequest (copy), v9 (ref), v10 (copy), Timer (ref), SduiRequestStatus (copy), OnEntryFailed (copy), P2 (copy), reportHookError (copy), Flag (ref), Templates (copy), CommitPageSessionModule (upval), RequestOptions (copy), v2 (ref), GetResult (ref), v3 (ref), v4 (ref), OnResponse (copy), v8 (ref), CodecsModule (upval), GetSduiParseHelpersFunction (upval), SduiRequestEndpointForCountersModule1 (ref)
 			if Tbl.item then
 				sendSettledEvents(Tbl, SduiRequestEndpointForCountersModule, if Tbl.item.timer then SduiLoadTimerModule.wrap(Tbl.item.timer) else nil)
 				
@@ -949,24 +951,24 @@ return function(p1, p2, p3, p4)
 				if HasDataRequest and not Tbl.isOk then
 					local Response = Tbl.response
 					local IsStatusCodeBelow: boolean = Response ~= nil and (Response.statusCode >= 200 and Response.statusCode < 300)
-					local V92 = v10 or (if v11 and (v11.hasFailed() or IsStatusCodeBelow and not v11.isReady()) then "data" else "templates")
+					local V93 = v9 or (if v10 and (v10.hasFailed() or IsStatusCodeBelow and not v10.isReady()) then "data" else "templates")
 					
-					if V92 == "data" and IsStatusCodeBelow and v11 and v11.hasFailed() then
+					if V93 == "data" and IsStatusCodeBelow and v10 and v10.hasFailed() then
 						Tbl1 = table.clone(Tbl)
 						Tbl1.isOk = true
 					end
-					if V92 == "data" and v5 then
-						v5.updateRequestStatus(SduiRequestStatus.FailedToLoad)
+					if V93 == "data" and Timer then
+						Timer.updateRequestStatus(SduiRequestStatus.FailedToLoad)
 					end
 					if OnEntryFailed then
-						local Success, Result = pcall(OnEntryFailed, V92, P2)
+						local Success, Result = pcall(OnEntryFailed, V93, P2)
 						
 						if not Success then
 							reportHookError("onEntryFailed", Result)
 						end
 					end
 				end
-				v10 = nil
+				v9 = nil
 				
 				if Tbl.isOk and Tbl.page == nil and Flag then
 					if not Templates then
@@ -975,11 +977,11 @@ return function(p1, p2, p3, p4)
 							reportHookError("session commit", p14)
 						end)
 					end
-					local v12 = v3
-					local v13 = v4
+					local v11 = v3
+					local v12 = v4
 					
-					if OnResponse ~= nil and v12 ~= nil and v13 ~= nil then
-						local Success1, Result1 = pcall(OnResponse, v12, v13, P2)
+					if OnResponse ~= nil and v11 ~= nil and v12 ~= nil then
+						local Success1, Result1 = pcall(OnResponse, v11, v12, P2)
 						
 						if not Success1 then
 							reportHookError("onResponse", Result1)
@@ -989,13 +991,32 @@ return function(p1, p2, p3, p4)
 				if Tbl.page == nil then
 					v3 = nil
 				end
-				local v14 = v9
+				local v13 = v8
+				local Flag1 = false
 				
-				if v14 then
-					v14.isDone = true
-					v9 = nil
+				if v13 then
+					v8 = nil
+					local Response = Tbl.response
+					
+					if not Tbl.isOk and not Tbl.isDropped and Response and CodecsModule.isSuccess(Response.statusCode) and CodecsModule.isJsonResponse(Response) then
+						Flag1 = true
+						local FinalizeResult = v13.handler.finalize(Response.responseBody or "")
+						
+						if not FinalizeResult.isOk then
+							if Timer then
+								Timer.logUiResponseReceived()
+								Timer.updateRequestStatus(SduiRequestStatus.LoadedFromNetwork)
+								Timer.updateRequestStatus(SduiRequestStatus.FailedToLoad)
+							end
+							GetSduiLoggerFunction().reportError(SduiErrorsModule.SduiErrorType.FailedToFetchPage, {
+								message = GetSduiParseHelpersFunction().stringifyValue(FinalizeResult.value),
+								name = SurfaceKey
+							}, SurfaceKey)
+						end
+					end
+					v13.isDone = true
 				end
-				sendSettledEvents(Tbl1, SduiRequestEndpointForCountersModule1, v5)
+				sendSettledEvents(Tbl1, SduiRequestEndpointForCountersModule1, Timer, Flag1)
 			end
 		end,
 		onStale = function(p14)
@@ -1007,8 +1028,8 @@ return function(p1, p2, p3, p4)
 			mountedMilestone = "SduiComponentMounted",
 			sink = SduiLoadTimerModule.sink(SduiDefinitionModule.configKey or (ResolveDataKeyModuleResult or SurfaceKey), Route),
 			bodyReady = function(p14)
-				-- upvalues: v6 (ref)
-				v6 = p14
+				-- upvalues: v5 (ref)
+				v5 = p14
 			end,
 			servedFromCache = function(p14)
 				-- upvalues: SduiLoadTimerModule (upval), SduiRequestStatus (copy)

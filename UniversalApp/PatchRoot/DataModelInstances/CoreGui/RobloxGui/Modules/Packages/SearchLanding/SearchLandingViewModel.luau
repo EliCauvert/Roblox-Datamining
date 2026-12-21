@@ -7,6 +7,7 @@ local OpenSearchResultsWithQueryParametersModule = require(Parent.SearchAutocomp
 local CreateAutocompleteFetchMemoryModule = require(Parent.SearchAutocomplete.createAutocompleteFetchMemory)
 local SearchAutocompleteModule = require(Parent.SearchAutocomplete.Components.SearchAutocomplete)
 local ConnectSearchConfirmHostModule = require(Parent.SearchAutocomplete.connectSearchConfirmHost)
+local SubmitSearchModule = require(Parent.SearchResults.submitSearch)
 local StartAutocompleteFetchModule = require(Parent.SearchAutocomplete.startAutocompleteFetch)
 local SearchQueryStateStoreModule = require(Parent.SearchHeaderWidget.Generated.StateStores.SearchQueryStateStore)
 local LogCancelModule = require(Parent.SearchHeaderWidget.logCancel)
@@ -15,7 +16,7 @@ local LandingRequestModule = require(SearchLanding.landingRequest)
 local SignalsModule = require(Parent.Signals)
 
 return function(p1)
-	-- upvalues: GetRuntimeHostFunction (copy), GetStoreModule (copy), LogCancelModule (copy), GetSquadsFacadeModule (copy), LandingRequestModule (copy), CreateAutocompleteFetchMemoryModule (copy), OpenSearchResultsWithQueryParametersModule (copy), StartAutocompleteFetchModule (copy), ConnectSearchConfirmHostModule (copy), SignalsModule (copy), HeaderBarHeightModule (copy), SearchAutocompleteModule (copy), SearchQueryStateStoreModule (copy)
+	-- upvalues: GetRuntimeHostFunction (copy), GetStoreModule (copy), LogCancelModule (copy), GetSquadsFacadeModule (copy), LandingRequestModule (copy), CreateAutocompleteFetchMemoryModule (copy), OpenSearchResultsWithQueryParametersModule (copy), StartAutocompleteFetchModule (copy), SubmitSearchModule (copy), ConnectSearchConfirmHostModule (copy), SignalsModule (copy), HeaderBarHeightModule (copy), SearchAutocompleteModule (copy), SearchQueryStateStoreModule (copy)
 	local DisplayStore = GetRuntimeHostFunction().getDisplayStore()
 	local StoreModule = GetStoreModule()
 	local Page = p1.page
@@ -32,21 +33,15 @@ return function(p1)
 	local SearchType1 = if type(SearchType) == "string" and SearchType ~= "" then SearchType else "Games"
 	local IsOmniSearchType = OpenSearchResultsWithQueryParametersModule.isOmniSearchType(SearchType1)
 	p1.whileAttached(function(p2)
-		-- upvalues: IsOmniSearchType (copy), StartAutocompleteFetchModule (upval), SearchType1 (copy), AutocompleteFetchMemoryModule (copy), GetRuntimeHostFunction (upval), ConnectSearchConfirmHostModule (upval), GetResult (copy), SquadsFacadeModule (copy), p1 (copy)
+		-- upvalues: IsOmniSearchType (copy), StartAutocompleteFetchModule (upval), SearchType1 (copy), AutocompleteFetchMemoryModule (copy), GetRuntimeHostFunction (upval), SubmitSearchModule (upval), ConnectSearchConfirmHostModule (upval), GetResult (copy), SquadsFacadeModule (copy), p1 (copy)
 		if IsOmniSearchType then
 			StartAutocompleteFetchModule(p2, SearchType1, AutocompleteFetchMemoryModule)
 		end
-		p2.onDispose(ConnectSearchConfirmHostModule(function(SearchQuery, SearchType)
-			-- upvalues: GetRuntimeHostFunction (upval)
+		p2.onDispose(ConnectSearchConfirmHostModule(function(p3, p4, p5, p6)
+			-- upvalues: GetRuntimeHostFunction (upval), SubmitSearchModule (upval), SearchType1 (upval)
 			GetRuntimeHostFunction().navigation.goBack()
-			GetRuntimeHostFunction().showDialog({
-				route = "PortPlaceholder",
-				routeParameters = {
-					surface = "SearchResults",
-					searchQuery = SearchQuery,
-					searchType = SearchType
-				}
-			})
+			local v1: boolean = p4 == "" or p5 ~= nil and p5 ~= ""
+			SubmitSearchModule(p3, if v1 then SearchType1 else p4, p5, p6)
 		end))
 		p2.effect(function(p3)
 			-- upvalues: GetResult (upval), SquadsFacadeModule (upval), p1 (upval)

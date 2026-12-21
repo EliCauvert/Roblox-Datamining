@@ -50,8 +50,10 @@ Jest.spyOn(game, "GetService").mockImplementation(function(_, p1)
 		end
 	}) else GetServiceFunction(game, p1)
 end)
+local HttpService = GetServiceFunction(game, "HttpService")
 local CreateTestDisplayStoreModule = require(Parent.Dev.AdaptivityDev.createTestDisplayStore)
 local CreateTestRobloxAppHostModule = require(Parent.RobloxAppHost.createTestRobloxAppHost)
+local DefaultHostFlagsModule = require(Parent.Dev.HostDev.defaultHostFlags)
 local RecordedAppPolicyBodyModule = require(Parent.RobloxAppHost.recordedAppPolicyBody)
 local CreateChromePolicyModule = require(Parent.AppPolicy.createChromePolicy)
 local GetScrollAwayEnabledModule = require(Parent.AppPolicy.getScrollAwayEnabled)
@@ -64,7 +66,7 @@ local RuntimeHostModule = require(Parent.Host.RuntimeHost)
 local WebViewsSupportedModule = require(Parent.Host.webViewsSupported)
 local CreatePolicySourceModule = require(Parent.AppSdui.ClientSources.createPolicySource)
 local SduiPolicyKeysModule = require(Parent.AppSdui.Generated.SduiPolicyKeys)
-local Data = GetServiceFunction(game, "HttpService"):JSONDecode(RecordedAppPolicyBodyModule)
+local Data = HttpService:JSONDecode(RecordedAppPolicyBodyModule)
 
 local function _(p1)
 	-- upvalues: v1 (ref), RecordedAppPolicyBodyModule (copy), CreateTestRobloxAppHostModule (copy), RuntimeHostModule (copy)
@@ -107,10 +109,10 @@ local _ = function(p1)
 end
 
 DescribeFunction("app policy defaults", function()
-	-- upvalues: ItFunction (copy), CreateChromePolicyModule (copy), context (copy), ExpectFunction (copy), v1 (ref), RecordedAppPolicyBodyModule (copy), CreateTestRobloxAppHostModule (copy), RuntimeHostModule (copy), Data (copy), None (ref), Flag (ref), GetScrollAwayEnabledModule (copy), TabsEnabledModule (copy), MomentsFeatureListModule (copy), CreateTestDisplayStoreModule (copy), WebViewsSupportedModule (copy), ForcedThemeNameModule (copy), ReadThemeAccessModule (copy), Parent (copy), ResolveDefaultColorModeModule (copy)
+	-- upvalues: ItFunction (copy), CreateChromePolicyModule (copy), context (copy), ExpectFunction (copy), v1 (ref), RecordedAppPolicyBodyModule (copy), CreateTestRobloxAppHostModule (copy), RuntimeHostModule (copy), Data (copy), DefaultHostFlagsModule (copy), HttpService (copy), None (ref), Flag (ref), GetScrollAwayEnabledModule (copy), TabsEnabledModule (copy), MomentsFeatureListModule (copy), CreateTestDisplayStoreModule (copy), WebViewsSupportedModule (copy), ForcedThemeNameModule (copy), ReadThemeAccessModule (copy), Parent (copy), ResolveDefaultColorModeModule (copy)
 	ItFunction("policy default: SearchBar", function()
 		-- upvalues: CreateChromePolicyModule (upval), context (upval), ExpectFunction (upval), v1 (upval), RecordedAppPolicyBodyModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval), Data (upval)
-		local function v29(p1)
+		local function v31(p1)
 			-- upvalues: CreateChromePolicyModule (upval), context (upval)
 			return CreateChromePolicyModule(p1.experiments).isActionAvailable("search", context(), false)
 		end
@@ -118,11 +120,47 @@ DescribeFunction("app policy defaults", function()
 		v1 = RecordedAppPolicyBodyModule
 		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
 		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule)
-		ExpectFunction(v29(TestRobloxAppHostModule)).toBe(Data.SearchBar == true)
+		ExpectFunction(v31(TestRobloxAppHostModule)).toBe(Data.SearchBar == true)
 		v1 = nil
 		local TestRobloxAppHostModule1 = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
 		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule1)
-		ExpectFunction(v29(TestRobloxAppHostModule1)).toBe(false)
+		ExpectFunction(v31(TestRobloxAppHostModule1)).toBe(false)
+	end)
+	ItFunction("policy default: Notifications", function()
+		-- upvalues: CreateChromePolicyModule (upval), context (upval), ExpectFunction (upval), v1 (upval), RecordedAppPolicyBodyModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval), Data (upval)
+		local function v34(p1)
+			-- upvalues: CreateChromePolicyModule (upval), context (upval)
+			return CreateChromePolicyModule(p1.experiments).isActionAvailable("notifications", context(), false)
+		end
+		
+		v1 = RecordedAppPolicyBodyModule
+		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
+		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule)
+		ExpectFunction(v34(TestRobloxAppHostModule)).toBe(Data.Notifications == true)
+		v1 = nil
+		local TestRobloxAppHostModule1 = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
+		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule1)
+		ExpectFunction(v34(TestRobloxAppHostModule1)).toBe(false)
+	end)
+	ItFunction("policy default: notificationsCanAccessStream", function()
+		-- upvalues: v1 (upval), DefaultHostFlagsModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval), CreateChromePolicyModule (upval), context (upval), Data (upval), ExpectFunction (upval), HttpService (upval), RecordedAppPolicyBodyModule (upval)
+		local function available(RecordedAppPolicyBodyModule)
+			-- upvalues: v1 (upval), DefaultHostFlagsModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval), CreateChromePolicyModule (upval), context (upval)
+			v1 = RecordedAppPolicyBodyModule
+			local Copy = table.clone(DefaultHostFlagsModule())
+			Copy.FFlagNotificationsComplianceShouldRestrictStream = true
+			local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({ readsEnginePolicy = true, flags = Copy })
+			RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule)
+			
+			return CreateChromePolicyModule(TestRobloxAppHostModule.experiments).isActionAvailable("notifications", context(), false)
+		end
+		
+		local Copy = table.clone(Data)
+		Copy.Notifications = true
+		Copy.notificationsCanAccessStream = nil
+		ExpectFunction(available(HttpService:JSONEncode(Copy))).toBe(true)
+		ExpectFunction(available(RecordedAppPolicyBodyModule)).toBe(Data.Notifications == true and Data.notificationsCanAccessStream ~= true)
+		ExpectFunction(available(nil)).toBe(false)
 	end)
 	ItFunction("policy default: UseGridPageLayout", function()
 		-- upvalues: CreateChromePolicyModule (upval), context (upval), ExpectFunction (upval), Data (upval), None (upval), Flag (upval), v1 (upval), RecordedAppPolicyBodyModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval)
@@ -166,7 +204,7 @@ DescribeFunction("app policy defaults", function()
 			}
 		}
 		
-		local function v35(p1)
+		local function v44(p1)
 			-- upvalues: CreateChromePolicyModule (upval), config (copy)
 			return CreateChromePolicyModule(p1.experiments).getTitleKey(config, false)
 		end
@@ -174,11 +212,11 @@ DescribeFunction("app policy defaults", function()
 		v1 = RecordedAppPolicyBodyModule
 		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
 		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule)
-		ExpectFunction(v35(TestRobloxAppHostModule)).toBe(if Data.GamesPageCreationCenterTitle == true then "Policy" else "Declared")
+		ExpectFunction(v44(TestRobloxAppHostModule)).toBe(if Data.GamesPageCreationCenterTitle == true then "Policy" else "Declared")
 		v1 = nil
 		local TestRobloxAppHostModule1 = CreateTestRobloxAppHostModule({ readsEnginePolicy = true })
 		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule1)
-		ExpectFunction(v35(TestRobloxAppHostModule1)).toBe("Declared")
+		ExpectFunction(v44(TestRobloxAppHostModule1)).toBe("Declared")
 	end)
 	ItFunction("policy default: AppIaScrollAwayEnabled", function()
 		-- upvalues: ExpectFunction (upval), Data (upval), GetScrollAwayEnabledModule (upval), v1 (upval), RecordedAppPolicyBodyModule (upval), CreateTestRobloxAppHostModule (upval), RuntimeHostModule (upval)
@@ -321,16 +359,16 @@ DescribeFunction("SDUI policy defaults", function()
 	-- upvalues: v1 (ref), RecordedAppPolicyBodyModule (copy), None (ref), Parent (copy), CreateTestRobloxAppHostModule (copy), CreateTestDisplayStoreModule (copy), RuntimeHostModule (copy), CreatePolicySourceModule (copy), SduiPolicyKeysModule (copy), ExpectFunction (copy), Data (copy), ItFunction (copy)
 	local function sduiRead(p1, p2, p3)
 		-- upvalues: v1 (upval), RecordedAppPolicyBodyModule (upval), None (upval), Parent (upval), CreateTestRobloxAppHostModule (upval), CreateTestDisplayStoreModule (upval), RuntimeHostModule (upval), CreatePolicySourceModule (upval), SduiPolicyKeysModule (upval)
-		local P17 = p3 or {}
+		local P19 = p3 or {}
 		v1 = if p2 then RecordedAppPolicyBodyModule else nil
-		None = P17.platform or Enum.Platform.None
+		None = P19.platform or Enum.Platform.None
 		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({
-			readsEnginePolicy = P17.policies == nil,
-			policies = P17.policies,
+			readsEnginePolicy = P19.policies == nil,
+			policies = P19.policies,
 			flags = table.clone((require(Parent.RobloxAppHost.Flags))),
 			createDisplayStore = function()
-				-- upvalues: CreateTestDisplayStoreModule (upval), P17 (copy)
-				return CreateTestDisplayStoreModule({ device = P17.device or "Desktop" })
+				-- upvalues: CreateTestDisplayStoreModule (upval), P19 (copy)
+				return CreateTestDisplayStoreModule({ device = P19.device or "Desktop" })
 			end
 		})
 		RuntimeHostModule.setRuntimeHost(TestRobloxAppHostModule)
@@ -340,17 +378,17 @@ DescribeFunction("SDUI policy defaults", function()
 	
 	local function expectPolicyOrFalse(p1, p2)
 		-- upvalues: ExpectFunction (upval), sduiRead (copy), Data (upval)
-		local P19 = p2 or p1
-		ExpectFunction(sduiRead(p1, true)).toBe(Data[P19] ~= nil and Data[P19])
+		local P21 = p2 or p1
+		ExpectFunction(sduiRead(p1, true)).toBe(Data[P21] ~= nil and Data[P21])
 		ExpectFunction(sduiRead(p1, false)).toBe(false)
 	end
 	
 	local function expectPolicyOrTrue(p1, p2)
 		-- upvalues: ExpectFunction (upval), sduiRead (copy), Data (upval)
-		local P21 = p2 or p1
-		ExpectFunction(sduiRead(p1, true)).toBe(Data[P21] == nil or Data[P21])
+		local P23 = p2 or p1
+		ExpectFunction(sduiRead(p1, true)).toBe(Data[P23] == nil or Data[P23])
 		ExpectFunction(sduiRead(p1, false)).toBe(true)
-		ExpectFunction(sduiRead(p1, false, { policies = { [P21] = false } })).toBe(false)
+		ExpectFunction(sduiRead(p1, false, { policies = { [P23] = false } })).toBe(false)
 	end
 	
 	ItFunction("SDUI policy default: SearchBar", function()

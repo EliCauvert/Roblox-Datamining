@@ -9,6 +9,7 @@ local PromiseModule = require(Parent1.Promise)
 local SignalsModule = require(Parent1.Signals)
 local CreateFakeSquadsModule = require(Parent1.Dev.SquadsDev.createFakeSquads)
 local PlayIntentTelemetryModule = require(Parent1.DiscoveryAnalytics.Generated.PlayIntentTelemetry)
+local GamePlayButtonSheetRoutesModule = require(Parent.Generated.GamePlayButtonSheetRoutes)
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
 local ExpectFunction = JestGlobalsModule.expect
@@ -158,7 +159,7 @@ local function sheets(p2)
 end
 
 DescribeFunction("PlayButton ViewModel", function()
-	-- upvalues: ItFunction (copy), CountOwnNodesModule (copy), Callback (copy), LocaleTables (copy), Up (ref), CreateFakeSquadsModule (copy), Parent1 (copy), CreateViewModelParentModule (copy), Tbl2 (copy), PlayButtonModule (copy), ExpectFunction (copy), setUp (copy), SignalsModule (copy), GamePlayButtonExperimentsModule (copy), sheets (copy), PlayIntentTelemetryModule (copy), DefaultHostFlagsModule (copy), Jest (copy), Tbl1 (copy), PromiseModule (copy), Parent (copy), v1 (ref), v2 (ref), DescribeFunction (copy), Signal2_1 (copy), Signal2 (copy), Tbl (copy)
+	-- upvalues: ItFunction (copy), CountOwnNodesModule (copy), Callback (copy), LocaleTables (copy), Up (ref), CreateFakeSquadsModule (copy), Parent1 (copy), CreateViewModelParentModule (copy), Tbl2 (copy), PlayButtonModule (copy), ExpectFunction (copy), setUp (copy), SignalsModule (copy), GamePlayButtonExperimentsModule (copy), sheets (copy), GamePlayButtonSheetRoutesModule (copy), PlayIntentTelemetryModule (copy), DefaultHostFlagsModule (copy), Jest (copy), Tbl1 (copy), PromiseModule (copy), Parent (copy), v1 (ref), v2 (ref), DescribeFunction (copy), Signal2_1 (copy), Signal2 (copy), Tbl (copy)
 	ItFunction("SHOULD mount with one computed and at most 7 effects", function()
 		-- upvalues: CountOwnNodesModule (upval), Callback (upval), LocaleTables (upval), Up (upval), CreateFakeSquadsModule (upval), Parent1 (upval), CreateViewModelParentModule (upval), Tbl2 (upval), PlayButtonModule (upval), ExpectFunction (upval)
 		local CountOwnNodesModuleResult = CountOwnNodesModule(function(p3)
@@ -219,12 +220,17 @@ DescribeFunction("PlayButton ViewModel", function()
 		})
 	end)
 	ItFunction("SHOULD invite from the main part and open the menu Sheet from the arrow in a party", function()
-		-- upvalues: setUp (upval), CreateFakeSquadsModule (upval), ExpectFunction (upval), sheets (upval), Up (upval), PlayIntentTelemetryModule (upval)
+		-- upvalues: setUp (upval), CreateFakeSquadsModule (upval), ExpectFunction (upval), sheets (upval), GamePlayButtonSheetRoutesModule (upval), Up (upval), PlayIntentTelemetryModule (upval)
 		local SetUpResult, SetUpResult2 = setUp(CreateFakeSquadsModule({ party = { 1, 2 } }))
 		ExpectFunction(SetUpResult2.state(false)).toBe("PlayableWithParty")
 		ExpectFunction(SetUpResult2.primary(false).isSquads).toBe(true)
 		SetUpResult2.onSquadsMenuActivated()
-		ExpectFunction((sheets(SetUpResult))).toEqual({ { "GameDetailsSquad", { universeId = "1" } } })
+		ExpectFunction((sheets(SetUpResult))).toEqual({
+			{
+				GamePlayButtonSheetRoutesModule.Routes.SquadMenu,
+				{ universeId = "1" }
+			}
+		})
 		SetUpResult2.onActivated()
 		ExpectFunction(#Up.createCalls).toBe(1)
 		

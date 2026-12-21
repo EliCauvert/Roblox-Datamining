@@ -74,6 +74,7 @@ local WholePixelsModule = require(Parent.LayoutCore.wholePixels)
 local CreateVisibleTabsModule = require(Parent.AppShell.createVisibleTabs)
 local AppShellRootModule = require(Parent.AppShell.View.React.AppShellRoot)
 local CreateFakeInputStoreModule = require(Parent.Dev.AdaptivityDev.createFakeInputStore)
+local CreateFakeEngineInterfaceModule = require(Parent.Dev.AppFocusDev.createFakeEngineInterface)
 local StepFramesModule = require(Parent.Dev.HostDev.stepFrames)
 local WaitUntilModule = require(Parent.Dev.HostDev.waitUntil)
 local GetRuntimeHostFunction = require(Parent.Host.RuntimeHost).getRuntimeHost
@@ -86,7 +87,7 @@ local GetCompositionLayoutModule = require(Parent.AppComposition.getCompositionL
 local FoundationModule = require(Parent.Foundation)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
-local Callback = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
+local Callback1 = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
 local OtterModule = require(Parent.Otter)
 local PlatformFlagsModule = require(Parent.PlatformFlags.PlatformFlags)
 local SignalsModule = require(Parent.Signals)
@@ -107,7 +108,7 @@ AfterEachFunction(function()
 	end
 	table.clear(List)
 end)
-local Callback1 = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
+local Callback = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
 
 local function _(p1)
 	return function()
@@ -200,7 +201,7 @@ local _ = function()
 end
 
 DescribeFunction("UniversalAppRootReact.App", function()
-	-- upvalues: ItFunction (copy), barEntries (copy), ExpectFunction (copy), FoundationModule (copy), Callback1 (copy), displayOptions (copy), PagesStringsModule (copy), CreateAppModule (copy), PagesRootModule (copy), List (copy), ReactTestingLibraryModule (copy), inRoot (copy), TypedReactModule (copy), AppModule (copy), Callback2 (copy), GetStoreModule (copy), _Vector2_1 (copy), Parent (copy), PlatformFlagsModule (copy), StepFramesModule (copy), _Vector2_2 (copy), Callback (copy), OtterModule (copy), WaitUntilModule (copy), SearchLandingDefinitionModule (copy), TokenScaleAtPreferenceModule (copy), GetCompositionLayoutModule (copy), CreateFoundationChromeMetricsModule (copy), WholePixelsModule (copy), SpotlightCardWidthModule (copy), v2 (copy), ShellTestStructureModule (copy), CreateAppShellModule (copy), CreateChromeLayoutStoreModule (copy), CreateRootLayoutModule (copy), SafeArea (copy), SignalsModule (copy), CreateFakeInputStoreModule (copy), CreateAppChromeModule (copy), CreateVisibleTabsModule (copy), CreateTestChromeRenderersModule (copy), AppShellRootModule (copy), AppBackgroundModule (copy), AffixedChromeModule (copy), _Vector2 (copy), TokensAtModule (copy), GetRuntimeHostFunction (copy), UniversalAppRootModule (copy), t (copy)
+	-- upvalues: ItFunction (copy), barEntries (copy), ExpectFunction (copy), FoundationModule (copy), Callback (copy), displayOptions (copy), PagesStringsModule (copy), CreateAppModule (copy), PagesRootModule (copy), List (copy), ReactTestingLibraryModule (copy), inRoot (copy), TypedReactModule (copy), AppModule (copy), Callback2 (copy), GetStoreModule (copy), _Vector2_1 (copy), Parent (copy), PlatformFlagsModule (copy), StepFramesModule (copy), _Vector2_2 (copy), Callback1 (copy), OtterModule (copy), WaitUntilModule (copy), SearchLandingDefinitionModule (copy), TokenScaleAtPreferenceModule (copy), GetCompositionLayoutModule (copy), CreateFoundationChromeMetricsModule (copy), WholePixelsModule (copy), SpotlightCardWidthModule (copy), CreateFakeEngineInterfaceModule (copy), v2 (copy), ShellTestStructureModule (copy), CreateAppShellModule (copy), CreateChromeLayoutStoreModule (copy), CreateRootLayoutModule (copy), SafeArea (copy), SignalsModule (copy), CreateFakeInputStoreModule (copy), CreateAppChromeModule (copy), CreateVisibleTabsModule (copy), CreateTestChromeRenderersModule (copy), AppShellRootModule (copy), AppBackgroundModule (copy), AffixedChromeModule (copy), _Vector2 (copy), TokensAtModule (copy), GetRuntimeHostFunction (copy), UniversalAppRootModule (copy), t (copy)
 	ItFunction("gives every generated tab an icon that is a Foundation IconName key", function()
 		-- upvalues: barEntries (upval), ExpectFunction (upval), FoundationModule (upval)
 		local BarEntriesResult = barEntries()
@@ -215,8 +216,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end
 	end)
 	ItFunction("mounts the start page in the shell with the chrome built, and hands navigation to the host", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ExpectFunction (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), GetStoreModule (upval)
-		local CallbackResult = Callback1(displayOptions(), {
+		-- upvalues: Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ExpectFunction (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), GetStoreModule (upval)
+		local CallbackResult = Callback(displayOptions(), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			}
@@ -242,12 +243,12 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		ExpectFunction(GetStoreModule().getTokens(false)).never.toBeNil()
 	end)
 	ItFunction("draws the start Screen's header actions from the first render: search, Buy Robux, bell, in the top bar, selectable", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), ExpectFunction (upval), Callback2 (upval)
-		Callback1(displayOptions(_Vector2_1), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), ExpectFunction (upval), Callback2 (upval)
+		Callback(displayOptions(_Vector2_1), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
-			policies = { SearchBar = true }
+			policies = { SearchBar = true, Notifications = true }
 		})
 		local AppModule1 = CreateAppModule({
 			registry = PagesRootModule,
@@ -291,7 +292,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 	end)
 	
 	local function mountCharts(Vector, p1, p2, p3)
-		-- upvalues: Parent (upval), PagesStringsModule (upval), Callback1 (upval), displayOptions (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval)
+		-- upvalues: Parent (upval), PagesStringsModule (upval), Callback (upval), displayOptions (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval)
 		local Flags = require(Parent.Dev.HostDev.defaultHostFlags)()
 		
 		if p2 then
@@ -302,9 +303,13 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end
 		local Copy = table.clone(assert(PagesStringsModule.load("en-us")))
 		Copy["CommonUI.Features.Label.Charts"] = "Charts"
-		local CallbackResult = Callback1(displayOptions(Vector), {
+		local CallbackResult = Callback(displayOptions(Vector), {
 			localeTables = { ["en-us"] = Copy },
-			policies = { SearchBar = true, UseGridPageLayout = true },
+			policies = {
+				SearchBar = true,
+				Notifications = true,
+				UseGridPageLayout = true
+			},
 			flags = Flags
 		})
 		
@@ -434,28 +439,28 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		}
 	}
 	
-	for _, value1 in { false, true } do
-		for _, value2 in {
+	for _, value in { false, true } do
+		for _, value1 in {
 			360, 450, 480, 540, 630, 720, 900, 1200
 		} do
-			ItFunction(`pins the Charts bar at {value2} with the sub-tab {if value1 then "hidden" else "shown"}, settled on its first frame`, function()
-				-- upvalues: PlatformFlagsModule (upval), mountCharts (copy), value2 (copy), value1 (copy), Callback2 (upval), ExpectFunction (upval), StepFramesModule (upval), readHeaderRow (copy), config (copy)
+			ItFunction(`pins the Charts bar at {value1} with the sub-tab {if value then "hidden" else "shown"}, settled on its first frame`, function()
+				-- upvalues: PlatformFlagsModule (upval), mountCharts (copy), value1 (copy), value (copy), Callback2 (upval), ExpectFunction (upval), StepFramesModule (upval), readHeaderRow (copy), config (copy)
 				if PlatformFlagsModule.FFlagFoundationHeaderBarSlotSizing then return end
-				local MountChartsResult = mountCharts(Vector2.new(value2, 360), {
+				local MountChartsResult = mountCharts(Vector2.new(value1, 360), {
 					displayName = "A Rather Long Display Name Indeed",
 					username = "long",
 					isVerified = true,
 					hasRobloxSubscription = true
-				}, value1)
-				local IsValueAbove = value2 >= 900
+				}, value)
+				local IsValueAbove = value1 >= 900
 				local TopbarSearchInput: string = if IsValueAbove then "--topbar-search-input" else "--topbar-button-search"
-				local IsValueAbove1 = value2 > 360
+				local IsValueAbove1 = value1 > 360
 				Callback2(function()
-					-- upvalues: MountChartsResult (copy), IsValueAbove1 (copy), ExpectFunction (upval), value1 (upval), TopbarSearchInput (copy)
+					-- upvalues: MountChartsResult (copy), IsValueAbove1 (copy), ExpectFunction (upval), value (upval), TopbarSearchInput (copy)
 					local TopbarUserInfo = MountChartsResult.queryAllByTestId("--topbar-user-info")
 					
 					if IsValueAbove1 then
-						ExpectFunction(#TopbarUserInfo).toBe(if value1 then 2 else 1)
+						ExpectFunction(#TopbarUserInfo).toBe(if value then 2 else 1)
 					end
 					local FoundationIconButtonAllByTestId = MountChartsResult.getAllByTestId("--foundation-icon-button")
 					ExpectFunction(MountChartsResult.getAllByTestId("AppTopBar")[1].AbsolutePosition.X + 100 < FoundationIconButtonAllByTestId[#FoundationIconButtonAllByTestId].AbsolutePosition.X).toBe(true)
@@ -463,13 +468,13 @@ DescribeFunction("UniversalAppRootReact.App", function()
 					for _, Frame in TopbarUserInfo do
 						ExpectFunction(Frame.AbsoluteSize.X > 0).toBe(true)
 					end
-					ExpectFunction(#MountChartsResult.getAllByTestId("AppTopBar")).toBe(if value1 then 2 else 1)
+					ExpectFunction(#MountChartsResult.getAllByTestId("AppTopBar")).toBe(if value then 2 else 1)
 					local AllByTestId = MountChartsResult.getAllByTestId(TopbarSearchInput)
 					ExpectFunction(#AllByTestId > 0).toBe(true)
 					ExpectFunction(AllByTestId[#AllByTestId].AbsoluteSize.X > 0).toBe(true)
 				end)
 				
-				if value1 then
+				if value then
 					local function pushedBar()
 						-- upvalues: MountChartsResult (copy)
 						for _, value in MountChartsResult.getAllByTestId("AppTopBar") do
@@ -561,8 +566,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				else
 					local TopbarRobloxLogo = readHeaderRow(MountChartsResult, "--topbar-roblox-logo")
 					
-					if config[value2] then
-						ExpectFunction(TopbarRobloxLogo).toEqual(config[value2])
+					if config[value1] then
+						ExpectFunction(TopbarRobloxLogo).toEqual(config[value1])
 					else
 						local Badge = TopbarRobloxLogo.badge
 						local Title = TopbarRobloxLogo.title
@@ -621,7 +626,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		ExpectFunction(MountChartsResult.queryByTestId("--topbar-user-info")).toBeNil()
 	end)
 	
-	for _, value4 in {
+	for _, value3 in {
 		{
 			width = 400,
 			isInline = false,
@@ -656,17 +661,17 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			}
 		}
 	} do
-		ItFunction(`pins Home's bar with no user badge at {value4.width}: Search {if value4.isInline then "inline" else "an icon"}`, function()
-			-- upvalues: mountCharts (copy), value4 (copy), Callback2 (upval), ExpectFunction (upval), readHeaderRow (copy)
-			local Home = mountCharts(Vector2.new(value4.width, 360), nil, false, "Home")
+		ItFunction(`pins Home's bar with no user badge at {value3.width}: Search {if value3.isInline then "inline" else "an icon"}`, function()
+			-- upvalues: mountCharts (copy), value3 (copy), Callback2 (upval), ExpectFunction (upval), readHeaderRow (copy)
+			local Home = mountCharts(Vector2.new(value3.width, 360), nil, false, "Home")
 			Callback2(function()
 				-- upvalues: ExpectFunction (upval), Home (copy)
 				ExpectFunction((Home.queryByTestId("--topbar-roblox-logo"))).never.toBeNil()
 				ExpectFunction(Home.getByTestId("AppTopBar").AbsoluteSize.X > 0).toBe(true)
 			end)
-			ExpectFunction((readHeaderRow(Home, "--topbar-roblox-logo"))).toEqual(value4.row)
+			ExpectFunction((readHeaderRow(Home, "--topbar-roblox-logo"))).toEqual(value3.row)
 			
-			if value4.isInline then
+			if value3.isInline then
 				ExpectFunction(Home.queryByTestId("--topbar-search-input")).never.toBeNil()
 				
 				return
@@ -676,8 +681,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end
 	ItFunction("draws Search as the inline input in the header's center when the derived space fits it", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-		Callback1(displayOptions(_Vector2_2), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+		Callback(displayOptions(_Vector2_2), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -698,8 +703,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end)
 	ItFunction("draws Home's logo at the header's leading edge, not centred", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-		Callback1(displayOptions(_Vector2_2), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+		Callback(displayOptions(_Vector2_2), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -723,8 +728,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end)
 	ItFunction("the search icon opens the SearchLandingPage layer with its field focused; the back arrow dismisses it and logs cancel once", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback (upval), OtterModule (upval)
-		local CallbackResult = Callback1(displayOptions(_Vector2_1), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval), OtterModule (upval)
+		local CallbackResult = Callback(displayOptions(_Vector2_1), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -763,14 +768,14 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end
 			ExpectFunction(Visible).toBe(true)
 		end)
-		Callback(RenderResult.getByTestId("--topbar-button-search"))
+		Callback1(RenderResult.getByTestId("--topbar-button-search"))
 		Callback2(function()
 			-- upvalues: ExpectFunction (upval), RenderResult (copy)
 			ExpectFunction(RenderResult.getByTestId("spotlight-search-input--input--textbox")).toBeDefined()
 		end)
 		local SearchLandingHeaderActionsBackByTestId = RenderResult.getByTestId("SearchLandingHeader--actions--back")
 		SearchLandingHeaderActionsBackByTestId:FindFirstAncestorWhichIsA("ScreenGui").ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		Callback(SearchLandingHeaderActionsBackByTestId)
+		Callback1(SearchLandingHeaderActionsBackByTestId)
 		Callback2(function()
 			-- upvalues: ReactTestingLibraryModule (upval), OtterModule (upval), ExpectFunction (upval), RenderResult (copy)
 			ReactTestingLibraryModule.act(function()
@@ -782,7 +787,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		ExpectFunction((cancels())).toBe(1)
 	end)
 	
-	for _, value5 in {
+	for _, value4 in {
 		{
 			name = "Back (the shell's Back chain, which Escape and B take too)",
 			open = "icon",
@@ -796,9 +801,9 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			viewport = _Vector2_1
 		}
 	} do
-		ItFunction(`logs cancel once when the user closes the layer by {value5.name}`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), value5 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback (upval), OtterModule (upval)
-			local CallbackResult = Callback1(displayOptions(value5.viewport), {
+		ItFunction(`logs cancel once when the user closes the layer by {value4.name}`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), value4 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval), OtterModule (upval)
+			local CallbackResult = Callback(displayOptions(value4.viewport), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -811,14 +816,14 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, value5.viewport))
+			}, value4.viewport))
 			Callback2(function()
-				-- upvalues: ExpectFunction (upval), RenderResult (copy), value5 (upval)
-				ExpectFunction(RenderResult.getByTestId(if value5.open == "icon" then "--topbar-button-search" else "--topbar-search-input--input--textbox")).toBeDefined()
+				-- upvalues: ExpectFunction (upval), RenderResult (copy), value4 (upval)
+				ExpectFunction(RenderResult.getByTestId(if value4.open == "icon" then "--topbar-button-search" else "--topbar-search-input--input--textbox")).toBeDefined()
 			end)
 			
-			if value5.open == "icon" then
-				Callback(RenderResult.getByTestId("--topbar-button-search"))
+			if value4.open == "icon" then
+				Callback1(RenderResult.getByTestId("--topbar-button-search"))
 			else
 				ReactTestingLibraryModule.act(function()
 					-- upvalues: RenderResult (copy)
@@ -831,7 +836,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 			RenderResult.getByTestId("spotlight-search-input--input--textbox"):FindFirstAncestorWhichIsA("ScreenGui").ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 			
-			if value5.press == "back" then
+			if value4.press == "back" then
 				ReactTestingLibraryModule.act(function()
 					-- upvalues: AppModule1 (copy)
 					AppModule1.shell.commands.handleBackButton()
@@ -842,7 +847,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				if SpotlightSurface ~= nil then
 					SpotlightSurface.Visible = false
 				end
-				Callback(RenderResult.getByTestId(value5.press))
+				Callback1(RenderResult.getByTestId(value4.press))
 			end
 			Callback2(function()
 				-- upvalues: ReactTestingLibraryModule (upval), OtterModule (upval), ExpectFunction (upval), RenderResult (copy)
@@ -865,8 +870,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end
 	ItFunction("switching Screen while Search is open logs no cancel and clears the text", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback (upval), barEntries (upval), OtterModule (upval)
-		local CallbackResult = Callback1(displayOptions(_Vector2_1), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval), barEntries (upval), OtterModule (upval)
+		local CallbackResult = Callback(displayOptions(_Vector2_1), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -885,7 +890,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			-- upvalues: ExpectFunction (upval), RenderResult (copy)
 			ExpectFunction(RenderResult.getByTestId("--topbar-button-search")).toBeDefined()
 		end)
-		Callback(RenderResult.getByTestId("--topbar-button-search"))
+		Callback1(RenderResult.getByTestId("--topbar-button-search"))
 		local SpotlightSearchInputInputTextboxByTestId = nil
 		Callback2(function()
 			-- upvalues: SpotlightSearchInputInputTextboxByTestId (ref), RenderResult (copy), ExpectFunction (upval)
@@ -925,15 +930,15 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			local CustomFields = value1.data and value1.data.customFields
 			ExpectFunction(CustomFields and CustomFields.act).never.toBe("cancel")
 		end
-		Callback(RenderResult.getByTestId("--topbar-button-search"))
+		Callback1(RenderResult.getByTestId("--topbar-button-search"))
 		Callback2(function()
 			-- upvalues: ExpectFunction (upval), RenderResult (copy)
 			ExpectFunction(RenderResult.getByTestId("spotlight-search-input--input--textbox").Text).toBe("")
 		end)
 	end)
 	ItFunction("opening by the bar's input moves the focus to the Spotlight's field and logs open once", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-		local CallbackResult = Callback1(displayOptions(_Vector2_2), {
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_2 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+		local CallbackResult = Callback(displayOptions(_Vector2_2), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -978,7 +983,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		ExpectFunction(Count).toBe(1)
 	end)
 	
-	for _, value7 in {
+	for _, value6 in {
 		{
 			name = "the inline input",
 			testId = "--topbar-search-input",
@@ -995,9 +1000,9 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			viewport = Vector2.new(1920, 720)
 		}
 	} do
-		ItFunction(`starts the Spotlight's field on the bar's search action: {value7.name}`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), value7 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-			Callback1(displayOptions(value7.viewport), {
+		ItFunction(`starts the Spotlight's field on the bar's search action: {value6.name}`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), value6 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+			Callback(displayOptions(value6.viewport), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1010,7 +1015,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, value7.viewport))
+			}, value6.viewport))
 			
 			local function rectOf(p2): Rect
 				-- upvalues: RenderResult (copy)
@@ -1021,9 +1026,9 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			
 			local v4 = nil
 			Callback2(function()
-				-- upvalues: v4 (ref), value7 (upval), RenderResult (copy), ExpectFunction (upval)
+				-- upvalues: v4 (ref), value6 (upval), RenderResult (copy), ExpectFunction (upval)
 				local v5: Rect = v4
-				local ByTestId = RenderResult.getByTestId(value7.testId)
+				local ByTestId = RenderResult.getByTestId(value6.testId)
 				local _Rect = Rect.new(ByTestId.AbsolutePosition, ByTestId.AbsolutePosition + ByTestId.AbsoluteSize)
 				v4 = _Rect
 				ExpectFunction(_Rect.Height > 0 and v5 == _Rect).toBe(true)
@@ -1038,17 +1043,17 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 		end)
 	end
-	for _, value8 in {
+	for _, value7 in {
 		{
 			name = "full screen",
 			slotSizingOnly = true,
 			viewport = _Vector2_1
 		}
 	} do
-		ItFunction(`rests the Spotlight's field on the search row's field: {value8.name}`, function()
-			-- upvalues: value8 (copy), PlatformFlagsModule (upval), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval), StepFramesModule (upval)
-			if value8.slotSizingOnly and not PlatformFlagsModule.FFlagFoundationHeaderBarSlotSizing then return end
-			Callback1(displayOptions(value8.viewport), {
+		ItFunction(`rests the Spotlight's field on the search row's field: {value7.name}`, function()
+			-- upvalues: value7 (copy), PlatformFlagsModule (upval), Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval), StepFramesModule (upval)
+			if value7.slotSizingOnly and not PlatformFlagsModule.FFlagFoundationHeaderBarSlotSizing then return end
+			Callback(displayOptions(value7.viewport), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1061,7 +1066,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, value8.viewport))
+			}, value7.viewport))
 			Callback2(function()
 				-- upvalues: RenderResult (copy), ExpectFunction (upval)
 				ExpectFunction(RenderResult.queryByTestId("--topbar-search-input") or RenderResult.queryByTestId("--topbar-button-search")).never.toBeNil()
@@ -1120,9 +1125,9 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end
 	ItFunction("holds the Spotlight panel hidden while the landing's data is in flight, then opens it at the height it keeps", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval), StepFramesModule (upval), WaitUntilModule (upval)
+		-- upvalues: Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval), StepFramesModule (upval), WaitUntilModule (upval)
 		local _Vector2 = Vector2.new(1280, 720)
-		local CallbackResult = Callback1(displayOptions(_Vector2), {
+		local CallbackResult = Callback(displayOptions(_Vector2), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -1202,10 +1207,10 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end
 	end)
 	
-	for _, value9 in { Vector2.new(1280, 720), Vector2.new(1440, 1400) } do
-		ItFunction(`ends the landing's scroller at the card's bottom at rest in a {value9.X}x{value9.Y} window`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), value9 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), WaitUntilModule (upval), OtterModule (upval), GetStoreModule (upval), SearchLandingDefinitionModule (upval)
-			Callback1(displayOptions(value9), {
+	for _, value8 in { Vector2.new(1280, 720), Vector2.new(1440, 1400) } do
+		ItFunction(`ends the landing's scroller at the card's bottom at rest in a {value8.X}x{value8.Y} window`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), value8 (copy), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), WaitUntilModule (upval), OtterModule (upval), GetStoreModule (upval), SearchLandingDefinitionModule (upval)
+			Callback(displayOptions(value8), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1218,7 +1223,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, value9, 1))
+			}, value8, 1))
 			Callback2(function()
 				-- upvalues: ExpectFunction (upval), RenderResult (copy)
 				ExpectFunction(RenderResult.getByTestId("--topbar-search-input")).toBeDefined()
@@ -1269,7 +1274,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			ExpectFunction(SpotlightSurfaceByTestId.AbsolutePosition.Y + SpotlightSurfaceByTestId.AbsoluteSize.Y - NewY).toBe(SearchLandingDefinitionModule.layout.padding.bottom * GetStoreModule().getTokens(false).Stroke.Standard)
 		end)
 	end
-	for _, value10 in {
+	for _, value9 in {
 		{ name = "full screen", width = 390, scale = 1 },
 		{ name = "Spotlight", width = 1280, scale = 1 },
 		{
@@ -1278,16 +1283,16 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			scale = 1.5
 		}
 	} do
-		ItFunction(`gives the landing's content its declared padding above and below at {value10.name} width`, function()
-			-- upvalues: value10 (copy), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), GetStoreModule (upval), ExpectFunction (upval), SearchLandingDefinitionModule (upval)
-			local _Vector2 = Vector2.new(value10.width, 720)
-			local _, CallbackResult2 = Callback1(displayOptions(_Vector2), {
+		ItFunction(`gives the landing's content its declared padding above and below at {value9.name} width`, function()
+			-- upvalues: value9 (copy), Callback (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), GetStoreModule (upval), ExpectFunction (upval), SearchLandingDefinitionModule (upval)
+			local _Vector2 = Vector2.new(value9.width, 720)
+			local _, CallbackResult2 = Callback(displayOptions(_Vector2), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
 				policies = { SearchBar = true }
 			})
-			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value10.scale))
+			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value9.scale))
 			local AppModule1 = CreateAppModule({
 				registry = PagesRootModule,
 				pageStrings = PagesStringsModule
@@ -1295,7 +1300,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, _Vector2, value10.scale))
+			}, _Vector2, value9.scale))
 			ReactTestingLibraryModule.act(function()
 				-- upvalues: AppModule1 (copy)
 				AppModule1.shell.navigation.navigate("SearchLandingPage", { initialSearchText = "", searchType = "Games" })
@@ -1325,15 +1330,15 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 		end)
 	end
-	for _, value11 in {
+	for _, value10 in {
 		{ name = "full screen", width = 390 },
 		{ name = "narrow full screen", width = 340 },
 		{ name = "Spotlight", width = 1280 }
 	} do
-		ItFunction(`gives the landing's content the field's side margin at {value11.name} width`, function()
-			-- upvalues: value11 (copy), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), ExpectFunction (upval), GetCompositionLayoutModule (upval), CreateFoundationChromeMetricsModule (upval), WaitUntilModule (upval), OtterModule (upval), Callback2 (upval)
-			local _Vector2 = Vector2.new(value11.width, 720)
-			local _, CallbackResult2 = Callback1(displayOptions(_Vector2), {
+		ItFunction(`gives the landing's content the field's side margin at {value10.name} width`, function()
+			-- upvalues: value10 (copy), Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), ExpectFunction (upval), GetCompositionLayoutModule (upval), CreateFoundationChromeMetricsModule (upval), WaitUntilModule (upval), OtterModule (upval), Callback2 (upval)
+			local _Vector2 = Vector2.new(value10.width, 720)
+			local _, CallbackResult2 = Callback(displayOptions(_Vector2), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1353,7 +1358,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 			
 			local function checkMargins()
-				-- upvalues: RenderResult (copy), ExpectFunction (upval), value11 (upval), GetCompositionLayoutModule (upval), CreateFoundationChromeMetricsModule (upval), CallbackResult2 (copy)
+				-- upvalues: RenderResult (copy), ExpectFunction (upval), value10 (upval), GetCompositionLayoutModule (upval), CreateFoundationChromeMetricsModule (upval), CallbackResult2 (copy)
 				local SpotlightFieldByTestId = RenderResult.getByTestId("SpotlightField")
 				local PageCanvas = RenderResult.queryAllByTestId("PageCanvas")
 				local PageCanva = PageCanvas[#PageCanvas]
@@ -1370,10 +1375,10 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				local NewX = SpotlightFieldByTestId.AbsolutePosition.X + SpotlightFieldByTestId.AbsoluteSize.X
 				local NewX1 = NewX
 				
-				if value11.width < 600 then
+				if value10.width < 600 then
 					local Margin = GetCompositionLayoutModule().getLayout(false).margin
 					X = Margin
-					NewX = value11.width - Margin
+					NewX = value10.width - Margin
 					local LeadingRowFieldResult = CreateFoundationChromeMetricsModule(CallbackResult2).headerRow.leadingRowField(NewX - X, false)
 					local SearchLandingHeaderByTestId = RenderResult.getByTestId("SearchLandingHeader")
 					ExpectFunction({
@@ -1409,7 +1414,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end
 		end)
 	end
-	for _, value3 in {
+	for _, value2 in {
 		{
 			name = "Spotlight",
 			width = 1280,
@@ -1425,10 +1430,10 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			stroked = true
 		}
 	} do
-		ItFunction(`draws the {value3.name} field's shape and stroke as Figma does`, function()
-			-- upvalues: value3 (copy), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-			local _Vector2 = Vector2.new(value3.width, 720)
-			Callback1(displayOptions(_Vector2), {
+		ItFunction(`draws the {value2.name} field's shape and stroke as Figma does`, function()
+			-- upvalues: value2 (copy), Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+			local _Vector2 = Vector2.new(value2.width, 720)
+			Callback(displayOptions(_Vector2), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1447,32 +1452,32 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				AppModule1.shell.navigation.navigate("SearchLandingPage", { initialSearchText = "", searchType = "Games" })
 			end)
 			Callback2(function()
-				-- upvalues: RenderResult (copy), value3 (upval), ExpectFunction (upval)
+				-- upvalues: RenderResult (copy), value2 (upval), ExpectFunction (upval)
 				local SpotlightSearchInputInputByTestId = RenderResult.getByTestId("spotlight-search-input--input")
 				local UICorner = SpotlightSearchInputInputByTestId:FindFirstChildOfClass("UICorner")
-				local UIStroke = (if value3.stroked then RenderResult.getByTestId("spotlight-search-input--border") else SpotlightSearchInputInputByTestId):FindFirstChildOfClass("UIStroke")
-				ExpectFunction(value3.tag ~= "" and SpotlightSearchInputInputByTestId:HasTag(value3.tag)).toBe(value3.tag ~= "")
-				ExpectFunction(if UICorner == nil then 0 else UICorner.CornerRadius.Offset).toBe(value3.radius)
-				ExpectFunction(UIStroke ~= nil and UIStroke.Transparency < 1).toBe(value3.stroked)
+				local UIStroke = (if value2.stroked then RenderResult.getByTestId("spotlight-search-input--border") else SpotlightSearchInputInputByTestId):FindFirstChildOfClass("UIStroke")
+				ExpectFunction(value2.tag ~= "" and SpotlightSearchInputInputByTestId:HasTag(value2.tag)).toBe(value2.tag ~= "")
+				ExpectFunction(if UICorner == nil then 0 else UICorner.CornerRadius.Offset).toBe(value2.radius)
+				ExpectFunction(UIStroke ~= nil and UIStroke.Transparency < 1).toBe(value2.stroked)
 			end)
 		end)
 	end
-	for _, value6 in {
+	for _, value5 in {
 		{ width = 1200, scale = 1 },
 		{ width = 1280, scale = 1 },
 		{ width = 1920, scale = 1 },
 		{ width = 2880, scale = 1.5 }
 	} do
-		local Width = value6.width
-		local Scale = value6.scale
+		local Width = value5.width
+		local Scale = value5.scale
 		ItFunction(`springs the field out from the pill at {Width} (token scale {Scale}): centred on the pill, clear of the header items, the panel under it`, function()
-			-- upvalues: Width (copy), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), Scale (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), GetStoreModule (upval), WaitUntilModule (upval), OtterModule (upval), WholePixelsModule (upval), SpotlightCardWidthModule (upval)
+			-- upvalues: Width (copy), Callback (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), Scale (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), GetStoreModule (upval), WaitUntilModule (upval), OtterModule (upval), WholePixelsModule (upval), SpotlightCardWidthModule (upval)
 			local _Vector2 = Vector2.new(Width, 720)
-			local _, CallbackResult2 = Callback1(displayOptions(_Vector2), {
+			local _, CallbackResult2 = Callback(displayOptions(_Vector2), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
-				policies = { SearchBar = true }
+				policies = { SearchBar = true, Notifications = true }
 			})
 			local KenScaleAtPreferenceModule = TokenScaleAtPreferenceModule(Scale)
 			CallbackResult2.setTokenScale(KenScaleAtPreferenceModule)
@@ -1582,16 +1587,16 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			ExpectFunction(RenderResult.queryByTestId("SpotlightCancelButton")).toBeNil()
 		end, 30000)
 	end
-	for _, value12 in { 1, 1.5 } do
-		ItFunction(`narrow (token scale {value12}): the field's icon starts and ends centred on the header icon, and one icon is drawn on every frame`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), value12 (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval), Callback (upval)
-			local _, CallbackResult2 = Callback1(displayOptions(_Vector2_1), {
+	for _, value11 in { 1, 1.5 } do
+		ItFunction(`narrow (token scale {value11}): the field's icon starts and ends centred on the header icon, and one icon is drawn on every frame`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), value11 (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval)
+			local _, CallbackResult2 = Callback(displayOptions(_Vector2_1), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
 				policies = { SearchBar = true }
 			})
-			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value12))
+			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value11))
 			local AppModule1 = CreateAppModule({
 				registry = PagesRootModule,
 				pageStrings = PagesStringsModule
@@ -1599,7 +1604,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, _Vector2_1, value12))
+			}, _Vector2_1, value11))
 			
 			local function _(Frame: Frame)
 				return Frame.AbsolutePosition + Frame.AbsoluteSize / 2
@@ -1647,7 +1652,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				NewAbsolutePosition = TopbarButtonSearchByTestId.AbsolutePosition + TopbarButtonSearchByTestId.AbsoluteSize / 2
 				ExpectFunction(TopbarButtonSearchByTestId.AbsoluteSize.Y > 0 and NewAbsolutePosition1 == NewAbsolutePosition and iconsDrawn() == 1).toBe(true)
 			end)
-			Callback(RenderResult.getByTestId("--topbar-button-search"))
+			Callback1(RenderResult.getByTestId("--topbar-button-search"))
 			local SpotlightSearchInputSearchIconByTestId = RenderResult.getByTestId("spotlight-search-input--search-icon")
 			Callback2(function()
 				-- upvalues: ExpectFunction (upval), SpotlightSearchInputSearchIconByTestId (copy)
@@ -1694,16 +1699,16 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 		end, 30000)
 	end
-	for _, value13 in { 1, 1.5 } do
-		ItFunction(`narrow close (token scale {value13}): the field fades out as the bar's icon fades in, ending on the header button`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), value13 (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval), Callback (upval)
-			local _, CallbackResult2 = Callback1(displayOptions(_Vector2_1), {
+	for _, value12 in { 1, 1.5 } do
+		ItFunction(`narrow close (token scale {value12}): the field fades out as the bar's icon fades in, ending on the header button`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), value12 (copy), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval)
+			local _, CallbackResult2 = Callback(displayOptions(_Vector2_1), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
 				policies = { SearchBar = true }
 			})
-			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value13))
+			CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(value12))
 			local AppModule1 = CreateAppModule({
 				registry = PagesRootModule,
 				pageStrings = PagesStringsModule
@@ -1711,7 +1716,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, _Vector2_1, value13))
+			}, _Vector2_1, value12))
 			
 			local function rectOf(Frame: Frame): Rect
 				return Rect.new(Frame.AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize)
@@ -1733,7 +1738,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 				_Rect = Rect.new(TopbarButtonSearchByTestId.AbsolutePosition, TopbarButtonSearchByTestId.AbsolutePosition + TopbarButtonSearchByTestId.AbsoluteSize)
 				ExpectFunction(TopbarButtonSearchByTestId.AbsoluteSize.Y > 0 and _Rect1 == _Rect).toBe(true)
 			end)
-			Callback(RenderResult.getByTestId("--topbar-button-search"))
+			Callback1(RenderResult.getByTestId("--topbar-button-search"))
 			
 			for _ = 1, 150 do
 				ReactTestingLibraryModule.act(function()
@@ -1789,13 +1794,109 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end)
 		end, 30000)
 	end
-	for _, value in {
+	ItFunction("narrow open: the bar's icon fades out as the field fades in, ending on the open field", function()
+		-- upvalues: Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval), Callback1 (upval), CreateFakeEngineInterfaceModule (upval), WaitUntilModule (upval)
+		local _, CallbackResult2 = Callback(displayOptions(_Vector2_1), {
+			localeTables = {
+				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
+			},
+			policies = { SearchBar = true }
+		})
+		CallbackResult2.setTokenScale(TokenScaleAtPreferenceModule(1))
+		local AppModule1 = CreateAppModule({
+			registry = PagesRootModule,
+			pageStrings = PagesStringsModule
+		})
+		table.insert(List, AppModule1.destroy)
+		local RenderResult = ReactTestingLibraryModule.render(inRoot({
+			App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
+		}, _Vector2_1, 1))
+		
+		local function _()
+			-- upvalues: ReactTestingLibraryModule (upval), OtterModule (upval)
+			ReactTestingLibraryModule.act(function()
+				-- upvalues: OtterModule (upval)
+				OtterModule.__devAnimationStepSignal:Fire(0.016666666666666666)
+			end)
+		end
+		
+		Callback2(function()
+			-- upvalues: RenderResult (copy), ExpectFunction (upval)
+			ExpectFunction(RenderResult.getByTestId("--topbar-button-search").AbsoluteSize.Y > 0).toBe(true)
+		end)
+		Callback1(RenderResult.getByTestId("--topbar-button-search"))
+		local GroupTransparencies = {}
+		local GroupTransparencies1 = {}
+		local FakeEngineInterfaceModule = CreateFakeEngineInterfaceModule()
+		table.insert(List, FakeEngineInterfaceModule.destroy)
+		local Count = 0
+		local FullNames = {}
+		local Parent = nil
+		
+		local function sampleFrame()
+			-- upvalues: RenderResult (copy), GroupTransparencies (copy), GroupTransparencies1 (copy), Parent (ref), Count (ref), FakeEngineInterfaceModule (copy), FullNames (copy)
+			local SpotlightFieldFade = RenderResult.queryByTestId("SpotlightFieldFade")
+			local SpotlightIconStandInFade = RenderResult.queryByTestId("SpotlightIconStandInFade")
+			
+			if SpotlightFieldFade ~= nil and SpotlightIconStandInFade ~= nil then
+				table.insert(GroupTransparencies, SpotlightFieldFade.GroupTransparency)
+				table.insert(GroupTransparencies1, SpotlightIconStandInFade.GroupTransparency)
+				Parent = SpotlightIconStandInFade.Parent
+				
+				if SpotlightIconStandInFade.Visible then
+					Count += 1
+				end
+				for _, Object in FakeEngineInterfaceModule.navigable(Parent) do
+					if Object == SpotlightIconStandInFade or Object:IsDescendantOf(SpotlightIconStandInFade) then
+						table.insert(FullNames, Object:GetFullName())
+					end
+				end
+			end
+		end
+		
+		WaitUntilModule(function(): boolean
+			-- upvalues: GroupTransparencies (copy), GroupTransparencies1 (copy)
+			return #GroupTransparencies > 0 and GroupTransparencies[#GroupTransparencies] == 0 and GroupTransparencies1[#GroupTransparencies1] == 1
+		end, "the icon cross-fade ends on the field", nil, function()
+			-- upvalues: ReactTestingLibraryModule (upval), OtterModule (upval), sampleFrame (copy)
+			ReactTestingLibraryModule.act(function()
+				-- upvalues: OtterModule (upval)
+				OtterModule.__devAnimationStepSignal:Fire(0.016666666666666666)
+			end)
+			task.wait()
+			sampleFrame()
+		end)
+		ExpectFunction(GroupTransparencies[1] > 0).toBe(true)
+		ExpectFunction(GroupTransparencies1[1] < 1).toBe(true)
+		ExpectFunction(GroupTransparencies[#GroupTransparencies]).toBe(0)
+		ExpectFunction(GroupTransparencies1[#GroupTransparencies1]).toBe(1)
+		ExpectFunction(RenderResult.getByTestId("SpotlightIconStandInFade").Visible).toBe(false)
+		ExpectFunction(Count > 0).toBe(true)
+		ExpectFunction(FullNames).toEqual({})
+		ExpectFunction(RenderResult.getByTestId("--spotlight-search-icon-standin").Selectable).toBe(false)
+		local SpotlightSearchInputInputTextboxByTestId = RenderResult.getByTestId("spotlight-search-input--input--textbox")
+		local Count1 = 0
+		
+		for _, value in FakeEngineInterfaceModule.navigable(Parent) do
+			if SpotlightSearchInputInputTextboxByTestId:IsDescendantOf(value) then
+				Count1 += 1
+			end
+		end
+		ExpectFunction(Count1 > 0).toBe(true)
+		
+		for i = 2, #GroupTransparencies do
+			ExpectFunction(GroupTransparencies[i] <= GroupTransparencies[i - 1]).toBe(true)
+			ExpectFunction(GroupTransparencies1[i - 1] <= GroupTransparencies1[i]).toBe(true)
+		end
+	end, 30000)
+	
+	for _, value13 in {
 		{ name = "narrow", viewport = _Vector2_1 },
 		{ name = "wide", viewport = _Vector2_2 }
 	} do
-		ItFunction(`{value.name}: the field keeps its instance and position from the open Spotlight to the end of the close`, function()
-			-- upvalues: Callback1 (upval), displayOptions (upval), value (copy), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval)
-			local _, CallbackResult2 = Callback1(displayOptions(value.viewport), {
+		ItFunction(`{value13.name}: the field keeps its instance and position from the open Spotlight to the end of the close`, function()
+			-- upvalues: Callback (upval), displayOptions (upval), value13 (copy), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), OtterModule (upval), Callback2 (upval), ExpectFunction (upval)
+			local _, CallbackResult2 = Callback(displayOptions(value13.viewport), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -1809,7 +1910,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			table.insert(List, AppModule1.destroy)
 			local RenderResult = ReactTestingLibraryModule.render(inRoot({
 				App = TypedReactModule.createElement(AppModule, { app = AppModule1 })
-			}, value.viewport, 1))
+			}, value13.viewport, 1))
 			
 			local function _()
 				-- upvalues: ReactTestingLibraryModule (upval), OtterModule (upval)
@@ -1861,12 +1962,12 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			end
 			ExpectFunction(RenderResult.queryByTestId("spotlight-search-input--input--textbox")).toBeNil()
 			ExpectFunction(v11).toBeNil()
-			ExpectFunction(v12).toBe(value.name == "narrow")
+			ExpectFunction(v12).toBe(value13.name == "narrow")
 		end, 30000)
 	end
 	local function openTypedThenClose(Viewport)
-		-- upvalues: Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), WaitUntilModule (upval), OtterModule (upval)
-		local _, CallbackResult2 = Callback1(displayOptions(Viewport), {
+		-- upvalues: Callback (upval), displayOptions (upval), PagesStringsModule (upval), TokenScaleAtPreferenceModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), WaitUntilModule (upval), OtterModule (upval)
+		local _, CallbackResult2 = Callback(displayOptions(Viewport), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			},
@@ -2049,10 +2150,10 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		}
 	} do
 		ItFunction(`the field runs from the drawn icon to the full-screen header row on a {value15.name}`, function()
-			-- upvalues: PlatformFlagsModule (upval), v2 (upval), value15 (copy), Callback1 (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval)
+			-- upvalues: PlatformFlagsModule (upval), v2 (upval), value15 (copy), Callback (upval), displayOptions (upval), _Vector2_1 (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval), OtterModule (upval)
 			if not PlatformFlagsModule.FFlagFoundationHeaderBarSlotSizing then return end
 			v2.set(value15.insets)
-			Callback1(displayOptions(_Vector2_1), {
+			Callback(displayOptions(_Vector2_1), {
 				localeTables = {
 					["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 				},
@@ -2111,8 +2212,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end
 	ItFunction("draws the app top banner and the shortcut bar renderers at their reserved rects", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), ShellTestStructureModule (upval), CreateAppShellModule (upval), CreateChromeLayoutStoreModule (upval), CreateRootLayoutModule (upval), SafeArea (upval), SignalsModule (upval), CreateFakeInputStoreModule (upval), CreateAppChromeModule (upval), CreateFoundationChromeMetricsModule (upval), CreateVisibleTabsModule (upval), List (upval), TypedReactModule (upval), CreateTestChromeRenderersModule (upval), ReactTestingLibraryModule (upval), inRoot (upval), AppShellRootModule (upval), AppBackgroundModule (upval), AffixedChromeModule (upval), Callback2 (upval), ExpectFunction (upval), _Vector2 (upval)
-		local CallbackResult, CallbackResult2 = Callback1(displayOptions(), { localeTables = { ["en-us"] = { Home = "Home" } } })
+		-- upvalues: Callback (upval), displayOptions (upval), ShellTestStructureModule (upval), CreateAppShellModule (upval), CreateChromeLayoutStoreModule (upval), CreateRootLayoutModule (upval), SafeArea (upval), SignalsModule (upval), CreateFakeInputStoreModule (upval), CreateAppChromeModule (upval), CreateFoundationChromeMetricsModule (upval), CreateVisibleTabsModule (upval), List (upval), TypedReactModule (upval), CreateTestChromeRenderersModule (upval), ReactTestingLibraryModule (upval), inRoot (upval), AppShellRootModule (upval), AppBackgroundModule (upval), AffixedChromeModule (upval), Callback2 (upval), ExpectFunction (upval), _Vector2 (upval)
+		local CallbackResult, CallbackResult2 = Callback(displayOptions(), { localeTables = { ["en-us"] = { Home = "Home" } } })
 		local ShellTestStructureModuleResult = ShellTestStructureModule({
 			bar = { { route = "Home", labelKey = "Home" } },
 			pageOptions = { Home = { header = { titleKey = "Home" } } }
@@ -2241,7 +2342,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end)
 	ItFunction("draws the rail at the derived width on a fresh mount and after a resize (Root feeds the token scale)", function()
-		-- upvalues: TokensAtModule (upval), GetRuntimeHostFunction (upval), Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), UniversalAppRootModule (upval), Callback2 (upval), ExpectFunction (upval), _Vector2_1 (upval)
+		-- upvalues: TokensAtModule (upval), GetRuntimeHostFunction (upval), Callback (upval), displayOptions (upval), PagesStringsModule (upval), CreateAppModule (upval), PagesRootModule (upval), List (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), UniversalAppRootModule (upval), Callback2 (upval), ExpectFunction (upval), _Vector2_1 (upval)
 		local _Vector2 = Vector2.new(1200, 800)
 		
 		local function railWidths(p2, RenderResult)
@@ -2249,7 +2350,7 @@ DescribeFunction("UniversalAppRootReact.App", function()
 			return RenderResult.getByTestId("AppNavigationRail").AbsoluteSize.X, TokensAtModule(GetRuntimeHostFunction().getTheme(false), p2.getDevice(false), p2.getTokenScale(false)).Size.Size_1800
 		end
 		
-		local _, CallbackResult2 = Callback1(displayOptions(_Vector2), {
+		local _, CallbackResult2 = Callback(displayOptions(_Vector2), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			}
@@ -2265,11 +2366,11 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		local v19 = nil
 		Callback2(function()
 			-- upvalues: v18 (ref), v19 (ref), railWidths (copy), CallbackResult2 (copy), RenderResult (copy), ExpectFunction (upval)
-			v18, v387 = railWidths(CallbackResult2, RenderResult)
+			v18, v404 = railWidths(CallbackResult2, RenderResult)
 			ExpectFunction(v18).toBe(v19)
 		end)
 		ReactTestingLibraryModule.cleanup()
-		local _, CallbackResult2_1 = Callback1(displayOptions(_Vector2_1), {
+		local _, CallbackResult2_1 = Callback(displayOptions(_Vector2_1), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			}
@@ -2293,8 +2394,8 @@ DescribeFunction("UniversalAppRootReact.App", function()
 		end)
 	end)
 	ItFunction("draws a pushed header key's bar on its frame's first render", function()
-		-- upvalues: Callback1 (upval), displayOptions (upval), PagesStringsModule (upval), SignalsModule (upval), t (upval), List (upval), CreateAppModule (upval), PagesRootModule (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
-		Callback1(displayOptions(), {
+		-- upvalues: Callback (upval), displayOptions (upval), PagesStringsModule (upval), SignalsModule (upval), t (upval), List (upval), CreateAppModule (upval), PagesRootModule (upval), ReactTestingLibraryModule (upval), inRoot (upval), TypedReactModule (upval), AppModule (upval), Callback2 (upval), ExpectFunction (upval)
+		Callback(displayOptions(), {
 			localeTables = {
 				["en-us"] = table.clone(assert(PagesStringsModule.load("en-us")))
 			}

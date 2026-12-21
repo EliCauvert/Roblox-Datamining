@@ -127,14 +127,15 @@ return table.freeze({
 				end,
 				requestTimeoutSec = GetSduiRetryPolicyFunction().getFetchTimeoutSec(),
 				onSettled = function(p2)
-					-- upvalues: Flag (ref), IsApplicableFunction (copy), v2 (ref), SendSduiSettledTelemetryModule (upval), GetRuntimeHostFunction (upval), GetSduiRequestEndpointForCountersModule (upval), BuildRequestModule (upval), Request (copy)
+					-- upvalues: Flag (ref), IsApplicableFunction (copy), v2 (ref), SendSduiSettledTelemetryModule (upval), GetRuntimeHostFunction (upval), GetSduiRequestEndpointForCountersModule (upval), BuildRequestModule (upval), Request (copy), LoadTimer (copy)
 					if not Flag and (IsApplicableFunction == nil or IsApplicableFunction()) then
 						Flag = true
 						local v3 = v2
 						SendSduiSettledTelemetryModule("TemplatePrewarm", GetRuntimeHostFunction().navigation.currentRoute(false) or "", GetSduiRequestEndpointForCountersModule(BuildRequestModule.sduiRequestUrl(Request)), {
 							isOk = p2.isOk,
 							response = if v3 then v3.state(false).response else nil,
-							isDropped = p2.isDropped
+							isDropped = p2.isDropped,
+							undecodedBody = { name = "TemplatePrewarm", timer = LoadTimer }
 						})
 						
 						return

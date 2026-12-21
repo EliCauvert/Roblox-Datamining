@@ -7,7 +7,8 @@ local config = {
 		from = "modules/discovery/discovery-analytics/src/Requests/sponsoredGamesRecordClick.lua:6-10",
 		method = "POST",
 		name = "RecordSponsoredGameClick",
-		path = "/v1/sponsored-games/click"
+		path = "/v1/sponsored-games/click",
+		retry = { maxRetryCount = 4 }
 	}
 }
 

@@ -913,7 +913,8 @@ local config = {
 		method = "POST",
 		name = "GetAgeRecommendation",
 		path = "/experience-guidelines-api/experience-guidelines/get-age-recommendation",
-		body = { universeId = { field = "universeId", kind = "field" } }
+		body = { universeId = { field = "universeId", kind = "field" } },
+		retry = { maxRetryCount = 4 }
 	},
 	GetDeveloperProductStatuses = {
 		analyticsKey = "fetchGameDeveloperProductStatuses",
@@ -1045,7 +1046,8 @@ local config = {
 		method = "PATCH",
 		name = "UpdateUserVote",
 		path = "/v1/games/{universeId}/user-votes",
-		body = { vote = { field = "vote", kind = "field" } }
+		body = { vote = { field = "vote", kind = "field" } },
+		retry = { maxRetryCount = 4 }
 	}
 }
 local GamesRequestsModule = { definitions = table.freeze(config) }

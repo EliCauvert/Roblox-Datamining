@@ -67,7 +67,11 @@ local function createTestApp(p1, Enabled1, Enabled)
 	end
 	Callback({ viewport = p1 or _Vector2 }, {
 		createTransientRequests = CreateTransientRequestsModule,
-		policies = if Enabled1 == true then { SearchBar = true, UseGridPageLayout = true } else nil
+		policies = if Enabled1 == true then {
+			SearchBar = true,
+			UseGridPageLayout = true,
+			Notifications = true
+		} else nil
 	})
 	local RuntimeHost = RuntimeHostModule.getRuntimeHost()
 	AwaitFontsPreloadedModule(RuntimeHost.getDisplayStore(), RuntimeHost)

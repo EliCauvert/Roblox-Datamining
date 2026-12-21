@@ -3,7 +3,7 @@
 local function shown(Gui): boolean
 	local Parent = Gui
 	while Parent ~= nil and Parent:IsA("GuiObject") do
-		if not Parent.Visible then
+		if not Parent.Visible or not Parent.Interactable then
 			return false
 		end
 		Parent = Parent.Parent

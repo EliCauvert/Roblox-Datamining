@@ -10,6 +10,7 @@ local config = {
 		name = "GetSearchResultsPageStream",
 		path = "/search-api/v1/search-results-page-stream",
 		responseEncoding = "protobuf",
+		retry = false,
 		query = {
 			GPU = { field = "GPU", kind = "field" },
 			appVersion = { field = "appVersion", kind = "field" },

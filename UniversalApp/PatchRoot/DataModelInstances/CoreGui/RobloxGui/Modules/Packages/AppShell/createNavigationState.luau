@@ -862,7 +862,7 @@ return function(p1, p2, p3)
 		return if next(Copy1) == nil then nil else Copy1
 	end
 	
-	local function showSubtab(Contextual, PageStackEntry, Route, RouteParameters, Cause): boolean
+	local function showSubtab(Contextual, PageStackEntry, Route, RouteParameters, Cause, p5): boolean
 		-- upvalues: withRouteParameters (copy), setSubtabState (copy), queuePreload (copy), createEntry (copy), LookupFunction (copy)
 		local SubtabState = Contextual.subtabStates[PageStackEntry.key]
 		local Copy = if SubtabState then table.clone(SubtabState.visited) else {}
@@ -902,25 +902,25 @@ return function(p1, p2, p3)
 			end
 			RouteParameters1 = if next(Copy2) == nil then nil else Copy2
 		end
-		local Entry = createEntry(Route, RouteParameters1, Cause, nil, nil, Contextual.isWindow)
+		local Entry = createEntry(Route, RouteParameters1, Cause, nil, p5, Contextual.isWindow)
 		table.insert(Copy, Entry)
 		setSubtabState(Contextual, PageStackEntry.key, Entry, Copy)
 		
 		return true
 	end
 	
-	local function shownSubtabsOfEntry(p5)
+	local function shownSubtabsOfEntry(p6)
 		-- upvalues: StructureFunction (copy), ShownSubtabsOfModule (upval), IsSubtabVisible (copy)
-		local Container = StructureFunction(false).containers[p5.name]
+		local Container = StructureFunction(false).containers[p6.name]
 		
 		if Container == nil then
 			return {}, {}, {}
 		else
-			return ShownSubtabsOfModule(Container, p5.routeParameters.subtabs, IsSubtabVisible)
+			return ShownSubtabsOfModule(Container, p6.routeParameters.subtabs, IsSubtabVisible)
 		end
 	end
 	
-	local function selectSubtab(Contextual, PageStackEntry, Route, OpenCause)
+	local function selectSubtab(Contextual, PageStackEntry, Route, OpenCause, p6)
 		-- upvalues: StructureFunction (copy), shownSubtabsOfEntry (copy), ReportShellErrorModule (upval), p1 (copy), showSubtab (copy)
 		local Container = StructureFunction(false).containers[PageStackEntry.name]
 		
@@ -974,7 +974,7 @@ return function(p1, p2, p3)
 				if Route and not IsNameMatch and Contextual.subtabStates[PageStackEntry.key] ~= nil then
 					ReportShellErrorModule(`{PageStackEntry.name}: {Route.name} is not a subtab it shows; it selects {Name}`, { source = "AppShell", route = PageStackEntry.name })
 				end
-				return (showSubtab(Contextual, PageStackEntry, Route1, nil, OpenCause))
+				return (showSubtab(Contextual, PageStackEntry, Route1, nil, OpenCause, if IsNameMatch then p6 else nil))
 			end
 		end
 		local Initial = Container.initial
@@ -1000,21 +1000,21 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local _ = function(p5, Route, p6, OpenCause, p7)
+	local _ = function(p7, Route, p8, OpenCause, p9, p10, p11)
 		-- upvalues: createEntry (copy), selectSubtab (copy)
-		local Entry = createEntry(Route, p6, OpenCause, nil, nil, p5.isWindow)
-		selectSubtab(p5, Entry, p7, OpenCause)
+		local Entry = createEntry(Route, p8, OpenCause, nil, p10, p7.isWindow)
+		selectSubtab(p7, Entry, p9, OpenCause, p11)
 		
 		return Entry
 	end
 	
-	local function droppedSubtabs(p5, p6)
+	local function droppedSubtabs(p7, p8)
 		-- upvalues: Frozen (upval)
-		if p5 == nil then
+		if p7 == nil then
 			return Frozen
 		end
-		local Contexts = p5.contexts
-		local Contexts1 = p6.contexts
+		local Contexts = p7.contexts
+		local Contexts1 = p8.contexts
 		
 		if #Contexts == #Contexts1 then
 			local Flag = true
@@ -1031,7 +1031,7 @@ return function(p1, p2, p3)
 		end
 		local v5 = nil
 		
-		for _, context1 in p6.contexts do
+		for _, context1 in p8.contexts do
 			for _, subtabState in context1.subtabStates do
 				v5 = v5 or {}
 				
@@ -1042,7 +1042,7 @@ return function(p1, p2, p3)
 		end
 		local List = Frozen
 		
-		for _, context2 in p5.contexts do
+		for _, context2 in p7.contexts do
 			for _, subtabState1 in context2.subtabStates do
 				for _, value1 in subtabState1.visited do
 					if v5 == nil or not v5[value1.key] then
@@ -1166,8 +1166,8 @@ return function(p1, p2, p3)
 		return List, v7
 	end
 	
-	local _ = function(p7, p8)
-		table.move(p8, 1, #p8, #p7 + 1, p7)
+	local _ = function(p9, p10)
+		table.move(p10, 1, #p10, #p9 + 1, p9)
 	end
 	
 	local function everyEntry()
@@ -1240,7 +1240,7 @@ return function(p1, p2, p3)
 		return if #Context.pageStack > 1 then Frozen4 elseif #Context.transients > 0 then Frozen5 else nil
 	end
 	
-	local function switchDrafts(GetResult, p7, Cause)
+	local function switchDrafts(GetResult, p9, Cause)
 		-- upvalues: drafts (copy), Frozen4 (upval), Frozen5 (upval), unwind (copy), withRouteParameters (copy), queuePreload (copy), dropWaiting (copy), newContext (copy), LookupFunction (copy), createEntry (copy), Frozen2 (upval)
 		local DraftsResult, DraftsResult2 = drafts()
 		
@@ -1275,29 +1275,29 @@ return function(p1, p2, p3)
 				end
 			end
 			if Global then
-				Global.pageStack[1] = withRouteParameters(Global.pageStack[1], p7)
+				Global.pageStack[1] = withRouteParameters(Global.pageStack[1], p9)
 				queuePreload(GetResult, Global.pageStack[1], Cause)
 			else
-				local BarEntry = if p7 == nil then LookupFunction(false).bar[GetResult.name] else nil
-				Global = newContext("global", (createEntry(GetResult, if BarEntry then BarEntry.parameters else p7, Cause)))
+				local BarEntry = if p9 == nil then LookupFunction(false).bar[GetResult.name] else nil
+				Global = newContext("global", (createEntry(GetResult, if BarEntry then BarEntry.parameters else p9, Cause)))
 				table.insert(DraftsResult, Global)
 			end
 			return DraftsResult, Global, Companions, Frozen2
-		elseif #DraftsResult2.pageStack == 1 and #DraftsResult2.transients == 0 and p7 == nil then
+		elseif #DraftsResult2.pageStack == 1 and #DraftsResult2.transients == 0 and p9 == nil then
 			return nil, nil, {}, nil
 		else
 			local Frozen = if #DraftsResult2.pageStack > 1 then Frozen4 elseif #DraftsResult2.transients > 0 then Frozen5 else nil
 			local UnwindResult = unwind(DraftsResult2)
-			DraftsResult2.pageStack[1] = withRouteParameters(DraftsResult2.pageStack[1], p7)
+			DraftsResult2.pageStack[1] = withRouteParameters(DraftsResult2.pageStack[1], p9)
 			queuePreload(GetResult, DraftsResult2.pageStack[1], Cause)
 			
 			return DraftsResult, DraftsResult2, UnwindResult, Frozen
 		end
 	end
 	
-	local _ = function(p8, PromotesTo)
+	local _ = function(p10, PromotesTo)
 		-- upvalues: p1 (copy)
-		local Transient = p8.transients[#p8.transients]
+		local Transient = p10.transients[#p10.transients]
 		local Transient1 = if Transient then p1.getTransient(Transient.name, Transient.element) else nil
 		
 		return if Transient1 and Transient1.element == "sheet" and Transient1.options.promotesTo == PromotesTo then Transient else nil
@@ -1353,12 +1353,12 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local _ = function(p8, p9, Cause): boolean
+	local _ = function(p10, p11, Cause): boolean
 		-- upvalues: BeforeNavigation (copy), switchDrafts (copy), commit (copy)
 		if BeforeNavigation then
 			BeforeNavigation()
 		end
-		local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3, SwitchDraftsResult4 = switchDrafts(p8, p9, Cause)
+		local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3, SwitchDraftsResult4 = switchDrafts(p10, p11, Cause)
 		
 		if SwitchDraftsResult == nil or SwitchDraftsResult2 == nil then
 			return false
@@ -1369,24 +1369,24 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function switchBarSubtab(Container, p8, RouteParameters, Cause, p9): boolean
+	local function switchBarSubtab(Container, p10, RouteParameters, Cause, p11): boolean
 		-- upvalues: p1 (copy), ReportShellErrorModule (upval), BeforeNavigation (copy), switchDrafts (copy), drafts (copy), showSubtab (copy), commit (copy), Frozen2 (upval), unwind (copy)
 		local GetResult = p1.get(Container)
 		
 		if GetResult == nil then
-			ReportShellErrorModule(`container {Container} is not a registered route`, { source = "AppShell", route = p8.name })
+			ReportShellErrorModule(`container {Container} is not a registered route`, { source = "AppShell", route = p10.name })
 			
 			return false
 		end
 		if BeforeNavigation then
 			BeforeNavigation()
 		end
-		local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3 = switchDrafts(GetResult, p9, Cause)
+		local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3 = switchDrafts(GetResult, p11, Cause)
 		
 		if SwitchDraftsResult ~= nil and SwitchDraftsResult2 ~= nil then
 			local UnwindResult = unwind(SwitchDraftsResult2)
 			table.move(UnwindResult, 1, #UnwindResult, #SwitchDraftsResult3 + 1, SwitchDraftsResult3)
-			showSubtab(SwitchDraftsResult2, SwitchDraftsResult2.pageStack[1], p8, RouteParameters, Cause)
+			showSubtab(SwitchDraftsResult2, SwitchDraftsResult2.pageStack[1], p10, RouteParameters, Cause)
 			commit(SwitchDraftsResult, SwitchDraftsResult2.key, Cause, SwitchDraftsResult3, Frozen2)
 			
 			return true
@@ -1394,9 +1394,9 @@ return function(p1, p2, p3)
 		local DraftsResult, DraftsResult2 = drafts()
 		local PageStackEntry = DraftsResult2.pageStack[1]
 		local SubtabState = DraftsResult2.subtabStates[PageStackEntry.key]
-		local IsNameMatch: boolean = SubtabState ~= nil and SubtabState.selected.name == p8.name
+		local IsNameMatch: boolean = SubtabState ~= nil and SubtabState.selected.name == p10.name
 		
-		if showSubtab(DraftsResult2, PageStackEntry, p8, RouteParameters, Cause) then
+		if showSubtab(DraftsResult2, PageStackEntry, p10, RouteParameters, Cause) then
 			commit(DraftsResult, DraftsResult2.key, Cause, {}, if IsNameMatch then nil else Frozen2)
 			
 			return true
@@ -1405,7 +1405,7 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function switchTopSubtab(p8, Context, PageStackEntry, p9, Cause): boolean
+	local function switchTopSubtab(p10, Context, PageStackEntry, p11, Cause, p12): boolean
 		-- upvalues: dropWaiting (copy), selectSubtab (copy), Frozen2 (upval), Frozen5 (upval), commit (copy)
 		local SubtabState = Context.subtabStates[PageStackEntry.key]
 		local Transients = Context.transients
@@ -1415,10 +1415,10 @@ return function(p1, p2, p3)
 			Context.transients = {}
 			dropWaiting(Context.key)
 		end
-		if selectSubtab(Context, PageStackEntry, p9, Cause) or v8 then
+		if selectSubtab(Context, PageStackEntry, p11, Cause, p12) or v8 then
 			local SubtabState1 = Context.subtabStates[PageStackEntry.key]
 			local NoSubtabState: boolean = SubtabState == nil or (SubtabState1 == nil or SubtabState.selected.name ~= SubtabState1.selected.name)
-			commit(p8, Context.key, Cause, if v8 then Transients else {}, if NoSubtabState then Frozen2 elseif v8 then Frozen5 else nil)
+			commit(p10, Context.key, Cause, if v8 then Transients else {}, if NoSubtabState then Frozen2 elseif v8 then Frozen5 else nil)
 			
 			return true
 		else
@@ -1483,30 +1483,30 @@ return function(p1, p2, p3)
 		return Element ~= "dialog" or AppGate == nil or not AppGate(false)
 	end
 	
-	local function present(Route, RouteParameters, Cause, Ticket, p8, p9): boolean
+	local function present(Route, RouteParameters, Cause, Ticket, p10, p11): boolean
 		-- upvalues: drafts (copy), t14 (copy), canShowIn (copy), createEntry (copy), runPreloads (copy), Tbl1 (copy), p1 (copy), commit (copy), Frozen5 (upval)
 		local DraftsResult, DraftsResult2 = drafts()
 		local Entry = t14[DraftsResult2.key]
 		
-		if (p8 or Entry == nil) and canShowIn(DraftsResult2.transients, Route.element) then
-			local P127 = p9 or createEntry(Route, RouteParameters, Cause, nil, Ticket and Ticket.attach)
+		if (p10 or Entry == nil) and canShowIn(DraftsResult2.transients, Route.element) then
+			local P132 = p11 or createEntry(Route, RouteParameters, Cause, nil, Ticket and Ticket.attach)
 			
 			if Ticket then
-				Ticket.key = P127.key
+				Ticket.key = P132.key
 				
 				if Ticket.onDismissed then
-					Tbl1[P127.key] = Ticket
+					Tbl1[P132.key] = Ticket
 				end
 			end
 			local Transients = DraftsResult2.transients
 			
 			if Route.element == "dialog" then
-				table.insert(Transients, P127)
+				table.insert(Transients, P132)
 			else
 				local Transient = Transients[1]
 				local Transient1 = if Transient then p1.getTransient(Transient.name, Transient.element) else nil
 				local IsSpotlight: boolean = Transient1 ~= nil and Transient1.element == "spotlight"
-				table.insert(Transients, if IsSpotlight then 2 else 1, P127)
+				table.insert(Transients, if IsSpotlight then 2 else 1, P132)
 			end
 			commit(DraftsResult, DraftsResult2.key, Cause, {}, Frozen5)
 			
@@ -1532,12 +1532,12 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function dropDismissibleTransients(p8, IsShouldOpenPagesInWindows)
+	local function dropDismissibleTransients(p10, IsShouldOpenPagesInWindows)
 		-- upvalues: Frozen (upval), p1 (copy), TransientRoutesModule (upval)
 		local List = nil
 		local List1 = Frozen
 		
-		for i, transient in p8.transients do
+		for i, transient in p10.transients do
 			local Transient = p1.getTransient(transient.name, transient.element)
 			local Element = if Transient then Transient.element else nil
 			
@@ -1551,31 +1551,31 @@ return function(p1, p2, p3)
 			if List == nil then
 				List = {}
 				List1 = {}
-				table.move(p8.transients, 1, i - 1, 1, List1)
+				table.move(p10.transients, 1, i - 1, 1, List1)
 			end
 			table.insert(List, transient)
 		end
 		if List == nil then
 			return Frozen
 		else
-			p8.transients = List1
+			p10.transients = List1
 			
 			return List
 		end
 	end
 	
-	local _ = function(p9, p10)
+	local _ = function(p11, p12)
 		-- upvalues: dropDismissibleTransients (copy), dropDismissibleWaiting (copy)
-		local DropDismissibleTransientsResult = dropDismissibleTransients(p9, p10)
-		dropDismissibleWaiting(p9.key, p10)
+		local DropDismissibleTransientsResult = dropDismissibleTransients(p11, p12)
+		dropDismissibleWaiting(p11.key, p12)
 		
 		return DropDismissibleTransientsResult
 	end
 	
-	local function openWindow(List, p9, Route, p10, Cause, Removed, p11)
+	local function openWindow(List, p11, Route, p12, Cause, Removed, p13, p14, p15)
 		-- upvalues: dropDismissibleTransients (copy), dropDismissibleWaiting (copy), Frozen (upval), newContext (copy), createEntry (copy), selectSubtab (copy), Keys (copy), commit (copy), Frozen2 (upval)
-		local DropDismissibleTransientsResult = dropDismissibleTransients(p9, true)
-		dropDismissibleWaiting(p9.key, true)
+		local DropDismissibleTransientsResult = dropDismissibleTransients(p11, true)
+		dropDismissibleWaiting(p11.key, true)
 		
 		if Removed then
 			if DropDismissibleTransientsResult == Frozen then
@@ -1584,23 +1584,23 @@ return function(p1, p2, p3)
 				table.insert(DropDismissibleTransientsResult, Removed)
 			end
 		end
-		local Contextual = newContext("contextual", (createEntry(Route, p10, Cause, nil, nil, true)))
+		local Contextual = newContext("contextual", (createEntry(Route, p12, Cause, nil, p14, true)))
 		Contextual.isWindow = true
 		
-		if p11 then
-			selectSubtab(Contextual, Contextual.pageStack[1], p11, Cause)
+		if p13 then
+			selectSubtab(Contextual, Contextual.pageStack[1], p13, Cause, p15)
 		end
 		table.insert(List, Contextual)
-		Keys[Contextual.key] = p9.key
+		Keys[Contextual.key] = p11.key
 		commit(List, Contextual.key, Cause, DropDismissibleTransientsResult, Frozen2)
 	end
 	
-	local _ = function(p9, p10, Route): boolean
+	local _ = function(p11, p12, Route): boolean
 		-- upvalues: CheckRouteParametersModule (upval), reject (copy)
-		local CheckRouteParametersModuleResult = CheckRouteParametersModule(p9.options.parameters, p10)
+		local CheckRouteParametersModuleResult = CheckRouteParametersModule(p11.options.parameters, p12)
 		
 		if CheckRouteParametersModuleResult then
-			reject("badParameters", Route, `{Route}: its container {p9.name}: {CheckRouteParametersModuleResult}`)
+			reject("badParameters", Route, `{Route}: its container {p11.name}: {CheckRouteParametersModuleResult}`)
 			
 			return false
 		else
@@ -1608,22 +1608,22 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function navigate(Route, Tbl, p9)
+	local function navigate(Route, Tbl1, p11, p12)
 		-- upvalues: lookup (copy), BeforeNavigation (copy), present (copy), ResolveNavigationModule (upval), StructureFunction (copy), LookupFunction (copy), Index (copy), startingSubtabOf (copy), p1 (copy), ReportShellErrorModule (upval), switchBarSubtab (copy), switchDrafts (copy), commit (copy), enterContextual (copy), drafts (copy), IsShouldOpenPagesInWindows (copy), CheckRouteParametersModule (upval), reject (copy), openWindow (copy), TypedTutilsModule (upval), switchTopSubtab (copy), dropWaiting (copy), queuePreload (copy), Frozen5 (upval), dropDismissibleTransients (copy), dropDismissibleWaiting (copy), createEntry (copy), selectSubtab (copy), Frozen3 (upval)
-		local P142 = p9 or "navigate"
-		local LookupResult, LookupResult2 = lookup(Route, Tbl)
+		local P149 = p11 or "navigate"
+		local LookupResult, LookupResult2 = lookup(Route, Tbl1)
 		
 		if LookupResult2 then
 			if BeforeNavigation then
 				BeforeNavigation()
 			end
-			return (present(LookupResult2, Tbl, P142))
+			return (present(LookupResult2, Tbl1, P149))
 		else
 			if LookupResult == nil then
 				return false
 			end
 			local ResolveNavigationModuleResult = ResolveNavigationModule(StructureFunction(false), LookupFunction(false), Index, Route)
-			local StartingSubtabOfResult, Tbl1 = startingSubtabOf(LookupResult, Tbl)
+			local StartingSubtabOfResult, Tbl = startingSubtabOf(LookupResult, Tbl1)
 			local Route1 = LookupResult
 			local Flag = false
 			
@@ -1638,59 +1638,59 @@ return function(p1, p2, p3)
 				Route1 = GetResult
 				StartingSubtabOfResult = LookupResult
 				
-				if Tbl == nil then
-					Tbl1 = nil
+				if Tbl1 == nil then
+					Tbl = nil
 				else
-					local Copy = table.clone(Tbl)
+					local Copy = table.clone(Tbl1)
 					Copy.subtab = nil
-					Tbl1 = if next(Copy) == nil then nil else Copy
+					Tbl = if next(Copy) == nil then nil else Copy
 				end
 				Flag = true
 			else
 				if ResolveNavigationModuleResult.kind == "switchView" then
-					return (switchBarSubtab(ResolveNavigationModuleResult.container, LookupResult, Tbl, P142))
+					return (switchBarSubtab(ResolveNavigationModuleResult.container, LookupResult, Tbl1, P149))
 				end
 				if ResolveNavigationModuleResult.kind == "switchScreen" and StartingSubtabOfResult then
-					return (switchBarSubtab(Route, StartingSubtabOfResult, nil, P142, Tbl1))
+					return (switchBarSubtab(Route, StartingSubtabOfResult, nil, P149, Tbl))
 				end
 				if ResolveNavigationModuleResult.kind == "switchScreen" then
 					if BeforeNavigation then
 						BeforeNavigation()
 					end
-					local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3, SwitchDraftsResult4 = switchDrafts(LookupResult, Tbl1, P142)
+					local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3, SwitchDraftsResult4 = switchDrafts(LookupResult, Tbl, P149)
 					
 					if SwitchDraftsResult == nil or SwitchDraftsResult2 == nil then
 						return false
 					else
-						commit(SwitchDraftsResult, SwitchDraftsResult2.key, P142, SwitchDraftsResult3, SwitchDraftsResult4)
+						commit(SwitchDraftsResult, SwitchDraftsResult2.key, P149, SwitchDraftsResult3, SwitchDraftsResult4)
 						
 						return true
 					end
 				elseif ResolveNavigationModuleResult.kind == "enterContextual" then
-					return (enterContextual(LookupResult, Tbl, P142))
+					return (enterContextual(LookupResult, Tbl1, P149))
 				end
 			end
 			local DraftsResult, DraftsResult2 = drafts()
 			
 			if IsShouldOpenPagesInWindows and not DraftsResult2.isWindow then
 				if Flag then
-					local CheckRouteParametersModuleResult = CheckRouteParametersModule(Route1.options.parameters, Tbl1)
-					local Flag1 = nil
+					local CheckRouteParametersModuleResult = CheckRouteParametersModule(Route1.options.parameters, Tbl)
+					local Flag2 = nil
 					
 					if CheckRouteParametersModuleResult then
 						reject("badParameters", Route, `{Route}: its container {Route1.name}: {CheckRouteParametersModuleResult}`)
-						Flag1 = false
+						Flag2 = false
 					else
-						Flag1 = true
+						Flag2 = true
 					end
-					if not Flag1 then
+					if not Flag2 then
 						return false
 					end
 				end
 				if BeforeNavigation then
 					BeforeNavigation()
 				end
-				openWindow(DraftsResult, DraftsResult2, Route1, Tbl1, P142, nil, StartingSubtabOfResult)
+				openWindow(DraftsResult, DraftsResult2, Route1, Tbl, P149, nil, StartingSubtabOfResult, if Flag then nil else p12, if Flag then p12 else nil)
 				
 				return true
 			else
@@ -1702,30 +1702,30 @@ return function(p1, p2, p3)
 						ShallowEqualResult = true
 						local v8 = nil
 						
-						if Tbl1 == nil then
+						if Tbl == nil then
 							v8 = nil
 						else
-							local Copy = table.clone(Tbl1)
+							local Copy = table.clone(Tbl)
 							Copy.subtabs = nil
 							v8 = if next(Copy) == nil then nil else Copy
 						end
 						if v8 ~= nil then
 							local Copy = table.clone(PageStackEntry.routeParameters)
-							local Copy1 = table.clone(Tbl1)
+							local Copy1 = table.clone(Tbl)
 							Copy.subtabs = nil
 							Copy1.subtabs = nil
 							ShallowEqualResult = TypedTutilsModule.shallowEqual(Copy, Copy1)
 						end
 					else
-						ShallowEqualResult = TypedTutilsModule.shallowEqual(PageStackEntry.routeParameters, Tbl1 or {})
+						ShallowEqualResult = TypedTutilsModule.shallowEqual(PageStackEntry.routeParameters, Tbl or {})
 					end
 				end
 				if StartingSubtabOfResult and ShallowEqualResult then
 					if BeforeNavigation then
 						BeforeNavigation()
 					end
-					return (switchTopSubtab(DraftsResult, DraftsResult2, PageStackEntry, StartingSubtabOfResult, P142))
-				elseif PageStackEntry.name == Route and TypedTutilsModule.shallowEqual(PageStackEntry.routeParameters, Tbl1 or {}) then
+					return (switchTopSubtab(DraftsResult, DraftsResult2, PageStackEntry, StartingSubtabOfResult, P149, if Flag then p12 else nil))
+				elseif PageStackEntry.name == Route and TypedTutilsModule.shallowEqual(PageStackEntry.routeParameters, Tbl or {}) then
 					if BeforeNavigation then
 						BeforeNavigation()
 					end
@@ -1735,23 +1735,23 @@ return function(p1, p2, p3)
 						local Transients = DraftsResult2.transients
 						DraftsResult2.transients = {}
 						dropWaiting(DraftsResult2.key)
-						queuePreload(LookupResult, PageStackEntry, P142)
-						commit(DraftsResult, DraftsResult2.key, P142, Transients, Frozen5)
+						queuePreload(LookupResult, PageStackEntry, P149)
+						commit(DraftsResult, DraftsResult2.key, P149, Transients, Frozen5)
 						
 						return true
 					end
 				else
 					if Flag then
-						local CheckRouteParametersModuleResult = CheckRouteParametersModule(Route1.options.parameters, Tbl1)
-						local Flag2 = nil
+						local CheckRouteParametersModuleResult = CheckRouteParametersModule(Route1.options.parameters, Tbl)
+						local Flag1 = nil
 						
 						if CheckRouteParametersModuleResult then
 							reject("badParameters", Route, `{Route}: its container {Route1.name}: {CheckRouteParametersModuleResult}`)
-							Flag2 = false
+							Flag1 = false
 						else
-							Flag2 = true
+							Flag1 = true
 						end
-						if not Flag2 then
+						if not Flag1 then
 							return false
 						end
 					end
@@ -1761,10 +1761,10 @@ return function(p1, p2, p3)
 					local DropDismissibleTransientsResult = dropDismissibleTransients(DraftsResult2, IsShouldOpenPagesInWindows)
 					dropDismissibleWaiting(DraftsResult2.key, IsShouldOpenPagesInWindows)
 					local PageStack = DraftsResult2.pageStack
-					local Entry = createEntry(Route1, Tbl1, P142, nil, nil, DraftsResult2.isWindow)
-					selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P142)
+					local Entry = createEntry(Route1, Tbl, P149, nil, if Flag then nil else p12, DraftsResult2.isWindow)
+					selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P149, if Flag then p12 else nil)
 					table.insert(PageStack, Entry)
-					commit(DraftsResult, DraftsResult2.key, P142, DropDismissibleTransientsResult, Frozen3)
+					commit(DraftsResult, DraftsResult2.key, P149, DropDismissibleTransientsResult, Frozen3)
 					
 					return true
 				end
@@ -1780,7 +1780,7 @@ return function(p1, p2, p3)
 		for _, value in DraftsResult2.pageStack do
 			if value.key == Key and GetResult and LookupFunction(false).viewContainers[Route] == value.name then
 				Flag = true
-				local Success, Result = pcall(selectSubtab, DraftsResult2, value, GetResult, Cause)
+				local Success, Result = pcall(selectSubtab, DraftsResult2, value, GetResult, Cause, nil)
 				Flag = false
 				
 				if not Success then
@@ -1800,9 +1800,9 @@ return function(p1, p2, p3)
 		return false
 	end
 	
-	local function replace(Route, p9, p10): boolean
+	local function replace(Route, p11, p12): boolean
 		-- upvalues: lookup (copy), ResolveNavigationModule (upval), StructureFunction (copy), LookupFunction (copy), Index (copy), reject (copy), drafts (copy), startingSubtabOf (copy), IsShouldOpenPagesInWindows (copy), BeforeNavigation (copy), openWindow (copy), dropDismissibleTransients (copy), dropDismissibleWaiting (copy), Frozen (upval), createEntry (copy), selectSubtab (copy), commit (copy), Frozen3 (upval)
-		local LookupResult, LookupResult2 = lookup(Route, p9)
+		local LookupResult, LookupResult2 = lookup(Route, p11)
 		
 		if LookupResult == nil and LookupResult2 == nil then
 			return false
@@ -1813,14 +1813,14 @@ return function(p1, p2, p3)
 			return false
 		end
 		local DraftsResult, DraftsResult2 = drafts()
-		local P148 = p10 or "navigate"
-		local StartingSubtabOfResult, StartingSubtabOfResult2 = startingSubtabOf(LookupResult, p9)
+		local P156 = p12 or "navigate"
+		local StartingSubtabOfResult, StartingSubtabOfResult2 = startingSubtabOf(LookupResult, p11)
 		
 		if IsShouldOpenPagesInWindows and not DraftsResult2.isWindow then
 			if BeforeNavigation then
 				BeforeNavigation()
 			end
-			openWindow(DraftsResult, DraftsResult2, LookupResult, StartingSubtabOfResult2, P148, table.remove(DraftsResult2.transients), StartingSubtabOfResult)
+			openWindow(DraftsResult, DraftsResult2, LookupResult, StartingSubtabOfResult2, P156, table.remove(DraftsResult2.transients), StartingSubtabOfResult)
 			
 			return true
 		else
@@ -1840,8 +1840,8 @@ return function(p1, p2, p3)
 					table.insert(List, Removed)
 				end
 				local PageStack = DraftsResult2.pageStack
-				local Entry = createEntry(LookupResult, StartingSubtabOfResult2, P148, nil, nil, DraftsResult2.isWindow)
-				selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P148)
+				local Entry = createEntry(LookupResult, StartingSubtabOfResult2, P156, nil, nil, DraftsResult2.isWindow)
+				selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P156, nil)
 				table.insert(PageStack, Entry)
 			else
 				if #DraftsResult2.pageStack <= 1 and not DraftsResult2.isWindow then
@@ -1857,17 +1857,17 @@ return function(p1, p2, p3)
 				List = { DraftsResult2.pageStack[#DraftsResult2.pageStack] }
 				local PageStack = DraftsResult2.pageStack
 				local CountPageStack = #DraftsResult2.pageStack
-				local Entry = createEntry(LookupResult, StartingSubtabOfResult2, P148, nil, nil, DraftsResult2.isWindow)
-				selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P148)
+				local Entry = createEntry(LookupResult, StartingSubtabOfResult2, P156, nil, nil, DraftsResult2.isWindow)
+				selectSubtab(DraftsResult2, Entry, StartingSubtabOfResult, P156, nil)
 				PageStack[CountPageStack] = Entry
 			end
-			commit(DraftsResult, DraftsResult2.key, P148, List, Frozen3)
+			commit(DraftsResult, DraftsResult2.key, P156, List, Frozen3)
 			
 			return true
 		end
 	end
 	
-	local function dismiss(Key, p9): boolean
+	local function dismiss(Key, p11): boolean
 		-- upvalues: drafts (copy), v2 (ref), commit (copy), Frozen5 (upval), flushDismissed (copy)
 		local DraftsResult, DraftsResult2 = drafts()
 		local Transients = DraftsResult2.transients
@@ -1883,7 +1883,7 @@ return function(p1, p2, p3)
 		if CountTransients == nil or CountTransients == 0 then
 			return false
 		else
-			v2 = p9 or "owner"
+			v2 = p11 or "owner"
 			commit(DraftsResult, DraftsResult2.key, "back", { (table.remove(Transients, CountTransients)) }, Frozen5)
 			v2 = nil
 			flushDismissed()
@@ -1903,7 +1903,7 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function close(p10): boolean
+	local function close(p12): boolean
 		-- upvalues: drafts (copy), Keys (copy), BeforeNavigation (copy), commit (copy), Frozen2 (upval)
 		local DraftsResult, DraftsResult2 = drafts()
 		local Key = Keys[DraftsResult2.key]
@@ -1925,12 +1925,12 @@ return function(p1, p2, p3)
 		end
 		table.remove(DraftsResult, (table.find(DraftsResult, DraftsResult2)))
 		Keys[DraftsResult2.key] = nil
-		commit(DraftsResult, Key, p10 or "back", Companions, Frozen2)
+		commit(DraftsResult, Key, p12 or "back", Companions, Frozen2)
 		
 		return true
 	end
 	
-	local function closeWindow(p10): boolean
+	local function closeWindow(p12): boolean
 		-- upvalues: IsShouldOpenPagesInWindows (copy), drafts (copy), Keys (copy), commit (copy), Frozen2 (upval)
 		if not IsShouldOpenPagesInWindows then
 			return false
@@ -1979,23 +1979,23 @@ return function(p1, p2, p3)
 			table.remove(DraftsResult, (table.find(DraftsResult, Context1)))
 			Keys[Context1.key] = nil
 		end
-		commit(DraftsResult, v8, p10 or "back", Companions, Frozen2)
+		commit(DraftsResult, v8, p12 or "back", Companions, Frozen2)
 		
 		return true
 	end
 	
-	local function goBack(p11)
+	local function goBack(p13)
 		-- upvalues: drafts (copy), dismiss (copy), commit (copy), Frozen4 (upval), close (copy)
 		local DraftsResult, DraftsResult2 = drafts()
 		
 		if #DraftsResult2.transients > 0 then
 			return (dismiss(nil))
 		elseif #DraftsResult2.pageStack > 1 then
-			commit(DraftsResult, DraftsResult2.key, p11 or "back", { (table.remove(DraftsResult2.pageStack)) }, Frozen4)
+			commit(DraftsResult, DraftsResult2.key, p13 or "back", { (table.remove(DraftsResult2.pageStack)) }, Frozen4)
 			
 			return true
 		else
-			return DraftsResult2.entryType == "contextual" and close(p11)
+			return DraftsResult2.entryType == "contextual" and close(p13)
 		end
 	end
 	
@@ -2087,7 +2087,7 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function routesOf(List, p11, Callback)
+	local function routesOf(List, p13, Callback)
 		-- upvalues: lookup (copy), reject (copy), LookupFunction (copy), StructureFunction (copy), p1 (copy), CheckRouteParametersModule (upval)
 		local t = {}
 		local LookupResult = nil
@@ -2097,7 +2097,7 @@ return function(p1, p2, p3)
 			LookupResult, LookupResult2 = lookup(value.name, value.routeParameters)
 			
 			if LookupResult2 then
-				reject("notApplicable", value.name, `{p11}: {value.name} is a transient`)
+				reject("notApplicable", value.name, `{p13}: {value.name} is a transient`)
 				
 				return nil
 			end
@@ -2115,7 +2115,7 @@ return function(p1, p2, p3)
 						if Route == nil or Route.contextual ~= true then continue end
 					end
 				end
-				reject("notApplicable", LookupResult.name, `{p11}: bar entry, view or contextual {LookupResult.name} is not first`)
+				reject("notApplicable", LookupResult.name, `{p13}: bar entry, view or contextual {LookupResult.name} is not first`)
 				
 				return nil
 			until true
@@ -2243,13 +2243,13 @@ return function(p1, p2, p3)
 		for i = 2, #ResetStack do
 			local ResetStackEntry1 = ResetStack[i]
 			local ViewContainer3 = LookupFunction(false).viewContainers[ResetStackEntry1.name]
-			local GetResult1 = if ViewContainer3 then p1.get(ViewContainer3) else nil
+			local GetResult2 = if ViewContainer3 then p1.get(ViewContainer3) else nil
 			
-			if not GetResult1 then
+			if not GetResult2 then
 				local StartingSubtabOfResult3, StartingSubtabOfResult2_2 = startingSubtabOf(ResetStackEntry1, Entry[i].routeParameters)
 				local PageStack1 = DraftsResult2.pageStack
 				local Entry2 = createEntry(ResetStackEntry1, StartingSubtabOfResult2_2, Cause1, nil, nil, DraftsResult2.isWindow)
-				selectSubtab(DraftsResult2, Entry2, StartingSubtabOfResult3, Cause1)
+				selectSubtab(DraftsResult2, Entry2, StartingSubtabOfResult3, Cause1, nil)
 				table.insert(PageStack1, Entry2)
 				continue
 			end
@@ -2264,8 +2264,8 @@ return function(p1, p2, p3)
 				Copy.subtab = nil
 				v12 = if next(Copy) == nil then nil else Copy
 			end
-			local Entry3 = createEntry(GetResult1, v12, Cause1, nil, nil, DraftsResult2.isWindow)
-			selectSubtab(DraftsResult2, Entry3, ResetStackEntry1, Cause1)
+			local Entry3 = createEntry(GetResult2, v12, Cause1, nil, nil, DraftsResult2.isWindow)
+			selectSubtab(DraftsResult2, Entry3, ResetStackEntry1, Cause1, nil)
 			table.insert(PageStack, Entry3)
 		end
 		commit(DraftsResult, DraftsResult2.key, Cause1, t, Frozen2)
@@ -2332,7 +2332,7 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local function isPrefixKept(Entry, p12): boolean
+	local function isPrefixKept(Entry, p14): boolean
 		-- upvalues: p1 (copy), LookupFunction (copy), Signal1 (copy), entryMatches (copy)
 		local GetResult = p1.get(Entry[1].name)
 		local ViewContainer = nil
@@ -2362,7 +2362,7 @@ return function(p1, p2, p3)
 		if Context == nil then
 			return false
 		end
-		for i = 1, p12 do
+		for i = 1, p14 do
 			local PageStackEntry = Context.pageStack[i]
 			local GetResult2 = p1.get(Entry[i].name)
 			
@@ -2371,19 +2371,19 @@ return function(p1, p2, p3)
 			end
 			local EntryMatchesResult, EntryMatchesResult2 = entryMatches(PageStackEntry, GetResult2, Entry[i].routeParameters, Context.subtabStates)
 			
-			if not EntryMatchesResult or EntryMatchesResult2 ~= nil and i < p12 then
+			if not EntryMatchesResult or EntryMatchesResult2 ~= nil and i < p14 then
 				return false
 			end
 		end
 		return true
 	end
 	
-	local function navigateToStack(Entry, p13)
+	local function navigateToStack(Entry, p15)
 		-- upvalues: routesOf (copy), isPrefixKept (copy), LookupFunction (copy), p1 (copy), resetStack (copy), startingSubtabOf (copy), BeforeNavigation (copy), TypedTutilsModule (upval), entryMatches (copy), Signal1 (copy), switchDrafts (copy), dropWaiting (copy), flushDismissed (copy), drafts (copy), withRouteParameters (copy), queuePreload (copy), showSubtab (copy), selectSubtab (copy), createEntry (copy), Frozen2 (upval), Frozen3 (upval), Frozen4 (upval), Frozen5 (upval), commit (copy)
-		local P163 = p13 or "navigate"
-		local NavigateToStack = routesOf(Entry, "navigateToStack", function(p14)
+		local P171 = p15 or "navigate"
+		local NavigateToStack = routesOf(Entry, "navigateToStack", function(p16)
 			-- upvalues: isPrefixKept (upval), Entry (copy)
-			return (isPrefixKept(Entry, p14))
+			return (isPrefixKept(Entry, p16))
 		end)
 		
 		if NavigateToStack == nil then
@@ -2396,30 +2396,30 @@ return function(p1, p2, p3)
 		local GetResult = if ViewContainer1 then p1.get(ViewContainer1) else NavigateToStackEntry
 		
 		if GetResult == nil or LookupFunction(false).bar[GetResult.name] == nil then
-			return (resetStack(Entry, P163))
+			return (resetStack(Entry, P171))
 		end
-		local NavigateToStackEntry2 = nil
+		local NavigateToStackEntry1 = nil
 		local RouteParameters = nil
 		local v13 = nil
 		
 		if ViewContainer1 then
-			NavigateToStackEntry2 = NavigateToStackEntry
+			NavigateToStackEntry1 = NavigateToStackEntry
 			RouteParameters = Entry[1].routeParameters
 		else
-			NavigateToStackEntry2, v555 = startingSubtabOf(NavigateToStackEntry, Entry[1].routeParameters)
+			NavigateToStackEntry1, v554 = startingSubtabOf(NavigateToStackEntry, Entry[1].routeParameters)
 		end
 		if BeforeNavigation then
 			BeforeNavigation()
 		end
-		local function planOf(Context, p14)
-			-- upvalues: NavigateToStackEntry2 (ref), RouteParameters (ref), TypedTutilsModule (upval), v13 (ref), NavigateToStack (copy), entryMatches (upval), Entry (copy)
+		local function planOf(Context, p16)
+			-- upvalues: NavigateToStackEntry1 (ref), RouteParameters (ref), TypedTutilsModule (upval), v13 (ref), NavigateToStack (copy), entryMatches (upval), Entry (copy)
 			local PageStackEntry = Context.pageStack[1]
 			local SubtabState = Context.subtabStates[PageStackEntry.key]
-			local NoSubtabState: boolean = NavigateToStackEntry2 ~= nil and (SubtabState == nil or (SubtabState.selected.name ~= NavigateToStackEntry2.name or RouteParameters ~= nil and not TypedTutilsModule.shallowEqual(SubtabState.selected.routeParameters, RouteParameters)))
-			local NoP166 = not p14
+			local NoSubtabState: boolean = NavigateToStackEntry1 ~= nil and (SubtabState == nil or (SubtabState.selected.name ~= NavigateToStackEntry1.name or RouteParameters ~= nil and not TypedTutilsModule.shallowEqual(SubtabState.selected.routeParameters, RouteParameters)))
+			local NoP174 = not p16
 			
-			if NoP166 then
-				NoP166 = false
+			if NoP174 then
+				NoP174 = false
 				
 				if v13 ~= nil then
 					local ShallowEqualFunction = TypedTutilsModule.shallowEqual
@@ -2429,13 +2429,13 @@ return function(p1, p2, p3)
 					for i, value in v13 do
 						Copy[i] = value
 					end
-					NoP166 = not ShallowEqualFunction(RouteParameters1, Copy)
+					NoP174 = not ShallowEqualFunction(RouteParameters1, Copy)
 				end
 			end
 			local v14 = 1
 			local v15 = nil
 			
-			if not NoSubtabState and not NoP166 then
+			if not NoSubtabState and not NoP174 then
 				local PageStackEntry1 = nil
 				local EntryMatchesResult2 = nil
 				for i1 = 2, #NavigateToStack do
@@ -2455,21 +2455,21 @@ return function(p1, p2, p3)
 					break
 				end
 			end
-			return NoSubtabState, NoP166, v14, v15
+			return NoSubtabState, NoP174, v14, v15
 		end
 		
 		local Active = Signal1(false).active
 		local Inverted = not (Active.entryType == "global" and Active.pageStack[1].name == GetResult.name)
 		local t = {}
-		local PlanOfResult2 = nil
 		local PlanOfResult3 = nil
 		local PlanOfResult4 = nil
+		local PlanOfResult2 = nil
 		local PlanOfResult = nil
 		local SwitchDraftsResult1 = nil
 		local Context = nil
 		
 		if Inverted then
-			local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3 = switchDrafts(GetResult, v13, P163)
+			local SwitchDraftsResult, SwitchDraftsResult2, SwitchDraftsResult3 = switchDrafts(GetResult, v13, P171)
 			
 			if SwitchDraftsResult == nil or SwitchDraftsResult2 == nil then
 				return false
@@ -2503,20 +2503,20 @@ return function(p1, p2, p3)
 		
 		if PlanOfResult2 then
 			Context.pageStack[1] = withRouteParameters(PageStackEntry, v13)
-			queuePreload(GetResult, Context.pageStack[1], P163)
+			queuePreload(GetResult, Context.pageStack[1], P171)
 		end
-		local ShowSubtabResult = if PlanOfResult then showSubtab(Context, Context.pageStack[1], NavigateToStackEntry2, RouteParameters, P163) elseif PlanOfResult4 then selectSubtab(Context, PlanOfResult4.entry, PlanOfResult4.subtab, P163) else false
+		local ShowSubtabResult = if PlanOfResult then showSubtab(Context, Context.pageStack[1], NavigateToStackEntry1, RouteParameters, P171) elseif PlanOfResult4 then selectSubtab(Context, PlanOfResult4.entry, PlanOfResult4.subtab, P171) else false
 		for i = PlanOfResult3 + 1, #NavigateToStack do
-			local NavigateToStackEntry1 = NavigateToStack[i]
-			local ViewContainer11 = LookupFunction(false).viewContainers[NavigateToStackEntry1.name]
-			local GetResult1 = if ViewContainer11 then p1.get(ViewContainer11) else nil
+			local NavigateToStackEntry2 = NavigateToStack[i]
+			local ViewContainer2 = LookupFunction(false).viewContainers[NavigateToStackEntry2.name]
+			local GetResult1 = if ViewContainer2 then p1.get(ViewContainer2) else nil
 			
 			if not GetResult1 then
-				local StartingSubtabOfResult, StartingSubtabOfResult2 = startingSubtabOf(NavigateToStackEntry1, Entry[i].routeParameters)
-				local PageStack1 = Context.pageStack
-				local Entry1 = createEntry(NavigateToStackEntry1, StartingSubtabOfResult2, P163, nil, nil, Context.isWindow)
-				selectSubtab(Context, Entry1, StartingSubtabOfResult, P163)
-				table.insert(PageStack1, Entry1)
+				local StartingSubtabOfResult, StartingSubtabOfResult2 = startingSubtabOf(NavigateToStackEntry2, Entry[i].routeParameters)
+				local PageStack = Context.pageStack
+				local Entry1 = createEntry(NavigateToStackEntry2, StartingSubtabOfResult2, P171, nil, nil, Context.isWindow)
+				selectSubtab(Context, Entry1, StartingSubtabOfResult, P171, nil)
+				table.insert(PageStack, Entry1)
 				continue
 			end
 			local PageStack = Context.pageStack
@@ -2530,8 +2530,8 @@ return function(p1, p2, p3)
 				Copy.subtab = nil
 				v17 = if next(Copy) == nil then nil else Copy
 			end
-			local Entry2 = createEntry(GetResult1, v17, P163, nil, nil, Context.isWindow)
-			selectSubtab(Context, Entry2, NavigateToStackEntry1, P163)
+			local Entry2 = createEntry(GetResult1, v17, P171, nil, nil, Context.isWindow)
+			selectSubtab(Context, Entry2, NavigateToStackEntry2, P171, nil)
 			table.insert(PageStack, Entry2)
 		end
 		local v18 = #NavigateToStack - PlanOfResult3
@@ -2542,13 +2542,13 @@ return function(p1, p2, p3)
 			
 			return true
 		else
-			commit(SwitchDraftsResult1, Context.key, P163, t, Frozen)
+			commit(SwitchDraftsResult1, Context.key, P171, t, Frozen)
 			
 			return true
 		end
 	end
 	
-	local function dropPageTransients(p15)
+	local function dropPageTransients(p17)
 		-- upvalues: Signal1 (copy), dropWaiting (copy), flushDismissed (copy), drafts (copy), commit (copy), Frozen5 (upval)
 		local Active = Signal1(false).active
 		
@@ -2562,11 +2562,11 @@ return function(p1, p2, p3)
 			local Transients = DraftsResult2.transients
 			DraftsResult2.transients = {}
 			dropWaiting(DraftsResult2.key)
-			commit(DraftsResult, DraftsResult2.key, p15 or "navigate", Transients, Frozen5)
+			commit(DraftsResult, DraftsResult2.key, p17 or "navigate", Transients, Frozen5)
 		end
 	end
 	
-	local function remove(List, p15)
+	local function remove(List, p17)
 		-- upvalues: drafts (copy), commit (copy), Frozen4 (upval)
 		local DraftsResult, DraftsResult2 = drafts()
 		local t = {}
@@ -2583,7 +2583,7 @@ return function(p1, p2, p3)
 		end
 		if #t15 > 0 then
 			DraftsResult2.pageStack = PageStack
-			commit(DraftsResult, DraftsResult2.key, "back", t15, p15 or Frozen4)
+			commit(DraftsResult, DraftsResult2.key, "back", t15, p17 or Frozen4)
 		end
 	end
 	
@@ -2737,13 +2737,13 @@ return function(p1, p2, p3)
 		end
 	end
 	
-	local Computed = SignalsModule.createComputed(function(p16)
+	local Computed = SignalsModule.createComputed(function(p18)
 		-- upvalues: Signal1 (copy)
-		return Signal1(p16).contexts
+		return Signal1(p18).contexts
 	end)
-	local Computed1 = SignalsModule.createComputed(function(p16)
+	local Computed1 = SignalsModule.createComputed(function(p18)
 		-- upvalues: Signal1 (copy)
-		return Signal1(p16).active
+		return Signal1(p18).active
 	end)
 	
 	local function isChainShown(List): boolean
@@ -2767,32 +2767,32 @@ return function(p1, p2, p3)
 		return #List > 0
 	end
 	
-	local function canOpenPages(p16): boolean
+	local function canOpenPages(p18): boolean
 		-- upvalues: Computed1 (copy), routesOf (copy), entryMatches (copy)
 		local ComputedResult = Computed1(false)
 		local PageStackEntry = ComputedResult.pageStack[#ComputedResult.pageStack]
 		
-		return routesOf(p16, "openDeepLink", function(p17, p18, p19)
+		return routesOf(p18, "openDeepLink", function(p19, p20, p21)
 			-- upvalues: entryMatches (upval), PageStackEntry (copy), ComputedResult (copy)
-			return p17 == 1 and entryMatches(PageStackEntry, p18, p19, ComputedResult.subtabStates)
+			return p19 == 1 and entryMatches(PageStackEntry, p20, p21, ComputedResult.subtabStates)
 		end) ~= nil
 	end
 	
-	local Computed2 = SignalsModule.createComputed(function(p16)
+	local Computed2 = SignalsModule.createComputed(function(p18)
 		-- upvalues: Computed1 (copy)
-		return Computed1(p16).pageStack
+		return Computed1(p18).pageStack
 	end)
-	local Computed3 = SignalsModule.createComputed(function(p16)
+	local Computed3 = SignalsModule.createComputed(function(p18)
 		-- upvalues: Computed1 (copy)
-		return Computed1(p16).transients
+		return Computed1(p18).transients
 	end)
-	local Computed4 = SignalsModule.createComputed(function(p16)
+	local Computed4 = SignalsModule.createComputed(function(p18)
 		-- upvalues: routedStackOf (upval), Computed1 (copy)
-		return routedStackOf(Computed1(p16))
+		return routedStackOf(Computed1(p18))
 	end, TypedTutilsModule.shallowEqual)
-	local Computed5 = SignalsModule.createComputed(function(p16)
+	local Computed5 = SignalsModule.createComputed(function(p18)
 		-- upvalues: Signal1 (copy), Keys (copy)
-		local SignalResult = Signal1(p16)
+		local SignalResult = Signal1(p18)
 		local Active = SignalResult.active
 		
 		if not Active.isWindow then
@@ -2807,9 +2807,9 @@ return function(p1, p2, p3)
 		end
 		return Active
 	end)
-	local Computed6 = SignalsModule.createComputed(function(p17)
+	local Computed6 = SignalsModule.createComputed(function(p19)
 		-- upvalues: routedStackOf (upval), Computed5 (copy)
-		return routedStackOf(Computed5(p17))
+		return routedStackOf(Computed5(p19))
 	end, TypedTutilsModule.shallowEqual)
 	local Initial1 = if p3 and p3.initial then p3.initial else StructureFunction(false).initial
 	local Context = newContext(if isGlobal(Initial1) then "global" else "contextual", (createRootEntry(p1.get(Initial1), nil, "initial")))
@@ -2822,9 +2822,9 @@ return function(p1, p2, p3)
 		routeStack = Computed4,
 		baseContext = Computed5,
 		baseRouteStack = Computed6,
-		isWindowEntry = function(p17): boolean
+		isWindowEntry = function(p19): boolean
 			-- upvalues: t13 (copy)
-			return t13[p17] == true
+			return t13[p19] == true
 		end,
 		isContainerEntry = function(Text: string): boolean
 			-- upvalues: StructureFunction (copy)
@@ -2832,9 +2832,9 @@ return function(p1, p2, p3)
 			
 			return Match ~= nil and StructureFunction(false).containers[Match] ~= nil
 		end,
-		shownSubtabs = function(p17)
+		shownSubtabs = function(p19)
 			-- upvalues: shownSubtabsOfEntry (copy)
-			return (shownSubtabsOfEntry(p17))
+			return (shownSubtabsOfEntry(p19))
 		end,
 		transients = Computed3,
 		lastCause = Initial,
@@ -2846,85 +2846,85 @@ return function(p1, p2, p3)
 			-- upvalues: Callback (ref)
 			Callback = Value
 		end,
-		setRetapTarget = function(Key, p17)
+		setRetapTarget = function(Key, p19)
 			-- upvalues: t7 (copy), t12 (copy)
 			if t12[Key] == nil then
 				return function() end
 			else
-				t7[Key] = p17
+				t7[Key] = p19
 				
 				return function()
-					-- upvalues: t7 (copy), Key (copy), p17 (copy)
-					if t7[Key] == p17 then
+					-- upvalues: t7 (copy), Key (copy), p19 (copy)
+					if t7[Key] == p19 then
 						t7[Key] = nil
 					end
 				end
 			end
 		end,
-		getRetapTarget = function(p17)
+		getRetapTarget = function(p19)
 			-- upvalues: t7 (copy)
-			return t7[p17]
+			return t7[p19]
 		end,
-		setBackHandler = function(Key, p17)
+		setBackHandler = function(Key, p19)
 			-- upvalues: t8 (copy), t12 (copy)
 			if t12[Key] == nil then
 				return function() end
 			else
-				t8[Key] = p17
+				t8[Key] = p19
 				
 				return function()
-					-- upvalues: t8 (copy), Key (copy), p17 (copy)
-					if t8[Key] == p17 then
+					-- upvalues: t8 (copy), Key (copy), p19 (copy)
+					if t8[Key] == p19 then
 						t8[Key] = nil
 					end
 				end
 			end
 		end,
-		getBackHandler = function(p17)
+		getBackHandler = function(p19)
 			-- upvalues: t8 (copy)
-			return t8[p17]
+			return t8[p19]
 		end,
-		setDismissHandler = function(Key, p17)
+		setDismissHandler = function(Key, p19)
 			-- upvalues: t9 (copy), t12 (copy)
 			if t12[Key] == nil then
 				return function() end
 			else
-				t9[Key] = p17
+				t9[Key] = p19
 				
 				return function()
-					-- upvalues: t9 (copy), Key (copy), p17 (copy)
-					if t9[Key] == p17 then
+					-- upvalues: t9 (copy), Key (copy), p19 (copy)
+					if t9[Key] == p19 then
 						t9[Key] = nil
 					end
 				end
 			end
 		end,
-		getDismissHandler = function(p17)
+		getDismissHandler = function(p19)
 			-- upvalues: t9 (copy)
-			return t9[p17]
+			return t9[p19]
 		end,
-		isRevealReady = function(p17)
+		isRevealReady = function(p19)
 			-- upvalues: t10 (copy)
-			local Entry = t10[p17]
+			local Entry = t10[p19]
 			
 			return Entry == nil or Entry(false)
 		end,
-		viewModelOf = function(p17)
+		viewModelOf = function(p19)
 			-- upvalues: t4 (copy)
-			return t4[p17]
+			return t4[p19]
 		end,
-		headerOverrides = function(p17, p18)
+		headerOverrides = function(p19, p20)
 			-- upvalues: Signal (copy), t6 (copy)
-			Signal(p18)
+			Signal(p20)
 			
-			return table.clone(t6[p17] or {})
+			return table.clone(t6[p19] or {})
 		end
 	}, {
 		navigate = navigate,
-		navigateWithoutPreload = function(Route, p17, p18)
+		navigateWithoutPreload = function(Route, p19, p20)
 			-- upvalues: Flag (ref), navigate (copy), AppShell (upval), AppShellErrorsModule (upval)
 			Flag = true
-			local Success, Result = pcall(navigate, Route, p17, p18)
+			local Success, Result = pcall(navigate, Route, p19, p20, nil)
 			Flag = false
 			
 			if Success then
@@ -2978,9 +2978,9 @@ return function(p1, p2, p3)
 			end
 		end,
 		closeCompanion = closeCompanion,
-		openApp = function(Route, p17, p18)
+		openApp = function(Route, p19, p20)
 			-- upvalues: createEntry (copy), runQueuedFor (copy)
-			local Navigate = createEntry(Route, p17, "navigate", false, p18)
+			local Navigate = createEntry(Route, p19, "navigate", false, p20)
 			runQueuedFor(Navigate.key)
 			
 			return Navigate
@@ -2993,15 +2993,15 @@ return function(p1, p2, p3)
 			
 			return Navigate
 		end,
-		bindViewModels = function(p17)
+		bindViewModels = function(p19)
 			-- upvalues: v1 (ref), List3 (ref), buildViewModel (copy)
 			assert(v1 == nil, "bindViewModels: entry ViewModels are already bound")
-			v1 = p17
+			v1 = p19
 			local List = List3
 			List3 = {}
 			
 			for _, value in List do
-				buildViewModel(value.entry, value.route, p17, false)
+				buildViewModel(value.entry, value.route, p19, false)
 			end
 		end,
 		destroy = function()

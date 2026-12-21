@@ -31,6 +31,7 @@ Jest.mock(Parent.SduiBuilder.Response.decodeSduiResponse, function()
 	end
 end)
 local SignalsModule = require(Parent.Signals)
+local SduiErrorsModule = require(Parent.SduiBuilder.SduiErrors)
 local SduiLoggerModule = require(Parent.SduiBuilder.SduiLogger)
 local CreateViewModelParentModule = require(Parent.PageRuntime.createViewModelParent)
 local AllOnHostFlagsModule = require(Parent.Dev.HostDev.allOnHostFlags)
@@ -587,15 +588,15 @@ ItFunction("SHOULD report and keep the content send of every re-send after a tem
 	local Flag = false
 	local SduiFeatureModule = CreateSduiFeatureModule((templatedDeclaration()))
 	
-	local function v79()
+	local function v80()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
 	v1.respond(function(p1)
-		-- upvalues: v79 (copy)
+		-- upvalues: v80 (copy)
 		if string.find(p1.url, "/landing-page-api/v1/templates", 1, true) then
-			local Ok = v79()
+			local Ok = v80()
 			
 			return {
 				body = "templates",
@@ -630,15 +631,15 @@ ItFunction("SHOULD fetch the templates again on a refresh after two overlapping 
 	local Flag = false
 	local SduiFeatureModule = CreateSduiFeatureModule((templatedDeclaration()))
 	
-	local function v85()
+	local function v86()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
 	v1.respond(function(p1)
-		-- upvalues: v85 (copy)
+		-- upvalues: v86 (copy)
 		if string.find(p1.url, "/landing-page-api/v1/templates", 1, true) then
-			local Ok = v85()
+			local Ok = v86()
 			
 			return {
 				body = "templates",
@@ -668,7 +669,7 @@ ItFunction("SHOULD recover on a refresh when a fetch failed on the templates whi
 	local Count = 0
 	local SduiFeatureModule = CreateSduiFeatureModule((templatedDeclaration()))
 	
-	local function v91()
+	local function v92()
 		-- upvalues: Count (ref), Flag (ref)
 		Count += 1
 		
@@ -676,9 +677,9 @@ ItFunction("SHOULD recover on a refresh when a fetch failed on the templates whi
 	end
 	
 	v1.respond(function(p1)
-		-- upvalues: v91 (copy)
+		-- upvalues: v92 (copy)
 		if string.find(p1.url, "/landing-page-api/v1/templates", 1, true) then
-			local Ok = v91()
+			local Ok = v92()
 			
 			return {
 				body = "templates",
@@ -712,7 +713,7 @@ ItFunction("SHOULD fetch the templates once per failed fetch and again only on a
 	local Count = 0
 	local SduiFeatureModule = CreateSduiFeatureModule((templatedDeclaration()))
 	
-	local function v98()
+	local function v99()
 		-- upvalues: Count (ref), Flag (ref)
 		Count += 1
 		
@@ -720,9 +721,9 @@ ItFunction("SHOULD fetch the templates once per failed fetch and again only on a
 	end
 	
 	v1.respond(function(p1)
-		-- upvalues: v98 (copy)
+		-- upvalues: v99 (copy)
 		if string.find(p1.url, "/landing-page-api/v1/templates", 1, true) then
-			local Ok = v98()
+			local Ok = v99()
 			
 			return {
 				body = "templates",
@@ -1657,4 +1658,51 @@ ItFunction("SHOULD look up the root's dependencies by appPage, hold the client p
 	for _, value in List do
 		ExpectFunction(value).toBe("GameDetailsSheet")
 	end
+end)
+ItFunction("SHOULD report FailedToDecodeResponse and fail the key when a protobuf send is answered with a 2xx JSON body", function()
+	-- upvalues: CreateSduiFeatureModule (copy), Jest (copy), GetSduiLoggerFunction (copy), v1 (ref), ExpectFunction (copy), SduiErrorsModule (copy)
+	local SduiFeatureModule = CreateSduiFeatureModule({
+		surfaceKey = "JsonBodyFeature",
+		display = "current",
+		request = {
+			name = "GetJsonBodyFeature",
+			method = "GET",
+			base = "apis",
+			path = "/json-body-feature/v1",
+			responseEncoding = "protobuf"
+		},
+		proto = {
+			package = "apppageplatform.search.search_autocomplete",
+			response = "GetSearchAutocompleteResponse"
+		},
+		keyOf = function(): string
+			return "JsonBodyFeature"
+		end
+	})
+	local ReportError = Jest.spyOn(GetSduiLoggerFunction(), "reportError")
+	ReportError.mockImplementation(function() end)
+	v1.respond(function()
+		return {
+			ok = true,
+			status = 200,
+			body = "{\"kill\":\"switch\"}",
+			headers = { ["Content-Type"] = "application/json" }
+		}
+	end)
+	SduiFeatureModule.fetch({}):andThen(function() end, function() end)
+	ExpectFunction(SduiFeatureModule.status({})(false)).toBe("Failed")
+	local List = {}
+	
+	for _, call in ReportError.mock.calls do
+		table.insert(List, call[1])
+	end
+	local Count = 0
+	
+	for _, value in List do
+		if value == SduiErrorsModule.SduiErrorType.FailedToDecodeResponse then
+			Count += 1
+		end
+	end
+	ExpectFunction(Count).toBe(1)
+	v1.takeReportedErrors()
 end)

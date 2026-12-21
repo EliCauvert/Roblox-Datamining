@@ -13,12 +13,19 @@
 			"facial-age-estimation-upsell", "notification-stream",
 			"phone-verification-upsell", "plus-purchase", "profile-frames-editor",
 			"profile-port", "purchase-prompt", "purchase-robux", "robux-transfer",
-			"search-results-port", "settings-pages"
+			"settings-pages"
 		},
 		SduiTemplatePreview = { "LPLAT-137" },
-		SearchGamesPage = { "search-results-games-tab" },
-		SearchLanding = { "search-results-port" },
-		SearchPeoplePage = { "search-results-players-tab" },
+		SearchGamesPage = {
+			"LPLAT-411",
+			"LPLAT-412",
+			"template-page-data-request-pagination"
+		},
+		SearchPeoplePage = {
+			"search-results-players-tab",
+			"template-page-data-request-error-body",
+			"template-page-data-request-pagination"
+		},
 		SearchResultsPage = { "search-results-port" },
 		Startup = { "RC-Auth" }
 	},

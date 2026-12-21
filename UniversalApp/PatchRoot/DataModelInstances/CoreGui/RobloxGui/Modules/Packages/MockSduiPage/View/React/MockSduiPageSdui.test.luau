@@ -1,5 +1,6 @@
 ﻿local MockSduiPage = script:FindFirstAncestor("MockSduiPage")
 local Parent = MockSduiPage.Parent
+local Route = require(MockSduiPage.Generated.MockSduiPageDefinition).route
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local AfterAllFunction: (any) -> () = JestGlobalsModule.afterAll
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
@@ -57,9 +58,9 @@ local function renderPage(Fixtures, Callback1: () -> ())
 end
 
 DescribeFunction("MockSduiPage", function()
-	-- upvalues: ItFunction (copy), renderPage (copy), Tbl (copy), ExpectFunction (copy), Callback1 (copy), ItemActionTelemetryModule (copy), HttpService (copy), SduiRegistrationModule (copy), GetSduiNodeDefinitionsModule (copy), GetSduiComponentViewsModule (copy), TypedReactModule (copy), FoundationModule (copy), Jest (copy), GetSduiLoggerFunction (copy), ReactTestingLibraryModule (copy), ServiceContractsProtoModule (copy), SduiErrorsModule (copy)
+	-- upvalues: ItFunction (copy), renderPage (copy), Tbl (copy), ExpectFunction (copy), Callback1 (copy), ItemActionTelemetryModule (copy), Route (copy), HttpService (copy), SduiRegistrationModule (copy), GetSduiNodeDefinitionsModule (copy), GetSduiComponentViewsModule (copy), TypedReactModule (copy), FoundationModule (copy), Jest (copy), GetSduiLoggerFunction (copy), ReactTestingLibraryModule (copy), ServiceContractsProtoModule (copy), SduiErrorsModule (copy)
 	ItFunction("SHOULD render the template, update the page scope on press and report the action", function()
-		-- upvalues: renderPage (upval), Tbl (upval), ExpectFunction (upval), Callback1 (upval), ItemActionTelemetryModule (upval)
+		-- upvalues: renderPage (upval), Tbl (upval), ExpectFunction (upval), Callback1 (upval), ItemActionTelemetryModule (upval), Route (upval)
 		local RenderPageResult, _, RenderPageResult3 = renderPage(Tbl)
 		ExpectFunction(RenderPageResult.queryByText("No greeting yet")).never.toBeNil()
 		ExpectFunction(RenderPageResult.queryByText("Set greeting")).never.toBeNil()
@@ -74,7 +75,7 @@ DescribeFunction("MockSduiPage", function()
 			end
 		end
 		ExpectFunction(#List).toBe(1)
-		ExpectFunction(List[1].eventContext).toBe("MockSduiPage")
+		ExpectFunction(List[1].eventContext).toBe(Route)
 		ExpectFunction(List[1].customFields.actionType).toBe("SetPageScopeField")
 		ExpectFunction(List[1].customFields.itemId).toBe("mock-sdui-page-greeting-button")
 	end)

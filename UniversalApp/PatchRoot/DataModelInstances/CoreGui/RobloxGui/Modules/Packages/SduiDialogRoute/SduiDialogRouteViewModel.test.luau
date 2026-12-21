@@ -32,8 +32,8 @@ local function create(p1)
 		routeParameters = {},
 		entryKey = EntryName,
 		entry = {
-			name = "SduiDialogRoute",
 			key = EntryName,
+			name = SduiDialogRouteDefinitionModule.route,
 			scope = { onDispose = function() end }
 		}
 	}), CallbackResult

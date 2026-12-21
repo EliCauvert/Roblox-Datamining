@@ -15,6 +15,7 @@ local config = {
 		method = "POST",
 		name = "UpdateUserSettings",
 		path = "/user-settings-api/v1/user-settings",
+		retry = false,
 		body = {
 			accountTheme = { field = "accountTheme", kind = "field" }
 		}

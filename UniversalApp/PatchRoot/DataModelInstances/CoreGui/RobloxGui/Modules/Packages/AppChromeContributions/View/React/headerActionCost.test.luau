@@ -249,14 +249,14 @@ local function run(p2)
 	-- upvalues: List (copy), patchSignals (copy), Tbl1 (copy), Tbl (copy), DefaultHostFlagsModule (copy), Callback (copy), list (copy), Parent (copy), since (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), CreateAppShellModule (copy), v7 (copy), CreateRootLayoutModule (copy), CreateChromeLayoutStoreModule (copy), CreateFunction (copy), CreateAppChromeModule (copy), CreateFoundationChromeMetricsModule (copy), CreateVisibleTabsModule (copy), CreateViewModelParentModule (copy), SignalsModule (copy), CreateViewModelsModule (copy), CreateSearchFieldViewModelModule (copy), HeaderBarWidgetsModule (copy), CreateTestChromeRenderersModule (copy), TypedReactModule (copy), FoundationModule (copy), ReactTestingLibraryModule (copy), ActFunction (copy)
 	table.insert(List, (patchSignals()))
 	
-	for i in Tbl1 do
-		Tbl1[i] = 0
+	for i1 in Tbl1 do
+		Tbl1[i1] = 0
 	end
 	table.clear(Tbl)
 	local Copy = table.clone(Tbl1)
 	
-	for i2, value1 in Tbl do
-		Copy[`renders.{i2}`] = value1
+	for i3, value2 in Tbl do
+		Copy[`renders.{i3}`] = value2
 	end
 	local DefaultHostFlagsModuleResult = DefaultHostFlagsModule()
 	DefaultHostFlagsModuleResult.FFlagEnableSplitPaneTelemetry = false
@@ -266,15 +266,16 @@ local function run(p2)
 	})
 	local Actions = {}
 	
-	for i3 = 1, p2 do
-		table.insert(Actions, { id = list[i3] })
+	for i4 = 1, p2 do
+		table.insert(Actions, { id = list[i4] })
 	end
 	local Copy1 = table.clone(Tbl1)
 	
-	for i4, value2 in Tbl do
-		Copy1[`renders.{i4}`] = value2
+	for i5, value3 in Tbl do
+		Copy1[`renders.{i5}`] = value3
 	end
 	require(Parent.NotificationsHeaderWidget.Generated.StateStores.UnreadCountStateStore).get().getUnreadCount()
+	require(Parent.NotificationsHeaderWidget.Generated.StateStores.FriendRestrictionStateStore).get().getRestricted()
 	local SinceResult = since(Copy1)
 	local ShellTestStructureModuleResult = ShellTestStructureModule({
 		bar = { { route = "Page", labelKey = "Nav.Page" } },
@@ -392,13 +393,13 @@ local function run(p2)
 	local RenderResult = ReactTestingLibraryModule.render(bars({ ActiveHeaderKeyResult }))
 	local SinceResult1 = since(Copy)
 	
-	for i6, value4 in SinceResult do
-		SinceResult1[i6] = (SinceResult1[i6] or 0) - value4
+	for i, value in SinceResult do
+		SinceResult1[i] = (SinceResult1[i] or 0) - value
 	end
 	local Copy2 = table.clone(Tbl1)
 	
-	for i5, value3 in Tbl do
-		Copy2[`renders.{i5}`] = value3
+	for i2, value1 in Tbl do
+		Copy2[`renders.{i2}`] = value1
 	end
 	ActFunction(function()
 		-- upvalues: Signal2 (copy)
@@ -411,8 +412,8 @@ local function run(p2)
 	local SinceResult2 = since(Copy2)
 	local Copy3 = table.clone(Tbl1)
 	
-	for i1, value in Tbl do
-		Copy3[`renders.{i1}`] = value
+	for i6, value4 in Tbl do
+		Copy3[`renders.{i6}`] = value4
 	end
 	ActFunction(function()
 		-- upvalues: AppShellModule (copy)
@@ -479,9 +480,9 @@ local config = {
 		mount = {
 			computedRuns = 12,
 			computeds = 14,
-			effectRuns = 11,
-			effects = 11,
-			reads = 42,
+			effectRuns = 12,
+			effects = 12,
+			reads = 44,
 			signals = 4,
 			["renders.otherWidget"] = 2,
 			["renders.searchWidget"] = 1,
@@ -491,9 +492,9 @@ local config = {
 		detach = {
 			computedRuns = 20,
 			computeds = 9,
-			effectRuns = 19,
-			effects = 7,
-			reads = 47,
+			effectRuns = 20,
+			effects = 8,
+			reads = 49,
 			signals = 1,
 			["renders.otherWidget"] = 4,
 			["renders.searchWidget"] = 2,
@@ -501,7 +502,7 @@ local config = {
 		},
 		push = {
 			computeds = 13,
-			effects = 10,
+			effects = 11,
 			signals = 1,
 			["renders.otherWidget"] = 2,
 			["renders.searchWidget"] = 1,
@@ -575,7 +576,7 @@ DescribeFunction("HeaderBar per-header-action cost", function()
 			end
 		end)
 	end
-	ItFunction("two more header actions with ViewModels add 4 computeds, 5 effects, 2 slot and 2 widget renders and 15 tracked reads (the bell's one read of the count is 1 effect and 1 read; the host-wide count store and driver are counted apart; lua-apps: one store subscription per bell, NotificationsButton.lua:153-173, one BadgeEventReceiver per app)", function()
+	ItFunction("two more header actions with ViewModels add 4 computeds, 6 effects, 2 slot and 2 widget renders and 17 tracked reads (the bell's badge read and its count exposure are 1 effect and 2 reads; the host-wide count and restriction stores and drivers are counted apart; lua-apps: one store subscription per bell, NotificationsButton.lua:153-173, one BadgeEventReceiver per app)", function()
 		-- upvalues: measure (upval)
 		local Mount = measure(1).mount
 		local Mount1 = measure(3).mount
@@ -586,9 +587,9 @@ DescribeFunction("HeaderBar per-header-action cost", function()
 		end
 		
 		assert((Mount1.computeds or 0) - (Mount.computeds or 0) <= 4, `computeds: {(Mount1.computeds or 0) - (Mount.computeds or 0)}`)
-		assert((Mount1.effects or 0) - (Mount.effects or 0) <= 5, `effects: {(Mount1.effects or 0) - (Mount.effects or 0)}`)
+		assert((Mount1.effects or 0) - (Mount.effects or 0) <= 6, `effects: {(Mount1.effects or 0) - (Mount.effects or 0)}`)
 		assert((Mount1["renders.slot"] or 0) - (Mount["renders.slot"] or 0) == 2, `slot renders: {(Mount1["renders.slot"] or 0) - (Mount["renders.slot"] or 0)}`)
 		assert((Mount1["renders.otherWidget"] or 0) - (Mount["renders.otherWidget"] or 0) == 2, `widget renders: {(Mount1["renders.otherWidget"] or 0) - (Mount["renders.otherWidget"] or 0)}`)
-		assert((Mount1.reads or 0) - (Mount.reads or 0) <= 15, `reads: {(Mount1.reads or 0) - (Mount.reads or 0)}`)
+		assert((Mount1.reads or 0) - (Mount.reads or 0) <= 17, `reads: {(Mount1.reads or 0) - (Mount.reads or 0)}`)
 	end)
 end)

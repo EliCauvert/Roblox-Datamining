@@ -1,5 +1,6 @@
 ﻿local MockBundledSduiPage = script:FindFirstAncestor("MockBundledSduiPage")
 local Parent = MockBundledSduiPage.Parent
+local Route = require(MockBundledSduiPage.Generated.MockBundledSduiPageDefinition).route
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local Jest = JestGlobalsModule.jest
 local config = { id = "en-us" }
@@ -125,12 +126,10 @@ local function bundledBody(p1)
 end
 
 local function bundleOf(p1, p2, p3)
-	-- upvalues: bundledBody (copy)
+	-- upvalues: Route (copy), bundledBody (copy)
 	return {
 		bundleId = "test-bundle",
-		mappings = {
-			MockBundledSduiPage = { MockBundledBody = "bundled-body-v1" }
-		},
+		mappings = { [Route] = { MockBundledBody = "bundled-body-v1" } },
 		templates = {
 			["bundled-body-v1"] = function()
 				-- upvalues: p3 (copy), bundledBody (upval), p1 (copy)
@@ -179,7 +178,7 @@ local function _(p1, p2)
 end
 
 DescribeFunction("MockBundledSduiPage", function()
-	-- upvalues: ItFunction (copy), Jest (copy), GetSduiLoggerFunction (copy), renderPage (copy), ExpectFunction (copy), ServiceContractsProtoModule (copy), SduiErrorsModule (copy), ReactTestingLibraryModule (copy), GetSduiTemplateStoreModule (copy), TemplateLocaleModule (copy), UiComponentSchema (copy), bodyJson (copy)
+	-- upvalues: ItFunction (copy), Jest (copy), GetSduiLoggerFunction (copy), renderPage (copy), ExpectFunction (copy), ServiceContractsProtoModule (copy), SduiErrorsModule (copy), ReactTestingLibraryModule (copy), GetSduiTemplateStoreModule (copy), Route (copy), TemplateLocaleModule (copy), UiComponentSchema (copy), bodyJson (copy)
 	ItFunction("SHOULD render the bundled template the response omits, and advertise it", function()
 		-- upvalues: Jest (upval), GetSduiLoggerFunction (upval), renderPage (upval), ExpectFunction (upval), ServiceContractsProtoModule (upval), SduiErrorsModule (upval)
 		local ReportError = Jest.spyOn(GetSduiLoggerFunction(), "reportError")
@@ -194,14 +193,14 @@ DescribeFunction("MockBundledSduiPage", function()
 		end
 	end)
 	ItFunction("SHOULD replace the shown bundled template at once when a live one differs, sending nothing", function()
-		-- upvalues: renderPage (upval), ExpectFunction (upval), ReactTestingLibraryModule (upval), GetSduiTemplateStoreModule (upval), TemplateLocaleModule (upval), UiComponentSchema (upval), bodyJson (upval)
+		-- upvalues: renderPage (upval), ExpectFunction (upval), ReactTestingLibraryModule (upval), GetSduiTemplateStoreModule (upval), Route (upval), TemplateLocaleModule (upval), UiComponentSchema (upval), bodyJson (upval)
 		local RenderPageResult, RenderPageResult2 = renderPage({ { text = "From the bundle" } })
 		ExpectFunction(RenderPageResult.queryByText("From the bundle")).never.toBeNil()
 		ReactTestingLibraryModule.act(function()
-			-- upvalues: GetSduiTemplateStoreModule (upval), TemplateLocaleModule (upval), UiComponentSchema (upval), bodyJson (upval)
+			-- upvalues: GetSduiTemplateStoreModule (upval), Route (upval), TemplateLocaleModule (upval), UiComponentSchema (upval), bodyJson (upval)
 			GetSduiTemplateStoreModule().applyLive({
-				surfaceKey = "MockBundledSduiPage",
 				isCompleteMapping = true,
+				surfaceKey = Route,
 				locale = TemplateLocaleModule.current(),
 				templates = {
 					["live-body-v2"] = UiComponentSchema.UiComponentSchema.jsonDecode((bodyJson({ { text = "Live" } })))

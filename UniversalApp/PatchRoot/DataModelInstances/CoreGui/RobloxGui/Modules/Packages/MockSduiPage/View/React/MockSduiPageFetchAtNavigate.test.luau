@@ -1,5 +1,6 @@
 ﻿local MockSduiPage = script:FindFirstAncestor("MockSduiPage")
 local Parent = MockSduiPage.Parent
+local Route = require(MockSduiPage.Generated.MockSduiPageDefinition).route
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local AfterAllFunction: (any) -> () = JestGlobalsModule.afterAll
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
@@ -52,9 +53,9 @@ AfterAllFunction(function()
 	Jest.resetModules()
 end)
 DescribeFunction("MockSduiPage fetch at navigate", function()
-	-- upvalues: ItFunction (copy), CreateTestRobloxAppHostModule (copy), Flags (copy), RecordedFixturesModule (copy), Parent (copy), Jest (copy), SetRuntimeHostFunction (copy), InstallAppSduiModule (copy), DevPagesRootModule (copy), CreateAppShellModule (copy), DevPagesSubtabsModule (copy), ExpectFunction (copy), List (copy), Callback (copy), MockSduiPage (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), ReactResult (copy), GetSduiLoadTimerFunction (copy), GetLocalizationStoreFunction (copy), DevPagesStringsModule (copy), CreateTestDisplayStoreModule (copy), CreateRootLayoutModule (copy), CreateChromeLayoutStoreModule (copy), SignalsModule (copy), AppShellRootModule (copy), ActFunction (copy)
+	-- upvalues: ItFunction (copy), CreateTestRobloxAppHostModule (copy), Flags (copy), RecordedFixturesModule (copy), Parent (copy), Jest (copy), SetRuntimeHostFunction (copy), InstallAppSduiModule (copy), DevPagesRootModule (copy), CreateAppShellModule (copy), DevPagesSubtabsModule (copy), Route (copy), ExpectFunction (copy), List (copy), Callback (copy), MockSduiPage (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), ReactResult (copy), GetSduiLoadTimerFunction (copy), GetLocalizationStoreFunction (copy), DevPagesStringsModule (copy), CreateTestDisplayStoreModule (copy), CreateRootLayoutModule (copy), CreateChromeLayoutStoreModule (copy), SignalsModule (copy), AppShellRootModule (copy), ActFunction (copy)
 	ItFunction("SHOULD send the page's request at navigate, and the mount SHOULD render it without sending again", function()
-		-- upvalues: CreateTestRobloxAppHostModule (upval), Flags (upval), RecordedFixturesModule (upval), Parent (upval), Jest (upval), SetRuntimeHostFunction (upval), InstallAppSduiModule (upval), DevPagesRootModule (upval), CreateAppShellModule (upval), DevPagesSubtabsModule (upval), ExpectFunction (upval), List (upval), Callback (upval), MockSduiPage (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (upval)
+		-- upvalues: CreateTestRobloxAppHostModule (upval), Flags (upval), RecordedFixturesModule (upval), Parent (upval), Jest (upval), SetRuntimeHostFunction (upval), InstallAppSduiModule (upval), DevPagesRootModule (upval), CreateAppShellModule (upval), DevPagesSubtabsModule (upval), Route (upval), ExpectFunction (upval), List (upval), Callback (upval), MockSduiPage (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), FoundationModule (upval), ReactResult (upval)
 		local TestRobloxAppHostModule = CreateTestRobloxAppHostModule({
 			flags = Flags,
 			fixtures = RecordedFixturesModule(require(Parent.DevPages.DevPages))
@@ -68,7 +69,7 @@ DescribeFunction("MockSduiPage fetch at navigate", function()
 			navigationStructure = DevPagesRootModule.createNavigationStructure(DevPagesSubtabsModule.noPatches),
 			display = TestRobloxAppHostModule.getDisplayStore()
 		})
-		AppShellModule.navigation.navigate("MockSduiPage")
+		AppShellModule.navigation.navigate(Route)
 		ExpectFunction(#Request.mock.calls).toBe(1)
 		local ScreenGui = Instance.new("ScreenGui")
 		ScreenGui.Parent = game:GetService("CoreGui")
@@ -176,22 +177,22 @@ DescribeFunction("MockSduiPage fetch at navigate", function()
 				ScreenGui:Destroy()
 			end,
 			sent = Sent,
-			recordsOf = function(Surface)
+			recordsOf = function(Route)
 				-- upvalues: List1 (copy)
 				local List = {}
 				
 				for _, value in List1 do
-					if value.surface == Surface then
+					if value.surface == Route then
 						table.insert(List, value.record)
 					end
 				end
 				return List
 			end,
-			navigate = function(Initial, p1)
+			navigate = function(Route, p1)
 				-- upvalues: ActFunction (upval), AppShellModule (copy)
 				ActFunction(function()
-					-- upvalues: AppShellModule (upval), Initial (copy), p1 (copy)
-					AppShellModule.navigation.navigate(Initial, p1)
+					-- upvalues: AppShellModule (upval), Route (copy), p1 (copy)
+					AppShellModule.navigation.navigate(Route, p1)
 				end)
 			end,
 			setNow = function(Value)
@@ -202,23 +203,23 @@ DescribeFunction("MockSduiPage fetch at navigate", function()
 	end
 	
 	ItFunction("SHOULD time a page mounted in its entry on the navigate timer: one send, one record", function()
-		-- upvalues: boot (copy), ExpectFunction (upval)
+		-- upvalues: boot (copy), Route (upval), ExpectFunction (upval)
 		local BootResult = boot()
-		BootResult.navigate("MockSduiPage")
+		BootResult.navigate(Route)
 		ExpectFunction(BootResult.result.queryAllByText("Set greeting")[1]).never.toBeNil()
 		ExpectFunction(#BootResult.sent).toBe(1)
-		local MockSduiPage = BootResult.recordsOf("MockSduiPage")
-		ExpectFunction(#MockSduiPage).toBe(1)
-		ExpectFunction(MockSduiPage[1].startSource).toBe("navigate")
+		local RecordsOfResult = BootResult.recordsOf(Route)
+		ExpectFunction(#RecordsOfResult).toBe(1)
+		ExpectFunction(RecordsOfResult[1].startSource).toBe("navigate")
 		BootResult.destroy()
 	end)
 	ItFunction("SHOULD send per data key, the mount joining its key's send, and re-time a new key", function()
-		-- upvalues: boot (copy), ExpectFunction (upval)
+		-- upvalues: boot (copy), Route (upval), ExpectFunction (upval)
 		local BootResult = boot()
-		BootResult.navigate("MockSduiPage", { id = "7" })
+		BootResult.navigate(Route, { id = "7" })
 		ExpectFunction(BootResult.result.queryAllByText("Set greeting")[1]).never.toBeNil()
 		ExpectFunction(#BootResult.sent).toBe(1)
-		BootResult.navigate("MockSduiPage", { id = "8" })
+		BootResult.navigate(Route, { id = "8" })
 		ExpectFunction(#BootResult.sent).toBe(2)
 		
 		for _, value in { "MockSduiPage-7", "MockSduiPage-8" } do
@@ -229,26 +230,26 @@ DescribeFunction("MockSduiPage fetch at navigate", function()
 		BootResult.destroy()
 	end)
 	ItFunction("SHOULD time each navigate back to the open page: from the cache, then refetched once its data is stale", function()
-		-- upvalues: boot (copy), GetSduiLoadTimerFunction (upval), ExpectFunction (upval)
+		-- upvalues: boot (copy), GetSduiLoadTimerFunction (upval), Route (upval), ExpectFunction (upval)
 		local BootResult = boot()
 		local SduiRequestStatus = GetSduiLoadTimerFunction().SduiRequestStatus
-		BootResult.navigate("MockSduiPage")
+		BootResult.navigate(Route)
 		BootResult.navigate("MockPageDetail")
 		BootResult.setNow(110)
-		BootResult.navigate("MockSduiPage")
+		BootResult.navigate(Route)
 		ExpectFunction(#BootResult.sent).toBe(1)
-		local MockSduiPage = BootResult.recordsOf("MockSduiPage")
-		ExpectFunction(#MockSduiPage).toBe(2)
-		ExpectFunction(MockSduiPage[2].startSource).toBe("navigate")
-		ExpectFunction(MockSduiPage[2].startTime).toBe(110)
-		ExpectFunction(MockSduiPage[2].values.requestStatus).toBe(SduiRequestStatus.LoadedFromCache)
+		local RecordsOfResult = BootResult.recordsOf(Route)
+		ExpectFunction(#RecordsOfResult).toBe(2)
+		ExpectFunction(RecordsOfResult[2].startSource).toBe("navigate")
+		ExpectFunction(RecordsOfResult[2].startTime).toBe(110)
+		ExpectFunction(RecordsOfResult[2].values.requestStatus).toBe(SduiRequestStatus.LoadedFromCache)
 		BootResult.navigate("MockPageDetail")
 		BootResult.setNow(3710)
-		BootResult.navigate("MockSduiPage")
+		BootResult.navigate(Route)
 		ExpectFunction(#BootResult.sent).toBe(2)
-		local MockSduiPage1 = BootResult.recordsOf("MockSduiPage")
-		ExpectFunction(#MockSduiPage1).toBe(3)
-		ExpectFunction(MockSduiPage1[3].values.requestStatus).toBe(SduiRequestStatus.LoadedFromNetwork)
+		local RecordsOfResult1 = BootResult.recordsOf(Route)
+		ExpectFunction(#RecordsOfResult1).toBe(3)
+		ExpectFunction(RecordsOfResult1[3].values.requestStatus).toBe(SduiRequestStatus.LoadedFromNetwork)
 		BootResult.destroy()
 	end)
 	ItFunction("SHOULD send a Sheet's request at its request, and its mount SHOULD send nothing more", function()

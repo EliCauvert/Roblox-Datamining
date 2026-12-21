@@ -3,7 +3,7 @@ local CreateItemViewModelsModule = require(script.Parent.createItemViewModels)
 
 return function(p1, p2)
 	-- upvalues: CreateItemViewModelsModule (copy)
-	local config = { index = 0, ref = function() end }
+	local config = { index = 0 }
 	local config1 = {
 		count = 0,
 		at = function(_)

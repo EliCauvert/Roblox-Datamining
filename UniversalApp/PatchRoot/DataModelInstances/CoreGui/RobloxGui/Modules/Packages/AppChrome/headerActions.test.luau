@@ -12,7 +12,8 @@ local Registry = ShellTestStructureModule({
 			initial = "ForYou",
 			views = {
 				{ route = "ForYou", labelKey = "ForYou" },
-				{ route = "Charts", labelKey = "Charts" }
+				{ route = "Charts", labelKey = "Charts" },
+				{ route = "Bare", labelKey = "Bare" }
 			}
 		}
 	},
@@ -28,6 +29,7 @@ local Registry = ShellTestStructureModule({
 			}
 		},
 		ForYou = { header = {} },
+		Bare = {},
 		Charts = {
 			header = { actions = { { id = "userInfo" }, { id = "search" } } }
 		}
@@ -67,7 +69,7 @@ local function actionsWithView(Name, HasAppActions)
 end
 
 DescribeFunction("a container's bar", function()
-	-- upvalues: ItFunction (copy), ExpectFunction (copy), actionsWithView (copy)
+	-- upvalues: ItFunction (copy), ExpectFunction (copy), actionsWithView (copy), DeriveHeaderBarModule (copy), Registry (copy)
 	ItFunction("puts the active view's own app actions first and keeps the container's order", function()
 		-- upvalues: ExpectFunction (upval), actionsWithView (upval)
 		ExpectFunction((actionsWithView("Charts"))).toEqual({
@@ -81,6 +83,29 @@ DescribeFunction("a container's bar", function()
 	ItFunction("keeps the container's actions for a view that declares none", function()
 		-- upvalues: ExpectFunction (upval), actionsWithView (upval)
 		ExpectFunction((actionsWithView("ForYou"))).toEqual({ "search", "buyRobux", "notifications", "splitPane" })
+	end)
+	ItFunction("draws the container's bar for a view that declares no header", function()
+		-- upvalues: DeriveHeaderBarModule (upval), Registry (upval), ExpectFunction (upval)
+		local DeriveHeaderBarModuleResult = DeriveHeaderBarModule({
+			active = "view",
+			entries = {
+				{
+					key = "view",
+					name = "Bare",
+					kind = "page",
+					routeParameters = {}
+				}
+			},
+			registry = Registry,
+			headerEntry = {
+				key = "home",
+				name = "Home",
+				kind = "page",
+				routeParameters = {}
+			}
+		}, false)
+		ExpectFunction(DeriveHeaderBarModuleResult.visible).toBe(true)
+		ExpectFunction(DeriveHeaderBarModuleResult.actions).toEqual({ "search", "buyRobux", "notifications", "splitPane" })
 	end)
 	ItFunction("shows no app action when the app draws no header widgets", function()
 		-- upvalues: ExpectFunction (upval), actionsWithView (upval)

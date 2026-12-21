@@ -129,7 +129,7 @@ DescribeFunction("SduiCollectionItem", function()
 		RenderResult.unmount()
 		ExpectFunction(CollectionService:HasTag(TestTagTaggedEntry, "test_tag")).toBe(false)
 	end)
-	ItFunction("SHOULD report its instance, re-fire a new focusRef, and keep its tag through a composite change", function()
+	ItFunction("SHOULD re-fire a new focusRef, and keep its tag through a composite change", function()
 		-- upvalues: installHost (upval), CreateViewModelParentModule (upval), List (upval), itemNode (upval), SignalsModule (upval), AttachImpressionsModule (upval), CreatePulseModule (upval), CreateItemRecordsModule (upval), TypedReactModule (upval), FoundationModule (upval), SduiCollectionItemFrameViewModule (upval), ReactTestingLibraryModule (upval), CollectionService (upval), ExpectFunction (upval), ItemIndexOfModule (upval)
 		installHost()
 		local _, ViewModelParentModule2 = CreateViewModelParentModule()
@@ -158,8 +158,6 @@ DescribeFunction("SduiCollectionItem", function()
 				return function() end
 			end
 		})
-		local List1 = {}
-		local Signal, Signal2 = SignalsModule.createSignal({ [3] = "first" })
 		local ItemRecordsModule = CreateItemRecordsModule({
 			items = function()
 				return { [3] = true }
@@ -167,11 +165,6 @@ DescribeFunction("SduiCollectionItem", function()
 			nodeByIdentity = function(p1)
 				-- upvalues: ItemNodeResult (copy)
 				return { ["3"] = ItemNodeResult(p1) }
-			end,
-			tags = Signal,
-			onItemInstanceChanged = function(Index, p1)
-				-- upvalues: List1 (copy)
-				table.insert(List1, { index = Index, instance = p1 })
 			end
 		})
 		local config = { first = {}, second = {} }
@@ -213,7 +206,6 @@ DescribeFunction("SduiCollectionItem", function()
 		local RenderResult = ReactTestingLibraryModule.render(element(FocusRef))
 		local TestTagTaggedEntry = CollectionService:GetTagged("test_tag")[1]
 		ExpectFunction(TestTagTaggedEntry).never.toBeNil()
-		ExpectFunction(List1).toEqual({ { index = 3, instance = TestTagTaggedEntry } })
 		ExpectFunction(config.first).toEqual({ TestTagTaggedEntry })
 		local Count = 0
 		local Count1 = 0
@@ -232,10 +224,6 @@ DescribeFunction("SduiCollectionItem", function()
 		end)
 		RenderResult.rerender(element(FocusRef1))
 		ExpectFunction(config.second).toEqual({ TestTagTaggedEntry })
-		Signal2({ [3] = "second" })
-		RenderResult.rerender(element(FocusRef1))
-		ExpectFunction(#List1 >= 3).toBe(true)
-		ExpectFunction(List1[#List1]).toEqual({ index = 3, instance = TestTagTaggedEntry })
 		ExpectFunction(config.second[#config.second]).toBe(TestTagTaggedEntry)
 		game:GetService("RunService").PreRender:Wait()
 		game:GetService("RunService").PreRender:Wait()

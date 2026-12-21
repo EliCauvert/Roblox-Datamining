@@ -90,6 +90,15 @@ local function _(p1)
 			fail = function()
 				-- upvalues: Callback (copy)
 				Callback({ isOk = true, status = 500, body = "", headers = {} })
+			end,
+			completeJson = function()
+				-- upvalues: Callback (copy)
+				Callback({
+					isOk = true,
+					status = 200,
+					body = "{\"kill\":\"switch\"}",
+					headers = { ["Content-Type"] = "application/json" }
+				})
 			end
 		})
 		
@@ -224,7 +233,7 @@ local function timerStatuses()
 end
 
 DescribeFunction("SDUI Template API page with its own data request", function()
-	-- upvalues: ItFunction (copy), installHost (copy), ownRequestPage (copy), ExpectFunction (copy), List (copy), SignalsModule (copy), sendTo (copy), templatesBytes (copy), dataBytes (copy), timerStatuses (copy), SduiPageTelemetryModule (copy), GetSduiRetryPolicyFunction (copy)
+	-- upvalues: ItFunction (copy), installHost (copy), ownRequestPage (copy), ExpectFunction (copy), List (copy), SignalsModule (copy), sendTo (copy), templatesBytes (copy), dataBytes (copy), GetSduiLoggerFunction (copy), timerStatuses (copy), SduiPageTelemetryModule (copy), GetSduiRetryPolicyFunction (copy)
 	ItFunction("SHOULD send and show each entry's own data when two entries have other route values", function()
 		-- upvalues: installHost (upval), ownRequestPage (upval), ExpectFunction (upval)
 		local List = {}
@@ -245,6 +254,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -286,6 +304,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -342,6 +369,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -375,6 +411,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -415,6 +460,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -488,6 +542,55 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 		ExpectFunction(t2[1]).toBe(2)
 		ExpectFunction(Count3).toBe(0)
 	end)
+	ItFunction("SHOULD report FailedToDecodeResponse once when the data request failed and the template call answers a 2xx JSON body", function()
+		-- upvalues: installHost (upval), ownRequestPage (upval), sendTo (upval), ExpectFunction (upval), GetSduiLoggerFunction (upval)
+		local List = {}
+		
+		installHost().transport.request = function(Request, Callback)
+			-- upvalues: List (copy)
+			table.insert(List, {
+				request = Request,
+				complete = function(Builderman)
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = Builderman,
+						headers = {}
+					})
+				end,
+				fail = function()
+					-- upvalues: Callback (copy)
+					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
+				end
+			})
+			
+			return function() end
+		end
+		
+		local OwnRequestPageResult = ownRequestPage({}, {})
+		OwnRequestPageResult.load()
+		sendTo(List, "/profile-platform-api/v1/profiles/get").fail()
+		sendTo(List, "/landing-page-api/v1/templates").completeJson()
+		ExpectFunction(OwnRequestPageResult.uiStatus(false)).toBe("Error")
+		local Count = 0
+		
+		for _, call in GetSduiLoggerFunction().reportError.mock.calls do
+			if call[1] == "FailedToDecodeResponse" then
+				Count += 1
+			end
+		end
+		ExpectFunction(Count).toBe(1)
+	end)
 	ItFunction("SHOULD show the error state with reason data when the data request fails, and retry both", function()
 		-- upvalues: installHost (upval), ownRequestPage (upval), sendTo (upval), templatesBytes (upval), ExpectFunction (upval), timerStatuses (upval), dataBytes (upval)
 		local InstallHostResult = installHost()
@@ -509,6 +612,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -553,6 +665,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -619,6 +740,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -656,6 +786,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -693,6 +832,15 @@ DescribeFunction("SDUI Template API page with its own data request", function()
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -723,7 +871,7 @@ local Frozen3 = table.freeze({
 	})
 })
 
-local function fieldsPage(Entry, Entry1, List, Commit)
+local function fieldsPage(Entry1, Entry, List, Commit)
 	-- upvalues: Frozen (copy), Frozen1 (copy), Frozen3 (copy), CreatePageFunction (copy), CreateSduiAdapterModule (copy)
 	local Frozen2 = table.freeze({
 		name = "Landing",
@@ -741,17 +889,17 @@ local function fieldsPage(Entry, Entry1, List, Commit)
 				rotation = "perSend",
 				commit = if Commit then { requestIdField = "requestId" } else nil,
 				getStore = function()
-					-- upvalues: Entry (copy), Commit (copy)
+					-- upvalues: Entry1 (copy), Commit (copy)
 					return {
 						get = function(): string
-							-- upvalues: Entry (upval)
-							return `session-{Entry[1]}`
+							-- upvalues: Entry1 (upval)
+							return `session-{Entry1[1]}`
 						end,
 						refresh = function(): string
-							-- upvalues: Entry (upval)
-							Entry[1] += 1
+							-- upvalues: Entry1 (upval)
+							Entry1[1] += 1
 							
-							return `session-{Entry[1]}`
+							return `session-{Entry1[1]}`
 						end,
 						commit = Commit,
 						adopt = function(): boolean
@@ -780,11 +928,11 @@ local function fieldsPage(Entry, Entry1, List, Commit)
 		definition = Frozen2,
 		adapter = CreateSduiAdapterModule(Frozen2, {
 			requestFields = function(_, p1)
-				-- upvalues: List (copy), Entry1 (copy)
+				-- upvalues: List (copy), Entry (copy)
 				if List then
 					table.insert(List, p1)
 				end
-				return { squadId = Entry1[1] }
+				return { squadId = Entry[1] }
 			end,
 			buildEntry = function(Callback)
 				return {
@@ -820,6 +968,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -864,6 +1021,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -902,6 +1068,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 				fail = function()
 					-- upvalues: Callback (copy)
 					Callback({ isOk = true, status = 500, body = "", headers = {} })
+				end,
+				completeJson = function()
+					-- upvalues: Callback (copy)
+					Callback({
+						isOk = true,
+						status = 200,
+						body = "{\"kill\":\"switch\"}",
+						headers = { ["Content-Type"] = "application/json" }
+					})
 				end
 			})
 			
@@ -939,6 +1114,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 					fail = function()
 						-- upvalues: Callback (copy)
 						Callback({ isOk = true, status = 500, body = "", headers = {} })
+					end,
+					completeJson = function()
+						-- upvalues: Callback (copy)
+						Callback({
+							isOk = true,
+							status = 200,
+							body = "{\"kill\":\"switch\"}",
+							headers = { ["Content-Type"] = "application/json" }
+						})
 					end
 				})
 				
@@ -976,6 +1160,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 					fail = function()
 						-- upvalues: Callback (copy)
 						Callback({ isOk = true, status = 500, body = "", headers = {} })
+					end,
+					completeJson = function()
+						-- upvalues: Callback (copy)
+						Callback({
+							isOk = true,
+							status = 200,
+							body = "{\"kill\":\"switch\"}",
+							headers = { ["Content-Type"] = "application/json" }
+						})
 					end
 				})
 				
@@ -1013,6 +1206,15 @@ DescribeFunction("SDUI Template API page's declared request fields on its own da
 					fail = function()
 						-- upvalues: Callback (copy)
 						Callback({ isOk = true, status = 500, body = "", headers = {} })
+					end,
+					completeJson = function()
+						-- upvalues: Callback (copy)
+						Callback({
+							isOk = true,
+							status = 200,
+							body = "{\"kill\":\"switch\"}",
+							headers = { ["Content-Type"] = "application/json" }
+						})
 					end
 				})
 				

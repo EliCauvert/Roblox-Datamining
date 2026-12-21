@@ -1,4 +1,5 @@
-﻿local JestGlobalsModule = require(script:FindFirstAncestor("RobloxCoreScripts").Parent.Dev.JestGlobals)
+﻿local Parent = script:FindFirstAncestor("RobloxCoreScripts").Parent
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local AfterAllFunction: (any) -> () = JestGlobalsModule.afterAll
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
 local BeforeAllFunction: (any) -> () = JestGlobalsModule.beforeAll
@@ -7,6 +8,7 @@ local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 local Jest = JestGlobalsModule.jest
 local CreateInExperienceHostModule = require(script.Parent.createInExperienceHost)
+local DefineIdentityConformanceModule: (any, any, any) -> () = require(Parent.Dev.HostDev.defineIdentityConformance)
 local GetServiceFunction = game.GetService
 local t = {}
 BeforeAllFunction(function()
@@ -78,4 +80,57 @@ DescribeFunction("createInExperienceHost identity", function()
 		ExpectFunction(InExperienceHostModule.identity.signInState(false)).toBe("signedOut")
 		ExpectFunction(InExperienceHostModule.identity.userId(false)).toBeNil()
 	end)
+end)
+DefineIdentityConformanceModule({
+	describe = function(p1, p2)
+		-- upvalues: DescribeFunction (copy)
+		DescribeFunction(p1, p2)
+	end,
+	it = function(p1, Callback)
+		-- upvalues: ItFunction (copy)
+		ItFunction(p1, function()
+			-- upvalues: Callback (copy)
+			Callback()
+		end)
+	end
+}, "InExperienceHost", function()
+	-- upvalues: t (ref), CreateInExperienceHostModule (copy)
+	local v1 = nil
+	
+	return {
+		writable = false,
+		identity = setmetatable({}, {
+			__index = function(_, p1)
+				-- upvalues: v1 (ref)
+				return v1.identity[p1]
+			end
+		}),
+		feed = function(UserId, p1)
+			-- upvalues: t (upval), v1 (ref), CreateInExperienceHostModule (upval)
+			if p1 == "unknown" then
+				t.Players = {
+					LocalPlayer = nil,
+					GetPropertyChangedSignal = function()
+						return {
+							Connect = function()
+								return { Disconnect = function() end }
+							end
+						}
+					end
+				}
+			elseif p1 == "signedIn" and UserId ~= nil then
+				t.Players = {
+					LocalPlayer = {
+						HasVerifiedBadge = false,
+						UserId = UserId,
+						Name = `player{UserId}`,
+						DisplayName = `Player{UserId}`
+					}
+				}
+			else
+				t.Players = { LocalPlayer = { UserId = UserId or 0 } }
+			end
+			v1 = CreateInExperienceHostModule()
+		end
+	}
 end)

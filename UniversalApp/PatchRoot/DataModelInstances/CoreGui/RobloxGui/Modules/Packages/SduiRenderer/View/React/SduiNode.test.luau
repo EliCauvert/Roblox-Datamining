@@ -6,6 +6,7 @@ local CreateViewModelParentModule = require(Parent.PageRuntime.createViewModelPa
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
 local CountNodesModule = require(Parent.Dev.PageRuntimeDev.countNodes)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local CreateSduiNodeModule = require(Parent.SduiRenderer.createSduiNode)
 local ChildNodeFunction = CreateSduiNodeModule.childNode
 local InputsMappingFunction = CreateSduiNodeModule.inputsMapping
@@ -99,10 +100,15 @@ local function installHost()
 	return CallbackResult
 end
 
+local List = {}
 DescribeFunction("SduiNode", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), ItFunction (copy), installHost (copy), CreateViewModelParentModule (copy), ChildNodeFunction (copy), SignalsModule (copy), TypedReactModule (copy), SduiNodeModule (copy), ExpectFunction (copy), Frame (ref), Probe (copy), InputsResult (ref), Signal2 (copy), GetSduiNodeDefinitionsModule (copy), CreateSduiNodeModule (copy), GetSduiComponentViewsModule (copy), CountNodesModule (copy)
+	-- upvalues: AfterEachFunction (copy), List (copy), ReactTestingLibraryModule (copy), ItFunction (copy), installHost (copy), CreateViewModelParentModule (copy), ChildNodeFunction (copy), SignalsModule (copy), TypedReactModule (copy), SduiNodeModule (copy), ExpectFunction (copy), Frame (ref), MeasureMountModule (copy), InputsResult (ref), Signal2 (copy), GetSduiNodeDefinitionsModule (copy), CreateSduiNodeModule (copy), GetSduiComponentViewsModule (copy), CountNodesModule (copy)
 	AfterEachFunction(function()
-		-- upvalues: ReactTestingLibraryModule (upval)
+		-- upvalues: List (upval), ReactTestingLibraryModule (upval)
+		for _, value in List do
+			value.stop()
+		end
+		table.clear(List)
 		ReactTestingLibraryModule.cleanup()
 	end)
 	ItFunction("merges `props` over the node's props on the drawn element", function()
@@ -130,8 +136,8 @@ DescribeFunction("SduiNode", function()
 		ExpectFunction(Frame.LayoutOrder).toBe(3)
 		ViewModelParentModule2()
 	end)
-	ItFunction("draws a leaf's own props table, copying only when a child or `props` adds to it", function()
-		-- upvalues: installHost (upval), CreateViewModelParentModule (upval), ChildNodeFunction (upval), SignalsModule (upval), TypedReactModule (upval), Probe (upval), ReactTestingLibraryModule (upval), SduiNodeModule (upval), ExpectFunction (upval)
+	ItFunction("draws a leaf's props, adds the parent's props to what it draws, and never writes them into the node's own props", function()
+		-- upvalues: installHost (upval), CreateViewModelParentModule (upval), ChildNodeFunction (upval), SignalsModule (upval), MeasureMountModule (upval), ReactTestingLibraryModule (upval), TypedReactModule (upval), SduiNodeModule (upval), List (upval), ExpectFunction (upval), Frame (upval)
 		installHost()
 		local ViewModelParentModule, ViewModelParentModule2 = CreateViewModelParentModule()
 		local Node = ChildNodeFunction(ViewModelParentModule, (SignalsModule.createSignal({
@@ -148,23 +154,21 @@ DescribeFunction("SduiNode", function()
 				}
 			}
 		})))(false)
-		local v1 = nil
-		local CreateElementFunction = TypedReactModule.createElement
-		
-		function TypedReactModule.createElement(SduiNodeModule, p1, ...)
-			-- upvalues: Probe (upval), v1 (ref), CreateElementFunction (copy)
-			if SduiNodeModule == Probe then
-				v1 = p1
-			end
-			return CreateElementFunction(SduiNodeModule, p1, ...)
-		end
-		
-		ReactTestingLibraryModule.render(TypedReactModule.createElement(SduiNodeModule, { node = Node }))
-		local v2 = v1
+		local MeasureMountModuleResult = MeasureMountModule(function()
+			-- upvalues: ReactTestingLibraryModule (upval), TypedReactModule (upval), SduiNodeModule (upval), Node (copy)
+			ReactTestingLibraryModule.render(TypedReactModule.createElement(SduiNodeModule, { node = Node }))
+		end, { Probe = "Probe" })
+		table.insert(List, MeasureMountModuleResult)
+		local Probe = MeasureMountModuleResult.elementProps.Probe
+		ExpectFunction(Frame.label).toBe("a")
+		ExpectFunction(Frame.LayoutOrder).toBeNil()
 		ReactTestingLibraryModule.render(TypedReactModule.createElement(SduiNodeModule, { node = Node, props = { LayoutOrder = 3 } }))
-		TypedReactModule.createElement = CreateElementFunction
-		ExpectFunction(v2).toBe(Node.props(false))
-		ExpectFunction(v1).never.toBe(Node.props(false))
+		local Probe1 = MeasureMountModuleResult.elementProps.Probe
+		MeasureMountModuleResult.stop()
+		ExpectFunction(Frame.label).toBe("a")
+		ExpectFunction(Frame.LayoutOrder).toBe(3)
+		ExpectFunction(Probe).toBe(Node.props(false))
+		ExpectFunction(Probe1).never.toBe(Node.props(false))
 		ExpectFunction(Node.props(false).LayoutOrder).toBeNil()
 		ViewModelParentModule2()
 	end)

@@ -1,9 +1,4 @@
-﻿local TypedCryoModule = require(script.Parent.Parent.TypedCryo.TypedCryo)
-local config = { minDistancePx = 50, stableFramesRequired = 5 }
-
-return function(Callback1, Callback, ScrollFrame, p1, p2)
-	-- upvalues: TypedCryoModule (copy), config (copy)
-	local JoinResult = TypedCryoModule.Dictionary.join(config, p2 or {})
+﻿return function(Callback1, Callback, ScrollFrame, p1)
 	local Flag = false
 	local v1 = nil
 	local NewMagnitude = 0
@@ -32,37 +27,37 @@ return function(Callback1, Callback, ScrollFrame, p1, p2)
 		NewMagnitude = 0
 	end
 	
-	local _ = function(p3)
+	local _ = function(p2)
 		-- upvalues: Count (ref), v2 (ref)
 		Count = 0
-		v2 = p3
+		v2 = p2
 	end
 	
-	local _ = function(p3): boolean
-		-- upvalues: v1 (ref), NewMagnitude (ref), JoinResult (copy)
+	local _ = function(p2): boolean
+		-- upvalues: v1 (ref), NewMagnitude (ref)
 		if v1 ~= nil then
-			NewMagnitude += math.abs(p3 - v1)
+			NewMagnitude += math.abs(p2 - v1)
 		end
-		v1 = p3
+		v1 = p2
 		
-		return JoinResult.minDistancePx <= NewMagnitude
+		return NewMagnitude >= 50
 	end
 	
-	local _ = function(p3)
+	local _ = function(p2)
 		-- upvalues: Callback1 (copy), p1 (copy), Flag (ref), v1 (ref), NewMagnitude (ref), Count (ref), v2 (ref)
 		if Callback1(p1) then
 			Flag = true
 			v1 = nil
 			NewMagnitude = 0
 			Count = 0
-			v2 = p3
+			v2 = p2
 			
 			return
 		end
 	end
 	
 	local RenderSteppedConnection = game:GetService("RunService").RenderStepped:Connect(function()
-		-- upvalues: Flag (ref), ScrollFrame (copy), v2 (ref), Count (ref), JoinResult (copy), Callback (copy), p1 (copy), v1 (ref), NewMagnitude (ref)
+		-- upvalues: Flag (ref), ScrollFrame (copy), v2 (ref), Count (ref), Callback (copy), p1 (copy), v1 (ref), NewMagnitude (ref)
 		if not Flag then return end
 		local Y = ScrollFrame.CanvasPosition.Y
 		
@@ -79,7 +74,7 @@ return function(Callback1, Callback, ScrollFrame, p1, p2)
 		end
 		v2 = Y
 		
-		if JoinResult.stableFramesRequired <= Count then
+		if Count >= 5 then
 			Callback(p1)
 			Flag = false
 			Count = 0
@@ -91,7 +86,7 @@ return function(Callback1, Callback, ScrollFrame, p1, p2)
 	
 	return {
 		onScrollTick = function()
-			-- upvalues: ScrollFrame (copy), Flag (ref), v1 (ref), NewMagnitude (ref), JoinResult (copy), Callback1 (copy), p1 (copy), Count (ref), v2 (ref)
+			-- upvalues: ScrollFrame (copy), Flag (ref), v1 (ref), NewMagnitude (ref), Callback1 (copy), p1 (copy), Count (ref), v2 (ref)
 			local Y = ScrollFrame.CanvasPosition.Y
 			
 			if Flag then
@@ -105,7 +100,7 @@ return function(Callback1, Callback, ScrollFrame, p1, p2)
 			end
 			v1 = Y
 			
-			if NewMagnitude >= JoinResult.minDistancePx then
+			if NewMagnitude >= 50 then
 				if not Callback1(p1) then return end
 				Flag = true
 				v1 = nil

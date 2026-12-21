@@ -17,6 +17,7 @@ local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 local AppLayoutsModule = require(Parent.AppShell.AppLayouts)
 local Callback1 = require(Parent.Dev.AdaptivityDev.fakeRuntimeHostsWithDisplay)(AfterEachFunction)
+local Route = require(HomeSubtabs.Generated.HomeSubtabsDefinition).route
 local ReactResult = assert(require(HomeSubtabs.HomeSubtabsPage).subtabRow, "a container route has a subtab row").react()
 local config = {
 	["Feature.Home.Label.ForYou"] = "For You",
@@ -45,12 +46,12 @@ end
 local Destroys = {}
 
 local function render()
-	-- upvalues: Callback1 (copy), config (copy), ShellTestStructureModule (copy), AppLayoutsModule (copy), HomeSubtabs (copy), CreateAppShellModule (copy), CreateRootLayoutModule (copy), CreateChromeLayoutStoreModule (copy), SignalsModule (copy), Destroys (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), ReactResult (copy)
+	-- upvalues: Callback1 (copy), config (copy), ShellTestStructureModule (copy), Route (copy), AppLayoutsModule (copy), HomeSubtabs (copy), CreateAppShellModule (copy), CreateRootLayoutModule (copy), CreateChromeLayoutStoreModule (copy), SignalsModule (copy), Destroys (copy), ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), ReactResult (copy)
 	local CallbackResult, CallbackResult2 = Callback1({ viewport = Vector2.new(800, 600) }, { localeTables = { ["en-us"] = config } })
 	local ShellTestStructureModuleResult = ShellTestStructureModule({
-		bar = { "HomeContainer" },
+		bar = { Route },
 		containers = {
-			HomeContainer = {
+			[Route] = {
 				initial = "Home",
 				views = {
 					{ route = "Home", labelKey = "Feature.Home.Label.ForYou" },
@@ -60,7 +61,7 @@ local function render()
 			}
 		},
 		pages = {
-			AppLayoutsModule.page("HomeContainer", nil, nil, nil, function(p1, p2)
+			AppLayoutsModule.page(Route, nil, nil, nil, function(p1, p2)
 				-- upvalues: HomeSubtabs (upval)
 				return require(HomeSubtabs.HomeSubtabsPage).createEntryViewModel(p1, p2)
 			end)
@@ -93,9 +94,9 @@ local function render()
 			Size = UDim2.fromOffset(800, 200)
 		}, {
 			Subtabs = TypedReactModule.createElement(ReactResult, {
-				headerRouteName = "HomeContainer",
 				shell = AppShellModule,
-				headerKey = AppShellModule.active(false).context.pageStack[1].key
+				headerKey = AppShellModule.active(false).context.pageStack[1].key,
+				headerRouteName = Route
 			})
 		})
 	})), AppShellModule, CallbackResult2

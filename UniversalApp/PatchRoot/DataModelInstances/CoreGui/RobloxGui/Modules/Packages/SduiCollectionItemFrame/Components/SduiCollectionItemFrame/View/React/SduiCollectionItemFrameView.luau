@@ -21,14 +21,16 @@ return TypedReactModule.memo(function(p1)
 	local UseResult = TypedReactModule.useCallback(function(p2)
 		-- upvalues: UseImpressionsFrameModuleResult (copy), RefFunction (copy), Callback (copy)
 		UseImpressionsFrameModuleResult(p2)
-		RefFunction(p2)
 		
+		if RefFunction then
+			RefFunction(p2)
+		end
 		if Callback then
 			Callback(p2)
 		end
 	end, {
 		UseImpressionsFrameModuleResult,
-		RefFunction,
+		RefFunction or false,
 		Callback or false
 	})
 	

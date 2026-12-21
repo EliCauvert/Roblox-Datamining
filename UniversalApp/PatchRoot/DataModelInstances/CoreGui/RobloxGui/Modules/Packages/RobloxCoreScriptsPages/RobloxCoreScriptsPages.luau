@@ -383,6 +383,18 @@ return {
 			}
 		},
 		flags = {},
+		fixtures = {
+			path = "/landing-page-api/v1/templates",
+			proto = {
+				package = "apppageplatform.templates.template_api_messages",
+				response = "GetTemplatesResponse",
+				streamed = false
+			},
+			load = function()
+				-- upvalues: Parent (copy)
+				return (require(Parent.Dev.SearchGamesPageDev.SearchGamesPageDev))
+			end
+		},
 		load = function()
 			-- upvalues: Parent (copy)
 			return require(Parent.SearchGamesPage.SearchGamesPage)
@@ -438,6 +450,18 @@ return {
 			}
 		},
 		flags = {},
+		fixtures = {
+			path = "/landing-page-api/v1/templates",
+			proto = {
+				package = "apppageplatform.templates.template_api_messages",
+				response = "GetTemplatesResponse",
+				streamed = false
+			},
+			load = function()
+				-- upvalues: Parent (copy)
+				return (require(Parent.Dev.SearchPeoplePageDev.SearchPeoplePageDev))
+			end
+		},
 		load = function()
 			-- upvalues: Parent (copy)
 			return require(Parent.SearchPeoplePage.SearchPeoplePage)

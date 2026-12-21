@@ -13,80 +13,8 @@ local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
 local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 local FakeInputStoreMockModuleResult = FakeInputStoreMockModule(AfterEachFunction)
-local Callback1 = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
-local Callback = TestEntriesModule(AfterEachFunction)
-
-local function labelOf(Key)
-	local DebugInfo: string = debug.info(Key, "s")
-	
-	if string.find(DebugInfo, ".View.", 1, true) == nil or string.find(DebugInfo, ".Foundation.", 1, true) ~= nil then
-		return nil
-	else
-		local Match: string? = string.match(DebugInfo, "([^%.]+)$")
-		
-		return if Match == "pageRuntimeReact" then "pageRuntimeReact." .. (debug.info(Key, "n") or "?") elseif Match == nil or not string.match(Match, "View$") and not string.match(Match, "Container$") then nil else Match
-	end
-end
-
-local function countRenders()
-	-- upvalues: TypedReactModule (copy), labelOf (copy)
-	local CreateElementFunction = TypedReactModule.createElement
-	local t = {}
-	local MemoResults = {}
-	local Typeof = TypedReactModule.memo(function()
-		return nil
-	end)["$$typeof"]
-	
-	local function _(p1)
-		-- upvalues: labelOf (upval), t (copy)
-		local LabelOfResult = labelOf(p1)
-		
-		return if LabelOfResult == nil then p1 else function(p2, p3)
-			-- upvalues: t (upval), LabelOfResult (copy), p1 (copy)
-			t[LabelOfResult] = (t[LabelOfResult] or 0) + 1
-			
-			return p1(p2, p3)
-		end
-	end
-	
-	local _ = nil
-	
-	local function v22(Callback)
-		-- upvalues: MemoResults (copy), labelOf (upval), t (copy), Typeof (copy), v22 (ref), TypedReactModule (copy)
-		local MemoResult = MemoResults[Callback]
-		
-		if MemoResult ~= nil then
-			return MemoResult
-		end
-		local MemoResult1 = Callback
-		
-		if type(Callback) == "function" then
-			local LabelOfResult = labelOf(Callback)
-			MemoResult1 = if LabelOfResult == nil then Callback else function(p1, p2)
-				-- upvalues: t (upval), LabelOfResult (copy), Callback (copy)
-				t[LabelOfResult] = (t[LabelOfResult] or 0) + 1
-				
-				return Callback(p1, p2)
-			end
-		elseif type(Callback) == "table" and Callback["$$typeof"] == Typeof then
-			local Type = v22(Callback.type)
-			MemoResult1 = if Type == Callback.type then Callback else TypedReactModule.memo(Type, Callback.compare)
-		end
-		MemoResults[Callback] = MemoResult1
-		
-		return MemoResult1
-	end
-	
-	function TypedReactModule.createElement(FoundationProvider, ...)
-		-- upvalues: CreateElementFunction (copy), v22 (ref)
-		return CreateElementFunction(v22(FoundationProvider), ...)
-	end
-	
-	return t, function()
-		-- upvalues: TypedReactModule (copy), CreateElementFunction (copy)
-		TypedReactModule.createElement = CreateElementFunction
-	end
-end
+local Callback = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
+local Callback1 = TestEntriesModule(AfterEachFunction)
 
 local function render(p1, p2)
 	-- upvalues: ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy)
@@ -102,15 +30,15 @@ local function render(p1, p2)
 end
 
 local function probe(LandingPageModule, Callback2)
-	-- upvalues: FakeInputStoreMockModuleResult (copy), Callback1 (copy), MeasureMountModule (copy), render (copy), Callback (copy), ReactTestingLibraryModule (copy), countRenders (copy)
+	-- upvalues: FakeInputStoreMockModuleResult (copy), Callback (copy), MeasureMountModule (copy), render (copy), Callback1 (copy), ReactTestingLibraryModule (copy)
 	local v1 = nil
 	
 	for _ = 1, 2 do
 		FakeInputStoreMockModuleResult.install()
-		Callback1()
+		Callback()
 		local MeasureMountModuleResult = MeasureMountModule(function()
-			-- upvalues: render (upval), LandingPageModule (copy), Callback (upval)
-			render(LandingPageModule, Callback({
+			-- upvalues: render (upval), LandingPageModule (copy), Callback1 (upval)
+			render(LandingPageModule, Callback1({
 				createEntryViewModel = LandingPageModule.createEntryViewModel
 			}))
 		end)
@@ -120,22 +48,36 @@ local function probe(LandingPageModule, Callback2)
 	end
 	local Nodes = assert(v1, "measured").nodes
 	FakeInputStoreMockModuleResult.install()
-	local _, CallbackResult2 = Callback1({ viewport = Vector2.new(390, 844) })
-	local CountRendersResult, CountRendersResult2 = countRenders()
-	local CallbackResult = Callback({
+	local _, CallbackResult2 = Callback({ viewport = Vector2.new(390, 844) })
+	local CallbackResult = Callback1({
 		createEntryViewModel = LandingPageModule.createEntryViewModel
 	})
-	render(LandingPageModule, CallbackResult)
-	local Copy = table.clone(CountRendersResult)
-	table.clear(CountRendersResult)
+	local MeasureMountModuleResult = MeasureMountModule(function()
+		-- upvalues: render (upval), LandingPageModule (copy), CallbackResult (copy)
+		render(LandingPageModule, CallbackResult)
+	end, {
+		RouteView = "pageRuntimeReact.RouteView",
+		Rows = "pageRuntimeReact.Rows",
+		Footer = "pageRuntimeReact.Footer",
+		SubtabRow = "pageRuntimeReact.SubtabRow"
+	})
+	local Copy = table.clone(MeasureMountModuleResult.renders)
 	ReactTestingLibraryModule.act(function()
 		-- upvalues: Callback2 (copy), CallbackResult (copy), CallbackResult2 (copy)
 		Callback2(CallbackResult, CallbackResult2)
 	end)
 	ReactTestingLibraryModule.act(function() end)
-	CountRendersResult2()
+	MeasureMountModuleResult.stop()
+	local t = {}
 	
-	return Nodes, Copy, CountRendersResult
+	for i, render1 in MeasureMountModuleResult.renders do
+		local v2 = render1 - (Copy[i] or 0)
+		
+		if v2 > 0 then
+			t[i] = v2
+		end
+	end
+	return Nodes, Copy, t
 end
 
 DescribeFunction("render probe Landing", function()

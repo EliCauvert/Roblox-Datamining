@@ -4,7 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
-local CountNodesModule = require(Parent.Dev.PageRuntimeDev.countNodes)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local SduiTextIconRowModule = require(SduiSharedContent.View.React.Components.SduiTextIconRow)
 local AfterEachFunction = JestGlobalsModule.afterEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
@@ -12,25 +12,8 @@ local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 
 local function mountRows(p1, p2)
-	-- upvalues: TypedReactModule (copy), CountNodesModule (copy), SduiTextIconRowModule (copy), ReactTestingLibraryModule (copy), FoundationModule (copy)
-	local config = { hosts = 0, components = 0, elements = 0 }
-	local CreateElementFunction = TypedReactModule.createElement
-	
-	function TypedReactModule.createElement(FoundationProvider, ...)
-		-- upvalues: config (copy), CreateElementFunction (copy)
-		config.elements += 1
-		
-		if type(FoundationProvider) == "string" then
-			config.hosts += 1
-		else
-			config.components += 1
-		end
-		return CreateElementFunction(FoundationProvider, ...)
-	end
-	
-	TypedReactModule.createElement = CreateElementFunction
-	
-	return config, (CountNodesModule(function()
+	-- upvalues: MeasureMountModule (copy), TypedReactModule (copy), SduiTextIconRowModule (copy), ReactTestingLibraryModule (copy), FoundationModule (copy)
+	local MeasureMountModuleResult = MeasureMountModule(function()
 		-- upvalues: p1 (copy), TypedReactModule (upval), SduiTextIconRowModule (upval), p2 (copy), ReactTestingLibraryModule (upval), FoundationModule (upval)
 		local Elements = {}
 		
@@ -38,7 +21,10 @@ local function mountRows(p1, p2)
 			Elements[`Row{i}`] = TypedReactModule.createElement(SduiTextIconRowModule, (table.clone(p2 or {})))
 		end
 		ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, nil, TypedReactModule.createElement("Frame", nil, Elements)))
-	end))
+	end, { SduiTextIconRow = "SduiTextIconRow" })
+	MeasureMountModuleResult.stop()
+	
+	return MeasureMountModuleResult.renders.SduiTextIconRow or 0, MeasureMountModuleResult.nodes
 end
 
 local config = {
@@ -53,14 +39,12 @@ DescribeFunction("SduiTextIconRow", function()
 		-- upvalues: ReactTestingLibraryModule (upval)
 		ReactTestingLibraryModule.cleanup()
 	end)
-	ItFunction("SHOULD cost the same for every row: the slope from 1 to 3 rows equals the slope from 3 to 6", function()
+	ItFunction("SHOULD draw the row component once per row, whatever the row count", function()
 		-- upvalues: mountRows (upval), config (upval), ExpectFunction (upval)
 		mountRows(1, config)
-		local MountRowsResult = mountRows(1, config)
-		local MountRowsResult1 = mountRows(3, config)
-		local MountRowsResult2 = mountRows(6, config)
-		ExpectFunction((MountRowsResult1.elements - MountRowsResult.elements) / 2).toBe((MountRowsResult2.elements - MountRowsResult1.elements) / 3)
-		ExpectFunction((MountRowsResult1.hosts - MountRowsResult.hosts) / 2).toBe((MountRowsResult2.hosts - MountRowsResult1.hosts) / 3)
+		ExpectFunction((mountRows(1, config))).toBe(1)
+		ExpectFunction((mountRows(3, config))).toBe(3)
+		ExpectFunction((mountRows(6, config))).toBe(6)
 	end)
 	ItFunction("SHOULD add no reactive node per row", function()
 		-- upvalues: mountRows (upval), config (upval), ExpectFunction (upval)

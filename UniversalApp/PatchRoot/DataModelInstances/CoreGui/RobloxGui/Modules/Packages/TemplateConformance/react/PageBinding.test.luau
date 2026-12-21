@@ -6,6 +6,7 @@ local JestGlobalsModule = require(Parent.Dev.JestGlobals)
 local TestEntriesModule = require(Parent.Dev.AppShellDev.View.React.testEntries)
 local CreateEntryViewModelModule = require(Parent.PageRuntime.createEntryViewModel)
 local TestFieldReadersModule = require(Parent.Dev.PageRuntimeDev.testFieldReaders)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local PageFrameModule = require(Parent.PageRuntime.View.React.PageFrame)
 local UseDefaultFocusRefModule = require(Parent.PageRuntime.View.React.useDefaultFocusRef)
 local UseViewModelModule = require(Parent.PageRuntime.View.React.useViewModel)
@@ -14,7 +15,7 @@ local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
 local Callback = require(Parent.Dev.LayoutCoreDev.createClickWhenLaidOut)(ReactTestingLibraryModule.fireEvent)
 local AfterEachFunction = JestGlobalsModule.afterEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
-local Expect = JestGlobalsModule.expect
+local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
 local Callback1 = TestEntriesModule(AfterEachFunction)
 local Callback2 = FakeRuntimeHostsWithDisplayModule(AfterEachFunction)
@@ -76,7 +77,7 @@ local config = {
 	end
 }
 DescribeFunction("React page binding", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config (copy), Expect (copy), Callback2 (copy)
+	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config (copy), ExpectFunction (copy), Callback2 (copy)
 	AfterEachFunction(function()
 		-- upvalues: ReactTestingLibraryModule (upval)
 		ReactTestingLibraryModule.cleanup()
@@ -84,8 +85,8 @@ DescribeFunction("React page binding", function()
 	
 	for _, cas in BindingCasesModule.cases do
 		ItFunction(cas.name, function()
-			-- upvalues: cas (copy), config (upval), Expect (upval), Callback2 (upval), BindingCasesModule (upval)
-			cas.run(config, Expect, function()
+			-- upvalues: cas (copy), config (upval), ExpectFunction (upval), Callback2 (upval), BindingCasesModule (upval)
+			cas.run(config, ExpectFunction, function()
 				-- upvalues: Callback2 (upval), BindingCasesModule (upval)
 				return (Callback2(nil, {
 					localeTables = { ["en-us"] = BindingCasesModule.localeTexts }
@@ -94,46 +95,12 @@ DescribeFunction("React page binding", function()
 		end)
 	end
 end)
-local config1 = { providers = 0, effects = 0 }
-
-local function measured(p1)
-	-- upvalues: TypedReactModule (copy), config1 (copy)
-	local CreateElementFunction = TypedReactModule.createElement
-	local UseEffectFunction = TypedReactModule.useEffect
-	
-	function TypedReactModule.createElement(FoundationProvider, ...)
-		-- upvalues: config1 (upval), CreateElementFunction (copy)
-		if type(FoundationProvider) == "table" and FoundationProvider._context ~= nil then
-			config1.providers += 1
-		end
-		return CreateElementFunction(FoundationProvider, ...)
-	end
-	
-	function TypedReactModule.useEffect(...)
-		-- upvalues: config1 (upval), UseEffectFunction (copy)
-		config1.effects += 1
-		
-		return UseEffectFunction(...)
-	end
-	
-	local Success, Result = pcall(p1)
-	TypedReactModule.createElement = CreateElementFunction
-	TypedReactModule.useEffect = UseEffectFunction
-	
-	if not Success then
-		error(Result)
-	end
-	return Result
-end
-
+local List = {}
 local MemoResult = TypedReactModule.memo(function(p1)
-	-- upvalues: measured (copy), UseViewModelModule (copy), TypedReactModule (copy), FoundationModule (copy)
-	return (measured(function()
-		-- upvalues: p1 (copy), UseViewModelModule (upval), TypedReactModule (upval), FoundationModule (upval)
-		local ViewModel = p1.viewModel
-		
-		return TypedReactModule.createElement(FoundationModule.Text, { Text = UseViewModelModule(ViewModel)(ViewModel.label) })
-	end))
+	-- upvalues: UseViewModelModule (copy), TypedReactModule (copy), FoundationModule (copy)
+	local ViewModel = p1.viewModel
+	
+	return TypedReactModule.createElement(FoundationModule.Text, { Text = UseViewModelModule(ViewModel)(ViewModel.label) })
 end)
 
 local function screenOf(RenderResult)
@@ -158,9 +125,14 @@ local function screenOf(RenderResult)
 	}
 end
 
-local config2 = {
+local config1 = {
 	render = function(p1)
-		-- upvalues: TypedReactModule (copy), MemoResult (copy), FoundationModule (copy), ReactTestingLibraryModule (copy), screenOf (copy), config1 (copy)
+		-- upvalues: List (copy), MeasureMountModule (copy), TypedReactModule (copy), MemoResult (copy), FoundationModule (copy), ReactTestingLibraryModule (copy), screenOf (copy), ExpectFunction (copy)
+		if List[1] == nil then
+			table.insert(List, MeasureMountModule(function() end, { ConformanceLabelView = "ConformanceLabelView" }))
+		end
+		local Entry = List[1]
+		
 		local function element(List)
 			-- upvalues: TypedReactModule (upval), MemoResult (upval), FoundationModule (upval)
 			local Elements = {}
@@ -185,24 +157,33 @@ local config2 = {
 		end
 		
 		function ScreenOfResult.bindingWork()
-			-- upvalues: config1 (upval)
-			return config1
+			-- upvalues: ExpectFunction (upval), Entry (copy)
+			ExpectFunction(Entry.renders.ConformanceLabelView).toBeGreaterThan(0)
+			
+			return {
+				providers = Entry.providers.ConformanceLabelView or 0,
+				effects = Entry.effects.ConformanceLabelView or 0
+			}
 		end
 		
 		return ScreenOfResult
 	end
 }
 DescribeFunction("React component binding", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config2 (copy), Expect (copy), Callback2 (copy)
+	-- upvalues: AfterEachFunction (copy), List (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config1 (copy), ExpectFunction (copy), Callback2 (copy)
 	AfterEachFunction(function()
-		-- upvalues: ReactTestingLibraryModule (upval)
+		-- upvalues: List (upval), ReactTestingLibraryModule (upval)
+		for _, value in List do
+			value.stop()
+		end
+		table.clear(List)
 		ReactTestingLibraryModule.cleanup()
 	end)
 	
 	for _, componentCas in BindingCasesModule.componentCases do
 		ItFunction(componentCas.name, function()
-			-- upvalues: componentCas (copy), config2 (upval), Expect (upval), Callback2 (upval)
-			componentCas.run(config2, Expect, function()
+			-- upvalues: componentCas (copy), config1 (upval), ExpectFunction (upval), Callback2 (upval)
+			componentCas.run(config1, ExpectFunction, function()
 				-- upvalues: Callback2 (upval)
 				return (Callback2())
 			end)
@@ -219,7 +200,7 @@ local function FocusView(p2)
 	return TypedReactModule.createElement(FoundationModule.Text, { Text = UseViewModelModuleResult(ViewModel.label) })
 end
 
-local config3 = {
+local config2 = {
 	render = function(ViewModel)
 		-- upvalues: ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), FocusView (copy), screenOf (copy)
 		local v1 = nil
@@ -242,7 +223,7 @@ local config3 = {
 	end
 }
 DescribeFunction("React default-focus View", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config3 (copy), Expect (copy), Callback2 (copy)
+	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config2 (copy), ExpectFunction (copy), Callback2 (copy)
 	AfterEachFunction(function()
 		-- upvalues: ReactTestingLibraryModule (upval)
 		ReactTestingLibraryModule.cleanup()
@@ -250,8 +231,8 @@ DescribeFunction("React default-focus View", function()
 	
 	for _, focusCas in BindingCasesModule.focusCases do
 		ItFunction(focusCas.name, function()
-			-- upvalues: focusCas (copy), config3 (upval), Expect (upval), Callback2 (upval)
-			focusCas.run(config3, Expect, function()
+			-- upvalues: focusCas (copy), config2 (upval), ExpectFunction (upval), Callback2 (upval)
+			focusCas.run(config2, ExpectFunction, function()
 				-- upvalues: Callback2 (upval)
 				return (Callback2())
 			end)
@@ -270,7 +251,7 @@ local MemoResult1 = TypedReactModule.memo(function(p2)
 		Badge = TypedReactModule.createElement(FoundationModule.Text, { LayoutOrder = 2, Text = p2.badge })
 	})
 end)
-local config4 = {
+local config3 = {
 	render = function(ViewModel, Badge, Extra)
 		-- upvalues: ReactTestingLibraryModule (copy), TypedReactModule (copy), FoundationModule (copy), MemoResult1 (copy), screenOf (copy)
 		return (screenOf((ReactTestingLibraryModule.render(TypedReactModule.createElement(FoundationModule.FoundationProvider, {}, {
@@ -279,7 +260,7 @@ local config4 = {
 	end
 }
 DescribeFunction("React View slots", function()
-	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config4 (copy), Expect (copy), Callback2 (copy)
+	-- upvalues: AfterEachFunction (copy), ReactTestingLibraryModule (copy), BindingCasesModule (copy), ItFunction (copy), config3 (copy), ExpectFunction (copy), Callback2 (copy)
 	AfterEachFunction(function()
 		-- upvalues: ReactTestingLibraryModule (upval)
 		ReactTestingLibraryModule.cleanup()
@@ -287,8 +268,8 @@ DescribeFunction("React View slots", function()
 	
 	for _, slotCas in BindingCasesModule.slotCases do
 		ItFunction(slotCas.name, function()
-			-- upvalues: slotCas (copy), config4 (upval), Expect (upval), Callback2 (upval)
-			slotCas.run(config4, Expect, function()
+			-- upvalues: slotCas (copy), config3 (upval), ExpectFunction (upval), Callback2 (upval)
+			slotCas.run(config3, ExpectFunction, function()
 				-- upvalues: Callback2 (upval)
 				return (Callback2())
 			end)

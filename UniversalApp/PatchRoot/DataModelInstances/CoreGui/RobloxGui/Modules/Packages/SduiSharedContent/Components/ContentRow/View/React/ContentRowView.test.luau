@@ -1,6 +1,7 @@
 ﻿local Components = script:FindFirstAncestor("Components")
 local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local WaitForLayoutModule = require(Parent.Dev.LayoutCoreDev.waitForLayout)
 local AfterEachFunction: (any) -> () = JestGlobalsModule.afterEach
 local BeforeEachFunction: (any) -> () = JestGlobalsModule.beforeEach
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
@@ -14,13 +15,18 @@ end)
 local FoundationModule = require(Parent.Foundation)
 local TypedReactModule = require(Parent.TypedReact.TypedReact)
 local ReactTestingLibraryModule = require(Parent.Dev.ReactTestingLibrary)
-local CountNodesModule = require(Parent.Dev.PageRuntimeDev.countNodes)
+local MeasureMountModule = require(Parent.Dev.PageRuntimeDev.View.React.measureMount)
 local ParityCostsModule = require(Parent.Dev.PageRuntimeDev.Generated.ParityCosts)
 local AssertWithinCostModule = require(Parent.Dev.PageRuntimeDev.assertWithinCost)
 local ContentRowViewModule = require(Components.ContentRow.View.React.ContentRowView)
 local FireEvent = ReactTestingLibraryModule.fireEvent
+local Callback1 = nil
 AfterEachFunction(function()
-	-- upvalues: ReactTestingLibraryModule (copy)
+	-- upvalues: Callback1 (ref), ReactTestingLibraryModule (copy)
+	if Callback1 ~= nil then
+		Callback1()
+		Callback1 = nil
+	end
 	ReactTestingLibraryModule.cleanup()
 end)
 
@@ -50,7 +56,7 @@ local function find(p3, ChildName)
 end
 
 DescribeFunction("ContentRowView", function()
-	-- upvalues: ItFunction (copy), renderRows (copy), TypedReactModule (copy), ExpectFunction (copy), find (copy), ReactTestingLibraryModule (copy), FireEvent (copy), FoundationModule (copy), CountNodesModule (copy), AssertWithinCostModule (copy), ParityCostsModule (copy)
+	-- upvalues: ItFunction (copy), renderRows (copy), TypedReactModule (copy), ExpectFunction (copy), find (copy), ReactTestingLibraryModule (copy), FireEvent (copy), WaitForLayoutModule (copy), Callback1 (ref), MeasureMountModule (copy), AssertWithinCostModule (copy), ParityCostsModule (copy)
 	ItFunction("SHOULD draw a column only when its slot has a node, in leading, content, trailing order", function()
 		-- upvalues: renderRows (upval), TypedReactModule (upval), ExpectFunction (upval), find (upval)
 		local RenderRowsResult = renderRows(1, {
@@ -97,18 +103,7 @@ DescribeFunction("ContentRowView", function()
 		ExpectFunction(find(RenderRowsResult, "H")).toBeNil()
 	end)
 	ItFunction("SHOULD never swap in trailingHover for a touch press, which reports Pressed with no Hover before it", function()
-		-- upvalues: TypedReactModule (upval), FoundationModule (upval), renderRows (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), find (upval)
-		local CreateElementFunction = TypedReactModule.createElement
-		local OnStateChanged = nil
-		
-		function TypedReactModule.createElement(View, p3, ...)
-			-- upvalues: FoundationModule (upval), OnStateChanged (ref), CreateElementFunction (copy)
-			if View == FoundationModule.View and p3 ~= nil and p3.onStateChanged ~= nil then
-				OnStateChanged = p3.onStateChanged
-			end
-			return CreateElementFunction(View, p3, ...)
-		end
-		
+		-- upvalues: renderRows (upval), TypedReactModule (upval), WaitForLayoutModule (upval), Callback1 (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), find (upval), FireEvent (upval)
 		local RenderRowsResult = renderRows(1, {
 			content = {
 				C = TypedReactModule.createElement("Frame", { Name = "C" })
@@ -118,51 +113,57 @@ DescribeFunction("ContentRowView", function()
 			},
 			trailingHover = {
 				H = TypedReactModule.createElement("Frame", { Name = "H" })
-			}
+			},
+			onActivated = function() end
 		})
-		TypedReactModule.createElement = CreateElementFunction
-		local Callback = OnStateChanged
-		local ControlState = FoundationModule.Enums.ControlState
+		local Parent = RenderRowsResult.container:FindFirstChild("ContentColumn", true).Parent
+		WaitForLayoutModule(RenderRowsResult.container)
+		local NewX = Parent.AbsolutePosition.X + Parent.AbsoluteSize.X / 2
+		local NewY = Parent.AbsolutePosition.Y + Parent.AbsoluteSize.Y / 2
+		local VirtualInputManager = game:GetService("VirtualInputManager")
+		
+		Callback1 = function()
+			-- upvalues: VirtualInputManager (copy), NewX (copy), NewY (copy)
+			VirtualInputManager:SendTouchEvent(1, 2, NewX, NewY)
+			VirtualInputManager:SendMouseButtonEvent(NewX, NewY, 0, false, nil, 1)
+			VirtualInputManager:WaitForInputEventsProcessed()
+		end
+		
 		ReactTestingLibraryModule.act(function()
-			-- upvalues: Callback (copy), ControlState (copy)
-			Callback(ControlState.Pressed)
+			-- upvalues: VirtualInputManager (copy), NewX (copy), NewY (copy)
+			VirtualInputManager:SendTouchEvent(1, 0, NewX, NewY)
+			VirtualInputManager:WaitForInputEventsProcessed()
 		end)
+		ExpectFunction(Parent.GuiState).toBe(Enum.GuiState.Press)
 		ExpectFunction(find(RenderRowsResult, "H")).toBeNil()
 		ExpectFunction(find(RenderRowsResult, "T")).never.toBeNil()
 		ReactTestingLibraryModule.act(function()
-			-- upvalues: Callback (copy), ControlState (copy)
-			Callback(ControlState.Default)
+			-- upvalues: VirtualInputManager (copy), NewX (copy), NewY (copy)
+			VirtualInputManager:SendTouchEvent(1, 2, NewX, NewY)
+			VirtualInputManager:WaitForInputEventsProcessed()
 		end)
 		ReactTestingLibraryModule.act(function()
-			-- upvalues: Callback (copy), ControlState (copy)
-			Callback(ControlState.Hover)
-			Callback(ControlState.Pressed)
+			-- upvalues: FireEvent (upval), Parent (copy), VirtualInputManager (copy), NewX (copy), NewY (copy)
+			FireEvent.mouseEnter(Parent)
+			VirtualInputManager:SendMouseButtonEvent(NewX, NewY, 0, true, nil, 1)
+			VirtualInputManager:WaitForInputEventsProcessed()
 		end)
+		ExpectFunction(Parent.GuiState).toBe(Enum.GuiState.Press)
 		ExpectFunction(find(RenderRowsResult, "H")).never.toBeNil()
+		ReactTestingLibraryModule.act(function()
+			-- upvalues: VirtualInputManager (copy), NewX (copy), NewY (copy)
+			VirtualInputManager:SendMouseButtonEvent(NewX, NewY, 0, false, nil, 1)
+			VirtualInputManager:WaitForInputEventsProcessed()
+		end)
+		Callback1 = nil
 	end)
-	ItFunction("SHOULD make no reactive node and grow by the same elements for every added row", function()
-		-- upvalues: TypedReactModule (upval), CountNodesModule (upval), renderRows (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), AssertWithinCostModule (upval), ParityCostsModule (upval)
-		local Count = 0
-		local Count1 = 0
-		local config = { signals = 0, computeds = 0, effects = 0 }
-		local CreateElementFunction = TypedReactModule.createElement
+	ItFunction("SHOULD make no reactive node and draw the row once for every added row", function()
+		-- upvalues: MeasureMountModule (upval), renderRows (upval), TypedReactModule (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), AssertWithinCostModule (upval), ParityCostsModule (upval)
+		local Nodes = { signals = 0, computeds = 0, effects = 0 }
 		
-		local function countedMount(p3): number
-			-- upvalues: Count (ref), Count1 (ref), TypedReactModule (copy), CreateElementFunction (copy), CountNodesModule (upval), renderRows (upval), TypedReactModule (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), config (ref)
-			Count = 0
-			Count1 = 0
-			
-			function TypedReactModule.createElement(ContentRowViewModule, ...)
-				-- upvalues: Count (upval), Count1 (upval), CreateElementFunction (upval)
-				Count += 1
-				
-				if type(ContentRowViewModule) == "string" then
-					Count1 += 1
-				end
-				return CreateElementFunction(ContentRowViewModule, ...)
-			end
-			
-			local CountNodesModuleResult = CountNodesModule(function()
+		local function mountDrawn(p3)
+			-- upvalues: MeasureMountModule (upval), renderRows (upval), TypedReactModule (upval), ReactTestingLibraryModule (upval), ExpectFunction (upval), Nodes (ref)
+			local MeasureMountModuleResult = MeasureMountModule(function()
 				-- upvalues: renderRows (upval), p3 (copy), TypedReactModule (upval)
 				renderRows(p3, {
 					tag = "row gap-medium",
@@ -180,20 +181,18 @@ DescribeFunction("ContentRowView", function()
 					}
 				})
 			end)
-			TypedReactModule.createElement = CreateElementFunction
+			MeasureMountModuleResult.stop()
 			ReactTestingLibraryModule.cleanup()
-			ExpectFunction(CountNodesModuleResult).toEqual({ signals = 0, computeds = 0, effects = 0 })
-			config = CountNodesModuleResult
+			ExpectFunction(MeasureMountModuleResult.nodes).toEqual({ signals = 0, computeds = 0, effects = 0 })
+			Nodes = MeasureMountModuleResult.nodes
 			
-			return Count
+			return MeasureMountModuleResult.renders.ContentRowView or 0
 		end
 		
-		countedMount(1)
-		local CountedMountResult: number = countedMount(1)
-		local CountedMountResult1: number = countedMount(3)
-		local CountedMountResult2: number = countedMount(6)
-		print(`ContentRow createElement per row: {(CountedMountResult1 - CountedMountResult) / 2} (host {Count1})`)
-		ExpectFunction(CountedMountResult2 - CountedMountResult1).toBe((CountedMountResult1 - CountedMountResult) / 2 * 3)
-		AssertWithinCostModule(ParityCostsModule["sdui-shared-content:modules/server-driven-ui/sdui-shared-content/src/Components/SduiContentRow.lua"].mount, { effects = config.effects })
+		mountDrawn(1)
+		ExpectFunction((mountDrawn(1))).toBe(1)
+		ExpectFunction((mountDrawn(3))).toBe(3)
+		ExpectFunction((mountDrawn(6))).toBe(6)
+		AssertWithinCostModule(ParityCostsModule["sdui-shared-content:modules/server-driven-ui/sdui-shared-content/src/Components/SduiContentRow.lua"].mount, { effects = Nodes.effects })
 	end)
 end)

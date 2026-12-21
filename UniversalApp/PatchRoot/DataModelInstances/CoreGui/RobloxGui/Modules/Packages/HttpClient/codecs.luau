@@ -58,7 +58,30 @@ local _ = function(Buf)
 	end
 end
 
+local function envelopeFailure(p2)
+	-- upvalues: parseApiError (copy), parseLegacyError (copy)
+	local ParseApiErrorResult = parseApiError(p2)
+	
+	if ParseApiErrorResult then
+		return `api error {ParseApiErrorResult.code}: {ParseApiErrorResult.message}`, ParseApiErrorResult.code
+	end
+	local ParseLegacyErrorResult = parseLegacyError(p2)
+	
+	if ParseLegacyErrorResult then
+		local Error1 = ParseLegacyErrorResult.errors[1]
+		
+		return `api error {Error1.code}: {Error1.message}`, Error1.code
+	else
+		return nil, nil
+	end
+end
+
 return {
+	isJsonResponse = function(p2): boolean
+		local ContentType = if p2.headers then p2.headers["content-type"] else nil
+		
+		return ContentType ~= nil and string.find(string.lower(ContentType), "json", 1, true) ~= nil
+	end,
 	isSuccess = function(p2: number): boolean
 		return p2 == 304 or p2 >= 200 and p2 < 300
 	end,
@@ -125,6 +148,21 @@ return {
 			return p4, p3
 		end
 	end,
+	jsonEnvelopeFailure = function(p3)
+		-- upvalues: envelopeFailure (copy), HttpService (copy)
+		local ResponseBody = p3.responseBody
+		local Text = if ResponseBody == nil then nil elseif typeof(ResponseBody) == "buffer" then buffer.tostring(ResponseBody) else ResponseBody
+		local v2 = nil
+		
+		if Text == nil or Text == "" then
+			v2 = nil
+		else
+			local Success, Result = pcall(HttpService.JSONDecode, HttpService, Text)
+			v2 = if Success then Result else nil
+			local _ = not Success
+		end
+		return envelopeFailure(v2)
+	end,
 	decodeJson = function(Callback)
 		-- upvalues: HttpService (copy), parseApiError (copy), parseLegacyError (copy)
 		return function(p3)
@@ -143,16 +181,26 @@ return {
 				v3 = not Success
 			end
 			local ParseApiErrorResult = parseApiError(v2)
+			local Message = nil
+			local Code = nil
 			
 			if ParseApiErrorResult then
-				return nil, `api error {ParseApiErrorResult.code}: {ParseApiErrorResult.message}`, ParseApiErrorResult.code
-			end
-			local ParseLegacyErrorResult = parseLegacyError(v2)
-			
-			if ParseLegacyErrorResult then
-				local Error1 = ParseLegacyErrorResult.errors[1]
+				Message = `api error {ParseApiErrorResult.code}: {ParseApiErrorResult.message}`
+				Code = ParseApiErrorResult.code
+			else
+				local ParseLegacyErrorResult = parseLegacyError(v2)
 				
-				return nil, `api error {Error1.code}: {Error1.message}`, Error1.code
+				if ParseLegacyErrorResult then
+					local Error1 = ParseLegacyErrorResult.errors[1]
+					Message = `api error {Error1.code}: {Error1.message}`
+					Code = Error1.code
+				else
+					Message = nil
+					Code = nil
+				end
+			end
+			if Message then
+				return nil, Message, Code
 			end
 			local StatusCode: number = p3.statusCode
 			

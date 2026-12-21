@@ -35,7 +35,7 @@ return function(p1, p2)
 				return HasLocalUserResult
 			else
 				if p3 ~= "splitPane" then
-					return p3 ~= "search" or P0.policy("SearchBar", p5) == true
+					return if p3 == "notifications" then P0.policy("Notifications", p5) == true and (not HostFlagsModule().FFlagNotificationsComplianceShouldRestrictStream or P0.policy("notificationsCanAccessStream", p5) ~= true) else p3 ~= "search" or P0.policy("SearchBar", p5) == true
 				end
 				local CanSplit = false
 				

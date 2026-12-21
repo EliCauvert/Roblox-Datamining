@@ -8,6 +8,7 @@ local GetCompositionLayoutModule = require(Parent.AppComposition.getCompositionL
 local CreateViewModelParentModule = require(Parent.PageRuntime.createViewModelParent)
 local SignalsModule = require(Parent.Signals)
 local FilterPillModule = require(Components.FilterPill)
+local GameFiltersSheetRoutesModule = require(Components.Parent.Generated.GameFiltersSheetRoutes)
 local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
 local ExpectFunction = JestGlobalsModule.expect
 local ItFunction = JestGlobalsModule.it
@@ -81,7 +82,7 @@ local function _(p1)
 end
 
 DescribeFunction("FilterPill ViewModel", function()
-	-- upvalues: ItFunction (copy), build (copy), ExpectFunction (copy), TokenScaleAtPreferenceModule (copy), menuFormOf (copy), Callback (copy), CreateViewModelParentModule (copy), Jest (copy), SignalsModule (copy), filterModel (copy), FilterPillModule (copy)
+	-- upvalues: ItFunction (copy), build (copy), ExpectFunction (copy), GameFiltersSheetRoutesModule (copy), TokenScaleAtPreferenceModule (copy), menuFormOf (copy), Callback (copy), CreateViewModelParentModule (copy), Jest (copy), SignalsModule (copy), filterModel (copy), FilterPillModule (copy)
 	ItFunction("SHOULD send openDropdown when the menu opens, and closeDropdown when it closes without a pick", function()
 		-- upvalues: build (upval), ExpectFunction (upval)
 		local BuildResult, _, _, BuildResult4, BuildResult5 = build()
@@ -112,7 +113,7 @@ DescribeFunction("FilterPill ViewModel", function()
 		BuildResult5()
 	end)
 	ItFunction("SHOULD open one Sheet with the filter and callbacks, ignore a press while it is open, and open again after", function()
-		-- upvalues: build (upval), ExpectFunction (upval)
+		-- upvalues: build (upval), ExpectFunction (upval), GameFiltersSheetRoutesModule (upval)
 		local BuildResult, BuildResult2, BuildResult3, BuildResult4, BuildResult5 = build(500)
 		BuildResult.onOpenSheetMenu()
 		BuildResult.onOpenSheetMenu()
@@ -124,7 +125,7 @@ DescribeFunction("FilterPill ViewModel", function()
 			end
 		end
 		ExpectFunction(#List).toBe(1)
-		ExpectFunction(List[1].arguments[1].route).toBe("GameFilterMenuPeekView")
+		ExpectFunction(List[1].arguments[1].route).toBe(GameFiltersSheetRoutesModule.Routes.FilterMenuSheet)
 		local Argument = List[1].arguments[3]
 		local Argument1 = List[1].arguments[4]
 		ExpectFunction(Argument1.filter.filterId).toBe("one")

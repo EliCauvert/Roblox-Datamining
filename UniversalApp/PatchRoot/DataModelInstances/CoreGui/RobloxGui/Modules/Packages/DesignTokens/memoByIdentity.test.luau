@@ -12,8 +12,11 @@ JestGlobalsModule.it("SHOULD build once per key and return the same table for it
 	end)
 	local config = { size = 1 }
 	local config1 = { size = 2 }
-	ExpectFunction(MemoByIdentityModuleResult(config)).toBe(MemoByIdentityModuleResult(config))
-	ExpectFunction(MemoByIdentityModuleResult(config1).thickness).toBe(2)
-	ExpectFunction(MemoByIdentityModuleResult(config).thickness).toBe(1)
+	local MemoByIdentityModuleResultResult = MemoByIdentityModuleResult(config)
+	local MemoByIdentityModuleResultResult1 = MemoByIdentityModuleResult(config1)
+	ExpectFunction(MemoByIdentityModuleResult(config)).toBe(MemoByIdentityModuleResultResult)
+	ExpectFunction(MemoByIdentityModuleResult(config1)).toBe(MemoByIdentityModuleResultResult1)
+	ExpectFunction(MemoByIdentityModuleResultResult.thickness).toBe(1)
+	ExpectFunction(MemoByIdentityModuleResultResult1.thickness).toBe(2)
 	ExpectFunction(Count).toBe(2)
 end)

@@ -37,6 +37,7 @@ Jest.spyOn(game, "GetService").mockImplementation(function(_, p1)
 		local MemStorageService = GetServiceFunction(game, "MemStorageService")
 		local Json = GetServiceFunction(game, "HttpService"):JSONEncode({
 			SearchBar = true,
+			Notifications = true,
 			UseGridPageLayout = true,
 			CanViewBuild = true,
 			CanSeeChatTab2 = true,
