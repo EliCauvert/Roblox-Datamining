@@ -4,10 +4,11 @@ local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local UseDefaultFocusBehaviorFunction = require(Parent.ReactFocusNavigation).useDefaultFocusBehavior
 local RestoreSelectionIfStrandedModule = require(ChatUIPrimitives.Hooks.restoreSelectionIfStranded)
+local FFlagExpChatMemoizeExpressionTrayFocusRootRenderModule = require(ChatUIPrimitives.Flags.FFlagExpChatMemoizeExpressionTrayFocusRootRender)
 local FFlagExpChatExpressionTrayRestoreGatedByInputModeModule = require(ChatUIPrimitives.Flags.FFlagExpChatExpressionTrayRestoreGatedByInputMode)
 
 return function(p1)
-	-- upvalues: Parent (copy), ReactModule (copy), FFlagExpChatExpressionTrayRestoreGatedByInputModeModule (copy), RestoreSelectionIfStrandedModule (copy), GuiService (copy), UseDefaultFocusBehaviorFunction (copy)
+	-- upvalues: Parent (copy), ReactModule (copy), FFlagExpChatExpressionTrayRestoreGatedByInputModeModule (copy), RestoreSelectionIfStrandedModule (copy), GuiService (copy), UseDefaultFocusBehaviorFunction (copy), FFlagExpChatMemoizeExpressionTrayFocusRootRenderModule (copy)
 	local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 	local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 	local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
@@ -30,18 +31,27 @@ return function(p1)
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
 		isFocusable = p1.isOpen
 	})))
-	local RenderFunction = p1.render
 	
-	return ReactModule.useMemo(function()
-		-- upvalues: RenderFunction (copy), UseRefResult (copy), UseDefaultFocusBehaviorResult (copy), UseDefaultFocusBehaviorResult2 (copy)
-		return RenderFunction({
+	if FFlagExpChatMemoizeExpressionTrayFocusRootRenderModule then
+		local RenderFunction = p1.render
+		
+		return ReactModule.useMemo(function()
+			-- upvalues: RenderFunction (copy), UseRefResult (copy), UseDefaultFocusBehaviorResult (copy), UseDefaultFocusBehaviorResult2 (copy)
+			return RenderFunction({
+				entryButtonRef = UseRefResult,
+				defaultFocusRef = UseDefaultFocusBehaviorResult,
+				containerRef = UseDefaultFocusBehaviorResult2
+			})
+		end, {
+			RenderFunction,
+			UseDefaultFocusBehaviorResult,
+			UseDefaultFocusBehaviorResult2
+		})
+	else
+		return p1.render({
 			entryButtonRef = UseRefResult,
 			defaultFocusRef = UseDefaultFocusBehaviorResult,
 			containerRef = UseDefaultFocusBehaviorResult2
 		})
-	end, {
-		RenderFunction,
-		UseDefaultFocusBehaviorResult,
-		UseDefaultFocusBehaviorResult2
-	})
+	end
 end

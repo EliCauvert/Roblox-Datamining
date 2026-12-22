@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -18,12 +17,12 @@ local UseAudioPlaybackModule = require(MomentsCreation.Hooks.useAudioPlayback)
 local MusicEditorModule = require(MomentsCreation.Components.MusicEditor)
 local MusicPreviewItemModule = require(MomentsCreation.Components.MusicPreviewItem)
 local GetMusicStoreModule = require(MomentsCreation.Stores.GetMusicStore)
+local GetFFlagMomentsCreationMusicSearchStateFixModule = require(MomentsCreation.Flags.GetFFlagMomentsCreationMusicSearchStateFix)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
-local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
 local UseStateFunction = ReactModule.useState
@@ -34,7 +33,7 @@ local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), ReactModule (copy), MusicEditorModule (copy), SharedFlagsModule (copy), DashModule (copy), MusicPreviewItemModule (copy), Text (copy), Button (copy), FoundationModule (copy), View (copy), Icon (copy), TextInput (copy), MagnifyingGlass (copy), ScrollView (copy), ScrollBarVisibility (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), ReactModule (copy), MusicEditorModule (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (copy), DashModule (copy), MusicPreviewItemModule (copy), Text (copy), Button (copy), FoundationModule (copy), View (copy), Icon (copy), TextInput (copy), MagnifyingGlass (copy), ScrollView (copy), ScrollBarVisibility (copy)
 	local Controller = p1.controller
 	local Playback = Controller.preview.playback
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -84,7 +83,7 @@ return function(p1)
 		Controller.discardActiveTool()
 	end, { Controller, Playback })
 	local UseCallbackResult1 = UseCallbackFunction(function(AssetId)
-		-- upvalues: Controller (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), MakeCreationEventFieldsModule (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
+		-- upvalues: Controller (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), MakeCreationEventFieldsModule (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
 		local ActiveSession = Controller.getActiveSession(false)
 		
 		if ActiveSession ~= nil then
@@ -97,8 +96,7 @@ return function(p1)
 		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
 			config[i] = value
 		end
-		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
-		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields(CreationEditSessionId) do
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
 			config[i1] = value1
 		end
 		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, config)
@@ -163,7 +161,7 @@ return function(p1)
 	else
 		local Duration: number = UseAudioPlaybackModuleResult.timeline.duration
 		local ElapsedRatio = if Duration > 0 then UseAudioPlaybackModuleResult.timeline.elapsed / Duration else 0
-		local FFlagMomentsCreationMusicSearchStateFix = SharedFlagsModule.FFlagMomentsCreationMusicSearchStateFix
+		local FFlagMomentsCreationMusicSearchStateFixModule = GetFFlagMomentsCreationMusicSearchStateFixModule()
 		
 		return ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-top gap-small position-bottom-center anchor-bottom-center size-full-0 radius-medium bg-surface-100",
@@ -239,7 +237,7 @@ return function(p1)
 					progress = if UseStateResult1 == p2.AssetId then ElapsedRatio else nil,
 					isPreviewing = UseStateResult1 == p2.AssetId
 				})
-			end) elseif FFlagMomentsCreationMusicSearchStateFix and UseStateResult6 == "loading" then nil elseif FFlagMomentsCreationMusicSearchStateFix and UseStateResult6 == "error" then {
+			end) elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "loading" then nil elseif FFlagMomentsCreationMusicSearchStateFixModule and UseStateResult6 == "error" then {
 				SearchError = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
 					tag = "auto-y text-body-medium text-align-x-center content-action-emphasis",
@@ -254,11 +252,11 @@ return function(p1)
 				})
 			} else {
 				NoResults = ReactModule.createElement(Text, {
-					LayoutOrder = if FFlagMomentsCreationMusicSearchStateFix then 1 else nil,
+					LayoutOrder = if FFlagMomentsCreationMusicSearchStateFixModule then 1 else nil,
 					Text = UseCreationFlowStringsModuleResult.MusicNoResults,
 					tag = {
-						["auto-y padding-top-large text-body-medium text-align-x-center content-action-emphasis"] = FFlagMomentsCreationMusicSearchStateFix,
-						["text-body-medium text-align-x-center content-action-emphasis"] = not FFlagMomentsCreationMusicSearchStateFix
+						["auto-y padding-top-large text-body-medium text-align-x-center content-action-emphasis"] = FFlagMomentsCreationMusicSearchStateFixModule,
+						["text-body-medium text-align-x-center content-action-emphasis"] = not FFlagMomentsCreationMusicSearchStateFixModule
 					}
 				})
 			})

@@ -13,12 +13,13 @@ local _ = require(SocialCarousel.Common.Types)
 local RetrievalStatus = UIBloxModule.App.Loading.Enum.RetrievalStatus
 local FFlagSocialCarouselEnableUserSeenEvents = require(SocialCarousel.Flags).FFlagSocialCarouselEnableUserSeenEvents
 local FFlagSocialCarouselLogNewFriendRequestsBadgeModule = require(SocialCarousel.Flags.FFlagSocialCarouselLogNewFriendRequestsBadge)
+local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselShareQREnabled
 local FFlagLuaAppUserSeenCollectionUnifiedFields = SharedFlagsModule.FFlagLuaAppUserSeenCollectionUnifiedFields
 local FFlagSocialCarouselInGamePlayIcon = SharedFlagsModule.FFlagSocialCarouselInGamePlayIcon
 local RepeatValueFunction = SocialLuaAnalyticsModule.Analytics.Formatters.repeatValue
 
 return function()
-	-- upvalues: UseSocialCarouselContextModule (copy), ReactModule (copy), InitializeSocialCarouselAnalyticsModule (copy), EventNamesModule (copy), GetFriendStatusFromTileTypeModule (copy), HttpService (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagSocialCarouselEnableUserSeenEvents (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), RepeatValueFunction (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), RetrievalStatus (copy)
+	-- upvalues: UseSocialCarouselContextModule (copy), ReactModule (copy), InitializeSocialCarouselAnalyticsModule (copy), EventNamesModule (copy), GetFriendStatusFromTileTypeModule (copy), HttpService (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagSocialCarouselEnableUserSeenEvents (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), RepeatValueFunction (copy), FFlagSocialCarouselShareQREnabled (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), RetrievalStatus (copy)
 	local UseSocialCarouselContextModuleResult = UseSocialCarouselContextModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseSocialCarouselContextModuleResult (copy), InitializeSocialCarouselAnalyticsModule (upval)
@@ -49,7 +50,11 @@ return function()
 			universeId = if p1.presence then p1.presence.universeId else nil
 		})
 	end, { Source }) else nil
-	local UseResult1 = if FFlagSocialCarouselLogNewFriendRequestsBadgeModule then ReactModule.useCallback(function(p1)
+	local UseResult1 = if FFlagSocialCarouselShareQREnabled then ReactModule.useCallback(function(AbsolutePosition)
+		-- upvalues: UseMemoResult (copy), EventNamesModule (upval), Source (copy)
+		UseMemoResult.fireAnalyticsEvent(EventNamesModule.ShareQRPressed, { absolutePosition = AbsolutePosition, source = Source })
+	end, { Source, UseMemoResult }) else nil
+	local UseResult2 = if FFlagSocialCarouselLogNewFriendRequestsBadgeModule then ReactModule.useCallback(function(p1)
 		-- upvalues: UseMemoResult (copy), EventNamesModule (upval), Source (copy)
 		UseMemoResult.fireAnalyticsEvent(EventNamesModule.AddFriendsTileSeen, {
 			newRequestCount = p1.newRequestCount,
@@ -131,7 +136,7 @@ return function()
 			Source,
 			UseMemoResult
 		}),
-		addFriendsTileSeen = if FFlagSocialCarouselLogNewFriendRequestsBadgeModule then UseResult1 else nil,
+		addFriendsTileSeen = if FFlagSocialCarouselLogNewFriendRequestsBadgeModule then UseResult2 else nil,
 		friendsHeaderPressed = ReactModule.useCallback(function()
 			-- upvalues: UseMemoResult (copy), EventNamesModule (upval), UseSocialCarouselContextModuleResult (copy), Source (copy)
 			UseMemoResult.fireAnalyticsEvent(EventNamesModule.ViewAllFriends, {
@@ -158,9 +163,6 @@ return function()
 			-- upvalues: UseMemoResult (copy), EventNamesModule (upval), Source (copy)
 			UseMemoResult.fireAnalyticsEvent(EventNamesModule.StartSquadPressed, { absolutePosition = AbsolutePosition, source = Source })
 		end, { Source, UseMemoResult }),
-		shareQRPressed = ReactModule.useCallback(function(AbsolutePosition)
-			-- upvalues: UseMemoResult (copy), EventNamesModule (upval), Source (copy)
-			UseMemoResult.fireAnalyticsEvent(EventNamesModule.ShareQRPressed, { absolutePosition = AbsolutePosition, source = Source })
-		end, { Source, UseMemoResult })
+		shareQRPressed = if FFlagSocialCarouselShareQREnabled then UseResult1 else nil
 	}
 end

@@ -4,7 +4,6 @@ local _ = require(InGameAssetReporting.Analysis.Types)
 local GetFIntIGARRaycastTargetCountModule = require(InGameAssetReporting.Flags.GetFIntIGARRaycastTargetCount)
 local GetFIntIGARSubtreeDivergenceThresholdPerMilleModule = require(InGameAssetReporting.Flags.GetFIntIGARSubtreeDivergenceThresholdPerMille)
 local ExtractAssetIdsFromInstanceModule = require(InGameAssetReporting.Analysis.extractAssetIdsFromInstance)
-local IGARReportAnimatedImageEnabledModule = require(InGameAssetReporting.Flags.IGARReportAnimatedImageEnabled)
 local _Random = Random.new()
 
 function getRandomSampleUniformDisk(Vector, p1, Vector1)
@@ -239,7 +238,6 @@ function createTraversalTaskList(p2, List)
 end
 
 function mutateMergeExtractedAssets(p3, p4, p5)
-	-- upvalues: IGARReportAnimatedImageEnabledModule (copy)
 	for _, value in ipairs(p5.Image) do
 		if not p3[value] then
 			p3[value] = true
@@ -270,23 +268,11 @@ function mutateMergeExtractedAssets(p3, p4, p5)
 			table.insert(p4.Package, value4)
 		end
 	end
-	if IGARReportAnimatedImageEnabledModule and p5.AnimatedImage then
-		for _, value5 in ipairs(p5.AnimatedImage) do
+	if game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
+		for _, value5 in ipairs(p5.Text) do
 			if not p3[value5] then
 				p3[value5] = true
-				
-				if not p4.AnimatedImage then
-					p4.AnimatedImage = {}
-				end
-				table.insert(p4.AnimatedImage, value5)
-			end
-		end
-	end
-	if game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
-		for _, value6 in ipairs(p5.Text) do
-			if not p3[value6] then
-				p3[value6] = true
-				table.insert(p4.Text, value6)
+				table.insert(p4.Text, value5)
 			end
 		end
 	end

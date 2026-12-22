@@ -102,7 +102,6 @@ return {
 	DisplayNameTooltipBody = "Feature.Profile.Tooltip.DisplayName",
 	CurrencyTransferTooltipBody = "Feature.Profile.Tooltip.CurrencyTransfer.Body",
 	Favorites = "Common.GameSorts.Label.Favorites",
-	Saves = "Feature.UserLibrary.Label.Saves",
 	Inventory = "Feature.Profile.Header.Inventory",
 	Community = "Feature.Groups.Heading.Community",
 	ByOwner = "Feature.Groups.Label.ByOwnerWithFormat",

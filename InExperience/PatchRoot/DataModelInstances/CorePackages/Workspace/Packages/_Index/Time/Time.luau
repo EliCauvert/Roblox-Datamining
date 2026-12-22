@@ -2,6 +2,5 @@
 	DateTime = require(script.DateTime),
 	DateHelper = require(script.DateHelper),
 	TimeUnit = require(script.TimeUnit),
-	TimeZone = require(script.TimeZone),
-	["jest.config"] = script["jest.config"]
+	TimeZone = require(script.TimeZone)
 }

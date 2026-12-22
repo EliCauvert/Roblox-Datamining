@@ -17,8 +17,5 @@
 	useLaserPointerHand = require(script.useLaserPointerHand),
 	useIOSStatusBarStyler = require(script.useIOSStatusBarStyler),
 	useAssetFetchStatus = require(script.useAssetFetchStatus),
-	useTableWrappedCallbackRef = require(script.useTableWrappedCallbackRef),
-	useKeptRef = require(script.useKeptRef),
-	useKeptRecord = require(script.useKeptRecord),
-	useOnItemDropped = require(script.useOnItemDropped)
+	useTableWrappedCallbackRef = require(script.useTableWrappedCallbackRef)
 }

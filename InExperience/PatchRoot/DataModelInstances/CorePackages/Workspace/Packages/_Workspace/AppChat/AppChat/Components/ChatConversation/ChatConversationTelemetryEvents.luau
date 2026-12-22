@@ -259,16 +259,5 @@ return {
 				return { universeId = p1.universeId, placeId = p1.placeId }
 			end)
 		}
-	}),
-	AttachedLinkCardLinkClicked = TelemetryModule.new({
-		name = "attachedLinkCardLinkClicked",
-		description = "A link card's URL in the message text attached to the card was tapped.",
-		lastUpdated = { 2026, 12, 18 },
-		backendsList = {
-			NamedCounterConfigurationNoEmittedInfoFunction("AppChat.ChatConversation.AttachedLinkCard.Link.Clicked"),
-			DefaultTelemetryEventsModule.eventIngestWithFormatFunction(function(p1)
-				return { placeId = p1.placeId, shareLinkId = p1.shareLinkId }
-			end)
-		}
 	})
 }

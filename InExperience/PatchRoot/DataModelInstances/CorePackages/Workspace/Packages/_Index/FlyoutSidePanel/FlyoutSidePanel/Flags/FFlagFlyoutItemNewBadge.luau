@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("FlyoutItemNewBadge", false) and game:GetEngineFeature("FlyoutNewBadgesStorageKey")

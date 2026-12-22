@@ -1,6 +1,5 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
@@ -9,8 +8,7 @@ local CreateAudioGraphModule = require(MomentsCommon.Media.createAudioGraph)
 local MediaRootModule = require(MomentsCommon.Media.mediaRoot)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local DefaultMediaNodeRegistryModule = require(MomentsCommon.Media.defaultMediaNodeRegistry)
-local PreloadConstantsModule = require(MomentsCommon.Media.Preload.preloadConstants)
-local FFlagMomentsVideoPermissionContextFix = SharedFlagsModule.FFlagMomentsVideoPermissionContextFix
+local FFlagMomentsVideoPermissionContextFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoPermissionContextFix)
 local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
 local FFlagMomentsRenderAvatarPostsInFeed = require(Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
 local _ = require(MomentsCommon.Media.Nodes.createVideoNode)
@@ -19,10 +17,11 @@ local _ = require(MomentsCommon.Media.Nodes.createMusicNode)
 local _ = require(MomentsCommon.Media.Nodes.createTtsNode)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
-local LoopEpsilonSeconds = PreloadConstantsModule.loopEpsilonSeconds
+local GetFFlagMomentsStickerButtonModule = require(MomentsCommon.Flags.GetFFlagMomentsStickerButton)
+local LoopEpsilonSeconds = require(MomentsCommon.Media.Preload.preloadConstants).loopEpsilonSeconds
 
 return function(p1, p2)
-	-- upvalues: DefaultMediaNodeRegistryModule (copy), MediaRootModule (copy), CreateAudioGraphModule (copy), FFlagMomentsVideoPermissionContextFix (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsOptimisticProfilePending (copy), SharedFlagsModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy), CryoModule (copy), LoopEpsilonSeconds (copy)
+	-- upvalues: DefaultMediaNodeRegistryModule (copy), MediaRootModule (copy), CreateAudioGraphModule (copy), FFlagMomentsVideoPermissionContextFixModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsOptimisticProfilePending (copy), GetFFlagMomentsStickerButtonModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy), CryoModule (copy), LoopEpsilonSeconds (copy)
 	local Services = p2.services
 	local Registry = p2.registry or DefaultMediaNodeRegistryModule()
 	local IsCaptureTypeMatch = p1.captureType == Enum.CaptureType.Video
@@ -67,7 +66,7 @@ return function(p1, p2)
 			kind = "video",
 			zIndex = 0,
 			content = p1.content,
-			preloadContent = if FFlagMomentsVideoPermissionContextFix then p1.preloadContent else nil,
+			preloadContent = if FFlagMomentsVideoPermissionContextFixModule then p1.preloadContent else nil,
 			region = if Edits == nil then nil else Edits.trim,
 			parent = Folder,
 			cornerRadius = p1.cornerRadius
@@ -147,7 +146,7 @@ return function(p1, p2)
 			Musics[Text.id] = Text
 		end
 	end
-	if SharedFlagsModule.FFlagMomentsStickerButton and Edits ~= nil and Edits.stickerOverlays ~= nil then
+	if GetFFlagMomentsStickerButtonModule() and Edits ~= nil and Edits.stickerOverlays ~= nil then
 		for i2, stickerOverlay in Edits.stickerOverlays do
 			local Sticker = Registry.create("sticker", {
 				kind = "sticker",

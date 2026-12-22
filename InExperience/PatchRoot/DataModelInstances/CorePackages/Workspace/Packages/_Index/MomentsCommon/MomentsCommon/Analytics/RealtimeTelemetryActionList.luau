@@ -1,9 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCommon").Parent
-local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+local SocialLuaAnalyticsModule = require(MomentsCommon.Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local RealtimeEventNamesModule = require(script.Parent.RealtimeEventNames)
-local FFlagMomentsParentTimeLimit = require(Parent.SharedFlags).FFlagMomentsParentTimeLimit
-local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
+local FFlagMomentsParentTimeLimitModule = require(MomentsCommon.Flags.FFlagMomentsParentTimeLimit)
 local Telemetry = SocialLuaAnalyticsModule.Telemetry
 local config = {
 	watch_tab = "watch_tab",
@@ -18,8 +17,8 @@ local function _(p1)
 end
 
 local function normalizeRequestFailureReason(p1)
-	-- upvalues: FFlagMomentsParentTimeLimit (copy)
-	return if p1 == nil or p1 == "" then "unknown" elseif p1 == "requestFailed" or p1 == "malformedResponse" then p1 elseif FFlagMomentsParentTimeLimit and p1 == "parentalTimeLimitReached" then p1 else "unknown"
+	-- upvalues: FFlagMomentsParentTimeLimitModule (copy)
+	return if p1 == nil or p1 == "" then "unknown" elseif p1 == "requestFailed" or p1 == "malformedResponse" then p1 elseif FFlagMomentsParentTimeLimitModule and p1 == "parentalTimeLimitReached" then p1 else "unknown"
 end
 
 local function normalizeMediaFailureReason(Text: string): string
@@ -117,8 +116,7 @@ local _ = function(p1)
 end
 
 local _ = function(p1)
-	-- upvalues: FFlagMomentsAvatarTelemetryParity (copy)
-	return if FFlagMomentsAvatarTelemetryParity and p1 == "avatar" then "avatar" elseif p1 == "screenshot" or p1 == "video" then p1 else "unknown"
+	return if p1 == "screenshot" or p1 == "video" then p1 else "unknown"
 end
 
 local _ = function(p1)
@@ -286,12 +284,12 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: FFlagMomentsParentTimeLimit (copy)
+					-- upvalues: FFlagMomentsParentTimeLimitModule (copy)
 					local config = { status = p1.status, feedType = p1.feedType }
 					
 					if p1.status == "failed" then
 						local FailureReason = p1.failureReason
-						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimit and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
+						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimitModule and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
 					end
 					return config
 				end
@@ -308,12 +306,12 @@ return {
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: normalizeRequestFailureReason (copy), FFlagMomentsParentTimeLimit (copy)
+					-- upvalues: normalizeRequestFailureReason (copy), FFlagMomentsParentTimeLimitModule (copy)
 					local config = { status = p1.status, feedType = p1.feedType }
 					
 					if p1.status == "failed" then
 						local FailureReason = p1.failureReason
-						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimit and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
+						config.failureReason = if FailureReason == nil or FailureReason == "" then "unknown" elseif FailureReason == "requestFailed" or FailureReason == "malformedResponse" then FailureReason elseif FFlagMomentsParentTimeLimitModule and FailureReason == "parentalTimeLimitReached" then FailureReason else "unknown"
 					end
 					return config
 				end
@@ -527,20 +525,19 @@ return {
 		}
 	}),
 	[RealtimeEventNamesModule.MomentsPublishedByCaptureType] = Telemetry.new({
+		description = "Counts published moments by bounded capture type (screenshot/video).",
 		throttlingThousandths = 10000,
 		name = RealtimeEventNamesModule.MomentsPublishedByCaptureType,
-		description = if FFlagMomentsAvatarTelemetryParity then "Counts publish taps by bounded media kind." else "Counts published moments by bounded capture type (screenshot/video).",
 		lastUpdated = { 2026, 8, 5 },
 		backendsList = {
 			{
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
-					-- upvalues: FFlagMomentsAvatarTelemetryParity (copy)
 					local CaptureType = p1.captureType
 					
 					return {
-						captureType = if FFlagMomentsAvatarTelemetryParity and CaptureType == "avatar" then "avatar" elseif CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
+						captureType = if CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
 					}
 				end
 			}

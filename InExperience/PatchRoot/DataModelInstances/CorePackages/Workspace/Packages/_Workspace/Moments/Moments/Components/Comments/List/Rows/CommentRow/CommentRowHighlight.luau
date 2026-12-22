@@ -1,15 +1,16 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local FFlagMomentsEngagementToasts = require(Parent.SharedFlags).FFlagMomentsEngagementToasts
+local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
 local CommentLongPressTimingModule = require(script.Parent.CommentLongPressTiming)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local config = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
 local config1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), CommentLongPressTimingModule (copy), config (copy), config1 (copy), FFlagMomentsEngagementToasts (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), CommentLongPressTimingModule (copy), config (copy), config1 (copy), FFlagMomentsEngagementToastsModule (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
@@ -41,7 +42,7 @@ return ReactModule.memo(function(p1)
 			Transparency = math.lerp(1, Shift200.Transparency, Alpha)
 		}
 	end)
-	local RestStyle = if FFlagMomentsEngagementToasts then p1.restStyle else nil
+	local RestStyle = if FFlagMomentsEngagementToastsModule then p1.restStyle else nil
 	
 	if RestStyle ~= nil then
 		local _Color3 = RestStyle.Color3 or Shift200.Color3

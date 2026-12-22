@@ -16,6 +16,7 @@ local EnableCreatePartyNudge = game:DefineFastFlag("EnableCreatePartyNudge", fal
 local EnableCreatePartyNudgeWithVersion = game:DefineFastFlag("EnableCreatePartyNudgeWithVersion", false)
 local EnablePartyMemberInviteNudge = game:DefineFastFlag("EnablePartyMemberInviteNudge", false)
 local FFlagEnablePartyNudgeAfterJoin = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnablePartyNudgeAfterJoin
+local FFlagShowFriendJoinedYouToastForNonReferredJoins = require(CorePackages.Workspace.Packages.SharedFlags).FFlagShowFriendJoinedYouToastForNonReferredJoins
 local FFlagBadgeVisibilitySettingEnabled = require(CorePackages.Workspace.Packages.SharedFlags).FFlagBadgeVisibilitySettingEnabled
 local FFlagEnableModerateChatRemoteEvent = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableModerateChatRemoteEvent
 local FFlagEnableSummarySystemMessageOnLua = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableSummarySystemMessageOnLua
@@ -95,9 +96,11 @@ if FFlagEnablePartyNudgeAfterJoin then
 	ShowPlayerJoinedFriendsToast.Name = "ShowPlayerJoinedFriendsToast"
 	ShowPlayerJoinedFriendsToast.Parent = RobloxReplicatedStorage
 end
-ShowFriendJoinedPlayerToast = Instance.new("RemoteEvent")
-ShowFriendJoinedPlayerToast.Name = "ShowFriendJoinedPlayerToast"
-ShowFriendJoinedPlayerToast.Parent = RobloxReplicatedStorage
+if FFlagEnablePartyNudgeAfterJoin or FFlagShowFriendJoinedYouToastForNonReferredJoins then
+	ShowFriendJoinedPlayerToast = Instance.new("RemoteEvent")
+	ShowFriendJoinedPlayerToast.Name = "ShowFriendJoinedPlayerToast"
+	ShowFriendJoinedPlayerToast.Parent = RobloxReplicatedStorage
+end
 local CreateOrJoinParty = Instance.new("RemoteEvent")
 CreateOrJoinParty.Name = "CreateOrJoinParty"
 CreateOrJoinParty.Parent = RobloxReplicatedStorage
@@ -323,7 +326,7 @@ local _ = function(p1)
 end
 
 local function Callback1(Player: Player)
-	-- upvalues: Players (copy), FFlagEnablePartyNudgeAfterJoin (copy), EnableCreatePartyNudge (copy), PartyInviteNudgeModule (copy), Url (copy), HttpService (copy), EnableCreatePartyNudgeWithVersion (copy), GatePrivateServerNudge (copy), HttpRbxApiService (copy), CreateOrJoinParty (copy), EnablePartyMemberInviteNudge (copy), ShowPlayerJoinedFriendsToast (ref), v65 (copy), ShouldShowFriendJoinedPlayerToastModule (copy), ShowFriendJoinedPlayerToast (ref)
+	-- upvalues: Players (copy), FFlagEnablePartyNudgeAfterJoin (copy), EnableCreatePartyNudge (copy), PartyInviteNudgeModule (copy), Url (copy), HttpService (copy), EnableCreatePartyNudgeWithVersion (copy), GatePrivateServerNudge (copy), HttpRbxApiService (copy), CreateOrJoinParty (copy), EnablePartyMemberInviteNudge (copy), ShowPlayerJoinedFriendsToast (ref), v65 (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), ShouldShowFriendJoinedPlayerToastModule (copy), ShowFriendJoinedPlayerToast (ref)
 	local Player1 = nil
 	local Players1 = Players:GetPlayers()
 	
@@ -370,7 +373,7 @@ local function Callback1(Player: Player)
 		TryCreateResult = PartyInviteNudgeModule.tryCreate(Player1, Player, v65)
 	end
 	if not v1 and #Players1 > 0 then
-		if Player1 and not TryCreateResult and ShouldShowFriendJoinedPlayerToastModule(Player) then
+		if Player1 and not TryCreateResult and (not FFlagShowFriendJoinedYouToastForNonReferredJoins or ShouldShowFriendJoinedPlayerToastModule(Player)) then
 			ShowFriendJoinedPlayerToast:FireClient(Player1, Player)
 		end
 		if FFlagEnablePartyNudgeAfterJoin and not Flag then
@@ -380,7 +383,7 @@ local function Callback1(Player: Player)
 end
 
 local function onPlayerAdded(Player: Player)
-	-- upvalues: sendPlayerBlockList (copy), NewPlayerGroupDetails (copy), t1 (copy), getPlayerGroupDetails (copy), sendPlayerAllInExperienceNameEnabled (copy), Callback (copy), sendPlayerAllCanManage (copy), getPlayerCanManage (copy), sendCanChatWith (copy), Callback1 (copy)
+	-- upvalues: sendPlayerBlockList (copy), NewPlayerGroupDetails (copy), t1 (copy), getPlayerGroupDetails (copy), sendPlayerAllInExperienceNameEnabled (copy), Callback (copy), sendPlayerAllCanManage (copy), getPlayerCanManage (copy), sendCanChatWith (copy), FFlagEnablePartyNudgeAfterJoin (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), Callback1 (copy)
 	coroutine.wrap(sendPlayerBlockList)(Player)
 	NewPlayerGroupDetails:FireClient(Player, t1)
 	
@@ -392,7 +395,10 @@ local function onPlayerAdded(Player: Player)
 	sendPlayerAllCanManage(Player)
 	coroutine.wrap(getPlayerCanManage)(Player)
 	sendCanChatWith(Player)
-	coroutine.wrap(Callback1)(Player)
+	
+	if FFlagEnablePartyNudgeAfterJoin or FFlagShowFriendJoinedYouToastForNonReferredJoins then
+		coroutine.wrap(Callback1)(Player)
+	end
 end
 
 SetPlayerBlockList.OnServerEvent:Connect(function(Player, UserIds)
@@ -453,7 +459,7 @@ if FFlagEnableModerateChatRemoteEvent then
 		end
 	end)
 end
-if FFlagEnableSummarySystemMessageOnLua or (FFlagAIRephraseSettingEnabled or FFlagChatSummariesSettingEnabled) then
+if FFlagEnableSummarySystemMessageOnLua or FFlagAIRephraseSettingEnabled or FFlagChatSummariesSettingEnabled then
 	TextChatService.ExpChatFeatureValueChanged:Connect(function(UserId, FeatureName, FeatureValue)
 		-- upvalues: Players (copy), ExpChatFeatureValueChanged (ref)
 		local Player = Players:GetPlayerByUserId(UserId)

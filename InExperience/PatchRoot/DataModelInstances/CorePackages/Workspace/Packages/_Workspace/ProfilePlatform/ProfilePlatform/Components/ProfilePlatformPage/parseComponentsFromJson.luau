@@ -43,14 +43,14 @@ local FFlagProfilePlatformEnableLazyLoadingComponentsModule = require(ProfilePla
 local FFlagAddEventsToCommunityProfileModule = require(ProfilePlatform.Flags.FFlagAddEventsToCommunityProfile)
 local FFlagGroupAnnouncementsSdui = require(Parent.SharedFlags).FFlagGroupAnnouncementsSdui
 local FFlagGroupForumsDiscoverySdui = require(Parent.SharedFlags).FFlagGroupForumsDiscoverySdui
+local FFlagProfilePlatformAddCurrentlyPlayingModule = require(ProfilePlatform.Flags.FFlagProfilePlatformAddCurrentlyPlaying)
 local FFlagAboutBeforeActionClientModule = require(ProfilePlatform.Flags.FFlagAboutBeforeActionClient)
 local FFlagProfilePlatformEnableMomentsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableMoments)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagLuaProfileWebParity = require(Parent.SharedFlags).FFlagLuaProfileWebParity
-local FFlagProfileExistingCarouselsToTDUI = require(Parent.SharedFlags).FFlagProfileExistingCarouselsToTDUI
 
 local function orderWithAboutBeforeActions(Abouts)
-	-- upvalues: FFlagAboutBeforeActionClientModule (copy), EnumsModule (copy), CryoModule (copy)
+	-- upvalues: FFlagAboutBeforeActionClientModule (copy), EnumsModule (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), CryoModule (copy)
 	if not FFlagAboutBeforeActionClientModule then
 		return Abouts
 	end
@@ -63,7 +63,7 @@ local function orderWithAboutBeforeActions(Abouts)
 			v1 = i
 		elseif about == EnumsModule.Components.Actions then
 			v2 = i
-		elseif about == EnumsModule.Components.CurrentlyPlaying then
+		elseif FFlagProfilePlatformAddCurrentlyPlayingModule and about == EnumsModule.Components.CurrentlyPlaying then
 			v3 = i
 		end
 	end
@@ -72,7 +72,7 @@ local function orderWithAboutBeforeActions(Abouts)
 	end
 	local JoinResult = CryoModule.List.join({}, Abouts)
 	
-	if v3 then
+	if FFlagProfilePlatformAddCurrentlyPlayingModule and v3 then
 		local JoinResultEntry = JoinResult[v3]
 		local JoinResultEntry1 = JoinResult[v2]
 		JoinResult[v3] = JoinResult[v1]
@@ -128,7 +128,7 @@ local config = {
 	[EnumsModule.Components.Inventory] = if FFlagProfilePlatformEnableInventory then InventoryModule else nil,
 	[EnumsModule.Components.Store] = if FFlagProfilePlatformEnableStore then StoreModule else nil,
 	[EnumsModule.Components.ProfileCompletion] = if FFlagEnableProfileCompletion then ProfileCompletionModule else nil,
-	[EnumsModule.Components.CurrentlyPlaying] = CurrentlyPlayingModule,
+	[EnumsModule.Components.CurrentlyPlaying] = if FFlagProfilePlatformAddCurrentlyPlayingModule then CurrentlyPlayingModule else nil,
 	[EnumsModule.Components.Moments] = if FFlagProfilePlatformEnableMomentsModule then MomentsModule else nil,
 	[EnumsModule.Components.SeededPymk] = if FFlagProfilePlatformSeededPymk then SeededPymkCarouselContainerModule else nil
 }
@@ -156,8 +156,8 @@ local JoinResult = if FFlagAXEnableProfileTab then CryoModule.Dictionary.join(co
 	[EnumsModule.Components.Actions] = CryoModule.None
 }) else nil
 
-return function(p1, p2, User, InExperienceProfile, p3)
-	-- upvalues: ReactModule (copy), ConstantsModule (copy), CryoModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), JoinResult (copy), config (copy), config1 (copy), config2 (copy), FFlagAboutBeforeActionClientModule (copy), orderWithAboutBeforeActions (copy), FFlagProfilePlatformEnableMomentsModule (copy), moveMomentsToTop (copy), FFlagProfileExistingCarouselsToTDUI (copy), FFlagLuaProfileWebParity (copy), ProfileTemplateSectionsModule (copy), ProfileTemplateSectionModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), ViewMoreModule (copy)
+return function(p1, p2, User, MomentsFeed, p3)
+	-- upvalues: ReactModule (copy), ConstantsModule (copy), CryoModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), JoinResult (copy), config (copy), config1 (copy), config2 (copy), FFlagAboutBeforeActionClientModule (copy), orderWithAboutBeforeActions (copy), FFlagProfilePlatformEnableMomentsModule (copy), moveMomentsToTop (copy), FFlagLuaProfileWebParity (copy), ProfileTemplateSectionsModule (copy), ProfileTemplateSectionModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), ViewMoreModule (copy)
 	local P3 = p2 or {}
 	local Elements = {
 		Layout = ReactModule.createElement("UIListLayout", {
@@ -180,11 +180,11 @@ return function(p1, p2, User, InExperienceProfile, p3)
 	local JoinResult1 = if User == EnumsModule.ProfileTypes.User then if FFlagAXEnableProfileTab and p3 then JoinResult else config elseif User == EnumsModule.ProfileTypes.Community then config1 elseif User == EnumsModule.ProfileTypes.Contact then config2 else {}
 	local OrderWithAboutBeforeActionsResult = if FFlagAboutBeforeActionClientModule and User == EnumsModule.ProfileTypes.User then orderWithAboutBeforeActions(P3) else P3
 	
-	if FFlagProfilePlatformEnableMomentsModule and User == EnumsModule.ProfileTypes.User and InExperienceProfile == EnumsModule.Sources.MomentsFeed then
+	if FFlagProfilePlatformEnableMomentsModule and User == EnumsModule.ProfileTypes.User and MomentsFeed == EnumsModule.Sources.MomentsFeed then
 		OrderWithAboutBeforeActionsResult = moveMomentsToTop(OrderWithAboutBeforeActionsResult)
 	end
 	for LayoutOrder, Section in OrderWithAboutBeforeActionsResult do
-		if not (if FFlagProfileExistingCarouselsToTDUI then ProfileTemplateSectionsModule[Section] and (User == EnumsModule.ProfileTypes.User and InExperienceProfile ~= EnumsModule.Sources.InExperienceProfile) else FFlagLuaProfileWebParity and (ProfileTemplateSectionsModule[Section] and (User == EnumsModule.ProfileTypes.User and InExperienceProfile ~= EnumsModule.Sources.InExperienceProfile))) then
+		if not FFlagLuaProfileWebParity or not ProfileTemplateSectionsModule[Section] then
 			local JoinResultEntry = JoinResult1[Section]
 			
 			if FFlagProfilePlatformEnableLazyLoadingComponentsModule then
@@ -195,11 +195,7 @@ return function(p1, p2, User, InExperienceProfile, p3)
 				Elements[Section] = ReactModule.createElement(JoinResultEntry, { layoutOrder = LayoutOrder })
 			end
 		elseif p1[Section] then
-			Elements[Section] = ReactModule.createElement(ProfileTemplateSectionModule, {
-				section = Section,
-				layoutOrder = LayoutOrder,
-				zIndex = #OrderWithAboutBeforeActionsResult - LayoutOrder + 2
-			})
+			Elements[Section] = ReactModule.createElement(ProfileTemplateSectionModule, { section = Section, layoutOrder = LayoutOrder })
 		end
 	end
 	if FFlagLuaProfileWebParity then

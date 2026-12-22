@@ -28,7 +28,7 @@ return ReactModule.memo(function(p1)
 		local IsNotTitleMatch: boolean = type(p1.title) == "string" and p1.title ~= ""
 		local CallbackResult = Callback(p1.descriptors, p1.interactiveElements, if type(p1.descriptionSeparator) == "string" and p1.descriptionSeparator ~= "" then p1.descriptionSeparator else v1)
 		
-		return if IsNotTitleMatch or CallbackResult ~= nil then ReactModule.createElement(View, {
+		return ReactModule.createElement(View, {
 			tag = "row align-y-center gap-medium size-full-0 auto-y padding-medium stroke-default radius-medium",
 			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueResult, 1e999) },
 			onActivated = p1.onActivated,
@@ -39,7 +39,7 @@ return ReactModule.memo(function(p1)
 			testId = p1.testId
 		}, {
 			RatingIcon = p1.iconComponent,
-			TextColumn = ReactModule.createElement(View, { tag = "col fill auto-y", LayoutOrder = 2 }, {
+			TextColumn = if IsNotTitleMatch or CallbackResult then ReactModule.createElement(View, { tag = "col fill auto-y", LayoutOrder = 2 }, {
 				RatingTitle = if IsNotTitleMatch then ReactModule.createElement(Text, {
 					tag = "size-full-0 auto-y text-wrap text-align-x-left content-emphasis",
 					LayoutOrder = 1,
@@ -52,8 +52,8 @@ return ReactModule.memo(function(p1)
 					Text = CallbackResult,
 					fontStyle = p1.fontStyle or UseTokensResult.Typography.BodySmall
 				}) else nil
-			})
-		}) else nil
+			}) else nil
+		})
 	else
 		return ReactModule.createElement(View, {
 			tag = "padding-medium gap-large radius-medium row align-y-center stroke-default size-full-0 auto-y",

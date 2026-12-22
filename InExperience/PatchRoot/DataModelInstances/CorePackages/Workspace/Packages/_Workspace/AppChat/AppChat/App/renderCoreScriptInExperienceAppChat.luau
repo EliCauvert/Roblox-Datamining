@@ -14,17 +14,21 @@ local ChatModerationStatusHydrationMiddlewareModule = require(AppChat.Middleware
 local SignalsConversationMiddlewareModule = require(AppChat.Middleware.SignalsConversationMiddleware)
 local SignalsMessageIngestionMiddlewareModule = require(AppChat.Middleware.SignalsMessageIngestionMiddleware)
 local SignalsUnreadMessageCountMiddlewareModule = require(AppChat.Middleware.SignalsUnreadMessageCountMiddleware)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 
 return function(ApolloClient, ParentContainerContext, UpdateAppChatUnreadMessagesCount)
-	-- upvalues: CoreGui (copy), AppChatPerfTrackerModule (copy), ChatPlacementContextModule (copy), ReactRobloxModule (copy), RoduxModule (copy), SignalsMessageIngestionMiddlewareModule (copy), SignalsConversationMiddlewareModule (copy), AppChat (copy), ChatModerationStatusHydrationMiddlewareModule (copy), SignalsUnreadMessageCountMiddlewareModule (copy), FFlagUseSignalsForSquadExperienceInvite (copy), Parent (copy), AppChatReducerModule (copy), ReactFocusNavigationModule (copy), ReactModule (copy), Provider (copy), InExperienceAppChatProvidersModule (copy), InExperienceAppChatModule (copy)
+	-- upvalues: CoreGui (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), ChatPlacementContextModule (copy), ReactRobloxModule (copy), RoduxModule (copy), SignalsMessageIngestionMiddlewareModule (copy), SignalsConversationMiddlewareModule (copy), AppChat (copy), ChatModerationStatusHydrationMiddlewareModule (copy), SignalsUnreadMessageCountMiddlewareModule (copy), FFlagUseSignalsForSquadExperienceInvite (copy), Parent (copy), AppChatReducerModule (copy), ReactFocusNavigationModule (copy), ReactModule (copy), Provider (copy), InExperienceAppChatProvidersModule (copy), InExperienceAppChatModule (copy)
 	local AppChat1 = Instance.new("Folder")
 	AppChat1.Name = "AppChat"
 	AppChat1.Parent = CoreGui
-	AppChatPerfTrackerModule.setSharedContext({
-		placement = ChatPlacementContextModule.Enum.InExperienceDefault
-	})
+	
+	if FFlagAppChatPerfTrackingModule then
+		AppChatPerfTrackerModule.setSharedContext({
+			placement = ChatPlacementContextModule.Enum.InExperienceDefault
+		})
+	end
 	local Root = ReactRobloxModule.createRoot(AppChat1)
 	local List = { RoduxModule.thunkMiddleware }
 	table.insert(List, SignalsMessageIngestionMiddlewareModule)

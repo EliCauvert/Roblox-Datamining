@@ -643,12 +643,11 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,อีกนิดเดี�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,นี่เป็นโฆษณาตัวอย่าง โฆษณาจริงจะไม่ปรากฏเนื่องจากประสบการณ์ของคุณไม่มีสิทธิ์
 CoreScripts.Ads.Label.SkipAd,ข้ามโฆษณา
 CoreScripts.Ads.Label.SkipIn,ข้ามในอีก {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,กำลังโหลดเกมในอีก {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,ข้ามไปที่เกมในอีก {RBX_NUMBER} วินาที
 CoreScripts.Ads.Label.SponsoredAds,ได้รับการสนับสนุน
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,ประสบการณ์ที่ได้รับการสนับสนุนคือประสบการณ์ที่ชำระเงินโดยครีเอเตอร์ สำหรับผู้ใช้ในสหภาพยุโรป อาจมีการแสดงประสบการณ์เหล่านี้ให้เห็นตามข้อมูลทั่วไปเกี่ยวกับประเภทอุปกรณ์ที่คุณใช้ ตำแหน่งที่ตั้ง และข้อมูลประชากร สำหรับผู้ใช้ที่อยู่นอกสหภาพยุโรป อาจมีการแสดงโฆษณาตามข้อมูลเพิ่มเติมด้วย
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,โฆษณาแบบวิดีโอจะเล่นที่นี่
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,เกมของคุณจะโหลดระหว่างที่แสดงโฆษณานี้ ตรวจสอบให้แน่ใจว่าสิ่งที่ควรเกิดขึ้นเมื่อเข้าเกมจะเริ่มหลังโฆษณาจบ
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,เปิดหรือปิดคุณสมบัตินี้ในอีมูเลเตอร์ผู้เล่น
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,ข้อความตัวอย่างโฆษณาก่อนเริ่ม
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,เปิด/ปิดการจำลองโฆษณาในอีมูเลเตอร์ผู้เล่น
 CoreScripts.Ads.Label.Teleporting,กำลังเทเลพอร์ต...
 CoreScripts.Ads.Label.WhyThisAd,ทำไมคุณจึงเห็นโฆษณานี้?
 CoreScripts.AssetPreviewView.Action.ResetView,รีเซ็ตมุมมอง
@@ -845,7 +844,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,เพื่�
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,ไม่สามารถให้ข้อเสนอแนะได้
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,อนุญาตให้ครีเอเตอร์ตอบกลับ
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,เพิ่มภาพที่จับ
@@ -895,7 +893,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Body,ข�
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,ส่งไม่สำเร็จ
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,ผู้ใช้ที่มีอายุต่ำกว่า 13 ปีไม่สามารถส่งคำขอบริการช่วยเหลือผู้เล่นได้
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,คุณสมบัติไม่พร้อมใช้งาน
-CoreScripts.InGameMenu.Action.DontLeaveGame,ไม่ต้องการออก
+CoreScripts.InGameMenu.Action.DontLeaveGame,
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,ห้ามชุบชีวิต
 CoreScripts.InGameMenu.Actions.AcceptFriend,ยอมรับคำขอเป็นเพื่อน
 CoreScripts.InGameMenu.Actions.AddFriend,
@@ -914,7 +912,7 @@ CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,ปิดเมนูเพ�
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,เปิดเมนูเพิ่มเติม
 CoreScripts.InGameMenu.ControllerBar.Respawn,เกิดใหม่
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,ให้ตัวละครเกิดใหม่
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,ไอเท็มเสริม
 CoreScripts.InGameMenu.Controls.BackExitLabel,ย้อนกลับ / ออก
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -1093,7 +1091,7 @@ CoreScripts.InGameMenu.PageTitle.Players,ผู้ใช้
 CoreScripts.InGameMenu.PageTitle.Report,รายงาน
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,การตั้งค่าความสบาย
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,สลับเซิร์ฟเวอร์
-CoreScripts.InGameMenu.Prompt.BackToHome,ใช่ ไปที่หน้าหลัก
+CoreScripts.InGameMenu.Prompt.BackToHome,ใช่ กลับไปหน้าหลัก
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,คุณแน่ใจหรือไม่ว่าต้องการออกจากเกมนี้?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,แน่ใจไหมว่าต้องการชุบชีวิตตัวละครของคุณ?
 CoreScripts.InGameMenu.Prompt.LeaveGame,ใช่ ออก
@@ -1174,14 +1172,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,คำอธิบาย
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,ไม่สามารถสร้างผลงานของคุณได้เนื่องจากข้อผิดพลาด ส่งรายงานไปให้นักพัฒนาประสบการณ์นี้แล้ว
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,ช่วงเวลาการสั่งซื้อของคุณหมดอายุแล้ว โปรดลองอีกครั้ง
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,ฉันยอมรับว่าประสบการณ์นี้จะส่งไอเท็มสำหรับอวาตาร์ของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,ฉันยอมรับว่าประสบการณ์นี้จะส่งท่าทางของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"ฉันยอมรับว่าประสบการณ์นี้จะส่งภาพของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน โดยความเป็นส่วนตัวของภาพจะถูกตั้งค่าเป็น ""การใช้งานแบบเปิด"" ครีเอเตอร์หรือเกมใดๆ จึงสามารถนำไปใช้ได้"
 CoreScripts.PublishAssetPrompt.DisclaimerModel,เราจะตรวจสอบไอเท็มที่สร้าง คุณอาจไม่ได้รับเงินคืนสำหรับไอเท็มที่ถูกปฏิเสธเนื่องจากไม่เป็นไปตามมาตรฐานชุมชน
-CoreScripts.PublishAssetPrompt.Heading.CreationError,
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,หมดเวลาสร้างสรรค์
 CoreScripts.PublishAssetPrompt.InvalidDescription,คำอธิบายไม่ถูกต้อง
 CoreScripts.PublishAssetPrompt.InvalidName,ชื่อไม่ถูกต้อง
 CoreScripts.PublishAssetPrompt.Name,ชื่อ
@@ -2093,7 +2087,6 @@ Feature.Avatar.Title.SelectSet,เลือกเซ็ต
 Feature.Avatar.Title.SingleDeleteOutfit,"ลบ ""{outfitName}"" ใช่ไหม?"
 Feature.Avatar.Title.TrendingItemWidget,ไอเท็มที่กำลังนิยม
 Feature.Avatar.Title.TrendingLooksWidget,สไตล์ที่กำลังนิยม
-Feature.Avatar.Title.TrendingSearchWidget,บรรยากาศประจำสัปดาห์นี้
 Feature.Avatar.Title.UnsavedChanges,การเปลี่ยนแปลงที่ยังไม่ได้บันทึก
 Feature.Avatar.Title.UpdateMakeupLook,อัปเดตลุคนี้ใช่ไหม?
 Feature.Avatar.Title.YourTryOns,ไอเท็มที่คุณลองสวม
@@ -2181,7 +2174,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,ซื้อ
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,คัดลอกข้อความ
 Feature.Build.Action.Create,สร้างโฆษณา
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2212,10 +2204,6 @@ Feature.Build.Action.Playtest,ทดลองเล่น
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,เผยแพร่เวอร์ชันล่าสุด
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,รีสตาร์ท
-Feature.Build.Action.QueueSendNow,ส่งเลย
 Feature.Build.Action.Reject,ปฏิเสธ
 Feature.Build.Action.Restore,กู้คืน
 Feature.Build.Action.Resume,
@@ -2229,14 +2217,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,แชร์ลิงก์
 Feature.Build.Action.ShowMore,ดูเพิ่มเติม
-Feature.Build.Action.StartCreating,เริ่มสร้าง
 Feature.Build.Action.Stats,สถิติ
 Feature.Build.Action.Stop,หยุด
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,อัปเดตระดับความเหมาะสม
 Feature.Build.Action.UpdateWithChanges,อัปเดตตามการเปลี่ยนแปลง
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,ดูบูสต์
 Feature.Build.Action.ViewUsage,ดูการใช้งาน
 Feature.Build.Analytics.Action.AddFunnelTracking,เพิ่มการติดตามช่องทางของผู้เล่น
 Feature.Build.Analytics.AnalyzeChatPrompt,วิเคราะห์{analyzeName}ของฉันในช่วง {days} วันที่ผ่านมาให้หน่อย ทำไมตัวชี้วัดนี้จึงสำคัญ และฉันจะนำไปปรับปรุงอย่างไรดี?
@@ -2246,9 +2232,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,อัตราการเล่นจนจบ
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,เวลาเล่นรวม
-Feature.Build.Analytics.CompactDurationMinutes,{minutes} นาที
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} นาที {seconds} วินาที
-Feature.Build.Analytics.CompactDurationSeconds,{seconds} วินาที
 Feature.Build.Analytics.Description.Arppu,รายรับเฉลี่ยต่อผู้ใช้ที่ชำระเงินคือ Robux ที่ได้รับทั้งหมดหารด้วยจำนวนผู้เล่นที่ชำระเงิน ซึ่งแสดงให้เห็นว่าโดยเฉลี่ยแล้วผู้ซื้อแต่ละรายใช้จ่ายไปมากน้อยแค่ไหน
 Feature.Build.Analytics.Description.D1Retention,จำนวนผู้ที่กลับมาใช้งานในวันที่ 1 เป็นตัวชี้วัดจำนวนผู้เล่นครั้งแรกที่กลับมาในวันถัดไป ซึ่งถือเป็นสัญญาณแรกที่บ่งบอกว่าประสบการณ์ของคุณน่าดึงดูดแค่ไหน
 Feature.Build.Analytics.Description.DailyActiveUsers,จำนวนผู้ใช้งานต่อวันจะนับผู้เล่นที่ไม่ซ้ำกันซึ่งเปิดใช้ประสบการณ์ของคุณในแต่ละวัน โดยติดตามดูว่ามีผู้ใช้กลับมาเล่นอีกครั้งมากน้อยแค่ไหน รวมถึงสังเกตการเติบโตหรือการลดลงของผู้เล่น
@@ -2363,21 +2346,18 @@ Feature.Build.Description.MakeAudienceAvail,เผยแพร่ประสบ
 Feature.Build.Description.ManageAppearance,จัดการวิธีแสดงเกมของคุณให้ผู้อื่นเห็น
 Feature.Build.Description.ManageDeveloperProduct,จัดการผลิตภัณฑ์นักพัฒนา
 Feature.Build.Description.ManagedPricingAcknowledgement,การตั้งราคาแบบมีการจัดการจะตั้งราคาให้แต่ละภูมิภาคโดยอัตโนมัติ และแต่ละแห่งจะแตกต่างกัน
-Feature.Build.Description.ManagedPricingCurrentProducts,ใช้การตั้งราคาแบบมีการจัดการสำหรับผลิตภัณฑ์ทั้งหมดที่มีอยู่
+Feature.Build.Description.ManagedPricingCurrentProducts,ใช้การตั้งราคาแบบมีการจัดการสำหรับผลิตภัณฑ์ปัจจุบันทั้งหมด
 Feature.Build.Description.ManagedPricingUnavailable,เกมนี้ไม่สามารถใช้การตั้งราคาแบบมีการจัดการได้
 Feature.Build.Description.NoEligibleManagedPricingProducts,ยังไม่มีผลิตภัณฑ์ที่ใช้คุณสมบัตินี้ได้
 Feature.Build.Description.NoMonetizationDeveloperProducts,ผลิตภัณฑ์นักพัฒนาคือไอเท็มที่ผู้เล่นซื้อได้หลายครั้งในเกมของคุณ
-Feature.Build.Description.NoMonetizationPasses,บัตรผ่านจะมอบสิทธิพิเศษให้กับผู้ใช้ในเกมของคุณ
+Feature.Build.Description.NoMonetizationPasses,บัตรผ่านช่วยให้คุณมอบสิทธิ์ปลดล็อคแบบครั้งเดียวในเกมของคุณให้กับผู้เล่นได้
 Feature.Build.Description.NoMonetizationProducts,อธิบายไอเท็มที่คุณต้องการขายเพื่อเริ่มรับ Robux
-Feature.Build.Description.NoMonetizationSubscriptions,การสมัครสมาชิกจะมอบสิทธิพิเศษในเกมของคุณให้ผู้ใช้ทุกเดือน
-Feature.Build.Description.PlayAfterPublish,เลือกผู้ที่สามารถเล่นเกมของคุณได้หลังจากที่คุณเผยแพร่เกมนี้
+Feature.Build.Description.NoMonetizationSubscriptions,การสมัครสมาชิกภายในเกมช่วยให้คุณเสนอสิทธิประโยชน์แบบต่อเนื่องให้กับผู้ใช้ได้ โดยเรียกเก็บค่าบริการเป็นรายเดือน
+Feature.Build.Description.PlayAfterPublish,เลือกผู้ที่สามารถเล่นได้หลังจากที่คุณเผยแพร่ประสบการณ์นี้
 Feature.Build.Description.PlaytestLatest,คุณกำลังทดลองเล่นเวอร์ชันล่าสุดของคุณ พร้อมให้คนอื่นเล่นเมื่อไร ก็เผยแพร่ได้เลย
 Feature.Build.Description.PlaytestLocked,คุณสามารถเริ่มทดลองเล่นได้หลังจากที่สร้างเกมแรกของคุณ
 Feature.Build.Description.PlaytesterAccess,เชิญเพื่อนเป็นผู้ทดลองเล่นระยะแรก หรือเปลี่ยนการตั้งค่ากลุ่มเป้าหมายของเกมเพื่อให้ผู้ใช้มาเล่นมากขึ้น
 Feature.Build.Description.PricingRules,ตั้งกฎการตั้งราคา
-Feature.Build.Description.PromoSheetBody2,ถึงเทศกาลแห่งการสร้างสรรค์แล้ว! เราเพิ่มโควตาการใช้งานให้บัญชีของคุณแล้ว ไปสร้างอะไรสนุกๆ ใน Build ก่อนโควตาพิเศษจะหมดอายุกันเลย
-Feature.Build.Description.PromoUsageTooltipBody,สิทธิ์ใช้งานเพิ่มเติมสำหรับช่วงวันหยุด ใช้ก่อนหมดเขตวันที่ {date}
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,การใช้งานเพิ่มเติมในช่วงวันหยุด ใช้ก่อนที่มันจะหมดลง
 Feature.Build.Description.PromoteGameFree,นำเสนอเกมของคุณให้ผู้เล่นเห็นมากขึ้นได้ในคลิกเดียว
 Feature.Build.Description.PromoteGamePaid,สร้างโฆษณาเพื่อเปิดโอกาสให้ผู้เล่นนับล้านคนเห็นเกมของคุณ
 Feature.Build.Description.PromoteGameWithAdCampaign,ลงโฆษณา {durationDays} วันเพื่อให้ผู้ใช้พบเกมของคุณมากขึ้น
@@ -2386,7 +2366,6 @@ Feature.Build.Description.RatingAgreement,การเผยแพร่จะ�
 Feature.Build.Description.RequiredRobuxForAdvanced,คุณต้องมีอย่างน้อย {ROBUX} Robux เพื่อสร้างต่อด้วยโมเดลขั้นสูง นอกจากนี้ คุณยังเปลี่ยนกลับไปใช้โหมดเริ่มต้น หรือรอให้โควต้าการใช้งานฟรีของคุณรีเซ็ตก็ได้
 Feature.Build.Description.RequiredRobuxForDefault,คุณต้องมีอย่างน้อย {ROBUX} Robux เพื่อสร้างต่อ หรือรอให้โควต้าการใช้งานฟรีของคุณรีเซ็ต
 Feature.Build.Description.RestoreLatest,เวอร์ชันนี้จะกลายเป็นเวอร์ชันที่เผยแพร่ล่าสุดของคุณ
-Feature.Build.Description.RestoreVersionConfirmation,เกมของคุณจะกลับไปใช้เวอร์ชัน {VERSION} ตั้งแต่วันที่ {CREATED_DATE} คุณสามารถสลับกลับไปใช้เวอร์ชันอื่นได้ตลอดเวลา
 Feature.Build.Description.RevertToVersion,หากคุณเลิกทำการเปลี่ยนแปลงนี้ เกมของคุณจะกลับไปใช้เวอร์ชัน {VERSION}
 Feature.Build.Description.ShareLatest,แชร์ว่าเวอร์ชันล่าสุดของคุณมีอะไรเปลี่ยนแปลงไปบ้าง
 Feature.Build.Description.ShopButton,แสดงปุ่มร้านค้าในเกมของคุณ
@@ -2425,14 +2404,11 @@ Feature.Build.Header.AllVersions,ทุกเวอร์ชัน
 Feature.Build.Header.Answers,คำตอบ
 Feature.Build.Header.ContentMaturity,ระดับความเหมาะสมของเนื้อหา
 Feature.Build.Header.CustomAnswer,คำตอบที่กำหนดเอง
-Feature.Build.Header.GameConfiguration,การขาย
+Feature.Build.Header.GameConfiguration,การขายและโฆษณา
 Feature.Build.Header.GameDetails,รายละเอียดเกม
-Feature.Build.Header.MoreSettings,การตั้งค่าเพิ่มเติม
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,โฆษณาที่ผ่านมา
 Feature.Build.Header.UpdateDetails,อัปเดตรายละเอียด
-Feature.Build.Heading.PromoSheetTitle,คุณได้รับบูสต์วันหยุด!
-Feature.Build.Heading.PromoUsageTooltipTitle,บูสต์วันหยุด
 Feature.Build.Label.Access,การเข้าถึง
 Feature.Build.Label.AdClicks,จำนวนการคลิกโฆษณา
 Feature.Build.Label.AdViews,จำนวนการดูโฆษณา
@@ -2497,7 +2473,6 @@ Feature.Build.Label.InternalSpec,สเปกภายใน
 Feature.Build.Label.InternalTesting,การทดสอบภายใน
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,จำกัด
-Feature.Build.Label.Listening,กำลังฟัง...
 Feature.Build.Label.Live,เผยแพร่แล้ว
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,การตั้งราคาแบบมีการจัดการ
@@ -2524,12 +2499,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,การตั้งราคา
 Feature.Build.Label.PricingOptions,ตัวเลือกการตั้งราคา
 Feature.Build.Label.Private,ส่วนตัว
-Feature.Build.Label.PromoEndsDate,สิ้นสุด {date}
 Feature.Build.Label.Public,สาธารณะ
 Feature.Build.Label.PubliclyUnavailable,ไม่สามารถเข้าถึงได้แบบสาธารณะ
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,อยู่ในคิว {count} รายการ
-Feature.Build.Label.QueuePaused,หยุดชั่วคราวแล้ว
 Feature.Build.Label.Ready,พร้อม
 Feature.Build.Label.RegionalPricing,ราคาตามภูมิภาค
 Feature.Build.Label.ResetsDaily,รีเซ็ตทุกวัน
@@ -2542,7 +2514,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,ค้นหาเกม
 Feature.Build.Label.SearchTasks,ค้นหางาน
 Feature.Build.Label.SelectOption,เลือก 1 ข้อ
-Feature.Build.Label.SharedWithMe,แชร์กับคุณ
+Feature.Build.Label.SharedWithMe,แชร์กับฉัน
 Feature.Build.Label.ShopButton,ปุ่มร้านค้า
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,
@@ -2689,11 +2661,6 @@ Feature.Build.Message.FilesTrunatedSingular,เราเพิ่มไว้แ
 Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
-Feature.Build.Message.FtuxHintArtStyle,สไตล์ภาพของเกมควรเป็นอย่างไร?
-Feature.Build.Message.FtuxHintCoreLoop,ผู้เล่นจะได้ทำอะไรบ้าง?
-Feature.Build.Message.FtuxHintGenre,คุณต้องการสร้างสรรค์เกมประเภทไหน?
-Feature.Build.Message.FtuxHintSend,เพิ่มรายละเอียดอีก หรือพร้อมเมื่อไรก็ส่งได้เลย
-Feature.Build.Message.FtuxHintWorld,เกมนี้จะมีฉากอยู่ที่ไหน?
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแพร่เกมของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
@@ -2711,7 +2678,6 @@ Feature.Build.Message.LimitBelowSpend,วันนี้คุณใช้ไป
 Feature.Build.Message.LinkCopied,คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว
 Feature.Build.Message.LoadingVersions,กำลังโหลดประวัติเวอร์ชัน...
 Feature.Build.Message.MakeGamesByChatting,เกมโปรดเกมต่อไปอาจเป็นเกมที่คุณสร้างขึ้นเอง
-Feature.Build.Message.MakeTheGame,สร้างเกมที่คุณฝันจะได้เล่น
 Feature.Build.Message.MaxFiles,คุณสามารถเพิ่มได้สูงสุด {limit} ไฟล์ โปรดลบออก 1 รายการเพื่อเพิ่มอีก
 Feature.Build.Message.MaxImages,คุณสามารถเพิ่มได้สูงสุด {limit} ภาพ โปรดลบออก 1 รายการเพื่อเพิ่มอีก
 Feature.Build.Message.NoAssetsFound,ยังไม่มีทรัพยากรในนี้
@@ -2731,7 +2697,7 @@ Feature.Build.Message.PublishExpandAudience,เผยแพร่เพื่อ
 Feature.Build.Message.PublishNotReverted,ย้อนกลับการเผยแพร่ของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.PublishPromotionUpsell,ยินดีด้วยที่เผยแพร่เกมแล้ว! คุณมีสิทธิ์โฆษณาฟรี {promotionCount} ครั้ง เพื่อช่วยให้ผู้ใช้หาเกมของคุณเจอมากขึ้น
 Feature.Build.Message.PublishPromotionUpsellSingular,ยินดีด้วยที่เผยแพร่เกมแล้ว! คุณมีโฆษณาฟรี 1 ครั้งเพื่อช่วยให้ผู้ใช้หาเกมของคุณเจอมากขึ้น
-Feature.Build.Message.PublishedSuggestedRatingComing,เผยแพร่เกมแล้ว เราจะแจ้งให้ทราบหากต้องเปลี่ยนแปลงเรตติ้งของคุณ
+Feature.Build.Message.PublishedSuggestedRatingComing,เผยแพร่เกมแล้ว เราจะแนะนำเรตติ้งให้คุณตรวจสอบเร็วๆ นี้
 Feature.Build.Message.QuestionnaireNeeded,เกมนี้ได้รับการแก้ไขนอก Build กรอกแบบสอบถามเกี่ยวกับเนื้อหาให้ครบถ้วนเพื่อเผยแพร่
 Feature.Build.Message.ReadyToPlay,เกมของคุณพร้อมให้เล่นบน Roblox แล้ว!
 Feature.Build.Message.ResetHours,รีเซ็ตใน {HOURS} ชั่วโมง
@@ -2756,7 +2722,6 @@ Feature.Build.Message.TryAgain,
 Feature.Build.Message.TurnToPortrait,หมุนอุปกรณ์ของคุณเป็นแนวตั้งเพื่อพัฒนาเกมของคุณต่อ
 Feature.Build.Message.UpdateSettingsToPlaytest,อัปเดตการตั้งค่าการทดลองเล่นเกมของคุณเพื่อเล่นเกมนี้
 Feature.Build.Message.VersionHistoryLoad,ไม่สามารถโหลดประวัติเวอร์ชันได้
-Feature.Build.Message.Welcome,ยินดีต้อนรับสู่ Build
 Feature.Build.Message.WhatToCreate,วันนี้คุณอยากสร้างอะไร?
 Feature.Build.Message.WorkedMinutesSeconds,ใช้เวลาทำงานไป {MINUTES} นาที {REM_SECONDS} วินาที
 Feature.Build.Message.WorkedSeconds,ใช้เวลาทำงานไป {SECONDS} วินาที
@@ -2822,14 +2787,11 @@ Feature.Build.Title.PromoteGameFreePlural,คุณได้รับสิท�
 Feature.Build.Title.PromoteGameFreeSingular,คุณได้รับสิทธิ์โฆษณาฟรี
 Feature.Build.Title.PromoteGamePaid,มีผู้เล่นอีกมากมายรออยู่
 Feature.Build.Title.PushNotifications,การแจ้งเตือนแบบพุช
-Feature.Build.Title.QueueTasks,งาน
-Feature.Build.Title.QueueTasksPaused,งาน (หยุดชั่วคราวแล้ว)
-Feature.Build.Title.RestoreVersionConfirmation,ต้องการกู้คืน {VERSION} หรือไม่?
 Feature.Build.Title.RevertLastChange,เลิกทำการเปลี่ยนแปลงล่าสุดไหม?
 Feature.Build.Title.StopBuild,หยุดคำขอนี้ใช่ไหม?
 Feature.Build.Title.Subscription,
 Feature.Build.Title.SuggestedRating,เรตติ้งแนะนำ: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,งาน
 Feature.Build.Title.TurnActivity,กิจกรรม
 Feature.Build.Title.UseYourAdCredits,ใช้เครดิตโฆษณาของคุณ
 Feature.Build.Title.VersionHistory,ประวัติเวอร์ชัน
@@ -3704,6 +3666,7 @@ Feature.Friends.Label.ConnectedOneYear,เป็นเพื่อนกัน�
 Feature.Friends.Label.ConnectionRequest,ขอเป็นเพื่อน
 Feature.Friends.Label.ContactsCaption,เพื่อช่วยให้คุณและเพื่อนของคุณสามารถหากันเจอบน Roblox ได้ Roblox จะซิงค์รายชื่อผู้ติดต่อของคุณอย่างสม่ำเสมอ และหากพบผู้ติดต่อของคุณที่ตรงกับผู้ใช้ Roblox ก็จะทำการจัดเก็บไว้ คุณสามารถเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อในการตั้งค่าบัญชี
 Feature.Friends.Label.FewestInteractions,มีการโต้ตอบน้อยที่สุด
+Feature.Friends.Label.FindFriendsHintBody,เชื่อมต่อกับเพื่อนที่คุณรู้จักอยู่แล้วหรือหาเพื่อนใหม่ๆ
 Feature.Friends.Label.Followed,ติดตามแล้ว
 Feature.Friends.Label.Follower,ผู้ติดตาม
 Feature.Friends.Label.Followers,
@@ -3792,10 +3755,6 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} เป็นเ�
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,ลบเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,ส่งคำขอเป็นเพื่อนที่เชื่อได้แล้ว
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,ดูกิจกรรมล่าสุด
-Feature.FriendsCalling.Label.CantCall,คุณโทรไม่ได้ในตอนนี้
-Feature.FriendsCalling.Label.CantConnect,ไม่สามารถต่อสายได้
-Feature.FriendsCalling.Label.SomethingWentWrong,
-Feature.FriendsCalling.Label.YourCallEnded,การโทรสิ้นสุดแล้ว
 Feature.FriendsMenu.Label.SelectedFriendsCount,เลือกเพื่อนแล้ว {numerator} จาก {denominator} คน
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,เลือกเพื่อนแล้ว {selectedCount} คน
 Feature.GameBadges.Label.Experience,
@@ -4149,7 +4108,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,แสดงรายละเอียด
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,ตัดวิดีโอ
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4187,6 +4145,7 @@ Feature.Moments.Description.NoMusicResults,ไม่พบดนตรี
 Feature.Moments.Description.NonInfiniteScrollEndBody,เราหยุดฟีดของคุณชั่วคราว คุณเลือกได้ว่าจะดูต่อหรือไม่
 Feature.Moments.Description.NothingHereYet,ยังไม่มีอะไรในนี้...
 Feature.Moments.Description.PublishMoment,อธิบายเกี่ยวกับโมเมนต์ของคุณ
+Feature.Moments.Description.StayFriendly,มาสร้างบรรยากาศที่เป็นมิตรกัน
 Feature.Moments.Description.TimeLimitReachedBody,เวลาที่ดูได้ขึ้นอยู่กับอายุ กลับมาดูโมเมนต์ได้พรุ่งนี้
 Feature.Moments.Description.TooManyUploads,คุณอัปโหลดวิดีโอมากเกินไปในวันนี้ โปรดลองอีกครั้งในวันพรุ่งนี้
 Feature.Moments.Disclaimer.EveryoneMoments,ทุกคนในโมเมนต์สามารถดูสิ่งที่เผยแพร่ได้
@@ -4227,7 +4186,7 @@ Feature.Moments.Label.DeleteMomentTitle,ลบโมเมนต์ใช่ไ�
 Feature.Moments.Label.DeleteVoiceoverBody,การดำเนินการนี้จะล้างข้อความและเสียงบรรยายของคุณ คุณสามารถเริ่มต้นใหม่ได้ทุกเมื่อ
 Feature.Moments.Label.DeleteVoiceoverTitle,ลบเสียงบรรยายใช่ไหม?
 Feature.Moments.Label.DragHereToDelete,ลากมาที่นี่เพื่อลบ
-Feature.Moments.Label.DurationSeconds,
+Feature.Moments.Label.DurationSeconds,{seconds} วินาที
 Feature.Moments.Label.Engagement,การมีส่วนร่วม
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,เกินจำนวนอักขระที่กำหนด
@@ -4260,11 +4219,6 @@ Feature.Moments.Label.MomentsOffTitle,ปิดโมเมนต์อยู่
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,ยังไม่มีความคิดเห็น
 Feature.Moments.Label.NonInfiniteScrollEndTitle,ยังมีโมเมนต์ให้ดูอีกเพียบ
-Feature.Moments.Label.NotInterested.Boring,น่าเบื่อ
-Feature.Moments.Label.NotInterested.Irrelevant,ไม่เกี่ยวข้อง
-Feature.Moments.Label.NotInterested.Misleading,ทำให้เข้าใจผิด
-Feature.Moments.Label.NotInterested.Offensive,ไม่เหมาะสม
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,ลบโมเมนต์แล้ว
@@ -4286,7 +4240,7 @@ Feature.Moments.Label.RobloxPartnerContent,เนื้อหาของพา�
 Feature.Moments.Label.RodeoPublishingTitle,การเผยแพร่โมเมนต์ของคุณ
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,โมเมนต์บน Roblox
-Feature.Moments.Label.StayFriendlyModeration,มาสร้างบรรยากาศที่เป็นมิตรกัน
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,โปรดรอให้ AI สร้างข้อความเสร็จก่อน แล้วค่อยแก้ไขข้อความซ้อนทับด้วยตนเอง
 Feature.Moments.Label.TextGenerateInProgressTitle,อยู่ระหว่างการสร้าง
 Feature.Moments.Label.TextGenerateOverrideBody,การสร้างเนื้อหาจะแทนที่ข้อความที่ซ้อนบนภาพและคำอธิบายที่มีอยู่
@@ -4317,7 +4271,6 @@ Feature.Moments.Label.VoicePlaceholder,พิมพ์ข้อความท�
 Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียงบรรยายหมดเวลา
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
-Feature.Moments.Placeholder.NotInterested.TellUsMore,พิมพ์ข้อความของคุณที่นี่
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,ใกล้
@@ -4355,10 +4308,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,มีอะไรผิดพ�
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,ต้องการออกจากงานสร้างสรรค์โมเมนต์ใช่ไหม?
 Feature.Moments.Title.MomentRemoved,
-Feature.Moments.Title.NotInterested,ทำไมคุณถึงไม่สนใจ?
-Feature.Moments.Title.NotInterested.TellUsMore,โปรดบอกเหตุผลให้เราทราบอีกหน่อย
 Feature.Moments.Title.ReportPost,รายงานโพสต์
 Feature.Moments.Title.UnfollowConfirmationDialog,เลิกติดตาม @{username} ใช่ไหม?
+Feature.Moments.Tooltip.Creation,ทุกคนในประสบการณ์สามารถดูโมเมนต์ของคุณได้
 Feature.Moments.Tooltip.PostInsightsBody,ตรวจสอบยอดวิว ระยะเวลารับชม และผลตอบรับจากผู้ชมที่มีต่อโมเมนต์ของคุณ
 Feature.Moments.Tooltip.PostInsightsTitle,ข้อมูลเชิงลึกเกี่ยวกับโมเมนต์ของคุณพร้อมแล้ว
 Feature.Moments.Tooltip.ShareFirstMomentBody,สร้างโมเมนต์จากภาพที่คุณจับ
@@ -4466,7 +4418,6 @@ Feature.PlayerSearchResults.Label.ThisIsYou,ตัวคุณเอง
 Feature.PlayerSearchResults.Label.You,คุณ
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,คุณเป็นเพื่อนกันแล้ว
-Feature.PrivateServers.Action.AddAndInvite,เพิ่มแล้วเชิญ
 Feature.PrivateServers.Action.CreatePrivateServer,สร้างเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Action.FreeWithBlackbird,ฟรีเมื่อสมัคร Plus
 Feature.PrivateServers.Action.Generate,
@@ -4474,7 +4425,6 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ย�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"เพื่อนทุกคนเข้าร่วมได้ทุกเมื่อโดยไม่ต้องมีคำเชิญ เช่นเดียวกับการเปิด ""อนุญาตให้เพื่อนเข้าร่วม"" ในการตั้งค่าเซิร์ฟเวอร์"
 Feature.PrivateServers.Description.FriendsAllowed,ทุกคนในรายชื่อเพื่อนของคุณสามารถเข้าร่วมได้โดยไม่ต้องมีคำเชิญ
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ไม่รองรับการซื้อเซิร์ฟเวอร์ส่วนตัว
-Feature.PrivateServers.Description.PurchaseRenewalTerms,"การคลิก ""{ctaText}"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการใช้งาน{linkEnd} จะมีการเรียกเก็บเงินจากคุณโดยอัตโนมัติทุกเดือน ซึ่งยกเลิกได้ทุกเมื่อ"
 Feature.PrivateServers.Description.VipServersNotSupported,เกมนี้ไม่รองรับเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Heading.ConfigurePrivateServer,กำหนดค่าเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,เพิ่ม {player} ในเซิร์ฟเวอร์ส่วนตัวของคุณไหม?
@@ -4562,10 +4512,6 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"คุณสามารถ
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,
 Feature.Profile.Label.Cancel,
-Feature.Profile.Label.CommunityFollowerCountPlural,ผู้ติดตาม {count} ราย
-Feature.Profile.Label.CommunityFollowerCountSingular,
-Feature.Profile.Label.CommunityMemberCountPlural,สมาชิก {count} ราย
-Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,ชื่อที่กำหนดเอง
 Feature.Profile.Label.CustomizeName,กำหนดชื่อด้วยตัวเอง
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4642,7 +4588,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,รายงานด้วยการใช้โหมดไฮไลต์
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,ข้อผิดพลาด: สูงสุด 5 วงกลม
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"เลือก ""ดำเนินการต่อ"" เพื่อรายงานทั้งประสบการณ์"
+Feature.ReportAbuse.Label.CantSelectSubtitle,"เลือก ""ถัดไป"" เพื่อรายงานทั้งประสบการณ์"
 Feature.ReportAbuse.Label.CantSelectTitle,ไม่สามารถไฮไลท์ได้ใช่ไหม?
 Feature.ReportAbuse.Label.CategoryBullyingV2,การกลั่นแกล้ง การล่วงละเมิด การเลือกปฏิบัติ
 Feature.ReportAbuse.Label.CategoryContent,เนื้อหาที่ไม่เหมาะสม - สถานที่ ภาพ โมเดล
@@ -4765,6 +4711,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,ส่ง Robux ฟรี
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,รับส่วนลด {discountPercentage}% เมื่อใช้ Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,ส่วนลด {discountPercent}% สำหรับไอเท็มในเกม อวาตาร์ และอีกมากมาย
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,ลด {discountPercent}% สำหรับไอเท็มเหล่านี้หลังจาก {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"การคลิก ""ดำเนินการต่อ"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการสมัครสมาชิกของ Roblox{linkEnd}"
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"การคลิก ""ลองใช้ฟรี"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการสมัครสมาชิกของ Roblox{linkEnd} ช่วงทดลองใช้ฟรีของคุณจะสิ้นสุดในอีก 1 เดือน โดยจะมีการเรียกเก็บเงินในแต่ละเดือนโดยอัตโนมัติและคุณยกเลิกได้ทุกเมื่อ"
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"การคลิก ""ลองใช้ฟรี"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการสมัครสมาชิกของ Roblox{linkEnd} ช่วงทดลองใช้ฟรีของคุณจะสิ้นสุดในอีก {trialDuration} {trialPeriodLabel} โดยจะมีการเรียกเก็บเงินในแต่ละ{billingPeriodLabel}โดยอัตโนมัติ และคุณยกเลิกได้ทุกเมื่อ"
@@ -5011,6 +4958,7 @@ Feature.SocialShare.Label.Copied,คัดลอกแล้ว
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,คัดลอกลิงก์เพื่อแชร์กับคนที่คุณรู้จัก
 Feature.SocialShare.Label.ShareServerLink,แชร์ลิงก์คำเชิญ
 Feature.SocialShare.ShareWithPeopleYouKnow,แชร์กับคนที่คุณรู้จัก
+Feature.SocialTab.Label.AddFriendHintBody,เพื่อนทำให้ Roblox สนุกยิ่งขึ้น!
 Feature.SocialTab.Label.CreateAndExploreGroups,สร้างและสำรวจชุมชน
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5215,9 +5163,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + อ�
 Feature.UniversalShareSheet.Response.SharedMessage,ส่งข้อความแล้ว
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + อีก {N} คน
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,ไลบรารี
-Feature.UserLibrary.Label.Saves,รายการที่บันทึกไว้
 Feature.VIPServer.Message.TooManyFreeServersOnGame,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีในเกมนี้ได้อีก
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีที่เปิดใช้งานอยู่ได้อีก โปรดปิดใช้งานบางเซิร์ฟเวอร์ก่อน
 Feature.VerificationUpsell.Action.AddPhone,เพิ่มหมายเลขโทรศัพท์
@@ -5227,7 +5173,7 @@ Feature.VerificationUpsell.Action.ChangePhoneNumber,เปลี่ยนหม�
 Feature.VerificationUpsell.Action.CodeResent,ส่งรหัสแล้ว
 Feature.VerificationUpsell.Action.ConfirmLeave,ยืนยันการออก
 Feature.VerificationUpsell.Action.Continue,
-Feature.VerificationUpsell.Action.DontLeave,
+Feature.VerificationUpsell.Action.DontLeave,ไม่ต้องการออก
 Feature.VerificationUpsell.Action.EditPhoneNumber,แก้ไขหมายเลขโทรศัพท์
 Feature.VerificationUpsell.Action.EnableVoice,เปิดใช้งานการแชทด้วยเสียง
 Feature.VerificationUpsell.Action.Logout,ลงชื่อออกเลย
@@ -5536,7 +5482,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,เข้าร่วมเซิร์ฟเวอร์ใหม่
 InGame.ConnectionError.Action.JoinTheLine,เข้าคิว
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,
+InGame.ConnectionError.Action.Restart,รีสตาร์ท
 InGame.ConnectionError.Action.ViewCollaborators,ดูผู้ร่วมงาน
 InGame.ConnectionError.AndroidAnticheatKick,Roblox ได้ตรวจพบไฟล์ที่หายไปหรือเสียหาย โปรดถอนการติดตั้งและติดตั้ง Roblox ใหม่จาก App Store อย่างเป็นทางการ
 InGame.ConnectionError.AndroidEmulatorKick,เราไม่อนุญาตให้บัญชีที่ไม่มีสิทธิเข้าถึงการแก้ไขสถานที่ใช้โปรแกรมจำลอง หากคุณไม่ได้ใช้โปรแกรมจำลอง โปรดติดต่อฝ่ายบริการช่วยเหลือลูกค้าโดยแจ้งรหัสข้อผิดพลาดนี้เพื่อแจ้งให้เราทราบ

@@ -9,8 +9,10 @@ local NumberLocalization = require(Parent1.Localization).NumberLocalization
 local ConstantsModule = require(Parent.Common.Constants)
 local FormatStatStringModule = require(Parent.Common.FormatStatString)
 local LeaderboardRowShellModule = require(Parent.Components.Presentation.LeaderboardRowShell)
+local LeaderboardTextCellModule = require(Parent.Components.Presentation.LeaderboardTextCell)
 local PeopleCellModule = require(Parent.Components.Presentation.PeopleCell)
 local FFlagPlayerListPlatformLeaderboardAbbreviateScoresModule = require(Parent.Flags.FFlagPlayerListPlatformLeaderboardAbbreviateScores)
+local FFlagPlayerListContrastingTeamTextModule = require(Parent.Flags.FFlagPlayerListContrastingTeamText)
 local Signal = SignalsModule.createSignal(nil)
 local PlatformLeaderboardUnrankedLabel = game:DefineFastString("PlatformLeaderboardUnrankedLabel", "100+")
 local Signal1 = SignalsModule.createSignal(nil)
@@ -30,13 +32,25 @@ local function rankToLayoutOrder(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), Signal (copy), Signal1 (copy), ReactModule (copy), formatScoreCell (copy), formatRankCell (copy), rankToLayoutOrder (copy), ConstantsModule (copy), LeaderboardRowShellModule (copy), Text (copy), PeopleCellModule (copy)
+	-- upvalues: SignalsReactModule (copy), Signal (copy), Signal1 (copy), ReactModule (copy), formatScoreCell (copy), formatRankCell (copy), rankToLayoutOrder (copy), ConstantsModule (copy), LeaderboardRowShellModule (copy), FFlagPlayerListContrastingTeamTextModule (copy), Text (copy), LeaderboardTextCellModule (copy), PeopleCellModule (copy)
 	local IsIsHeader = p1.isHeader == true
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(p1.scoreGetter or Signal)
 	local UseSignalBindingResult1 = SignalsReactModule.useSignalBinding(p1.rankGetter or Signal1)
 	local ScoreLabel = p1.scoreLabel
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: IsIsHeader (copy), ScoreLabel (copy), UseSignalBindingResult (copy), formatScoreCell (upval)
+		return if IsIsHeader then ScoreLabel or "-" else UseSignalBindingResult:map(formatScoreCell)
+	end, { IsIsHeader, UseSignalBindingResult, ScoreLabel })
 	local RankHeaderText = p1.rankHeaderText
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: IsIsHeader (copy), RankHeaderText (copy), UseSignalBindingResult1 (copy), formatRankCell (upval)
+		return if IsIsHeader then RankHeaderText or "Rank" else UseSignalBindingResult1:map(formatRankCell)
+	end, { IsIsHeader, UseSignalBindingResult1, RankHeaderText })
+	local SizeFullTextCaptionSmallTextAlignXLeftContentMuted: string = if IsIsHeader then "size-full text-caption-small text-align-x-left content-muted" else "size-full text-body-small text-align-x-left content-default"
+	local SizeFullTextCaptionSmallTextAlignXRightContentMuted: string = if IsIsHeader then "size-full text-caption-small text-align-x-right content-muted" else "size-full text-body-small text-align-x-right content-default"
 	local RowHeight = p1.rowHeight or (if IsIsHeader then ConstantsModule.PLATFORM_HEADER_HEIGHT else ConstantsModule.PLATFORM_ROW_HEIGHT)
+	local RankWidth = p1.rankWidth or ConstantsModule.PLATFORM_RANK_WIDTH
+	local ScoreWidth = p1.scoreWidth or ConstantsModule.PLATFORM_SCORE_WIDTH
 	
 	return ReactModule.createElement(LeaderboardRowShellModule, {
 		rowHeight = RowHeight,
@@ -48,18 +62,21 @@ return ReactModule.memo(function(p1)
 		showDivider = p1.showDivider == true,
 		flexTag = ConstantsModule.PLATFORM_ROW_FLEX_TAG
 	}, {
-		RankCell = ReactModule.createElement(Text, {
+		RankCell = if FFlagPlayerListContrastingTeamTextModule then ReactModule.createElement(Text, {
 			LayoutOrder = 1,
-			Text = ReactModule.useMemo(function()
-				-- upvalues: IsIsHeader (copy), RankHeaderText (copy), UseSignalBindingResult1 (copy), formatRankCell (upval)
-				return if IsIsHeader then RankHeaderText or "Rank" else UseSignalBindingResult1:map(formatRankCell)
-			end, { IsIsHeader, UseSignalBindingResult1, RankHeaderText }),
-			Size = UDim2.fromOffset(p1.rankWidth or ConstantsModule.PLATFORM_RANK_WIDTH, RowHeight),
+			Text = UseMemoResult1,
+			Size = UDim2.fromOffset(RankWidth, RowHeight),
 			tag = {
 				["text-align-x-left clip"] = true,
 				["text-caption-small content-muted"] = IsIsHeader,
 				["text-body-small content-default"] = not IsIsHeader
 			}
+		}) else ReactModule.createElement(LeaderboardTextCellModule, {
+			layoutOrder = 1,
+			text = UseMemoResult1,
+			width = RankWidth,
+			rowHeight = RowHeight,
+			textTag = SizeFullTextCaptionSmallTextAlignXLeftContentMuted
 		}),
 		PeopleCell = ReactModule.createElement(PeopleCellModule, {
 			layoutOrder = 2,
@@ -67,18 +84,21 @@ return ReactModule.memo(function(p1)
 			textTag = if IsIsHeader then "size-full text-caption-small text-align-x-left content-muted" else nil,
 			truncate = not IsIsHeader
 		}),
-		ScoreCell = ReactModule.createElement(Text, {
+		ScoreCell = if FFlagPlayerListContrastingTeamTextModule then ReactModule.createElement(Text, {
 			LayoutOrder = 3,
-			Text = ReactModule.useMemo(function()
-				-- upvalues: IsIsHeader (copy), ScoreLabel (copy), UseSignalBindingResult (copy), formatScoreCell (upval)
-				return if IsIsHeader then ScoreLabel or "-" else UseSignalBindingResult:map(formatScoreCell)
-			end, { IsIsHeader, UseSignalBindingResult, ScoreLabel }),
-			Size = UDim2.fromOffset(p1.scoreWidth or ConstantsModule.PLATFORM_SCORE_WIDTH, RowHeight),
+			Text = UseMemoResult,
+			Size = UDim2.fromOffset(ScoreWidth, RowHeight),
 			tag = {
 				["text-align-x-right clip"] = true,
 				["text-caption-small content-muted"] = IsIsHeader,
 				["text-body-small content-default"] = not IsIsHeader
 			}
+		}) else ReactModule.createElement(LeaderboardTextCellModule, {
+			layoutOrder = 3,
+			text = UseMemoResult,
+			width = ScoreWidth,
+			rowHeight = RowHeight,
+			textTag = SizeFullTextCaptionSmallTextAlignXRightContentMuted
 		})
 	})
 end)

@@ -3,6 +3,7 @@ local Parent = ServerDrivenUi.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local CryoModule = require(Parent.Cryo)
 local AddSduiRootConfigModule = require(ServerDrivenUi.Rodux.AddSduiRootConfig)
+local RemoveSduiRootConfigModule = require(ServerDrivenUi.Rodux.RemoveSduiRootConfig)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local SduiLogger = SduiCoreSystemModule.SduiLogger
@@ -11,7 +12,7 @@ local GetItemCollectionKeyModule = require(ServerDrivenUi.DataStore.getItemColle
 return {
 	key = "SduiConfigKey",
 	reducer = function(p1, p2)
-		-- upvalues: ArgCheckModule (copy), AddSduiRootConfigModule (copy), SduiLogger (copy), SduiErrors (copy), GetItemCollectionKeyModule (copy), CryoModule (copy)
+		-- upvalues: ArgCheckModule (copy), AddSduiRootConfigModule (copy), SduiLogger (copy), SduiErrors (copy), GetItemCollectionKeyModule (copy), CryoModule (copy), RemoveSduiRootConfigModule (copy)
 		local P0 = p1 or {}
 		assert(P0, "state must exist")
 		ArgCheckModule.assert(typeof(P0) == "table", "state must be a table")
@@ -93,7 +94,17 @@ return {
 				end
 			end
 			P0 = CryoModule.Dictionary.union(P0, { [CustomFeedStoreKey] = config })
+			
+			return P0
+		else
+			if p2.type == RemoveSduiRootConfigModule.name then
+				local FeedStoreKey = p2.feedStoreKey
+				
+				if P0[FeedStoreKey] then
+					P0 = CryoModule.Dictionary.omit(P0, FeedStoreKey)
+				end
+			end
+			return P0
 		end
-		return P0
 	end
 }

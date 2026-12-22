@@ -12,6 +12,7 @@ local LoggerModule = require(script.Parent.Logger)
 local PruneConsecutiveNewLinesFunction = require(AppChat.SocialLibraries).Utils.pruneConsecutiveNewLines
 local GetModeratedMaskTextModule = require(AppChat.Utils.getModeratedMaskText)
 local FFlagAppChatEnableAutotranslationModule = require(AppChat.Flags.FFlagAppChatEnableAutotranslation)
+local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatSkipUnsupportedReplyQuoteModule = require(AppChat.Flags.FFlagAppChatSkipUnsupportedReplyQuote)
 local MessageModelModule = require(AppChat.Models.MessageModel)
 local ChatMessageContainerConstantsModule = require(script.Parent.ChatMessageContainerConstants)
@@ -119,7 +120,7 @@ function ChatMessage.init(p1)
 end
 
 function ChatMessage.render(p1)
-	-- upvalues: MessageModelModule (copy), config1 (copy), config (copy), LoggerModule (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), WithStyleFunction (copy), RoactModule (copy), ChatMessageContainerModule (copy), CryoModule (copy), ReactModule (copy), BUBBLEPADDING (copy), FFlagAppChatEnableAutotranslationModule (copy)
+	-- upvalues: MessageModelModule (copy), config1 (copy), config (copy), LoggerModule (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), WithStyleFunction (copy), RoactModule (copy), ChatMessageContainerModule (copy), CryoModule (copy), ReactModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), BUBBLEPADDING (copy), FFlagAppChatEnableAutotranslationModule (copy)
 	local Props = p1.props
 	local Config = if Props and Props.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[Props.messageType]
 	local MessageMaxWidthResult = p1.messageMaxWidth(p1.props.wideMode, p1.props.parentWidth)
@@ -141,7 +142,7 @@ function ChatMessage.render(p1)
 		end
 	end
 	return WithStyleFunction(function(p2)
-		-- upvalues: RoactModule (upval), ChatMessageContainerModule (upval), CryoModule (upval), p1 (copy), MessageMaxWidthResult (copy), Config (copy), ReactModule (upval), Content (ref), MessageModelModule (upval), config1 (upval), config (upval), BUBBLEPADDING (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (copy)
+		-- upvalues: RoactModule (upval), ChatMessageContainerModule (upval), CryoModule (upval), p1 (copy), MessageMaxWidthResult (copy), Config (copy), ReactModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), Content (ref), MessageModelModule (upval), config1 (upval), config (upval), BUBBLEPADDING (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (copy)
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		local ScaledBaseSize1 = p2.Font.BaseSize * p2.Font.BodySmall.RelativeSize
 		
@@ -152,13 +153,13 @@ function ChatMessage.render(p1)
 			isPending = p1.props.isSending or (p1.props.moderated or p1.props.failed),
 			visibility = p1.props.visibility,
 			renderMessage = function(p3, p4)
-				-- upvalues: ReactModule (upval), CryoModule (upval), p1 (upval), Content (upval), RoactModule (upval), MessageModelModule (upval), config1 (upval), config (upval), p2 (copy), BUBBLEPADDING (upval), MessageMaxWidthResult (upval), ScaledBaseSize1 (copy), Config (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (upval), ScaledBaseSize (copy)
+				-- upvalues: ReactModule (upval), CryoModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), Content (upval), RoactModule (upval), MessageModelModule (upval), config1 (upval), config (upval), p2 (copy), BUBBLEPADDING (upval), MessageMaxWidthResult (upval), ScaledBaseSize1 (copy), Config (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (upval), ScaledBaseSize (copy)
 				local CreateElementFunction = ReactModule.createElement
 				local v1 = "ImageButton"
 				local JoinResult = CryoModule.Dictionary.join({
 					BackgroundTransparency = 1,
-					Selectable = false,
-					AutomaticSize = Enum.AutomaticSize.XY
+					AutomaticSize = Enum.AutomaticSize.XY,
+					Selectable = not FFlagAppChatConsoleFocusFixesModule and nil
 				}, if p3 then p3 else {})
 				local config2 = {
 					UIListLayout = ReactModule.createElement("UIListLayout", {

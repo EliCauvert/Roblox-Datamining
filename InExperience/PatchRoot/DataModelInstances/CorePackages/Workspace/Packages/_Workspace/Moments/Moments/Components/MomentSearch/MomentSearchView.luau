@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,7 +14,7 @@ local _ = require(Moments.Components.Feed.FeedTypes)
 local MomentsFeedSurfaceModule = require(Moments.Components.MomentsFeedSurface)
 local MomentsBackHeaderModule = require(Moments.Components.MomentsBackHeader)
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
-local FFlagMomentsSearchInterface = SharedFlagsModule.FFlagMomentsSearchInterface
+local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local ScrollView = FoundationModule.ScrollView
@@ -26,13 +25,13 @@ local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 }
 
-if not FFlagMomentsSearchInterface then
+if not FFlagMomentsSearchInterfaceModule then
 	EventMap[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 end
 local function noop() end
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterface (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
 	local IsPopover = p1.presentation == "popover"
 	local OnCancel = p1.onCancel or p1.onBack
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
@@ -97,9 +96,9 @@ return function(p1)
 	end
 	local IsError = p1.status == "error"
 	local NoHasMore: boolean = p1.status == "ready" and #p1.results == 0 and not p1.hasMore
-	local ShowLoadMore = if FFlagMomentsSearchInterface and p1.showLoadMore ~= nil then p1.showLoadMore else p1.hasMore
+	local ShowLoadMore = if FFlagMomentsSearchInterfaceModule and p1.showLoadMore ~= nil then p1.showLoadMore else p1.hasMore
 	local ShowLanding = p1.showLanding
-	local IsPopover1 = IsPopover or FFlagMomentsSearchInterface
+	local IsPopover1 = IsPopover or FFlagMomentsSearchInterfaceModule
 	local Elements2 = {}
 	
 	if ShowLanding and #p1.recommendations == 0 then
@@ -116,8 +115,8 @@ return function(p1)
 		end
 	end
 	local Element = if p1.selectedSource == nil then nil else ReactModule.createElement(MomentsBackHeaderModule, { onBack = p1.onCloseViewer })
-	local v1: boolean = not FFlagMomentsSearchInterface and #p1.recommendations > 0
-	local ShowLanding1 = FFlagMomentsSearchInterface and (IsPopover and ShowLanding)
+	local v1: boolean = not FFlagMomentsSearchInterfaceModule and #p1.recommendations > 0
+	local ShowLanding1 = FFlagMomentsSearchInterfaceModule and (IsPopover and ShowLanding)
 	local config1 = {
 		RecommendedTitle = if ShowLanding then ReactModule.createElement(View, {
 			LayoutOrder = 1,
@@ -203,7 +202,7 @@ return function(p1)
 			Back = if IsPopover then nil else ReactModule.createElement(FoundationModule.IconButton, {
 				LayoutOrder = 1,
 				testId = "--moments-search-back",
-				icon = if FFlagMomentsSearchInterface then BuilderIconsModule.Icon.ArrowLargeLeft else BuilderIconsModule.Icon.ChevronLargeLeft,
+				icon = if FFlagMomentsSearchInterfaceModule then BuilderIconsModule.Icon.ArrowLargeLeft else BuilderIconsModule.Icon.ChevronLargeLeft,
 				onActivated = p1.onBack
 			}),
 			InputGrow = ReactModule.createElement(View, { LayoutOrder = 2, tag = "fill size-0-0 auto-y" }, {
@@ -295,7 +294,6 @@ return function(p1)
 				Inset = ReactModule.createElement(MomentOverlayInsetContextModule.Context.Provider, { value = p1.bottomInset }, {
 					Feed = ReactModule.createElement(MomentsFeedSurfaceModule, {
 						source = p1.selectedSource,
-						telemetry = p1.telemetry,
 						initialIndex = p1.selectedIndex,
 						active = p1.playbackActive,
 						playbackActive = p1.playbackActive,

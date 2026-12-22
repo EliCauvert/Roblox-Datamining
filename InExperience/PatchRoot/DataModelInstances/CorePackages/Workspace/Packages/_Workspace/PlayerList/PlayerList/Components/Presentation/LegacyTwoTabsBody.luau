@@ -1,6 +1,7 @@
 ﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
+local SignalsReactModule = require(Parent1.SignalsReact)
 local FoundationModule = require(Parent1.Foundation)
 local FoundationProvider = FoundationModule.FoundationProvider
 local View = FoundationModule.View
@@ -8,14 +9,17 @@ local Theme = FoundationModule.Enums.Theme
 local LocalizationService = game:GetService("LocalizationService")
 local InExperienceLocalesModule = require(Parent1.InExperienceLocales)
 local LocalizationProvider = require(Parent1.Localization).LocalizationProvider
+local UseLegacyVisibilityMirrorModule = require(Parent.Hooks.useLegacyVisibilityMirror)
 local LeaderboardTabsModule = require(Parent.Components.Presentation.LeaderboardTabs)
 local PlatformLeaderboardViewModule = require(Parent.Components.Presentation.PlatformLeaderboardView)
 local ConstantsModule = require(Parent.Common.Constants)
+local FFlagPlayerListFixPlatformLeaderboardSizingModule = require(Parent.Flags.FFlagPlayerListFixPlatformLeaderboardSizing)
 local FFlagPlayerListLocalizeGameTextModule = require(Parent.Flags.FFlagPlayerListLocalizeGameText)
+local FFlagPlayerListTwoTabsOnLegacyPerformanceModule = require(Parent.Flags.FFlagPlayerListTwoTabsOnLegacyPerformance)
 local FFlagPlatformLeaderboardsExposure3EnabledModule = require(Parent.Flags.FFlagPlatformLeaderboardsExposure3Enabled)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), ConstantsModule (copy), View (copy), PlatformLeaderboardViewModule (copy), LeaderboardTabsModule (copy), FFlagPlatformLeaderboardsExposure3EnabledModule (copy), LocalizationProvider (copy), FoundationProvider (copy), Theme (copy)
+	-- upvalues: ReactModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), FFlagPlayerListTwoTabsOnLegacyPerformanceModule (copy), UseLegacyVisibilityMirrorModule (copy), SignalsReactModule (copy), FFlagPlayerListFixPlatformLeaderboardSizingModule (copy), ConstantsModule (copy), View (copy), PlatformLeaderboardViewModule (copy), LeaderboardTabsModule (copy), FFlagPlatformLeaderboardsExposure3EnabledModule (copy), LocalizationProvider (copy), FoundationProvider (copy), Theme (copy)
 	local Server, Server2 = ReactModule.useState("server")
 	local UseMemoResult = if FFlagPlayerListLocalizeGameTextModule then ReactModule.useMemo(function()
 		-- upvalues: InExperienceLocalesModule (upval), LocalizationService (upval)
@@ -25,7 +29,7 @@ return ReactModule.memo(function(p1)
 		-- upvalues: Server2 (copy)
 		Server2("server")
 	end, {})
-	local IsVisible = p1.isVisible
+	local IsVisible = if FFlagPlayerListTwoTabsOnLegacyPerformanceModule then p1.isVisible else SignalsReactModule.useSignalState((UseLegacyVisibilityMirrorModule(p1.isVisible)))
 	local IsServer: boolean = Server == "server" or not IsVisible
 	local NoPlatformBodyHeight = p1.platformBodyHeight == nil
 	local Frame = nil
@@ -42,7 +46,7 @@ return ReactModule.memo(function(p1)
 		local Friends: string = if Server == "friends" then "Friends" else "Global"
 		local PlatformBodyHeight = p1.platformBodyHeight
 		
-		if PlatformBodyHeight ~= nil then
+		if FFlagPlayerListFixPlatformLeaderboardSizingModule and PlatformBodyHeight ~= nil then
 			PlatformBodyHeight = math.max(PlatformBodyHeight, ConstantsModule.PLATFORM_BODY_MIN_HEIGHT)
 		end
 		Frame = ReactModule.createElement("Frame", {

@@ -39,6 +39,7 @@ local SquadAddFriendsIconButtonModule = require(AppChat.Components.Squads.SquadA
 local ProviderModule = require(AppChat.Contexts.ChatPagePadding.Provider)
 local ChatDetailsTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatDetailsTelemetryLayer)
 local ChatDetailsTelemetryStateModule = require(AppChat.Contexts.TelemetryState.ChatDetailsTelemetryState)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local BlockingModal = require(Parent.SocialBlockingModal).BlockingModal
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
@@ -46,6 +47,8 @@ local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
 local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAppIaScrollAwayFixSocial = SharedFlagsModule.FFlagAppIaScrollAwayFixSocial
 local FFlagEnablePartyVoiceChangersInLua = SharedFlagsModule.FFlagEnablePartyVoiceChangersInLua
+local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
+local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local function AppChatNavigatorTelemetryProviders(p1)
@@ -180,7 +183,7 @@ local function _(p1)
 end
 
 function ChatLandingStackNavigatorConnector.render(p1)
-	-- upvalues: FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagAppIaScrollAwayFixSocial (copy), RoactNavigationModule (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), RoactModule (copy), SystemMenuTopBarModule (copy), ChatConversationTopBarModule (copy), ChatLandingTopBarModule (copy), ChatTopBarBaseModule (copy), ReactModule (copy), SquadAddFriendsIconButtonModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), AppChatNavigatorTelemetryProviders (copy), ProviderModule (copy)
+	-- upvalues: FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagAppIaScrollAwayFixSocial (copy), RoactNavigationModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), RoactModule (copy), SystemMenuTopBarModule (copy), ChatConversationTopBarModule (copy), ChatLandingTopBarModule (copy), ChatTopBarBaseModule (copy), ReactModule (copy), SquadAddFriendsIconButtonModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), AppChatNavigatorTelemetryProviders (copy), ProviderModule (copy), FFlagAppChatConsoleFocusFixesModule (copy)
 	local IsInExperienceScreenProps = if FFlagAppIaScrollAway then p1.props.navigation.getScreenProps("isInExperience", false) else nil
 	local ScrollAwayEnabled = FFlagAppIaScrollAway and (not IsInExperienceScreenProps and AppNavBarModule.getScrollAwayEnabled())
 	
@@ -189,7 +192,10 @@ function ChatLandingStackNavigatorConnector.render(p1)
 		ScrollAwayEnabled = ScrollAwayEnabled and ActiveChildNavigationOptions.tabBarVisible
 	end
 	local Element = nil
-	AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
+	
+	if FFlagAppChatPerfTrackingModule then
+		AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
+	end
 	local Navigation = p1.props.navigation
 	local State = Navigation and Navigation.state
 	local RouteName = nil
@@ -253,7 +259,8 @@ function ChatLandingStackNavigatorConnector.render(p1)
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(1, 0, 1, 0)
+		Size = UDim2.new(1, 0, 1, 0),
+		ClipsDescendants = not FFlagAppChatConsoleFocusFixesModule or nil
 	}, {
 		ChatLandingStackNavigator = RoactModule.createElement(AppChatNavigatorTelemetryProviders, {}, {
 			layout = if FFlagAppIaScrollAway and ScrollAwayEnabled then nil else RoactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
@@ -387,6 +394,6 @@ if FFlagEnablePartyVoiceChangersInLua then
 	})
 end
 return RoactNavigationModule.createRobloxStackNavigator(List, {
-	defaultNavigationOptions = { absorbInputSelectable = false },
+	defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
 	mode = RoactNavigationModule.StackPresentationStyle.Overlay
 })

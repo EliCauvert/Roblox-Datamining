@@ -3,6 +3,7 @@ local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local ConversationModule = require(AppChat.Models.Conversation)
+local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
 local CreateConversationModule = require(AppChat.Conversations.Thunks.createConversation)
 local CreateFriendConversationModule = require(AppChat.Conversations.Thunks.createFriendConversation)
 local ModerationType = require(AppChat.Models.ConversationChannels).ModerationType
@@ -12,12 +13,12 @@ local GetConversationTitleModule = require(AppChat.Conversations.getConversation
 local NavigateIntoSquadLobbyModule = require(AppChat.Conversations.Thunks.NavigateIntoSquadLobby)
 local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationFromId)
 local UseGetConversationHasGroupUpFromIdModule = require(AppChat.Hooks.useGetConversationHasGroupUpFromId)
+local UseIsUserPendingModule = require(AppChat.Hooks.useIsUserPending)
 local UseIsChatEnabledModule = require(AppChat.Hooks.useIsChatEnabled)
 local UseIsChatUserMessagesEnabledModule = require(AppChat.Hooks.useIsChatUserMessagesEnabled)
 local UseChatSettingsRetrievalStatusModule = require(AppChat.Hooks.useChatSettingsRetrievalStatus)
 local FFlagReadAppChatFetchingVariable = require(Parent.SharedFlags).FFlagReadAppChatFetchingVariable
 local FFlagAppChatNavigateBackIfOSAUnacknowledged = require(Parent.SharedFlags).FFlagAppChatNavigateBackIfOSAUnacknowledged
-local ConversationHasSquadAccessModule = require(AppChat.Utils.conversationHasSquadAccess)
 local ShouldShowOSAForConversationModule = require(AppChat.Utils.shouldShowOSAForConversation)
 local GetOverlayStoreModule = require(AppChat.Stores.GetOverlayStore)
 local OverlayTypesModule = require(AppChat.Stores.GetOverlayStore.OverlayTypes)
@@ -54,11 +55,18 @@ return {
 		-- upvalues: UseGetConversationHasGroupUpFromIdModule (copy)
 		return UseGetConversationHasGroupUpFromIdModule(p1)
 	end,
-	useParentChannelHasSquadAccess = function(p1)
-		-- upvalues: UseGetConversationFromIdModule (copy), ConversationHasSquadAccessModule (copy)
+	useParentChannelHasSquadAccess = function(p1): boolean
+		-- upvalues: UseGetConversationFromIdModule (copy), ConversationChannelsModule (copy), UseIsUserPendingModule (copy)
 		assert(p1 ~= nil, "Missing parent channel ID")
+		local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(p1) or {}
 		
-		return ConversationHasSquadAccessModule(UseGetConversationFromIdModule(p1) or {})
+		if UseGetConversationFromIdModuleResult.source == "friends" then
+			return true
+		else
+			local IsParticipantPendingStatusMatch = UseGetConversationFromIdModuleResult.participantPendingStatus == ConversationChannelsModule.UserPendingStatus.Pending
+			
+			return not UseIsUserPendingModule(UseGetConversationFromIdModuleResult) and not IsParticipantPendingStatusMatch
+		end
 	end,
 	useParentChannelIsPartyVoiceEligible = function(p1)
 		-- upvalues: UseGetConversationFromIdModule (copy), ModerationType (copy)

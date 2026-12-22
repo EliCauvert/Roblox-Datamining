@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Button = FoundationModule.Button
@@ -7,7 +8,8 @@ local View = FoundationModule.View
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local IconName = FoundationModule.Enums.IconName
-local Medium = FoundationModule.Enums.InputSize.Medium
+local InputSize = FoundationModule.Enums.InputSize
+local Medium = if require(MomentsCreation.Flags.FFlagMomentsTTSCompactActionBar) then InputSize.Medium else InputSize.Large
 
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy), Button (copy), FillBehavior (copy), Medium (copy), IconButton (copy), IconName (copy), ButtonVariant (copy)

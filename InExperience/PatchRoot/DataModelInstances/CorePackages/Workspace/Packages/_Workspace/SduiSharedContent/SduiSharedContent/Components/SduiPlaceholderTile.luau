@@ -2,11 +2,10 @@
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local _ = require(Parent.SduiCompat)
-local FFlagSduiGameTileLoadingPlaceholder = require(Parent.SharedFlags).FFlagSduiGameTileLoadingPlaceholder
 local SduiPlaceholderModule = require(script.Parent.SduiPlaceholder)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), SduiPlaceholderModule (copy), FFlagSduiGameTileLoadingPlaceholder (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), SduiPlaceholderModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ImageAspectRatio = if p1.imageAspectRatio and p1.imageAspectRatio > 0 then p1.imageAspectRatio else 1
 	local ScaledScale = (p1.lineHeight or 8) * UseTokensResult.Config.UI.Scale
@@ -43,7 +42,6 @@ return ReactModule.memo(function(p1)
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		AutomaticSize = if FFlagSduiGameTileLoadingPlaceholder then p1.automaticSize else nil,
 		LayoutOrder = p1.layoutOrder,
 		Position = p1.position,
 		Size = p1.size or UDim2.fromScale(1, 1),

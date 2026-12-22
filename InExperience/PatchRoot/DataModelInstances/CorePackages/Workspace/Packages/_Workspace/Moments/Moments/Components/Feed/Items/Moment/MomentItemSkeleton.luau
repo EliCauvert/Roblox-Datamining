@@ -1,5 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -16,11 +16,11 @@ local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
 local MomentLayoutModule = require(script.Parent.momentLayout)
 local MomentOverlayInsetContextModule = require(script.Parent.MomentOverlayInsetContext)
 local MomentPushedFeedSafeAreaContextModule = require(script.Parent.MomentPushedFeedSafeAreaContext)
-local FFlagMomentsFeedAboveNavBar = SharedFlagsModule.FFlagMomentsFeedAboveNavBar
-local FFlagMomentsHideNavBarOnScroll = SharedFlagsModule.FFlagMomentsHideNavBarOnScroll
+local FFlagMomentsFeedAboveNavBarModule = require(Moments.Flags.FFlagMomentsFeedAboveNavBar)
+local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), UseCompositionLayoutFunction (copy), UseDeviceInsetsFunction (copy), FormFactor (copy), ReactModule (copy), MomentPushedFeedSafeAreaContextModule (copy), MomentOverlayInsetContextModule (copy), FFlagMomentsHideNavBarOnScroll (copy), FFlagMomentsFeedAboveNavBar (copy), View (copy), Skeleton (copy), Radius (copy), MomentLayoutModule (copy), GradientBackdrop (copy)
+	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), UseCompositionLayoutFunction (copy), UseDeviceInsetsFunction (copy), FormFactor (copy), ReactModule (copy), MomentPushedFeedSafeAreaContextModule (copy), MomentOverlayInsetContextModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), FFlagMomentsFeedAboveNavBarModule (copy), View (copy), Skeleton (copy), Radius (copy), MomentLayoutModule (copy), GradientBackdrop (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseFormFactorResult = UseFormFactorFunction()
 	local UseCompositionLayoutResult = UseCompositionLayoutFunction()
@@ -36,11 +36,11 @@ return function(p1)
 	local UseMomentPushedFeedSafeAreaResult = MomentPushedFeedSafeAreaContextModule.useMomentPushedFeedSafeArea()
 	local UseDeviceInsetsResult1 = if UseMomentPushedFeedSafeAreaResult == nil then UseDeviceInsetsResult else UseMomentPushedFeedSafeAreaResult
 	local UseMomentOverlayInsetResult: number = MomentOverlayInsetContextModule.useMomentOverlayInset()
-	local UseMomentOverlayInsetRatioResult = if FFlagMomentsHideNavBarOnScroll then MomentOverlayInsetContextModule.useMomentOverlayInsetRatio() else nil
+	local UseMomentOverlayInsetRatioResult = if FFlagMomentsHideNavBarOnScrollModule then MomentOverlayInsetContextModule.useMomentOverlayInsetRatio() else nil
 	local UseMomentOverlayInsetResult1: number = UseMomentOverlayInsetResult
 	local IsUseMomentOverlayInsetResultAbove = UseMomentOverlayInsetResult1 > 0
 	
-	if FFlagMomentsFeedAboveNavBar then
+	if FFlagMomentsFeedAboveNavBarModule then
 		UseMomentOverlayInsetResult1 = 0
 		IsUseMomentOverlayInsetResultAbove = UseMomentOverlayInsetResult > 0
 	end

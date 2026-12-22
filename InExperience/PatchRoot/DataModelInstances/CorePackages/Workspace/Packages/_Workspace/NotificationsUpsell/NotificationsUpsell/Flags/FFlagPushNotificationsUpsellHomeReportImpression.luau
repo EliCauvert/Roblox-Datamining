@@ -1,3 +1,0 @@
-﻿local FFlagPushNotificationsUpsellHomePromptsExperiment = require(script.Parent.Parent.Parent.SharedFlags).FFlagPushNotificationsUpsellHomePromptsExperiment
-
-return game:DefineFastFlag("PushNotificationsUpsellHomeReportImpression", false) and FFlagPushNotificationsUpsellHomePromptsExperiment

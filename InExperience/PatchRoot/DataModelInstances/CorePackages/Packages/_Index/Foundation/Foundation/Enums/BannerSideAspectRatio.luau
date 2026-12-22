@@ -1,1 +1,0 @@
-﻿return { Ratio1x1 = "1:1", Ratio16x9 = "16:9" }

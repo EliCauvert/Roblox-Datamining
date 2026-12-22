@@ -3,7 +3,7 @@ local _ = require(script.Types)
 local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
 local FFlagAXIaBEnableShopContext = require(Parent.AvatarExperienceFlags).FFlagAXIaBEnableShopContext
 local FFlagSocialEnableProfileInspectAndBuy1 = FFlagSocialEnableProfileInspectAndBuy or FFlagAXIaBEnableShopContext
-local FFlagInspectAndBuyPackageLazyExportsModule = require(script.Flags.FFlagInspectAndBuyPackageLazyExports)
+local _ = require(script.Stores.createItemSelectionStore)
 
 return {
 	Enums = {
@@ -11,7 +11,7 @@ return {
 		ViewType = require(script.Enums.ViewType),
 		InspectAndBuyVersion = require(script.Enums.InspectAndBuyVersion)
 	},
-	Utils = if FFlagInspectAndBuyPackageLazyExportsModule then nil else {
+	Utils = {
 		getPriceStatus = require(script.Utils.getPriceStatus),
 		getPriceStatusInShop = if FFlagSocialEnableProfileInspectAndBuy1 then require(script.Utils.getPriceStatusInShop) else nil,
 		getPriceLineContent = if FFlagSocialEnableProfileInspectAndBuy1 then require(script.Utils.getPriceLineContent) else nil,
@@ -26,18 +26,18 @@ return {
 		selectItemDataForTryOnItems = require(script.Utils.selectItemDataForTryOnItems),
 		formatNumber = require(script.Utils.formatNumber)
 	},
-	Hooks = if FFlagInspectAndBuyPackageLazyExportsModule then nil else {
+	Hooks = {
 		useViewBreakpoints = require(script.Hooks.useViewBreakpoints),
 		useResponsivePanelLayoutProps = require(script.Components.useResponsivePanelLayoutProps),
 		useInspectAndBuyFocusNavigation = require(script.Hooks.useInspectAndBuyFocusNavigation)
 	},
-	Components = if FFlagInspectAndBuyPackageLazyExportsModule then nil else {
+	Components = {
 		BuyActionBar = require(script.Components.Common.BuyActionBar),
 		ResponsivePanelLayout = require(script.Components.Common.ResponsivePanelLayout),
 		SelectableItemCardRow = require(script.Components.Common.SelectableItemCardRow.SelectableCardRowContainer),
 		SelectableItemCardList = require(script.Components.Common.SelectableItemCardList.SelectableItemCardList)
 	},
-	Contexts = if FFlagInspectAndBuyPackageLazyExportsModule then nil else {
+	Contexts = {
 		ItemSelectionStoreContext = require(script.Contexts.ItemSelectionStoreContext)
 	},
 	Constants = require(script.Constants),

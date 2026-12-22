@@ -28,6 +28,7 @@ local FFlagExpChatPresetChatEnabled = ExpChatSharedModule.Flags.FFlagExpChatPres
 local FFlagExpChatTopBannerForPresetChatAccessModule = require(ExpChat.Flags.FFlagExpChatTopBannerForPresetChatAccess)
 local UseIsARButtonVisibleModule = require(ExpChat.useIsARButtonVisible)
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
+local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatPerfTrackerTabName
 local FFlagExpChatRewriteInlineModule = require(ExpChat.Flags.FFlagExpChatRewriteInline)
 local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags.GetFFlagTextChatEnableUniverseChatTabs
 local FFlagExpChatUseUnifiedTooltipStore = ExpChatSharedModule.Flags.FFlagExpChatUseUnifiedTooltipStore
@@ -44,7 +45,7 @@ local config = {
 }
 
 return (ReactModule.memo(function(p1)
-	-- upvalues: Dictionary (copy), config (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), GetGlobalChatTooltipStoreModule (copy), ReactModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), FFlagExpChatEnableV2ChatWindowModule (copy), GetMessagesStoreModule (copy), List (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagEnableChatLineReportingFunction (copy), UseUserExperimentFunction (copy), FStringReportingIXPLayer (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), ExpChatPerfTracker (copy), FFlagExpChatRewriteInlineModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), TopBannerModule (copy), ScrollingViewModule (copy), TextChatService (copy), GlobalChatTooltipModule (copy)
+	-- upvalues: Dictionary (copy), config (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), GetGlobalChatTooltipStoreModule (copy), ReactModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), FFlagExpChatEnableV2ChatWindowModule (copy), GetMessagesStoreModule (copy), List (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagEnableChatLineReportingFunction (copy), UseUserExperimentFunction (copy), FStringReportingIXPLayer (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatPerfTracker (copy), FFlagExpChatRewriteInlineModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), TopBannerModule (copy), ScrollingViewModule (copy), TextChatService (copy), GlobalChatTooltipModule (copy)
 	local JoinResult = Dictionary.join(config, p1)
 	local ChatWindowSettings = JoinResult.chatWindowSettings
 	local BackgroundTransparency = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundTransparency
@@ -146,10 +147,10 @@ return (ReactModule.memo(function(p1)
 		JoinResult.activateWhisperMode
 	} else nil)
 	local SelectedChannelName = JoinResult.selectedChannelName or "UNKNOWN_TAB"
-	local config1 = { tabName = SelectedChannelName }
+	local Config = if FFlagExpChatPerfTrackerTabName then { tabName = SelectedChannelName } else nil
 	ReactModule.useEffect(function()
-		-- upvalues: ExpChatPerfTracker (upval), config1 (copy)
-		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowMountTTI, {}, config1)
+		-- upvalues: ExpChatPerfTracker (upval), Config (copy)
+		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowMountTTI, {}, Config)
 		
 		return function()
 			-- upvalues: ExpChatPerfTracker (upval)
@@ -157,10 +158,10 @@ return (ReactModule.memo(function(p1)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: ExpChatPerfTracker (upval), SelectedChannelName (copy), config1 (copy)
-		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = SelectedChannelName }, config1)
+		-- upvalues: ExpChatPerfTracker (upval), SelectedChannelName (copy), Config (copy)
+		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = SelectedChannelName }, Config)
 	end, { SelectedChannelName })
-	local Config = if FFlagExpChatEnableV2ChatWindowModule then {
+	local Config1 = if FFlagExpChatEnableV2ChatWindowModule then {
 		showTranslationButton = JoinResult.showTranslationButton,
 		chatWindowSettings = JoinResult.chatWindowSettings,
 		textTransparency = JoinResult.textTransparency,
@@ -171,7 +172,7 @@ return (ReactModule.memo(function(p1)
 		selectedChannelName = if GetFFlagTextChatEnableUniverseChatTabsFunction() then JoinResult.selectedChannelName else nil,
 		historicalMessageCountSignal = if FFlagExpChatRenderHistoricalMessagesModule then GetMessagesStoreModule(false).getHistoricalWindowMessageCount else nil
 	} else {}
-	Config.messageComponentsSignal = JoinResult.messageComponentsSignal
+	Config1.messageComponentsSignal = JoinResult.messageComponentsSignal
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundColor3 = BackgroundColor3,
@@ -244,7 +245,7 @@ return (ReactModule.memo(function(p1)
 				scrollToTopOnReset = JoinResult.scrollToTopOnReset,
 				onCanvasPositionChanged = JoinResult.onCanvasPositionChanged,
 				contentTopPadding = JoinResult.contentTopPadding
-			}, Config))
+			}, Config1))
 		}),
 		GlobalChatTooltip = if UseSignalStateResult1 then ReactModule.createElement(GlobalChatTooltipModule, {
 			visible = JoinResult.visible,

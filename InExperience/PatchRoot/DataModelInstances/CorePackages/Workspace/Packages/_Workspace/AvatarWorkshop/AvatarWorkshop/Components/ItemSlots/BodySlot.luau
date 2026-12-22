@@ -1,13 +1,10 @@
 ﻿local Players = game:GetService("Players")
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local ReactModule = require(AvatarWorkshop.Parent.React)
-local HumanoidDescriptionAssetsModule = require(AvatarWorkshop.Utils.HumanoidDescriptionAssets)
-local FFlagAvatarWorkshopSlotsHeadShapeModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopSlotsHeadShape)
+local ReactModule = require(script:FindFirstAncestor("AvatarWorkshop").Parent.React)
 local _Color3 = Color3.fromRGB(218, 203, 173)
 local _Color3_1 = Color3.fromRGB(163, 162, 165)
 
-local function createBodyDescription(p1)
-	-- upvalues: FFlagAvatarWorkshopSlotsHeadShapeModule (copy), HumanoidDescriptionAssetsModule (copy), _Color3_1 (copy)
+local function _(p1)
+	-- upvalues: _Color3_1 (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
 	HumanoidDescription.Head = p1.head
 	HumanoidDescription.Torso = p1.torso
@@ -15,14 +12,6 @@ local function createBodyDescription(p1)
 	HumanoidDescription.LeftArm = p1.leftArm
 	HumanoidDescription.RightLeg = p1.rightLeg
 	HumanoidDescription.LeftLeg = p1.leftLeg
-	
-	if FFlagAvatarWorkshopSlotsHeadShapeModule and p1.headShape then
-		local HeadPartDescription = HumanoidDescriptionAssetsModule.getHeadPartDescription(HumanoidDescription)
-		
-		if HeadPartDescription then
-			HeadPartDescription.HeadShape = p1.headShape
-		end
-	end
 	HumanoidDescription.HeadColor = _Color3_1
 	HumanoidDescription.TorsoColor = _Color3_1
 	HumanoidDescription.RightArmColor = _Color3_1
@@ -34,7 +23,7 @@ local function createBodyDescription(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopSlotsHeadShapeModule (copy), Players (copy), createBodyDescription (copy), _Color3 (copy)
+	-- upvalues: ReactModule (copy), Players (copy), _Color3_1 (copy), _Color3 (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -51,23 +40,36 @@ return function(p1)
 	local LeftArm = p1.leftArm
 	local RightLeg = p1.rightLeg
 	local LeftLeg = p1.leftLeg
-	local HeadShape = if FFlagAvatarWorkshopSlotsHeadShapeModule then p1.headShape else nil
 	ReactModule.useEffect(function()
-		-- upvalues: Players (upval), createBodyDescription (upval), Head (copy), Torso (copy), RightArm (copy), LeftArm (copy), RightLeg (copy), LeftLeg (copy), HeadShape (copy), UseRefResult1 (copy), UseBindingResult2 (copy)
+		-- upvalues: Players (upval), Head (copy), Torso (copy), RightArm (copy), LeftArm (copy), RightLeg (copy), LeftLeg (copy), _Color3_1 (upval), UseRefResult1 (copy), UseBindingResult2 (copy)
 		local Flag = false
 		task.spawn(function()
-			-- upvalues: Players (upval), createBodyDescription (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), HeadShape (upval), UseRefResult1 (upval), Flag (ref), UseBindingResult2 (upval)
+			-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval), UseRefResult1 (upval), Flag (ref), UseBindingResult2 (upval)
 			local Success, Result = pcall(function()
-				-- upvalues: Players (upval), createBodyDescription (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), HeadShape (upval)
-				return Players:CreateHumanoidModelFromDescriptionAsync(createBodyDescription({
+				-- upvalues: Players (upval), Head (upval), Torso (upval), RightArm (upval), LeftArm (upval), RightLeg (upval), LeftLeg (upval), _Color3_1 (upval)
+				local config = {
 					head = Head,
 					torso = Torso,
 					rightArm = RightArm,
 					leftArm = LeftArm,
 					rightLeg = RightLeg,
-					leftLeg = LeftLeg,
-					headShape = HeadShape
-				}), Enum.HumanoidRigType.R15)
+					leftLeg = LeftLeg
+				}
+				local HumanoidDescription = Instance.new("HumanoidDescription")
+				HumanoidDescription.Head = config.head
+				HumanoidDescription.Torso = config.torso
+				HumanoidDescription.RightArm = config.rightArm
+				HumanoidDescription.LeftArm = config.leftArm
+				HumanoidDescription.RightLeg = config.rightLeg
+				HumanoidDescription.LeftLeg = config.leftLeg
+				HumanoidDescription.HeadColor = _Color3_1
+				HumanoidDescription.TorsoColor = _Color3_1
+				HumanoidDescription.RightArmColor = _Color3_1
+				HumanoidDescription.LeftArmColor = _Color3_1
+				HumanoidDescription.RightLegColor = _Color3_1
+				HumanoidDescription.LeftLegColor = _Color3_1
+				
+				return Players:CreateHumanoidModelFromDescriptionAsync(HumanoidDescription, Enum.HumanoidRigType.R15)
 			end)
 			local Result1 = if Success then Result else nil
 			local Current = UseRefResult1.current
@@ -101,8 +103,7 @@ return function(p1)
 			Flag = true
 		end
 	end, {
-		Head, Torso, RightArm, LeftArm, RightLeg, LeftLeg,
-		if FFlagAvatarWorkshopSlotsHeadShapeModule then HeadShape or "" else nil
+		Head, Torso, RightArm, LeftArm, RightLeg, LeftLeg
 	})
 	
 	return ReactModule.createElement("ViewportFrame", {

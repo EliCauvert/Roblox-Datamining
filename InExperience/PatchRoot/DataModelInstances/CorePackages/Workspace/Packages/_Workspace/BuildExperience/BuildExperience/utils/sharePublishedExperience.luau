@@ -3,7 +3,7 @@ local Parent = BuildExperience.Parent
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local UniversalShareSheetModule = if require(Parent.ShareSheet.FFlagShareSheetLazyHost) then require(Parent.ShareSheet.UniversalShareSheet) else require(Parent.ShareSheet).UniversalShareSheet
+local UniversalShareSheet = require(Parent.ShareSheet).UniversalShareSheet
 local SharedFlagsModule = require(Parent.SharedFlags)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local CreateExperienceShareLinkModule = require(BuildExperience.utils.createExperienceShareLink)
@@ -21,11 +21,11 @@ local function formatSuccessSnackbarText(Entry)
 end
 
 local function sharePublishedExperience(p1, p2)
-	-- upvalues: FFlagEnableShareSheet (copy), UniversalShareSheetModule (copy), formatSuccessSnackbarText (copy), LocalizationStringsModule (copy), IsSubjectToDesktopPoliciesFunction (copy), Default (copy)
+	-- upvalues: FFlagEnableShareSheet (copy), UniversalShareSheet (copy), formatSuccessSnackbarText (copy), LocalizationStringsModule (copy), IsSubjectToDesktopPoliciesFunction (copy), Default (copy)
 	local Url: string = `https://www.roblox.com/games/{p1}`
 	
 	if FFlagEnableShareSheet then
-		UniversalShareSheetModule.show({
+		UniversalShareSheet.show({
 			context = "BuildExperienceGameShare",
 			telemetryId = tostring(p1),
 			formatSuccessSnackbarText = formatSuccessSnackbarText,
@@ -51,7 +51,7 @@ return {
 	end,
 	sharePublishedExperience = sharePublishedExperience,
 	useSharePublishedExperience = if FFlagEnableShareSheet then function(p1)
-		-- upvalues: ReactModule (copy), SignalsModule (copy), DataHydrationModule (copy), SignalsReactModule (copy), LocalizationModule (copy), LocalizationStringsModule (copy), UniversalShareSheetModule (copy), CreateExperienceShareLinkModule (copy)
+		-- upvalues: ReactModule (copy), SignalsModule (copy), DataHydrationModule (copy), SignalsReactModule (copy), LocalizationModule (copy), LocalizationStringsModule (copy), UniversalShareSheet (copy), CreateExperienceShareLinkModule (copy)
 		local Text = if p1 then tostring(p1) else nil
 		local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), Text (copy), DataHydrationModule (upval)
@@ -78,12 +78,12 @@ return {
 		local MessagePlaceholder = UseLocalizationResult.messagePlaceholder
 		
 		return ReactModule.useCallback(function(p2)
-			-- upvalues: UniversalShareSheetModule (upval), UseResult (copy), MessagePlaceholder (copy), p1 (copy), CreateExperienceShareLinkModule (upval)
+			-- upvalues: UniversalShareSheet (upval), UseResult (copy), MessagePlaceholder (copy), p1 (copy), CreateExperienceShareLinkModule (upval)
 			local function showShareSheet(Result)
-				-- upvalues: UniversalShareSheetModule (upval), p2 (copy), UseResult (upval), MessagePlaceholder (upval)
-				UniversalShareSheetModule.show({
+				-- upvalues: UniversalShareSheet (upval), p2 (copy), UseResult (upval), MessagePlaceholder (upval)
+				UniversalShareSheet.show({
 					context = "BuildExperienceGameShare",
-					recipientSource = UniversalShareSheetModule.RecipientSource.OneToOneFriends,
+					recipientSource = UniversalShareSheet.RecipientSource.OneToOneFriends,
 					telemetryId = tostring(p2),
 					formatSuccessSnackbarText = UseResult,
 					messagePlaceholder = MessagePlaceholder,

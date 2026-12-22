@@ -19,9 +19,6 @@ local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
 local _ = require(Foundation.Components.Types)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local TransientTierModule = require(Foundation.Enums.TransientTier)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
 local config = {
 	hasArrow = true,
 	side = require(Foundation.Enums.PopoverSide).Bottom,
@@ -35,21 +32,16 @@ local config1 = {
 	[RadiusModule.Medium] = "radius-medium",
 	[RadiusModule.Circle] = "radius-circle"
 }
-local StateLayer = { affordance = StateLayerAffordanceModule.None }
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), FlagsModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseTransientSlotModule (copy), TransientTierModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy), ViewModule (copy), StateLayer (copy), config1 (copy), DashModule (copy), ReactRobloxModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), FlagsModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), config1 (copy), DashModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseContextResult = ReactModule.useContext(PopoverContextModule)
 	local IsInstance = typeof(UseContextResult.anchor) == "Instance"
 	local HasArrow = if IsInstance then WithDefaultsModuleResult.hasArrow else false
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
-	local UseElevationModuleResult = if FlagsModule.FoundationSpatialModelV2 then nil else UseElevationModule(ElevationLayerModule.Popover, { stackAboveOwner = true })
-	local UseTransientSlotModuleResult = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModule({
-		tier = TransientTierModule.TetheredPopover,
-		anchor = if IsInstance then UseContextResult.anchor else nil
-	}) else nil
+	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Popover, { stackAboveOwner = true })
 	local Size200: number = UseTokensModuleResult.Size.Size_200
 	local SizeRatio = Size200 * 1.4142135623730951 / 2
 	local BackgroundStyle = WithDefaultsModuleResult.backgroundStyle or UseTokensModuleResult.Color.Surface.Surface_100
@@ -96,18 +88,27 @@ return ReactModule.forwardRef(function(p1, p2)
 			end
 		end
 	end, {})
-	local Element = if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, WithDefaultsModuleResult.children) else ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children)
-	local Element1 = if UseContextResult.isOpen then ReactModule.createElement(ViewModule, {
+	local MapResult = if FlagsModule.FoundationPopoverContentAnchorFix then ReactModule.joinBindings({
+		UseFloatingModuleResult,
+		UseFloatingModuleResult6,
+		UseFloatingModuleResult3
+	}):map(function(Entry): UDim2
+		local Entry1 = Entry[1]
+		local Entry2 = Entry[2]
+		local Entry3 = Entry[3]
+		
+		return UDim2.fromOffset(Entry1.X - Entry2.X * Entry3.X.Offset, Entry1.Y - Entry2.Y * Entry3.Y.Offset)
+	end) else nil
+	local Element = if UseContextResult.isOpen then ReactModule.createElement(ViewModule, {
 		tag = "size-full",
-		ZIndex = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.zIndex else UseElevationModuleResult.zIndex,
-		ref = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.rootRef else nil,
+		ZIndex = UseElevationModuleResult.zIndex,
 		Visible = UseFloatingModuleResult2,
 		testId = `{UseContextResult.testId}--container`
 	}, {
 		Backdrop = if WithDefaultsModuleResult.onPressedOutside and UseContextResult.isOpen then ReactModule.createElement(ViewModule, {
 			ZIndex = 1,
 			tag = "position-center-center anchor-center-center",
-			stateLayer = StateLayer,
+			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			Size = UDim2.fromScale(2, 2),
 			ref = UseResult,
 			testId = `{UseContextResult.testId}--backdrop`
@@ -133,48 +134,23 @@ return ReactModule.forwardRef(function(p1, p2)
 			backgroundStyle = BackgroundStyle,
 			testId = `{UseContextResult.testId}--arrow`
 		}) else nil,
-		Content = if FlagsModule.FoundationPopoverContentSizingWrapper then ReactModule.createElement(ViewModule, {
+		Content = ReactModule.createElement(ViewModule, {
 			ZIndex = 4,
-			tag = "size-full",
-			AnchorPoint = UseFloatingModuleResult6,
-			Position = UseFloatingModuleResult:map(function(Vector): UDim2
-				return UDim2.fromOffset(Vector.X, Vector.Y)
-			end),
-			testId = `{UseContextResult.testId}--content-wrapper`
-		}, {
-			Content = ReactModule.createElement(ViewModule, {
-				ZIndex = 4,
-				AnchorPoint = UseFloatingModuleResult6,
-				Position = UseFloatingModuleResult6:map(function(Vector): UDim2
-					return UDim2.fromScale(Vector.X, Vector.Y)
-				end),
-				selection = WithDefaultsModuleResult.selection,
-				selectionGroup = WithDefaultsModuleResult.selectionGroup,
-				sizeConstraint = { MaxSize = UseFloatingModuleResult5 },
-				stateLayer = StateLayer,
-				onActivated = if WithDefaultsModuleResult.onPressedOutside or WithDefaultsModuleResult.DO_NOT_USE_hasContentInputSink then DashModule.noop else nil,
-				backgroundStyle = BackgroundStyle,
-				tag = `auto-xy {config1[WithDefaultsModuleResult.radius]}`,
-				ref = UseStateResult2,
-				testId = `{UseContextResult.testId}--content`
-			}, Element)
-		}) else ReactModule.createElement(ViewModule, {
-			ZIndex = 4,
-			AnchorPoint = UseFloatingModuleResult6,
-			Position = UseFloatingModuleResult:map(function(Vector): UDim2
+			AnchorPoint = if FlagsModule.FoundationPopoverContentAnchorFix then Vector2.zero else UseFloatingModuleResult6,
+			Position = if FlagsModule.FoundationPopoverContentAnchorFix then MapResult else UseFloatingModuleResult:map(function(Vector): UDim2
 				return UDim2.fromOffset(Vector.X, Vector.Y)
 			end),
 			selection = WithDefaultsModuleResult.selection,
 			selectionGroup = WithDefaultsModuleResult.selectionGroup,
 			sizeConstraint = { MaxSize = UseFloatingModuleResult5 },
-			stateLayer = StateLayer,
+			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			onActivated = if WithDefaultsModuleResult.onPressedOutside or WithDefaultsModuleResult.DO_NOT_USE_hasContentInputSink then DashModule.noop else nil,
 			backgroundStyle = BackgroundStyle,
 			tag = `auto-xy {config1[WithDefaultsModuleResult.radius]}`,
 			ref = UseStateResult2,
 			testId = `{UseContextResult.testId}--content`
-		}, Element)
+		}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))
 	}) else nil
 	
-	return if UseOverlayModuleResult == nil then Element1 else ReactRobloxModule.createPortal(Element1, UseOverlayModuleResult)
+	return if UseOverlayModuleResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayModuleResult)
 end)

@@ -15,6 +15,7 @@ local CheckUnifiedEventFieldsModule = require(script.Parent.checkUnifiedEventFie
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXSendUnifiedEventLogWithInstance = AvatarExperienceFlagsModule.FFlagAXSendUnifiedEventLogWithInstance
 local FFlagAXDebugPanelImpressed = AvatarExperienceFlagsModule.FFlagAXDebugPanelImpressed
+local FFlagAXUnifiedEventPageContext = AvatarExperienceFlagsModule.FFlagAXUnifiedEventPageContext
 local FFlagAXUnifiedEventCounters = AvatarExperienceFlagsModule.FFlagAXUnifiedEventCounters
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
 local FFlagAXUnifiedEventJourneySession = AvatarExperienceFlagsModule.FFlagAXUnifiedEventJourneySession
@@ -23,14 +24,17 @@ local AXSendUnifiedEventsInStudio = game:DefineFastFlag("AXSendUnifiedEventsInSt
 local DeviceMemoryTier = DeviceTier.GetDeviceMemoryTier()
 
 return function(p1, p2, p3)
-	-- upvalues: SessionService (copy), UnifiedEventPageStoreModule (copy), CryoModule (copy), DeviceMemoryTier (copy), FFlagAXUnifiedEventJourneySession (copy), JourneySessionModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDebugPanelImpressed (copy), DebugPanelModule (copy), FFlagAXSendUnifiedEventLogWithInstance (copy), UnifiedEventLogConstantsModule (copy), IsRunningInStudioFunction (copy), AXSendUnifiedEventsInStudio (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), CheckUnifiedEventFieldsModule (copy), UnifiedEventCounterAggregatorModule (copy), AnalyticsServiceModule (copy)
-	local Level2aSessionTag = SessionService:GetSessionTag("level2a")
-	local PageFields = UnifiedEventPageStoreModule.getPageFields()
-	local JoinResult = CryoModule.Dictionary.join({ deviceTier = DeviceMemoryTier or "Unknown" }, (CryoModule.Dictionary.join({
-		navigationPage = PageFields.navigationPage,
-		navigationOpaquePage = PageFields.navigationOpaquePage,
-		sessionTag = if Level2aSessionTag == nil or Level2aSessionTag == "" then UnifiedEventPageStoreModule.UNKNOWN else Level2aSessionTag
-	}, p1)))
+	-- upvalues: FFlagAXUnifiedEventPageContext (copy), SessionService (copy), UnifiedEventPageStoreModule (copy), CryoModule (copy), DeviceMemoryTier (copy), FFlagAXUnifiedEventJourneySession (copy), JourneySessionModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDebugPanelImpressed (copy), DebugPanelModule (copy), FFlagAXSendUnifiedEventLogWithInstance (copy), UnifiedEventLogConstantsModule (copy), IsRunningInStudioFunction (copy), AXSendUnifiedEventsInStudio (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), CheckUnifiedEventFieldsModule (copy), UnifiedEventCounterAggregatorModule (copy), AnalyticsServiceModule (copy)
+	if FFlagAXUnifiedEventPageContext then
+		local Level2aSessionTag = SessionService:GetSessionTag("level2a")
+		local PageFields = UnifiedEventPageStoreModule.getPageFields()
+		p1 = CryoModule.Dictionary.join({
+			navigationPage = PageFields.navigationPage,
+			navigationOpaquePage = PageFields.navigationOpaquePage,
+			sessionTag = if Level2aSessionTag == nil or Level2aSessionTag == "" then UnifiedEventPageStoreModule.UNKNOWN else Level2aSessionTag
+		}, p1)
+	end
+	local JoinResult = CryoModule.Dictionary.join({ deviceTier = DeviceMemoryTier or "Unknown" }, p1)
 	
 	if FFlagAXUnifiedEventJourneySession then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, { journeySessionId = JourneySessionModule.get() })

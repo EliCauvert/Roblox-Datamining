@@ -4,7 +4,7 @@ local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UserLibModule = require(Parent.UserLib)
 local AvatarExperienceInspectAndBuyModule = require(Parent.AvatarExperienceInspectAndBuy)
 local Constants = AvatarExperienceInspectAndBuyModule.Constants
-local GetPriceStatusInShopModule = require(Parent.AvatarExperienceInspectAndBuy.getPriceStatusInShop)
+local GetPriceStatusInShopFunction = AvatarExperienceInspectAndBuyModule.Utils.getPriceStatusInShop
 local PriceStatus = AvatarExperienceInspectAndBuyModule.Enums.PriceStatus
 local Constants1 = UserLibModule.Utils.Constants
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
@@ -51,8 +51,8 @@ return {
 		return Free == PriceStatus.Free or (Free == PriceStatus.PurchaseFromRoblox or Free == PriceStatus.PurchaseFromResale)
 	end,
 	getPriceStatus = function(p1)
-		-- upvalues: GetPriceStatusInShopModule (copy)
-		return GetPriceStatusInShopModule(p1)
+		-- upvalues: GetPriceStatusInShopFunction (copy)
+		return GetPriceStatusInShopFunction(p1)
 	end,
 	PriceStatusEnum = PriceStatus,
 	getThumbnailUrl = function(p1)
@@ -73,10 +73,10 @@ return {
 		end
 	end,
 	shouldShowBundleParts = function(p1): boolean
-		-- upvalues: GetPriceStatusInShopModule (copy), PriceStatus (copy)
-		local PriceStatusInShopModule = GetPriceStatusInShopModule(p1)
+		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
+		local PriceStatusInShop = GetPriceStatusInShopFunction(p1)
 		
-		if p1.isOwned or PriceStatusInShopModule ~= PriceStatus.Free and (PriceStatusInShopModule ~= PriceStatus.PurchaseFromRoblox and PriceStatusInShopModule ~= PriceStatus.PurchaseFromResale) then
+		if p1.isOwned or PriceStatusInShop ~= PriceStatus.Free and (PriceStatusInShop ~= PriceStatus.PurchaseFromRoblox and PriceStatusInShop ~= PriceStatus.PurchaseFromResale) then
 			return false
 		else
 			return p1.bundlePartsCount ~= nil and p1.bundlePartsCount > 0

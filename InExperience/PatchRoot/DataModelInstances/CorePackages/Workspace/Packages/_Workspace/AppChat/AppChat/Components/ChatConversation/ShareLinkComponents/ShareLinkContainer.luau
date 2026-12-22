@@ -1,25 +1,33 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
-local _ = require(Parent.DataHydration)
+local DataHydrationModule = require(Parent.DataHydration)
+local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.MomentsTypes)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local GameCardContainerModule = require(script.Parent.GameCardComponents.GameCardContainer)
 local GameCardGroupableModule = require(script.Parent.GameCardComponents.GameCardGroupable)
+local MomentShareCardContainerModule = require(script.Parent.MomentShareCard.MomentShareCardContainer)
 local MomentAssetCardModule = require(script.Parent.MomentShareCard.MomentAssetCard)
 local PlusReferralAssetCardModule = require(script.Parent.PlusReferralAssetCard.PlusReferralAssetCard)
 local GenericShareLinkAssetCardModule = require(script.Parent.GenericShareLinkAssetCard.GenericShareLinkAssetCard)
 local IsAssetCardClassificationModule = require(script.Parent.isAssetCardClassification)
 local MessageGroupShapeModule = require(AppChat.Components.ChatConversation.Grouping.MessageGroupShape)
 local ShareLinkClassificationModule = require(AppChat.Components.ChatConversation.Utils.RobloxUrlUtils.ShareLinkClassification)
+local ConstantsModule = require(AppChat.Constants)
 local ShareLinkV2PresentationModule = require(script.Parent.ShareLinkV2Presentation)
 local GetShareLinkV2PresentationModule = require(script.Parent.getShareLinkV2Presentation)
 local NewResult = require(AppChat.Logger):new(script.Name)
 local UseEffectFunction = ReactModule.useEffect
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local GetShareLinkStoreModule = require(AppChat.Stores.GetShareLinkStore)
 local GetShareLinkV2StoreModule = require(AppChat.Stores.GetShareLinkV2Store)
+local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
+local FFlagAppChatMomentShareCardModule = require(AppChat.Flags.FFlagAppChatMomentShareCard)
+local FFlagAppChatIntrinsicAssetCardHeightModule = require(AppChat.Flags.FFlagAppChatIntrinsicAssetCardHeight)
+local FFlagAppChatShareLinkV2FallbacksModule = require(AppChat.Flags.FFlagAppChatShareLinkV2Fallbacks)
 local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
 local Frozen = table.freeze({
 	direction = MessageGroupShapeModule.Direction.Incoming,
@@ -65,60 +73,73 @@ local function ShareLinkV1Container(p1)
 	})
 end
 
-local function ShareLinkV2Container(p1)
-	-- upvalues: GetShareLinkV2StoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), IsAssetCardClassificationModule (copy), Frozen (copy), ShareLinkClassificationModule (copy), PlusReferralAssetCardModule (copy), MomentAssetCardModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), GenericShareLinkAssetCardModule (copy), GetShareLinkV2PresentationModule (copy), ShareLinkV2PresentationModule (copy), GameCardGroupableModule (copy)
-	local LinkId = p1.shareLink.linkId
+local function ShareLinkV2Container(Frame: Frame)
+	-- upvalues: GetShareLinkV2StoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), FFlagAppChatIntrinsicAssetCardHeightModule (copy), FFlagAppChatMomentShareCardModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), FFlagAppChatShareLinkV2FallbacksModule (copy), IsAssetCardClassificationModule (copy), Frozen (copy), ShareLinkClassificationModule (copy), PlusReferralAssetCardModule (copy), MomentAssetCardModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), GenericShareLinkAssetCardModule (copy), MomentShareCardContainerModule (copy), GetShareLinkV2PresentationModule (copy), ShareLinkV2PresentationModule (copy), GameCardGroupableModule (copy), DataHydrationModule (copy), FoundationModule (copy)
+	local LinkId = Frame.shareLink.linkId
 	local ShareLinkV2StoreModule = GetShareLinkV2StoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ShareLinkV2StoreModule (copy), LinkId (copy)
 		return ShareLinkV2StoreModule.getAndFetchClassification(LinkId)
 	end, { ShareLinkV2StoreModule, LinkId })
 	local UseSignalStateResult = UseSignalStateFunction(UseMemoResult.data)
-	local UseSignalStateResult1 = UseSignalStateFunction(UseMemoResult.status)
+	local UseSignalStateResult1 = if FFlagAppChatIntrinsicAssetCardHeightModule and FFlagAppChatMomentShareCardModule then UseSignalStateFunction(UseMemoResult.status) else nil
+	local UseScaledValueResult = if FFlagAppChatIntrinsicAssetCardHeightModule and FFlagAppChatMomentShareCardModule then UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_HEIGHT + ConstantsModule.GameCard.FOOTER_HEIGHT) else nil
+	local UseSignalStateResult2 = if FFlagAppChatShareLinkV2FallbacksModule then UseSignalStateFunction(UseMemoResult.status) else nil
 	
 	if IsAssetCardClassificationModule(UseSignalStateResult) then
-		local GroupShape = p1.groupShape or Frozen
+		local GroupShape = Frame.groupShape or Frozen
 		
 		if UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.PlusReferral then
 			return ReactModule.createElement(PlusReferralAssetCardModule, {
 				referrerId = UseSignalStateResult.referrerId,
 				groupShape = GroupShape,
-				mediaRef = p1.mediaRef
+				mediaRef = Frame.mediaRef
 			})
 		elseif UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Moment then
 			return ReactModule.createElement(MomentAssetCardModule, {
 				momentId = UseSignalStateResult.momentId,
 				targetIdType = UseSignalStateResult.targetIdType,
-				openMomentsDeepLink = p1.openMomentsDeepLink,
+				openMomentsDeepLink = Frame.openMomentsDeepLink,
 				groupShape = GroupShape,
-				mediaRef = p1.mediaRef
+				mediaRef = Frame.mediaRef
 			})
-		elseif FFlagAppChatGenericShareLinkCardModule and UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Unhandled and p1.shareLink.url then
+		elseif FFlagAppChatGenericShareLinkCardModule and UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Unhandled and Frame.shareLink.url then
 			return ReactModule.createElement(GenericShareLinkAssetCardModule, {
 				isInvalid = false,
 				linkId = LinkId,
-				url = p1.shareLink.url,
+				url = Frame.shareLink.url,
 				linkType = UseSignalStateResult.linkType,
 				preview = UseSignalStateResult.preview,
 				groupShape = GroupShape,
-				mediaRef = p1.mediaRef
+				mediaRef = Frame.mediaRef
 			})
-		elseif FFlagAppChatGenericShareLinkCardModule and UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Invalid and p1.shareLink.url then
+		elseif FFlagAppChatGenericShareLinkCardModule and UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Invalid and Frame.shareLink.url then
 			return ReactModule.createElement(GenericShareLinkAssetCardModule, {
 				isInvalid = true,
 				linkId = LinkId,
-				url = p1.shareLink.url,
+				url = Frame.shareLink.url,
 				linkType = UseSignalStateResult.linkType,
 				status = UseSignalStateResult.status,
 				groupShape = GroupShape,
-				mediaRef = p1.mediaRef
+				mediaRef = Frame.mediaRef
 			})
 		end
 	end
-	return if GetShareLinkV2PresentationModule(UseSignalStateResult, UseSignalStateResult1) == ShareLinkV2PresentationModule.Loading then ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" }) else nil
+	return if FFlagAppChatMomentShareCardModule and UseSignalStateResult and UseSignalStateResult.type == ShareLinkClassificationModule.Moment then ReactModule.createElement(MomentShareCardContainerModule, {
+		momentId = UseSignalStateResult.momentId,
+		targetIdType = UseSignalStateResult.targetIdType,
+		openMomentsDeepLink = Frame.openMomentsDeepLink,
+		isStartOfGroup = Frame.isStartOfGroup,
+		isIncoming = Frame.isIncoming,
+		LayoutOrder = Frame.LayoutOrder
+	}) elseif FFlagAppChatShareLinkV2FallbacksModule and GetShareLinkV2PresentationModule(UseSignalStateResult, UseSignalStateResult2) == ShareLinkV2PresentationModule.Loading then ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" }) elseif FFlagAppChatIntrinsicAssetCardHeightModule and FFlagAppChatMomentShareCardModule and UseSignalStateResult1 == DataHydrationModule.DataStatus.NotReady then ReactModule.createElement(FoundationModule.View, {
+		testId = "ShareLinkPendingCard",
+		Size = UDim2.fromOffset(0, UseScaledValueResult),
+		LayoutOrder = Frame.LayoutOrder
+	}) else nil
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ShareLinkV2Container (copy), ShareLinkV1Container (copy)
-	return if p1.shareLink.version == 2 then ReactModule.createElement(ShareLinkV2Container, p1) else ReactModule.createElement(ShareLinkV1Container, p1)
+	-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), ReactModule (copy), ShareLinkV2Container (copy), ShareLinkV1Container (copy)
+	return if FFlagAppChatResolveShareLinkV2Module and p1.shareLink.version == 2 then ReactModule.createElement(ShareLinkV2Container, p1) else ReactModule.createElement(ShareLinkV1Container, p1)
 end

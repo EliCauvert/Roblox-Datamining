@@ -3,6 +3,7 @@ local Parent = GenericAbuseReporting.Parent
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local BlockingUtilityModule = require(Parent.BlockingUtility)
+local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactModule = require(Parent.React)
@@ -15,12 +16,9 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local DialogSize = FoundationModule.Enums.DialogSize
 local Orientation = FoundationModule.Enums.Orientation
 local View = FoundationModule.View
-local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
-local ArTranslationModule = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation)
 local FooterModule = require(GenericAbuseReporting.BeduiV2.Components.Footer)
-local LayoutSlotsModule = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots)
 local TextLinkModule = require(GenericAbuseReporting.BeduiV2.Components.TextLink)
 local TextWithTranslationModule = require(GenericAbuseReporting.BeduiV2.Utils.Translate.TextWithTranslation)
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.Translate.translate)
@@ -35,9 +33,10 @@ local IsUserMutedFunction = UserMuteModule.isUserMuted
 local MuteUserFunction = UserMuteModule.muteUser
 local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatErrorDetailForAnalytics
-local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbuseReportAnalytics
-local UseArTranslationFunction = ArTranslationModule.useArTranslation
-local UseLayoutSlotsFunction = LayoutSlotsModule.useLayoutSlots
+local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
+local UseArTranslationFunction = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation).useArTranslation
+local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
+local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 
 local function _(p1): string
 	-- upvalues: IsUserMutedFunction (copy)
@@ -51,7 +50,7 @@ local function _(p1): string
 end
 
 local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
-	-- upvalues: UseArTranslationFunction (copy), ReactModule (copy), VoiceSpeakingSignalsModule (copy), IsUserMutedFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), IsBlockedUserFunction (copy), TelemetryEventType (copy), FormatErrorDetailForAnalyticsFunction (copy), LocalPlayer (copy), MuteUserFunction (copy), Players (copy), BlockingUtilityModule (copy), BlockUserFunction (copy), FlaggedMutedErrorFunction (copy), ButtonVariant (copy)
+	-- upvalues: UseArTranslationFunction (copy), ReactModule (copy), VoiceSpeakingSignalsModule (copy), IsUserMutedFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), IsBlockedUserFunction (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), LocalPlayer (copy), MuteUserFunction (copy), Players (copy), BlockingUtilityModule (copy), BlockUserFunction (copy), FlaggedMutedErrorFunction (copy), ButtonVariant (copy)
 	local TranslateIntoStringFunction = UseArTranslationFunction().translateIntoString
 	local UseContextResult = ReactModule.useContext(VoiceSpeakingSignalsModule.VoiceChatServiceManagerContext)
 	local Hidden, Hidden2 = ReactModule.useState("Hidden")
@@ -69,17 +68,19 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 	local SendEventFunction = UseAbuseReportAnalyticsFunction().sendEvent
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	ReactModule.useEffect(function()
-		-- upvalues: BlockToggle (copy), IsBlockedUserFunction (upval), UseRoactServiceResult (copy), Hidden2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		-- upvalues: BlockToggle (copy), IsBlockedUserFunction (upval), UseRoactServiceResult (copy), Hidden2 (copy), UseStateResult2_1 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
 		if BlockToggle and BlockToggle.userId then
 			IsBlockedUserFunction(UseRoactServiceResult, BlockToggle.userId):andThen(function(Result)
 				-- upvalues: Hidden2 (upval), UseStateResult2_1 (upval)
 				Hidden2(if Result.responseBody then "Hidden" else "Visible")
 				UseStateResult2_1(true)
 			end):catch(function(Err)
-				-- upvalues: SendEventFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval), UseStateResult2_1 (upval)
+				-- upvalues: SendEventFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval), UseStateResult2_1 (upval)
 				SendEventFunction({
 					sub_event_type = TelemetryEventType.Error,
-					error_detail = FormatErrorDetailForAnalyticsFunction("isBlockedUser failed", Err, { includeResponseBody = true })
+					error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("isBlockedUser failed", Err, { includeResponseBody = true }) else {
+						error_message = "isBlockedUser: " .. DashModule.pretty(Err, { depth = 10 })
+					}
 				})
 				UseStateResult2_1(true)
 			end)
@@ -99,7 +100,7 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 		end
 	end, { UseStateResult, SendEventFunction })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: MuteToggle (copy), LocalPlayer (upval), UseStateResult2 (copy), MuteUserFunction (upval), UseContextResult (copy), SendEventFunction (copy), TelemetryEventType (upval), Callback (copy)
+		-- upvalues: MuteToggle (copy), LocalPlayer (upval), UseStateResult2 (copy), MuteUserFunction (upval), UseContextResult (copy), SendEventFunction (copy), TelemetryEventType (upval), Callback (copy), FFlagAbuseReportImproveErrorEventsModule (upval)
 		if not MuteToggle or not MuteToggle.userId then return end
 		local Number: number? = tonumber(MuteToggle.userId)
 		
@@ -114,10 +115,10 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 			end
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = {
+				error_detail = if FFlagAbuseReportImproveErrorEventsModule then {
 					error_message = "muteUser failed",
 					error_metadata = { target_user_id = tostring(Number) }
-				}
+				} else { error_message = `muteUser failed for userId: {Number}` }
 			})
 			Callback({ didBlockUser = false, didMuteUser = false })
 		end
@@ -128,7 +129,7 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 		UseContextResult
 	})
 	local UseResult1 = ReactModule.useCallback(function(UserId)
-		-- upvalues: SendEventFunction (copy), TelemetryEventType (upval), Players (upval), BlockingUtilityModule (upval)
+		-- upvalues: SendEventFunction (copy), TelemetryEventType (upval), Players (upval), BlockingUtilityModule (upval), FFlagAbuseReportImproveErrorEventsModule (upval)
 		if not UserId or UserId == 0 then
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
@@ -142,16 +143,19 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 		if Player and not BlockingUtilityModule:AddPlayerToBlockList(Player) then
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = {
+				error_detail = if FFlagAbuseReportImproveErrorEventsModule then {
 					error_message = "AddPlayerToBlockList failed",
 					error_metadata = { target_user_id = tostring(UserId) }
+				} else {
+					error_message = `AddPlayerToBlockList failed for userId: {UserId}`
 				}
 			})
 		end
 	end, { SendEventFunction })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: BlockToggle (copy), Hidden2 (copy), BlockUserFunction (upval), UseRoactServiceResult (copy), UseResult1 (copy), FlaggedMutedErrorFunction (upval), Callback (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
-		if BlockToggle and BlockToggle.userId then
+		-- upvalues: BlockToggle (copy), FFlagAbuseReportImproveErrorEventsModule (upval), Hidden2 (copy), BlockUserFunction (upval), UseRoactServiceResult (copy), UseResult1 (copy), FlaggedMutedErrorFunction (upval), Callback (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		if not BlockToggle or not BlockToggle.userId then return end
+		if FFlagAbuseReportImproveErrorEventsModule then
 			Hidden2("Loading")
 			BlockUserFunction(UseRoactServiceResult, BlockToggle.userId):andThen(function()
 				-- upvalues: Hidden2 (upval), BlockToggle (upval), UseResult1 (upval), FlaggedMutedErrorFunction (upval), Callback (upval)
@@ -182,6 +186,27 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 			SendEventFunction({ sub_event_type = TelemetryEventType.DidBlockUser })
 			
 			return
+		else
+			Hidden2("Loading")
+			BlockUserFunction(UseRoactServiceResult, BlockToggle.userId):andThen(function()
+				-- upvalues: SendEventFunction (upval), TelemetryEventType (upval), BlockToggle (upval), UseResult1 (upval), Callback (upval)
+				SendEventFunction({ sub_event_type = TelemetryEventType.DidBlockUser })
+				local Number: number? = tonumber(BlockToggle.userId)
+				
+				if Number then
+					UseResult1(Number)
+				end
+				Callback({ didBlockUser = true, didMuteUser = false })
+			end):catch(function()
+				-- upvalues: Hidden2 (upval), SendEventFunction (upval), TelemetryEventType (upval), BlockToggle (upval)
+				Hidden2("Error")
+				SendEventFunction({
+					sub_event_type = TelemetryEventType.Error,
+					error_detail = {
+						error_message = `blockUser failed for userId: {BlockToggle.userId}`
+					}
+				})
+			end)
 		end
 	end, {
 		BlockToggle,

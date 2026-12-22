@@ -1,6 +1,5 @@
 ﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
-local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -101,7 +100,7 @@ local function insetFromTop(Element, Offset)
 end
 
 local function InventoryGridContent(p1, p2)
-	-- upvalues: FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), renderItem (copy), insetFromTop (copy), FoundationModule (copy), VirtualizedGridModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), keyExtractor (copy), renderFooter (copy)
+	-- upvalues: FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), renderItem (copy), insetFromTop (copy), FoundationModule (copy), VirtualizedGridModule (copy), keyExtractor (copy), renderFooter (copy)
 	local InventoryGridView = if FFlagAvatarWorkshopCompatibilityWarningsModule then p2 else "InventoryGridView"
 	local UseLocalizationResult = UseLocalizationFunction({
 		loadItemsError = "Feature.AvatarWorkshop.Message.LoadItemsError",
@@ -154,7 +153,6 @@ local function InventoryGridContent(p1, p2)
 			columnGap = p1.columnGap,
 			contentPaddingTop = p1.contentPaddingY + ContentInsetTop,
 			contentPaddingBottom = p1.contentPaddingY,
-			selectionInsetTop = if FFlagAvatarWorkshopGamepadSupportModule then ContentInsetTop else nil,
 			renderItem = UseResult,
 			keyExtractor = keyExtractor,
 			onEndReached = p1.onEndReached,

@@ -1,12 +1,13 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
+local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local GetSelectedUsersStoreModule = require(AppChat.Stores.GetSelectedUsersStore)
 local UseUserDataModule = require(AppChat.Hooks.useUserData)
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
@@ -16,10 +17,10 @@ local function noOp() end
 local Repeated = string.rep("W", 20)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseUserDataModule (copy), FoundationModule (copy), UseIsRobloxSubscriberFunction (copy), GetSelectedUsersStoreModule (copy), UseSignalStateFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy), noOp (copy)
+	-- upvalues: UseUserDataModule (copy), FoundationModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), GetSelectedUsersStoreModule (copy), UseSignalStateFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy), noOp (copy)
 	local UseUserDataModuleResult = UseUserDataModule(p1.userId)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(p1.userId)
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck then p1.userId else nil)
 	local SelectedUsersStoreModule = GetSelectedUsersStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(SelectedUsersStoreModule.getIsUserSelected(p1.userId))
 	local UseResult = ReactModule.useCallback(function()
@@ -65,7 +66,7 @@ return ReactModule.memo(function(p1)
 			userPresence = UseUserDataModuleResult.presence,
 			size = FoundationModule.Enums.InputSize.Medium,
 			backgroundStyle = UseTokensResult.Color.Shift.Shift_300,
-			includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction()
+			includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule
 		}),
 		UserInfo = ReactModule.createElement(FoundationModule.View, { tag = "col fill auto-y clip", LayoutOrder = 2 }, {
 			UserDataSkeleton = ReactModule.createElement(FoundationModule.Skeleton, {
@@ -73,7 +74,7 @@ return ReactModule.memo(function(p1)
 				Size = UDim2.new(UseMemoResult.X, UseMemoResult.Y + UseMemoResult1.Y),
 				Visible = UseUserDataModuleResult.isLoading
 			}),
-			DisplayNameRow = ReactModule.createElement(FoundationModule.View, {
+			DisplayNameRow = if FFlagEnableBlackbirdCheck then ReactModule.createElement(FoundationModule.View, {
 				tag = "row auto-xy align-y-center gap-xsmall",
 				LayoutOrder = 1,
 				Visible = UseUserDataModuleResult.isLoading:map(function(p2): boolean
@@ -91,6 +92,14 @@ return ReactModule.memo(function(p1)
 					size = FoundationModule.Enums.IconSize.Small,
 					style = UseTokensResult.Color.Content.Emphasis
 				}) else nil
+			}) else nil,
+			DisplayName = if FFlagEnableBlackbirdCheck then nil else ReactModule.createElement(FoundationModule.Text, {
+				tag = "auto-xy text-title-large text-truncate-end content-emphasis",
+				LayoutOrder = 1,
+				Text = UseUserDataModuleResult.combinedName,
+				Visible = UseUserDataModuleResult.isLoading:map(function(p2): boolean
+					return not p2
+				end)
 			}),
 			PresenceText = ReactModule.createElement(FoundationModule.Text, {
 				tag = "auto-xy text-caption-medium text-truncate-end content-muted",

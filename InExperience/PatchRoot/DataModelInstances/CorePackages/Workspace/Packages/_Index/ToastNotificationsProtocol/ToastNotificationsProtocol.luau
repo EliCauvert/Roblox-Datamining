@@ -3,6 +3,5 @@
 return {
 	ToastNotificationProtocol = require(script.ToastNotificationProtocol),
 	ToastNotificationProtocolConstants = require(script.ToastNotificationProtocolConstants),
-	ToastNotificationProtocolEnums = require(script.Enums),
-	["jest.config"] = script["jest.config"]
+	ToastNotificationProtocolEnums = require(script.Enums)
 }

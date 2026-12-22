@@ -1,9 +1,10 @@
 ﻿local ContentProvider = game:GetService("ContentProvider")
-local Parent = script:FindFirstAncestor("Moments").Parent
+local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local FoundationModule = require(Parent.Foundation)
-local FFlagMomentsImageWithSkeletonRetry = require(Parent.SharedFlags).FFlagMomentsImageWithSkeletonRetry
+local FFlagMomentsImageWithSkeletonRetryModule = require(Moments.Flags.FFlagMomentsImageWithSkeletonRetry)
 local Image = FoundationModule.Image
 local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
@@ -17,7 +18,7 @@ local function _(Circle, p1): UDim
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), Radius (copy), ReactModule (copy), ReactOtterModule (copy), ContentProvider (copy), config (copy), FFlagMomentsImageWithSkeletonRetry (copy), View (copy), Image (copy), Skeleton (copy)
+	-- upvalues: UseTokensFunction (copy), Radius (copy), ReactModule (copy), ReactOtterModule (copy), ContentProvider (copy), config (copy), FFlagMomentsImageWithSkeletonRetryModule (copy), View (copy), Image (copy), Skeleton (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Radius1 = Frame.radius or Radius.Medium
 	local Image1 = Frame.Image
@@ -30,7 +31,7 @@ return ReactModule.memo(function(Frame)
 		end
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), IsNotImageMatch (copy), Image1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), ContentProvider (upval), FFlagMomentsImageWithSkeletonRetry (upval)
+		-- upvalues: UseStateResult2 (copy), IsNotImageMatch (copy), Image1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), ContentProvider (upval), FFlagMomentsImageWithSkeletonRetryModule (upval)
 		UseStateResult2(IsNotImageMatch)
 		
 		if not IsNotImageMatch or Image1 == nil or Image1 == "" then
@@ -58,7 +59,7 @@ return ReactModule.memo(function(Frame)
 		else
 			UseAnimatedBindingResult2((ReactOtterModule.instant(0)))
 			
-			if FFlagMomentsImageWithSkeletonRetry then
+			if FFlagMomentsImageWithSkeletonRetryModule then
 				task.spawn(require(script.Parent.preloadImageWithRetry), Image1, {
 					isCurrent = function()
 						-- upvalues: Flag (ref)

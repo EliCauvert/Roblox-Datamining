@@ -65,6 +65,7 @@ return {
 				Callback()
 			end,
 			registerSlot = function() end,
+			getSlotHidden = SignalsModule.createSignal(false),
 			getCompact = SignalsModule.createSignal(false),
 			destroy = function() end
 		}

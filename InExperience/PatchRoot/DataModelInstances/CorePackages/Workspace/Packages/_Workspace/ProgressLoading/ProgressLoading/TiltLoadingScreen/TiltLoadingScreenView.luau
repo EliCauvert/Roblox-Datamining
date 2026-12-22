@@ -30,8 +30,7 @@ return ReactModule.memo(function(p1)
 		autoTranslate = "CoreScripts.TopBar.LoadingScreen.AutoTranslate",
 		back = if FFlagTiltLoadingScreenConsoleHints then "CoreScripts.TopBar.Back" else nil
 	})
-	local Black50 = UseTokensResult.Color.Extended.Black.Black_50
-	local Interpolated = if FFlagTiltLoadingScreenNoRootCanvasGroup then UseTokensResult.Color.Surface.Surface_0.Color3:Lerp(Black50.Color3, 1 - Black50.Transparency) else nil
+	local Interpolated = if FFlagTiltLoadingScreenNoRootCanvasGroup then UseTokensResult.Color.Surface.Surface_0.Color3:Lerp(UseTokensResult.Color.Extended.Black.Black_50.Color3, 1 - UseTokensResult.Color.Extended.Black.Black_50.Transparency) else nil
 	
 	return ReactModule.createElement(View, {
 		testId = "tilt-loading-screen-root",
@@ -47,7 +46,11 @@ return ReactModule.memo(function(p1)
 			return 1 - p2
 		end)
 	}, {
-		Overlay = if FFlagTiltLoadingScreenNoRootCanvasGroup then nil else ReactModule.createElement(View, { tag = "size-full", ZIndex = 0, backgroundStyle = Black50 }),
+		Overlay = if FFlagTiltLoadingScreenNoRootCanvasGroup then nil else ReactModule.createElement(View, {
+			tag = "size-full",
+			ZIndex = 0,
+			backgroundStyle = UseTokensResult.Color.Extended.Black.Black_50
+		}),
 		SafeArea = if p1.showContent then ReactModule.createElement(View, {
 			tag = "size-full",
 			ZIndex = 1,
@@ -143,8 +146,7 @@ return ReactModule.memo(function(p1)
 					onJoinNewServer = p1.statusPanel.onJoinNewServer,
 					onJoinTheLine = p1.statusPanel.onJoinTheLine,
 					onShowConnectionHealth = p1.statusPanel.onShowConnectionHealth,
-					ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil,
-					backdropOverlay = if FFlagLoadingScreenRatingBadge then Black50 else nil
+					ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 				}),
 				ProgressBar = if p1.statusPanel.queueTreatment == nil then ReactModule.createElement(View, {
 					LayoutOrder = 4,

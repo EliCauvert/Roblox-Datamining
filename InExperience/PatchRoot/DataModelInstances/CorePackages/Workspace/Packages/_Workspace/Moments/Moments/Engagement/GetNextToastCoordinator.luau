@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local MomentsPostNextToastModule = require(Parent.DataHydration.MomentsPostNextToast)
 local GetToastStoreModule = require(Moments.Stores.GetToastStore)
@@ -8,13 +7,13 @@ local GetUploadStoreModule = require(Moments.Stores.GetUploadStore)
 local GetCommentsSheetStoreModule = require(Moments.Components.Comments.Sheet.getCommentsSheetStore)
 local GetExperienceDetailsSheetStoreModule = require(Moments.ExperienceDetailsSheet.Sheet.getExperienceDetailsSheetStore)
 local CreateNextToastCoordinatorModule = require(script.createNextToastCoordinator)
-local FFlagMomentsCreatorAnalytics = SharedFlagsModule.FFlagMomentsCreatorAnalytics
-local FFlagMomentsLinkCopiedOnce = SharedFlagsModule.FFlagMomentsLinkCopiedOnce
+local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
+local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
 local GetPostStatusCardStoreModule = if require(Parent.SharedFlags).FFlagMomentsPostFeedbackResultCards then require(Moments.Stores.GetPostStatusCardStore) else nil
-local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalytics then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
+local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalyticsModule then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
 
 local function createSessionCoordinator()
-	-- upvalues: GetToastStoreModule (copy), GetUploadStoreModule (copy), GetCommentsSheetStoreModule (copy), GetExperienceDetailsSheetStoreModule (copy), GetPostInsightsPageStoreModule (copy), GetPostStatusCardStoreModule (copy), CreateNextToastCoordinatorModule (copy), MomentsPostNextToastModule (copy), FFlagMomentsLinkCopiedOnce (copy)
+	-- upvalues: GetToastStoreModule (copy), GetUploadStoreModule (copy), GetCommentsSheetStoreModule (copy), GetExperienceDetailsSheetStoreModule (copy), GetPostInsightsPageStoreModule (copy), GetPostStatusCardStoreModule (copy), CreateNextToastCoordinatorModule (copy), MomentsPostNextToastModule (copy), FFlagMomentsLinkCopiedOnceModule (copy)
 	local ToastStoreModule = GetToastStoreModule(false)
 	local UploadStoreModule = GetUploadStoreModule(false)
 	local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
@@ -28,8 +27,8 @@ local function createSessionCoordinator()
 	return CreateNextToastCoordinatorModule({
 		postNextToast = MomentsPostNextToastModule,
 		getHasOtherToast = function(p1)
-			-- upvalues: ToastStoreModule (copy), FFlagMomentsLinkCopiedOnce (upval), PostStatusCardStoreModule (copy)
-			local HasPendingReplacement = FFlagMomentsLinkCopiedOnce and ToastStoreModule.getHasPendingReplacement(p1)
+			-- upvalues: ToastStoreModule (copy), FFlagMomentsLinkCopiedOnceModule (upval), PostStatusCardStoreModule (copy)
+			local HasPendingReplacement = FFlagMomentsLinkCopiedOnceModule and ToastStoreModule.getHasPendingReplacement(p1)
 			local v1: boolean = PostStatusCardStoreModule ~= nil and #PostStatusCardStoreModule.getCards(p1) > 0
 			
 			return #ToastStoreModule.getToasts(p1) > 0 or (HasPendingReplacement or v1)

@@ -1,7 +1,7 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
-local SharedFlagsModule = require(MomentsCommon.Parent.SharedFlags)
 local EventNamesModule = require(MomentsCommon.Analytics.EventNames)
 local FunnelEventNamesModule = require(MomentsCommon.Analytics.FunnelEventNames)
+local GetFFlagMomentsCreationSaveDraftModule = require(MomentsCommon.Flags.GetFFlagMomentsCreationSaveDraft)
 local FunnelTypes = FunnelEventNamesModule.FunnelTypes
 local CreationFlowSteps = FunnelEventNamesModule.CreationFlowSteps
 local MusicEnhancementSteps = FunnelEventNamesModule.MusicEnhancementSteps
@@ -30,7 +30,7 @@ return {
 			stepKey = CreationFlowSteps.EditingScreenContinuePressed
 		}
 	},
-	[EventNamesModule.MomentsEditingFlowPublished] = if SharedFlagsModule.FFlagMomentsCreationSaveDraft then {
+	[EventNamesModule.MomentsEditingFlowPublished] = if GetFFlagMomentsCreationSaveDraftModule() then {
 		{
 			endSession = true,
 			funnelType = FunnelTypes.CreationFlow,
@@ -174,7 +174,7 @@ return {
 			funnelType = FunnelTypes.VoiceEnhancement
 		}
 	},
-	[EventNamesModule.MomentsEditingFlowExited] = if SharedFlagsModule.FFlagMomentsCreationSaveDraft then {
+	[EventNamesModule.MomentsEditingFlowExited] = if GetFFlagMomentsCreationSaveDraftModule() then {
 		{ endSession = true, funnelType = FunnelTypes.CreationFlow },
 		{
 			endSession = true,
@@ -230,7 +230,7 @@ return {
 			stepKey = DraftRecoverySteps.DraftRestored
 		}
 	},
-	[EventNamesModule.MomentsReturnToGallery] = if SharedFlagsModule.FFlagMomentsCreationSaveDraft then {
+	[EventNamesModule.MomentsReturnToGallery] = if GetFFlagMomentsCreationSaveDraftModule() then {
 		{
 			endSession = true,
 			onlyIfSessionOpen = true,

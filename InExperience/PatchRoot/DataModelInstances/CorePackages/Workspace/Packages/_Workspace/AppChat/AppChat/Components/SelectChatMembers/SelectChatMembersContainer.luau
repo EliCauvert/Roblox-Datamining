@@ -15,6 +15,7 @@ local IsUserInConversationModule = require(script.Parent.Utils.isUserInConversat
 local UseFetchPaginatedFriendIdsModule = require(script.Parent.useFetchPaginatedFriendIds)
 local SelectChatMembersModule = require(script.Parent.SelectChatMembers)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
+local FFlagFixPaginatedChatMembersCutoffModule = require(AppChat.Flags.FFlagFixPaginatedChatMembersCutoff)
 local GetSelectedUsersStoreModule = require(AppChat.Stores.GetSelectedUsersStore)
 local config = {
 	minSelections = 1,
@@ -30,10 +31,10 @@ local config = {
 }
 
 function SelectChatMembersContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), GetSelectedUsersStoreModule (copy), UseNavigationFunction (copy), ReactModule (copy), SignalsModule (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ConstantsModule (copy), UseFetchPaginatedFriendIdsModule (copy), IsUserInConversationModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), View (copy), SelectChatMembersModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), GetSelectedUsersStoreModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), UseNavigationFunction (copy), ReactModule (copy), SignalsModule (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ConstantsModule (copy), UseFetchPaginatedFriendIdsModule (copy), IsUserInConversationModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), View (copy), SelectChatMembersModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local SelectedUsersStoreModule = GetSelectedUsersStoreModule(false)
-	local TopBarHeightScreenProps = UseNavigationFunction().getScreenProps("topBarHeight", 0)
+	local TopBarHeightScreenProps = if FFlagFixPaginatedChatMembersCutoffModule then UseNavigationFunction().getScreenProps("topBarHeight", 0) else nil
 	ReactModule.useEffect(function()
 		-- upvalues: SelectedUsersStoreModule (copy), UnionResult (copy)
 		SelectedUsersStoreModule.setMaxSize(UnionResult.maxSelections)
@@ -95,7 +96,7 @@ function SelectChatMembersContainer(p1)
 	local UseFetchPaginatedFriendIdsModuleResult, UseFetchPaginatedFriendIdsModuleResult2, UseFetchPaginatedFriendIdsModuleResult3 = UseFetchPaginatedFriendIdsModule()
 	
 	return ReactModule.createElement(View, {
-		Size = UDim2.new(1, 0, 1, if not UseAppChatIsWideModeModule((UseIsInExperienceModule())) then 0 else -TopBarHeightScreenProps)
+		Size = UDim2.new(1, 0, 1, if not UseAppChatIsWideModeModule((UseIsInExperienceModule())) then 0 else -(if FFlagFixPaginatedChatMembersCutoffModule then TopBarHeightScreenProps else 56))
 	}, {
 		SelectMembers = ReactModule.createElement(SelectChatMembersModule, {
 			friendIds = ReactModule.useMemo(function()

@@ -1,14 +1,13 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
-local SignalsModule = require(Parent.Signals)
+local SignalsModule = require(MomentsCreation.Parent.Signals)
 local CreateMusicSourceModule = require(MomentsCreation.Stores.createMusicSource)
+local GetFFlagMomentsCreationMusicSearchStateFixModule = require(MomentsCreation.Flags.GetFFlagMomentsCreationMusicSearchStateFix)
 local _ = require(MomentsCreation.Types.Music)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 
 return function(p1)
-	-- upvalues: CreateMusicSourceModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy), SharedFlagsModule (copy)
+	-- upvalues: CreateMusicSourceModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (copy)
 	local P0 = p1 or CreateMusicSourceModule()
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction({})
@@ -49,14 +48,14 @@ return function(p1)
 	end
 	
 	local function search(p2, p3)
-		-- upvalues: v1 (ref), v2 (ref), Cursor (ref), Signal2_2 (copy), Signal2_3 (copy), SharedFlagsModule (upval), P0 (copy), Signal (copy), Signal2 (copy), Signal2_1 (copy), Count (ref), Idle2 (copy)
+		-- upvalues: v1 (ref), v2 (ref), Cursor (ref), Signal2_2 (copy), Signal2_3 (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (upval), P0 (copy), Signal (copy), Signal2 (copy), Signal2_1 (copy), Count (ref), Idle2 (copy)
 		v1 = p2
 		v2 = p3
 		Cursor = nil
 		Signal2_2(false)
 		Signal2_3(false)
 		
-		if SharedFlagsModule.FFlagMomentsCreationMusicSearchStateFix then
+		if GetFFlagMomentsCreationMusicSearchStateFixModule() then
 			Count += 1
 			local Count1: number = Count
 			Idle2("loading")
@@ -191,9 +190,9 @@ return function(p1)
 			end
 		end,
 		fetchInfo = function(Key)
-			-- upvalues: Signal (copy), SharedFlagsModule (upval), t (copy), P0 (copy), Signal2 (copy)
+			-- upvalues: Signal (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (upval), t (copy), P0 (copy), Signal2 (copy)
 			if Signal(false)[Key] ~= nil then return end
-			if not SharedFlagsModule.FFlagMomentsCreationMusicSearchStateFix then
+			if not GetFFlagMomentsCreationMusicSearchStateFixModule() then
 				task.spawn(function()
 					-- upvalues: P0 (upval), Key (copy), Signal (upval), Signal2 (upval)
 					local Success, Result = pcall(P0.getMetadata, { Key })

@@ -7,6 +7,7 @@ local ReactModule = require(Parent.React)
 local InternalProvidersModule = require(script.Parent.internalProviders)
 local FFlagExpChatAutocompleteOptimization = require(Parent.SharedFlags).FFlagExpChatAutocompleteOptimization
 local FFlagExpChatAutocompleteLazyBuildModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteLazyBuild)
+local FFlagExpChatMemoizeAutocompleteCallbackModule = require(ChatUIPrimitives.Flags.FFlagExpChatMemoizeAutocompleteCallback)
 local FFlagExpChatAutocompleteResyncKeyboardOnPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteResyncKeyboardOnPick)
 local FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatLegacyAutocompleteReportFocusAfterPick)
 local config = {
@@ -37,7 +38,7 @@ local _ = function(TextBox): boolean
 end
 
 return function(p1, p2, Current)
-	-- upvalues: ReactModule (copy), FFlagExpChatAutocompleteOptimization (copy), FFlagExpChatAutocompleteLazyBuildModule (copy), InternalProvidersModule (copy), config (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UserInputService (copy), ContextActionService (copy), CryoModule (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatAutocompleteOptimization (copy), FFlagExpChatAutocompleteLazyBuildModule (copy), InternalProvidersModule (copy), config (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), FFlagExpChatMemoizeAutocompleteCallbackModule (copy), UserInputService (copy), ContextActionService (copy), CryoModule (copy)
 	local Commands = if p2 then p2.commands else nil
 	local Current1: boolean = if p2 and p2.emojis then true else false
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -106,7 +107,8 @@ return function(p1, p2, Current)
 			Connection:Disconnect()
 		end
 	end, { p1.current, p2 })
-	local UseResult = ReactModule.useCallback(function(p3): number?
+	
+	local function spliceResultImpl(p3): number?
 		-- upvalues: UseRefResult2 (copy), p1 (copy), InternalProvidersModule (upval), UseStateResult2 (copy), config (upval)
 		local Current = UseRefResult2.current
 		local Result = Current.results[p3]
@@ -126,8 +128,11 @@ return function(p1, p2, Current)
 		else
 			return nil
 		end
-	end, { p1 })
-	local UseResult1 = ReactModule.useCallback(function(p3)
+	end
+	
+	local UseResult = if FFlagExpChatMemoizeAutocompleteCallbackModule then ReactModule.useCallback(spliceResultImpl, { p1 }) else spliceResultImpl
+	
+	local function commitSelectionImpl(p3)
 		-- upvalues: UseRefResult1 (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), p1 (copy), UseResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
 		UseRefResult1.current = true
 		
@@ -183,7 +188,9 @@ return function(p1, p2, Current)
 				end
 			end
 		end)
-	end, { UseResult, p1 })
+	end
+	
+	local UseResult1 = if FFlagExpChatMemoizeAutocompleteCallbackModule then ReactModule.useCallback(commitSelectionImpl, { UseResult, p1 }) else commitSelectionImpl
 	ReactModule.useEffect(function()
 		-- upvalues: p2 (copy), UserInputService (upval), UseRefResult2 (copy), UseStateResult2 (copy), config (upval), p1 (copy), UseRefResult (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (upval), UseRefResult5 (copy)
 		if not p2 then return end
@@ -425,7 +432,9 @@ return function(p1, p2, Current)
 				
 				return true
 			end
-		end, { UseResult }),
+		end, {
+			if FFlagExpChatMemoizeAutocompleteCallbackModule then UseResult else nil
+		}),
 		dismiss = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2 (copy), config (upval)
 			UseStateResult2(config)

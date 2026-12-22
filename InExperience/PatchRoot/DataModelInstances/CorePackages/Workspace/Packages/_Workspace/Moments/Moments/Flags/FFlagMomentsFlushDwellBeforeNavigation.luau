@@ -1,0 +1,3 @@
+﻿local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(script.Parent.FFlagMomentsFixRecommendationImpressionLifecycle)
+
+return game:DefineFastFlag("MomentsFlushDwellBeforeNavigation", false) and FFlagMomentsFixRecommendationImpressionLifecycleModule

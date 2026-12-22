@@ -1,9 +1,6 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local UseDialogGamepadFocusModule = require(AvatarWorkshop.Hooks.useDialogGamepadFocus)
-local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local Dialog = FoundationModule.Dialog
 local TextInput = FoundationModule.TextInput
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
@@ -12,12 +9,11 @@ local InputSize = FoundationModule.Enums.InputSize
 local Orientation = FoundationModule.Enums.Orientation
 
 return function(p1)
-	-- upvalues: ButtonVariant (copy), Orientation (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), UseDialogGamepadFocusModule (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), TextInput (copy), InputSize (copy)
+	-- upvalues: ButtonVariant (copy), Orientation (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), TextInput (copy), InputSize (copy)
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
 		testId = "avatar-workshop-name-avatar-dialog",
-		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseDialogGamepadFocusModule(p1.onCancel) else nil,
 		size = DialogSize.Small,
 		onClose = p1.onCancel
 	}, {

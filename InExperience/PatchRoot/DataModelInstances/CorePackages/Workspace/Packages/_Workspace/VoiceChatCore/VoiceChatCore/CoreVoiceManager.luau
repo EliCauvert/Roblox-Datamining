@@ -41,6 +41,7 @@ local FFlagAgeCheckJoinIntentUnmutes = require(Parent1.SharedFlags).FFlagAgeChec
 local FFlagHideMicWhileJoinVoiceShown = require(Parent1.SharedFlags).FFlagHideMicWhileJoinVoiceShown
 local ConsoleVoiceIXPLayerName = game:DefineFastString("ConsoleVoiceIXPLayerName", "User.Communication.ConsoleVoice")
 local ConsoleVoiceEnabledIXPLayerValue = game:DefineFastString("ConsoleVoiceEnabledIXPLayerValue", "ConsoleVoiceEnabled")
+local SendVoiceCapturedDuringVideoCaptureEvent = game:DefineFastFlag("SendVoiceCapturedDuringVideoCaptureEvent", false)
 game:DefineFastInt("VoiceRewarmReArmCount", 0)
 
 local function _(Object)
@@ -71,16 +72,17 @@ local GetFFlagFixGetPlayerByUserIdStringCastModule = require(Flags.GetFFlagFixGe
 local FFlagDebugShowAudioDeviceInputDebugger = require(Parent1.SharedFlags).GetFFlagDebugShowAudioDeviceInputDebugger()
 local VoicePerformanceThrottlingIXPLayerName = game:DefineFastString("VoicePerformanceThrottlingIXPLayerName", "Voice.Performance")
 local ThrottleParticipantsUpdateIXPLayerValue = game:DefineFastString("ThrottleParticipantsUpdateIXPLayerValue", "ThrottleParticipantsUpdate")
+local v1 = require(Flags.GetFFlagUseAudioAnalyzerForLocalMetering2)()
 local StopModerationConnectionOnLeave = game:DefineFastFlag("StopModerationConnectionOnLeave", false)
 local VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature = game:GetEngineFeature("VoiceVolumeControlsApplyGameSettingsVoiceVolume")
 local VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry = game:DefineFastFlag("VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry", false)
-local v1 = require(Flags.GetFFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry)()
+local v2 = require(Flags.GetFFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry)()
 local VoiceVolumeControlsEligibilityModule = require(Parent.VoiceVolumeControlsEligibility)
 local EnableMutedByLocalUserEngineFeature = game:GetEngineFeature("EnableMutedByLocalUser")
 local VoiceChatMuteAllSyncMutedPlayers = game:DefineFastFlag("VoiceChatMuteAllSyncMutedPlayers", false)
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local GetFFlagEnableVoiceChatMuteForVideoCapturesFunction = require(Parent1.SharedFlags).GetFFlagEnableVoiceChatMuteForVideoCaptures
-local FFlagEnableVoiceChatMuteForVideoCaptures = GetFFlagEnableVoiceChatMuteForVideoCapturesFunction()
+local FFlagEnableVoiceChatMuteForVideoCaptures = SendVoiceCapturedDuringVideoCaptureEvent and GetFFlagEnableVoiceChatMuteForVideoCapturesFunction()
 local GetFFlagDebugVoiceChatMicPermissionCliBypassModule = require(Flags.GetFFlagDebugVoiceChatMicPermissionCliBypass)
 local GetFFlagEnableVoiceSignalFunction = require(Parent1.SharedFlags).GetFFlagEnableVoiceSignal
 local GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction = require(Parent1.SharedFlags).GetFFlagEnableInExpPhoneVoiceUpsellEntrypoints
@@ -93,7 +95,6 @@ local GetFFlagCoreMicManagerRefactorModule = require(Flags.GetFFlagCoreMicManage
 local GetFFlagMicConsumerRegistryModule = require(Flags.GetFFlagMicConsumerRegistry)
 local FFlagMicSyncVoiceDeviceAcrossRejoinModule = require(Flags.FFlagMicSyncVoiceDeviceAcrossRejoin)
 local FFlagVoiceDeferJoinWhileAdPlayingModule = require(Flags.FFlagVoiceDeferJoinWhileAdPlaying)
-local FFlagVoiceReportAsyncInitDurationModule = require(Flags.FFlagVoiceReportAsyncInitDuration)
 local MicInputManagerModule = if GetFFlagCoreMicManagerRefactorModule() then require(script.Parent.MicInputManager) else nil
 local WATCHEDNAMESPACES = ConstantsModule.WATCHED_NAMESPACES
 local WATCHEDMESSAGETYPES = ConstantsModule.WATCHED_MESSAGE_TYPES
@@ -187,11 +188,7 @@ local config1 = {
 	_gameSettingsOpenedTimestampMs = nil,
 	_userAudioEnabledConnection = nil,
 	_voiceConsumerAwaitingDevice = false,
-	_voiceConsumerDevice = nil,
-	_asyncInitDeferReason = "none",
-	_asyncInitInFtux = false,
-	_asyncInitMicPermission = "notRequested",
-	_asyncInitHeldForAd = false
+	_voiceConsumerDevice = nil
 }
 local config2 = {
 	localMuted = true,
@@ -614,15 +611,15 @@ function config1:GetMutedAnyone()
 end
 
 function config1:RecordGameSettingsOpened()
-	-- upvalues: v1 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
-	if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and not self._gameSettingsOpenedTimestampMs then
+	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
+	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and not self._gameSettingsOpenedTimestampMs then
 		self._gameSettingsOpenedTimestampMs = DateTime.now().UnixTimestampMillis
 	end
 end
 
 function config1:ResetVoiceVolumeImpressionsSession()
-	-- upvalues: v1 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
-	if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
+	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
+	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
 		self._voiceJoinTimestampMs = nil
 		self._voiceVolumeSliderEligibleAtJoin = false
 		self._gameSettingsOpenedTimestampMs = nil
@@ -630,8 +627,8 @@ function config1:ResetVoiceVolumeImpressionsSession()
 end
 
 function config1:ReportVoiceVolumeImpressionsIfNeeded()
-	-- upvalues: v1 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
-	if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and self._voiceVolumeSliderEligibleAtJoin then
+	-- upvalues: v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy)
+	if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and self._voiceJoinTimestampMs and self._voiceVolumeSliderEligibleAtJoin then
 		local VoiceAnalyticsData = self:GetVoiceAnalyticsData()
 		self.Analytics:reportVoiceVolumeImpressions({
 			playSessionId = VoiceAnalyticsData.playSessionId,
@@ -965,7 +962,7 @@ function config1:EligibleForAgeCheckToast(): boolean
 end
 
 function config1:userAndPlaceCanUseVoice()
-	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VOICEJOINPROGRESS (copy), FFlagVoiceReportAsyncInitDurationModule (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
+	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VOICEJOINPROGRESS (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
 	if self.ThirdPartyUserService ~= nil and self.ThirdPartyUserService:IsChatRestrictionSupported() and self.ThirdPartyUserService:GetVoiceChatRestrictionStatus() ~= Enum.ChatRestrictionStatus.NotRestricted then
 		return false
 	end
@@ -994,32 +991,16 @@ function config1:userAndPlaceCanUseVoice()
 		
 		if self:UserEligibleForInExperienceUpsell() or IsPhoneVerificationUpsellMatch then
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
-			
-			if FFlagVoiceReportAsyncInitDurationModule then
-				self._asyncInitDeferReason = "upsell"
-			end
 		end
 		local VoiceConnectCookie = self:GetVoiceConnectCookie()
-		local IsVoiceConnectCookieMatch: boolean = self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == ""
 		local IsFalse: boolean = self:IsSeamlessVoice() and VoiceConnectCookie == "false"
 		
-		if IsVoiceConnectCookieMatch or IsFalse then
+		if self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == "" or IsFalse then
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
-			
-			if FFlagVoiceReportAsyncInitDurationModule then
-				self._asyncInitDeferReason = if IsVoiceConnectCookieMatch then "deferConnection" else "disconnectedCookie"
-			end
 		elseif self:EligibleForFaeUpsell() then
 			NewResult:debug("Suspending voice join for FAE Eligible user")
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
 			self:SetupFAECompleteListener()
-			
-			if FFlagVoiceReportAsyncInitDurationModule then
-				self._asyncInitDeferReason = "ageCheck"
-			end
-		end
-		if FFlagVoiceReportAsyncInitDurationModule then
-			self._asyncInitInFtux = self:_isInSeamlessVoiceFtux()
 		end
 		task.spawn(function()
 			-- upvalues: self (copy), FFlagReactiveVoiceRestrictionsUFR (upval)
@@ -1277,7 +1258,7 @@ function config1:UserEligibleForInExperienceUpsell()
 end
 
 function config1:canUseServiceAsync()
-	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VOICECHATAVAILABILITY (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy), FFlagVoiceReportAsyncInitDurationModule (copy)
+	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VOICECHATAVAILABILITY (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy)
 	if FFlagSkipVoiceInTeamCreateViewerModule and RunService:IsTeamCreateViewer() then
 		return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" }) else PromiseModule.reject()
 	end
@@ -1374,8 +1355,8 @@ function config1:canUseServiceAsync()
 				end
 			end
 		end):andThen(function()
-			-- upvalues: FFlagVoiceReportAsyncInitDurationModule (upval), self (copy)
-			return if FFlagVoiceReportAsyncInitDurationModule then self:_requestMicPermissionRecordingPrompt() else self:requestMicPermission()
+			-- upvalues: self (copy)
+			return self:requestMicPermission()
 		end)
 	end
 	return self.canUseServicePromise
@@ -1462,7 +1443,7 @@ function config1:_updateRecentUsersInteractionData()
 end
 
 function config1:SetupParticipantListeners()
-	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v1 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VoiceVolumeControlsEligibilityModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), config (copy)
+	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VoiceVolumeControlsEligibilityModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), v1 (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), config (copy)
 	self:ensureInitialized("setup participant listeners")
 	
 	if not self.participants then
@@ -1552,7 +1533,7 @@ function config1:SetupParticipantListeners()
 		local FFlagCoreMicManagerRefactorModule = GetFFlagMicConsumerRegistryModule() and GetFFlagCoreMicManagerRefactorModule()
 		
 		local function onStateChanged(OldState, NewState)
-			-- upvalues: self (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (upval), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), NewResult (upval), StopModerationConnectionOnLeave (upval), FFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (upval), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (upval), v1 (upval), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (upval), GetFFlagEnableVoiceSignalFunction (upval), VOICEJOINPROGRESS (upval), VoiceVolumeControlsEligibilityModule (upval), VoiceChatService (upval)
+			-- upvalues: self (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (upval), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), NewResult (upval), StopModerationConnectionOnLeave (upval), FFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (upval), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (upval), v2 (upval), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (upval), GetFFlagEnableVoiceSignalFunction (upval), VOICEJOINPROGRESS (upval), VoiceVolumeControlsEligibilityModule (upval), VoiceChatService (upval)
 			self:emit("OnStateChanged", OldState, NewState)
 			local IsNewStateMatch = NewState == Enum.VoiceChatState.Failed
 			local IsNewStateMatch1 = NewState == Enum.VoiceChatState.Joining
@@ -1619,7 +1600,7 @@ function config1:SetupParticipantListeners()
 						self:emit("OnRetryRequested")
 					end
 				end
-				if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
+				if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
 					self:ReportVoiceVolumeImpressionsIfNeeded()
 				end
 			end
@@ -1627,7 +1608,7 @@ function config1:SetupParticipantListeners()
 				self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Joined)
 				self:emit("OnVoiceJoin")
 			end
-			if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and NewState == Enum.VoiceChatState.Joined then
+			if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature and NewState == Enum.VoiceChatState.Joined then
 				self._voiceJoinTimestampMs = DateTime.now().UnixTimestampMillis
 				self._voiceVolumeSliderEligibleAtJoin = VoiceVolumeControlsEligibilityModule.isVoiceChatVolumeSliderVisible(true, VoiceChatService.UseNewAudioApi)
 			end
@@ -1668,7 +1649,7 @@ function config1:SetupParticipantListeners()
 					device = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 				})
 			end
-		elseif VoiceChatService.UseNewAudioApi then
+		elseif v1 and VoiceChatService.UseNewAudioApi then
 			if not self.localMeteringTask then
 				self.localMeteringTask = task.spawn(function()
 					-- upvalues: self (copy)
@@ -1988,14 +1969,19 @@ local _ = function(p4: number): number
 end
 
 function config1.IsSignalActive(p4, UserId): boolean
-	-- upvalues: Players (copy)
-	local Player = Players:GetPlayerByUserId(UserId)
-	
-	return if Player then math.log10(p4:GetAnalyzer(Player).PeakLevel) * 20 > -36 else false
+	-- upvalues: v1 (copy), Players (copy)
+	if v1 then
+		local Player = Players:GetPlayerByUserId(UserId)
+		
+		return if Player then math.log10(p4:GetAnalyzer(Player).PeakLevel) * 20 > -36 else false
+	else
+		return false
+	end
 end
 
 function config1:StopAnalysis(AudioDeviceInput)
-	-- upvalues: RobloxReplicatedStorage (copy)
+	-- upvalues: v1 (copy), RobloxReplicatedStorage (copy)
+	if not v1 then return end
 	for _, connectedWire in AudioDeviceInput:GetConnectedWires("Output") do
 		local TargetInstance = connectedWire.TargetInstance
 		
@@ -2006,6 +1992,8 @@ function config1:StopAnalysis(AudioDeviceInput)
 end
 
 function config1:StartAnalysis(SourceInstance)
+	-- upvalues: v1 (copy)
+	if not v1 then return end
 	self:StopAnalysis(SourceInstance)
 	local Player = SourceInstance.Player
 	
@@ -2235,7 +2223,7 @@ function config1:CreateAudioDeviceData(Object)
 end
 
 function config1:onInstanceRemove(AudioDeviceInput)
-	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagDebugShowAudioDeviceInputDebugger (copy), FFlagMicIndicatorRequiresVoiceDevice (copy)
+	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagDebugShowAudioDeviceInputDebugger (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), v1 (copy)
 	if AudioDeviceInput:IsA("AudioDeviceInput") then
 		if FFlagExpChatDictation and AudioDeviceInput:IsDescendantOf(CoreGui) then return end
 		self:StopAnalysis(AudioDeviceInput)
@@ -2269,7 +2257,7 @@ function config1:onInstanceRemove(AudioDeviceInput)
 		end
 		self:emit("OnAudioDeviceInputRemoved")
 		
-		if AudioDeviceInput.Player then
+		if v1 and AudioDeviceInput.Player then
 			self:GetAnalyzer(AudioDeviceInput.Player):Destroy()
 		end
 	end
@@ -2754,77 +2742,16 @@ function config1:_waitForAdToStopPlaying(Players)
 	end
 end
 
-function config1:_isInSeamlessVoiceFtux(): boolean
-	-- upvalues: GetFFlagSeamlessVoiceFTUXFunction (copy), ConstantsModule (copy)
-	if not GetFFlagSeamlessVoiceFTUXFunction() or not self.options.allowSeamlessVoice then
-		return false
-	end
-	local GetShowAgeVerificationOverlayResult = self._getShowAgeVerificationOverlayResult
-	
-	if self:_isValidAgeVerificationOverlayData(GetShowAgeVerificationOverlayResult) and GetShowAgeVerificationOverlayResult.voiceSettings.seamlessVoiceStatus == ConstantsModule.SeamlessVoiceStatus.EnabledNewUser then
-		local Success, Result = pcall(function()
-			-- upvalues: self (copy), ConstantsModule (upval)
-			return self.AppStorageService:GetItem(ConstantsModule.SEAMLESS_VOICE_FTUX_KEY)
-		end)
-		
-		return Success and Result ~= "true"
-	else
-		return false
-	end
-end
-
-function config1:_requestMicPermissionRecordingPrompt()
-	-- upvalues: PermissionsProtocol (copy), PromiseModule (copy)
-	local IsStatusMatch = nil
-	self.PermissionsService:hasPermissions({ PermissionsProtocol.Permissions.MICROPHONE_ACCESS }):andThen(function(Result)
-		-- upvalues: IsStatusMatch (ref), PermissionsProtocol (upval)
-		IsStatusMatch = Result ~= nil and Result.status == PermissionsProtocol.Status.AUTHORIZED
-	end):catch(function() end)
-	
-	local function _(p4)
-		-- upvalues: self (copy), IsStatusMatch (ref)
-		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" elseif p4 then "promptGranted" else "promptDenied"
-	end
-	
-	return self:requestMicPermission():andThen(function(...)
-		-- upvalues: self (copy), IsStatusMatch (ref)
-		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" else "promptGranted"
-		
-		return ...
-	end, function(p4)
-		-- upvalues: self (copy), IsStatusMatch (ref), PromiseModule (upval)
-		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" else "promptDenied"
-		
-		return PromiseModule.reject(p4)
-	end)
-end
-
-function config1:_reportAsyncInitDuration(ClockTime, Success)
-	self.Analytics:reportVoiceAsyncInitDuration({
-		durationMs = math.round((os.clock() - ClockTime) * 1000),
-		success = Success,
-		deferReason = self._asyncInitDeferReason,
-		ftux = self._asyncInitInFtux,
-		micPermission = self._asyncInitMicPermission,
-		heldForAd = self._asyncInitHeldForAd
-	})
-end
-
 function config1:_asyncInit()
-	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), FFlagVoiceReportAsyncInitDurationModule (copy), PromiseModule (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy)
+	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
 	self:CheckCallState()
 	self:_setupEarlyAudioDeviceGuard()
 	local CanUseServiceAsync = self:canUseServiceAsync()
 	
 	if FFlagVoiceDeferJoinWhileAdPlayingModule then
 		CanUseServiceAsync = CanUseServiceAsync:andThen(function(Result)
-			-- upvalues: self (copy), Players (upval), FFlagVoiceReportAsyncInitDurationModule (upval), PromiseModule (upval)
-			local WaitForAdToStopPlayingResult = self:_waitForAdToStopPlaying(Players)
-			
-			if FFlagVoiceReportAsyncInitDurationModule then
-				self._asyncInitHeldForAd = WaitForAdToStopPlayingResult:getStatus() ~= PromiseModule.Status.Resolved
-			end
-			return WaitForAdToStopPlayingResult:andThen(function()
+			-- upvalues: self (copy), Players (upval)
+			return self:_waitForAdToStopPlaying(Players):andThen(function()
 				-- upvalues: Result (copy)
 				return Result
 			end)
@@ -2892,25 +2819,15 @@ function config1:UpdateLocalMetering()
 end
 
 function config1:asyncInit()
-	-- upvalues: NewResult (copy), PromiseModule (copy), FFlagVoiceReportAsyncInitDurationModule (copy), ConstantsModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), StringKeyFixForParticipantsTable (copy)
+	-- upvalues: NewResult (copy), PromiseModule (copy), ConstantsModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), StringKeyFixForParticipantsTable (copy)
 	if self.service then
 		NewResult:trace("Manager already initialized")
 		
 		return PromiseModule.resolve()
 	end
 	if not self.initPromise then
-		local ClockTime = if FFlagVoiceReportAsyncInitDurationModule then os.clock() else nil
 		self.initPromise = self:_asyncInit()
 		
-		if FFlagVoiceReportAsyncInitDurationModule then
-			self.initPromise:andThen(function()
-				-- upvalues: self (copy), ClockTime (copy)
-				self:_reportAsyncInitDuration(ClockTime, true)
-			end, function()
-				-- upvalues: self (copy), ClockTime (copy)
-				self:_reportAsyncInitDuration(ClockTime, false)
-			end)
-		end
 		if self.AdService then
 			(function(p4)
 				-- upvalues: ConstantsModule (upval), GetFFlagCoreMicManagerRefactorModule (upval)
@@ -3061,7 +2978,7 @@ end
 
 config1.default = config1.new(BlockingUtilityModule:GetAfterBlockedStatusChangedEvent(), PermissionsProtocol.default, HttpRbxApiService, nil, nil, nil, nil, nil, ThirdPartyUserService, nil, AdService)
 
-if v1 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
+if v2 and VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature then
 	local LocalPlayer = Players.LocalPlayer
 	
 	if LocalPlayer then

@@ -4,17 +4,16 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local BadgeModule = require(AvatarExperienceInspectAndBuy.Components.Common.Badge)
 local Enums = FoundationModule.Enums
-local FFlagLuaAppSaveRename = require(Parent.SharedFlags).FFlagLuaAppSaveRename
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), BadgeModule (copy), FFlagLuaAppSaveRename (copy), Enums (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), BadgeModule (copy), Enums (copy)
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "auto-xy row align-x-left align-y-center gap-small",
 		LayoutOrder = Frame.LayoutOrder
 	}, {
 		FavoritesBadge = ReactModule.createElement(BadgeModule, {
 			LayoutOrder = 1,
-			icon = if FFlagLuaAppSaveRename then Enums.IconName.Bookmark else Enums.IconName.Star,
+			icon = Enums.IconName.Star,
 			iconVariant = Frame.favoritesBadge.iconVariant,
 			text = Frame.favoritesBadge.text,
 			onActivated = Frame.favoritesBadge.onActivated

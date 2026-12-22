@@ -6,7 +6,6 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
 local _ = require(FriendsCalling.Components.CallParticipant.CallParticipantCard)
-local FFlagFriendsCallingCallReportModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallReport)
 local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(FriendsCalling.Stores.GetFriendsCallingStore)
 local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
@@ -25,7 +24,7 @@ local function _(p1): boolean
 end
 
 local function toCard(p1, Card, p2)
-	-- upvalues: FriendsCallingParticipantStatus (copy), FriendsCallingPhase (copy), FFlagFriendsCallingCallReportModule (copy)
+	-- upvalues: FriendsCallingParticipantStatus (copy), FriendsCallingPhase (copy)
 	local IsStatusMatch = Card.status == FriendsCallingParticipantStatus.Invited
 	local IsPhaseMatch = p1.phase == FriendsCallingPhase.Ringing
 	
@@ -36,8 +35,7 @@ local function toCard(p1, Card, p2)
 		isMuted = Card.status == FriendsCallingParticipantStatus.Muted,
 		isSpeaking = Card.isSpeaking,
 		isDimmed = IsPhaseMatch or IsStatusMatch,
-		showStatusAnimation = IsPhaseMatch,
-		canReport = if FFlagFriendsCallingCallReportModule then not IsPhaseMatch and (Card.status == FriendsCallingParticipantStatus.Joined or Card.status == FriendsCallingParticipantStatus.Muted) else nil
+		showStatusAnimation = IsPhaseMatch
 	}
 end
 

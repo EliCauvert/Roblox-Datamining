@@ -1,5 +1,4 @@
-﻿local FFlagAvatarWorkshopPreviewDynamicHeadMoodModule = require(script:FindFirstAncestor("AvatarWorkshop").Flags.FFlagAvatarWorkshopPreviewDynamicHeadMood)
-local AvatarAnimationLoaderModule = require(script.Parent.AvatarAnimationLoader)
+﻿local AvatarAnimationLoaderModule = require(script.Parent.AvatarAnimationLoader)
 local AvatarPreviewUtilsModule = require(script.Parent.AvatarPreviewUtils)
 local _ = require(script.Parent.Parent.Parent.Stores.Creators.createUiStateStore)
 local list = {
@@ -38,13 +37,8 @@ local function pickAnimation(Child)
 	return v1
 end
 
-local function _(p2): boolean
-	-- upvalues: FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy), AvatarPreviewUtilsModule (copy)
-	return FFlagAvatarWorkshopPreviewDynamicHeadMoodModule and p2.Name == AvatarPreviewUtilsModule.MOOD_TRACK_NAME
-end
-
 return function(p2)
-	-- upvalues: AvatarAnimationLoaderModule (copy), waitForTrackLength (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy), AvatarPreviewUtilsModule (copy), list (copy), pickAnimation (copy), config (copy)
+	-- upvalues: AvatarAnimationLoaderModule (copy), waitForTrackLength (copy), AvatarPreviewUtilsModule (copy), list (copy), pickAnimation (copy), config (copy)
 	local Loader = if p2 and p2.loader then p2.loader else AvatarAnimationLoaderModule
 	local Delay = if p2 and p2.delay then p2.delay else function(Delay, p3)
 		return task.delay(Delay, p3)
@@ -108,11 +102,8 @@ return function(p2)
 	end
 	
 	local function stopPlayingTracks(p3)
-		-- upvalues: FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (upval), AvatarPreviewUtilsModule (upval)
 		for _, playingAnimationTrack in p3:GetPlayingAnimationTracks() do
-			if not FFlagAvatarWorkshopPreviewDynamicHeadMoodModule or playingAnimationTrack.Name ~= AvatarPreviewUtilsModule.MOOD_TRACK_NAME then
-				playingAnimationTrack:Stop(0)
-			end
+			playingAnimationTrack:Stop(0)
 		end
 	end
 	
@@ -127,7 +118,7 @@ return function(p2)
 	end
 	
 	local function retireOtherTracks(Animator, p4)
-		-- upvalues: List (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (upval), AvatarPreviewUtilsModule (upval)
+		-- upvalues: List (copy)
 		for i = #List, 1, -1 do
 			local Entry = List[i]
 			
@@ -141,9 +132,9 @@ return function(p2)
 			end
 		end
 		pcall(function()
-			-- upvalues: Animator (copy), p4 (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (upval), AvatarPreviewUtilsModule (upval)
+			-- upvalues: Animator (copy), p4 (copy)
 			for _, playingAnimationTrack in Animator:GetPlayingAnimationTracks() do
-				if playingAnimationTrack ~= p4 and (not FFlagAvatarWorkshopPreviewDynamicHeadMoodModule or playingAnimationTrack.Name ~= AvatarPreviewUtilsModule.MOOD_TRACK_NAME) then
+				if playingAnimationTrack ~= p4 then
 					playingAnimationTrack:Stop(0)
 				end
 			end
@@ -281,7 +272,7 @@ return function(p2)
 			local v6 = t1[p6]
 			
 			if not v6 then
-				v5, v58 = pcall(Loader.loadEmoteAnimation, p6)
+				v5, v56 = pcall(Loader.loadEmoteAnimation, p6)
 			end
 			if v5 and v6 then
 				t1[p6] = v6
@@ -394,28 +385,28 @@ return function(p2)
 				return
 			end
 			local Count1: number = Count
-			local P26 = p5 or config
+			local P25 = p5 or config
 			
-			if P26.kind ~= "Emote" then
+			if P25.kind ~= "Emote" then
 				destroyTracks()
 				pcall(stopPlayingTracks, Animator)
 			end
-			if P26.kind ~= "Emote" then
-				playPack(Object, Animator, P26.animation, Count1)
+			if P25.kind ~= "Emote" then
+				playPack(Object, Animator, P25.animation, Count1)
 				
 				return
 			end
 			local Humanoid1 = Object:FindFirstChildOfClass("Humanoid")
 			
 			if not Humanoid1 or Humanoid1.RigType ~= Enum.HumanoidRigType.R6 then
-				local AssetId = P26.assetId
+				local AssetId = P25.assetId
 				task.spawn(function()
 					-- upvalues: t1 (upval), AssetId (copy), Loader (upval), Count1 (copy), Count (upval), Object (copy), t (upval), Warn (upval), destroyTracks (upval), AvatarPreviewUtilsModule (upval), List (upval), playAnimation (upval), Animator (copy), WaitForLoad (upval), retireOtherTracks (upval)
 					local v5 = true
 					local v6 = t1[AssetId]
 					
 					if not v6 then
-						v5, v58 = pcall(Loader.loadEmoteAnimation, AssetId)
+						v5, v56 = pcall(Loader.loadEmoteAnimation, AssetId)
 					end
 					if v5 and v6 then
 						t1[AssetId] = v6

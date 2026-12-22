@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local IconButton = FoundationModule.IconButton
@@ -11,9 +10,10 @@ local IconName = FoundationModule.Enums.IconName
 local IconVariant = FoundationModule.Enums.IconVariant
 local InputSize = FoundationModule.Enums.InputSize
 local TextFeedbackReasonDialogModule = require(MomentsCreation.Components.Dialogs.TextFeedbackReasonDialog)
+local GetFFlagMomentsGeneratedTextDisclosureWrapModule = require(MomentsCreation.Flags.GetFFlagMomentsGeneratedTextDisclosureWrap)
 
 return function(p1)
-	-- upvalues: SharedFlagsModule (copy), ReactModule (copy), View (copy), Text (copy), IconButton (copy), IconName (copy), IconVariant (copy), InputSize (copy), ButtonVariant (copy), TextFeedbackReasonDialogModule (copy)
+	-- upvalues: GetFFlagMomentsGeneratedTextDisclosureWrapModule (copy), ReactModule (copy), View (copy), Text (copy), IconButton (copy), IconName (copy), IconVariant (copy), InputSize (copy), ButtonVariant (copy), TextFeedbackReasonDialogModule (copy)
 	return if p1.visible then ReactModule.createElement(ReactModule.Fragment, nil, {
 		Feedback = ReactModule.createElement(View, {
 			tag = "col align-x-center gap-small size-full-0 auto-y",
@@ -21,7 +21,7 @@ return function(p1)
 		}, {
 			Disclosure = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = if SharedFlagsModule.FFlagMomentsGeneratedTextDisclosureWrap then "size-full-0 auto-y text-body-small text-wrap text-align-x-center text-align-y-top content-neutral" else "size-full-0 auto-y text-body-small text-align-x-center text-align-y-top content-neutral",
+				tag = if GetFFlagMomentsGeneratedTextDisclosureWrapModule then "size-full-0 auto-y text-body-small text-wrap text-align-x-center text-align-y-top content-neutral" else "size-full-0 auto-y text-body-small text-align-x-center text-align-y-top content-neutral",
 				Text = p1.disclosureText
 			}),
 			Icons = ReactModule.createElement(View, {

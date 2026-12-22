@@ -1,5 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("GameTile").Parent
 local GameTileLayoutType = require(script.Parent.GameTileTypes).GameTileLayoutType
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
 
 return {
 	TileOverlay = { BottomRightPosition = UDim2.new(0.96, 0, 0.93, 0) },
@@ -51,7 +53,7 @@ return {
 		NotInterested = "NotInterested",
 		WhyThisAd = "WhyThisAd",
 		ReportAd = "ReportAd",
-		ReportExperience = "ReportExperience",
-		GameDetails = if require(Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay then "GameDetails" else nil
+		GameDetails = if SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay then "GameDetails" else nil,
+		ReportExperience = if FFlagLuaAppEnableReportExperience then "ReportExperience" else nil
 	}
 }

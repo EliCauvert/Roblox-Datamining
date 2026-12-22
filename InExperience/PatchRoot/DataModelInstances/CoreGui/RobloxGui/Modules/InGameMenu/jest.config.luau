@@ -2,7 +2,7 @@
 _G.__TESTEZ_RUNNING_TEST__ = true
 
 return {
-	displayName = "InGameMenu",
+	displayName = "InGameMenuJest3",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

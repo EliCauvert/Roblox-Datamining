@@ -845,7 +845,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,لحماية 
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,الملاحظات غير متاحة
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,السماح للمصمّم بالرد
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,إضافة لقطات
@@ -910,11 +909,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,هل تريد حقًّا المغادرة؟
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,"إغلاق قائمة ""المزيد"""
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,إغلاق قائمة المزيد
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,فتح قائمة المزيد
 CoreScripts.InGameMenu.ControllerBar.Respawn,Respawn
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,إعادة ظهور الشخصية
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,استرجاع الشخصية
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,الإكسسوارات
 CoreScripts.InGameMenu.Controls.BackExitLabel,العودة / الخروج
 CoreScripts.InGameMenu.Controls.BackGamepad,الرجوع
@@ -983,7 +982,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,هل تبحث عن ال�
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,تسمح بعض التجارب بوضع التنقل في واجهة المستخدم الذي يمكّن مربع الاختيار أو المؤشر الافتراضي للتفاعل مع واجهة المستخدم ضمن التجربة.
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,كيفية تبديل وضع التنقل في واجهة المستخدم
 CoreScripts.InGameMenu.ExitModal.ActionExit,إغلاق Roblox
-CoreScripts.InGameMenu.ExitModal.ActionHome,الرجوع إلى الرئيسية
+CoreScripts.InGameMenu.ExitModal.ActionHome,العودة إلى الصفحة الرئيسية
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,انقر على أيقونة الصفحة الرئيسية
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,فتح قائمة Roblox
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,لا تعرض مرة أخرى
@@ -1093,10 +1092,10 @@ CoreScripts.InGameMenu.PageTitle.Players,الأشخاص
 CoreScripts.InGameMenu.PageTitle.Report,إبلاغ
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,إعدادات الراحة
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,تبديل الخادم
-CoreScripts.InGameMenu.Prompt.BackToHome,نعم، العودة إلى الرئيسية
+CoreScripts.InGameMenu.Prompt.BackToHome,نعم، اذهب إلى الصفحة الرئيسية
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,هل أنت متأكد من أنك تريد الخروج من اللعبة؟
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,هل أنت متأكد من رغبتك في استرجاع حياة شخصيتك؟
-CoreScripts.InGameMenu.Prompt.LeaveGame,نعم، الخروج
+CoreScripts.InGameMenu.Prompt.LeaveGame,نعم، غادر
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,إذا غادرت التجربة، قد تفقد بعض مراحل التقدم التي لم يتم حفظها.
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,مغادرة هذه التجربة؟
 CoreScripts.InGameMenu.Prompt.ResumeGame,إستئناف
@@ -1155,10 +1154,10 @@ CoreScripts.InGameMenu.Report.Title.Other,الإبلاغ عن شيء آخر
 CoreScripts.InGameMenu.Report.Title.TextChat,الإبلاغ عن دردشة نصية
 CoreScripts.InGameMenu.Report.Title.VoiceChat,الإبلاغ عن دردشة صوتية
 CoreScripts.InGameMenu.Report.WillReviewBody,سيعيد المشرفون النظر في البلاغ واتخاذ القرار المناسب.
-CoreScripts.InGameMenu.RespawnCharacter,
+CoreScripts.InGameMenu.RespawnCharacter,استرجاع حياة الشخصية
 CoreScripts.InGameMenu.RespawnCharacterDialogBody,سيتم استرجاع حياة شخصيتك في موقع الاسترجاع.
 CoreScripts.InGameMenu.RespawnCharacterDialogConfirm,استرجاع
-CoreScripts.InGameMenu.RespawnCharacterDialogTitle,هل تريد إعادة ظهور الشخصية؟
+CoreScripts.InGameMenu.RespawnCharacterDialogTitle,استرجاع حياة الشخصية؟
 CoreScripts.InGameMenu.SwitchServer.ConfirmBody,أنت على وشك الخروج من هذا الخادم والتبديل إلى خادم آخر.
 CoreScripts.InGameMenu.SwitchServer.ConfirmHeader,هل تريد الخروج؟
 CoreScripts.InGameMenu.Traversal.HistoryDescription,انضم إلى الألعاب التي قمت بزيارتها سابقًا
@@ -1174,14 +1173,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,الوصف
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,تعذَّر إنشاء منتجك بسبب خطأ. تم إرسال تقرير إلى مطوِّر هذه التجربة.
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,انتهت مهلة الشراء. حاول مرة أخرى.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,"أوافق على أن هذه التجربة سوف ترسل أفاتاري إلى قسم الإشراف ثم تحميله إلى ""تصاميمي""."
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"أوافق على أن هذه التجربة سترسل صورتي إلى قسم الإشراف وسترفعها إلى ""منتجاتي"". سيتم إعداد خصوصية الصورة إلى ""استخدام مفتوح"". ويمكن لأي مصمم أو لعبة استخدامها."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,ستتم مراجعة العناصر التي تم إنشاؤها وقد لا نعيد لك المبلغ المدفوع مقابل العناصر التي يتم رفضها بسبب عدم توافقها مع معايير المجتمع.
-CoreScripts.PublishAssetPrompt.Heading.CreationError,
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,انتهت مهلة إنشاء المنتج
 CoreScripts.PublishAssetPrompt.InvalidDescription,وصف غير صالح
 CoreScripts.PublishAssetPrompt.InvalidName,اسم غير صالح
 CoreScripts.PublishAssetPrompt.Name,الاسم
@@ -1365,14 +1360,14 @@ CoreScripts.TopBar.MoreMenu,قائمة المزيد
 CoreScripts.TopBar.Music,الموسيقى
 CoreScripts.TopBar.MusicLoading,لا يوجد ملف صوتي قيد التشغيل
 CoreScripts.TopBar.MusicNotVerified,لم يتم التحقق من الملف الصوتي قيد التشغيل
-CoreScripts.TopBar.Respawn,
+CoreScripts.TopBar.Respawn,Respawn الشخصية
 CoreScripts.TopBar.RobloxMenu,
 CoreScripts.TopBar.RobloxMenuReferralRewardTooltip,ادعُ الأصدقاء واحصل على {referralRewardName}
 CoreScripts.TopBar.RobloxPermissionErrorBody,إعدادات Roblox > الخصوصية > الميكروفون ومدخل الكاميرا
 CoreScripts.TopBar.RobloxPermissionErrorBodyTwo,إعدادات Roblox › الخصوصية ومدى حساسية المحتوى › التواصل › إدخال الكاميرا
 CoreScripts.TopBar.RobloxPermissionErrorHeader,السماح باستخدام للكاميرا
 CoreScripts.TopBar.SelfViewLabel,عرض ذاتي
-CoreScripts.TopBar.ShowChat,إظهار الدردشة
+CoreScripts.TopBar.ShowChat,عرض الدردشة
 CoreScripts.TopBar.Title.ExperienceControls,ضوابط التجربة
 CoreScripts.TopBar.Traversal.BackButtonDefault,التجربة السابقة
 CoreScripts.TopBar.Traversal.History,السجل
@@ -2046,7 +2041,6 @@ Feature.Avatar.Title.SelectSet,تحديد المجموعة
 Feature.Avatar.Title.SingleDeleteOutfit,"هل تريد حذف ""{outfitName}""؟"
 Feature.Avatar.Title.TrendingItemWidget,عناصر دارجة
 Feature.Avatar.Title.TrendingLooksWidget,الأنماط الرائجة
-Feature.Avatar.Title.TrendingSearchWidget,أجواء هذا الأسبوع
 Feature.Avatar.Title.UnsavedChanges,التغييرات غير محفوظة
 Feature.Avatar.Title.UpdateMakeupLook,هل تريد تحديث هذه الإطلالة؟
 Feature.Avatar.Title.YourTryOns,تجريباتك
@@ -2134,7 +2128,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,شراء
 Feature.Build.Action.BuyRobux,شراء عملات Robux
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,نسخ النص
 Feature.Build.Action.Create,إنشاء إعلان
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2165,10 +2158,6 @@ Feature.Build.Action.Playtest,اختبار اللعب
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,نشر الإصدار الأحدث
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,إعادة التشغيل
-Feature.Build.Action.QueueSendNow,الإرسال الآن
 Feature.Build.Action.Reject,رفض
 Feature.Build.Action.Restore,استعادة
 Feature.Build.Action.Resume,استئناف
@@ -2182,14 +2171,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,مشاركة الرابط
 Feature.Build.Action.ShowMore,
-Feature.Build.Action.StartCreating,ابدأ في الإنشاء
 Feature.Build.Action.Stats,الإحصائيات
 Feature.Build.Action.Stop,إيقاف
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,تحديث التصنيف
 Feature.Build.Action.UpdateWithChanges,التحديث بالتغييرات
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,عرض التعزيز
 Feature.Build.Action.ViewUsage,عرض الاستخدام
 Feature.Build.Analytics.Action.AddFunnelTracking,إضافة تتبّع مسارات التحويل
 Feature.Build.Analytics.AnalyzeChatPrompt,تحليل {analyzeName} خلال {days} من الأيام الماضية. ما سبب أهمية هذا المقياس وكيف يمكنني تحسينه؟
@@ -2199,9 +2186,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,المستخدمون الن
 Feature.Build.Analytics.AnalyzeName.PayerConversion,معدل تحويل الدافعين
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,معدل إكمال جلسة اللعب
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,إجمالي مدة اللعب
-Feature.Build.Analytics.CompactDurationMinutes,{minutes} د
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} د {seconds} ث
-Feature.Build.Analytics.CompactDurationSeconds,{seconds} ث
 Feature.Build.Analytics.Description.Arppu,"يُقسّم ""متوسط العائد لكل مستخدم يقوم بالدفع"" إجمالي عملات Robux المكتسبة على عدد اللاعبين الدافعين. وهو يوضح متوسط ما ينفقه كل مشتري."
 Feature.Build.Analytics.Description.D1Retention,"يقيس ""الاحتفاظ في اليوم الأول"" عدد اللاعبين لأول مرة الذين يرجعون بعد يوم واحد. وهو مؤشر مبكر لمدى جاذبية تجربتك."
 Feature.Build.Analytics.Description.DailyActiveUsers,"يحسب ""المستخدمون النشطون يوميًا"" عدد اللاعبين الفريدين الذين يفتحون تجربتك يوميًا. تتبّع هذا المؤشر لمعرفة عدد الأشخاص الذين يواصلون الرجوع ولرصد حالات النمو أو التراجع."
@@ -2323,14 +2307,11 @@ Feature.Build.Description.NoMonetizationDeveloperProducts,منتجات المط�
 Feature.Build.Description.NoMonetizationPasses,تمنح التذاكر الأشخاص مزايا خاصة في لعبتك.
 Feature.Build.Description.NoMonetizationProducts,صِف عنصرًا تريد بيعه لبدء ربح عملات Robux.
 Feature.Build.Description.NoMonetizationSubscriptions,تمنح الاشتراكات الأشخاص مزايا في لعبتك كل شهر.
-Feature.Build.Description.PlayAfterPublish,اختر من يمكنه تشغيل لعبتك بعد نشرها.
+Feature.Build.Description.PlayAfterPublish,اختر من يمكنه اللعب بعد نشر هذه التجربة.
 Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أحدث إصدار لديك. انشره عندما تكون جاهزًا ليلعبه الآخرون.
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
 Feature.Build.Description.PricingRules,إعداد قواعد التسعير
-Feature.Build.Description.PromoSheetBody2,إنه موسم الإبداع! أضفنا رصيد استخدام إضافيًا إلى حسابك، فابتكر شيئًا ممتعًا في Build قبل نفاده.
-Feature.Build.Description.PromoUsageTooltipBody,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي في {date}.
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي.
 Feature.Build.Description.PromoteGameFree,اعرض لعبتك أمام عدد أكبر من اللاعبين بضغطة واحدة.
 Feature.Build.Description.PromoteGamePaid,أنشئ إعلانًا لعرض لعبتك أمام الملايين من اللاعبين.
 Feature.Build.Description.PromoteGameWithAdCampaign,اعرض إعلانًا لمدة {durationDays} من الأيام ليتمكن المزيد من الأشخاص من العثور على لعبتك.
@@ -2339,7 +2320,6 @@ Feature.Build.Description.RatingAgreement,من خلال النشر، فإنك ت
 Feature.Build.Description.RequiredRobuxForAdvanced,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء باستخدام النموذج المتقدم. يمكنك أيضًا الرجوع إلى الوضع الافتراضي أو الانتظار حتى تتم إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RequiredRobuxForDefault,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء، أو الانتظار حتى إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RestoreLatest,سيصبح هذا الإصدار أحدث إصدار منشور لك.
-Feature.Build.Description.RestoreVersionConfirmation,ستعود لعبتك إلى الإصدار {VERSION} بتاريخ {CREATED_DATE}. يمكنك التبديل إلى أي إصدار آخر في أي وقت.
 Feature.Build.Description.RevertToVersion,إذا تراجعت عن هذا التغيير، فستعود لعبتك إلى {VERSION}.
 Feature.Build.Description.ShareLatest,شارك التغييرات التي أُجريت على أحدث إصدار لديك.
 Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك.
@@ -2378,14 +2358,11 @@ Feature.Build.Header.AllVersions,جميع الإصدارات
 Feature.Build.Header.Answers,الإجابات
 Feature.Build.Header.ContentMaturity,حساسية المحتوى
 Feature.Build.Header.CustomAnswer,إجابة مخصصة
-Feature.Build.Header.GameConfiguration,المبيعات
+Feature.Build.Header.GameConfiguration,المبيعات والإعلانات
 Feature.Build.Header.GameDetails,تفاصيل اللعبة
-Feature.Build.Header.MoreSettings,المزيد من الإعدادات
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,الإعلانات السابقة
 Feature.Build.Header.UpdateDetails,تحديث التفاصيل
-Feature.Build.Heading.PromoSheetTitle,حصلت على تعزيز للعطلات!
-Feature.Build.Heading.PromoUsageTooltipTitle,تعزيز العطلات
 Feature.Build.Label.Access,الوصول
 Feature.Build.Label.AdClicks,عدد مرات الضغط على الإعلان
 Feature.Build.Label.AdViews,عدد مرات عرض الإعلان
@@ -2450,7 +2427,6 @@ Feature.Build.Label.InternalSpec,مواصفات داخلية
 Feature.Build.Label.InternalTesting,اختبار داخلي
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,محدودة
-Feature.Build.Label.Listening,جارٍ الاستماع...
 Feature.Build.Label.Live,منشورة
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,التسعير المُدار
@@ -2477,12 +2453,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,التسعير
 Feature.Build.Label.PricingOptions,خيارات التسعير
 Feature.Build.Label.Private,خاص
-Feature.Build.Label.PromoEndsDate,ينتهي في {date}
 Feature.Build.Label.Public,عامّ
 Feature.Build.Label.PubliclyUnavailable,غير متاحة علنًا
 Feature.Build.Label.Published,منشور
-Feature.Build.Label.QueueCount,{count} في الرتل
-Feature.Build.Label.QueuePaused,متوقف مؤقتًا
 Feature.Build.Label.Ready,جاهزة
 Feature.Build.Label.RegionalPricing,التسعير الإقليمي
 Feature.Build.Label.ResetsDaily,تتم إعادة التعيين يوميًا
@@ -2642,11 +2615,6 @@ Feature.Build.Message.FilesTrunatedSingular,أضفنا ملفًا واحدًا. 
 Feature.Build.Message.FilesTruncated,أضفنا {count} من الملفات. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FinishedTitle,انتهت عملية {TITLE}
 Feature.Build.Message.FriendsLoadFailed,تعذَّر تحميل الأصدقاء. حاول مرة أخرى.
-Feature.Build.Message.FtuxHintArtStyle,كيف تريد أن يبدو شكلها؟
-Feature.Build.Message.FtuxHintCoreLoop,ماذا يفعل اللاعبون؟
-Feature.Build.Message.FtuxHintGenre,ما نوع اللعبة التي تريد إنشاءها؟
-Feature.Build.Message.FtuxHintSend,أضف المزيد من التفاصيل، أو أرسلها عندما تكون جاهزًا.
-Feature.Build.Message.FtuxHintWorld,أين تدور أحداثها؟
 Feature.Build.Message.GameNotCreated,لم يتم إنشاء لعبتك. حاوِل مرة أخرى.
 Feature.Build.Message.GamePublishFailed,تعذَّر نشر لعبتك. حاول مرة أخرى.
 Feature.Build.Message.GameShared,تمت مشاركة اللعبة
@@ -2775,14 +2743,11 @@ Feature.Build.Title.PromoteGameFreePlural,لقد حصلت على {promotionCount
 Feature.Build.Title.PromoteGameFreeSingular,لقد حصلت على إعلان مجاني
 Feature.Build.Title.PromoteGamePaid,المزيد من اللاعبين في انتظارك
 Feature.Build.Title.PushNotifications,الإشعارات الفورية
-Feature.Build.Title.QueueTasks,المهام
-Feature.Build.Title.QueueTasksPaused,المهام (متوقفة مؤقتًا)
-Feature.Build.Title.RestoreVersionConfirmation,هل تريد استعادة الإصدار {VERSION}؟
 Feature.Build.Title.RevertLastChange,هل تريد التراجع عن آخر تغيير؟
 Feature.Build.Title.StopBuild,هل تريد إيقاف هذا الطلب؟
 Feature.Build.Title.Subscription,الاشتراك
 Feature.Build.Title.SuggestedRating,التصنيف المقترح: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,المهام
 Feature.Build.Title.TurnActivity,النشاط
 Feature.Build.Title.UseYourAdCredits,استخدِم أرصدتك الإعلانية
 Feature.Build.Title.VersionHistory,سجل الإصدارات
@@ -3657,6 +3622,7 @@ Feature.Friends.Label.ConnectedOneYear,أصدقاء منذ سنة واحدة
 Feature.Friends.Label.ConnectionRequest,طلب صداقة
 Feature.Friends.Label.ContactsCaption,لمساعدتك وأصدقائك في العثور على بعضكم على Roblox، سيقوم Roblox بمزامنة جهات اتصالك بانتظام وتخزين المستخدمين الذين تتطابق معهم. يمكنك تغيير هذا الخيار متى ما شئت في إعدادات الحساب.
 Feature.Friends.Label.FewestInteractions,تفاعلات أقلّ
+Feature.Friends.Label.FindFriendsHintBody,اتصل بالأصدقاء الذين تعرفهم بالفعل أو اكتشف أصدقاء جدد.
 Feature.Friends.Label.Followed,تمت المتابعة
 Feature.Friends.Label.Follower,متابع
 Feature.Friends.Label.Followers,المتابعون لي
@@ -3745,10 +3711,6 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,أصبح {name} الآن
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,تم إزالة الصديق الموثوق
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,تم إرسال طلب إضافة كصديق موثوق
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,عرض النشاط الأخير
-Feature.FriendsCalling.Label.CantCall,لا يمكنك إجراء مكالمة الآن
-Feature.FriendsCalling.Label.CantConnect,تعذَّر توصيل مكالمتك
-Feature.FriendsCalling.Label.SomethingWentWrong,
-Feature.FriendsCalling.Label.YourCallEnded,انتهت مكالمتك
 Feature.FriendsMenu.Label.SelectedFriendsCount,تم تحديد {numerator}/{denominator} من الأصدقاء
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,تم تحديد {selectedCount} من الأصدقاء
 Feature.GameBadges.Label.Experience,
@@ -4102,7 +4064,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,
 Feature.Moments.Action.ShowMore,اعرض المزيد
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,قص الفيديو
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4140,6 +4101,7 @@ Feature.Moments.Description.NoMusicResults,لم يتم العثور على أي 
 Feature.Moments.Description.NonInfiniteScrollEndBody,لقد أوقفنا موجزك مؤقتًا. يمكنك تحديد ما إذا كنت ترغب في مواصلة المشاهدة.
 Feature.Moments.Description.NothingHereYet,لا يوجد شيء هنا حتى الآن...
 Feature.Moments.Description.PublishMoment,صِف لحظتك
+Feature.Moments.Description.StayFriendly,لنحافظ على أجواء ودّية
 Feature.Moments.Description.TimeLimitReachedBody,"تستند الحدود إلى العمر. شاهد ميزة ""اللحظات"" غدًا."
 Feature.Moments.Description.TooManyUploads,لقد رفعت عددًا كبيرًا من مقاطع الفيديو اليوم. حاول مرة أخرى غدًا.
 Feature.Moments.Disclaimer.EveryoneMoments,يمكن للجميع في اللحظات عرض ما يتم نشره
@@ -4213,11 +4175,6 @@ Feature.Moments.Label.MomentsOffTitle,"تم إيقاف تشغيل ميزة ""ا�
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,لا توجد أي تعليقات حتى الآن
 Feature.Moments.Label.NonInfiniteScrollEndTitle,هناك المزيد من اللحظات لمشاهدتها
-Feature.Moments.Label.NotInterested.Boring,مملة
-Feature.Moments.Label.NotInterested.Irrelevant,غير ذات صلة
-Feature.Moments.Label.NotInterested.Misleading,مضللة
-Feature.Moments.Label.NotInterested.Offensive,مسيئة
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,تم حذف اللحظة
@@ -4239,7 +4196,7 @@ Feature.Moments.Label.RobloxPartnerContent,محتوى شريك Roblox
 Feature.Moments.Label.RodeoPublishingTitle,نشر لحظتك
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,لحظات على منصّة Roblox
-Feature.Moments.Label.StayFriendlyModeration,لنحافظ على أجواء ودّية
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,يُرجى الانتظار حتى يتم إنشاء النص بواسطة الذكاء الاصطناعي قبل تحرير التراكب يدويًا.
 Feature.Moments.Label.TextGenerateInProgressTitle,جارٍ الإنشاء
 Feature.Moments.Label.TextGenerateOverrideBody,سيحل الإنشاء محل تراكب النص والوصف الحاليين.
@@ -4270,7 +4227,6 @@ Feature.Moments.Label.VoicePlaceholder,اكتب ما تريد أن يقوله ت
 Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء التعليق الصوتي.
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
-Feature.Moments.Placeholder.NotInterested.TellUsMore,اكتب رسالتك هنا
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,ثلاثي الأبعاد
 Feature.Moments.Reframe.Distance.Close,قريب
@@ -4308,10 +4264,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,ما الخطأ الذي حدث
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,هل تريد الخروج من إنشاء اللحظة؟
 Feature.Moments.Title.MomentRemoved,تمت إزالة اللحظة
-Feature.Moments.Title.NotInterested,ما سبب عدم اهتمامك؟
-Feature.Moments.Title.NotInterested.TellUsMore,أخبرنا بمزيد من التفاصيل عن السبب
 Feature.Moments.Title.ReportPost,الإبلاغ عن المنشور
 Feature.Moments.Title.UnfollowConfirmationDialog,هل تريد إلغاء متابعة @{username}؟
+Feature.Moments.Tooltip.Creation,يمكن للجميع في التجربة عرض لحظاتك.
 Feature.Moments.Tooltip.PostInsightsBody,تحقق من المشاهدات وزمن المشاهدة ومدى تفاعل جمهورك مع اللحظة.
 Feature.Moments.Tooltip.PostInsightsTitle,المعلومات التفصيلية عن لحظتك أصبحت متاحة هنا
 Feature.Moments.Tooltip.ShareFirstMomentBody,أنشِئ لحظة من لقطاتك
@@ -4419,7 +4374,6 @@ Feature.PlayerSearchResults.Label.ThisIsYou,هذا أنت
 Feature.PlayerSearchResults.Label.You,أنت
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,صرت صديقًا
-Feature.PrivateServers.Action.AddAndInvite,إضافة ودعوة
 Feature.PrivateServers.Action.CreatePrivateServer,إنشاء خادم خاص
 Feature.PrivateServers.Action.FreeWithBlackbird,مجانًا مع Plus
 Feature.PrivateServers.Action.Generate,
@@ -4427,7 +4381,6 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} لي�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
-Feature.PrivateServers.Description.PurchaseRenewalTerms,"بالضغط على ""{ctaText}""، فإنك توافق على {linkStart}شروط الاستخدام{linkEnd}. سيتم تحصيل الرسوم منك تلقائيًا كل شهر، ويمكنك الإلغاء في أي وقت."
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم الخاص
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,هل تريد إضافة {player} إلى خادمك الخاص؟
@@ -4515,10 +4468,6 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"يمكنك تغيير اس�
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,لا بد أن يكون اسم العرض 3 أحرف على الأقل.
 Feature.Profile.Label.Cancel,
-Feature.Profile.Label.CommunityFollowerCountPlural,{count} من المتابعين
-Feature.Profile.Label.CommunityFollowerCountSingular,{count} متابع
-Feature.Profile.Label.CommunityMemberCountPlural,{count} من الأعضاء
-Feature.Profile.Label.CommunityMemberCountSingular,{count} عضو
 Feature.Profile.Label.CustomName,اسم مخصص
 Feature.Profile.Label.CustomizeName,تخصيص الاسم
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4595,7 +4544,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,الإبلاغ عن إساءة الاس�
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,الإبلاغ باستخدام وضع التحديد
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,خطأ: الحد الأقصى 5 دوائر
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"حدد ""متابعة"" للإبلاغ عن التجربة بأكملها."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"حدد ""التالي"" للإبلاغ عن التجربة بأكملها."
 Feature.ReportAbuse.Label.CantSelectTitle,هل لا يمكنك تحديد شيء معين؟
 Feature.ReportAbuse.Label.CategoryBullyingV2,تنمر وتحرش وتمييز
 Feature.ReportAbuse.Label.CategoryContent,محتوى غير لائق - مكان، صورة، نموذج
@@ -4718,6 +4667,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,إرسال عملات Robux مجانًا
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,احصل على خصم بنسبة {discountPercentage} % مع Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,خصم بنسبة {discountPercent}% على العناصر داخل اللعبة والأفاتارات والمزيد
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,خصم بنسبة {discountPercent}% على هذه العناصر بعد {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"بالضغط على ""متابعة""، فإنك توافق على {linkStart}شروط الاشتراك في منصّة Roblox{linkEnd}."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"بالضغط على ""جرب مجانًا""، فإنك توافق على {linkStart}شروط الاشتراك في Roblox.{linkEnd} ستنتهي الفترة التجريبية المجانية بعد شهر واحد وسيتم تحصيل الرسوم منك تلقائيًا كل شهر ويمكنك الإلغاء في أي وقت."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"بالضغط على ""جرِّب مجانًا""، فإنك توافق على {linkStart}شروط الاشتراك في منصّة Roblox.{linkEnd} ستنتهي الفترة التجريبية المجانية بعد {trialDuration} {trialPeriodLabel} وسيتم تحصيل الرسوم منك تلقائيًا كل {billingPeriodLabel} ويمكنك الإلغاء في أي وقت."
@@ -4752,14 +4702,14 @@ Feature.SettingsHub.Action.CaptureScene,أضف لقطة عن المشهد
 Feature.SettingsHub.Action.ConnectVoiceChat,التواصل عبر المحادثة الصوتية
 Feature.SettingsHub.Action.InviteFriend,
 Feature.SettingsHub.Action.InviteFriendsBack,
-Feature.SettingsHub.Action.MuteAll,كتم صوت الكل
+Feature.SettingsHub.Action.MuteAll,كتم الجميع
 Feature.SettingsHub.Action.NotNow,
 Feature.SettingsHub.Action.Ok,
 Feature.SettingsHub.Action.OpenSettings,
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,
-Feature.SettingsHub.Action.UnmuteAll,إلغاء كتم صوت الكل
+Feature.SettingsHub.Action.UnmuteAll,إلغاء كتم الجميع
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,لغة ترجمة الدردشة
 Feature.SettingsHub.Chat.TranslationSetting,ترجمة تلقائية للدردشة
 Feature.SettingsHub.Chat.TranslationToggleSetting,خيار لعرض الرسالة غير المترجمة
@@ -4807,7 +4757,7 @@ Feature.SettingsHub.Label.ChooseOne,اختر واحدة
 Feature.SettingsHub.Label.Connected,
 Feature.SettingsHub.Label.DefaultInviteMessage,هل تريد دعوة {DisplayName} للانضمام إليك؟
 Feature.SettingsHub.Label.Disconnected,
-Feature.SettingsHub.Label.DontLeaveButton,
+Feature.SettingsHub.Label.DontLeaveButton,عدم المغادرة
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,تعذر تحميل الأصدقاء. حاول مرة أخرى لاحقًا.
 Feature.SettingsHub.Label.GameInviteError,تعذر إرسال الدعوة إلى التجربة. الرجاء المحاولة لاحقاً.
 Feature.SettingsHub.Label.Hide,
@@ -4963,6 +4913,7 @@ Feature.SocialShare.Label.Copied,تم نسخه
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,نسخ الرابط لمشاركته مع من تعرفهم
 Feature.SocialShare.Label.ShareServerLink,مشاركة رابط الدعوة
 Feature.SocialShare.ShareWithPeopleYouKnow,المشاركة مع الناس الذين تعرفهم
+Feature.SocialTab.Label.AddFriendHintBody,Roblox ممتع أكثر مع الأصدقاء!
 Feature.SocialTab.Label.CreateAndExploreGroups,إنشاء المجتمعات واستكشافها
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,تفضيل
@@ -5089,7 +5040,7 @@ Feature.Squads.Label.UnmuteMic,إلغاء كتم صوت الميكروفون
 Feature.Squads.Label.UpcomingParties,الحفلات القادمة
 Feature.Squads.Label.UserDropdownMenuVoiceErrorUserIneligible,لا يمكن لهذا الشخص الوصول إلى المحادثة الصوتية حاليًا
 Feature.Squads.Label.UsersParty,فرقة {displayName}
-Feature.Squads.Label.ViewChat,عرض الدردشة
+Feature.Squads.Label.ViewChat,
 Feature.Squads.Label.ViewParty,عرض الفرقة
 Feature.Squads.Label.VoiceChats,الدردشات الصوتية
 Feature.Squads.Label.VoiceErrorGeneral,أنت غير متصل بالصوت
@@ -5133,7 +5084,7 @@ Feature.Toast.VoteError.PlayGame,يتعين عليك زيارة هذه التج�
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,لا يمكنك التحقق من عمرك الآن لأنك انتهكت معايير مجتمعنا بشكلٍ متكرر. يمكنك إعادة المحاولة بعد انتهاء فترة التقييد.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,تم تعليق عمليات تقدير العمر
 Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,محادثة صوتية
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,لقد تم حظرك من لعب هذه اللعبة بسبب الانتهاك المتكرر أو الجسيم للقواعد.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,لا يمكنك لعب هذه اللعبة لأن سلوكك انتهك القواعد.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,تم حظرك من هذه اللعبة من قِبل منصة Roblox
@@ -5167,19 +5118,17 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + شخ
 Feature.UniversalShareSheet.Response.SharedMessage,تم إرسال الرسالة
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,تم إرسال الرسائل
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} من الأشخاص الآخرين
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Label.Saves,مرات الحفظ
 Feature.VIPServer.Message.TooManyFreeServersOnGame,لا يمكنك امتلاك المزيد من الخوادم الخاصة المجانية في هذه اللعبة.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,لا يمكنك الحصول على خوادم خاصة نشطة مجانية أكثر مما لديك. يرجى إلغاء تنشيط بعض الخوادم الأخرى أولاً.
 Feature.VerificationUpsell.Action.AddPhone,إضافة هاتف
 Feature.VerificationUpsell.Action.AddPhoneNumber,إضافة رقم هاتف
 Feature.VerificationUpsell.Action.AddPhoneVoice,إضافة هاتف للمحادثة الصوتية
 Feature.VerificationUpsell.Action.ChangePhoneNumber,تغيير رقم الهاتف
-Feature.VerificationUpsell.Action.CodeResent,تم إرسال الكود
+Feature.VerificationUpsell.Action.CodeResent,تم إرسال الرمز
 Feature.VerificationUpsell.Action.ConfirmLeave,تأكيد المغادرة
 Feature.VerificationUpsell.Action.Continue,
-Feature.VerificationUpsell.Action.DontLeave,عدم المغادرة
+Feature.VerificationUpsell.Action.DontLeave,
 Feature.VerificationUpsell.Action.EditPhoneNumber,تحرير رقم الهاتف
 Feature.VerificationUpsell.Action.EnableVoice,تمكين المحادثة الصوتية
 Feature.VerificationUpsell.Action.Logout,تسجيل الخروج على أي حال
@@ -5189,7 +5138,7 @@ Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,إعادة إرسال الكود
+Feature.VerificationUpsell.Action.ResendCode,إعادة إرسال الرمز
 Feature.VerificationUpsell.Action.ReturnWithVoice,العودة مع تمكين المحادثة الصوتية
 Feature.VerificationUpsell.Action.SMSTerms,شروط الرسائل القصيرة
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5212,7 +5161,7 @@ Feature.VerificationUpsell.Heading.DontLoseAccess,لا تفقد الوصول إ�
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,تم التحقق من رقم الهاتف!
 Feature.VerificationUpsell.Heading.TryVoiceChat,تجربة المحادثة الصوتية
 Feature.VerificationUpsell.Heading.UnlockVoiceChat,تفعيل المحادثة الصوتية
-Feature.VerificationUpsell.Heading.VerificationCode,كود التحقق
+Feature.VerificationUpsell.Heading.VerificationCode,رمز التحقق
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,تم التحقق بنجاح!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,تحقق من هاتفك
 Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,المحادثة الصوتية ممكّنة! جربها الآن في تجربة ما.

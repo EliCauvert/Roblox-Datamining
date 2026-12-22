@@ -7,15 +7,16 @@ local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).use
 local UseCtaForRowModule = require(UserList.Hooks.useCtaForRow)
 local UseProfileCtaModule = require(UserList.Hooks.useProfileCta)
 local ComposeCtaRowModule = require(script.Parent.composeCtaRow)
+local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListSurfacePresenceWins = require(Parent.SharedFlags).FFlagUserListSurfacePresenceWins
 
 return require(Parent.React).memo(function(p1)
-	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), UseJoinUserInExperienceFunction (copy), UseCtaForRowModule (copy), FFlagUserListSurfaceExtensions (copy), FFlagUserRowCtaAnalytics (copy), ComposeCtaRowModule (copy), FFlagUserListSurfacePresenceWins (copy)
+	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), UseJoinUserInExperienceFunction (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), FFlagUserListSurfaceExtensions (copy), FFlagUserRowCtaAnalytics (copy), ComposeCtaRowModule (copy), FFlagUserListSurfacePresenceWins (copy)
 	local Id = p1.entity.id
 	local UseProfileCtaModuleResult, UseProfileCtaModuleResult2 = UseProfileCtaModule(Id)
 	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(Id)
-	local UseCtaForRowModuleResult = UseCtaForRowModule(UseProfileCtaModuleResult, UseProfileCtaModuleResult2, p1.actionHandlers, Id, p1.ctaConfig, UseJoinUserInExperienceFunction(Id, { presence = UseGetPresenceByUserIdResult }), p1.index)
+	local UseCtaForRowModuleResult = UseCtaForRowModule(UseProfileCtaModuleResult, UseProfileCtaModuleResult2, p1.actionHandlers, Id, p1.ctaConfig, UseJoinUserInExperienceFunction(Id, { presence = UseGetPresenceByUserIdResult }), if FFlagUserListCanonicalCtaAnalyticsModule then p1.index else nil)
 	
 	if FFlagUserListSurfaceExtensions or FFlagUserRowCtaAnalytics then
 		return ComposeCtaRowModule(p1, p1.ctaConfig, UseGetPresenceByUserIdResult, UseCtaForRowModuleResult)

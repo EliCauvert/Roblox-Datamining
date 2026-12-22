@@ -7,7 +7,6 @@ local _ = require(script.Parent.CredentialsProtocolTypes)
 local NormalizeUnifiedGetCredentialsResponseModule = require(script.Parent.normalizeUnifiedGetCredentialsResponse)
 local FFlagLuaAppNormalizeUnifiedPasskeyResponseModule = require(script.Parent.Flags.FFlagLuaAppNormalizeUnifiedPasskeyResponse)
 local FFlagCacheCredentialsProtocolIsAvailableModule = require(script.Parent.Flags.FFlagCacheCredentialsProtocolIsAvailable)
-local FFlagCancelInFlightGetCredentialsModule = require(script.Parent.Flags.FFlagCancelInFlightGetCredentials)
 local CredentialsTypes = require(script.Parent.Constants).CredentialsTypes
 
 local function _(p1): boolean
@@ -317,191 +316,44 @@ function CredentialsProtocolModule.new()
 		registerCredentialsRequestInFlight = false,
 		deleteIosKeychainCredentialsRequestInFlight = false,
 		deleteKeystoreCredentialsRequestInFlight = false,
-		cancelInFlightGetCredentials = nil,
 		subscriber = MessageBus.Subscriber.new()
 	}, CredentialsProtocolModule))
 end
 
-local function publishGetCredentialsRequest(p1, CredentialType, Input)
-	-- upvalues: CredentialsTypes (copy), MessageBus (copy), HttpService (copy)
-	if CredentialType == CredentialsTypes.all then
-		MessageBus.publish(p1.GET_CREDENTIALS_REQUEST_DESCRIPTOR[CredentialType], HttpService:JSONDecode(Input))
-		
-		return
-	else
-		MessageBus.publish(p1.GET_CREDENTIALS_REQUEST_DESCRIPTOR[CredentialType], {
-			credentialType = CredentialType,
-			parameters = HttpService:JSONDecode(Input)
-		})
-	end
-end
-
-function CredentialsProtocolModule:cancelGetCredentials()
-	local CancelInFlightGetCredentialsFunction: () -> () = self.cancelInFlightGetCredentials
-	
-	if CancelInFlightGetCredentialsFunction ~= nil then
-		CancelInFlightGetCredentialsFunction()
-	end
-end
-
-local function getCredentialsCancellable(p1, All, Input, p2)
-	-- upvalues: PromiseModule (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (copy), CredentialsTypes (copy), NormalizeUnifiedGetCredentialsResponseModule (copy), HttpService (copy), publishGetCredentialsRequest (copy)
-	if p1.getCredentialsRequestInFlight then
-		return PromiseModule.reject()
-	end
-	local GETCREDENTIALSRESPONSEDESCRIPTOREntry = p1.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All]
-	local Flag = false
-	local v1 = nil
-	local v2 = nil
-	
-	local function _(p3)
-		-- upvalues: Flag (ref), p1 (copy), GETCREDENTIALSRESPONSEDESCRIPTOREntry (copy), v2 (ref), v1 (ref)
-		if Flag then return end
-		Flag = true
-		p1.cancelInFlightGetCredentials = nil
-		p1.getCredentialsRequestInFlight = false
-		p1.subscriber:unsubscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry)
-		
-		if v2 ~= nil then
-			v2:cancel()
-			v2 = nil
-		end
-		local Callback: (any) -> () = v1
-		
-		if Callback ~= nil then
-			Callback(p3)
-		end
-	end
-	
-	p1.getCredentialsRequestInFlight = true
-	
-	function p1.cancelInFlightGetCredentials()
-		-- upvalues: Flag (ref), p1 (copy), GETCREDENTIALSRESPONSEDESCRIPTOREntry (copy), v2 (ref), v1 (ref)
-		if Flag then return end
-		Flag = true
-		p1.cancelInFlightGetCredentials = nil
-		p1.getCredentialsRequestInFlight = false
-		p1.subscriber:unsubscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry)
-		
-		if v2 ~= nil then
-			v2:cancel()
-			v2 = nil
-		end
-		local Callback: (any) -> () = v1
-		
-		if Callback ~= nil then
-			Callback(nil)
-		end
-	end
-	
-	local NewPromise = PromiseModule.new(function(p3)
-		-- upvalues: v1 (ref), p1 (copy), GETCREDENTIALSRESPONSEDESCRIPTOREntry (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), All (copy), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval), Flag (ref), v2 (ref)
-		v1 = p3
-		p1.subscriber:subscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry, function(p4)
-			-- upvalues: FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), All (upval), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval), Flag (upval), p1 (upval), GETCREDENTIALSRESPONSEDESCRIPTOREntry (upval), v2 (upval), v1 (upval)
-			local Json = HttpService:JSONEncode(if FFlagLuaAppNormalizeUnifiedPasskeyResponseModule and All == CredentialsTypes.all then NormalizeUnifiedGetCredentialsResponseModule(p4) else p4)
-			
-			if Flag then return end
-			Flag = true
-			p1.cancelInFlightGetCredentials = nil
-			p1.getCredentialsRequestInFlight = false
-			p1.subscriber:unsubscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry)
-			
-			if v2 ~= nil then
-				v2:cancel()
-				v2 = nil
-			end
-			local Callback: (any) -> () = v1
-			
-			if Callback ~= nil then
-				Callback(Json)
-			end
-		end)
-	end)
-	v2 = PromiseModule.delay(p2):andThen(function()
-		-- upvalues: Flag (ref), p1 (copy), GETCREDENTIALSRESPONSEDESCRIPTOREntry (copy), v2 (ref), v1 (ref)
-		if Flag then return end
-		Flag = true
-		p1.cancelInFlightGetCredentials = nil
-		p1.getCredentialsRequestInFlight = false
-		p1.subscriber:unsubscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry)
-		
-		if v2 ~= nil then
-			v2:cancel()
-			v2 = nil
-		end
-		local Callback: (any) -> () = v1
-		
-		if Callback ~= nil then
-			Callback(nil)
-		end
-	end)
-	local Success, Result = pcall(function()
-		-- upvalues: publishGetCredentialsRequest (upval), p1 (copy), All (copy), Input (copy)
-		publishGetCredentialsRequest(p1, All, Input)
-		
-		return nil
-	end)
-	
-	if not Success then
-		if not Flag then
-			Flag = true
-			p1.cancelInFlightGetCredentials = nil
-			p1.getCredentialsRequestInFlight = false
-			p1.subscriber:unsubscribe(GETCREDENTIALSRESPONSEDESCRIPTOREntry)
-			
-			if v2 ~= nil then
-				v2:cancel()
-				v2 = nil
-			end
-			local Callback: (any) -> () = v1
-			
-			if Callback ~= nil then
-				Callback(nil)
-			end
-		end
-		error(Result, 0)
-	end
-	return NewPromise
-end
-
 function CredentialsProtocolModule:getCredentials(All, Input, p1)
-	-- upvalues: FFlagCancelInFlightGetCredentialsModule (copy), getCredentialsCancellable (copy), PromiseModule (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (copy), CredentialsTypes (copy), NormalizeUnifiedGetCredentialsResponseModule (copy), HttpService (copy), MessageBus (copy)
-	if FFlagCancelInFlightGetCredentialsModule then
-		return getCredentialsCancellable(self, All, Input, p1)
-	elseif self.getCredentialsRequestInFlight then
+	-- upvalues: PromiseModule (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (copy), CredentialsTypes (copy), NormalizeUnifiedGetCredentialsResponseModule (copy), HttpService (copy), MessageBus (copy)
+	if self.getCredentialsRequestInFlight then
 		return PromiseModule.reject()
-	else
-		local RaceResult = PromiseModule.race({
-			PromiseModule.new(function(Callback, _)
-				-- upvalues: self (copy), All (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval)
-				self.subscriber:subscribe(self.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All], function(p2)
-					-- upvalues: self (upval), All (upval), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval), Callback (copy)
-					self.subscriber:unsubscribe(self.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All])
-					self.getCredentialsRequestInFlight = false
-					Callback((HttpService:JSONEncode(if FFlagLuaAppNormalizeUnifiedPasskeyResponseModule and All == CredentialsTypes.all then NormalizeUnifiedGetCredentialsResponseModule(p2) else p2)))
-				end)
-			end),
-			PromiseModule.delay(p1):andThen(function()
-				-- upvalues: self (copy), All (copy)
+	end
+	local RaceResult = PromiseModule.race({
+		PromiseModule.new(function(Callback, _)
+			-- upvalues: self (copy), All (copy), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval)
+			self.subscriber:subscribe(self.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All], function(p2)
+				-- upvalues: self (upval), All (upval), FFlagLuaAppNormalizeUnifiedPasskeyResponseModule (upval), CredentialsTypes (upval), NormalizeUnifiedGetCredentialsResponseModule (upval), HttpService (upval), Callback (copy)
 				self.subscriber:unsubscribe(self.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All])
 				self.getCredentialsRequestInFlight = false
+				Callback((HttpService:JSONEncode(if FFlagLuaAppNormalizeUnifiedPasskeyResponseModule and All == CredentialsTypes.all then NormalizeUnifiedGetCredentialsResponseModule(p2) else p2)))
 			end)
-		})
-		self.getCredentialsRequestInFlight = true
+		end),
+		PromiseModule.delay(p1):andThen(function()
+			-- upvalues: self (copy), All (copy)
+			self.subscriber:unsubscribe(self.GET_CREDENTIALS_RESPONSE_DESCRIPTOR[All])
+			self.getCredentialsRequestInFlight = false
+		end)
+	})
+	self.getCredentialsRequestInFlight = true
+	
+	if All == CredentialsTypes.all then
+		MessageBus.publish(self.GET_CREDENTIALS_REQUEST_DESCRIPTOR[All], HttpService:JSONDecode(Input))
 		
-		if All == CredentialsTypes.all then
-			MessageBus.publish(self.GET_CREDENTIALS_REQUEST_DESCRIPTOR[All], HttpService:JSONDecode(Input))
-			
-			return RaceResult
-		else
-			MessageBus.publish(self.GET_CREDENTIALS_REQUEST_DESCRIPTOR[All], {
-				credentialType = All,
-				parameters = HttpService:JSONDecode(Input)
-			})
-			
-			return RaceResult
-		end
+		return RaceResult
+	else
+		MessageBus.publish(self.GET_CREDENTIALS_REQUEST_DESCRIPTOR[All], {
+			credentialType = All,
+			parameters = HttpService:JSONDecode(Input)
+		})
+		
+		return RaceResult
 	end
 end
 

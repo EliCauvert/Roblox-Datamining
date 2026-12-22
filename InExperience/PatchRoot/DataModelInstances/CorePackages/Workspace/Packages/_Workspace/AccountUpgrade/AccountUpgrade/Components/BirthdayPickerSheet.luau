@@ -12,11 +12,10 @@ local AccountUpgradeDialogActionsModule = require(AccountUpgrade.SuccessModal.Ac
 local BirthdayPicker = AuthSignupModule.Components.BirthdayPicker
 local UseValidatedBirthdayFunction = AuthSignupModule.Hooks.useValidatedBirthday
 local FIntSinglePageSignupMinimumAge = SharedFlagsModule.FIntSinglePageSignupMinimumAge
-local FFlagSignUpBirthdayPickerFoundationStyle = SharedFlagsModule.FFlagSignUpBirthdayPickerFoundationStyle
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 
 local function BirthdayPickerDialog(p1)
-	-- upvalues: UseValidatedBirthdayFunction (copy), FIntSinglePageSignupMinimumAge (copy), UseRequireManualSelectionModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), ReactModule (copy), UseLocalizationFunction (copy), AccountUpgradeDialogModule (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), ButtonVariant (copy)
+	-- upvalues: UseValidatedBirthdayFunction (copy), FIntSinglePageSignupMinimumAge (copy), UseRequireManualSelectionModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), ReactModule (copy), UseLocalizationFunction (copy), AccountUpgradeDialogModule (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), ButtonVariant (copy)
 	local UseValidatedBirthdayResult, UseValidatedBirthdayResult2 = UseValidatedBirthdayFunction(FIntSinglePageSignupMinimumAge)
 	local UseRequireManualSelectionModuleResult = UseRequireManualSelectionModule()
 	local OnAllPickedFunction = p1.onAllPicked
@@ -73,7 +72,7 @@ local function BirthdayPickerDialog(p1)
 			buttons = {
 				{
 					text = UseLocalizationResult.confirmText,
-					variant = if FFlagSignUpBirthdayPickerFoundationStyle and UseValidatedBirthdayResult == nil then ButtonVariant.Standard else ButtonVariant.Emphasis,
+					variant = ButtonVariant.Emphasis,
 					onActivated = UseResult,
 					isDisabled = UseValidatedBirthdayResult == nil
 				}

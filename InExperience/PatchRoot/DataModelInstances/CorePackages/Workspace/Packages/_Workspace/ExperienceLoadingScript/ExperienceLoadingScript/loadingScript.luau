@@ -37,7 +37,6 @@ local LoadingScreenModule = require(ExperienceLoadingScript.LoadingScreen)
 local LoadingScreenReducerModule = require(ExperienceLoadingScript.Reducers.LoadingScreenReducer)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local ConstantsModule = require(Parent.ProgressLoading.Constants)
-local T = if FFlagLoadingScreenRatingBadge then {} else nil
 
 local function GenerateDevGUIBlackoutCurtain()
 	-- upvalues: CreateFunction (copy), CoreGui (copy)
@@ -60,8 +59,8 @@ local function GenerateDevGUIBlackoutCurtain()
 	return Parent
 end
 
-local function mountTiltLoadingScreen(PlaceId, Callback, StartResult, GetJoiningUniverseId, p1)
-	-- upvalues: Parent (copy), CoreGui (copy), FFlagLoadingScreenMilestones (copy), AbortReason (copy), FFlagLoadingScreenRatingBadge (copy), Game1 (copy), LoggingProtocolModule (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy)
+local function mountTiltLoadingScreen(PlaceId, Callback, StartResult, GetJoiningUniverseId)
+	-- upvalues: Parent (copy), CoreGui (copy), FFlagLoadingScreenMilestones (copy), AbortReason (copy), Game1 (copy), LoggingProtocolModule (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy)
 	local RobloxLoadingGUI = Instance.new("Folder")
 	RobloxLoadingGUI.Name = "RobloxLoadingGUI"
 	RobloxLoadingGUI.Parent = CoreGui
@@ -81,21 +80,15 @@ local function mountTiltLoadingScreen(PlaceId, Callback, StartResult, GetJoining
 		milestones = if FFlagLoadingScreenMilestones then StartResult else nil,
 		placeId = PlaceId,
 		getJoiningUniverseId = GetJoiningUniverseId,
-		ratingDisplay = if FFlagLoadingScreenRatingBadge then p1 else nil,
-		onCancel = function(p2, p3)
-			-- upvalues: FFlagLoadingScreenRatingBadge (upval), p1 (copy), Flag (ref), Game1 (upval), FFlagLoadingScreenMilestones (upval), StartResult (copy), AbortReason (upval), LoggingProtocolModule (upval)
-			local Inverted: boolean = FFlagLoadingScreenRatingBadge and (p1 ~= nil and not p1.controller.getCanDismiss(false))
-			
-			if Flag or p3 and Game1:IsLoaded() and not Inverted then return end
+		onCancel = function(p1, p2)
+			-- upvalues: Flag (ref), Game1 (upval), FFlagLoadingScreenMilestones (upval), StartResult (copy), AbortReason (upval), LoggingProtocolModule (upval)
+			if Flag or p2 and Game1:IsLoaded() then return end
 			Flag = true
 			
 			if FFlagLoadingScreenMilestones and StartResult then
 				StartResult.abort(AbortReason.Cancelled)
 			end
-			if FFlagLoadingScreenRatingBadge and p1 then
-				p1.controller.abort()
-			end
-			if p2 then
+			if p1 then
 				LoggingProtocolModule.default:logEventOnce("first_experience_cancelled")
 			end
 			Game1:Shutdown()
@@ -125,8 +118,8 @@ end
 
 local _ = nil
 
-local function v36(PlaceId, p1, p2, Enabled)
-	-- upvalues: FFlagLoadingScreenSharedUniverseId (copy), VRService (copy), IsVRAppBuildFunction (copy), CreateJoiningUniverseIdModule (copy), FFlagGameJoinRatingDisplayControllerModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), CreateRatingDisplayControllerModule (copy), FFlagLoadingScreenRatingBadge (copy), CreateRatingDisplayModule (copy), ConstantsModule (copy), T (copy), SignalsModule (copy), GenerateDevGUIBlackoutCurtain (copy), Parent (copy), LoadingScreenReducerModule (copy), LoadingScreenModule (copy), FFlagLoadingScreenControlMilestones (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), CoreGui (copy), RunService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), WaitProxyFunction (copy), LoadingScreenMilestonesModule (copy), SplashScreenManager (copy), ExperienceLoadingScript (copy), Players (copy), Game1 (copy), IsTiltLoadingScreenEnabledFunction (copy), ReplicatedFirst (copy), LoggingProtocolModule (copy), FFlagLoadingScreenMilestones (copy), FFlagTiltLoadingScreenEnterExitHold (copy), mountTiltLoadingScreen (copy), AbortReason (copy), v36 (ref), SettingsProxyFunction (copy)
+local function v35(PlaceId, p1, p2, Enabled)
+	-- upvalues: FFlagLoadingScreenSharedUniverseId (copy), VRService (copy), IsVRAppBuildFunction (copy), CreateJoiningUniverseIdModule (copy), FFlagGameJoinRatingDisplayControllerModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), CreateRatingDisplayControllerModule (copy), FFlagLoadingScreenRatingBadge (copy), IsTiltLoadingScreenEnabledFunction (copy), CreateRatingDisplayModule (copy), ConstantsModule (copy), SignalsModule (copy), GenerateDevGUIBlackoutCurtain (copy), Parent (copy), LoadingScreenReducerModule (copy), LoadingScreenModule (copy), FFlagLoadingScreenControlMilestones (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), CoreGui (copy), RunService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), WaitProxyFunction (copy), LoadingScreenMilestonesModule (copy), SplashScreenManager (copy), ExperienceLoadingScript (copy), Players (copy), Game1 (copy), ReplicatedFirst (copy), LoggingProtocolModule (copy), FFlagLoadingScreenMilestones (copy), FFlagTiltLoadingScreenEnterExitHold (copy), mountTiltLoadingScreen (copy), AbortReason (copy), v35 (ref), SettingsProxyFunction (copy)
 	local JoiningUniverseIdModule = if FFlagLoadingScreenSharedUniverseId and not VRService.VREnabled and not IsVRAppBuildFunction() then CreateJoiningUniverseIdModule(PlaceId, p2) else nil
 	local Controller = nil
 	
@@ -148,14 +141,14 @@ local function v36(PlaceId, p1, p2, Enabled)
 			getUniverseId = JoiningUniverseIdModule.getUniverseId
 		})
 	end
-	local RatingDisplayModule = if FFlagLoadingScreenRatingBadge and Controller then CreateRatingDisplayModule({
+	local RatingDisplayModule = if FFlagLoadingScreenRatingBadge and Controller and not IsTiltLoadingScreenEnabledFunction() then CreateRatingDisplayModule({
 		controller = Controller,
 		displayOrder = ConstantsModule.RATING_DISPLAY_ORDER
 	}) else nil
 	local Effect: (() -> ())? = nil
 	
 	local function destroyRatingDisplay(p3)
-		-- upvalues: RatingDisplayModule (ref), Controller (ref), T (upval), Effect (ref), JoiningUniverseIdModule (ref), SignalsModule (upval)
+		-- upvalues: RatingDisplayModule (ref), Controller (ref), Effect (ref), JoiningUniverseIdModule (ref), SignalsModule (upval)
 		local RatingDisplay = RatingDisplayModule
 		RatingDisplayModule = nil
 		
@@ -164,10 +157,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 		local v1 = nil
 		
 		local function destroy()
-			-- upvalues: T (upval), destroy (copy), Effect (upval), p3 (copy), RatingDisplay (copy), v1 (ref)
-			if T then
-				T[destroy] = nil
-			end
+			-- upvalues: Effect (upval), p3 (copy), RatingDisplay (copy), v1 (ref)
 			if Effect then
 				Effect()
 				Effect = nil
@@ -194,10 +184,6 @@ local function v36(PlaceId, p1, p2, Enabled)
 			if Phase == "WaitingForPresentation" or Phase == "Displaying" then
 				v1 = JoiningUniverseIdModule
 				JoiningUniverseIdModule = nil
-				
-				if T then
-					T[destroy] = true
-				end
 				Effect = SignalsModule.createEffect(function(p4)
 					-- upvalues: RatingDisplay (copy), destroy (copy)
 					local Phase = RatingDisplay.controller.getPhase(p4)
@@ -210,7 +196,20 @@ local function v36(PlaceId, p1, p2, Enabled)
 				return
 			end
 		end
-		destroy()
+		if Effect then
+			Effect()
+			Effect = nil
+		end
+		if p3 then
+			RatingDisplay.controller.abort()
+		else
+			RatingDisplay.controller.destroy()
+		end
+		RatingDisplay.destroy()
+		
+		if v1 then
+			v1.destroy()
+		end
 	end
 	
 	local Flag = true
@@ -233,7 +232,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 		end
 	end
 	
-	local function v58(PlaceId)
+	local function v56(PlaceId)
 		-- upvalues: RoactModule (ref), Parent (upval), LoadingScreenReducerModule (upval), LoadingScreenModule (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), RatingDisplayModule (ref), UiModeStyleProvider (upval), ColorMode (upval), Constants (upval), CoreGui (upval), RunService (upval), DevGUIBlackoutCurtain (ref)
 		RoactModule = require(Parent.Roact)
 		local RoduxModule = require(Parent.Rodux)
@@ -259,7 +258,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 		return RobloxLoadingGUI
 	end
 	
-	local function v59()
+	local function v57()
 		-- upvalues: FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), RoactModule (ref), WaitProxyFunction (upval), v1 (ref), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), LoadingScreenMilestonesModule (upval)
 		if FFlagTiltLoadingScreenDismissOnLoaded and Callback then
 			Callback()
@@ -281,10 +280,10 @@ local function v36(PlaceId, p1, p2, Enabled)
 		end
 	end
 	
-	local function v60(p3: number)
-		-- upvalues: Flag (ref), v59 (copy), SplashScreenManager (upval), Callback1 (ref), DevGUIBlackoutCurtain (ref), ExperienceLoadingScript (upval)
+	local function v58(p3: number)
+		-- upvalues: Flag (ref), v57 (copy), SplashScreenManager (upval), Callback1 (ref), DevGUIBlackoutCurtain (ref), ExperienceLoadingScript (upval)
 		Flag = false
-		v59()
+		v57()
 		SplashScreenManager.initialize(p3 / 2, game:GetFastInt("FPSAwareSplashScreenTimeout"), p3)
 		SplashScreenManager.addStatusChangeListener(function(p4)
 			-- upvalues: Flag (upval), Callback1 (upval)
@@ -374,46 +373,9 @@ local function v36(PlaceId, p1, p2, Enabled)
 	end
 	
 	if VRService.VREnabled or IsVRAppBuildFunction() then
-		v60(p1)
+		v58(p1)
 	elseif IsTiltLoadingScreenEnabledFunction() then
 		if ReplicatedFirst:IsDefaultLoadingGuiRemoved() then
-			if FFlagLoadingScreenRatingBadge then
-				local RatingDisplay = RatingDisplayModule
-				RatingDisplayModule = nil
-				
-				if RatingDisplay then
-					Controller = nil
-					local v2 = nil
-					local v3 = true
-					
-					local function destroy()
-						-- upvalues: T (upval), destroy (copy), Effect (ref), v3 (copy), RatingDisplay (copy), v2 (ref)
-						if T then
-							T[destroy] = nil
-						end
-						if Effect then
-							Effect()
-							Effect = nil
-						end
-						if v3 then
-							RatingDisplay.controller.abort()
-						else
-							RatingDisplay.controller.destroy()
-						end
-						RatingDisplay.destroy()
-						
-						if v2 then
-							v2.destroy()
-						end
-					end
-					
-					local _ = function(p3): boolean
-						return p3 == "WaitingForPresentation" or p3 == "Displaying"
-					end
-					
-					destroy()
-				end
-			end
 			if FFlagLoadingScreenSharedUniverseId then
 				if Controller then
 					Controller.destroy()
@@ -457,8 +419,8 @@ local function v36(PlaceId, p1, p2, Enabled)
 				holdEnabled = FFlagTiltLoadingScreenEnterExitHold,
 				reducedMotion = UserSettings():GetService("UserGameSettings").ReducedMotion
 			}) else nil
-			local MountTiltLoadingScreenResult = mountTiltLoadingScreen(PlaceId, function()
-				-- upvalues: FFlagTiltLoadingScreenDismissOnLoaded (upval), Flag3 (ref), Callback1 (ref), Flag5 (ref), Connection (ref), DevGUIBlackoutCurtain (ref), FFlagLoadingScreenRatingBadge (upval), destroyRatingDisplay (copy)
+			local MountTiltLoadingScreenResult: () -> () = mountTiltLoadingScreen(PlaceId, function()
+				-- upvalues: FFlagTiltLoadingScreenDismissOnLoaded (upval), Flag3 (ref), Callback1 (ref), Flag5 (ref), Connection (ref), DevGUIBlackoutCurtain (ref)
 				if FFlagTiltLoadingScreenDismissOnLoaded then
 					Flag3 = true
 					
@@ -479,11 +441,8 @@ local function v36(PlaceId, p1, p2, Enabled)
 						DevGUIBlackoutCurtain:Destroy()
 						DevGUIBlackoutCurtain = nil
 					end
-					if FFlagLoadingScreenRatingBadge then
-						destroyRatingDisplay(false)
-					end
 				end
-			end, StartResult1, if FFlagLoadingScreenSharedUniverseId and JoiningUniverseIdModule then JoiningUniverseIdModule.getUniverseId else nil, if FFlagLoadingScreenRatingBadge then RatingDisplayModule else nil)
+			end, StartResult1, if FFlagLoadingScreenSharedUniverseId and JoiningUniverseIdModule then JoiningUniverseIdModule.getUniverseId else nil)
 			
 			if FFlagTiltLoadingScreenDismissOnLoaded then
 				Callback = function()
@@ -505,48 +464,11 @@ local function v36(PlaceId, p1, p2, Enabled)
 					end
 				end
 			end
-			local function transitionToVR()
-				-- upvalues: Flag5 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), FFlagLoadingScreenRatingBadge (upval), RatingDisplayModule (ref), Controller (ref), T (upval), Effect (ref), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagLoadingScreenSharedUniverseId (upval), JoiningUniverseIdModule (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v36 (upval), PlaceId (copy), p1 (copy)
+			local _ = function()
+				-- upvalues: Flag5 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagLoadingScreenSharedUniverseId (upval), Controller (ref), JoiningUniverseIdModule (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v35 (upval), PlaceId (copy), p1 (copy)
 				if not Flag5 then return end
 				if FFlagLoadingScreenMilestones and StartResult1 then
 					StartResult1.abort(AbortReason.VRHandoff)
-				end
-				if FFlagLoadingScreenRatingBadge then
-					local RatingDisplay = RatingDisplayModule
-					RatingDisplayModule = nil
-					
-					if RatingDisplay then
-						Controller = nil
-						local v4 = nil
-						local v5 = true
-						
-						local function destroy()
-							-- upvalues: T (upval), destroy (copy), Effect (upval), v5 (copy), RatingDisplay (copy), v4 (ref)
-							if T then
-								T[destroy] = nil
-							end
-							if Effect then
-								Effect()
-								Effect = nil
-							end
-							if v5 then
-								RatingDisplay.controller.abort()
-							else
-								RatingDisplay.controller.destroy()
-							end
-							RatingDisplay.destroy()
-							
-							if v4 then
-								v4.destroy()
-							end
-						end
-						
-						local function _(p3): boolean
-							return p3 == "WaitingForPresentation" or p3 == "Displaying"
-						end
-						
-						destroy()
-					end
 				end
 				Flag5 = false
 				
@@ -575,18 +497,79 @@ local function v36(PlaceId, p1, p2, Enabled)
 					Callback = nil
 					Callback1 = nil
 				end
-				v36(PlaceId, p1)
+				v35(PlaceId, p1)
 			end
 			
 			Connection = VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
-				-- upvalues: VRService (upval), transitionToVR (copy)
+				-- upvalues: VRService (upval), Flag5 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagLoadingScreenSharedUniverseId (upval), Controller (ref), JoiningUniverseIdModule (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v35 (upval), PlaceId (copy), p1 (copy)
 				if VRService.VREnabled then
-					transitionToVR()
+					if not Flag5 then return end
+					if FFlagLoadingScreenMilestones and StartResult1 then
+						StartResult1.abort(AbortReason.VRHandoff)
+					end
+					Flag5 = false
+					
+					if Connection then
+						Connection:Disconnect()
+						Connection = nil
+					end
+					if DevGUIBlackoutCurtain then
+						DevGUIBlackoutCurtain.Enabled = false
+						DevGUIBlackoutCurtain:Destroy()
+						DevGUIBlackoutCurtain = nil
+					end
+					MountTiltLoadingScreenResult()
+					
+					if FFlagLoadingScreenSharedUniverseId then
+						if Controller then
+							Controller.destroy()
+							Controller = nil
+						end
+						if JoiningUniverseIdModule then
+							JoiningUniverseIdModule.destroy()
+							JoiningUniverseIdModule = nil
+						end
+					end
+					if FFlagTiltLoadingScreenDismissOnLoaded then
+						Callback = nil
+						Callback1 = nil
+					end
+					v35(PlaceId, p1)
 				end
 			end)
 			
-			if VRService.VREnabled then
-				transitionToVR()
+			if VRService.VREnabled and Flag5 then
+				if FFlagLoadingScreenMilestones and StartResult1 then
+					StartResult1.abort(AbortReason.VRHandoff)
+				end
+				Flag5 = false
+				
+				if Connection then
+					Connection:Disconnect()
+					Connection = nil
+				end
+				if DevGUIBlackoutCurtain then
+					DevGUIBlackoutCurtain.Enabled = false
+					DevGUIBlackoutCurtain:Destroy()
+					DevGUIBlackoutCurtain = nil
+				end
+				MountTiltLoadingScreenResult()
+				
+				if FFlagLoadingScreenSharedUniverseId then
+					if Controller then
+						Controller.destroy()
+						Controller = nil
+					end
+					if JoiningUniverseIdModule then
+						JoiningUniverseIdModule.destroy()
+						JoiningUniverseIdModule = nil
+					end
+				end
+				if FFlagTiltLoadingScreenDismissOnLoaded then
+					Callback = nil
+					Callback1 = nil
+				end
+				v35(PlaceId, p1)
 			end
 			if Flag5 then
 				RunService.Heartbeat:Wait()
@@ -599,7 +582,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 		end
 	else
 		VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
-			-- upvalues: VRService (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), AbortReason (upval), FFlagLoadingScreenRatingBadge (upval), RatingDisplayModule (ref), Controller (ref), T (upval), Effect (ref), v60 (copy), p1 (copy)
+			-- upvalues: VRService (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), AbortReason (upval), FFlagLoadingScreenRatingBadge (upval), RatingDisplayModule (ref), Controller (ref), Effect (ref), v58 (copy), p1 (copy)
 			if VRService.VREnabled then
 				if FFlagLoadingScreenControlMilestones and StartResult then
 					StartResult.abort(AbortReason.VRHandoff)
@@ -610,38 +593,44 @@ local function v36(PlaceId, p1, p2, Enabled)
 					
 					if RatingDisplay then
 						Controller = nil
-						local v4 = nil
-						local v5 = true
+						local v2 = nil
+						local v3 = true
 						
-						local function destroy()
-							-- upvalues: T (upval), destroy (copy), Effect (upval), v5 (copy), RatingDisplay (copy), v4 (ref)
-							if T then
-								T[destroy] = nil
-							end
+						local function _()
+							-- upvalues: Effect (upval), v3 (copy), RatingDisplay (copy), v2 (ref)
 							if Effect then
 								Effect()
 								Effect = nil
 							end
-							if v5 then
+							if v3 then
 								RatingDisplay.controller.abort()
 							else
 								RatingDisplay.controller.destroy()
 							end
 							RatingDisplay.destroy()
 							
-							if v4 then
-								v4.destroy()
+							if v2 then
+								v2.destroy()
 							end
 						end
 						
-						local function _(p3): boolean
+						local _ = function(p3): boolean
 							return p3 == "WaitingForPresentation" or p3 == "Displaying"
 						end
 						
-						destroy()
+						if Effect then
+							Effect()
+							Effect = nil
+						end
+						RatingDisplay.controller.abort()
+						RatingDisplay.destroy()
+						
+						if v2 then
+							v2.destroy()
+						end
 					end
 				end
-				v60(p1)
+				v58(p1)
 			end
 		end)
 		
@@ -652,7 +641,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 				reducedMotion = UserSettings():GetService("UserGameSettings").ReducedMotion
 			})
 		end
-		v1 = v58(PlaceId)
+		v1 = v56(PlaceId)
 	end
 	local Flag4 = false
 	
@@ -672,7 +661,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 	end
 	
 	Callback1 = function()
-		-- upvalues: VRService (upval), Flag (ref), SettingsProxyFunction (upval), FFlagLoadingScreenSharedUniverseId (upval), Controller (ref), JoiningUniverseIdModule (ref), DevGUIBlackoutCurtain (ref), ReplicatedFirst (upval), LoggingProtocolModule (upval), Flag1 (ref), Flag2 (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Flag3 (ref), FFlagLoadingScreenRatingBadge (upval), RatingDisplayModule (ref), v1 (ref), Flag4 (ref), allowRatingDismiss (copy), v59 (copy), destroyRatingDisplay (copy)
+		-- upvalues: VRService (upval), Flag (ref), SettingsProxyFunction (upval), FFlagLoadingScreenSharedUniverseId (upval), Controller (ref), JoiningUniverseIdModule (ref), DevGUIBlackoutCurtain (ref), ReplicatedFirst (upval), LoggingProtocolModule (upval), Flag1 (ref), Flag2 (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Flag3 (ref), FFlagLoadingScreenRatingBadge (upval), RatingDisplayModule (ref), v1 (ref), Flag4 (ref), allowRatingDismiss (copy), v57 (copy), destroyRatingDisplay (copy)
 		if VRService.VREnabled then
 			if Flag or SettingsProxyFunction().Rendering.QualityLevel ~= Enum.QualityLevel.Automatic then
 				if FFlagLoadingScreenSharedUniverseId then
@@ -702,7 +691,7 @@ local function v36(PlaceId, p1, p2, Enabled)
 				
 				return
 			end
-			v59()
+			v57()
 			
 			if FFlagLoadingScreenRatingBadge then
 				destroyRatingDisplay(false)
@@ -756,4 +745,4 @@ local function v36(PlaceId, p1, p2, Enabled)
 	end
 end
 
-return v36
+return v35

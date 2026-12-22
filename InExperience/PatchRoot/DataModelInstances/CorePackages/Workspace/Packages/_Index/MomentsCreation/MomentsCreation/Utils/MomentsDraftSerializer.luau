@@ -1,4 +1,6 @@
-﻿local _ = require(script:FindFirstAncestor("MomentsCreation").Parent.MomentsTypes)
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local _ = require(MomentsCreation.Parent.MomentsTypes)
+local FFlagMomentsTTSDraftRestoreModule = require(MomentsCreation.Flags.FFlagMomentsTTSDraftRestore)
 
 local function _(Vector)
 	return {
@@ -171,7 +173,7 @@ end
 
 return {
 	serialize = function(p1)
-		-- upvalues: encodeTextOverlay (copy)
+		-- upvalues: encodeTextOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy)
 		local Edits = p1.edits
 		local Edits1 = { trim = Edits.trim, music = Edits.music }
 		
@@ -204,7 +206,7 @@ return {
 			end
 			Edits1.sticker = Sticker
 		end
-		if Edits.voice then
+		if FFlagMomentsTTSDraftRestoreModule and Edits.voice then
 			local Voice = Edits.voice
 			Edits1.voice = {
 				text = Voice.text,
@@ -225,7 +227,7 @@ return {
 		}
 	end,
 	deserialize = function(p2)
-		-- upvalues: decodeTrim (copy), decodeMusic (copy), decodeTextOverlay (copy), decodeStickerOverlay (copy), decodeVoice (copy)
+		-- upvalues: decodeTrim (copy), decodeMusic (copy), decodeTextOverlay (copy), decodeStickerOverlay (copy), FFlagMomentsTTSDraftRestoreModule (copy), decodeVoice (copy)
 		if type(p2) ~= "table" then
 			return nil
 		end
@@ -305,7 +307,7 @@ return {
 			end
 			Edits1.sticker = Sticker
 		end
-		if Edits.voice ~= nil then
+		if FFlagMomentsTTSDraftRestoreModule and Edits.voice ~= nil then
 			Edits1.voice = decodeVoice(Edits.voice)
 		end
 		return if type(p2.userId) == "string" and ((p2.description == nil or type(p2.description) == "string") and ((p2.commentsEnabled == nil or type(p2.commentsEnabled) == "boolean") and type(p2.lastSaveTime) == "number")) then {

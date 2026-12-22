@@ -27,14 +27,13 @@ local _ = require(ProfilePlatform.Common.Types)
 local ContentType = require(Parent.UnifiedLogging).ContentType
 local RoactAnalyticsCommonGameEvents = require(Parent.RoactServiceTags).RoactAnalyticsCommonGameEvents
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
-local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local SharedFlagsModule = require(Parent.SharedFlags)
+local ProfilePlatformFavoritesNavigateToWebV2 = game:DefineFastFlag("ProfilePlatformFavoritesNavigateToWeb_V2", false)
 local ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics = game:DefineFastFlag("ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics", false)
+local FFlagProfilePlatformFavoritesEnableGameDetailAnalytics = SharedFlagsModule.FFlagProfilePlatformFavoritesEnableGameDetailAnalytics
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
-local FFlagUserLibrary = SharedFlagsModule.FFlagUserLibrary
-local FFlagLuaAppSaveRename = SharedFlagsModule.FFlagLuaAppSaveRename
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local t = {}
 
@@ -78,75 +77,52 @@ local function useFavoriteExperiences(_)
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformEnableImpressions (copy), UseGenerateImpressionsTagModule (copy), EnumsModule (copy), FFlagUserLibrary (copy), UseLocalUserIdFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppSaveRename (copy), TextKeysModule (copy), ReactModule (copy), EventNamesModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), Url (copy), getSquareExperienceTileHeight (copy), useFavoriteExperiences (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRenderExperienceTileModule (copy), UseRenderExperienceTileDEPRECATEDModule (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), CryoModule (copy), SquareCollectionGridViewModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformEnableImpressions (copy), UseGenerateImpressionsTagModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), EventNamesModule (copy), ProfilePlatformFavoritesNavigateToWebV2 (copy), AppPage (copy), Url (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), getSquareExperienceTileHeight (copy), useFavoriteExperiences (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRenderExperienceTileModule (copy), UseRenderExperienceTileDEPRECATEDModule (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), CryoModule (copy), SquareCollectionGridViewModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseProfileAnalyticsContextModuleResult = if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then UseProfileAnalyticsContextModule() else nil
 	local UseGenerateImpressionsTagModuleResult = if FFlagProfilePlatformEnableImpressions then UseGenerateImpressionsTagModule(EnumsModule.Components.FavoriteExperiences) else nil
 	local ProfileId = UseProfileWrapperContextModule().profileId
-	local UseLocalUserIdResult = if FFlagUserLibrary then UseLocalUserIdFunction() else nil
-	local UseLocalizationResult = UseLocalizationFunction({
-		title = if FFlagLuaAppSaveRename then TextKeysModule.Saves else TextKeysModule.Favorites
-	})
+	local UseLocalizationResult = UseLocalizationFunction({ title = TextKeysModule.Favorites })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), FFlagUserLibrary (upval), ProfileId (copy), UseLocalUserIdResult (ref), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), Url (upval), FFlagLuaAppSaveRename (upval), TextKeysModule (upval)
+		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), ProfilePlatformFavoritesNavigateToWebV2 (upval), AppPage (upval), Url (upval), ProfileId (copy), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics and UseProfileAnalyticsContextModuleResult then
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.FavoriteExperienceSeeAll)
 		end
-		if FFlagUserLibrary then
-			local IsTextMatch: boolean = ProfileId ~= nil and tostring(ProfileId) == tostring(UseLocalUserIdResult)
+		if ProfilePlatformFavoritesNavigateToWebV2 then
 			local config = {
-				name = AppPage.UserLibrary,
-				extraProps = if IsTextMatch then nil else { ownerUserId = tostring(ProfileId) }
+				name = AppPage.GenericWebPage,
+				detail = string.format("%susers/%s/favorites#!/places", Url.BASE_URL, ProfileId),
+				extraProps = { titleKey = TextKeysModule.Favorites }
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 				
 				return
-			else
-				UseDispatchResult(NavigateDownFunction(config, nil))
-				
-				return
 			end
-		else
-			local config1 = {
-				name = AppPage.GenericWebPage,
-				detail = string.format("%susers/%s/favorites#!/places", Url.BASE_URL, ProfileId),
-				extraProps = {
-					titleKey = if FFlagLuaAppSaveRename then TextKeysModule.Saves else TextKeysModule.Favorites
-				}
-			}
-			
-			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config1))
-				
-				return
-			else
-				UseDispatchResult(NavigateDownFunction(config1, nil))
-			end
+			UseDispatchResult(NavigateDownFunction(config, nil))
 		end
-	end, if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then {
-		ProfileId,
-		UseProfileAnalyticsContextModuleResult,
-		UseLocalUserIdResult
-	} else nil)
+	end, if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then { ProfileId, UseProfileAnalyticsContextModuleResult } else nil)
+	local NoProfilePlatformFavoritesNavigateToWebV2 = not ProfilePlatformFavoritesNavigateToWebV2
 	local UseFavoriteExperiencesResult = useFavoriteExperiences(ProfileId)
-	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalyticsCommonGameEvents)
+	local UseRoactServiceResult = if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then UseRoactServiceFunction(RoactAnalyticsCommonGameEvents) else nil
 	local UseResult1 = ReactModule.useCallback(function(p2, PositionInComponent, p3)
-		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseFavoriteExperiencesResult (copy), UseRoactServiceResult (copy), AppPage (upval), p1 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), ProfileId (copy)
+		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (upval), UseFavoriteExperiencesResult (copy), UseRoactServiceResult (copy), AppPage (upval), p1 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), ProfileId (copy)
 		if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.FavoriteExperienceOpened, {
 				experienceId = p2.experienceId,
 				positionInComponent = PositionInComponent
 			})
 		end
-		UseRoactServiceResult.reportOpenGameDetailFromProfile(p2.rootPlaceId, PositionInComponent, if UseFavoriteExperiencesResult then #UseFavoriteExperiencesResult else 0, p2.experienceId, AppPage.ProfilePlatform, p1.layoutOrder, p3 or 1, if FFlagProfilePlatformImproveGameDetailsAnalytics then ProfileId else nil)
-	end, {
+		if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then
+			UseRoactServiceResult.reportOpenGameDetailFromProfile(p2.rootPlaceId, PositionInComponent, if UseFavoriteExperiencesResult then #UseFavoriteExperiencesResult else 0, p2.experienceId, AppPage.ProfilePlatform, p1.layoutOrder, p3 or 1, if FFlagProfilePlatformImproveGameDetailsAnalytics then ProfileId else nil)
+		end
+	end, if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then {
 		UseProfileAnalyticsContextModuleResult,
 		UseFavoriteExperiencesResult,
 		UseRoactServiceResult,
 		p1.layoutOrder
-	})
+	} else { UseProfileAnalyticsContextModuleResult })
 	local ProfileFavoriteExperienceTile = if FFlagProfilePlatformEnableImpressions then UseRenderExperienceTileModule(UseGenerateImpressionsTagModuleResult, "ProfileFavoriteExperienceTile", UseResult1) else UseRenderExperienceTileDEPRECATEDModule("ProfileFavoriteExperienceTile", UseResult1)
 	local UseMemoResult = if FFlagProfilePlatformEnableImpressions then ReactModule.useMemo(function()
 		-- upvalues: FormatExperienceDetailsForImpressionsModule (upval), UseFavoriteExperiencesResult (copy)
@@ -156,6 +132,7 @@ return function(p1)
 	
 	return if CryoModule.isEmpty(UseFavoriteExperiencesResult) then nil else ReactModule.createElement(SquareCollectionGridViewModule, {
 		getItemHeight = getSquareExperienceTileHeight,
+		hideHeaderButton = NoProfilePlatformFavoritesNavigateToWebV2,
 		items = UseFavoriteExperiencesResult,
 		layoutOrder = p1.layoutOrder,
 		onActivateHeader = UseResult,

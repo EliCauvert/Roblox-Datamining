@@ -11,6 +11,7 @@ local FFlagProfilePlatformEnableInventory = require(Parent.SharedFlags).FFlagPro
 local FFlagProfilePlatformEnableStore = require(Parent.SharedFlags).FFlagProfilePlatformEnableStore
 local FFlagProfilePlatformEnableVRModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableVR)
 local FFlagExperiencesOnProfile = require(Parent.SharedFlags).FFlagExperiencesOnProfile
+local FFlagProfilePlatformAddCurrentlyPlayingModule = require(ProfilePlatform.Flags.FFlagProfilePlatformAddCurrentlyPlaying)
 local FFlagProfilePlatformEnableMomentsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableMoments)
 local FFlagProfilePlatformEnableCurrencyTransfer = require(Parent.SharedFlags).FFlagProfilePlatformEnableCurrencyTransfer
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
@@ -25,7 +26,7 @@ local config = {
 }
 
 return function(OffNetworkFriendRequest, p1)
-	-- upvalues: FFlagLuaProfileWebParity (copy), FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), config (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: FFlagLuaProfileWebParity (copy), FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), config (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
 	local Inverted: boolean = FFlagLuaProfileWebParity and not (p1 and p1.isInExperienceProfile)
 	local List = nil
 	
@@ -80,9 +81,7 @@ return function(OffNetworkFriendRequest, p1)
 	end
 	if FFlagLuaProfileWebParity and Inverted then
 		table.insert(List, { component = EnumsModule.Components.FavoriteExperiences })
-		table.insert(List, { component = EnumsModule.Components.Communities })
 		table.insert(List, { component = EnumsModule.Components.PlayerBadges })
-		table.insert(List, { component = EnumsModule.Components.Collections })
 	elseif FFlagProfilePlatformEnableFavoriteExperiencesModule and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then
 		table.insert(List, { component = EnumsModule.Components.FavoriteExperiences })
 	end
@@ -98,8 +97,9 @@ return function(OffNetworkFriendRequest, p1)
 	if FFlagEnableProfileCompletion then
 		table.insert(List, { component = EnumsModule.Components.ProfileCompletion })
 	end
-	table.insert(List, { component = EnumsModule.Components.CurrentlyPlaying })
-	
+	if FFlagProfilePlatformAddCurrentlyPlayingModule then
+		table.insert(List, { component = EnumsModule.Components.CurrentlyPlaying })
+	end
 	if FFlagProfilePlatformGracefulVisibilityModule then
 		table.insert(List, { component = EnumsModule.Components.Friends })
 	end

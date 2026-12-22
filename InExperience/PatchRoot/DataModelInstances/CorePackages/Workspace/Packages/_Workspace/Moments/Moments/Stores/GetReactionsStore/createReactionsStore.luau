@@ -8,14 +8,14 @@ local MomentsTypesModule = require(Parent.MomentsTypes)
 local ReactionActionModule = require(Moments.Enums.ReactionAction)
 local MomentsGetMomentsReactionsStoreModule = require(Parent.DataHydration.MomentsGetMomentsReactionsStore)
 local MomentsResolveEmoteIdModule = require(Parent.DataHydration.MomentsResolveEmoteId)
-local MomentsFFlagMomentsReactToFeedItemV2Module = require(Parent.DataHydration.MomentsFFlagMomentsReactToFeedItemV2)
+local FFlagMomentsReactToFeedItemV2Module = require(Moments.Flags.FFlagMomentsReactToFeedItemV2)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local ReactionType = MomentsTypesModule.Enums.ReactionType
 local t = {}
 
 return function(p1)
-	-- upvalues: MomentsGetMomentsReactionsStoreModule (copy), Debounce (copy), CreateSignalFunction (copy), t (copy), CreateComputedFunction (copy), ReactionType (copy), CryoModule (copy), ReactionActionModule (copy), MomentsResolveEmoteIdModule (copy), MomentsFFlagMomentsReactToFeedItemV2Module (copy)
+	-- upvalues: MomentsGetMomentsReactionsStoreModule (copy), Debounce (copy), CreateSignalFunction (copy), t (copy), CreateComputedFunction (copy), ReactionType (copy), CryoModule (copy), ReactionActionModule (copy), MomentsResolveEmoteIdModule (copy), FFlagMomentsReactToFeedItemV2Module (copy)
 	local P0 = p1 or {}
 	local MomentsGetMomentsReactionsStoreModuleResult = if P0.momentsReactionsStore == nil then MomentsGetMomentsReactionsStoreModule(false) else P0.momentsReactionsStore
 	local Debounce1 = P0.debounce or Debounce
@@ -74,12 +74,12 @@ return function(p1)
 	end
 	
 	local function _(p2)
-		-- upvalues: MomentsFFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
-		return if MomentsFFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(p2) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(p2)
+		-- upvalues: FFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
+		return if FFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(p2) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(p2)
 	end
 	
 	local function flushSync(EntityId, FeedItemId, EntityType, FeedSessionId)
-		-- upvalues: Tbl4 (copy), Signal (copy), t (upval), MomentsFFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
+		-- upvalues: Tbl4 (copy), Signal (copy), t (upval), FFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
 		local Entry = Tbl4[EntityId]
 		local Reaction = if Entry == nil then nil else Entry.reaction
 		local UserReaction = (Signal(false)[EntityId] or t).userReaction
@@ -94,7 +94,7 @@ return function(p1)
 			reactionType = Reaction1,
 			feedSessionId = FeedSessionId
 		}
-		local PostReactToFeedItemVResult = if MomentsFFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(config) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(config)
+		local PostReactToFeedItemVResult = if FFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(config) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(config)
 		
 		if type(PostReactToFeedItemVResult) == "table" and PostReactToFeedItemVResult.catch ~= nil then
 			PostReactToFeedItemVResult:catch(function() end)

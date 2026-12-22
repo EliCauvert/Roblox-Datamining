@@ -10,7 +10,6 @@ local GetFFlagFixSettingshubImportOrderModule = require(Modules.Flags.GetFFlagFi
 local SettingsHubModule = if GetFFlagFixSettingshubImportOrderModule() then nil else require(Settings.SettingsHub)
 local GetFFlagEnableNewInviteMenuCustomizationModule = require(Modules.Flags.GetFFlagEnableNewInviteMenuCustomization)
 local GetFFlagEnableInvitePromptLoadingStateModule = require(Modules.Flags.GetFFlagEnableInvitePromptLoadingState)
-local FFlagLazyInviteToGamePromptModule = require(Modules.Flags.FFlagLazyInviteToGamePrompt)
 local Diag = require(CorePackages.Workspace.Packages.Analytics).AnalyticsReporters.Diag
 local EventStream = require(CorePackages.Workspace.Packages.Analytics).AnalyticsReporters.EventStream
 local GameInviteAnalytics = require(CorePackages.Workspace.Packages.GameInvite).GameInviteAnalytics
@@ -19,26 +18,9 @@ local GameInviteModalManager = GameInviteModule.GameInviteModalManager
 local GetCustomizedInvitePromptTriggerFunction = GameInviteModule.GetCustomizedInvitePromptTrigger
 local GameInviteConstants = GameInviteModule.GameInviteConstants
 local GameInviteAnalyticsManager = GameInviteModule.GameInviteAnalyticsManager
-local WithButtonNameResult = GameInviteAnalytics.new():withEventStream((EventStream.new(RbxAnalyticsService))):withDiag(Diag.new(RbxAnalyticsService)):withButtonName(GameInviteAnalytics.ButtonName.ModalPrompt)
-local WithAnalyticsResult = nil
-local ApiGetCanSendAndCanCustomizeInvitesModule = nil
-local GetCustomizedInvitePromptParamsModule = nil
-
-if not FFlagLazyInviteToGamePromptModule then
-	WithAnalyticsResult = require(ShareGame.InviteToGamePrompt).new(CoreGui):withSocialServiceAndLocalPlayer(SocialService, Players.LocalPlayer):withAnalytics(WithButtonNameResult)
-	ApiGetCanSendAndCanCustomizeInvitesModule = require(ShareGame.Thunks.ApiGetCanSendAndCanCustomizeInvites)
-	GetCustomizedInvitePromptParamsModule = require(ShareGame.getCustomizedInvitePromptParams)
-end
-local function loadModalPrompt()
-	-- upvalues: WithAnalyticsResult (ref), ShareGame (copy), CoreGui (copy), SocialService (copy), Players (copy), WithButtonNameResult (copy), ApiGetCanSendAndCanCustomizeInvitesModule (ref), GetCustomizedInvitePromptParamsModule (ref)
-	if not WithAnalyticsResult then
-		WithAnalyticsResult = require(ShareGame.InviteToGamePrompt).new(CoreGui):withSocialServiceAndLocalPlayer(SocialService, Players.LocalPlayer):withAnalytics(WithButtonNameResult)
-		ApiGetCanSendAndCanCustomizeInvitesModule = require(ShareGame.Thunks.ApiGetCanSendAndCanCustomizeInvites)
-		GetCustomizedInvitePromptParamsModule = require(ShareGame.getCustomizedInvitePromptParams)
-		
-		return
-	end
-end
+local WithAnalyticsResult = require(ShareGame.InviteToGamePrompt).new(CoreGui):withSocialServiceAndLocalPlayer(SocialService, Players.LocalPlayer):withAnalytics((GameInviteAnalytics.new():withEventStream((EventStream.new(RbxAnalyticsService))):withDiag(Diag.new(RbxAnalyticsService)):withButtonName(GameInviteAnalytics.ButtonName.ModalPrompt)))
+local ApiGetCanSendAndCanCustomizeInvitesModule = require(ShareGame.Thunks.ApiGetCanSendAndCanCustomizeInvites)
+local GetCustomizedInvitePromptParamsModule = require(ShareGame.getCustomizedInvitePromptParams)
 
 local function _(p1)
 	-- upvalues: SocialService (copy)
@@ -51,7 +33,7 @@ local function _(p1)
 end
 
 SocialService.PromptInviteRequested:Connect(function(Player, ExperienceInviteOptions)
-	-- upvalues: Players (copy), GetFFlagFixSettingshubImportOrderModule (copy), SettingsHubModule (ref), Settings (copy), SocialService (copy), GetCustomizedInvitePromptTriggerFunction (copy), GameInviteConstants (copy), GameInviteAnalyticsManager (copy), GameInviteModalManager (copy), GetFFlagEnableNewInviteMenuCustomizationModule (copy), FFlagLazyInviteToGamePromptModule (copy), loadModalPrompt (copy), GetFFlagEnableInvitePromptLoadingStateModule (copy), WithAnalyticsResult (ref), GetCustomizedInvitePromptParamsModule (ref), ApiGetCanSendAndCanCustomizeInvitesModule (ref)
+	-- upvalues: Players (copy), GetFFlagFixSettingshubImportOrderModule (copy), SettingsHubModule (ref), Settings (copy), SocialService (copy), GetCustomizedInvitePromptTriggerFunction (copy), GameInviteConstants (copy), GameInviteAnalyticsManager (copy), GameInviteModalManager (copy), GetFFlagEnableNewInviteMenuCustomizationModule (copy), GetFFlagEnableInvitePromptLoadingStateModule (copy), WithAnalyticsResult (copy), GetCustomizedInvitePromptParamsModule (copy), ApiGetCanSendAndCanCustomizeInvitesModule (copy)
 	if Player ~= Players.LocalPlayer then return end
 	if GetFFlagFixSettingshubImportOrderModule() then
 		SettingsHubModule = require(Settings.SettingsHub)
@@ -68,9 +50,6 @@ SocialService.PromptInviteRequested:Connect(function(Player, ExperienceInviteOpt
 			return
 		end
 		if GetFFlagEnableNewInviteMenuCustomizationModule() then
-			if FFlagLazyInviteToGamePromptModule then
-				loadModalPrompt()
-			end
 			local FFlagEnableInvitePromptLoadingStateModule = GetFFlagEnableInvitePromptLoadingStateModule()
 			
 			if FFlagEnableInvitePromptLoadingStateModule then
@@ -95,9 +74,6 @@ SocialService.PromptInviteRequested:Connect(function(Player, ExperienceInviteOpt
 			end)
 			
 			if not Success or not Result then return end
-			if FFlagLazyInviteToGamePromptModule then
-				loadModalPrompt()
-			end
 			WithAnalyticsResult:show()
 		end
 		return

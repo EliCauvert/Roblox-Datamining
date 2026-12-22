@@ -19,7 +19,6 @@ local ReactModule = require(CorePackages.Packages.React)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local SettingsShowSignal = require(CorePackages.Workspace.Packages.CoreScriptsCommon).SettingsShowSignal
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -60,7 +59,7 @@ local Tokens = if FFlagEnablePlaytestModeUnibar then FoundationModule.Utility.ge
 local HotkeyCodes = { Enum.KeyCode.Escape }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SPATIALTOOLTIPSPACING (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), BadgeOver12Module (copy), Icon (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SPATIALTOOLTIPSPACING (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), BadgeOver12Module (copy), Icon (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseIsPlaytestModeModuleResult = if FFlagEnablePlaytestModeUnibar then UseIsPlaytestModeModule() else nil
 	local Emphasis = if FFlagEnablePlaytestModeUnibar and UseIsPlaytestModeModuleResult then Tokens.Color.Content.Emphasis elseif IsSideSheetEnabledModule then UseTokensResult.Color.ActionEmphasis.Foreground else nil
@@ -237,10 +236,9 @@ return function(p1)
 			return WithTooltipFunction(p2, p3, Callback)
 		end
 	end)(config, config1, (ReactModule.useCallback(function(OnAbsolutePositionChanged)
-		-- upvalues: ReactModule (upval), View (upval), FFlagLuaAppAddTestIdsForArrow (upval), IsSideSheetEnabledModule (upval), UseBindingResult (copy), OverMedia0 (copy), p1 (copy), Child (ref), UseCursorResult (copy), UseResult1 (copy), UseResult (copy), BadgeOver12Module (upval), Icon (upval), FoundationModule (upval), UseMotionResult (copy), Emphasis (copy)
+		-- upvalues: ReactModule (upval), View (upval), IsSideSheetEnabledModule (upval), UseBindingResult (copy), OverMedia0 (copy), p1 (copy), Child (ref), UseCursorResult (copy), UseResult1 (copy), UseResult (copy), BadgeOver12Module (upval), Icon (upval), FoundationModule (upval), UseMotionResult (copy), Emphasis (copy)
 		return ReactModule.createElement(View, {
 			tag = "radius-circle aspect-1-1",
-			testId = if FFlagLuaAppAddTestIdsForArrow then "--core-ui-topbar-menu-icon" else nil,
 			backgroundStyle = if IsSideSheetEnabledModule then nil else UseBindingResult:map(function(p2)
 				-- upvalues: OverMedia0 (upval)
 				OverMedia0.Transparency *= p2

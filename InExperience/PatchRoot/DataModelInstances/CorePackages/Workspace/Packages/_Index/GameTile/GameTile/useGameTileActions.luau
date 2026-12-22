@@ -23,20 +23,20 @@ local RoactNetworking = RoactServiceTagsModule.RoactNetworking
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
 local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
+local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
 local FFlagAddThumbnailSelectorReport = SharedFlagsModule.FFlagAddThumbnailSelectorReport
 local FFlagLuaAppEnableNxMRoduxApportioning = SharedFlagsModule.FFlagLuaAppEnableNxMRoduxApportioning
 local FFlagLuaAppContinueSortInstantPlay = SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay
 local FFlagLuaAppNotInterestedMobileSnackbar = SharedFlagsModule.FFlagLuaAppNotInterestedMobileSnackbar
 
 return function(p1, Callback)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseLocalizationFunction (copy), FFlagLuaAppContinueSortInstantPlay (copy), FFlagLuaAppNotInterestedMobileSnackbar (copy), ReactModule (copy), TileOverflowMenuItems (copy), ActivateGameNotInterestedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FlaggedMutedErrorFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), FFlagAddThumbnailSelectorReport (copy), IconName (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppContinueSortInstantPlay (copy), FFlagLuaAppNotInterestedMobileSnackbar (copy), ReactModule (copy), TileOverflowMenuItems (copy), ActivateGameNotInterestedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FlaggedMutedErrorFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), FFlagAddThumbnailSelectorReport (copy), IconName (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseLocalizationResult = UseLocalizationFunction({
 		notInterested = "Feature.GameDetails.Action.NotInterested",
 		whyThisAd = "Feature.GameDetails.Action.WhyThisAd",
 		reportAd = "Feature.GameDetails.Action.ReportAd",
-		reportExperience = "Feature.GameDetails.Action.Report",
 		dialogTitle = "Feature.GameDetails.Label.ProvideFeedbackTitle",
 		dialogText = "Feature.GameDetails.Message.HelpImproveExperience",
 		checkboxListTitle = "Feature.GameDetails.Message.HidingExperienceQuestion",
@@ -45,6 +45,7 @@ return function(p1, Callback)
 		dontLikeImage = "Feature.GameDetails.Label.DontLikeImage",
 		inappropriateContent = "Feature.GameDetails.Label.InappropriateContent",
 		somethingElse = "Feature.GameDetails.Label.SomethingElse",
+		reportExperience = if FFlagLuaAppEnableReportExperience then "Feature.GameDetails.Action.Report" else nil,
 		gameDetails = if FFlagLuaAppContinueSortInstantPlay then "Feature.GameDetails.Action.GameDetails" else nil,
 		suggestLessOften = if FFlagLuaAppNotInterestedMobileSnackbar then "Feature.GameDetails.Message.SuggestLessOften" else nil
 	})
@@ -114,7 +115,7 @@ return function(p1, Callback)
 			Callback(TileOverflowMenuItems.ReportAd)
 		end
 	end, { UseDispatchResult, p1.adId, Callback })
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult4 = if FFlagLuaAppEnableReportExperience then ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), FFlagAddThumbnailSelectorReport (upval), CloseCentralOverlayFunction (upval), Callback (copy), TileOverflowMenuItems (upval)
 		if not p1.placeId then
 			FlaggedMutedErrorFunction("ReportExperienceError", "Report experience clicked without valid target place id")
@@ -134,10 +135,10 @@ return function(p1, Callback)
 		if Callback then
 			Callback(TileOverflowMenuItems.ReportExperience)
 		end
-	end, { UseDispatchResult, p1.placeId, p1.universeId, Callback })
+	end, { UseDispatchResult, p1.placeId, p1.universeId, Callback }) else nil
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: FFlagLuaAppContinueSortInstantPlay (upval), p1 (copy), TileOverflowMenuItems (upval), UseLocalizationResult (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), IconName (upval), UseResult3 (copy), UseResult4 (copy)
+		-- upvalues: FFlagLuaAppContinueSortInstantPlay (upval), p1 (copy), TileOverflowMenuItems (upval), UseLocalizationResult (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), IconName (upval), UseResult3 (copy), FFlagLuaAppEnableReportExperience (upval), UseResult4 (copy)
 		local List = {}
 		
 		if FFlagLuaAppContinueSortInstantPlay and p1.availableMenuItems[TileOverflowMenuItems.GameDetails] then
@@ -172,7 +173,7 @@ return function(p1, Callback)
 				onActivated = UseResult3
 			})
 		end
-		if p1.availableMenuItems[TileOverflowMenuItems.ReportExperience] then
+		if FFlagLuaAppEnableReportExperience and p1.availableMenuItems[TileOverflowMenuItems.ReportExperience] then
 			table.insert(List, {
 				icon = IconName.Flag,
 				id = TileOverflowMenuItems.ReportExperience,
@@ -184,6 +185,6 @@ return function(p1, Callback)
 	end, {
 		if FFlagLuaAppContinueSortInstantPlay then UseResult else nil, UseResult1,
 		UseLocalizationResult, UseResult2, p1.isSponsored, p1.availableMenuItems,
-		UseResult3, UseResult4
+		UseResult3, if FFlagLuaAppEnableReportExperience then UseResult4 else nil
 	}))
 end

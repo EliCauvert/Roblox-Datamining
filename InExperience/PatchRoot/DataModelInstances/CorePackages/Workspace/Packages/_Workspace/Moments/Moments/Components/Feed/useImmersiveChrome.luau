@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -9,7 +8,11 @@ local _ = require(script.Parent.FeedTypes)
 local ImmersiveChromeMachineModule = require(script.Parent.immersiveChromeMachine)
 local GetImmersiveChromeStoreModule = require(Moments.Stores.GetImmersiveChromeStore)
 local _ = require(Moments.Utils.navBarChromeAdapter)
-local FFlagMomentsHideNavBarOnScroll = SharedFlagsModule.FFlagMomentsHideNavBarOnScroll
+local GetFIntMomentsImmersiveHideAfterAdvancesModule = require(Moments.Flags.GetFIntMomentsImmersiveHideAfterAdvances)
+local GetFIntMomentsImmersiveShownDwellMsModule = require(Moments.Flags.GetFIntMomentsImmersiveShownDwellMs)
+local GetFIntMomentsImmersiveHiddenCooldownMsModule = require(Moments.Flags.GetFIntMomentsImmersiveHiddenCooldownMs)
+local GetFFlagMomentsPersistHeaderOnProfilePeekModule = require(Moments.Flags.GetFFlagMomentsPersistHeaderOnProfilePeek)
+local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
@@ -20,7 +23,7 @@ local function defaultFireEvent(p1, Trigger, p2)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsHideNavBarOnScroll (copy), ReactModule (copy), GetImmersiveChromeStoreModule (copy), defaultFireEvent (copy), SharedFlagsModule (copy), ImmersiveChromeMachineModule (copy), SignalsModule (copy), UseSignalStateFunction (copy)
+	-- upvalues: FFlagMomentsHideNavBarOnScrollModule (copy), ReactModule (copy), GetImmersiveChromeStoreModule (copy), defaultFireEvent (copy), GetFIntMomentsImmersiveHideAfterAdvancesModule (copy), GetFIntMomentsImmersiveShownDwellMsModule (copy), GetFIntMomentsImmersiveHiddenCooldownMsModule (copy), ImmersiveChromeMachineModule (copy), SignalsModule (copy), UseSignalStateFunction (copy), GetFFlagMomentsPersistHeaderOnProfilePeekModule (copy)
 	local Pager = p1.pager
 	local Active = p1.active
 	local GetActiveIsPlayingFunction = p1.getActiveIsPlaying
@@ -28,8 +31,8 @@ return function(p1)
 	local InputAllowed = p1.inputAllowed
 	local ReducedMotion = p1.reducedMotion
 	local IsCoveringOverlay = p1.coveringOverlay == true
-	local NavBarChrome = if FFlagMomentsHideNavBarOnScroll then p1.navBarChrome else nil
-	local GetDragTravel = if FFlagMomentsHideNavBarOnScroll then p1.getDragTravel else nil
+	local NavBarChrome = if FFlagMomentsHideNavBarOnScrollModule then p1.navBarChrome else nil
+	local GetDragTravel = if FFlagMomentsHideNavBarOnScrollModule then p1.getDragTravel else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), GetImmersiveChromeStoreModule (upval)
 		return p1.store or GetImmersiveChromeStoreModule(false)
@@ -43,7 +46,7 @@ return function(p1)
 	local UseRefResult3 = nil
 	local UseRefResult4 = nil
 	
-	if FFlagMomentsHideNavBarOnScroll then
+	if FFlagMomentsHideNavBarOnScrollModule then
 		UseRefResult3 = ReactModule.useRef(NavBarChrome)
 		UseRefResult4 = ReactModule.useRef(false)
 	end
@@ -51,11 +54,11 @@ return function(p1)
 		UseRefResult3.current = NavBarChrome
 	end
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), SharedFlagsModule (upval), NavBarChrome (copy), ImmersiveChromeMachineModule (upval), UseMemoResult (copy), UseRefResult3 (ref), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult (copy)
+		-- upvalues: p1 (copy), GetFIntMomentsImmersiveHideAfterAdvancesModule (upval), GetFIntMomentsImmersiveShownDwellMsModule (upval), GetFIntMomentsImmersiveHiddenCooldownMsModule (upval), NavBarChrome (copy), ImmersiveChromeMachineModule (upval), UseMemoResult (copy), UseRefResult3 (ref), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult (copy)
 		local Config = p1.config or {
-			hideAfterAdvances = p1.hideAfterAdvances or SharedFlagsModule.FIntMomentsImmersiveHideAfterAdvances,
-			shownDwellMs = SharedFlagsModule.FIntMomentsImmersiveShownDwellMs,
-			hiddenCooldownMs = SharedFlagsModule.FIntMomentsImmersiveHiddenCooldownMs
+			hideAfterAdvances = p1.hideAfterAdvances or GetFIntMomentsImmersiveHideAfterAdvancesModule(),
+			shownDwellMs = GetFIntMomentsImmersiveShownDwellMsModule(),
+			hiddenCooldownMs = GetFIntMomentsImmersiveHiddenCooldownMsModule()
 		}
 		
 		if NavBarChrome ~= nil then
@@ -108,24 +111,24 @@ return function(p1)
 		UseMemoResult1
 	})
 	local UseSignalStateResult = UseSignalStateFunction(UseMemoResult.getOverlayCovering)
-	local FFlagMomentsPersistHeaderOnProfilePeek = SharedFlagsModule.FFlagMomentsPersistHeaderOnProfilePeek
-	local IsCoveringOverlay1 = if FFlagMomentsPersistHeaderOnProfilePeek then IsCoveringOverlay else UseSignalStateResult or IsCoveringOverlay
+	local FFlagMomentsPersistHeaderOnProfilePeekModule = GetFFlagMomentsPersistHeaderOnProfilePeekModule()
+	local IsCoveringOverlay1 = if FFlagMomentsPersistHeaderOnProfilePeekModule then IsCoveringOverlay else UseSignalStateResult or IsCoveringOverlay
 	local UseRefResult5 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagMomentsPersistHeaderOnProfilePeek (copy), UseSignalStateResult (copy), Active (copy), UseRefResult5 (copy), NavBarChrome (copy), InputAllowed (copy), ReducedMotion (copy), NoFeatureEnabledOverride (copy), UseMemoResult1 (copy), IsCoveringOverlay (copy), IsCoveringOverlay1 (copy)
-		if FFlagMomentsPersistHeaderOnProfilePeek then
+		-- upvalues: FFlagMomentsPersistHeaderOnProfilePeekModule (copy), UseSignalStateResult (copy), Active (copy), UseRefResult5 (copy), NavBarChrome (copy), InputAllowed (copy), ReducedMotion (copy), NoFeatureEnabledOverride (copy), UseMemoResult1 (copy), IsCoveringOverlay (copy), IsCoveringOverlay1 (copy)
+		if FFlagMomentsPersistHeaderOnProfilePeekModule then
 			if UseSignalStateResult and not Active then
 				UseRefResult5.current = true
 			elseif Active then
 				UseRefResult5.current = false
 			end
 		end
-		UseMemoResult1.setForceShow((not Active and not (FFlagMomentsPersistHeaderOnProfilePeek and UseRefResult5.current) or (NavBarChrome == nil and (not InputAllowed or ReducedMotion) or not NoFeatureEnabledOverride)) and not (UseSignalStateResult or IsCoveringOverlay))
+		UseMemoResult1.setForceShow((not Active and not (FFlagMomentsPersistHeaderOnProfilePeekModule and UseRefResult5.current) or (NavBarChrome == nil and (not InputAllowed or ReducedMotion) or not NoFeatureEnabledOverride)) and not (UseSignalStateResult or IsCoveringOverlay))
 		UseMemoResult1.setForceHide(IsCoveringOverlay1)
 	end, {
 		Active, InputAllowed, ReducedMotion, NoFeatureEnabledOverride,
 		UseSignalStateResult, IsCoveringOverlay, IsCoveringOverlay1,
-		FFlagMomentsPersistHeaderOnProfilePeek, NavBarChrome, UseMemoResult1
+		FFlagMomentsPersistHeaderOnProfilePeekModule, NavBarChrome, UseMemoResult1
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy), UseMemoResult1 (copy)
@@ -144,7 +147,7 @@ return function(p1)
 		end
 	end, { UseMemoResult })
 	
-	if FFlagMomentsHideNavBarOnScroll then
+	if FFlagMomentsHideNavBarOnScrollModule then
 		ReactModule.useEffect(function()
 			-- upvalues: NavBarChrome (copy), GetDragTravel (copy), SignalsModule (upval), UseMemoResult1 (copy), UseRefResult4 (ref)
 			if NavBarChrome == nil or GetDragTravel == nil then

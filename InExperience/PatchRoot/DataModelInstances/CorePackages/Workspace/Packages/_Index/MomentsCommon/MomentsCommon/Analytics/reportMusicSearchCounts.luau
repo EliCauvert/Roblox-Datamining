@@ -1,6 +1,6 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCommon").Parent
-local LoggingProtocolModule = require(Parent.LoggingProtocol)
-local FFlagMomentsCreationMusicSearchCountTelemetry = require(Parent.SharedFlags).FFlagMomentsCreationMusicSearchCountTelemetry
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+local LoggingProtocolModule = require(MomentsCommon.Parent.LoggingProtocol)
+local FFlagMomentsCreationMusicSearchCountTelemetryModule = require(MomentsCommon.Flags.FFlagMomentsCreationMusicSearchCountTelemetry)
 local config = {
 	eventName = "MomentsCreationMusicSearchRawCount",
 	links = "",
@@ -22,8 +22,8 @@ local function defaultEmit(p1, p2, p3)
 end
 
 return function(p1, p2, p3, p4)
-	-- upvalues: FFlagMomentsCreationMusicSearchCountTelemetry (copy), defaultEmit (copy), config (copy), config1 (copy)
-	if FFlagMomentsCreationMusicSearchCountTelemetry then
+	-- upvalues: FFlagMomentsCreationMusicSearchCountTelemetryModule (copy), defaultEmit (copy), config (copy), config1 (copy)
+	if FFlagMomentsCreationMusicSearchCountTelemetryModule then
 		local config2 = { queryPresent = tostring(p3.queryPresent) }
 		local P6 = p4 or defaultEmit
 		pcall(P6, config, p1, config2)

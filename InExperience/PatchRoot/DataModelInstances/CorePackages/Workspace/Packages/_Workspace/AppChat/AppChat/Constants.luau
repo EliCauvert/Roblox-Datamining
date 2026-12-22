@@ -70,7 +70,6 @@
 		FOOTER_HEIGHT = 64
 	},
 	AssetCard = { WIDTH = 256 },
-	ChatInputBar = { TEXT_MEASUREMENT_LIMIT = 10000, SEND_ICON_INSET = 6 },
 	NavProps = { WIDE_MODE = "wideMode", TOP_BAR_HEIGHT = "topBarHeight" },
 	OptInVariant = {
 		OsaContextCard = "OsaContextCard",

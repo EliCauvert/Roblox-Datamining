@@ -2,7 +2,6 @@
 local _ = require(script.GoalMilestonesTypes)
 
 return {
-	FFlagBuildAnalyticsPeriodSummary = require(script.FFlagBuildAnalyticsPeriodSummary),
 	createCreatorAnalyticsStore = require(script.createCreatorAnalyticsStore),
 	getCreatorAnalyticsStore = require(script.getCreatorAnalyticsStore),
 	createExperienceAnalyticsStore = require(script.createCreatorAnalyticsStore),

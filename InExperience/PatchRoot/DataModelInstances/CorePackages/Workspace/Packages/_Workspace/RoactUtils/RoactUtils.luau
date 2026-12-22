@@ -4,7 +4,6 @@ return {
 	Components = require(script.Components),
 	Hooks = require(script.Hooks),
 	Profiling = require(script.Profiling),
-	KeptItemState = require(script.KeptItemState),
 	ExternalEventConnection = require(script.ExternalEventConnection),
 	validatePropsWithForwardRef = require(script.validatePropsWithForwardRef),
 	isGamepadInput = require(script.isGamepadInput),

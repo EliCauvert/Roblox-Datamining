@@ -1,5 +1,4 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
@@ -9,15 +8,14 @@ local IconName = FoundationModule.Enums.IconName
 local IconVariant = FoundationModule.Enums.IconVariant
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagAvatarWorkshopSlotsHeadShapeModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopSlotsHeadShape)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagAvatarWorkshopSlotsHeadShapeModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ReactModule (copy), FoundationModule (copy), IconSize (copy), IconVariant (copy), IconName (copy)
+	-- upvalues: UseTokensFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ReactModule (copy), FoundationModule (copy), IconSize (copy), IconVariant (copy), IconName (copy)
 	local UseTokensResult = UseTokensFunction()
 	
 	return if p1.assetId then ReactModule.createElement(FoundationModule.Image, {
 		tag = "size-full-full radius-medium",
-		Image = if FFlagAvatarWorkshopSlotsHeadShapeModule and p1.headShape then `rbxthumb://type=Asset&id={p1.assetId}&headshape={p1.headShape}&w=420&h=420` else GetRbxThumbFunction(ThumbnailType.Asset, p1.assetId, ThumbnailSize.Large)
+		Image = GetRbxThumbFunction(ThumbnailType.Asset, p1.assetId, ThumbnailSize.Large)
 	}) else ReactModule.createElement(ReactModule.Fragment, nil, {
 		PlaceholderIcon = ReactModule.createElement(FoundationModule.Icon, {
 			ZIndex = 1,

@@ -1,15 +1,16 @@
 ﻿local CaptureService = game:GetService("CaptureService")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
-local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
+local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
 local NormalizeMomentMetadataModule = require(MomentsCreation.Utils.normalizeMomentMetadata)
+local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
 local MakePostMetadataModule = require(MomentsCreation.Utils.makePostMetadata)
-local FFlagMomentsCreationSessionId = SharedFlagsModule.FFlagMomentsCreationSessionId
-local FFlagMomentsCreateMomentOutcomeEvents = SharedFlagsModule.FFlagMomentsCreateMomentOutcomeEvents
+local FFlagMomentsCreationSessionIdModule = require(MomentsCreation.Flags.FFlagMomentsCreationSessionId)
+local FFlagMomentsCreateMomentOutcomeEventsModule = require(MomentsCreation.Flags.FFlagMomentsCreateMomentOutcomeEvents)
 local v1 = game
 local CaptureServiceUploadUniverseIdOverrideEngineFeature = game:GetEngineFeature("CaptureServiceUploadUniverseIdOverride")
 game:DefineFastString("MomentsUploadUniverseId", "8357232245")
@@ -39,7 +40,7 @@ local _ = function(p1, p2)
 end
 
 return function(Capture, Tbl, FeedRegistrationInfo, p3, p4): boolean
-	-- upvalues: CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), SharedFlagsModule (copy), MakePostMetadataModule (copy), FFlagMomentsCreationSessionId (copy), FFlagMomentsCreateMomentOutcomeEvents (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), CaptureService (copy)
+	-- upvalues: CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), MakePostMetadataModule (copy), FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCreateMomentOutcomeEventsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), CaptureService (copy)
 	local Tbl1 = nil
 	if CaptureServiceUploadUniverseIdOverrideEngineFeature then
 		local GameId: number = v1.GameId
@@ -55,14 +56,14 @@ return function(Capture, Tbl, FeedRegistrationInfo, p3, p4): boolean
 		Tbl1 = Tbl
 	end
 	local NormalizeMomentMetadataModuleResult = NormalizeMomentMetadataModule(Tbl1)
-	local FFlagMomentsUseUploadPostAsync = SharedFlagsModule.FFlagMomentsUseUploadPostAsync
+	local FFlagMomentsUseUploadPostAsync = GetFFlagMomentsUseUploadPostAsyncFunction()
 	local Success = nil
 	local Result = nil
 	
 	if FFlagMomentsUseUploadPostAsync then
-		local PostMetadataModule = MakePostMetadataModule(Tbl, Capture, if FFlagMomentsCreationSessionId then p3 else nil)
+		local PostMetadataModule = MakePostMetadataModule(Tbl, Capture, if FFlagMomentsCreationSessionIdModule then p3 else nil)
 		
-		if FFlagMomentsCreateMomentOutcomeEvents then
+		if FFlagMomentsCreateMomentOutcomeEventsModule then
 			local EditingFlowMomentPublished = EventNames.EditingFlowMomentPublished
 			local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(Capture)
 			
@@ -87,7 +88,7 @@ return function(Capture, Tbl, FeedRegistrationInfo, p3, p4): boolean
 		end)
 	end
 	if Success then
-		if FFlagMomentsCreateMomentOutcomeEvents and FFlagMomentsUseUploadPostAsync then
+		if FFlagMomentsCreateMomentOutcomeEventsModule and FFlagMomentsUseUploadPostAsync then
 			local AssetId = if Result == nil then nil else Result.assetId
 			local OperationId = if Result == nil then nil else Result.operationId
 			local config = {
@@ -96,7 +97,7 @@ return function(Capture, Tbl, FeedRegistrationInfo, p3, p4): boolean
 				captureType = MakeCreationEventFieldsModule.enumName(Capture.CaptureType)
 			}
 			
-			if FFlagMomentsCreationSessionId and OperationId ~= nil and OperationId ~= "" then
+			if FFlagMomentsCreationSessionIdModule and OperationId ~= nil and OperationId ~= "" then
 				config.correlationId = OperationId
 			end
 			for i2, value2 in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do

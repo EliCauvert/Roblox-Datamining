@@ -9,9 +9,9 @@ local FFlagExpChatComposerTextWrap = require(Parent.SharedFlags).FFlagExpChatCom
 local FFlagExpChatHidePlaceholderUnderOverlayModule = require(ChatUIPrimitives.Flags.FFlagExpChatHidePlaceholderUnderOverlay)
 local FFlagExpChatComposerKeepTrayEntryMountedModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerKeepTrayEntryMounted)
 local FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerKeepTrayEntryOnDisabledOverlay)
+local FFlagExpChatComposerReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerReportFocusAfterPick)
 local FFlagExpChatAutocompleteResyncKeyboardOnPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteResyncKeyboardOnPick)
 local FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatLegacyAutocompleteReportFocusAfterPick)
-local FFlagExpChatComposerAppChatFeaturesModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerAppChatFeatures)
 local GetTextLengthIfValidUtf8Module = require(script.Parent.getTextLengthIfValidUtf8)
 local ChannelChipModule = require(script.Parent.ChannelChip)
 local _ = require(ChatUIPrimitives.universal.Autocomplete.AutocompleteTypes)
@@ -291,68 +291,34 @@ local function renderLegacy(p1)
 end
 
 local function renderComposer(p1)
-	-- upvalues: FFlagExpChatComposerAppChatFeaturesModule (copy), FFlagExpChatComposerTextWrap (copy), ReactModule (copy), FoundationModule (copy), renderSendButton (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy)
+	-- upvalues: FFlagExpChatComposerTextWrap (copy), ReactModule (copy), FoundationModule (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy)
 	local Tokens = p1.tokens
 	local Props = p1.props
 	local FontSize = Tokens.Typography.BodyMedium.FontSize
 	local HasPrimary = Props.primary ~= nil
 	local NoShouldReplaceDisabledContent = not p1.shouldReplaceDisabledContent
-	local SecondaryActions = if FFlagExpChatComposerAppChatFeaturesModule then Props.secondaryActions or {} else {}
-	local CountSecondaryActions = #SecondaryActions
-	local NewSendButtonContainerWidth = p1.sendButtonContainerWidth + 6 + CountSecondaryActions * (p1.sendButtonContainerWidth + 4)
+	local NewSendButtonContainerWidth = p1.sendButtonContainerWidth + 6
 	local IsTextWrapped: boolean = FFlagExpChatComposerTextWrap and Props.textWrapped == true
-	local config = nil
-	
-	if FFlagExpChatComposerAppChatFeaturesModule then
-		config = {
-			Layout = ReactModule.createElement("UIListLayout", {
-				FillDirection = Enum.FillDirection.Horizontal,
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				VerticalAlignment = Enum.VerticalAlignment.Bottom,
-				Padding = if CountSecondaryActions > 0 then UDim.new(0, 4) else nil
-			}),
-			Inset = ReactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 4) }),
-			PrimaryAction = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = CountSecondaryActions + 1 }, {
-				SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
-			})
-		}
-		
-		for LayoutOrder, secondaryAction in ipairs(SecondaryActions) do
-			config[`SecondaryAction{LayoutOrder}`] = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = LayoutOrder }, { Action = secondaryAction })
-		end
-	else
-		config = {
-			Layout = ReactModule.createElement("UIListLayout", {
-				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				VerticalAlignment = Enum.VerticalAlignment.Center
-			}),
-			SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
-		}
-	end
-	local CreateElementFunction = ReactModule.createElement
-	local View = FoundationModule.View
-	local config1 = { tag = "size-full-0 auto-y", ref = p1.barContainerRef }
-	local config2 = {
-		Dropdown = renderDropdown(p1),
-		TrayOverlay = p1.trayOverlay,
-		FloatingContent = if FFlagExpChatComposerAppChatFeaturesModule then Props.floatingContent else nil
-	}
 	local CreateElementFunction4 = ReactModule.createElement
-	local View1 = FoundationModule.View
-	local config3 = {
-		tag = if FFlagExpChatComposerAppChatFeaturesModule then "row align-y-bottom gap-small size-full-0 auto-y" else "row align-y-center gap-small size-full-0 auto-y"
+	local View = FoundationModule.View
+	local config = { tag = "size-full-0 auto-y", ref = p1.barContainerRef }
+	local config1 = {
+		Dropdown = renderDropdown(p1),
+		TrayOverlay = p1.trayOverlay
 	}
-	local config4 = {
+	local CreateElementFunction3 = ReactModule.createElement
+	local View1 = FoundationModule.View
+	local config2 = { tag = "row align-y-center gap-small size-full-0 auto-y" }
+	local config3 = {
 		LeadingButton = if FFlagExpChatComposerKeepTrayEntryMountedModule then if p1.hasLeadingAction then ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 1,
 			tag = "auto-xy",
 			Visible = p1.showLeadingAction
 		}, { Action = p1.leadingAddon }) else nil elseif p1.showLeadingAction then ReactModule.createElement(FoundationModule.View, { LayoutOrder = 1, tag = "auto-xy" }, { Action = p1.leadingAddon }) else nil
 	}
-	local CreateElementFunction3 = ReactModule.createElement
+	local CreateElementFunction2 = ReactModule.createElement
 	local View2 = FoundationModule.View
-	local config5 = {
+	local config4 = {
 		LayoutOrder = 2,
 		tag = "grow size-0 auto-y",
 		cornerRadius = UDim.new(0, if IsTextWrapped then 20 else Tokens.Radius.Circle),
@@ -361,7 +327,7 @@ local function renderComposer(p1)
 		sizeConstraint = { MinSize = Vector2.new(0, 40) },
 		padding = { right = UDim.new(0, 4) }
 	}
-	local config6 = {
+	local config5 = {
 		CustomDisabledContent = if p1.shouldReplaceDisabledContent then Props.disabledOverlay else nil
 	}
 	local TextContainer = nil
@@ -369,9 +335,9 @@ local function renderComposer(p1)
 	if p1.shouldReplaceDisabledContent then
 		TextContainer = nil
 	else
-		local CreateElementFunction2 = ReactModule.createElement
+		local CreateElementFunction = ReactModule.createElement
 		local View3 = FoundationModule.View
-		local config7 = {
+		local config6 = {
 			tag = "auto-y",
 			ClipsDescendants = true,
 			AnchorPoint = if IsTextWrapped then Vector2.new(0, 0) else Vector2.new(0, 0.5),
@@ -384,7 +350,7 @@ local function renderComposer(p1)
 				bottom = UDim.new(0, 10)
 			}
 		}
-		local config8 = {
+		local config7 = {
 			SideChip = renderSideChip(p1),
 			CenterOverlay = Props.centerOverlay
 		}
@@ -415,8 +381,8 @@ local function renderComposer(p1)
 			Label.TextTransparency = MapResult
 			DisabledLabel = CreateElementFunction1(Text, Label)
 		end
-		config8.DisabledLabel = DisabledLabel
-		config8.TextBoxContainer = if p1.canChat then ReactModule.createElement(FoundationModule.View, {
+		config7.DisabledLabel = DisabledLabel
+		config7.TextBoxContainer = if p1.canChat then ReactModule.createElement(FoundationModule.View, {
 			tag = "position-top-right anchor-top-right auto-y clip",
 			Size = p1.reserveSize
 		}, {
@@ -448,25 +414,31 @@ local function renderComposer(p1)
 				Selectable = Props.selectionImageObject ~= nil or nil
 			})
 		}) else nil
-		TextContainer = CreateElementFunction2(View3, config7, config8)
+		TextContainer = CreateElementFunction(View3, config6, config7)
 	end
-	config6.TextContainer = TextContainer
-	config6.SendButtonContainer = if NoShouldReplaceDisabledContent then ReactModule.createElement("CanvasGroup", {
+	config5.TextContainer = TextContainer
+	config5.SendButtonContainer = if NoShouldReplaceDisabledContent then ReactModule.createElement("CanvasGroup", {
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(1, 0),
 		AutomaticSize = Enum.AutomaticSize.X,
 		GroupTransparency = p1.pillTransparency,
 		Position = UDim2.fromScale(1, 0),
 		Size = UDim2.new(0, 0, 1, 0)
-	}, config) else nil
-	config4.InputGroup = CreateElementFunction3(View2, config5, config6)
-	config2.Container = CreateElementFunction4(View1, config3, config4)
+	}, {
+		Layout = ReactModule.createElement("UIListLayout", {
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			VerticalAlignment = Enum.VerticalAlignment.Center
+		}),
+		SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
+	}) else nil
+	config3.InputGroup = CreateElementFunction2(View2, config4, config5)
+	config1.Container = CreateElementFunction3(View1, config2, config3)
 	
-	return CreateElementFunction(View, config1, config2)
+	return CreateElementFunction4(View, config, config1)
 end
 
 return ReactModule.memo(function(Props)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerAppChatFeaturesModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ThemedColors = Props.themedColors
 	local SurfaceColor3 = if ThemedColors then UseTokensResult.Color.Surface.Surface_100.Color3 else UseTokensResult.DarkMode.Surface.Surface_100.Color3
@@ -485,11 +457,11 @@ return ReactModule.memo(function(Props)
 		if CanLocalUserChat or PillStrokeStyle ~= nil then
 			return TransparencyValue
 		elseif ReactIsModule.isBinding(TransparencyValue) then
-			local v2 = 0.5
+			local v1 = 0.5
 			
-			return (TransparencyValue:map(function(p2): number
-				-- upvalues: v2 (copy)
-				return v2 + p2 * (1 - v2)
+			return (TransparencyValue:map(function(p1): number
+				-- upvalues: v1 (copy)
+				return v1 + p1 * (1 - v1)
 			end))
 		else
 			return TransparencyValue * 0.5 + 0.5
@@ -506,9 +478,9 @@ return ReactModule.memo(function(Props)
 			
 			return {
 				Color = PillStrokeStyle.Color3,
-				Transparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p2): number
+				Transparency = if ReactIsModule.isBinding(TransparencyValue) then TransparencyValue:map(function(p1): number
 					-- upvalues: Transparency (copy)
-					return Transparency + p2 * (1 - Transparency)
+					return Transparency + p1 * (1 - Transparency)
 				end) else Transparency + TransparencyValue * (1 - Transparency)
 			}
 		else
@@ -516,9 +488,9 @@ return ReactModule.memo(function(Props)
 			
 			return {
 				Color = UseTokensResult.Color.Stroke.Default.Color3,
-				Transparency = if ReactIsModule.isBinding(UseMemoResult) then UseMemoResult:map(function(p2): number
+				Transparency = if ReactIsModule.isBinding(UseMemoResult) then UseMemoResult:map(function(p1): number
 					-- upvalues: Transparency1 (copy)
-					return Transparency1 + p2 * (1 - Transparency1)
+					return Transparency1 + p1 * (1 - Transparency1)
 				end) else Transparency1 + UseMemoResult * (1 - Transparency1)
 			}
 		end
@@ -536,7 +508,7 @@ return ReactModule.memo(function(Props)
 	local TextBoxRef = Props.textBoxRef or UseRefResult
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseChatAutocompleteEngineModuleResult = UseChatAutocompleteEngineModule(TextBoxRef, Props.autocomplete, if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule then Props.onFocusGained else nil)
-	local UseAutocompleteSourcesModuleResult = UseAutocompleteSourcesModule(TextBoxRef, Props.autocompleteOptions, nil, Props.onFocusGained)
+	local UseAutocompleteSourcesModuleResult = UseAutocompleteSourcesModule(TextBoxRef, Props.autocompleteOptions, nil, if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule then Props.onFocusGained else nil)
 	local UseChatAutocompleteEngineModuleResult1 = if Props.autocompleteOptions == nil then UseChatAutocompleteEngineModuleResult else UseAutocompleteSourcesModuleResult
 	local UseRefResult11 = ReactModule.useRef(Props.defaultValue or "")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
@@ -552,17 +524,16 @@ return ReactModule.memo(function(Props)
 	local IsComposerLayout = Props.composerLayout == true
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: IsComposerLayout (copy), UseBindingResult (copy), Size200 (copy)
-		return if IsComposerLayout then UseBindingResult:map(function(p2: number): UDim2
+		return if IsComposerLayout then UseBindingResult:map(function(p1: number): UDim2
 			-- upvalues: Size200 (upval)
-			return UDim2.new(1, -(if p2 > 0 then p2 + Size200 else 0), 0, 0)
-		end) else UseBindingResult:map(function(p2): UDim2
+			return UDim2.new(1, -(if p1 > 0 then p1 + Size200 else 0), 0, 0)
+		end) else UseBindingResult:map(function(p1): UDim2
 			-- upvalues: Size200 (upval)
-			return UDim2.new(1, -(p2 + Size200), 0, 0)
+			return UDim2.new(1, -(p1 + Size200), 0, 0)
 		end)
 	end, { UseBindingResult, Size200, IsComposerLayout })
-	local ReleaseFocusOnSend = if FFlagExpChatComposerAppChatFeaturesModule then Props.releaseFocusOnSend else nil
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: TextBoxRef (copy), OnSendFunction (copy), ReleaseFocusOnSend (copy), UseStateResult2 (copy)
+		-- upvalues: TextBoxRef (copy), OnSendFunction (copy), UseStateResult2 (copy)
 		local Current = TextBoxRef.current
 		local Text = if Current then Current.Text else ""
 		
@@ -571,15 +542,9 @@ return ReactModule.memo(function(Props)
 		
 		if Current then
 			Current.Text = ""
-			
-			if ReleaseFocusOnSend == true then
-				Current:ReleaseFocus(false)
-			elseif ReleaseFocusOnSend == false then
-				Current:CaptureFocus()
-			end
 		end
 		UseStateResult2(true)
-	end, { OnSendFunction, TextBoxRef, ReleaseFocusOnSend })
+	end, { OnSendFunction, TextBoxRef })
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: TextBoxRef (copy)
 		local Current = TextBoxRef.current
@@ -588,9 +553,9 @@ return ReactModule.memo(function(Props)
 			Current:ReleaseFocus(true)
 		end
 	end, { TextBoxRef })
-	local UseResult3 = ReactModule.useCallback(function(p2)
+	local UseResult3 = ReactModule.useCallback(function(p1)
 		-- upvalues: MaximumCharacterLimit (copy), FFlagChatInputBarGuardInvalidUtf8 (upval), GetTextLengthIfValidUtf8Module (upval), UseRefResult11 (copy), UseStateResult2 (copy), OnChangeFunction (copy), UseChatAutocompleteEngineModuleResult1 (copy)
-		local Text = p2.Text
+		local Text = p1.Text
 		
 		if MaximumCharacterLimit ~= nil then
 			if FFlagChatInputBarGuardInvalidUtf8 then
@@ -598,7 +563,7 @@ return ReactModule.memo(function(Props)
 				
 				if TextLengthIfValidUtf8Module ~= nil then
 					if MaximumCharacterLimit < TextLengthIfValidUtf8Module then
-						p2.Text = UseRefResult11.current
+						p1.Text = UseRefResult11.current
 						
 						return
 					end
@@ -608,7 +573,7 @@ return ReactModule.memo(function(Props)
 				local NfcnormalizeResult = utf8.nfcnormalize(Text)
 				
 				if MaximumCharacterLimit < (utf8.len(NfcnormalizeResult) or #NfcnormalizeResult) then
-					p2.Text = UseRefResult11.current
+					p1.Text = UseRefResult11.current
 					
 					return
 				end
@@ -632,15 +597,15 @@ return ReactModule.memo(function(Props)
 			Props.onFocusGained()
 		end
 	end, { Props.onFocusGained })
-	local UseResult5 = ReactModule.useCallback(function(p2)
+	local UseResult5 = ReactModule.useCallback(function(p1)
 		-- upvalues: Props (copy), UseStateResult2 (copy)
 		if Props.autocompleteOptions ~= nil then
-			UseStateResult2(p2.Text == "")
+			UseStateResult2(p1.Text == "")
 		end
 	end, { Props.autocompleteOptions })
-	local UseResult6 = ReactModule.useCallback(function(p2)
+	local UseResult6 = ReactModule.useCallback(function(p1)
 		-- upvalues: UseChatAutocompleteEngineModuleResult1 (copy), TextBoxRef (copy), UseResult5 (copy)
-		UseChatAutocompleteEngineModuleResult1.commitSelection(p2)
+		UseChatAutocompleteEngineModuleResult1.commitSelection(p1)
 		local Current = TextBoxRef.current
 		
 		if Current ~= nil then
@@ -651,13 +616,13 @@ return ReactModule.memo(function(Props)
 		TextBoxRef,
 		UseResult5
 	})
-	local UseResult7 = ReactModule.useCallback(function(_, p2)
+	local UseResult7 = ReactModule.useCallback(function(_, p1)
 		-- upvalues: TextBoxRef (copy), UseChatAutocompleteEngineModuleResult1 (copy), UseResult5 (copy), UseResult1 (copy), Props (copy)
 		local Current = TextBoxRef.current
 		
-		if Current and UseChatAutocompleteEngineModuleResult1.interceptSend(Current, p2) then
+		if Current and UseChatAutocompleteEngineModuleResult1.interceptSend(Current, p1) then
 			UseResult5(Current)
-		elseif p2 then
+		elseif p1 then
 			UseResult1()
 		end
 		if Props.onFocusLost then

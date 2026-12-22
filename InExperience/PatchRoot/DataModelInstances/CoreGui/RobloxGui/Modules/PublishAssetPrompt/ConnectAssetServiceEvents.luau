@@ -17,7 +17,6 @@ local SetAccessoryInstanceModule = require(Parent.Actions.SetAccessoryInstance)
 local SetPriceInRobuxModule = require(Parent.Actions.SetPriceInRobux)
 local OpenValidationErrorModalModule = require(Parent.Actions.OpenValidationErrorModal)
 local PublishAssetAnalytics = require(CorePackages.Workspace.Packages.PurchasePrompt).PublishAssetAnalytics
-local FFlagIECClosePromptOnTimeoutModule = require(Parent.Flags.FFlagIECClosePromptOnTimeout)
 local PromptImportAnimationClipFromVideoAsyncEnabledEngineFeature = game:GetEngineFeature("PromptImportAnimationClipFromVideoAsyncEnabled")
 
 local function updateModelAttachmentsWithWrapDeformers(DeserializeAvatarModelResult)
@@ -62,7 +61,7 @@ local function setAnalyticsItemDetails(p1)
 end
 
 return function(p1)
-	-- upvalues: ExperienceAuthService (copy), PromptImportAnimationClipFromVideoAsyncEnabledEngineFeature (copy), setAnalyticsItemDetails (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), OpenPublishAssetPromptModule (copy), AssetService (copy), OpenPublishAvatarPromptModule (copy), OpenPublishMakeupLookPromptModule (copy), OpenPublishAvatarAssetPromptModule (copy), OpenResultModalModule (copy), AvatarCreationService (copy), SignalsExperimentalModule (copy), SetAccessoryInstanceModule (copy), SetPriceInRobuxModule (copy), updateModelAttachmentsWithWrapDeformers (copy), SetHumanoidModelModule (copy), OpenValidationErrorModalModule (copy), FFlagIECClosePromptOnTimeoutModule (copy)
+	-- upvalues: ExperienceAuthService (copy), PromptImportAnimationClipFromVideoAsyncEnabledEngineFeature (copy), setAnalyticsItemDetails (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), OpenPublishAssetPromptModule (copy), AssetService (copy), OpenPublishAvatarPromptModule (copy), OpenPublishMakeupLookPromptModule (copy), OpenPublishAvatarAssetPromptModule (copy), OpenResultModalModule (copy), AvatarCreationService (copy), SignalsExperimentalModule (copy), SetAccessoryInstanceModule (copy), SetPriceInRobuxModule (copy), updateModelAttachmentsWithWrapDeformers (copy), SetHumanoidModelModule (copy), OpenValidationErrorModalModule (copy)
 	local List = {}
 	table.insert(List, ExperienceAuthService.OpenAuthPrompt:Connect(function(Guid, Entry, Metadata)
 		-- upvalues: PromptImportAnimationClipFromVideoAsyncEnabledEngineFeature (upval), setAnalyticsItemDetails (upval), FFlagUseSignalsForPublishAssetPromptModule (upval), p1 (copy), p1 (copy), OpenPublishAssetPromptModule (upval), AssetService (upval), OpenPublishAvatarPromptModule (upval), OpenPublishMakeupLookPromptModule (upval), OpenPublishAvatarAssetPromptModule (upval)
@@ -213,22 +212,6 @@ return function(p1)
 					return
 				end
 				p1:dispatch(OpenValidationErrorModalModule(ErrorMessage))
-			end
-		end))
-	end
-	if FFlagIECClosePromptOnTimeoutModule then
-		table.insert(List, AvatarCreationService.PromptCreationTimedOut:Connect(function(Guid)
-			-- upvalues: FFlagUseSignalsForPublishAssetPromptModule (upval), p1 (copy), p1 (copy), OpenValidationErrorModalModule (upval)
-			if not FFlagUseSignalsForPublishAssetPromptModule then
-				local State = p1:getState()
-				
-				if State and State.promptRequest.promptInfo.guid == Guid then
-					p1:dispatch(OpenValidationErrorModalModule("Creation request timed out", true))
-				end
-			elseif p1.getGuid(false) == Guid then
-				p1.openValidationErrorModal("Creation request timed out", true)
-				
-				return
 			end
 		end))
 	end

@@ -17,6 +17,7 @@ local ViewRecyclerModule = require(Parent.ViewRecycler)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagAppChatConversationListViewRecyclerConsolePropsModule = require(AppChat.Flags.FFlagAppChatConversationListViewRecyclerConsoleProps)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local FFlagFriendsChatUseViewRecyclerConversationListModule = require(AppChat.Flags.FFlagFriendsChatUseViewRecyclerConversationList)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateScrollIntervalTrackerModule = require(AppChat.Telemetry.createScrollIntervalTracker)
@@ -235,7 +236,7 @@ local function useUnderfillPagination(Callback)
 end
 
 local function useScrollTracking(Callback1, Callback)
-	-- upvalues: ReactModule (copy), Signal (copy), CreateScrollIntervalTrackerModule (copy), AppChatPerfTrackerModule (copy)
+	-- upvalues: ReactModule (copy), Signal (copy), FFlagAppChatPerfTrackingModule (copy), CreateScrollIntervalTrackerModule (copy), AppChatPerfTrackerModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Signal (upval)
 		return Signal.new()
@@ -243,8 +244,8 @@ local function useScrollTracking(Callback1, Callback)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function(Y)
-		-- upvalues: UseRefResult (copy), Callback (copy), UseMemoResult (copy), Callback1 (copy)
-		if UseRefResult.current then
+		-- upvalues: FFlagAppChatPerfTrackingModule (upval), UseRefResult (copy), Callback (copy), UseMemoResult (copy), Callback1 (copy)
+		if FFlagAppChatPerfTrackingModule and UseRefResult.current then
 			UseRefResult.current.onScrollTick()
 		end
 		if Callback ~= nil then
@@ -258,19 +259,20 @@ local function useScrollTracking(Callback1, Callback)
 		UseStateResult2(p3)
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseRefResult (copy), CreateScrollIntervalTrackerModule (upval), AppChatPerfTrackerModule (upval)
+		-- upvalues: UseStateResult (copy), FFlagAppChatPerfTrackingModule (upval), UseRefResult (copy), CreateScrollIntervalTrackerModule (upval), AppChatPerfTrackerModule (upval)
 		if UseStateResult == nil then
 			return nil
-		else
-			UseStateResult.Selectable = false
+		end
+		UseStateResult.Selectable = false
+		
+		if FFlagAppChatPerfTrackingModule then
 			UseRefResult.current = CreateScrollIntervalTrackerModule(AppChatPerfTrackerModule.Events.ScrollConversationList, UseStateResult)
-			
-			return function()
-				-- upvalues: UseRefResult (upval)
-				if UseRefResult.current then
-					UseRefResult.current.cleanup()
-					UseRefResult.current = nil
-				end
+		end
+		return function()
+			-- upvalues: UseRefResult (upval)
+			if UseRefResult.current then
+				UseRefResult.current.cleanup()
+				UseRefResult.current = nil
 			end
 		end
 	end, { UseStateResult })

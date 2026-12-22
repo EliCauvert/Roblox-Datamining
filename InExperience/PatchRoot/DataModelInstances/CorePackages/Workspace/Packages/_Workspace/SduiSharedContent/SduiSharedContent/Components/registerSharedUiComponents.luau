@@ -20,6 +20,7 @@ local FFlagSduiCollectionSlotsLayoutModule = require(SduiSharedContent.Flags.FFl
 local FFlagSduiDropdownChipModule = require(SduiSharedContent.Flags.FFlagSduiDropdownChip)
 local FFlagSDUIContentRowSelectableModule = require(SduiSharedContent.Flags.FFlagSDUIContentRowSelectable)
 local FFlagSduiSnappingFeedModule = require(SduiSharedContent.Flags.FFlagSduiSnappingFeed)
+local FFlagSduiListComponents = require(Parent.SharedFlags).FFlagSduiListComponents
 local FFlagSduiAccordionComponent = require(Parent.SharedFlags).FFlagSduiAccordionComponent
 local FFlagSduiBannerComponent = require(Parent.SharedFlags).FFlagSduiBannerComponent
 local FFlagSduiSheetComponent = require(Parent.SharedFlags).FFlagSduiSheetComponent
@@ -41,7 +42,7 @@ local FFlagMigrateSduiIcon = require(Parent.SharedFlags).FFlagMigrateSduiIcon
 local FFlagMigrateSduiSkeleton = require(Parent.SharedFlags).FFlagMigrateSduiSkeleton
 
 return function()
-	-- upvalues: SduiComponentType (copy), SduiSharedContent (copy), FFlagSduiCardComponent (copy), FFlagSduiBannerComponent (copy), FFlagSduiSheetComponent (copy), FFlagSduiSystemBannerComponent (copy), FFlagSduiInteractableTileWrapper (copy), FFlagSduiDropdownChipModule (copy), FFlagMigrateSduiIcon (copy), Parent (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseColorTokenProp (copy), ParseVector2Prop (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), ParseBooleanProp (copy), ParseNumberProp (copy), ParseStringProp (copy), FFlagSduiShimmerTextComponentEnabled (copy), FFlagSduiRevealTextComponentEnabled (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), FFlagSduiCollectionSlotsLayoutModule (copy), FFlagEnableGameJoinEarlyAccess (copy), FFlagSduiPlayWithRewardRefactor (copy), FFlagSduiPlayWithReward (copy), ParseUiComponentProp (copy), ParseCallbackProp (copy), FFlagSDUIContentRowSelectableModule (copy), FFlagSduiAccordionComponent (copy), FFlagSduiTooltipComponentEnabled (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiAiOverviewEnabled (copy), FFlagSduiVerticalListWithImpressionsEnabled (copy), FFlagSduiReactionsComponent (copy), FFlagSduiMuralSection (copy), FFlagSduiSnappingFeedModule (copy), GetSduiComponentRegistryFunction (copy)
+	-- upvalues: SduiComponentType (copy), SduiSharedContent (copy), FFlagSduiCardComponent (copy), FFlagSduiBannerComponent (copy), FFlagSduiSheetComponent (copy), FFlagSduiSystemBannerComponent (copy), FFlagSduiInteractableTileWrapper (copy), FFlagSduiDropdownChipModule (copy), FFlagMigrateSduiIcon (copy), Parent (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseColorTokenProp (copy), ParseVector2Prop (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), ParseBooleanProp (copy), ParseNumberProp (copy), ParseStringProp (copy), FFlagSduiShimmerTextComponentEnabled (copy), FFlagSduiRevealTextComponentEnabled (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), FFlagSduiCollectionSlotsLayoutModule (copy), FFlagEnableGameJoinEarlyAccess (copy), FFlagSduiPlayWithRewardRefactor (copy), FFlagSduiPlayWithReward (copy), ParseUiComponentProp (copy), ParseCallbackProp (copy), FFlagSDUIContentRowSelectableModule (copy), FFlagSduiListComponents (copy), FFlagSduiAccordionComponent (copy), FFlagSduiTooltipComponentEnabled (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiAiOverviewEnabled (copy), FFlagSduiVerticalListWithImpressionsEnabled (copy), FFlagSduiReactionsComponent (copy), FFlagSduiMuralSection (copy), FFlagSduiSnappingFeedModule (copy), GetSduiComponentRegistryFunction (copy)
 	GetSduiComponentRegistryFunction().registerComponentDefinitions({
 		[SduiComponentType.DetailsPageImageHeader] = {
 			getLazyComponent = function()
@@ -233,18 +234,18 @@ return function()
 				testId = ParseStringProp
 			}
 		},
-		[SduiComponentType.ListRoot] = {
+		[SduiComponentType.ListRoot] = if FFlagSduiListComponents then {
 			getLazyComponent = function()
 				-- upvalues: SduiSharedContent (upval)
 				return require(SduiSharedContent.Components.SduiListRoot)
 			end
-		},
-		[SduiComponentType.ListItem] = {
+		} else nil,
+		[SduiComponentType.ListItem] = if FFlagSduiListComponents then {
 			getLazyComponent = function()
 				-- upvalues: SduiSharedContent (upval)
 				return require(SduiSharedContent.Components.SduiListItem)
 			end
-		},
+		} else nil,
 		[SduiComponentType.Accordion] = if FFlagSduiAccordionComponent then {
 			getLazyComponent = function()
 				-- upvalues: SduiSharedContent (upval)

@@ -1,6 +1,6 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
+local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -9,7 +9,7 @@ local GetSelectedUsersStoreModule = require(AppChat.Stores.GetSelectedUsersStore
 local UseUserDataModule = require(AppChat.Hooks.useUserData)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), GetSelectedUsersStoreModule (copy), UseSignalStateFunction (copy), UseUserDataModule (copy), ReactModule (copy), FoundationModule (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy)
+	-- upvalues: UseTokensFunction (copy), GetSelectedUsersStoreModule (copy), UseSignalStateFunction (copy), UseUserDataModule (copy), ReactModule (copy), FoundationModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local SelectedUsersStoreModule = GetSelectedUsersStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(SelectedUsersStoreModule.getSelectedUserIdAtIndex(p1.index))
@@ -38,7 +38,7 @@ return ReactModule.memo(function(p1)
 				userPresence = UseUserDataModuleResult.presence,
 				size = FoundationModule.Enums.InputSize.Large,
 				backgroundStyle = UseTokensResult.Color.Shift.Shift_300,
-				includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction()
+				includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule
 			}) else ReactModule.createElement(FoundationModule.Image, {
 				tag = "content-emphasis",
 				Image = "rbxasset://textures/ui/LuaChatV2/ic-friend-empty-border.png",

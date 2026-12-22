@@ -1,23 +1,22 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local DashModule = require(Parent.Dash)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ConstantsModule = require(MomentsCreation.Constants)
 local _ = require(MomentsCreation.Types.Music)
-local FFlagMomentsCreationSkipRecordingCodeFilter = SharedFlagsModule.FFlagMomentsCreationSkipRecordingCodeFilter
-local FFlagMomentsCreationMusicSkipMetadataFetch = SharedFlagsModule.FFlagMomentsCreationMusicSkipMetadataFetch
-local FFlagMomentsCreationAudioSearchV2SortType = SharedFlagsModule.FFlagMomentsCreationAudioSearchV2SortType
+local FFlagMomentsCreationSkipRecordingCodeFilterModule = require(MomentsCreation.Flags.FFlagMomentsCreationSkipRecordingCodeFilter)
+local FFlagMomentsCreationMusicSkipMetadataFetchModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicSkipMetadataFetch)
+local FFlagMomentsCreationAudioSearchV2SortTypeModule = require(MomentsCreation.Flags.FFlagMomentsCreationAudioSearchV2SortType)
 local ReportMusicSearchCountsFunction = MomentsCommonModule.Analytics.reportMusicSearchCounts
 
 local function formatMusic(AudioMetadataAsync)
-	-- upvalues: FFlagMomentsCreationSkipRecordingCodeFilter (copy)
+	-- upvalues: FFlagMomentsCreationSkipRecordingCodeFilterModule (copy)
 	local List = {}
 	
 	for _, value in AudioMetadataAsync do
 		local Number: number? = tonumber(value.AssetId)
 		
-		if Number ~= nil and (FFlagMomentsCreationSkipRecordingCodeFilter or value.RecordingCode ~= nil) then
+		if Number ~= nil and (FFlagMomentsCreationSkipRecordingCodeFilterModule or value.RecordingCode ~= nil) then
 			table.insert(List, {
 				Artist = value.Artist,
 				AssetId = Number,
@@ -58,15 +57,15 @@ local function formatSearchResults(List)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsCreationMusicSkipMetadataFetch (copy), FFlagMomentsCreationSkipRecordingCodeFilter (copy), formatSearchResults (copy), DashModule (copy), ConstantsModule (copy), formatMusic (copy), FFlagMomentsCreationAudioSearchV2SortType (copy), ReportMusicSearchCountsFunction (copy)
+	-- upvalues: FFlagMomentsCreationMusicSkipMetadataFetchModule (copy), FFlagMomentsCreationSkipRecordingCodeFilterModule (copy), formatSearchResults (copy), DashModule (copy), ConstantsModule (copy), formatMusic (copy), FFlagMomentsCreationAudioSearchV2SortTypeModule (copy), ReportMusicSearchCountsFunction (copy)
 	local function _()
 		-- upvalues: p1 (copy)
 		return p1 or game:GetService("AssetService")
 	end
 	
 	local function formatPage(AssetService, CurrentPage)
-		-- upvalues: FFlagMomentsCreationMusicSkipMetadataFetch (upval), FFlagMomentsCreationSkipRecordingCodeFilter (upval), formatSearchResults (upval), DashModule (upval), ConstantsModule (upval), formatMusic (upval)
-		if FFlagMomentsCreationMusicSkipMetadataFetch and FFlagMomentsCreationSkipRecordingCodeFilter then
+		-- upvalues: FFlagMomentsCreationMusicSkipMetadataFetchModule (upval), FFlagMomentsCreationSkipRecordingCodeFilterModule (upval), formatSearchResults (upval), DashModule (upval), ConstantsModule (upval), formatMusic (upval)
+		if FFlagMomentsCreationMusicSkipMetadataFetchModule and FFlagMomentsCreationSkipRecordingCodeFilterModule then
 			return formatSearchResults(CurrentPage)
 		end
 		local Ids = {}
@@ -83,14 +82,14 @@ return function(p1)
 	
 	return {
 		searchMusic = function(SearchKeyword, MinDuration)
-			-- upvalues: p1 (copy), FFlagMomentsCreationAudioSearchV2SortType (upval), formatPage (copy), ReportMusicSearchCountsFunction (upval)
+			-- upvalues: p1 (copy), FFlagMomentsCreationAudioSearchV2SortTypeModule (upval), formatPage (copy), ReportMusicSearchCountsFunction (upval)
 			local P2 = p1 or game:GetService("AssetService")
 			local AudioSearchParams = Instance.new("AudioSearchParams")
 			AudioSearchParams.SearchKeyword = SearchKeyword
 			AudioSearchParams.AudioSubType = Enum.AudioSubType.Music
 			AudioSearchParams.MinDuration = MinDuration
 			
-			if FFlagMomentsCreationAudioSearchV2SortType then
+			if FFlagMomentsCreationAudioSearchV2SortTypeModule then
 				pcall(function()
 					-- upvalues: AudioSearchParams (copy), SearchKeyword (copy)
 					local AudioSortType = Enum.AudioSortType

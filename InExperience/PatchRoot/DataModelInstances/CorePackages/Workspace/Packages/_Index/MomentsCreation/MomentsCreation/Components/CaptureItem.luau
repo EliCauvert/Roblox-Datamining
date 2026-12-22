@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -12,16 +11,16 @@ local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
 local GetCaptureContentModule = require(MomentsCreation.Capture.getCaptureContent)
 local GetFormatTimeModule = require(MomentsCreation.Utils.getFormatTime)
 local IsDmrReadyModule = require(MomentsCreation.Capture.isDmrReady)
-local FFlagMomentsGalleryCaptureOverlayUpdate = SharedFlagsModule.FFlagMomentsGalleryCaptureOverlayUpdate
-local FFlagMomentsReframeTool = SharedFlagsModule.FFlagMomentsReframeTool
+local FFlagMomentsGalleryCaptureOverlayUpdateModule = require(MomentsCreation.Flags.FFlagMomentsGalleryCaptureOverlayUpdate)
+local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
 local UseCallbackFunction = ReactModule.useCallback
 local UseMemoFunction = ReactModule.useMemo
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagMomentsReframeTool (copy), UseMemoFunction (copy), IsDmrReadyModule (copy), UseCallbackFunction (copy), ReactModule (copy), View (copy), FoundationModule (copy), GradientBackdrop (copy), FFlagMomentsGalleryCaptureOverlayUpdate (copy), Checkbox (copy), Badge (copy), Text (copy), GetFormatTimeModule (copy), GetCaptureContentModule (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagMomentsReframeToolModule (copy), UseMemoFunction (copy), IsDmrReadyModule (copy), UseCallbackFunction (copy), ReactModule (copy), View (copy), FoundationModule (copy), GradientBackdrop (copy), FFlagMomentsGalleryCaptureOverlayUpdateModule (copy), Checkbox (copy), Badge (copy), Text (copy), GetFormatTimeModule (copy), GetCaptureContentModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseMemoResult = if FFlagMomentsReframeTool then UseMemoFunction(function()
+	local UseMemoResult = if FFlagMomentsReframeToolModule then UseMemoFunction(function()
 		-- upvalues: p1 (copy), IsDmrReadyModule (upval)
 		return p1.dmrTagLabel ~= nil and IsDmrReadyModule(p1.capture)
 	end, { p1.dmrTagLabel, p1.capture }) else false
@@ -50,8 +49,8 @@ return function(p1)
 		Overlay = ReactModule.createElement(View, {
 			ZIndex = 3,
 			tag = {
-				["size-full padding-small"] = FFlagMomentsGalleryCaptureOverlayUpdate,
-				["size-full padding-medium"] = not FFlagMomentsGalleryCaptureOverlayUpdate
+				["size-full padding-small"] = FFlagMomentsGalleryCaptureOverlayUpdateModule,
+				["size-full padding-medium"] = not FFlagMomentsGalleryCaptureOverlayUpdateModule
 			}
 		}, {
 			SelectedIndicator = if p1.selected then ReactModule.createElement(Checkbox, {
@@ -63,15 +62,15 @@ return function(p1)
 					UseCallbackResult()
 				end,
 				Position = UDim2.fromScale(1, 0),
-				size = if FFlagMomentsGalleryCaptureOverlayUpdate then FoundationModule.Enums.InputSize.XSmall else FoundationModule.Enums.InputSize.Small
+				size = if FFlagMomentsGalleryCaptureOverlayUpdateModule then FoundationModule.Enums.InputSize.XSmall else FoundationModule.Enums.InputSize.Small
 			}) else nil,
-			DmrTag = if FFlagMomentsReframeTool and UseMemoResult then ReactModule.createElement(Badge, {
+			DmrTag = if FFlagMomentsReframeToolModule and UseMemoResult then ReactModule.createElement(Badge, {
 				testId = "moments-capture-item-dmr-tag",
 				size = FoundationModule.Enums.BadgeSize.XSmall,
 				text = p1.dmrTagLabel,
 				variant = FoundationModule.Enums.BadgeVariant.OverMedia
 			}) else nil,
-			TimeLengthShadow = if FFlagMomentsGalleryCaptureOverlayUpdate and p1.capture.CaptureType == Enum.CaptureType.Video then ReactModule.createElement(Text, {
+			TimeLengthShadow = if FFlagMomentsGalleryCaptureOverlayUpdateModule and p1.capture.CaptureType == Enum.CaptureType.Video then ReactModule.createElement(Text, {
 				tag = "auto-xy text-label-medium",
 				ZIndex = 1,
 				AnchorPoint = Vector2.new(1, 1),
@@ -82,7 +81,7 @@ return function(p1)
 			TimeLength = if p1.capture.CaptureType == Enum.CaptureType.Video then ReactModule.createElement(Text, {
 				tag = "position-bottom-right anchor-bottom-right auto-xy text-label-medium content-emphasis",
 				Text = GetFormatTimeModule(p1.capture.TimeLength),
-				ZIndex = if FFlagMomentsGalleryCaptureOverlayUpdate then 2 else nil
+				ZIndex = if FFlagMomentsGalleryCaptureOverlayUpdateModule then 2 else nil
 			}) else nil
 		}),
 		CaptureThumbnail = ReactModule.createElement("ImageLabel", {

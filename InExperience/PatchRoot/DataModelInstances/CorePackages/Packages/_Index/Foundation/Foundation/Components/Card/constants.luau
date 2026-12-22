@@ -7,12 +7,5 @@ return {
 		[CardDensityModule.Compact] = CardHeaderSizeModule.Small,
 		[CardDensityModule.Default] = CardHeaderSizeModule.Medium,
 		[CardDensityModule.Comfortable] = CardHeaderSizeModule.Large
-	},
-	HEADER_SIZE_GAP = {
-		[CardHeaderSizeModule.XXSmall] = "gap-medium",
-		[CardHeaderSizeModule.XSmall] = "gap-medium",
-		[CardHeaderSizeModule.Small] = "gap-medium",
-		[CardHeaderSizeModule.Medium] = "gap-large",
-		[CardHeaderSizeModule.Large] = "gap-large"
 	}
 }

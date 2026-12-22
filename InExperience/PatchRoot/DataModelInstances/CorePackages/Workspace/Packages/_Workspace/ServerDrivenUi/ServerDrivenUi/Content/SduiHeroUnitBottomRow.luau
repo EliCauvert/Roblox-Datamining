@@ -6,10 +6,9 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FFlagLuaAppAlignHeroUnitBottomRowCtaButton = require(Parent.SharedFlags).FFlagLuaAppAlignHeroUnitBottomRowCtaButton
 local FFlagLuaAppHeroUnitSecondaryLabelTextModule = require(ServerDrivenUi.FFlagLuaAppHeroUnitSecondaryLabelText)
-local FFlagLuaAppHeroUnitStyleRefresh = require(Parent.SharedFlags).FFlagLuaAppHeroUnitStyleRefresh
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppHeroUnitStyleRefresh (copy), FFlagLuaAppAlignHeroUnitBottomRowCtaButton (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppAlignHeroUnitBottomRowCtaButton (copy)
 	local LayoutOrder = p1.layoutOrder
 	local ZIndex = p1.zIndex
 	local Position = p1.position
@@ -27,16 +26,14 @@ return ReactModule.memo(function(p1)
 		Size400 = UseTokensResult.Size.Size_400
 		X = UseTokensResult.Size.Size_2500 * 3
 		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: NormalizeFontFaceFunction (upval), CaptionSmall (copy), FFlagLuaAppHeroUnitStyleRefresh (upval)
-			local NormalizeFontFaceResult = NormalizeFontFaceFunction(CaptionSmall.Font)
-			
-			return if FFlagLuaAppHeroUnitStyleRefresh then Font.new(NormalizeFontFaceResult.Family, Enum.FontWeight.Regular, NormalizeFontFaceResult.Style) else NormalizeFontFaceResult
+			-- upvalues: NormalizeFontFaceFunction (upval), CaptionSmall (copy)
+			return (NormalizeFontFaceFunction(CaptionSmall.Font))
 		end, { CaptionSmall.Font })
 		UseMemoResult1 = ReactModule.useMemo(function()
-			-- upvalues: UseMemoResult (ref), FFlagLuaAppHeroUnitStyleRefresh (upval)
+			-- upvalues: UseMemoResult (ref)
 			local UseMemoResult1 = UseMemoResult
 			
-			return if FFlagLuaAppHeroUnitStyleRefresh then UseMemoResult1 else Font.new(UseMemoResult1.Family, Enum.FontWeight.SemiBold, UseMemoResult1.Style)
+			return Font.new(UseMemoResult1.Family, Enum.FontWeight.SemiBold, UseMemoResult1.Style)
 		end, { UseMemoResult })
 	end
 	return ReactModule.createElement("Frame", {
@@ -69,7 +66,7 @@ return ReactModule.memo(function(p1)
 		}, {
 			UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
 			Label = ReactModule.useMemo(function()
-				-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppHeroUnitSecondaryLabelTextModule (upval), FontSize (ref), Size400 (ref), FFlagLuaAppHeroUnitStyleRefresh (upval), CaptionSmall (copy), UseMemoResult1 (ref), MutedColor3 (copy), UseMemoResult (ref), X (ref), NormalizeFontFaceFunction (upval)
+				-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppHeroUnitSecondaryLabelTextModule (upval), FontSize (ref), Size400 (ref), CaptionSmall (copy), UseMemoResult1 (ref), MutedColor3 (copy), UseMemoResult (ref), X (ref), NormalizeFontFaceFunction (upval)
 				if p1.rightLabelContent then
 					return ReactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
@@ -91,8 +88,8 @@ return ReactModule.memo(function(p1)
 						BorderSizePixel = 0,
 						AutomaticSize = Enum.AutomaticSize.Y,
 						Size = UDim2.new(1, 0, 0, 0),
-						AnchorPoint = if FFlagLuaAppHeroUnitStyleRefresh then Vector2.new(1, 0.5) else Vector2.new(1, 1),
-						Position = if FFlagLuaAppHeroUnitStyleRefresh then UDim2.fromScale(1, 0.5) else UDim2.new(1, 0, 1, 0)
+						AnchorPoint = Vector2.new(1, 1),
+						Position = UDim2.new(1, 0, 1, 0)
 					}, {
 						UIListLayout = ReactModule.createElement("UIListLayout", {
 							FillDirection = Enum.FillDirection.Vertical,
@@ -103,7 +100,7 @@ return ReactModule.memo(function(p1)
 							BackgroundTransparency = 1,
 							LayoutOrder = 1,
 							AutomaticSize = Enum.AutomaticSize.X,
-							Size = if FFlagLuaAppHeroUnitStyleRefresh then UDim2.fromOffset(0, YOffset) else UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
+							Size = UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
 							Text = LabelText,
 							TextSize = CaptionSmall.FontSize,
 							FontFace = UseMemoResult1,

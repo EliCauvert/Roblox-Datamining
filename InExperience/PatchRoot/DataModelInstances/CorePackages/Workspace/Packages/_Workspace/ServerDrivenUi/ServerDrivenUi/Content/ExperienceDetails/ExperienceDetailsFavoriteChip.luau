@@ -12,13 +12,12 @@ local ToastType = ToastRoduxModule.Enums.ToastType
 local SetCurrentToastMessageFunction = ToastRoduxModule.Actions.SetCurrentToastMessage
 local GameFavoriteFunction = require(Parent.DiscoveryAnalytics).Events.gameFavorite
 local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).FFlagLuaAppAddUniverseIdToEngagementEvents
-local FFlagLuaAppSaveRename = require(Parent.SharedFlags).FFlagLuaAppSaveRename
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseOptimisticUpdateStatusModule = require(ServerDrivenUi.Content.ExperienceDetails.Hooks.useOptimisticUpdateStatus)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseDispatchFunction (copy), Game1 (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), FFlagLuaAppSaveRename (copy), ReactModule (copy), Players (copy), GameFavoriteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), SetCurrentToastMessageFunction (copy), ToastType (copy), UseOptimisticUpdateStatusModule (copy), SduiChip (copy), FoundationModule (copy)
+	-- upvalues: UseDispatchFunction (copy), Game1 (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), ReactModule (copy), Players (copy), GameFavoriteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), SetCurrentToastMessageFunction (copy), ToastType (copy), UseOptimisticUpdateStatusModule (copy), SduiChip (copy), FoundationModule (copy)
 	local LayoutOrder = p1.layoutOrder
 	local UniverseId = p1.universeId
 	local UseDispatchResult = UseDispatchFunction()
@@ -33,10 +32,8 @@ return ReactModule.memo(function(p1)
 	local RootPlaceId = UseSignalStateResult1 and UseSignalStateResult1.rootPlaceId or nil
 	
 	return ReactModule.createElement(SduiChip, {
-		text = UseLocalizationFunction({
-			favorite = if FFlagLuaAppSaveRename then "Feature.UserLibrary.Action.Save" else "Feature.Favorites.Label.Favorite"
-		}).favorite,
-		leadingIconName = if FFlagLuaAppSaveRename then FoundationModule.Enums.IconName.Bookmark else FoundationModule.Enums.IconName.Star,
+		text = UseLocalizationFunction({ favorite = "Feature.Favorites.Label.Favorite" }).favorite,
+		leadingIconName = FoundationModule.Enums.IconName.Star,
 		leadingIconVariant = if UseSignalStateResult then FoundationModule.Enums.IconVariant.Filled else nil,
 		onActivated = UseOptimisticUpdateStatusModule(ReactModule.useCallback(function()
 			-- upvalues: UseSignalStateResult (copy), RootPlaceId (copy), Players (upval), GameFavoriteFunction (upval), FFlagLuaAppAddUniverseIdToEngagementEvents (upval), UniverseId (copy), Game1 (upval)

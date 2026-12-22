@@ -1,9 +1,7 @@
 ﻿local HttpService = game:GetService("HttpService")
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.types)
-local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
-local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
-local FFlagBuildMegaCookBonus = SharedFlagsModule.FFlagBuildMegaCookBonus
+local FFlagDataHydrationAccountReset = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagDataHydrationAccountReset
 local CreateCreatorAgentChatStoreModule = require(script.Parent.createCreatorAgentChatStore)
 local FFlagBuildExperiencePromptQueueModule = require(script.Parent.FFlagBuildExperiencePromptQueue)
 local _ = require(script.Parent.Queue.mockQueueServerTypes)
@@ -53,7 +51,7 @@ local function httpStatusForCode(Code): number
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildMegaCookBonus (copy), AcpProtocolModule (copy), streamWords (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagDataHydrationAccountReset (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
+	-- upvalues: AcpProtocolModule (copy), streamWords (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagDataHydrationAccountReset (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
 	local P8 = p1 or {}
 	local ChunkDelay = P8.chunkDelay or 0.04
 	local t = {}
@@ -61,7 +59,6 @@ return function(p1)
 	local t1 = {}
 	local Copy = table.clone(P8.initialUnreadGames or {})
 	local Copy1 = table.clone(P8.initialUnreadPlaytests or {})
-	local Copy2 = if FFlagBuildMegaCookBonus and P8.activePromo then table.clone(P8.activePromo) else nil
 	
 	if P8.initialSessions then
 		for _, initialSession in P8.initialSessions do
@@ -73,8 +70,7 @@ return function(p1)
 				sessionId = SessionId,
 				title = initialSession.title,
 				createdUtc = IsoDate,
-				updatedUtc = IsoDate,
-				events = {}
+				updatedUtc = IsoDate
 			}
 		end
 	end
@@ -150,7 +146,7 @@ return function(p1)
 	local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
 	
 	local function runResponder(Id, SessionId, Content)
-		-- upvalues: Count1 (ref), t1 (copy), t (copy), P8 (copy), emitNotification (copy), Queue (copy), emitResponse (copy), defaultResponder (copy), streamWords (upval), ChunkDelay (copy), AcpProtocolModule (upval)
+		-- upvalues: Count1 (ref), t1 (copy), P8 (copy), emitNotification (copy), Queue (copy), emitResponse (copy), t (copy), defaultResponder (copy), streamWords (upval), ChunkDelay (copy), AcpProtocolModule (upval)
 		Count1 += 1
 		local Text = tostring(Id)
 		local UserName: string = `{Text}:user`
@@ -166,26 +162,20 @@ return function(p1)
 				end
 			end
 		end
-		local function emitSessionUpdate(Tbl)
-			-- upvalues: t1 (upval), SessionId (copy), t (upval), P8 (upval), emitNotification (upval)
+		local function _(Update)
+			-- upvalues: t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval)
 			local Entry = t1[SessionId] or 0
 			t1[SessionId] = Entry + 1
-			local Entry1 = t[SessionId]
 			
-			if Entry1 ~= nil then
-				local Copy = table.clone(Tbl)
-				Copy.sequenceId = Entry
-				table.insert(Entry1.events, Copy)
-			end
 			if P8.onSessionUpdate then
-				P8.onSessionUpdate(Tbl, Entry)
+				P8.onSessionUpdate(Update, Entry)
 			end
-			emitNotification(SessionId, Tbl, Entry)
+			emitNotification(SessionId, Update, Entry)
 		end
 		
 		local Flag = false
 		
-		local function _(p4)
+		local _ = function(p4)
 			-- upvalues: Count1 (upval), Queue (upval), SessionId (copy)
 			Count1 -= 1
 			
@@ -200,14 +190,21 @@ return function(p1)
 		end
 		
 		local _ = function(p4)
-			-- upvalues: Flag (ref), emitSessionUpdate (copy), Count1 (upval), Queue (upval), SessionId (copy)
+			-- upvalues: Flag (ref), t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval), Count1 (upval), Queue (upval)
 			if Flag then return end
 			Flag = true
-			emitSessionUpdate({
+			local config = {
 				sessionUpdate = "state_change",
 				state = "idle",
 				stop_reason = p4 or "end_turn"
-			})
+			}
+			local Entry = t1[SessionId] or 0
+			t1[SessionId] = Entry + 1
+			
+			if P8.onSessionUpdate then
+				P8.onSessionUpdate(config, Entry)
+			end
+			emitNotification(SessionId, config, Entry)
 			local IsError = p4 == "error"
 			Count1 -= 1
 			
@@ -235,65 +232,114 @@ return function(p1)
 			end
 		end
 		
-		emitSessionUpdate({ sessionUpdate = "state_change", state = "running" })
-		emitSessionUpdate({
+		local config = { sessionUpdate = "state_change", state = "running" }
+		local Entry = t1[SessionId] or 0
+		t1[SessionId] = Entry + 1
+		
+		if P8.onSessionUpdate then
+			P8.onSessionUpdate(config, Entry)
+		end
+		emitNotification(SessionId, config, Entry)
+		local config1 = {
 			sessionUpdate = "user_message",
 			messageId = UserName,
 			content = Content
-		})
-		local config = {
+		}
+		local Entry1 = t1[SessionId] or 0
+		t1[SessionId] = Entry1 + 1
+		
+		if P8.onSessionUpdate then
+			P8.onSessionUpdate(config1, Entry1)
+		end
+		emitNotification(SessionId, config1, Entry1)
+		local config2 = {
 			sessionId = SessionId,
 			promptText = Text1,
 			promptBlocks = Content,
 			sleep = task.wait,
 			emitText = function(Text)
-				-- upvalues: emitSessionUpdate (copy), AssistantName (copy)
-				emitSessionUpdate({
+				-- upvalues: AssistantName (copy), t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval)
+				local config = {
 					sessionUpdate = "agent_message_chunk",
 					messageId = AssistantName,
 					content = { type = "text", text = Text }
-				})
+				}
+				local Entry = t1[SessionId] or 0
+				t1[SessionId] = Entry + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config, Entry)
+				end
+				emitNotification(SessionId, config, Entry)
 			end,
-			emitToolCall = function(p4)
-				-- upvalues: emitSessionUpdate (copy)
-				emitSessionUpdate({
+			emitToolCall = function(Update)
+				-- upvalues: t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval)
+				local config = {
 					sessionUpdate = "tool_call_update",
-					toolCallId = p4.toolCallId,
-					title = p4.title,
-					kind = p4.kind,
-					status = p4.status,
-					rawInput = p4.rawInput
-				})
+					toolCallId = Update.toolCallId,
+					title = Update.title,
+					kind = Update.kind,
+					status = Update.status,
+					rawInput = Update.rawInput
+				}
+				local Entry = t1[SessionId] or 0
+				t1[SessionId] = Entry + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config, Entry)
+				end
+				emitNotification(SessionId, config, Entry)
 			end,
-			updateToolCall = function(ToolCallId, p4)
-				-- upvalues: emitSessionUpdate (copy)
-				emitSessionUpdate({
+			updateToolCall = function(ToolCallId, Update)
+				-- upvalues: t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval)
+				local config = {
 					sessionUpdate = "tool_call_update",
 					toolCallId = ToolCallId,
-					status = p4.status,
-					rawOutput = p4.rawOutput,
-					content = p4.content
-				})
+					status = Update.status,
+					rawOutput = Update.rawOutput,
+					content = Update.content
+				}
+				local Entry = t1[SessionId] or 0
+				t1[SessionId] = Entry + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config, Entry)
+				end
+				emitNotification(SessionId, config, Entry)
 			end,
 			setTitle = function(Title)
-				-- upvalues: t (upval), SessionId (copy), emitSessionUpdate (copy)
+				-- upvalues: t (upval), SessionId (copy), t1 (upval), P8 (upval), emitNotification (upval)
 				local Entry = t[SessionId]
 				
 				if Entry then
 					Entry.title = Title
 					Entry.updatedUtc = DateTime.now():ToIsoDate()
 				end
-				emitSessionUpdate({ sessionUpdate = "session_info_update", title = Title })
+				local config = { sessionUpdate = "session_info_update", title = Title }
+				local Entry1 = t1[SessionId] or 0
+				t1[SessionId] = Entry1 + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config, Entry1)
+				end
+				emitNotification(SessionId, config, Entry1)
 			end,
 			finish = function(p4)
-				-- upvalues: Flag (ref), emitSessionUpdate (copy), Count1 (upval), Queue (upval), SessionId (copy)
+				-- upvalues: Flag (ref), t1 (upval), SessionId (copy), P8 (upval), emitNotification (upval), Count1 (upval), Queue (upval)
 				if Flag then return end
 				Flag = true
-				emitSessionUpdate({
+				local config = {
 					sessionUpdate = "state_change",
 					state = "idle",
 					stop_reason = p4 or "end_turn"
-				})
+				}
+				local Entry = t1[SessionId] or 0
+				t1[SessionId] = Entry + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config, Entry)
+				end
+				emitNotification(SessionId, config, Entry)
 				local IsError = p4 == "error"
 				Count1 -= 1
 				
@@ -312,9 +358,9 @@ return function(p1)
 			end
 		}
 		task.spawn(function()
-			-- upvalues: P8 (upval), defaultResponder (upval), streamWords (upval), ChunkDelay (upval), config (copy), failTurn (copy), AcpProtocolModule (upval), Flag (ref), emitSessionUpdate (copy), Count1 (upval), Queue (upval), SessionId (copy)
+			-- upvalues: P8 (upval), defaultResponder (upval), streamWords (upval), ChunkDelay (upval), config2 (copy), failTurn (copy), AcpProtocolModule (upval), Flag (ref), t1 (upval), SessionId (copy), emitNotification (upval), Count1 (upval), Queue (upval)
 			local Success, Result = pcall(function()
-				-- upvalues: P8 (upval), defaultResponder (upval), streamWords (upval), ChunkDelay (upval), config (upval)
+				-- upvalues: P8 (upval), defaultResponder (upval), streamWords (upval), ChunkDelay (upval), config2 (upval)
 				local Respond = P8.respond;
 				(if Respond == nil then defaultResponder elseif typeof(Respond) == "string" then function(p4)
 					-- upvalues: streamWords (upval), Respond (copy), ChunkDelay (upval)
@@ -323,7 +369,7 @@ return function(p1)
 						p4.sleep(ChunkDelay)
 					end
 					p4.finish("end_turn")
-				end else Respond)(config)
+				end else Respond)(config2)
 				
 				return nil
 			end)
@@ -336,11 +382,18 @@ return function(p1)
 			if not Flag then
 				if Flag then return end
 				Flag = true
-				emitSessionUpdate({
+				local config1 = {
 					sessionUpdate = "state_change",
 					state = "idle",
 					stop_reason = "end_turn"
-				})
+				}
+				local Entry = t1[SessionId] or 0
+				t1[SessionId] = Entry + 1
+				
+				if P8.onSessionUpdate then
+					P8.onSessionUpdate(config1, Entry)
+				end
+				emitNotification(SessionId, config1, Entry)
 				Count1 -= 1
 				
 				if Queue == nil then return end
@@ -512,8 +565,7 @@ return function(p1)
 				sessionId = MockName,
 				createdUtc = IsoDate,
 				updatedUtc = IsoDate,
-				project = ExtractSessionNewProjectResult,
-				events = {}
+				project = ExtractSessionNewProjectResult
 			}
 			local QueueCapability = if FFlagBuildExperiencePromptQueueModule and P8.queue ~= nil then P8.queueCapability or { v = 1, dispatch = "server" } else nil
 			
@@ -599,11 +651,100 @@ return function(p1)
 				}, nil
 			end
 		end,
-		[AcpProtocolModule.Methods.SessionSync] = function(p9)
+		[AcpProtocolModule.Methods.QueueGet] = function(p9)
+			-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), AcpProtocolModule (upval), t (copy)
+			local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
+			
+			if Queue == nil then
+				return nil, {
+					message = "Method not found",
+					code = AcpProtocolModule.ErrorCodes.MethodNotFound
+				}
+			end
+			local Entry = t[p9.sessionId]
+			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
+				message = "session not found",
+				code = AcpProtocolModule.ErrorCodes.NotFound
+			} else nil
+			
+			if Config then
+				return nil, Config
+			else
+				return Queue.get(p9)
+			end
+		end,
+		[AcpProtocolModule.Methods.QueueApply] = function(p9)
+			-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), AcpProtocolModule (upval), t (copy)
+			local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
+			
+			if Queue == nil then
+				return nil, {
+					message = "Method not found",
+					code = AcpProtocolModule.ErrorCodes.MethodNotFound
+				}
+			end
+			local Entry = t[p9.sessionId]
+			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
+				message = "session not found",
+				code = AcpProtocolModule.ErrorCodes.NotFound
+			} else nil
+			
+			if Config then
+				return nil, Config
+			else
+				return Queue.apply(p9)
+			end
+		end,
+		[AcpProtocolModule.Methods.SessionReadTasks] = function(p9)
 			-- upvalues: t (copy), AcpProtocolModule (upval)
 			local Entry = t[p9.sessionId]
-			local config = nil
+			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
+				message = "session not found",
+				code = AcpProtocolModule.ErrorCodes.NotFound
+			} else nil
+			
+			if Config then
+				return nil, Config
+			else
+				return { tasks = {} }, nil
+			end
+		end,
+		[AcpProtocolModule.Methods.SessionCancel] = function(p9)
+			-- upvalues: t (copy), AcpProtocolModule (upval), Queue (copy), Count1 (ref)
+			local Entry = t[p9.sessionId]
+			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
+				message = "session not found",
+				code = AcpProtocolModule.ErrorCodes.NotFound
+			} else nil
+			
+			if Config then
+				return nil, Config
+			end
+			if Queue ~= nil and Count1 > 0 then
+				Queue.serverPause("stopped")
+			end
+			return {}, nil
+		end,
+		[AcpProtocolModule.Methods.SessionDelete] = function(p9)
+			-- upvalues: t (copy), AcpProtocolModule (upval)
+			local Entry = t[p9.sessionId]
+			
+			if Entry == nil then
+				return nil, {
+					message = "session not found",
+					code = AcpProtocolModule.ErrorCodes.NotFound
+				}
+			else
+				Entry.closedUtc = DateTime.now():ToIsoDate()
+				
+				return {}, nil
+			end
+		end,
+		[AcpProtocolModule.Methods.SessionUpdateInfo] = function(p9)
+			-- upvalues: t (copy), AcpProtocolModule (upval)
+			local Entry = t[p9.sessionId]
 			local v2 = nil
+			local config = nil
 			
 			if Entry == nil or Entry.closedUtc ~= nil then
 				v2 = nil
@@ -618,168 +759,18 @@ return function(p1)
 			if config then
 				return nil, config
 			end
-			local AfterSequenceId = if typeof(p9.afterSequenceId) == "number" then p9.afterSequenceId else nil
-			local List = {}
-			local MaxSequenceId = nil
-			
-			for _, event in v2.events do
-				local SequenceId = event.sequenceId
-				
-				if typeof(SequenceId) == "number" then
-					if MaxSequenceId == nil or MaxSequenceId < SequenceId then
-						MaxSequenceId = SequenceId
-					end
-					if AfterSequenceId == nil or AfterSequenceId < SequenceId then
-						table.insert(List, event)
-					end
-				end
-			end
-			local Number: number = typeof(p9.pageToken) == "string" and tonumber(p9.pageToken) or 0
-			local Floored = if typeof(p9.pageSize) == "number" and p9.pageSize > 0 then math.floor(p9.pageSize) else nil
-			local NextPageToken: string? = nil
-			local HasMore = false
-			local Events = nil
-			
-			if Floored == nil then
-				Events = List
-			else
-				Events = {}
-				
-				for i = Number + 1, math.min(Number + Floored, #List) do
-					table.insert(Events, List[i])
-				end
-				if Number + #Events < #List then
-					HasMore = true
-					NextPageToken = tostring(Number + #Events)
-				end
-			end
-			return {
-				events = Events,
-				maxSequenceId = MaxSequenceId,
-				nextPageToken = NextPageToken,
-				hasMore = HasMore
-			}, nil
-		end,
-		[AcpProtocolModule.Methods.QueueGet] = function(p10)
-			-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), AcpProtocolModule (upval), t (copy)
-			local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
-			
-			if Queue == nil then
-				return nil, {
-					message = "Method not found",
-					code = AcpProtocolModule.ErrorCodes.MethodNotFound
-				}
-			end
-			local Entry = t[p10.sessionId]
-			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
-				message = "session not found",
-				code = AcpProtocolModule.ErrorCodes.NotFound
-			} else nil
-			
-			if Config then
-				return nil, Config
-			else
-				return Queue.get(p10)
-			end
-		end,
-		[AcpProtocolModule.Methods.QueueApply] = function(p10)
-			-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), AcpProtocolModule (upval), t (copy)
-			local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
-			
-			if Queue == nil then
-				return nil, {
-					message = "Method not found",
-					code = AcpProtocolModule.ErrorCodes.MethodNotFound
-				}
-			end
-			local Entry = t[p10.sessionId]
-			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
-				message = "session not found",
-				code = AcpProtocolModule.ErrorCodes.NotFound
-			} else nil
-			
-			if Config then
-				return nil, Config
-			else
-				return Queue.apply(p10)
-			end
-		end,
-		[AcpProtocolModule.Methods.SessionReadTasks] = function(p10)
-			-- upvalues: t (copy), AcpProtocolModule (upval)
-			local Entry = t[p10.sessionId]
-			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
-				message = "session not found",
-				code = AcpProtocolModule.ErrorCodes.NotFound
-			} else nil
-			
-			if Config then
-				return nil, Config
-			else
-				return { tasks = {} }, nil
-			end
-		end,
-		[AcpProtocolModule.Methods.SessionCancel] = function(p10)
-			-- upvalues: t (copy), AcpProtocolModule (upval), Queue (copy), Count1 (ref)
-			local Entry = t[p10.sessionId]
-			local Config = if Entry == nil or Entry.closedUtc ~= nil then {
-				message = "session not found",
-				code = AcpProtocolModule.ErrorCodes.NotFound
-			} else nil
-			
-			if Config then
-				return nil, Config
-			end
-			if Queue ~= nil and Count1 > 0 then
-				Queue.serverPause("stopped")
-			end
-			return {}, nil
-		end,
-		[AcpProtocolModule.Methods.SessionDelete] = function(p10)
-			-- upvalues: t (copy), AcpProtocolModule (upval)
-			local Entry = t[p10.sessionId]
-			
-			if Entry == nil then
-				return nil, {
-					message = "session not found",
-					code = AcpProtocolModule.ErrorCodes.NotFound
-				}
-			else
-				Entry.closedUtc = DateTime.now():ToIsoDate()
-				
-				return {}, nil
-			end
-		end,
-		[AcpProtocolModule.Methods.SessionUpdateInfo] = function(p10)
-			-- upvalues: t (copy), AcpProtocolModule (upval)
-			local Entry = t[p10.sessionId]
-			local v3 = nil
-			local config = nil
-			
-			if Entry == nil or Entry.closedUtc ~= nil then
-				v3 = nil
-				config = {
-					message = "session not found",
-					code = AcpProtocolModule.ErrorCodes.NotFound
-				}
-			else
-				v3 = Entry
-				config = nil
-			end
-			if config then
-				return nil, config
-			end
-			if p10.title ~= nil then
-				v3.title = p10.title
-				v3.updatedUtc = DateTime.now():ToIsoDate()
+			if p9.title ~= nil then
+				v2.title = p9.title
+				v2.updatedUtc = DateTime.now():ToIsoDate()
 			end
 			return {}, nil
 		end,
 		[AcpProtocolModule.Methods.SessionSaveAndPublish] = function(_)
 			return { status = "success", version = "1" }, nil
 		end,
-		[AcpProtocolModule.Methods.AdCampaignEligibility] = function(p10)
+		[AcpProtocolModule.Methods.AdCampaignEligibility] = function(p9)
 			-- upvalues: AcpProtocolModule (upval)
-			if typeof(p10.universeId) == "number" and p10.universeId > 0 then
+			if typeof(p9.universeId) == "number" and p9.universeId > 0 then
 				return {
 					schemaVersion = 2,
 					userEligible = true,
@@ -810,9 +801,9 @@ return function(p1)
 				}
 			end
 		end,
-		[AcpProtocolModule.Methods.AdCampaignCheckFunds] = function(p10)
+		[AcpProtocolModule.Methods.AdCampaignCheckFunds] = function(p9)
 			-- upvalues: AcpProtocolModule (upval)
-			if p10.campaignOption == "feedback" or p10.campaignOption == "plays" then
+			if p9.campaignOption == "feedback" or p9.campaignOption == "plays" then
 				return { canFund = true, fundingSource = "robux" }, nil
 			else
 				return nil, {
@@ -821,18 +812,18 @@ return function(p1)
 				}
 			end
 		end,
-		[AcpProtocolModule.Methods.AdCampaignCreate] = function(p10)
+		[AcpProtocolModule.Methods.AdCampaignCreate] = function(p9)
 			-- upvalues: AcpProtocolModule (upval)
-			if typeof(p10.universeId) ~= "number" or p10.universeId <= 0 then
+			if typeof(p9.universeId) ~= "number" or p9.universeId <= 0 then
 				return nil, {
 					message = "universeId is required",
 					code = AcpProtocolModule.ErrorCodes.InvalidParams
 				}
-			elseif typeof(p10.idempotencyKey) == "string" and p10.idempotencyKey ~= "" then
+			elseif typeof(p9.idempotencyKey) == "string" and p9.idempotencyKey ~= "" then
 				return {
 					campaignId = "mock_campaign_0001",
 					status = "in_review",
-					toolCallId = p10.toolCallId
+					toolCallId = p9.toolCallId
 				}, nil
 			else
 				return nil, {
@@ -843,49 +834,28 @@ return function(p1)
 		end
 	}
 	
-	if FFlagBuildMegaCookBonus then
-		config[AcpProtocolModule.Methods.PromoActive] = function()
-			-- upvalues: P8 (copy), AcpProtocolModule (upval), Copy2 (copy)
-			if P8.failPromoActive then
-				return nil, {
-					message = "Method not found",
-					code = AcpProtocolModule.ErrorCodes.MethodNotFound
-				}
-			else
-				return { promo = if Copy2 then table.clone(Copy2) else nil }, nil
-			end
-		end
-		
-		config[AcpProtocolModule.Methods.PromoDismiss] = function(p10)
-			-- upvalues: Copy2 (copy)
-			if Copy2 ~= nil and Copy2.promoId == p10.promoId then
-				Copy2.seen = true
-			end
-			return {}, nil
-		end
-	end
-	local function dispatch(p10)
+	local function dispatch(p9)
 		-- upvalues: AcpProtocolModule (upval), t (copy), jsonError (upval), httpStatusForCode (upval), FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), runResponder (copy), FFlagDataHydrationAccountReset (upval), jsonOk (upval), config (copy)
-		if p10.method == AcpProtocolModule.Methods.SessionPrompt then
-			local Entry = t[p10.params.sessionId]
-			local v3 = nil
+		if p9.method == AcpProtocolModule.Methods.SessionPrompt then
+			local Entry = t[p9.params.sessionId]
+			local v2 = nil
 			local config1 = nil
 			
 			if Entry == nil or Entry.closedUtc ~= nil then
-				v3 = nil
+				v2 = nil
 				config1 = {
 					message = "session not found",
 					code = AcpProtocolModule.ErrorCodes.NotFound
 				}
 			else
-				v3 = Entry
+				v2 = Entry
 				config1 = nil
 			end
 			if config1 then
-				return (jsonError(p10.id, config1.code, config1.message, (httpStatusForCode(config1.code))))
+				return (jsonError(p9.id, config1.code, config1.message, (httpStatusForCode(config1.code))))
 			end
 			local Queue = if FFlagBuildExperiencePromptQueueModule then P8.queue else nil
-			local Roblox = if Queue == nil or typeof(p10.params._meta) ~= "table" then nil else p10.params._meta._roblox
+			local Roblox = if Queue == nil or typeof(p9.params._meta) ~= "table" then nil else p9.params._meta._roblox
 			
 			if Queue ~= nil and typeof(Roblox) == "table" and Roblox.queue == "v1" then
 				local QueueClaim = Roblox.queueClaim
@@ -897,22 +867,22 @@ return function(p1)
 					SubmitClaimResult = "queue_nonempty"
 				end
 				if SubmitClaimResult ~= nil then
-					return (jsonError(p10.id, AcpProtocolModule.ErrorCodes.Conflict, `queued prompt refused: {SubmitClaimResult}`, (httpStatusForCode(AcpProtocolModule.ErrorCodes.Conflict))))
+					return (jsonError(p9.id, AcpProtocolModule.ErrorCodes.Conflict, `queued prompt refused: {SubmitClaimResult}`, (httpStatusForCode(AcpProtocolModule.ErrorCodes.Conflict))))
 				end
 			end
-			v3.updatedUtc = DateTime.now():ToIsoDate()
-			runResponder(p10.id, p10.params.sessionId, p10.params.prompt or {})
+			v2.updatedUtc = DateTime.now():ToIsoDate()
+			runResponder(p9.id, p9.params.sessionId, p9.params.prompt or {})
 			
-			return if FFlagDataHydrationAccountReset then { statusCode = 202, responseBody = "" } else jsonOk(p10.id, {})
+			return if FFlagDataHydrationAccountReset then { statusCode = 202, responseBody = "" } else jsonOk(p9.id, {})
 		else
-			local Entry1 = config[p10.method]
+			local Entry1 = config[p9.method]
 			
 			if Entry1 == nil then
-				return (jsonError(p10.id, AcpProtocolModule.ErrorCodes.MethodNotFound, "Method not found: " .. p10.method, 404))
+				return (jsonError(p9.id, AcpProtocolModule.ErrorCodes.MethodNotFound, "Method not found: " .. p9.method, 404))
 			else
-				local Success, Result, Result3 = pcall(Entry1, p10.params or {})
+				local Success, Result, Result3 = pcall(Entry1, p9.params or {})
 				
-				return if Success then if Result3 then jsonError(p10.id, Result3.code, Result3.message, (httpStatusForCode(Result3.code))) else jsonOk(p10.id, Result) else jsonError(p10.id, AcpProtocolModule.ErrorCodes.InternalError, tostring(Result), 500)
+				return if Success then if Result3 then jsonError(p9.id, Result3.code, Result3.message, (httpStatusForCode(Result3.code))) else jsonOk(p9.id, Result) else jsonError(p9.id, AcpProtocolModule.ErrorCodes.InternalError, tostring(Result), 500)
 			end
 		end
 	end
@@ -920,9 +890,9 @@ return function(p1)
 	v1 = CreateCreatorAgentChatStoreModule({
 		baseUrl = "mock://my-stats/v2",
 		network = {
-			request = function(p10, Callback: (any, any) -> ())
+			request = function(p9, Callback: (any, any) -> ())
 				-- upvalues: HttpService (upval), dispatch (copy)
-				local Data = HttpService:JSONDecode(p10.body or "{}")
+				local Data = HttpService:JSONDecode(p9.body or "{}")
 				
 				if typeof(Data) == "table" and typeof(Data.result) == "table" and Data.result.tool_name == "ask_tool" then
 					Callback(true, {

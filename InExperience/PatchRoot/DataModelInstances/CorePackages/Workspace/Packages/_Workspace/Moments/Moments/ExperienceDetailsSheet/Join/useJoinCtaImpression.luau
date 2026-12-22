@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -9,7 +8,7 @@ local VerticalPagerModule = require(Moments.Components.VerticalPager)
 local UseMomentsSessionFunction = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession
 local MakeJoinImpressionFieldsModule = require(Moments.Analytics.makeJoinImpressionFields)
 local MomentImpressionMemoryModule = require(Moments.Components.Feed.Items.Moment.MomentImpressionMemory)
-local FFlagMomentsFixOverlayRemountImpressions = SharedFlagsModule.FFlagMomentsFixOverlayRemountImpressions
+local FFlagMomentsFixOverlayRemountImpressionsModule = require(Moments.Flags.FFlagMomentsFixOverlayRemountImpressions)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local UseSignalStateFunction = SignalsReactModule.useSignalState
@@ -17,7 +16,7 @@ local UseVerticalPagerFunction = VerticalPagerModule.useVerticalPager
 local UsePagerItemFunction = VerticalPagerModule.usePagerItem
 
 return function(p1, p2)
-	-- upvalues: UseVerticalPagerFunction (copy), UsePagerItemFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), SignalsModule (copy), UseSignalStateFunction (copy), FFlagMomentsFixOverlayRemountImpressions (copy), MomentImpressionMemoryModule (copy), MakeJoinImpressionFieldsModule (copy), Analytics (copy), EventNames (copy)
+	-- upvalues: UseVerticalPagerFunction (copy), UsePagerItemFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), SignalsModule (copy), UseSignalStateFunction (copy), FFlagMomentsFixOverlayRemountImpressionsModule (copy), MomentImpressionMemoryModule (copy), MakeJoinImpressionFieldsModule (copy), Analytics (copy), EventNames (copy)
 	local UseVerticalPagerResult = UseVerticalPagerFunction()
 	local UsePagerItemResult = UsePagerItemFunction()
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
@@ -29,7 +28,7 @@ return function(p1, p2)
 			return Item ~= nil and UseVerticalPagerResult.store.getCurrentItem(p3) == Item
 		end)
 	end, { UseVerticalPagerResult, Item })))
-	local JoinCta = if FFlagMomentsFixOverlayRemountImpressions then MomentImpressionMemoryModule.useImpressionRef("joinCta") else ReactModule.useRef(false)
+	local JoinCta = if FFlagMomentsFixOverlayRemountImpressionsModule then MomentImpressionMemoryModule.useImpressionRef("joinCta") else ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: JoinCta (copy), UseSignalStateResult (copy), p2 (copy), p1 (copy), Item (copy), MakeJoinImpressionFieldsModule (upval), UseMomentsSessionResult (copy), Analytics (upval), EventNames (upval)
 		local Current = JoinCta.current

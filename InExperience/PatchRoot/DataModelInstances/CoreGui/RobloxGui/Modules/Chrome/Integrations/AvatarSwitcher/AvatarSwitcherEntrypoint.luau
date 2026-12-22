@@ -8,9 +8,7 @@ local ServiceModule = require(Chrome.Service)
 local ChromeUtilsModule = require(Chrome.ChromeShared.Service.ChromeUtils)
 local WindowSizeSignalModule = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
-local FFlagAvatarSwitcherLoadOnFirstOpenModule = require(Chrome.Flags.FFlagAvatarSwitcherLoadOnFirstOpen)
-local FFlagAvatarWorkshopEntryYourAvatarsLabelModule = require(Chrome.Flags.FFlagAvatarWorkshopEntryYourAvatarsLabel)
-local AvatarSwitcherChromeWrapperModule = if FFlagAvatarSwitcherLoadOnFirstOpenModule then nil else require(Chrome.Integrations.AvatarSwitcher.AvatarSwitcherChromeWrapper)
+local AvatarSwitcherChromeWrapperModule = require(Chrome.Integrations.AvatarSwitcher.AvatarSwitcherChromeWrapper)
 local AvatarSwitcherIconModule = require(Chrome.Integrations.AvatarSwitcher.AvatarSwitcherIcon)
 local Url = require(CorePackages.Workspace.Packages.Http).Url
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
@@ -39,7 +37,7 @@ local RegisterResult = ServiceModule:register({
 	draggable = true,
 	initialAvailability = if CoreGuiEnabled and not FFlagRemoveAvatarSwitcherIfUnsupported then ServiceModule.AvailabilitySignal.Available else ServiceModule.AvailabilitySignal.Unavailable,
 	id = ConstantsModule.AVATAR_SWITCHER_ID,
-	label = if FFlagAvatarWorkshopReplacesAvatarSwitcher then if FFlagAvatarWorkshopEntryYourAvatarsLabelModule then "Feature.AvatarWorkshop.Heading.YourAvatars" else "CommonUI.Features.Label.Avatar" else "Feature.AvatarSwitcher.Heading.SwitchAvatar",
+	label = if FFlagAvatarWorkshopReplacesAvatarSwitcher then "CommonUI.Features.Label.Avatar" else "Feature.AvatarSwitcher.Heading.SwitchAvatar",
 	sideSheetPlacement = SideSheetPlacement.AboveFold,
 	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.WindowBesideSheet else nil,
 	activated = function(_)
@@ -54,8 +52,8 @@ local RegisterResult = ServiceModule:register({
 			return ReactModule.createElement(AvatarSwitcherIconModule, { isActive = NewResult })
 		end,
 		Window = function()
-			-- upvalues: ReactModule (copy), FFlagAvatarSwitcherLoadOnFirstOpenModule (copy), Chrome (copy), AvatarSwitcherChromeWrapperModule (copy), NewWindowSizeSignal (copy)
-			return ReactModule.createElement(if FFlagAvatarSwitcherLoadOnFirstOpenModule then require(Chrome.Integrations.AvatarSwitcher.AvatarSwitcherChromeWrapper) else AvatarSwitcherChromeWrapperModule, {
+			-- upvalues: ReactModule (copy), AvatarSwitcherChromeWrapperModule (copy), NewWindowSizeSignal (copy)
+			return ReactModule.createElement(AvatarSwitcherChromeWrapperModule, {
 				maxWindowWidth = 844,
 				maxWindowHeight = 754,
 				windowSize = NewWindowSizeSignal

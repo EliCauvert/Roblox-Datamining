@@ -1,4 +1,1 @@
-﻿return {
-	ScreenshotManager = require(script.ScreenshotManager),
-	["jest.config"] = script["jest.config"]
-}
+﻿return { ScreenshotManager = require(script.ScreenshotManager) }

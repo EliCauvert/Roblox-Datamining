@@ -1,6 +1,5 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
+local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local ChatTypesModule = require(script.Parent.chatTypes)
 local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
 local FFlagBuildExperienceOpenTurnResumeModule = require(BuildExperience.Flags.FFlagBuildExperienceOpenTurnResume)
@@ -9,7 +8,6 @@ local FFlagBuildExperienceUserMessageMergeGuardModule = require(BuildExperience.
 local FFlagBuildChatKeepSentImagePreviewsModule = require(BuildExperience.Flags.FFlagBuildChatKeepSentImagePreviews)
 local FFlagBuildExperienceThoughtStatus = CreatorAgentChatModule.FFlagBuildExperienceThoughtStatus
 local FFlagBuildExperienceGameListLiveHeader = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader
-local FFlagBuildExperienceGameListLiveHeader1 = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) and (FFlagBuildAdUpsellModule and (FFlagBuildExperienceOpenTurnResumeModule and (FFlagBuildExperienceResumeAfterStopModule and (FFlagBuildExperienceUserMessageMergeGuardModule and (FFlagBuildChatKeepSentImagePreviewsModule and (FFlagBuildExperienceThoughtStatus and FFlagBuildExperienceGameListLiveHeader))))))
 local PublishToolUtils = CreatorAgentChatModule.PublishToolUtils
 local TurnStateReducer = CreatorAgentChatModule.TurnStateReducer
 local SubagentTasks = CreatorAgentChatModule.SubagentTasks
@@ -443,7 +441,7 @@ local function buildTurnFeedbackIds(p5, TurnFeedbackIds)
 	}
 end
 
-local function parseSessionStream(Tbl, p5)
+return function(Tbl, p5)
 	-- upvalues: parseChatItems (copy), FFlagBuildExperienceGameListLiveHeader (copy), buildUserMessageItem (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), withSentImages (copy), FFlagBuildExperienceResumeAfterStopModule (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), FFlagBuildAdUpsellModule (copy), buildTurnFeedbackIds (copy), FFlagBuildExperienceOpenTurnResumeModule (copy), ChatTypesModule (copy)
 	local SessionId = p5.sessionId
 	local Copy = table.clone(Tbl)
@@ -638,5 +636,3 @@ local function parseSessionStream(Tbl, p5)
 		latestSequenceId = LatestSequenceId
 	}
 end
-
-return if FFlagBuildExperienceGameListLiveHeader1 then require(Parent.BuildUI).ChatCore.parseSessionStream else parseSessionStream

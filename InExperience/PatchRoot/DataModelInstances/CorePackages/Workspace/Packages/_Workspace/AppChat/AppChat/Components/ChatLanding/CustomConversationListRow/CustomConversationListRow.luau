@@ -3,18 +3,20 @@ local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
+local FFlagAppChatExtendConversationListRowDividersModule = require(AppChat.Flags.FFlagAppChatExtendConversationListRowDividers)
 local FFlagAppChatRemoveConversationListDividerModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDivider)
 local FFlagAppChatAlignCustomConversationListRowChevronModule = require(AppChat.Flags.FFlagAppChatAlignCustomConversationListRowChevron)
 local UseCustomConversationListRowPresentationModule = require(script.Parent.useCustomConversationListRowPresentation)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseCustomConversationListRowPresentationModule (copy), FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), FFlagAppChatAlignCustomConversationListRowChevronModule (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
+	-- upvalues: UseCustomConversationListRowPresentationModule (copy), FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), FFlagAppChatExtendConversationListRowDividersModule (copy), FFlagAppChatAlignCustomConversationListRowChevronModule (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
 	local UseCustomConversationListRowPresentationModuleResult = UseCustomConversationListRowPresentationModule({
 		entryHeight = p1.entryHeight,
 		onActivated = p1.onActivated
 	})
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ShowBackground = UseCustomConversationListRowPresentationModuleResult.showBackground
+	local _UDim = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingRight)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		BorderSizePixel = 0,
@@ -24,6 +26,7 @@ return ReactModule.memo(function(p1)
 	}, {
 		customCell = ReactModule.createElement(FoundationModule.View, {
 			Name = "customCell",
+			Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 			tag = { ["size-full"] = true, ["bg-surface-0"] = ShowBackground },
 			backgroundStyle = if ShowBackground then nil else UseTokensResult.Color.None,
 			selection = { Selectable = true },
@@ -34,8 +37,10 @@ return ReactModule.memo(function(p1)
 		}, {
 			content = ReactModule.createElement(FoundationModule.View, {
 				tag = "row align-y-center gap-small size-full",
+				Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 				padding = {
-					left = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingLeft)
+					left = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingLeft),
+					right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim
 				}
 			}, {
 				icon = ReactModule.createElement(FoundationModule.View, {
@@ -61,9 +66,7 @@ return ReactModule.memo(function(p1)
 						tag = "row align-y-center fill gap-small size-full-0 clip",
 						Name = "mainContent",
 						LayoutOrder = 1,
-						padding = {
-							right = UDim.new(0, UseCustomConversationListRowPresentationModuleResult.pagePaddingRight)
-						}
+						padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim } else nil
 					}, {
 						info = ReactModule.createElement(FoundationModule.View, {
 							tag = "col align-y-center fill gap-xxsmall size-0-full clip",

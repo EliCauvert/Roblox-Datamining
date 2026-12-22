@@ -5,6 +5,7 @@ local ExpChatSharedModule = require(Parent.ExpChatShared)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UseInterpolatedClientSettingsModule = require(Parent.ExpChatIntegration.useInterpolatedClientSettings)
 local UseChatWindowSettingsModule = require(Parent.ExpChatIntegration.useChatWindowSettings)
+local FFlagFriendsChatAddTopBarDividerModule = require(script.Parent.Parent.Flags.FFlagFriendsChatAddTopBarDivider)
 local FriendsChatFacePileModule = require(script.Parent.FriendsChatFacePile)
 local ResolveFadeModule = require(script.Parent.Parent.Utils.resolveFade)
 local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
@@ -27,7 +28,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NewResult = ExpChatSharedModule.Logger:new(script.Name)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), NewResult (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), StartConversationCallModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), ResolveFadeModule (copy), View (copy), IconButton (copy), IconName (copy), ButtonVariant (copy), ButtonSize (copy), FriendsChatFacePileModule (copy), InputSize (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), BugBashReportButtonModule (copy), Divider (copy)
+	-- upvalues: UseTokensFunction (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseInterpolatedClientSettingsModule (copy), NewResult (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), StartConversationCallModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), ResolveFadeModule (copy), View (copy), IconButton (copy), IconName (copy), ButtonVariant (copy), ButtonSize (copy), FriendsChatFacePileModule (copy), InputSize (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), BugBashReportButtonModule (copy), FFlagFriendsChatAddTopBarDividerModule (copy), Divider (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseChatWindowSettingsModuleResult = UseChatWindowSettingsModule()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -144,11 +145,11 @@ return function(p1)
 					size = InputSize.Small
 				}) else nil
 			}),
-			BottomDivider = ReactModule.createElement(Divider, {
+			BottomDivider = if FFlagFriendsChatAddTopBarDividerModule then ReactModule.createElement(Divider, {
 				Position = UDim2.new(0, 0, 1, -1),
 				Size = UDim2.new(1, 0, 0, 1),
 				ZIndex = p1.zIndex
-			})
+			}) else nil
 		})
 	})
 end

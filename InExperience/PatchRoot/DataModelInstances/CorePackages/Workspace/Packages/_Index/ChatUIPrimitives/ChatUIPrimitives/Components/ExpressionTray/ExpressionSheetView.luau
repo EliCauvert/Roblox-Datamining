@@ -7,6 +7,7 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactUtilsModule = require(Parent.ReactUtils)
 local OtterModule = require(Parent.Otter)
 local UseDismissOnEscapeOrMenuModule = require(ChatUIPrimitives.Hooks.useDismissOnEscapeOrMenu)
+local FFlagExpChatExpressionTrayReducedMotionModule = require(ChatUIPrimitives.Flags.FFlagExpChatExpressionTrayReducedMotion)
 local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
 local config = { dampingRatio = 1, frequency = 3.5 }
 
@@ -27,9 +28,9 @@ local function _(SafeInsets, SafeInsets1): boolean
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getSafeInsets (copy), UseEventConnectionFunction (copy), OtterModule (copy), config (copy), UseDismissOnEscapeOrMenuModule (copy), ReactRobloxModule (copy)
+	-- upvalues: FoundationModule (copy), FFlagExpChatExpressionTrayReducedMotionModule (copy), ReactModule (copy), getSafeInsets (copy), UseEventConnectionFunction (copy), OtterModule (copy), config (copy), UseDismissOnEscapeOrMenuModule (copy), ReactRobloxModule (copy)
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
-	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
+	local ReducedMotion = if FFlagExpChatExpressionTrayReducedMotionModule then FoundationModule.Hooks.usePreferences().reducedMotion else false
 	local IsOpen = p1.isOpen
 	local Height = p1.height or 240
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -48,7 +49,7 @@ return ReactModule.memo(function(p1)
 	end, {})))
 	local NewHeight = Height + UseStateResult1.bottom
 	ReactModule.useEffect(function()
-		-- upvalues: ReducedMotion (copy), UseRefResult (copy), UseBindingResult2 (copy), IsOpen (copy), UseStateResult2 (copy), OtterModule (upval), UseBindingResult (copy), config (upval)
+		-- upvalues: ReducedMotion (ref), UseRefResult (copy), UseBindingResult2 (copy), IsOpen (copy), UseStateResult2 (copy), OtterModule (upval), UseBindingResult (copy), config (upval)
 		if ReducedMotion then
 			if UseRefResult.current then
 				UseRefResult.current:destroy()

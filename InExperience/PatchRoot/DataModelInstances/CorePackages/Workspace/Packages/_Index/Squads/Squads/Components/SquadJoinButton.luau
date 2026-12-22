@@ -19,7 +19,6 @@ local UseDispatchFunction = DependenciesModule.Hooks.useDispatch
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local UseSelectorFunction = DependenciesModule.Hooks.useSelector
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
-local PartyStatesInChatModule = require(Squads.PartyStatesInChat)
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local UseSquadStateFunction = require(Parent.SquadsCore.Hooks).useSquadState
 local UseTokensFunction = Foundation.Hooks.useTokens
@@ -31,7 +30,7 @@ local AppChatSquadButtonColorUpdateIxpEnabled = game:DefineFastFlag("AppChatSqua
 local AppChatSquadButtonColorUpdateIxpLayer = game:DefineFastString("AppChatSquadButtonColorUpdateIxpLayer", "Social.AppChat")
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseDispatchFunction (copy), UsePreferredInputFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseTokensFunction (copy), React (copy), SquadExternalContractContext (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), UseSquadStateFunction (copy), UseSelectorFunction (copy), SquadButtonClickIntentionEnumModule (copy), PartyStatesInChatModule (copy), EventNamesModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), AppChatSquadButtonColorVariantB (copy), AppChatSquadButtonColorUpdateIxpEnabled (copy), IXPService (copy), AppChatSquadButtonColorUpdateIxpLayer (copy), Foundation (copy), AppChatSquadButtonColorUpdate (copy), SquadState (copy), FFlagDebugAppChatEnableDomLocators (copy), ResponsiveModule (copy), UserInputService (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseDispatchFunction (copy), UsePreferredInputFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseTokensFunction (copy), React (copy), SquadExternalContractContext (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), UseSquadStateFunction (copy), UseSelectorFunction (copy), SquadButtonClickIntentionEnumModule (copy), EventNamesModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), AppChatSquadButtonColorVariantB (copy), AppChatSquadButtonColorUpdateIxpEnabled (copy), IXPService (copy), AppChatSquadButtonColorUpdateIxpLayer (copy), Foundation (copy), AppChatSquadButtonColorUpdate (copy), SquadState (copy), FFlagDebugAppChatEnableDomLocators (copy), ResponsiveModule (copy), UserInputService (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		joinButtonText = "Feature.Squads.Action.Join",
 		startButtonText = "Feature.Squads.Action.Start",
@@ -67,27 +66,17 @@ return function(p1)
 		UseLocalizationResult.viewButtonText
 	})
 	local UseResult = React.useCallback(function()
-		-- upvalues: PartyStatesInChatModule (upval), p1 (copy), UseContextResult (copy), EventNamesModule (upval), UseSelectorResult (copy), UseMemoResult1 (copy)
-		local AnalyticsInfo = if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then p1.analyticsInfo else nil
-		
-		if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled and p1.logPendingImpression then
-			p1.logPendingImpression()
-		end
+		-- upvalues: UseContextResult (copy), EventNamesModule (upval), p1 (copy), UseSelectorResult (copy), UseMemoResult1 (copy)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.EnterSquadButtonPressed, {
 			conversationId = p1.conversationId,
 			squadButtonSource = p1.squadButtonSource,
 			squadId = UseSelectorResult and UseSelectorResult.squadId,
 			squadLocation = p1.squadLocation,
-			userIntention = UseMemoResult1,
-			partyState = if AnalyticsInfo then AnalyticsInfo.partyState else nil,
-			cardVariant = if AnalyticsInfo then AnalyticsInfo.cardVariant else nil,
-			surface = if AnalyticsInfo then AnalyticsInfo.surface else nil,
-			partyStatesCell = if AnalyticsInfo then AnalyticsInfo.partyStatesCell else nil
+			userIntention = UseMemoResult1
 		})
 	end, {
-		UseMemoResult1, UseSelectorResult, p1.analyticsInfo, p1.conversationId,
-		if PartyStatesInChatModule.FFlagPartyStatesInChatIxpEnabled then p1.logPendingImpression else nil,
-		p1.squadButtonSource, p1.squadLocation, UseContextResult.fireSquadAnalytics
+		UseMemoResult1, UseSelectorResult, p1.conversationId, p1.squadButtonSource,
+		p1.squadLocation, UseContextResult.fireSquadAnalytics
 	})
 	local UseResult1 = React.useCallback(function()
 		-- upvalues: UseResult (copy), UseMemoResult (copy), UseSelectorResult (copy), UseDispatchResult (copy), LeaveSquadFunction (upval), SquadPromptType (upval), UseContextResult (copy), p1 (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (upval), NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy)
@@ -134,7 +123,7 @@ return function(p1)
 			right = UDim.new(0, UseTokensResult.Padding.Small)
 		},
 		selection = { Selectable = p1.Selectable },
-		testId = if FFlagDebugAppChatEnableDomLocators and p1.testId then `{p1.testId}{UseMemoResult1}` else nil
+		testId = if FFlagDebugAppChatEnableDomLocators then `{p1.testId}{UseMemoResult1}` else nil
 	}, {
 		TextLabel = React.createElement(Foundation.Text, {
 			LayoutOrder = 2,
@@ -145,7 +134,7 @@ return function(p1)
 				["content-action-emphasis"] = IsUseMemoResultMatch and AppChatSquadButtonColorVariantB
 			} else "auto-xy text-label-small content-action-standard text-truncate-end text-no-wrap",
 			Text = UseMemoResult2,
-			testId = if FFlagDebugAppChatEnableDomLocators and p1.testId then `{p1.testId}{UseMemoResult1}--text` else nil,
+			testId = if FFlagDebugAppChatEnableDomLocators then `{p1.testId}{UseMemoResult1}--text` else nil,
 			padding = { right = UDim.new(0, UseTokensResult.Padding.XXSmall) },
 			sizeConstraint = if p1.isFullWidth then nil else {
 				MaxSize = Vector2.new(UseTokensResult.Size.Size_2800, UseTokensResult.Size.Size_800)

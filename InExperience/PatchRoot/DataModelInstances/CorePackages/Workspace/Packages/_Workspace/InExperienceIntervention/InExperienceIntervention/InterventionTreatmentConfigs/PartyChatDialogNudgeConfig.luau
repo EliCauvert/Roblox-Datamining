@@ -6,6 +6,7 @@ local InterventionAnalytics = require(Parent.InterventionShared).InterventionAna
 local InterventionTreatmentShownSignal = require(Parent.InterventionShared).Signals.interventionTreatmentShownSignal
 local PartyChatTimeoutReceivedSignal = require(Parent.InterventionShared).Signals.partyChatTimeoutReceivedSignal
 local ShowFeatureRestrictionFromRealtimeModule = require(Parent.UniversalFeatureRestrictions.showFeatureRestrictionFromRealtime)
+local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local _ = require(InExperienceIntervention.Utils.Types)
 
 local function onPartyChatNudgeUFRAppeal() end
@@ -27,19 +28,19 @@ return {
 		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	shouldTriggerBehavioralTreatment = function(p1): boolean
-		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.Nudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true
+		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (copy), Constants (copy)
+		return FFlagAppChatReactiveFeatureRestrictions and (p1.type == Constants.NotificationDialogType.Nudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true)
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
 		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	onTriggerVisualTreatment = function(_, p1)
-		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatNudgeUFRAppeal (copy), onPartyChatNudgeUFRShown (copy), onPartyChatNudgeAcknowledgementSuccess (copy)
+		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatNudgeUFRAppeal (copy), onPartyChatNudgeUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatNudgeAcknowledgementSuccess (copy)
 		ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, p1, {
 			onAppeal = onPartyChatNudgeUFRAppeal,
 			onShown = onPartyChatNudgeUFRShown,
-			onAcknowledgementSuccess = onPartyChatNudgeAcknowledgementSuccess
+			onAcknowledgementSuccess = if FFlagAppChatReactiveFeatureRestrictions then onPartyChatNudgeAcknowledgementSuccess else nil
 		})
 	end,
 	onTriggerBehavioralTreatment = function(_)

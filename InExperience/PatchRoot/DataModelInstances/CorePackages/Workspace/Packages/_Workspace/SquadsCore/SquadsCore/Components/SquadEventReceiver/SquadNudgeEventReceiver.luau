@@ -4,13 +4,10 @@ local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
 local ConstantsModule = require(SquadsCore.Common.Constants)
 local EventNamesModule = require(SquadsCore.Analytics.EventNames)
-local SquadPromptTypeModule = require(SquadsCore.Enums.SquadPromptType)
 local SquadToastActionsAndStatesModule = require(SquadsCore.Enums.SquadToastActionsAndStates)
-local PartyNudgeAcceptSkipReasonModule = require(SquadsCore.Enums.PartyNudgeAcceptSkipReason)
 local SquadExternalContractContextModule = require(SquadsCore.Components.SquadExternalContractProvider.SquadExternalContractContext)
 local ActOnPartyNudgeModule = require(SquadsCore.Thunks.actOnPartyNudge)
 local CreateConversationModule = require(SquadsCore.Thunks.createConversation)
-local GetGameInstanceIdModule = require(SquadsCore.Utils.getGameInstanceId)
 local ReactModule = require(Parent.React)
 local ToastNotificationModule = require(Parent.ToastNotification)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -27,7 +24,7 @@ local UserProfileStore = require(Parent.UserProfiles).Stores.UserProfileStore
 local FFlagEnablePartyInvitePromptToast = require(Parent.SharedFlags).FFlagEnablePartyInvitePromptToast
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseLocalUserIdFunction (copy), UseLocalizationFunction (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UserProfileStore (copy), GuiService (copy), FFlagEnablePartyInvitePromptToast (copy), RealtimeDeliveryModule (copy), ConstantsModule (copy), EventNamesModule (copy), Default (copy), SquadToastActionsAndStatesModule (copy), NotificationTypeEnum (copy), ActOnPartyNudgeModule (copy), LifecycleEvents (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), HttpService (copy), CreateConversationModule (copy), GetGameInstanceIdModule (copy), PartyNudgeAcceptSkipReasonModule (copy), SquadPromptTypeModule (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseLocalUserIdFunction (copy), UseLocalizationFunction (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UserProfileStore (copy), GuiService (copy), RealtimeDeliveryModule (copy), ConstantsModule (copy), FFlagEnablePartyInvitePromptToast (copy), EventNamesModule (copy), Default (copy), SquadToastActionsAndStatesModule (copy), NotificationTypeEnum (copy), ActOnPartyNudgeModule (copy), LifecycleEvents (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), HttpService (copy), CreateConversationModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContextModule)
 	local Number: number = tonumber(UseLocalUserIdFunction()) or 0
@@ -78,23 +75,14 @@ return function(p1)
 		UseLocalizationResult.YouJoinedFriendParty
 	})
 	RealtimeDeliveryModule.useRealtimeNamespace(ConstantsModule.PARTY_NUDGE_RTN_NAMESPACE, function(p2)
-		-- upvalues: ConstantsModule (upval), FFlagEnablePartyInvitePromptToast (upval), p1 (copy), Number (copy), UseResult (copy)
-		if (p2.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE or FFlagEnablePartyInvitePromptToast and p2.nudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE) and p2.status == ConstantsModule.PARTY_INVITE_ACCEPTED_STATUS then
-			if p2.nudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE and p1.showsMemberJoinedToasts then return end
-			if p2.inviterId == Number and p1.currentSquadId ~= "" and p2.groupUpId == p1.currentSquadId then
-				UseResult(p2.inviterId, p2.inviteeId)
-			end
+		-- upvalues: ConstantsModule (upval), FFlagEnablePartyInvitePromptToast (upval), Number (copy), p1 (copy), UseResult (copy)
+		if (p2.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE or FFlagEnablePartyInvitePromptToast and p2.nudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE) and p2.status == ConstantsModule.PARTY_INVITE_ACCEPTED_STATUS and p2.inviterId == Number and p1.currentSquadId ~= "" and p2.groupUpId == p1.currentSquadId then
+			UseResult(p2.inviterId, p2.inviteeId)
 		end
-	end, if FFlagEnablePartyInvitePromptToast then {
-		Number,
-		p1.currentSquadId,
-		p1.showsMemberJoinedToasts,
-		UseResult
-	} else { Number, p1.currentSquadId, UseResult })
-	local UseResult1 = ReactModule.useCallback(function(p2, ToastAction, SkipReason)
+	end, { Number, p1.currentSquadId, UseResult })
+	local UseResult1 = ReactModule.useCallback(function(p2, ToastAction)
 		-- upvalues: UseContextResult (copy), EventNamesModule (upval), UseRefResult (copy)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.SquadToastActions, {
-			skipReason = SkipReason,
 			toastAction = ToastAction,
 			toastType = if UseRefResult.current[p2] then UseRefResult.current[p2].toastType else nil,
 			nudgeId = if UseRefResult.current[p2] then UseRefResult.current[p2].nudgeId else nil,
@@ -250,9 +238,8 @@ return function(p1)
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeButtonDismiss)
 					end
 					if ACCEPTPARTYINVITEACTION then
-						UseDispatchResult(ActOnPartyNudgeModule(ACCEPTPARTYINVITEACTION, Data.nudgeId, IsNotSquadIdMatch, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if UseRefResult.current[Id] then UseRefResult.current[Id].partyAttemptId else nil)):andThen(function(Result)
-							-- upvalues: FFlagEnablePartyInvitePromptToast (upval), ACCEPTPARTYINVITEACTION (ref), ConstantsModule (upval), UseResult (upval), Data (copy)
-							if FFlagEnablePartyInvitePromptToast and not Result then return end
+						UseDispatchResult(ActOnPartyNudgeModule(ACCEPTPARTYINVITEACTION, Data.nudgeId, IsNotSquadIdMatch, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if UseRefResult.current[Id] then UseRefResult.current[Id].partyAttemptId else nil)):andThen(function()
+							-- upvalues: ACCEPTPARTYINVITEACTION (ref), ConstantsModule (upval), UseResult (upval), Data (copy)
 							if ACCEPTPARTYINVITEACTION == ConstantsModule.ACCEPT_PARTY_INVITE_ACTION then
 								UseResult(tonumber(Data.inviterUserId) or 0, tonumber(Data.inviteeUserId) or 0)
 							end
@@ -365,11 +352,10 @@ return function(p1)
 	})
 	
 	if FFlagEnablePartyInvitePromptToast then
-		local UseGetConversationFromIdResult = UseContextResult.useGetConversationFromId(p1.currentParentChannelId)
 		ReactModule.useEffect(function()
-			-- upvalues: LifecycleEvents (upval), NotificationTypeEnum (upval), UseIsLoadingChatSettingsResult (copy), UseIsChatEnabledResult (copy), Default (upval), HttpService (upval), GetGameInstanceIdModule (upval), UseRefResult (copy), p1 (copy), UseResult1 (copy), SquadToastActionsAndStatesModule (upval), ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (copy), NotificationGroups (upval), ConstantsModule (upval), UseDispatchResult (copy), ActOnPartyNudgeModule (upval), UseContextResult (copy), PartyNudgeAcceptSkipReasonModule (upval), UseGetConversationFromIdResult (copy), SquadPromptTypeModule (upval)
+			-- upvalues: LifecycleEvents (upval), NotificationTypeEnum (upval), UseIsLoadingChatSettingsResult (copy), UseIsChatEnabledResult (copy), Default (upval), HttpService (upval), UseRefResult (copy), UseResult1 (copy), SquadToastActionsAndStatesModule (upval), p1 (copy), ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (copy), NotificationGroups (upval), ConstantsModule (upval), UseDispatchResult (copy), ActOnPartyNudgeModule (upval), UseContextResult (copy)
 			local RegisterResult = LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.Display, NotificationTypeEnum.SquadPartyInvitePrompt, function(p2)
-				-- upvalues: UseIsLoadingChatSettingsResult (upval), UseIsChatEnabledResult (upval), Default (upval), HttpService (upval), GetGameInstanceIdModule (upval), UseRefResult (upval), p1 (upval), UseResult1 (upval), SquadToastActionsAndStatesModule (upval)
+				-- upvalues: UseIsLoadingChatSettingsResult (upval), UseIsChatEnabledResult (upval), Default (upval), HttpService (upval), UseRefResult (upval), UseResult1 (upval), SquadToastActionsAndStatesModule (upval), p1 (upval)
 				local ActionEventParams = p2.state.visualItems.button[1].actionEventParams
 				local Id = p2.id
 				
@@ -379,20 +365,18 @@ return function(p1)
 					return
 				end
 				local Data = HttpService:JSONDecode(ActionEventParams)
-				local GameInstanceIdModule = GetGameInstanceIdModule()
 				
-				if GameInstanceIdModule == "" or Data.gameInstanceId ~= GameInstanceIdModule then
+				if Data.gameInstanceId and Data.gameInstanceId ~= game.JobId then
 					Default:dismissNotification(Id)
 					
 					return
 				end
 				UseRefResult.current[Id] = {
+					shouldActWhenDismiss = true,
 					toastType = p2.notificationType,
 					partyAttemptId = HttpService:GenerateGUID(false),
-					shouldActWhenDismiss = p1.currentSquadId ~= "",
 					nudgeId = Data.nudgeId,
-					nudgeType = Data.nudgeType,
-					squadId = p1.currentSquadId
+					nudgeType = Data.nudgeType
 				}
 				UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeDisplay)
 				
@@ -401,7 +385,7 @@ return function(p1)
 				end
 			end)
 			local RegisterResult1 = LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.UserAction, NotificationTypeEnum.SquadPartyInvitePrompt, function(p2)
-				-- upvalues: ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (upval), NotificationGroups (upval), ConstantsModule (upval), UseRefResult (upval), UseIsLoadingChatSettingsResult (upval), UseIsChatEnabledResult (upval), Default (upval), HttpService (upval), UseDispatchResult (upval), ActOnPartyNudgeModule (upval), UseContextResult (upval), UseResult1 (upval), SquadToastActionsAndStatesModule (upval), p1 (upval), PartyNudgeAcceptSkipReasonModule (upval), UseGetConversationFromIdResult (upval), SquadPromptTypeModule (upval)
+				-- upvalues: ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (upval), NotificationGroups (upval), ConstantsModule (upval), UseRefResult (upval), UseIsLoadingChatSettingsResult (upval), UseIsChatEnabledResult (upval), Default (upval), HttpService (upval), UseResult1 (upval), SquadToastActionsAndStatesModule (upval), UseDispatchResult (upval), ActOnPartyNudgeModule (upval), UseContextResult (upval)
 				if p2 and p2.userActionType == "click" and p2.notificationData and p2.visualItem and p2.visualItem.visualItemName == "SnoozeSingleMetaAction" then
 					ShowNotificationSnoozeMenuSignal:fire({
 						context = "Toast",
@@ -423,70 +407,17 @@ return function(p1)
 						return
 					end
 					local Data = HttpService:JSONDecode(p2.visualItem.actionEventParams)
+					local ACCEPTINVITEPROMPTACTION = nil
 					
-					local function _(p3, p4)
-						-- upvalues: UseDispatchResult (upval), ActOnPartyNudgeModule (upval), Data (copy), UseContextResult (upval), UseIsChatEnabledResult (upval), CurrentEntry (copy)
-						return UseDispatchResult(ActOnPartyNudgeModule(p3, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil, p4))
-					end
-					
-					if p2.visualItem.visualItemName == ConstantsModule.DISMISS_PARTY_INVITE_PROMPT_BUTTON_TYPE then
+					if p2.visualItem.visualItemName == ConstantsModule.INVITE_FROM_PARTY_INVITE_PROMPT_BUTTON_TYPE then
+						ACCEPTINVITEPROMPTACTION = ConstantsModule.ACCEPT_INVITE_PROMPT_ACTION
+						Default:dismissNotification(Id)
+						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAccept)
+					else
+						ACCEPTINVITEPROMPTACTION = ConstantsModule.REJECT_INVITE_PROMPT_ACTION
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeButtonDismiss)
-						local _ = UseDispatchResult(ActOnPartyNudgeModule(ConstantsModule.REJECT_INVITE_PROMPT_ACTION, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil, nil))
-						
-						return
 					end
-					Default:dismissNotification(Id)
-					
-					if not CurrentEntry or CurrentEntry.squadId ~= p1.currentSquadId then
-						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAcceptSkipped, if CurrentEntry then PartyNudgeAcceptSkipReasonModule.PartyChanged else PartyNudgeAcceptSkipReasonModule.PromptDataMissing)
-						
-						return
-					end
-					if UseGetConversationFromIdResult == nil then
-						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAcceptSkipped, PartyNudgeAcceptSkipReasonModule.PartyChatNotLoaded)
-						
-						return
-					end
-					local Text = tostring(Data.inviteeUserId)
-					local NoFoundIndex = table.find(UseGetConversationFromIdResult.participants, Text) == nil
-					
-					if NoFoundIndex and UseGetConversationFromIdResult.type == ConstantsModule.CONVERSATION_CHANNEL_ONE_TO_ONE_TYPE and UseGetConversationFromIdResult.moderationType == ConstantsModule.TRUSTED_COMM_MODERATION_TYPE then
-						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAcceptSkipped, PartyNudgeAcceptSkipReasonModule.UnfilteredOneOnOne)
-						
-						return
-					end
-					UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAccept)
-					
-					if not NoFoundIndex then
-						local _ = UseDispatchResult(ActOnPartyNudgeModule(ConstantsModule.ACCEPT_INVITE_PROMPT_ACTION, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil, nil))
-						
-						return
-					end
-					UseDispatchResult(function(p3)
-						-- upvalues: UseContextResult (upval), UseDispatchResult (upval), UseGetConversationFromIdResult (upval), Text (copy), ConstantsModule (upval), ActOnPartyNudgeModule (upval), Data (copy), UseIsChatEnabledResult (upval), CurrentEntry (copy), SquadPromptTypeModule (upval), HttpService (upval)
-						return UseContextResult.inviteToParentChannel(UseDispatchResult, UseGetConversationFromIdResult, { Text }):andThen(function(Result)
-							-- upvalues: ConstantsModule (upval), UseGetConversationFromIdResult (upval), UseDispatchResult (upval), ActOnPartyNudgeModule (upval), Data (upval), UseContextResult (upval), UseIsChatEnabledResult (upval), CurrentEntry (upval), p3 (copy), SquadPromptTypeModule (upval)
-							UseDispatchResult(ActOnPartyNudgeModule(ConstantsModule.ACCEPT_INVITE_PROMPT_ACTION, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil, if Result == UseGetConversationFromIdResult.id then nil else Result)):andThen(function(Result)
-								-- upvalues: UseContextResult (upval), p3 (upval), SquadPromptTypeModule (upval)
-								if not Result then
-									UseContextResult.setSquadPrompt(p3, {
-										hideCancelButton = true,
-										promptType = SquadPromptTypeModule.Error
-									})
-								end
-							end)
-						end):catch(function(Err)
-							-- upvalues: HttpService (upval), UseContextResult (upval), p3 (copy), SquadPromptTypeModule (upval)
-							local Success, Result = pcall(function()
-								-- upvalues: HttpService (upval), Err (copy)
-								return HttpService:JSONDecode(Err.Body)
-							end)
-							UseContextResult.setSquadPrompt(p3, {
-								hideCancelButton = true,
-								promptType = if Success and Result and Result.reason_code == "participant_chat_disabled" then SquadPromptTypeModule.ParticipantChatDisabled else SquadPromptTypeModule.Error
-							})
-						end)
-					end)
+					UseDispatchResult(ActOnPartyNudgeModule(ACCEPTINVITEPROMPTACTION, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil))
 				end
 			end)
 			
@@ -499,8 +430,7 @@ return function(p1)
 			UseDispatchResult, UseResult1, UseIsChatEnabledResult,
 			UseIsLoadingChatSettingsResult, UseContextResult.setSquadPrompt,
 			UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation,
-			UseContextResult.inviteToParentChannel, p1.currentSquadId,
-			UseGetConversationFromIdResult, UseLocalizationResult.snoozeTitle,
+			p1.currentSquadId, UseLocalizationResult.snoozeTitle,
 			UseLocalizationResult.snoozeDescription
 		})
 		ReactModule.useEffect(function()

@@ -10,6 +10,7 @@ local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
 local FFlagFriendsStoreSortOnlineFriendsByRank = SharedFlagsModule.FFlagFriendsStoreSortOnlineFriendsByRank
+local FFlagPresenceRefetchTelemetryEnabledModule = require(DataHydration.Flags.FFlagPresenceRefetchTelemetryEnabled)
 local FFlagAddFriendsPageTrustedFriendRequestSection = require(Parent.SharedFlags).FFlagAddFriendsPageTrustedFriendRequestSection
 local FFlagPresenceLocationType = SharedFlagsModule.FFlagPresenceLocationType
 local FFlagFriendsStoresRealtimeListener = SharedFlagsModule.FFlagFriendsStoresRealtimeListener
@@ -151,7 +152,7 @@ local _ = function(p3)
 end
 
 return function()
-	-- upvalues: PresenceStoreModule (copy), CreateDataCacheModule (copy), OnlineFriendsCacheTtlSec (copy), IsFriendsWithCacheTtlSec (copy), AllFriendsCacheTtlSec (copy), FriendshipStatusCacheTtlSec (copy), FriendsCountCacheTtlSec (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), MergeListsWithoutDuplicatesFunction (copy), mergeListsWithoutDuplicates (copy), NormalizePresenceRawDataModule (copy), PresenceTypeModule (copy), normalizeStoredOnlineFriendRow (copy), normalizePresenceFromOnlineFriendsRow (copy), CreateDataResolverModule (copy), RequestsModule (copy), MapFriendshipStatusToEnumModule (copy), CryoModule (copy), FriendsPageSize (copy), InitialFriendsPageSize (copy), FindFriendsSortModule (copy), normalizeFindFriendsPageResponse (copy), mergeAllFriendsPage (copy), SignalsModule (copy), FFlagFriendsStoreSortOnlineFriendsByRank (copy), DataStatus (copy), EventType (copy), FFlagFriendsStoresRealtimeListener (copy), FriendshipNotificationsModule (copy)
+	-- upvalues: PresenceStoreModule (copy), CreateDataCacheModule (copy), OnlineFriendsCacheTtlSec (copy), IsFriendsWithCacheTtlSec (copy), AllFriendsCacheTtlSec (copy), FriendshipStatusCacheTtlSec (copy), FriendsCountCacheTtlSec (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), MergeListsWithoutDuplicatesFunction (copy), mergeListsWithoutDuplicates (copy), NormalizePresenceRawDataModule (copy), PresenceTypeModule (copy), normalizeStoredOnlineFriendRow (copy), normalizePresenceFromOnlineFriendsRow (copy), CreateDataResolverModule (copy), RequestsModule (copy), MapFriendshipStatusToEnumModule (copy), CryoModule (copy), FriendsPageSize (copy), InitialFriendsPageSize (copy), FindFriendsSortModule (copy), normalizeFindFriendsPageResponse (copy), mergeAllFriendsPage (copy), SignalsModule (copy), FFlagFriendsStoreSortOnlineFriendsByRank (copy), DataStatus (copy), EventType (copy), FFlagFriendsStoresRealtimeListener (copy), FriendshipNotificationsModule (copy), FFlagPresenceRefetchTelemetryEnabledModule (copy)
 	local GetResult = PresenceStoreModule.get()
 	local DataCacheModule = CreateDataCacheModule(if OnlineFriendsCacheTtlSec and OnlineFriendsCacheTtlSec > 0 then OnlineFriendsCacheTtlSec else 1e999)
 	local IsFriendsWithCacheTtlSec1: number = IsFriendsWithCacheTtlSec
@@ -706,7 +707,10 @@ return function()
 			end)
 		end,
 		_getCachedFriendsPresences = function()
-			-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy), GetResult (copy)
+			-- upvalues: FFlagPresenceRefetchTelemetryEnabledModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy), GetResult (copy)
+			if not FFlagPresenceRefetchTelemetryEnabledModule then
+				return nil
+			end
 			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 			local CurrentUserId1 = nil
 			
@@ -734,7 +738,10 @@ return function()
 			return List
 		end,
 		_getFetchedFriendIds = function()
-			-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy), DataResolverModule3 (copy)
+			-- upvalues: FFlagPresenceRefetchTelemetryEnabledModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy), DataResolverModule3 (copy)
+			if not FFlagPresenceRefetchTelemetryEnabledModule then
+				return nil
+			end
 			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 			local CurrentUserId1 = nil
 			

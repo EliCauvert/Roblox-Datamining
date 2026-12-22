@@ -1,13 +1,12 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local HttpClientModule = require(Parent.HttpClient)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local CreateMomentsUsageHeartbeatModule = require(Parent.MomentsCommon.createMomentsUsageHeartbeat)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
-local FIntMomentsUsageHeartbeatIntervalSec = SharedFlagsModule.FIntMomentsUsageHeartbeatIntervalSec
-local FIntMomentsUsageResumePollSec = SharedFlagsModule.FIntMomentsUsageResumePollSec
+local FIntMomentsUsageHeartbeatIntervalSecModule = require(Moments.Flags.FIntMomentsUsageHeartbeatIntervalSec)
+local FIntMomentsUsageResumePollSecModule = require(Moments.Flags.FIntMomentsUsageResumePollSec)
 local Analytics = MomentsCommonModule.Analytics
 
 local function defaultPostHeartbeat()
@@ -39,7 +38,7 @@ local function _()
 end
 
 return function(p1)
-	-- upvalues: defaultPostHeartbeat (copy), defaultGetUsage (copy), defaultGetHasDailyLimit (copy), defaultGetIsInExperience (copy), SignalsModule (copy), CreateMomentsUsageHeartbeatModule (copy), FIntMomentsUsageHeartbeatIntervalSec (copy), Analytics (copy), FIntMomentsUsageResumePollSec (copy)
+	-- upvalues: defaultPostHeartbeat (copy), defaultGetUsage (copy), defaultGetHasDailyLimit (copy), defaultGetIsInExperience (copy), SignalsModule (copy), CreateMomentsUsageHeartbeatModule (copy), FIntMomentsUsageHeartbeatIntervalSecModule (copy), Analytics (copy), FIntMomentsUsageResumePollSecModule (copy)
 	local P2 = p1 or {}
 	local PostHeartbeat = P2.postHeartbeat or defaultPostHeartbeat
 	local GetUsage = P2.getUsage or defaultGetUsage
@@ -103,7 +102,7 @@ return function(p1)
 		GetUsage():andThen(applyUsage):catch(ignoreFailure)
 	end
 	
-	v3 = CreateMomentsUsageHeartbeatModule(FIntMomentsUsageHeartbeatIntervalSec, function()
+	v3 = CreateMomentsUsageHeartbeatModule(FIntMomentsUsageHeartbeatIntervalSecModule, function()
 		-- upvalues: PostHeartbeat (copy), applyUsage (copy), ignoreFailure (copy)
 		PostHeartbeat():andThen(applyUsage):catch(ignoreFailure)
 	end, function(p2)
@@ -112,7 +111,7 @@ return function(p1)
 			GetUsage():andThen(applyUsage):catch(ignoreFailure)
 		end
 	end, P2.scheduler, P2.clock)
-	MomentsSessionHeartbeat = Analytics.createMomentsSessionHeartbeat(FIntMomentsUsageResumePollSec, function(_)
+	MomentsSessionHeartbeat = Analytics.createMomentsSessionHeartbeat(FIntMomentsUsageResumePollSecModule, function(_)
 		-- upvalues: GetUsage (copy), applyUsage (copy), ignoreFailure (copy)
 		GetUsage():andThen(applyUsage):catch(ignoreFailure)
 	end, P2.scheduler)

@@ -9,14 +9,17 @@ local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
 local RequestsModule = require(script.Parent.Requests)
 local _ = require(script.Parent.FriendsRecommendationsStoreTypes)
 local ContextTypeModule = require(script.Parent.Enums.ContextType)
+local FFlagShowClassmatesOnPYMKModule = require(Parent.SharedFlags.FFlagShowClassmatesOnPYMK)
 local config = {
 	[ContextTypeModule.None] = true,
 	[ContextTypeModule.MutualFriends] = true,
 	[ContextTypeModule.Frequents] = true,
-	[ContextTypeModule.Contacts] = true,
-	[ContextTypeModule.Classmates] = true
+	[ContextTypeModule.Contacts] = true
 }
 
+if FFlagShowClassmatesOnPYMKModule then
+	config[ContextTypeModule.Classmates] = true
+end
 local function _()
 	-- upvalues: LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy)
 	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)

@@ -15,7 +15,6 @@ local MessageModerated = ConversationsModule.Actions.MessageModerated
 local MessageFailedToSend = ConversationsModule.Actions.MessageFailedToSend
 local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
 local ReloadedMessagesForConversationsModule = require(AppChat.Conversations.Actions.ReloadedMessagesForConversations)
-local ReceivedChannelsMigrationConflictModule = require(AppChat.Conversations.Actions.ReceivedChannelsMigrationConflict)
 local _ = require(AppChat.MessageData.Types)
 local EnumsModule = require(AppChat.MessageData.Enums)
 local MessageStatus = EnumsModule.MessageStatus
@@ -26,11 +25,9 @@ local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetCon
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 local GetMessageReactionsViewModelStoreModule = require(AppChat.Stores.GetMessageReactionsViewModelStore)
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
+local FFlagAppChatIncrementalPaginationProjectionModule = require(AppChat.Flags.FFlagAppChatIncrementalPaginationProjection)
 local FFlagAppChatEnableReactions = SharedFlagsModule.FFlagAppChatEnableReactions
 local FFlagAppChatRefreshHistoryOnPush = SharedFlagsModule.FFlagAppChatRefreshHistoryOnPush
-local GetFFlagAppChatEnableManualTranslationModule = require(AppChat.Flags.getFFlagAppChatEnableManualTranslation)
 
 local function _(p1, p2, p3, Hidden)
 	-- upvalues: MessageStatus (copy), MessageVisibility (copy)
@@ -104,13 +101,8 @@ local function clearConversationStores(p1, ConversationId)
 		GetMessageReactionsStoreModule(false).evictMessageReactions(OrderedIds)
 		GetMessageReactionsViewModelStoreModule(false).evictMessages(OrderedIds)
 	end
-	p1.evictConversation(ConversationId)
+	p1.conversationMessageViewModelStore.evictConversation(ConversationId)
 	p1.conversationMessageListStore.clearConversation(ConversationId)
-end
-
-local _ = function(p2)
-	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy)
-	return FFlagAppChatUseSignalsForConversationsModule and (p2 ~= nil and GetConversationStoreModule(false).isConversationRemoved(p2))
 end
 
 local _ = function(p2)
@@ -129,10 +121,8 @@ local _ = function(p2)
 end
 
 local function handleReconciledPushHistory(p2, p3)
-	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), BuildConversationMessageFromApiModule (copy), MessageStatus (copy), ParseIsoDateUnixMillisModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy)
+	-- upvalues: BuildConversationMessageFromApiModule (copy), MessageStatus (copy), ParseIsoDateUnixMillisModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy)
 	local ConversationId = p2.conversationId
-	
-	if FFlagAppChatUseSignalsForConversationsModule and (ConversationId ~= nil and GetConversationStoreModule(false).isConversationRemoved(ConversationId)) then return end
 	local List = {}
 	local t = {}
 	
@@ -187,35 +177,12 @@ local function ingestConversationsFromResponse(ResponseBody, _)
 	end
 end
 
-local function handleTranslateUserMessageSucceeded(p4, p5)
-	local PostBody = p4.postBody
-	local ResponseBody = p4.responseBody
-	
-	if PostBody and PostBody.conversation_id and PostBody.message_id and ResponseBody then
-		p5.conversationMessageStore.updateMessage(PostBody.message_id, { content_to_display = ResponseBody.content_to_display })
-		p5.conversationMessageListStore.publishMessageUpdates(PostBody.conversation_id, { PostBody.message_id })
-	end
-end
-
-local function handleReceivedChannelsMigrationConflict(_, p4)
-	-- upvalues: FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), GetMessageReactionsViewModelStoreModule (copy)
-	p4.conversationMessageStore.clear()
-	p4.conversationMessageListStore.clear()
-	p4.evictAll()
-	
-	if FFlagAppChatEnableReactions then
-		GetMessageReactionsStoreModule(false).clear()
-		GetMessageReactionsViewModelStoreModule(false).evictAll()
-	end
-end
-
 local config = {
 	[ReceivedMessages.name] = function(p4, _)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), CryoModule (copy), buildFromLegacy (copy), IngestBatchModule (copy), IngestOperationModule (copy)
+		-- upvalues: CryoModule (copy), buildFromLegacy (copy), IngestBatchModule (copy), IngestOperationModule (copy)
 		local ConversationId = p4.conversationId
 		local Messages = p4.messages
 		
-		if FFlagAppChatUseSignalsForConversationsModule and (ConversationId ~= nil and GetConversationStoreModule(false).isConversationRemoved(ConversationId)) then return end
 		if Messages and ConversationId then
 			IngestBatchModule(ConversationId, CryoModule.List.filterMap(Messages, function(p5)
 				-- upvalues: buildFromLegacy (upval), ConversationId (copy)
@@ -224,11 +191,10 @@ local config = {
 		end
 	end,
 	[SendingMessage.name] = function(p4, _)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), buildFromLegacy (copy), MessageStatus (copy), IngestBatchModule (copy), IngestOperationModule (copy)
+		-- upvalues: buildFromLegacy (copy), MessageStatus (copy), IngestBatchModule (copy), IngestOperationModule (copy)
 		local ConversationId = p4.conversationId
 		local Message = p4.message
 		
-		if FFlagAppChatUseSignalsForConversationsModule and (ConversationId ~= nil and GetConversationStoreModule(false).isConversationRemoved(ConversationId)) then return end
 		if Message and Message.id and ConversationId then
 			local FromLegacy = buildFromLegacy(Message, ConversationId)
 			FromLegacy.status = MessageStatus.Pending
@@ -245,79 +211,59 @@ local config = {
 		end
 	end,
 	[MessageModerated.name] = function(p4, p5)
-		-- upvalues: MessageStatus (copy)
+		-- upvalues: MessageStatus (copy), FFlagAppChatIncrementalPaginationProjectionModule (copy)
 		local MessageId = p4.messageId
 		
 		if MessageId then
 			p5.conversationMessageStore.updateMessage(MessageId, { status = MessageStatus.Moderated })
 			
-			if p4.conversationId then
+			if FFlagAppChatIncrementalPaginationProjectionModule and p4.conversationId then
 				p5.conversationMessageListStore.publishMessageUpdates(p4.conversationId, { MessageId })
 			end
 		end
 	end,
 	[MessageFailedToSend.name] = function(p4, p5)
-		-- upvalues: MessageStatus (copy)
+		-- upvalues: MessageStatus (copy), FFlagAppChatIncrementalPaginationProjectionModule (copy)
 		local MessageId = p4.messageId
 		
 		if MessageId then
 			p5.conversationMessageStore.updateMessage(MessageId, { status = MessageStatus.Failed })
 			
-			if p4.conversationId then
+			if FFlagAppChatIncrementalPaginationProjectionModule and p4.conversationId then
 				p5.conversationMessageListStore.publishMessageUpdates(p4.conversationId, { MessageId })
 			end
 		end
 	end,
 	[AppChatNetworkingModule.rodux.GetOlderMessages.Succeeded.name] = function(p4, p5)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), CryoModule (copy), BuildConversationMessageFromApiModule (copy), IngestBatchModule (copy), IngestOperationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy)
+		-- upvalues: CryoModule (copy), BuildConversationMessageFromApiModule (copy), IngestBatchModule (copy), IngestOperationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy)
 		local ConversationId = p4.queryArgs and p4.queryArgs.conversation_id
 		local ResponseBody = p4.responseBody
 		
-		if FFlagAppChatUseSignalsForConversationsModule and (ConversationId ~= nil and GetConversationStoreModule(false).isConversationRemoved(ConversationId)) then return end
-		if ConversationId and ResponseBody then
+		if ConversationId and ResponseBody and ResponseBody.messages then
 			local NextCursor = ResponseBody.next_cursor
-			local NextCursor1 = if NextCursor == "" then nil else NextCursor
+			local IngestBatchModuleResult = IngestBatchModule(ConversationId, CryoModule.List.filterMap(ResponseBody.messages, function(p6)
+				-- upvalues: BuildConversationMessageFromApiModule (upval), ConversationId (copy)
+				return if p6 and p6.id then BuildConversationMessageFromApiModule(p6, ConversationId) else nil
+			end), IngestOperationModule.AppendAndAdvanceCursor, if NextCursor == "" then nil else NextCursor)
 			
-			if ResponseBody.messages then
-				local IngestBatchModuleResult = IngestBatchModule(ConversationId, CryoModule.List.filterMap(ResponseBody.messages, function(p6)
-					-- upvalues: BuildConversationMessageFromApiModule (upval), ConversationId (copy)
-					return if p6 and p6.id then BuildConversationMessageFromApiModule(p6, ConversationId) else nil
-				end), IngestOperationModule.AppendAndAdvanceCursor, NextCursor1)
-				
-				if FFlagAppChatRefreshHistoryOnPush then
-					p5.conversationMessageListStore.confirmHistoryPage(ConversationId, p4.queryArgs.cursor, IngestBatchModuleResult, ResponseBody.messages)
-					
-					return
-				end
-			elseif FFlagAppChatUseSignalsForConversationsModule then
-				p5.conversationMessageListStore.updatePagination(ConversationId, NextCursor1, NextCursor1 == nil)
+			if FFlagAppChatRefreshHistoryOnPush then
+				p5.conversationMessageListStore.confirmHistoryPage(ConversationId, p4.queryArgs.cursor, IngestBatchModuleResult, ResponseBody.messages)
 			end
 		end
 	end,
 	[AppChatNetworkingModule.rodux.GetNewerMessages.Succeeded.name] = function(p4, p5)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), CryoModule (copy), BuildConversationMessageFromApiModule (copy), IngestBatchModule (copy), IngestOperationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy)
+		-- upvalues: CryoModule (copy), BuildConversationMessageFromApiModule (copy), IngestBatchModule (copy), IngestOperationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy)
 		local ConversationId = p4.queryArgs and p4.queryArgs.conversation_id
 		local ResponseBody = p4.responseBody
 		
-		if FFlagAppChatUseSignalsForConversationsModule and (ConversationId ~= nil and GetConversationStoreModule(false).isConversationRemoved(ConversationId)) then return end
-		if ConversationId and ResponseBody then
-			if ResponseBody.messages then
-				local IngestBatchModuleResult = IngestBatchModule(ConversationId, CryoModule.List.filterMap(ResponseBody.messages, function(p6)
-					-- upvalues: BuildConversationMessageFromApiModule (upval), ConversationId (copy)
-					return if p6 and p6.id then BuildConversationMessageFromApiModule(p6, ConversationId) else nil
-				end), IngestOperationModule.Prepend)
-				
-				if FFlagAppChatRefreshHistoryOnPush then
-					p5.conversationMessageListStore.confirmHistoryPage(ConversationId, p4.queryArgs.cursor, IngestBatchModuleResult, ResponseBody.messages)
-				end
-			end
-			if FFlagAppChatUseSignalsForConversationsModule then
-				local Metadata = p5.conversationMessageListStore.getMetadata(ConversationId, false)
-				local NextCursor = if ResponseBody.next_cursor == "" then nil else ResponseBody.next_cursor
-				
-				if (Metadata == nil or Metadata.nextPageCursor == nil) and NextCursor ~= nil then
-					p5.conversationMessageListStore.updatePagination(ConversationId, NextCursor, Metadata ~= nil and Metadata.fetchedOldest)
-				end
+		if ConversationId and ResponseBody and ResponseBody.messages then
+			local IngestBatchModuleResult = IngestBatchModule(ConversationId, CryoModule.List.filterMap(ResponseBody.messages, function(p6)
+				-- upvalues: BuildConversationMessageFromApiModule (upval), ConversationId (copy)
+				return if p6 and p6.id then BuildConversationMessageFromApiModule(p6, ConversationId) else nil
+			end), IngestOperationModule.Prepend)
+			
+			if FFlagAppChatRefreshHistoryOnPush then
+				p5.conversationMessageListStore.confirmHistoryPage(ConversationId, p4.queryArgs.cursor, IngestBatchModuleResult, ResponseBody.messages)
 			end
 		end
 	end,
@@ -353,13 +299,6 @@ local config = {
 	end
 }
 
-if FFlagAppChatUseSignalsForConversationsModule then
-	config[ReceivedChannelsMigrationConflictModule.name] = handleReceivedChannelsMigrationConflict
-	
-	if GetFFlagAppChatEnableManualTranslationModule() then
-		config[AppChatNetworkingModule.rodux.TranslateUserMessage.Succeeded.name] = handleTranslateUserMessageSucceeded
-	end
-end
 if FFlagAppChatRefreshHistoryOnPush then
 	config[ReconciledPushHistoryModule.name] = handleReconciledPushHistory
 end
@@ -371,7 +310,12 @@ return function(Callback, _)
 		local Entry: (any, any) -> () = config[p6.type]
 		
 		if Entry then
-			Entry(p6, GetConversationMessageViewModelStoreModule(false))
+			local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+			Entry(p6, {
+				conversationMessageStore = ConversationMessageViewModelStoreModule.conversationMessageStore,
+				conversationMessageListStore = ConversationMessageViewModelStoreModule.conversationMessageListStore,
+				conversationMessageViewModelStore = ConversationMessageViewModelStoreModule
+			})
 		end
 		return CallbackResult
 	end

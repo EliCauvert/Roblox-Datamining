@@ -660,12 +660,11 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,조금만 더 기다리면 �
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,테스트 광고입니다. 체험에 권한이 없어 실제 광고가 표시되지 않습니다.
 CoreScripts.Ads.Label.SkipAd,광고 건너뛰기
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER}초 후 건너뛰기
-CoreScripts.Ads.Label.SkipToGameIn,게임 {RBX_NUMBER} 불러오는 중
+CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER}초 후에 게임으로 건너뛰기
 CoreScripts.Ads.Label.SponsoredAds,스폰서
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"스폰서 체험은 크리에이터가 비용을 지불합니다. EU 사용자의 경우, 기기 유형, 위치, 인구 통계에 관한 일반적인 정보를 기반으로 표시될 수 있습니다. EU 외 지역은 추가 정보를 기반으로 광고가 표시될 수 있습니다."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,여기에 동영상 광고가 재생됩니다.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,이 광고 뒤에 회원님의 게임을 불러옵니다. 참여 시점이 광고가 종료된 후에 시작되게 하세요.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,플레이어 에뮬레이터에서 이 기능을 켜거나 끄세요.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,프리롤 광고 자리 표시자
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,플레이어 에뮬레이터에서 광고 시뮬레이션 전환
 CoreScripts.Ads.Label.Teleporting,텔레포트 중...
 CoreScripts.Ads.Label.WhyThisAd,왜 이 광고가 나타나나요?
 CoreScripts.AssetPreviewView.Action.ResetView,뷰 재설정
@@ -861,7 +860,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,어린 플레
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,피드백 이용 불가
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,크리에이터의 답변을 허용
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,캡처 추가
@@ -1054,7 +1052,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,읽기 전용으로 보기
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,역할 권한에 따라 크리에이터로서 채팅을 볼 수 있습니다.
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,모션 효과 중지 또는 감소
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,모션 감소
-CoreScripts.InGameMenu.GameSettings.RequestSent,신청 전송됨
+CoreScripts.InGameMenu.GameSettings.RequestSent,요청 보냄
 CoreScripts.InGameMenu.GameSettings.RestartPending,다시 시작 대기 중
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,모두
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,가까이 와도 사라지지 않고 나에게 다가올 수 있는 사람을 지정하세요
@@ -1190,14 +1188,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,설명
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,오류로 인해 작품을 생성할 수 없습니다. 오류 보고가 이 체험의 개발자에게 전송되었습니다.
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,구매 기간이 만료되었습니다. 다시 시도하세요.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,이 체험이 내 아바타 아이템을 규정 준수 확인을 위해 제출하고 내 작품에 업로드하는 데 동의합니다.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,이 체험이 내 감정 표현을 규정 준수 확인을 제출하고 내 작품에 업로드하는 데 동의합니다.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,이 체험이 내 이미지를 규정 준수 팀에 제출하고 내 작품에 업로드하는 데 동의합니다. 이미지 개인정보 설정이 '공개 사용'으로 설정됩니다. 모든 크리에이터가 아무 게임에서나 사용할 수 있습니다.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"만들어진 아이템은 검토를 거치게 되며, 커뮤니티 규정을 준수하지 않아서 거부된 아이템에 대해서는 환불을 받지 못할 수 있습니다."
-CoreScripts.PublishAssetPrompt.Heading.CreationError,
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,생성 시간 초과
 CoreScripts.PublishAssetPrompt.InvalidDescription,유효하지 않은 설명
 CoreScripts.PublishAssetPrompt.InvalidName,유효하지 않은 이름
 CoreScripts.PublishAssetPrompt.Name,이름
@@ -2109,7 +2103,6 @@ Feature.Avatar.Title.SelectSet,세트 선택
 Feature.Avatar.Title.SingleDeleteOutfit,'{outfitName}'을(를) 삭제할까요?
 Feature.Avatar.Title.TrendingItemWidget,트렌드 아이템
 Feature.Avatar.Title.TrendingLooksWidget,트렌드 스타일
-Feature.Avatar.Title.TrendingSearchWidget,이번 주 분위기
 Feature.Avatar.Title.UnsavedChanges,저장되지 않은 변경 사항
 Feature.Avatar.Title.UpdateMakeupLook,이 룩을 업데이트할까요?
 Feature.Avatar.Title.YourTryOns,내 시착 아이템
@@ -2197,7 +2190,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,구매하기
 Feature.Build.Action.BuyRobux,Robux 구매하기
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,텍스트 복사
 Feature.Build.Action.Create,광고 만들기
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2228,13 +2220,9 @@ Feature.Build.Action.Playtest,플레이테스트
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,최신 게시
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,다시 시작
-Feature.Build.Action.QueueSendNow,지금 보내기
 Feature.Build.Action.Reject,거절
 Feature.Build.Action.Restore,복원
-Feature.Build.Action.Resume,
+Feature.Build.Action.Resume,다시 시작
 Feature.Build.Action.Retry,
 Feature.Build.Action.Revert,실행 취소
 Feature.Build.Action.Save,
@@ -2245,14 +2233,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,링크 공유
 Feature.Build.Action.ShowMore,
-Feature.Build.Action.StartCreating,제작 시작
 Feature.Build.Action.Stats,통계
 Feature.Build.Action.Stop,중지
 Feature.Build.Action.Submit,제출하기
 Feature.Build.Action.UpdateRating,등급 업데이트
 Feature.Build.Action.UpdateWithChanges,변경 사항으로 업데이트
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,부스트 보기
 Feature.Build.Action.ViewUsage,사용량 보기
 Feature.Build.Analytics.Action.AddFunnelTracking,유입 경로 추적 추가
 Feature.Build.Analytics.AnalyzeChatPrompt,"지난 {days}일 동안의 내 {analyzeName}을(를) 분석해 주세요. 이 지표가 중요한 이유는 무엇이며, 어떻게 개선할 수 있나요?"
@@ -2262,9 +2248,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,유료 사용자 전환율
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,플레이스루 비율
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,총 플레이타임
-Feature.Build.Analytics.CompactDurationMinutes,{minutes}분
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes}분 {seconds}초
-Feature.Build.Analytics.CompactDurationSeconds,{seconds}초
 Feature.Build.Analytics.Description.Arppu,유료 사용자당 평균 수익은 획득한 총 Robux를 유료 플레이어 수로 나눈 값입니다. 각 구매자가 평균적으로 지출하는 금액을 보여줍니다.
 Feature.Build.Analytics.Description.D1Retention,1일 차 유지율은 처음 참가한 플레이어들 중 하루 뒤에 다시 방문하는 플레이어의 수를 측정합니다. 체험의 지속성을 초기에 파악할 수 있는 지표입니다.
 Feature.Build.Analytics.Description.DailyActiveUsers,일일 활성 사용자 수는 매일 체험을 시작하는 고유 플레이어 수를 나타냅니다. 이 수치를 추적하여 지속적으로 재방문하는 플레이어 수를 확인하고 성장 또는 감소 추이를 파악하세요.
@@ -2379,21 +2362,18 @@ Feature.Build.Description.MakeAudienceAvail,이 대상에게 체험을 제공하
 Feature.Build.Description.ManageAppearance,게임이 다른 사람에게 표시되는 방식을 관리하세요.
 Feature.Build.Description.ManageDeveloperProduct,개발자 상품을 관리합니다.
 Feature.Build.Description.ManagedPricingAcknowledgement,관리형 가격은 지역별로 서로 다른 가격을 자동으로 설정합니다.
-Feature.Build.Description.ManagedPricingCurrentProducts,현재 모든 상품에 관리형 가격 책정을 사용합니다.
+Feature.Build.Description.ManagedPricingCurrentProducts,현재 모든 상품에 관리형 가격 책정 사용
 Feature.Build.Description.ManagedPricingUnavailable,이 게임에는 관리형 가격 책정을 이용할 수 없습니다.
 Feature.Build.Description.NoEligibleManagedPricingProducts,아직 이 기능을 사용할 수 있는 상품이 없습니다.
 Feature.Build.Description.NoMonetizationDeveloperProducts,개발자 상품은 플레이어가 게임 내에서 반복적으로 구매할 수 있는 아이템입니다.
-Feature.Build.Description.NoMonetizationPasses,패스를 통해 사용자에게 게임 내 특별 혜택을 제공할 수 있습니다.
+Feature.Build.Description.NoMonetizationPasses,패스를 통해 플레이어에게 게임 내 일회성 잠금 해제 혜택을 제공할 수 있습니다.
 Feature.Build.Description.NoMonetizationProducts,Robux를 받고 판매할 아이템에 대해 설명해 주세요.
-Feature.Build.Description.NoMonetizationSubscriptions,구독을 통해 매월 게임 내에서 혜택을 제공할 수 있습니다.
-Feature.Build.Description.PlayAfterPublish,이 게임을 게시한 후 플레이할 수 있는 사람을 선택하세요.
+Feature.Build.Description.NoMonetizationSubscriptions,게임 내 구독을 통해 월간 수수료를 지불하는 사용자에게 반복적인 혜택을 제공할 수 있습니다.
+Feature.Build.Description.PlayAfterPublish,이 체험을 게시한 후 플레이할 수 있는 사람을 선택하세요.
 Feature.Build.Description.PlaytestLatest,최신 버전을 플레이테스트하고 있습니다. 사람들이 플레이할 준비가 되면 게시하세요.
 Feature.Build.Description.PlaytestLocked,첫 게임을 만든 후 플레이테스트를 시작할 수 있습니다.
 Feature.Build.Description.PlaytesterAccess,친구를 얼리 테스터로 초대하거나 게임의 대상 설정을 변경하여 더 많은 사람이 플레이할 수 있도록 하세요.
 Feature.Build.Description.PricingRules,가격 규칙 설정
-Feature.Build.Description.PromoSheetBody2,"창작의 계절이 왔어요. 계정에 무료 사용량을 추가해 드렸으니, 사용 기회가 사라지기 전에 Build에서 재미있는 것을 만들어 보세요."
-Feature.Build.Description.PromoUsageTooltipBody,연휴 기념 추가 사용량이에요. {date}에 만료되기 전에 사용하세요.
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,연휴 기념 추가 사용량이에요. 혜택이 끝나기 전에 사용하세요.
 Feature.Build.Description.PromoteGameFree,한 번의 탭으로 더 많은 플레이어에게 게임을 노출하세요.
 Feature.Build.Description.PromoteGamePaid,광고를 만들어 수백만 명의 플레이어에게 게임을 노출하세요.
 Feature.Build.Description.PromoteGameWithAdCampaign,{durationDays}일 광고를 게재하여 더 많은 사람이 게임을 찾을 수 있도록 하세요.
@@ -2402,10 +2382,9 @@ Feature.Build.Description.RatingAgreement,게시하면 이 콘텐츠 등급이 �
 Feature.Build.Description.RequiredRobuxForAdvanced,고급 모델로 계속 제작하려면 최소 {ROBUX} Robux가 필요합니다. 기본 모드로 다시 전환하거나 무료 사용량이 재설정될 때까지 기다릴 수도 있습니다.
 Feature.Build.Description.RequiredRobuxForDefault,계속 제작하려면 최소 {ROBUX} Robux가 필요합니다. Robux를 충전하거나 무료 사용량이 재설정될 때까지 기다리세요.
 Feature.Build.Description.RestoreLatest,이 버전이 최신 게시 버전이 됩니다.
-Feature.Build.Description.RestoreVersionConfirmation,게임이 {VERSION} 버전에서 {CREATED_DATE} 버전으로 돌아갑니다. 언제든지 다른 버전으로 다시 전환할 수 있습니다.
 Feature.Build.Description.RevertToVersion,이 변경 사항을 실행 취소하면 게임이 {VERSION}버전으로 돌아갑니다.
 Feature.Build.Description.ShareLatest,최신 버전에서 변경된 사항을 공유하세요.
-Feature.Build.Description.ShopButton,게임에 상점 버튼을 표시합니다.
+Feature.Build.Description.ShopButton,게임에 상점 버튼 표시
 Feature.Build.Description.ShortAdCampaign,사람들이 내 게임에 대해 어떻게 생각하는지 빠르게 확인할 수 있는 방법입니다.
 Feature.Build.Description.StopBuild,빌드가 아직 작동 중입니다. 지금 중지하면 다시 요청하셔야 합니다.
 Feature.Build.Description.SuggestedRatingContent,"게임을 게시하실 때, 게임에 등급이 필요한 경우 등급을 제안해 드리겠습니다. 등급 관련 질문에 직접 답변하실 수도 있습니다."
@@ -2441,14 +2420,11 @@ Feature.Build.Header.AllVersions,모든 버전
 Feature.Build.Header.Answers,답변
 Feature.Build.Header.ContentMaturity,콘텐츠 수위
 Feature.Build.Header.CustomAnswer,사용자 정의 답변
-Feature.Build.Header.GameConfiguration,매출
+Feature.Build.Header.GameConfiguration,판매 및 광고
 Feature.Build.Header.GameDetails,게임 세부 정보
-Feature.Build.Header.MoreSettings,
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,과거 광고
 Feature.Build.Header.UpdateDetails,세부 정보 업데이트
-Feature.Build.Heading.PromoSheetTitle,휴일 부스트를 받았습니다!
-Feature.Build.Heading.PromoUsageTooltipTitle,휴일 부스트
 Feature.Build.Label.Access,액세스
 Feature.Build.Label.AdClicks,광고 클릭 수
 Feature.Build.Label.AdViews,광고 조회수
@@ -2513,7 +2489,6 @@ Feature.Build.Label.InternalSpec,내부 사양
 Feature.Build.Label.InternalTesting,내부 테스트
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,제한됨
-Feature.Build.Label.Listening,듣는 중...
 Feature.Build.Label.Live,게시됨
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,관리형 가격
@@ -2540,12 +2515,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,가격 책정
 Feature.Build.Label.PricingOptions,가격 책정 옵션
 Feature.Build.Label.Private,비공개
-Feature.Build.Label.PromoEndsDate,{date} 종료
 Feature.Build.Label.Public,공개
 Feature.Build.Label.PubliclyUnavailable,공개적으로 이용 불가
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,대기열에 {count}개 등록됨
-Feature.Build.Label.QueuePaused,일시 중지됨
 Feature.Build.Label.Ready,준비
 Feature.Build.Label.RegionalPricing,지역별 가격
 Feature.Build.Label.ResetsDaily,매일 재설정
@@ -2558,7 +2530,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,게임 검색
 Feature.Build.Label.SearchTasks,작업 검색
 Feature.Build.Label.SelectOption,옵션 선택
-Feature.Build.Label.SharedWithMe,회원님과 공유된 체험
+Feature.Build.Label.SharedWithMe,나와 공유된 항목
 Feature.Build.Label.ShopButton,상점 버튼
 Feature.Build.Label.ShopUi,둘러보기
 Feature.Build.Label.Sounds,사운드
@@ -2705,7 +2677,6 @@ Feature.Build.Message.FilesTrunatedSingular,파일 1개가 추가되었습니다
 Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
-Feature.Build.Message.FtuxHintSend,"자세한 내용을 더 추가하거나, 준비가 되면 전송하세요."
 Feature.Build.Message.GameNotCreated,게임이 만들어지지 않았습니다. 다시 시도하세요.
 Feature.Build.Message.GamePublishFailed,게임을 게시하지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.GameShared,게임 공유됨
@@ -2723,7 +2694,6 @@ Feature.Build.Message.LimitBelowSpend,오늘 이미 {ALREADY_SPENT} Robux를 사
 Feature.Build.Message.LinkCopied,링크가 클립보드에 복사되었습니다.
 Feature.Build.Message.LoadingVersions,버전 기록을 불러오는 중...
 Feature.Build.Message.MakeGamesByChatting,다음 최애 게임은 바로 여러분이 만든 게임일 수도 있습니다.
-Feature.Build.Message.MakeTheGame,항상 플레이하고 싶었던 게임을 만들어 보세요.
 Feature.Build.Message.MaxFiles,파일을 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
 Feature.Build.Message.MaxImages,이미지를 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
 Feature.Build.Message.NoAssetsFound,아직 여기에 애셋이 없습니다.
@@ -2743,7 +2713,7 @@ Feature.Build.Message.PublishExpandAudience,오디언스를 확대하려면 게�
 Feature.Build.Message.PublishNotReverted,게시한 내용을 되돌리지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.PublishPromotionUpsell,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 {promotionCount}번 이용할 수 있습니다.
 Feature.Build.Message.PublishPromotionUpsellSingular,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 1건 이용할 수 있습니다.
-Feature.Build.Message.PublishedSuggestedRatingComing,게임이 게시되었습니다. 등급 변경이 필요한 경우 알려드리겠습니다.
+Feature.Build.Message.PublishedSuggestedRatingComing,게임이 게시되었습니다. 곧 검토하실 수 있도록 등급을 제안해 드리겠습니다.
 Feature.Build.Message.QuestionnaireNeeded,이 게임은 Build 외부에서 편집되었습니다. 게시하려면 콘텐츠 설문지를 작성해 주세요.
 Feature.Build.Message.ReadyToPlay,게임을 Roblox에서 플레이할 준비가 되었습니다!
 Feature.Build.Message.ResetHours,{HOURS}시간 후 재설정
@@ -2768,7 +2738,6 @@ Feature.Build.Message.TryAgain,다시 시도하세요.
 Feature.Build.Message.TurnToPortrait,게임을 계속 진행하려면 기기를 세로 모드로 전환하세요.
 Feature.Build.Message.UpdateSettingsToPlaytest,이 게임을 하려면 게임 미리보기 설정을 업데이트하세요.
 Feature.Build.Message.VersionHistoryLoad,버전 기록을 불러오지 못했습니다.
-Feature.Build.Message.Welcome,빌드에 오신 걸 환영해요
 Feature.Build.Message.WhatToCreate,오늘 무엇을 만들어 보시겠어요?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES}분 {REM_SECONDS}초 동안 작업함
 Feature.Build.Message.WorkedSeconds,{SECONDS}초 동안 작업함
@@ -2819,9 +2788,9 @@ Feature.Build.Title.InsufficientRobuxForModel,Robux가 부족합니다
 Feature.Build.Title.ManagedPricingAcknowledgement,관리형 가격 책정을 켜시겠습니까?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,아직 개발자 상품을 만들지 않으셨습니다.
-Feature.Build.Title.NoMonetizationPasses,아직 패스를 만들지 않으셨습니다
+Feature.Build.Title.NoMonetizationPasses,아직 패스를 만들지 않으셨습니다.
 Feature.Build.Title.NoMonetizationProducts,게임 내에서 수익을 올리세요
-Feature.Build.Title.NoMonetizationSubscriptions,아직 구독을 만들지 않으셨습니다
+Feature.Build.Title.NoMonetizationSubscriptions,아직 구독을 만들지 않으셨습니다.
 Feature.Build.Title.NoRobuxForUsage,Build 사용량을 위한 Robux가 남아 있지 않음
 Feature.Build.Title.PastedText,붙여넣은 텍스트
 Feature.Build.Title.PickCampaign,기간을 선택하세요.
@@ -2834,14 +2803,11 @@ Feature.Build.Title.PromoteGameFreePlural,무료 광고를 {promotionCount}개 �
 Feature.Build.Title.PromoteGameFreeSingular,무료 광고를 이용할 수 있습니다
 Feature.Build.Title.PromoteGamePaid,더 많은 플레이어가 기다리고 있어요
 Feature.Build.Title.PushNotifications,푸시 알림
-Feature.Build.Title.QueueTasks,작업
-Feature.Build.Title.QueueTasksPaused,작업(일시 중지됨)
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} 버전을 복원하시겠어요?
 Feature.Build.Title.RevertLastChange,마지막 변경 사항을 실행 취소하시겠어요?
 Feature.Build.Title.StopBuild,이 요청을 중단하시겠어요?
 Feature.Build.Title.Subscription,구독
 Feature.Build.Title.SuggestedRating,권장 등급: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,작업
 Feature.Build.Title.TurnActivity,활동
 Feature.Build.Title.UseYourAdCredits,광고 크레딧 사용
 Feature.Build.Title.VersionHistory,버전 기록
@@ -3717,6 +3683,7 @@ Feature.Friends.Label.ConnectedOneYear,친구가 된 지 1년
 Feature.Friends.Label.ConnectionRequest,인맥 요청
 Feature.Friends.Label.ContactsCaption,"Roblox는 이곳에서 나와 친구가 서로를 찾을 수 있도록 돕기 위해, 연락처를 정기적으로 동기화하고 일치하는 사용자를 저장합니다. 본 설정은 계정 설정 메뉴에서 언제든지 변경할 수 있습니다."
 Feature.Friends.Label.FewestInteractions,거의 대화하지 않는 친구
+Feature.Friends.Label.FindFriendsHintBody,이미 알고 있는 친구와 소통하거나 새로운 친구를 찾으세요.
 Feature.Friends.Label.Followed,팔로우함
 Feature.Friends.Label.Follower,팔로워
 Feature.Friends.Label.Followers,
@@ -4159,7 +4126,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,세부 정보 표시
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,동영상 잘라내기
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4197,6 +4163,7 @@ Feature.Moments.Description.NoMusicResults,음악을 찾을 수 없음
 Feature.Moments.Description.NonInfiniteScrollEndBody,피드가 일시 중지되었습니다. 계속 시청할지 여부를 결정하실 수 있습니다.
 Feature.Moments.Description.NothingHereYet,아직 아무것도 없네요...
 Feature.Moments.Description.PublishMoment,모멘트에 대한 설명을 작성해 주세요
+Feature.Moments.Description.StayFriendly,친근한 분위기를 유지해 보세요
 Feature.Moments.Description.TimeLimitReachedBody,한도는 연령에 따라 다릅니다. 내일 모멘트를 시청하세요.
 Feature.Moments.Description.TooManyUploads,오늘 업로드한 동영상이 너무 많습니다. 내일 다시 시도하세요.
 Feature.Moments.Disclaimer.EveryoneMoments,모멘트에 참여하는 모든 사람이 게시된 내용을 볼 수 있습니다
@@ -4237,7 +4204,7 @@ Feature.Moments.Label.DeleteMomentTitle,모멘트를 삭제할까요?
 Feature.Moments.Label.DeleteVoiceoverBody,계속하면 텍스트와 보이스오버가 지워집니다. 언제든지 다시 시작할 수 있습니다.
 Feature.Moments.Label.DeleteVoiceoverTitle,보이스오버를 삭제하시겠습니까?
 Feature.Moments.Label.DragHereToDelete,삭제하려면 여기로 끌어다 놓으세요
-Feature.Moments.Label.DurationSeconds,
+Feature.Moments.Label.DurationSeconds,{seconds}초
 Feature.Moments.Label.Engagement,참여도
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,글자 수 한도 초과
@@ -4270,11 +4237,6 @@ Feature.Moments.Label.MomentsOffTitle,모멘트가 꺼져 있습니다
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,코멘트 아직 없음
 Feature.Moments.Label.NonInfiniteScrollEndTitle,시청할 모멘트가 더 있습니다
-Feature.Moments.Label.NotInterested.Boring,지루함
-Feature.Moments.Label.NotInterested.Irrelevant,관련 없음
-Feature.Moments.Label.NotInterested.Misleading,오해의 소지가 있음
-Feature.Moments.Label.NotInterested.Offensive,부적절함
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,모멘트 삭제됨
@@ -4296,7 +4258,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox 파트너 콘텐츠
 Feature.Moments.Label.RodeoPublishingTitle,
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox의 모멘트
-Feature.Moments.Label.StayFriendlyModeration,친근한 분위기를 유지해 보세요
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,오버레이를 수동으로 편집하기 전에 AI가 생성한 텍스트가 표시될 때까지 기다려 주세요.
 Feature.Moments.Label.TextGenerateInProgressTitle,생성 진행 중
 Feature.Moments.Label.TextGenerateOverrideBody,생성 시 현재 텍스트 오버레이 및 설명이 대체됩니다.
@@ -4327,7 +4289,6 @@ Feature.Moments.Label.VoicePlaceholder,보이스오버에서 말하고자 하는
 Feature.Moments.Label.VoiceTimeoutBody,보이스오버 생성 시간이 초과되었습니다.
 Feature.Moments.Label.VoiceTooManyNumbersError,스크립트에 숫자가 너무 많습니다
 Feature.Moments.Label.WriteComment,코멘트를 남기세요
-Feature.Moments.Placeholder.NotInterested.TellUsMore,여기에 메시지를 입력하세요.
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,근거리
@@ -4365,10 +4326,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,어떤 문제가 생겼나요?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,모멘트 만들기를 종료할까요?
 Feature.Moments.Title.MomentRemoved,
-Feature.Moments.Title.NotInterested,관심이 없는 이유가 무엇인가요?
-Feature.Moments.Title.NotInterested.TellUsMore,이유를 더 자세히 알려주세요.
 Feature.Moments.Title.ReportPost,게시물 신고
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} 님을 언팔로우하시겠어요?
+Feature.Moments.Tooltip.Creation,체험에 참여하는 모든 사람이 내 모멘트를 볼 수 있습니다.
 Feature.Moments.Tooltip.PostInsightsBody,"조회수, 시청 시간, 그리고 모멘트에 대한 오디언스의 반응을 확인해 보세요."
 Feature.Moments.Tooltip.PostInsightsTitle,모멘트 인사이트를 확인하세요
 Feature.Moments.Tooltip.ShareFirstMomentBody,캡처에서 모멘트를 만드세요
@@ -4476,7 +4436,6 @@ Feature.PlayerSearchResults.Label.ThisIsYou,회원님이네요
 Feature.PlayerSearchResults.Label.You,나
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,여러분은 친구예요
-Feature.PrivateServers.Action.AddAndInvite,추가 및 초대
 Feature.PrivateServers.Action.CreatePrivateServer,비공개 서버 만들기
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus로 무료 이용
 Feature.PrivateServers.Action.Generate,생성
@@ -4647,7 +4606,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,강조 표시 모드를 사용해 신고
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,오류: 최대 5개의 동그라미만 가능
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,전체 체험을 신고하려면 '계속'을 선택하세요.
+Feature.ReportAbuse.Label.CantSelectSubtitle,전체 체험을 신고하려면 '다음'을 선택하세요.
 Feature.ReportAbuse.Label.CantSelectTitle,원하는 부분을 강조 표시할 수 없나요?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"따돌림, 괴롭힘, 차별"
 Feature.ReportAbuse.Label.CategoryContent,"부적절한 콘텐츠: 플레이스, 이미지, 모델"
@@ -4770,6 +4729,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,Robux 무료로 보내기
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Roblox Plus로 {discountPercentage}% 할인받기
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,"게임 내 아이템, 아바타 등 {discountPercent}% 할인"
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,{periodIndex}{periodType} 이후 이 아이템 {discountPercent}% 할인 
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,'계속하기'를 클릭하면 {linkStart}Roblox 구독 약관{linkEnd}에 동의하는 것으로 간주됩니다.
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"'무료 체험'을 클릭하면 {linkStart}Roblox 구독 약관{linkEnd}에 동의하는 것으로 간주됩니다. 무료 체험 기간은 1개월 후 종료되며, 매월 자동으로 요금이 청구됩니다. 언제든지 구독을 취소하실 수 있습니다."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"'무료 체험'을 클릭하면 {linkStart}Roblox 구독 약관{linkEnd}에 동의하는 것으로 간주됩니다. 무료 체험 기간은 {trialDuration}{trialPeriodLabel} 후 종료되며, {billingPeriodLabel}마다 자동으로 요금이 청구됩니다. 구독은 언제든지 취소하실 수 있습니다."
@@ -5016,6 +4976,7 @@ Feature.SocialShare.Label.Copied,복사됨
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,링크를 복사해 아는 사람들과 공유하기
 Feature.SocialShare.Label.ShareServerLink,초대 링크 공유
 Feature.SocialShare.ShareWithPeopleYouKnow,아는 사람들과 공유하기
+Feature.SocialTab.Label.AddFriendHintBody,친구와 함께하면 Roblox가 더 재미있어요!
 Feature.SocialTab.Label.CreateAndExploreGroups,새 커뮤니티를 만들거나 다른 곳을 둘러볼 수 있어요
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5185,7 +5146,7 @@ Feature.Toast.VoteError.NotSaved,투표가 저장되지 않았습니다
 Feature.Toast.VoteError.PlayGame,체험을 평가하려면 먼저 이 체험을 방문하셔야 합니다.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,커뮤니티 규정을 반복적으로 위반하셨기 때문에 지금은 회원님의 나이를 확인할 수 없습니다. 제한이 종료된 후 다시 시도하세요.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,나이 확인 일시 중지됨
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,음성
 Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,규칙을 반복해서 위반했거나 위반 정도가 심각해 이 게임을 플레이하는 것이 금지되었습니다.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,규칙을 어기는 행동을 하셨기 때문에 이 게임을 플레이할 수 없습니다.
@@ -5220,13 +5181,11 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} 외 1�
 Feature.UniversalShareSheet.Response.SharedMessage,메시지가 전송되었습니다.
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 외 {N}명
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Label.Saves,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,이 게임에서는 더 이상 무료 비공개 서버를 추가할 수 없습니다.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,더 이상 무료 비공개 서버를 활성화할 수 없습니다. 먼저 다른 서버를 비활성화하세요.
 Feature.VerificationUpsell.Action.AddPhone,휴대폰 번호 추가
-Feature.VerificationUpsell.Action.AddPhoneNumber,전화번호 추가
+Feature.VerificationUpsell.Action.AddPhoneNumber,
 Feature.VerificationUpsell.Action.AddPhoneVoice,음성 채팅을 위해 휴대폰 번호 추가
 Feature.VerificationUpsell.Action.ChangePhoneNumber,휴대폰 번호 변경
 Feature.VerificationUpsell.Action.CodeResent,코드 전송 완료

@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local AppNavBarModule = require(Parent.AppNavBar)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -9,7 +8,7 @@ local RoactNavigationModule = require(Parent.RoactNavigation)
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local View = require(Parent.Foundation).View
 local UseMomentsSearchSessionModule = require(Moments.Components.MomentSearch.useMomentsSearchSession)
-local Callback = if SharedFlagsModule.FFlagMomentsSearchInterface then UseMomentsSearchSessionModule else function()
+local Callback = if require(Moments.Flags.FFlagMomentsSearchInterface) then UseMomentsSearchSessionModule else function()
 	return {
 		isOpen = false,
 		onSearch = nil,
@@ -29,44 +28,45 @@ local UseFeedPlaybackActiveModule = require(Moments.Hooks.useFeedPlaybackActive)
 local UseMomentsTabIsVisibleModule = require(Moments.Hooks.useMomentsTabIsVisible)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinationType)
-local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
-local FFlagMomentsEngagementToasts = SharedFlagsModule.FFlagMomentsEngagementToasts
-local UseEngagementToastSurfaceModule = if FFlagMomentsEngagementToasts then require(Moments.Engagement.useEngagementToastSurface) else nil
-local FFlagMomentsFixRecommendationImpressionLifecycle = SharedFlagsModule.FFlagMomentsFixRecommendationImpressionLifecycle
-local FFlagMomentsFlushDwellBeforeNavigation = SharedFlagsModule.FFlagMomentsFlushDwellBeforeNavigation
-local FFlagMomentsPersonalizedRecommendationsEntryPoint = SharedFlagsModule.FFlagMomentsPersonalizedRecommendationsEntryPoint
+local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
+local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
+local UseEngagementToastSurfaceModule = if FFlagMomentsEngagementToastsModule then require(Moments.Engagement.useEngagementToastSurface) else nil
+local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(Moments.Flags.FFlagMomentsFixRecommendationImpressionLifecycle)
+local FFlagMomentsFlushDwellBeforeNavigationModule = require(Moments.Flags.FFlagMomentsFlushDwellBeforeNavigation)
+local FFlagMomentsPersonalizedRecommendationsEntryPointModule = require(Moments.Flags.FFlagMomentsPersonalizedRecommendationsEntryPoint)
 local UseCreationEntryModule = require(Moments.Hooks.useCreationEntry)
 local UseUploadHostModule = require(Moments.Hooks.useUploadHost)
 local LogCreateIntentModule = require(Moments.Analytics.logCreateIntent)
 local GetUploadStoreModule = require(Moments.Stores.GetUploadStore)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
-local FFlagMomentsFeedAboveNavBar = SharedFlagsModule.FFlagMomentsFeedAboveNavBar
-local FFlagMomentsHideNavBarOnScroll = SharedFlagsModule.FFlagMomentsHideNavBarOnScroll
-local FIntMomentsNavBarHideAfterSwipes = SharedFlagsModule.FIntMomentsNavBarHideAfterSwipes
-local FFlagMomentsFixFeedForDeviceSafeInsets = SharedFlagsModule.FFlagMomentsFixFeedForDeviceSafeInsets
-local UseScrollAwayExposureModule = if SharedFlagsModule.FFlagMomentsScrollAwayIxpEnabled then require(Moments.Hooks.useScrollAwayExposure) else function() end
+local FFlagMomentsFeedAboveNavBarModule = require(Moments.Flags.FFlagMomentsFeedAboveNavBar)
+local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
+local FIntMomentsNavBarHideAfterSwipesModule = require(Moments.Flags.FIntMomentsNavBarHideAfterSwipes)
+local FFlagMomentsFixFeedForDeviceSafeInsetsModule = require(Moments.Flags.FFlagMomentsFixFeedForDeviceSafeInsets)
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
-local ShouldUseDeviceSafeInsets1 = FFlagMomentsFixFeedForDeviceSafeInsets and ShouldUseDeviceSafeInsets
+local ShouldUseDeviceSafeInsets1 = FFlagMomentsFixFeedForDeviceSafeInsetsModule and ShouldUseDeviceSafeInsets
 local GetImmersiveChromeStoreModule = require(Moments.Stores.GetImmersiveChromeStore)
 local MomentsLocalStorageModule = require(Parent.MomentsCommon.MomentsLocalStorage)
 local MomentsLocalStorageKeysModule = require(Parent.MomentsCommon.MomentsLocalStorageKeys)
 local UseMomentsSessionFunction = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession
 local CreateMomentsFeedSourceModule = require(Moments.Stores.GetMomentsStore.createMomentsFeedSource)
 local MomentsFeedTypeModule = require(Moments.Enums.MomentsFeedType)
-local FFlagMomentsFollowingFeed = SharedFlagsModule.FFlagMomentsFollowingFeed
-local FFlagMomentsRecommendationFeedType = SharedFlagsModule.FFlagMomentsRecommendationFeedType
-local UseFeedSelectionModule = if FFlagMomentsFollowingFeed then require(Moments.Hooks.useFeedSelection) else nil
-local FeedSwitchFadeModule = if FFlagMomentsFollowingFeed then require(Moments.Components.FeedSwitchFade) else nil
+local FFlagMomentsFollowingFeedModule = require(Moments.Flags.FFlagMomentsFollowingFeed)
+local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local UseFeedSelectionModule = if FFlagMomentsFollowingFeedModule then require(Moments.Hooks.useFeedSelection) else nil
+local FeedSwitchFadeModule = if FFlagMomentsFollowingFeedModule then require(Moments.Components.FeedSwitchFade) else nil
 local CreateSignalTrackerFunction = require(Moments.SignalTracker).createSignalTracker
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsCreateAvatarPosts = SharedFlagsModule.FFlagMomentsCreateAvatarPosts
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRenderAvatarPostsInFeed
 local FFlagMomentsPostFeedback = SharedFlagsModule.FFlagMomentsPostFeedback
-local FFlagMomentsPostFeedbackIxpEnabled = SharedFlagsModule.FFlagMomentsPostFeedbackIxpEnabled
+local FFlagMomentsPostFeedbackIxpEnabledModule = require(Moments.Flags.FFlagMomentsPostFeedbackIxpEnabled)
 local IsStudioModule = require(Parent.MomentsCommon.isStudio)
 local ReportModalCovering = require(Parent.MomentsCommon).Media.reportModalCovering
 local AccountSettingsCoveringModule = require(Moments.Components.Feed.accountSettingsCovering)
+local GetFFlagArgusStudioMockFeedModule = require(Moments.Flags.GetFFlagArgusStudioMockFeed)
 local CreateMockFeedSourceFunction = FeedModule.createMockFeedSource
 local SignalTracker = if FFlagEnableArgus then CreateSignalTrackerFunction() else nil
 local MomentUnavailableDialogModule = require(Moments.Components.MomentUnavailableDialog)
@@ -101,7 +101,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MomentsLocalStorageModule (copy), MomentsLocalStorageKeysModule (copy), UseScreenBottomInsetModule (copy), Callback (copy), UseFeedPlaybackActiveModule (copy), FFlagMomentsNavigationEvent (copy), UseMomentsTabIsVisibleModule (copy), SignalsReactModule (copy), GetMomentsPreferencesStoreModule (copy), UseMomentsSessionFunction (copy), UseMomentsHostFunction (copy), FFlagMomentsCreateAvatarPosts (copy), UseMomentsGatingFunction (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabled (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), IsStudioModule (copy), SharedFlagsModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), SignalTracker (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryFunction (copy), FFlagMomentsRecommendationFeedType (copy), MomentsFeedTypeModule (copy), FFlagMomentsFollowingFeed (copy), FFlagMomentsHideNavBarOnScroll (copy), MomentsCommonModule (copy), AppNavBarModule (copy), FIntMomentsNavBarHideAfterSwipes (copy), UseScrollAwayExposureModule (copy), GetImmersiveChromeStoreModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPoint (copy), AccountSettingsCoveringModule (copy), FFlagMomentsFixRecommendationImpressionLifecycle (copy), FFlagMomentsEngagementToasts (copy), UseNavigationFocusFunction (copy), UseEngagementToastSurfaceModule (copy), NavigationDestinationTypeModule (copy), LogCreateIntentModule (copy), UseFeedSelectionModule (copy), FFlagMomentsFlushDwellBeforeNavigation (copy), RoactNavigationModule (copy), RobloxAppEventsModule (copy), AppPage (copy), GetUploadStoreModule (copy), MomentsUpload (ref), Parent (copy), FireAnalyticsEventFunction (copy), EventNames (copy), TopBarModule (copy), FFlagMomentsFixFeedForDeviceSafeInsets (copy), ShouldUseDeviceSafeInsets (copy), MomentOverlayInsetContextModule (copy), FFlagMomentsFeedAboveNavBar (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ShouldUseDeviceSafeInsets1 (copy), ConstantsModule (copy), FeedSwitchFadeModule (copy), MomentsFeedSurfaceModule (copy), Moments (copy), MomentUnavailableDialogModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy)
+	-- upvalues: ReactModule (copy), MomentsLocalStorageModule (copy), MomentsLocalStorageKeysModule (copy), UseScreenBottomInsetModule (copy), Callback (copy), UseFeedPlaybackActiveModule (copy), FFlagMomentsNavigationEventModule (copy), UseMomentsTabIsVisibleModule (copy), SignalsReactModule (copy), GetMomentsPreferencesStoreModule (copy), UseMomentsSessionFunction (copy), UseMomentsHostFunction (copy), FFlagMomentsCreateAvatarPosts (copy), UseMomentsGatingFunction (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), IsStudioModule (copy), GetFFlagArgusStudioMockFeedModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), SignalTracker (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryFunction (copy), FFlagMomentsRecommendationFeedTypeModule (copy), MomentsFeedTypeModule (copy), FFlagMomentsFollowingFeedModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), MomentsCommonModule (copy), AppNavBarModule (copy), FIntMomentsNavBarHideAfterSwipesModule (copy), GetImmersiveChromeStoreModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), AccountSettingsCoveringModule (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsEngagementToastsModule (copy), UseNavigationFocusFunction (copy), UseEngagementToastSurfaceModule (copy), NavigationDestinationTypeModule (copy), LogCreateIntentModule (copy), UseFeedSelectionModule (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), RoactNavigationModule (copy), RobloxAppEventsModule (copy), AppPage (copy), GetUploadStoreModule (copy), MomentsUpload (ref), Parent (copy), FireAnalyticsEventFunction (copy), EventNames (copy), TopBarModule (copy), FFlagMomentsFixFeedForDeviceSafeInsetsModule (copy), ShouldUseDeviceSafeInsets (copy), MomentOverlayInsetContextModule (copy), FFlagMomentsFeedAboveNavBarModule (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ShouldUseDeviceSafeInsets1 (copy), ConstantsModule (copy), FeedSwitchFadeModule (copy), MomentsFeedSurfaceModule (copy), Moments (copy), MomentUnavailableDialogModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
 		-- upvalues: MomentsLocalStorageModule (upval), MomentsLocalStorageKeysModule (upval)
 		return not MomentsLocalStorageModule.getField(MomentsLocalStorageKeysModule.CreateTooltipSeen)
@@ -115,7 +115,7 @@ return function(p1)
 	local v1 = true
 	local UseSignalStateResult = false
 	
-	if FFlagMomentsNavigationEvent then
+	if FFlagMomentsNavigationEventModule then
 		v1 = UseMomentsTabIsVisibleModule()
 		UseSignalStateResult = SignalsReactModule.useSignalState(GetMomentsPreferencesStoreModule(false).getIsTeleporting)
 	end
@@ -131,7 +131,7 @@ return function(p1)
 		onExit = UseCreationEntryModuleResult.onExitCreation,
 		captureSource = UseCreationEntryModuleResult.captureSource,
 		postFeedback = if FFlagMomentsPostFeedback then true else nil,
-		logsPostFeedbackExposure = if FFlagMomentsPostFeedbackIxpEnabled then true else nil
+		logsPostFeedbackExposure = if FFlagMomentsPostFeedbackIxpEnabledModule then true else nil
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: SessionManager (upval), FunnelEventNames (upval), FireFunnelAnalyticsEventFunction (upval)
@@ -142,21 +142,21 @@ return function(p1)
 		UseStateResult2_1(true)
 	end, {})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: IsStudioModule (upval), SharedFlagsModule (upval), CreateMockFeedSourceFunction (upval), CreateMomentsFeedSourceModule (upval), UseMomentsSessionResult (copy), SignalTracker (upval), UseResult (copy)
-		return if IsStudioModule() and SharedFlagsModule.FFlagArgusStudioMockFeed then CreateMockFeedSourceFunction() else CreateMomentsFeedSourceModule(UseMomentsSessionResult.getMomentsSessionId, {
+		-- upvalues: IsStudioModule (upval), GetFFlagArgusStudioMockFeedModule (upval), CreateMockFeedSourceFunction (upval), CreateMomentsFeedSourceModule (upval), UseMomentsSessionResult (copy), SignalTracker (upval), UseResult (copy)
+		return if IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then CreateMockFeedSourceFunction() else CreateMomentsFeedSourceModule(UseMomentsSessionResult.getMomentsSessionId, {
 			signalTracker = SignalTracker,
 			onDeepLinkedMomentUnavailable = UseResult
 		})
 	end, { UseMomentsSessionResult, UseResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableArgus (upval), CreateRecommendationTelemetryFunction (upval), UseMomentsSessionResult (copy), SignalTracker (upval), FFlagMomentsRecommendationFeedType (upval), MomentsFeedTypeModule (upval)
+		-- upvalues: FFlagEnableArgus (upval), CreateRecommendationTelemetryFunction (upval), UseMomentsSessionResult (copy), SignalTracker (upval), FFlagMomentsRecommendationFeedTypeModule (upval), MomentsFeedTypeModule (upval)
 		return if FFlagEnableArgus then CreateRecommendationTelemetryFunction({
 			getMomentsSessionId = UseMomentsSessionResult.getMomentsSessionId,
 			signalTracker = SignalTracker,
-			feedType = if FFlagMomentsRecommendationFeedType then MomentsFeedTypeModule.Trending else nil
+			feedType = if FFlagMomentsRecommendationFeedTypeModule then MomentsFeedTypeModule.Trending else nil
 		}) else nil
 	end, { UseMomentsSessionResult })
-	local UseMemoResult2 = if FFlagMomentsRecommendationFeedType and FFlagMomentsFollowingFeed then ReactModule.useMemo(function()
+	local UseMemoResult2 = if FFlagMomentsRecommendationFeedTypeModule and FFlagMomentsFollowingFeedModule then ReactModule.useMemo(function()
 		-- upvalues: FFlagEnableArgus (upval), CreateRecommendationTelemetryFunction (upval), UseMomentsSessionResult (copy), SignalTracker (upval), MomentsFeedTypeModule (upval)
 		return if FFlagEnableArgus then CreateRecommendationTelemetryFunction({
 			getMomentsSessionId = UseMomentsSessionResult.getMomentsSessionId,
@@ -164,19 +164,18 @@ return function(p1)
 			feedType = MomentsFeedTypeModule.Following
 		}) else nil
 	end, { UseMomentsSessionResult }) else nil
-	local IsUseFormFactorResultMatch: boolean = if FFlagMomentsHideNavBarOnScroll then MomentsCommonModule.Hooks.useFormFactor() == MomentsCommonModule.Enums.FormFactor.MobilePortrait else false
-	local FIntMomentsNavBarHideAfterSwipes1 = if FFlagMomentsHideNavBarOnScroll and AppNavBarModule.getScrollAwayEnabled() and UseScreenBottomInsetModuleResult > 0 and IsUseFormFactorResultMatch then FIntMomentsNavBarHideAfterSwipes else nil
-	local IsFIntMomentsNavBarHideAfterSwipesAbove: boolean = FIntMomentsNavBarHideAfterSwipes1 ~= nil and FIntMomentsNavBarHideAfterSwipes1 > 0
-	UseScrollAwayExposureModule(v1, UseScreenBottomInsetModuleResult)
+	local IsUseFormFactorResultMatch: boolean = if FFlagMomentsHideNavBarOnScrollModule then MomentsCommonModule.Hooks.useFormFactor() == MomentsCommonModule.Enums.FormFactor.MobilePortrait else false
+	local FIntMomentsNavBarHideAfterSwipesModule1 = if FFlagMomentsHideNavBarOnScrollModule and AppNavBarModule.getScrollAwayEnabled() and UseScreenBottomInsetModuleResult > 0 and IsUseFormFactorResultMatch then FIntMomentsNavBarHideAfterSwipesModule else nil
+	local IsFIntMomentsNavBarHideAfterSwipesModuleAbove: boolean = FIntMomentsNavBarHideAfterSwipesModule1 ~= nil and FIntMomentsNavBarHideAfterSwipesModule1 > 0
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(GetImmersiveChromeStoreModule(false).getOverlayCovering)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(ReportModalCovering.getCovering)
-	local UseSignalStateResult3 = if FFlagMomentsPersonalizedRecommendationsEntryPoint then SignalsReactModule.useSignalState(AccountSettingsCoveringModule.getCovering) else false
+	local UseSignalStateResult3 = if FFlagMomentsPersonalizedRecommendationsEntryPointModule then SignalsReactModule.useSignalState(AccountSettingsCoveringModule.getCovering) else false
 	local NoUseSignalStateResult3 = not UseCreationEntryModuleResult.isCreating and (not UseSignalStateResult1 and (not UseStateResult1 and (not UseSignalStateResult2 and not UseSignalStateResult3)))
 	
-	if FFlagMomentsFixRecommendationImpressionLifecycle then
+	if FFlagMomentsFixRecommendationImpressionLifecycleModule then
 		NoUseSignalStateResult3 = NoUseSignalStateResult3 and UseFeedPlaybackActiveModuleResult
 	end
-	if FFlagMomentsEngagementToasts then
+	if FFlagMomentsEngagementToastsModule then
 		local Inverted = not (NoUseSignalStateResult3 and UseFeedPlaybackActiveModuleResult) or UseCreationEntryModuleResult.showFtux
 		local UseNavigationFocusResult = UseNavigationFocusFunction()
 		local UseMomentsTabIsVisibleModuleResult = UseMomentsTabIsVisibleModule()
@@ -192,7 +191,7 @@ return function(p1)
 		NoUseSignalStateResult3 = false
 		NoUseSignalStateResult3_1 = false
 	end
-	local ExperienceJoin = if FFlagMomentsNavigationEvent then if UseSignalStateResult then NavigationDestinationTypeModule.ExperienceJoin elseif UseCreationEntryModuleResult.isCreating then NavigationDestinationTypeModule.Create elseif UseSignalStateResult2 then NavigationDestinationTypeModule.Report elseif v1 then nil else NavigationDestinationTypeModule.Exit else nil
+	local ExperienceJoin = if FFlagMomentsNavigationEventModule then if UseSignalStateResult then NavigationDestinationTypeModule.ExperienceJoin elseif UseCreationEntryModuleResult.isCreating then NavigationDestinationTypeModule.Create elseif UseSignalStateResult2 then NavigationDestinationTypeModule.Report elseif v1 then nil else NavigationDestinationTypeModule.Exit else nil
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy)
 		local Current = UseRefResult.current
@@ -210,10 +209,10 @@ return function(p1)
 		end
 	end, {})
 	local UseResult3 = if FFlagMomentsCreateAvatarPosts then ReactModule.useCallback(function()
-		-- upvalues: LogCreateIntentModule (upval), FunnelEventNames (upval), FFlagMomentsNavigationEvent (upval), UseResult2 (copy), NavigationDestinationTypeModule (upval), OpenAvatarMomentsCreation (copy)
+		-- upvalues: LogCreateIntentModule (upval), FunnelEventNames (upval), FFlagMomentsNavigationEventModule (upval), UseResult2 (copy), NavigationDestinationTypeModule (upval), OpenAvatarMomentsCreation (copy)
 		LogCreateIntentModule(FunnelEventNames.CreationIntentSource.TopBar)
 		
-		if FFlagMomentsNavigationEvent then
+		if FFlagMomentsNavigationEventModule then
 			UseResult2(NavigationDestinationTypeModule.Create)
 		end
 		if OpenAvatarMomentsCreation ~= nil then
@@ -224,15 +223,15 @@ return function(p1)
 	local UseFeedSelectionModuleResult = if UseFeedSelectionModule == nil then nil else UseFeedSelectionModule({
 		trendingSource = UseMemoResult,
 		trendingTelemetry = UseMemoResult1,
-		followingTelemetry = if FFlagMomentsRecommendationFeedType then UseMemoResult2 else nil,
+		followingTelemetry = if FFlagMomentsRecommendationFeedTypeModule then UseMemoResult2 else nil,
 		refreshFeed = UseResult1,
 		flushView = UseResult2
 	})
 	local UseMemoResult3 = if UseFeedSelectionModuleResult == nil then UseMemoResult else UseFeedSelectionModuleResult.source
 	local UseMemoResult4 = if UseFeedSelectionModuleResult == nil then UseMemoResult1 else UseFeedSelectionModuleResult.telemetry
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagMomentsFlushDwellBeforeNavigation (upval), p1 (copy), RoactNavigationModule (upval), UseResult2 (copy)
-		if FFlagMomentsFlushDwellBeforeNavigation and p1.navigation.addListener ~= nil then
+		-- upvalues: FFlagMomentsFlushDwellBeforeNavigationModule (upval), p1 (copy), RoactNavigationModule (upval), UseResult2 (copy)
+		if FFlagMomentsFlushDwellBeforeNavigationModule and p1.navigation.addListener ~= nil then
 			local AddListenerResult = p1.navigation.addListener(RoactNavigationModule.Events.WillBlur, function()
 				-- upvalues: UseResult2 (upval)
 				UseResult2()
@@ -330,11 +329,11 @@ return function(p1)
 		UseCreationEntryModuleResult.onCreatePressed()
 	end, { UseCreationEntryModuleResult.onCreatePressed })
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), UseFeedSelectionModuleResult (copy), MomentsFeedTypeModule (upval), UseResult1 (copy), FFlagMomentsNavigationEvent (upval), NavigationDestinationTypeModule (upval)
+		-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), UseFeedSelectionModuleResult (copy), MomentsFeedTypeModule (upval), UseResult1 (copy), FFlagMomentsNavigationEventModule (upval), NavigationDestinationTypeModule (upval)
 		FireAnalyticsEventFunction(EventNames.FeedHomeButtonPressed)
 		
 		if UseFeedSelectionModuleResult == nil then
-			UseResult1(if FFlagMomentsNavigationEvent then NavigationDestinationTypeModule.Trending else nil)
+			UseResult1(if FFlagMomentsNavigationEventModule then NavigationDestinationTypeModule.Trending else nil)
 			
 			return
 		else
@@ -342,12 +341,12 @@ return function(p1)
 		end
 	end, { UseResult1, UseFeedSelectionModuleResult })
 	local UseResult8 = ReactModule.useCallback(function()
-		-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), OpenOwnMomentsFunction (copy), FFlagMomentsFlushDwellBeforeNavigation (upval), UseResult2 (copy), FFlagMomentsNavigationEvent (upval), NavigationDestinationTypeModule (upval)
+		-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), OpenOwnMomentsFunction (copy), FFlagMomentsFlushDwellBeforeNavigationModule (upval), UseResult2 (copy), FFlagMomentsNavigationEventModule (upval), NavigationDestinationTypeModule (upval)
 		FireAnalyticsEventFunction(EventNames.MyCreationButtonPressed)
 		
 		if OpenOwnMomentsFunction ~= nil then
-			if FFlagMomentsFlushDwellBeforeNavigation then
-				UseResult2(if FFlagMomentsNavigationEvent then NavigationDestinationTypeModule.MyMoments else nil)
+			if FFlagMomentsFlushDwellBeforeNavigationModule then
+				UseResult2(if FFlagMomentsNavigationEventModule then NavigationDestinationTypeModule.MyMoments else nil)
 			end
 			OpenOwnMomentsFunction()
 		end
@@ -388,7 +387,7 @@ return function(p1)
 	})
 	local YOffset = 0
 	
-	if FFlagMomentsFixFeedForDeviceSafeInsets then
+	if FFlagMomentsFixFeedForDeviceSafeInsetsModule then
 		local UseDeviceInsetsResult = MomentsCommonModule.Hooks.useDeviceInsets()
 		YOffset = if ShouldUseDeviceSafeInsets then UseDeviceInsetsResult.top else 0
 	end
@@ -409,11 +408,11 @@ return function(p1)
 			controllerRef = UseRefResult,
 			header = UseMemoResult41,
 			renderFeedContainer = ReactModule.useCallback(function(Feed)
-				-- upvalues: ReactModule (upval), MomentOverlayInsetContextModule (upval), UseScreenBottomInsetModuleResult (copy), IsFIntMomentsNavBarHideAfterSwipesAbove (copy), AppNavBarModule (upval), FFlagMomentsFeedAboveNavBar (upval), View (upval), FFlagMomentsRenderAvatarPostsInFeed (upval), ShouldUseDeviceSafeInsets1 (upval), YOffset (ref), ConstantsModule (upval), FeedSwitchFadeModule (upval), UseFeedSelectionModuleResult (copy)
+				-- upvalues: ReactModule (upval), MomentOverlayInsetContextModule (upval), UseScreenBottomInsetModuleResult (copy), IsFIntMomentsNavBarHideAfterSwipesModuleAbove (copy), AppNavBarModule (upval), FFlagMomentsFeedAboveNavBarModule (upval), View (upval), FFlagMomentsRenderAvatarPostsInFeed (upval), ShouldUseDeviceSafeInsets1 (upval), YOffset (ref), ConstantsModule (upval), FeedSwitchFadeModule (upval), UseFeedSelectionModuleResult (copy)
 				local Element = ReactModule.createElement(MomentOverlayInsetContextModule.Context.Provider, { value = UseScreenBottomInsetModuleResult }, { Feed = Feed })
 				local RatioContext = MomentOverlayInsetContextModule.RatioContext
 				
-				if IsFIntMomentsNavBarHideAfterSwipesAbove and RatioContext ~= nil then
+				if IsFIntMomentsNavBarHideAfterSwipesModuleAbove and RatioContext ~= nil then
 					Element = ReactModule.createElement(RatioContext.Provider, {
 						value = AppNavBarModule.VisibilityControl.getFooterBinding()
 					}, { Feed = Element })
@@ -424,7 +423,7 @@ return function(p1)
 					tag = { ["size-full"] = not ShouldUseDeviceSafeInsets1 },
 					Position = if ShouldUseDeviceSafeInsets1 then UDim2.fromOffset(0, -YOffset) else nil,
 					Size = if ShouldUseDeviceSafeInsets1 then UDim2.new(1, 0, 1, YOffset) else nil,
-					padding = if FFlagMomentsFeedAboveNavBar and not IsFIntMomentsNavBarHideAfterSwipesAbove then { bottom = UDim.new(0, UseScreenBottomInsetModuleResult) } else nil,
+					padding = if FFlagMomentsFeedAboveNavBarModule and not IsFIntMomentsNavBarHideAfterSwipesModuleAbove then { bottom = UDim.new(0, UseScreenBottomInsetModuleResult) } else nil,
 					ZIndex = ConstantsModule.DisplayOrder.Feed
 				}, {
 					Feed = Element,
@@ -437,11 +436,11 @@ return function(p1)
 				UseScreenBottomInsetModuleResult,
 				YOffset,
 				UseFeedSelectionModuleResult,
-				IsFIntMomentsNavBarHideAfterSwipesAbove
+				IsFIntMomentsNavBarHideAfterSwipesModuleAbove
 			}),
 			emptyState = if UseFeedSelectionModuleResult == nil then nil else UseFeedSelectionModuleResult.emptyState,
 			caughtUpState = if UseFeedSelectionModuleResult == nil then nil else UseFeedSelectionModuleResult.caughtUpState,
-			appNavBarHideAfterSwipes = FIntMomentsNavBarHideAfterSwipes1
+			appNavBarHideAfterSwipes = FIntMomentsNavBarHideAfterSwipesModule1
 		}),
 		Search = if CallbackResult.isOpen and CallbackResult.provider ~= nil then ReactModule.createElement(View, {
 			tag = "size-full",

@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("ExpChatTCWDisplayColor", false) and game:GetEngineFeature("EnableTextChatDisplayColor")

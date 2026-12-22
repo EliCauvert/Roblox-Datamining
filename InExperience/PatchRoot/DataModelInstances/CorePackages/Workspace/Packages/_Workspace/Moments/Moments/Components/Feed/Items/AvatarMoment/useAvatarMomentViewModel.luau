@@ -3,7 +3,6 @@ local Parent = Moments.Parent
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local ReactModule = require(Parent.React)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -16,9 +15,9 @@ local MomentsHostContextModule = require(Moments.MomentsHostContext)
 local ObserveGuiOnScreenModule = require(script.Parent.observeGuiOnScreen)
 local VerticalPagerModule = require(Moments.Components.VerticalPager)
 local GetAvatarSceneStageModule = require(script.Parent.getAvatarSceneStage)
-local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
-local FFlagMomentsAvatarSceneStage = SharedFlagsModule.FFlagMomentsAvatarSceneStage
-local FFlagMomentsAvatarUnthrottleFramerate = SharedFlagsModule.FFlagMomentsAvatarUnthrottleFramerate
+local FFlagProfileRenderAvatarMoments = require(Parent.SharedFlags).FFlagProfileRenderAvatarMoments
+local FFlagMomentsAvatarSceneStageModule = require(Moments.Flags.FFlagMomentsAvatarSceneStage)
+local FFlagMomentsAvatarUnthrottleFramerateModule = require(Moments.Flags.FFlagMomentsAvatarUnthrottleFramerate)
 local UseAvatarMomentFramerateHoldModule = require(script.Parent.useAvatarMomentFramerateHold)
 local _CFrame = CFrame.new(0, 2000, 0)
 
@@ -55,7 +54,7 @@ local _ = function(p1)
 end
 
 return function(p1)
-	-- upvalues: FeedContextModule (copy), SignalsReactModule (copy), ReactModule (copy), MomentsCommonModule (copy), SignalsModule (copy), FFlagMomentsAvatarUnthrottleFramerate (copy), UseAvatarMomentFramerateHoldModule (copy), FFlagProfileRenderAvatarMoments (copy), FFlagMomentsAvatarSceneStage (copy), MomentsHostContextModule (copy), Workspace (copy), _CFrame (copy), RunService (copy), DecodeInlineMomentSceneModule (copy), Parent (copy), ObserveGuiOnScreenModule (copy), GetAvatarSceneStageModule (copy), VerticalPagerModule (copy)
+	-- upvalues: FeedContextModule (copy), SignalsReactModule (copy), ReactModule (copy), MomentsCommonModule (copy), SignalsModule (copy), FFlagMomentsAvatarUnthrottleFramerateModule (copy), UseAvatarMomentFramerateHoldModule (copy), FFlagProfileRenderAvatarMoments (copy), FFlagMomentsAvatarSceneStageModule (copy), MomentsHostContextModule (copy), Workspace (copy), _CFrame (copy), RunService (copy), DecodeInlineMomentSceneModule (copy), Parent (copy), ObserveGuiOnScreenModule (copy), GetAvatarSceneStageModule (copy), VerticalPagerModule (copy)
 	local UseFeedResult = FeedContextModule.useFeed()
 	local GetCurrentIndex = UseFeedResult.getCurrentIndex
 	assert(GetCurrentIndex ~= nil, "Avatar Moments require the flag-gated feed index")
@@ -72,7 +71,7 @@ return function(p1)
 	end, { UseMomentMediaControllerResult })))
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(false)
-	local UseAvatarMomentFramerateHoldModuleResult = if FFlagMomentsAvatarUnthrottleFramerate then UseAvatarMomentFramerateHoldModule(UseRefResult2) else nil
+	local UseAvatarMomentFramerateHoldModuleResult = if FFlagMomentsAvatarUnthrottleFramerateModule then UseAvatarMomentFramerateHoldModule(UseRefResult2) else nil
 	local UseResult = ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult1 (copy), UseRefResult2 (copy), UseAvatarMomentFramerateHoldModuleResult (copy)
 		local Current1 = UseRefResult1.current
@@ -91,15 +90,15 @@ return function(p1)
 	end, { UseAvatarMomentFramerateHoldModuleResult })
 	local IsUseSignalStateResultMatch: boolean = UseFeedResult.isPlaybackActive and UseSignalStateResult == p1.index
 	local FeedItemId = Moment.recommendationMetadata.feedItemId
-	local UseRefResult3 = if FFlagProfileRenderAvatarMoments or FFlagMomentsAvatarSceneStage then ReactModule.useRef(nil) else nil
-	local UseRefResult4 = if FFlagMomentsAvatarSceneStage then ReactModule.useRef(nil) else nil
-	local UseRefResult5 = if FFlagMomentsAvatarSceneStage then ReactModule.useRef(nil) else nil
+	local UseRefResult3 = if FFlagProfileRenderAvatarMoments or FFlagMomentsAvatarSceneStageModule then ReactModule.useRef(nil) else nil
+	local UseRefResult4 = if FFlagMomentsAvatarSceneStageModule then ReactModule.useRef(nil) else nil
+	local UseRefResult5 = if FFlagMomentsAvatarSceneStageModule then ReactModule.useRef(nil) else nil
 	local UseMomentsHostResult = if FFlagProfileRenderAvatarMoments then MomentsHostContextModule.useMomentsHost() else nil
 	local NoUseMomentsHostResult: boolean = UseMomentsHostResult == nil or UseMomentsHostResult.isTopShell ~= false
 	local IsUseSignalStateResultMatch1: boolean = if FFlagProfileRenderAvatarMoments then NoUseMomentsHostResult and UseSignalStateResult == p1.index else IsUseSignalStateResultMatch
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagMomentsAvatarSceneStage (upval), IsUseSignalStateResultMatch1 (copy), UseMomentMediaControllerResult (copy), UseRefResult (copy), Workspace (upval), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (copy), p1 (copy), DecodeInlineMomentSceneModule (upval), Parent (upval), MomentsCommonModule (upval), UseFeedResult (copy), Moment (copy), FeedItemId (copy), UseRefResult3 (copy), FFlagProfileRenderAvatarMoments (upval), UseRefResult1 (copy), UseRefResult2 (copy), ObserveGuiOnScreenModule (upval), UseResult (copy)
-		if FFlagMomentsAvatarSceneStage then return end
+		-- upvalues: FFlagMomentsAvatarSceneStageModule (upval), IsUseSignalStateResultMatch1 (copy), UseMomentMediaControllerResult (copy), UseRefResult (copy), Workspace (upval), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (copy), p1 (copy), DecodeInlineMomentSceneModule (upval), Parent (upval), MomentsCommonModule (upval), UseFeedResult (copy), Moment (copy), FeedItemId (copy), UseRefResult3 (copy), FFlagProfileRenderAvatarMoments (upval), UseRefResult1 (copy), UseRefResult2 (copy), ObserveGuiOnScreenModule (upval), UseResult (copy)
+		if FFlagMomentsAvatarSceneStageModule then return end
 		if not IsUseSignalStateResultMatch1 or UseMomentMediaControllerResult == nil then return end
 		local SetExternalBaseReadinessFunction: (any) -> () = UseMomentMediaControllerResult.setExternalBaseReadiness
 		assert(SetExternalBaseReadinessFunction ~= nil, "Avatar Moments require external-base readiness")
@@ -312,7 +311,7 @@ return function(p1)
 		UseAvatarMomentFramerateHoldModuleResult
 	})
 	
-	if FFlagMomentsAvatarSceneStage then
+	if FFlagMomentsAvatarSceneStageModule then
 		ReactModule.useEffect(function()
 			-- upvalues: UseRefResult3 (copy), GetAvatarSceneStageModule (upval)
 			local Current = if UseRefResult3 == nil then nil else UseRefResult3.current

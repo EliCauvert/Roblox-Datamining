@@ -1,10 +1,7 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct)
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+﻿local FFlagBuildExperienceManageDevProductModule = require(script:FindFirstAncestor("BuildExperience").Flags.FFlagBuildExperienceManageDevProduct)
 local _ = require(script.Parent.chatTypes)
 
-local function hasPendingLocalToolResponse(p1): boolean
+return function(p1): boolean
 	-- upvalues: FFlagBuildExperienceManageDevProductModule (copy)
 	for i in p1.askUserByToolCallId do
 		if not p1.submittedToolCallIds[i] then
@@ -25,5 +22,3 @@ local function hasPendingLocalToolResponse(p1): boolean
 	end
 	return false
 end
-
-return if FFlagBuildExperienceUseBuildUIModule and FFlagBuildExperienceManageDevProductModule then require(Parent.BuildUI).ChatCore.hasPendingLocalToolResponse else hasPendingLocalToolResponse

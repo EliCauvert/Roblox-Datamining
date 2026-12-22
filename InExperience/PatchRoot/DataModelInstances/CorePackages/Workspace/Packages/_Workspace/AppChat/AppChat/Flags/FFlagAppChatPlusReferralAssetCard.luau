@@ -1,3 +1,4 @@
-﻿local FFlagEnablePlusReferralLandingSheet = require(script:FindFirstAncestor("AppChat").Parent.SharedFlags).FFlagEnablePlusReferralLandingSheet
+﻿local FFlagAppChatResolveShareLinkV2Module = require(script.Parent.FFlagAppChatResolveShareLinkV2)
+local FFlagEnablePlusReferralLandingSheet = require(script:FindFirstAncestor("AppChat").Parent.SharedFlags).FFlagEnablePlusReferralLandingSheet
 
-return game:DefineFastFlag("AppChatPlusReferralAssetCard", false) and FFlagEnablePlusReferralLandingSheet
+return game:DefineFastFlag("AppChatPlusReferralAssetCard", false) and (FFlagAppChatResolveShareLinkV2Module and FFlagEnablePlusReferralLandingSheet)

@@ -5,6 +5,25 @@ return {
 	canRenderNativeMoments = function(p1)
 		return p1.isTabEnabled or p1.isFlyoutEntryEnabled and p1.platformIntegrationEnabled
 	end,
+	Flags = {
+		GetFFlagEnableMomentTextGeneration = require(script.Flags.GetFFlagEnableMomentTextGeneration),
+		GetFFlagMomentsCreationSaveDraft = require(script.Flags.GetFFlagMomentsCreationSaveDraft),
+		GetFFlagMomentsStickerButton = require(script.Flags.GetFFlagMomentsStickerButton),
+		FFlagMomentsFeedMediaLoadAttemptedEvent = require(script.Flags.FFlagMomentsFeedMediaLoadAttemptedEvent),
+		FFlagMomentsVideoPermissionContextFix = require(script.Flags.FFlagMomentsVideoPermissionContextFix),
+		FFlagMomentTextGenerationFilteredSignal = require(script.Flags.FFlagMomentTextGenerationFilteredSignal),
+		FFlagMomentsCreationGalleryExitAnalytics = require(script.Flags.FFlagMomentsCreationGalleryExitAnalytics),
+		FFlagMomentsTextOverlayV2Redesign = require(script.Flags.FFlagMomentsTextOverlayV2Redesign),
+		FFlagMomentsSmartVideoFill = require(script.Flags.FFlagMomentsSmartVideoFill),
+		FFlagMomentsAudioSaveButton = require(script.Flags.FFlagMomentsAudioSaveButton),
+		FFlagMomentsParentTimeLimit = require(script.Flags.FFlagMomentsParentTimeLimit),
+		FFlagMomentsTextOverlayChipGrowAboveKeyboard = require(script.Flags.FFlagMomentsTextOverlayChipGrowAboveKeyboard),
+		FFlagMomentsTextOverlayEdgeClipFix = require(script.Flags.FFlagMomentsTextOverlayEdgeClipFix),
+		GetFFlagMomentsUseUploadPostAsync = require(script.Flags.GetFFlagMomentsUseUploadPostAsync),
+		GetFFlagMomentsCoachmarkPersistence = require(script.Flags.GetFFlagMomentsCoachmarkPersistence),
+		GetFIntMomentsCoachmarkMaxImpressions = require(script.Flags.GetFIntMomentsCoachmarkMaxImpressions),
+		GetFIntMomentsCoachmarkAutoDismissSeconds = require(script.Flags.GetFIntMomentsCoachmarkAutoDismissSeconds)
+	},
 	Components = {
 		GradientBackdrop = require(script.Components.GradientBackdrop),
 		MusicThumbnailIcon = require(script.Components.MusicThumbnailIcon),

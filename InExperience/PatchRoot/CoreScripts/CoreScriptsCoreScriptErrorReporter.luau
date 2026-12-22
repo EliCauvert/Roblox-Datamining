@@ -1,11 +1,9 @@
-﻿local CoreGui = game:GetService("CoreGui")
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local ScriptContext = game:GetService("ScriptContext")
-local CoreScriptErrorReportingFlagsModule = require(CoreGui.RobloxGui.Modules.ErrorReporting.CoreScriptErrorReportingFlags)
-local FFlagCoreScriptErrorCounterIgnoreReporterSampling = CoreScriptErrorReportingFlagsModule.FFlagCoreScriptErrorCounterIgnoreReporterSampling
-local FFlagCoreScriptErrorReporterStartTracking = CoreScriptErrorReportingFlagsModule.FFlagCoreScriptErrorReporterStartTracking
-local RobloxGui = CoreGui.RobloxGui
+local CoreScriptErrorCounterIgnoreReporterSampling = game:DefineFastFlag("CoreScriptErrorCounterIgnoreReporterSampling", false)
+local CoreScriptErrorReporterStartTracking = game:DefineFastFlag("CoreScriptErrorReporterStartTracking", false)
+local RobloxGui = game:GetService("CoreGui").RobloxGui
 local RateLimiterModule = require(RobloxGui.Modules.ErrorReporting.RateLimiter)
 local PiiFilterModule = require(RobloxGui.Modules.ErrorReporting.PiiFilter)
 local LuaCoreScriptsErrorV2CounterConfigModule = require(RobloxGui.Modules.ErrorReporting.LuaCoreScriptsErrorV2CounterConfig)
@@ -15,85 +13,77 @@ local CreateCoreScriptSentryReporterModule = require(RobloxGui.Modules.ErrorRepo
 local Default = require(CorePackages.Workspace.Packages.LoggingProtocol).default
 local SessionWithErrorReporter = require(CorePackages.Workspace.Packages.AppObservability).SessionWithErrorReporter
 local LuaCoreScriptsSessionWithErrorConfigModule = require(RobloxGui.Modules.ErrorReporting.LuaCoreScriptsSessionWithErrorConfig)
+game:DefineFastInt("CoreScriptBacktracePIIFilterEraseTimeoutSeconds", 300)
+game:DefineFastFlag("CoreScriptBacktraceRepeatedErrorRateLimiting", true)
+game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitCount", 5)
+game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitPeriod", 60)
+game:DefineFastInt("CoreScriptBacktraceRepeatedErrorRateLimitProcessIntervalTenths", 10)
+local CoreScriptSentryDsn = game:DefineFastString("CoreScriptSentryDsn", "")
+local CoreScriptSentryRolloutPercentage: number = game:DefineFastInt("CoreScriptSentryRolloutPercentage", 0)
 
-if game:DefineFastFlag("CoreScriptErrorReporterSharedSetup", false) then
-	local Callback, v1 = require(RobloxGui.Modules.ErrorReporting.createCoreScriptErrorReporter)({})
+local function _(): boolean
+	-- upvalues: CoreScriptSentryRolloutPercentage (copy)
+	return math.random(1, 100) <= math.clamp(CoreScriptSentryRolloutPercentage, 0, 100)
+end
+
+local IsRandomValueBelow: boolean = CoreScriptSentryDsn ~= "" and math.random(1, 100) <= math.clamp(CoreScriptSentryRolloutPercentage, 0, 100)
+
+if IsRandomValueBelow or CoreScriptErrorCounterIgnoreReporterSampling then
+	local CoreScriptReportProcessorModule, CoreScriptReportProcessorModule2 = CreateCoreScriptReportProcessorModule()
+	local NewPiiFilter = PiiFilterModule.new({
+		eraseTimeout = game:GetFastInt("CoreScriptBacktracePIIFilterEraseTimeoutSeconds")
+	})
 	
-	if Callback ~= nil then
-		ScriptContext.ErrorDetailed:Connect(Callback)
+	if CoreScriptErrorReporterStartTracking then
+		NewPiiFilter:startTracking()
 	end
-	if v1 ~= nil then
-		v1.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
+	local NewRateLimiter = if game:GetFastFlag("CoreScriptBacktraceRepeatedErrorRateLimiting") then RateLimiterModule.new({
+		period = game:GetFastInt("CoreScriptBacktraceRepeatedErrorRateLimitPeriod"),
+		threshold = game:GetFastInt("CoreScriptBacktraceRepeatedErrorRateLimitCount"),
+		processInterval = game:GetFastInt("CoreScriptBacktraceRepeatedErrorRateLimitProcessIntervalTenths") / 10
+	}) else nil
+	
+	if CoreScriptErrorReporterStartTracking and NewRateLimiter ~= nil then
+		NewRateLimiter:startDecrementClock()
 	end
-	return
-else
-	local FStringCoreScriptSentryDsn = CoreScriptErrorReportingFlagsModule.FStringCoreScriptSentryDsn
-	local FIntCoreScriptSentryRolloutPercentage: number = CoreScriptErrorReportingFlagsModule.FIntCoreScriptSentryRolloutPercentage
+	local NewSessionWithErrorReporter = SessionWithErrorReporter.new(LuaCoreScriptsSessionWithErrorConfigModule, 300, nil)
+	local Reporters = {}
 	
-	local function _(): boolean
-		-- upvalues: FIntCoreScriptSentryRolloutPercentage (copy)
-		return math.random(1, 100) <= math.clamp(FIntCoreScriptSentryRolloutPercentage, 0, 100)
-	end
-	
-	local IsRandomValueBelow: boolean = FStringCoreScriptSentryDsn ~= "" and math.random(1, 100) <= math.clamp(FIntCoreScriptSentryRolloutPercentage, 0, 100)
-	
-	if IsRandomValueBelow or FFlagCoreScriptErrorCounterIgnoreReporterSampling then
-		local CoreScriptReportProcessorModule, CoreScriptReportProcessorModule2 = CreateCoreScriptReportProcessorModule()
-		local NewPiiFilter = PiiFilterModule.new({
-			eraseTimeout = CoreScriptErrorReportingFlagsModule.FIntCoreScriptBacktracePIIFilterEraseTimeoutSeconds
+	if IsRandomValueBelow then
+		local CoreScriptSentryReporterModule = CreateCoreScriptSentryReporterModule({
+			dsn = CoreScriptSentryDsn,
+			processErrorReportMethod = CoreScriptReportProcessorModule
 		})
 		
-		if FFlagCoreScriptErrorReporterStartTracking then
-			NewPiiFilter:startTracking()
+		if CoreScriptSentryReporterModule ~= nil then
+			table.insert(Reporters, CoreScriptSentryReporterModule)
 		end
-		local NewRateLimiter = if CoreScriptErrorReportingFlagsModule.FFlagCoreScriptBacktraceRepeatedErrorRateLimiting then RateLimiterModule.new({
-			period = CoreScriptErrorReportingFlagsModule.FIntCoreScriptBacktraceRepeatedErrorRateLimitPeriod,
-			threshold = CoreScriptErrorReportingFlagsModule.FIntCoreScriptBacktraceRepeatedErrorRateLimitCount,
-			processInterval = CoreScriptErrorReportingFlagsModule.FIntCoreScriptBacktraceRepeatedErrorRateLimitProcessIntervalTenths / 10
-		}) else nil
-		
-		if FFlagCoreScriptErrorReporterStartTracking and NewRateLimiter ~= nil then
-			NewRateLimiter:startDecrementClock()
-		end
-		local NewSessionWithErrorReporter = SessionWithErrorReporter.new(LuaCoreScriptsSessionWithErrorConfigModule, 300, nil)
-		local Reporters = {}
-		
-		if IsRandomValueBelow then
-			local CoreScriptSentryReporterModule = CreateCoreScriptSentryReporterModule({
-				dsn = FStringCoreScriptSentryDsn,
-				processErrorReportMethod = CoreScriptReportProcessorModule
-			})
+	end
+	local CoreScriptErrorHandlerModule = CreateCoreScriptErrorHandlerModule({
+		piiFilter = NewPiiFilter,
+		rateLimiter = NewRateLimiter,
+		reporters = Reporters,
+		onErrorReported = function()
+			-- upvalues: Default (copy), LuaCoreScriptsErrorV2CounterConfigModule (copy), Reporters (copy), NewSessionWithErrorReporter (copy)
+			Default:logRobloxTelemetryCounter(LuaCoreScriptsErrorV2CounterConfigModule, 1)
 			
-			if CoreScriptSentryReporterModule ~= nil then
-				table.insert(Reporters, CoreScriptSentryReporterModule)
+			if #Reporters > 0 then
+				NewSessionWithErrorReporter:reportEvent(1, nil, "ERROR")
 			end
 		end
-		local CoreScriptErrorHandlerModule = CreateCoreScriptErrorHandlerModule({
-			piiFilter = NewPiiFilter,
-			rateLimiter = NewRateLimiter,
-			reporters = Reporters,
-			onErrorReported = function()
-				-- upvalues: Default (copy), LuaCoreScriptsErrorV2CounterConfigModule (copy), Reporters (copy), NewSessionWithErrorReporter (copy)
-				Default:logRobloxTelemetryCounter(LuaCoreScriptsErrorV2CounterConfigModule, 1)
-				
-				if #Reporters > 0 then
-					NewSessionWithErrorReporter:reportEvent(1, nil, "ERROR")
-				end
+	})
+	
+	if #Reporters > 0 or CoreScriptErrorCounterIgnoreReporterSampling then
+		ScriptContext.ErrorDetailed:Connect(function(...)
+			-- upvalues: CoreScriptErrorHandlerModule (copy)
+			local Success, Result = pcall(CoreScriptErrorHandlerModule, ...)
+			
+			if not Success then
+				warn(("CoreScript error reporter failed to handle an error:\n%s"):format(Result))
 			end
-		})
-		
-		if #Reporters > 0 or FFlagCoreScriptErrorCounterIgnoreReporterSampling then
-			ScriptContext.ErrorDetailed:Connect(function(...)
-				-- upvalues: CoreScriptErrorHandlerModule (copy)
-				local Success, Result = pcall(CoreScriptErrorHandlerModule, ...)
-				
-				if not Success then
-					warn(("CoreScript error reporter failed to handle an error:\n%s"):format(Result))
-				end
-			end)
-		end
-		if IsRandomValueBelow then
-			CoreScriptReportProcessorModule2.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
-		end
+		end)
+	end
+	if IsRandomValueBelow then
+		CoreScriptReportProcessorModule2.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
 	end
 end

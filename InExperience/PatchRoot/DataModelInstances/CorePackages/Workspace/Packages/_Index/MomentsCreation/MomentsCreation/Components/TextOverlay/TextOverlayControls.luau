@@ -1,8 +1,8 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
+local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local Button = FoundationModule.Button
@@ -11,18 +11,18 @@ local Slider = FoundationModule.Slider
 local View = FoundationModule.View
 local UseCallbackFunction = ReactModule.useCallback
 local UseMemoFunction = ReactModule.useMemo
-local UseDeviceInsetsFunction = require(Parent.MomentsCommon).Hooks.useDeviceInsets
+local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local ConstantsModule = require(MomentsCreation.Constants)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
-local FFlagMomentsTextOverlayTopNav = SharedFlagsModule.FFlagMomentsTextOverlayTopNav
+local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayTopNavModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayTopNav)
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), FFlagMomentsTextOverlayTopNav (copy), ReactModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), Button (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), FFlagMomentsTextOverlayTopNavModule (copy), ReactModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), Button (copy)
 	local Controller = p1.controller
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
@@ -67,7 +67,7 @@ return function(p1)
 		Controller.commitActiveTool()
 	end, { Controller })
 	
-	return if FFlagMomentsTextOverlayTopNav then nil else ReactModule.createElement(View, {
+	return if FFlagMomentsTextOverlayTopNavModule then nil else ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
 		LayoutOrder = p1.layoutOrder,
 		padding = {

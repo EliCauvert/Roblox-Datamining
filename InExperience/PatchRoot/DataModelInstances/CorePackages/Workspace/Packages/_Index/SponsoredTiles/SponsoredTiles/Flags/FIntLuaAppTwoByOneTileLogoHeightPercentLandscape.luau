@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("LuaAppTwoByOneTileLogoHeightPercentLandscape", 20)

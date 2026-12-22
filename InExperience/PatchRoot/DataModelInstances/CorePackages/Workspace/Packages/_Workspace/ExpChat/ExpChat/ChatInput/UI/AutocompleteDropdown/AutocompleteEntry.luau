@@ -1,20 +1,14 @@
 ﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local ReactModule = require(ExpChat.Parent.React)
 local Parent = ExpChat.Parent
-local FFlagExpChatLoadEmojiListOnFirstUseModule = require(ExpChat.Flags.FFlagExpChatLoadEmojiListOnFirstUse)
-local EmojiListModule = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else require(Parent.EmojiList)
+local EmojiListModule = require(Parent.EmojiList)
 local UseCursorFunction = require(Parent.UIBlox).App.SelectionCursor.useCursor
 local ConfigModule = require(ExpChat.Config)
 local PresetEntryTextModule = require(ExpChat.Autocomplete.PresetEntryText)
 local FFlagExpChatPresetChatAutocompleteEnabledModule = require(ExpChat.Flags.FFlagExpChatPresetChatAutocompleteEnabled)
 
 return function(p1)
-	-- upvalues: UseCursorFunction (copy), FFlagExpChatLoadEmojiListOnFirstUseModule (copy), EmojiListModule (ref), Parent (copy), ReactModule (copy), ConfigModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), PresetEntryTextModule (copy)
-	local UseCursorResult = UseCursorFunction()
-	
-	if FFlagExpChatLoadEmojiListOnFirstUseModule and p1.autocompleteType == "emojis" then
-		EmojiListModule = require(Parent.EmojiList)
-	end
+	-- upvalues: UseCursorFunction (copy), ReactModule (copy), ConfigModule (copy), EmojiListModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), PresetEntryTextModule (copy)
 	return ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.new(1, 0, 0, ConfigModule.AutocompleteEntryDefaultSizeY),
@@ -27,7 +21,7 @@ return function(p1)
 			Size = UDim2.new(1, 0, 1, if p1.isDividerVisible then -1 else 0),
 			BackgroundTransparency = p1.setTransparency(p1.layoutOrder == p1.selectedIndex and ConfigModule.AutocompleteSelectedTransparency or 1, p1.transparencyValue),
 			BackgroundColor3 = p1.layoutOrder == p1.selectedIndex and ConfigModule.AutocompleteSelectedColor or nil,
-			SelectionImageObject = UseCursorResult,
+			SelectionImageObject = UseCursorFunction(),
 			Text = "",
 			ZIndex = 3,
 			[ReactModule.Event.Activated] = p1.onAutocompleteSelected

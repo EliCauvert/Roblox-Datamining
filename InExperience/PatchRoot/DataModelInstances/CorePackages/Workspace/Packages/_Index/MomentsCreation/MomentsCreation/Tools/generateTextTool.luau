@@ -1,11 +1,12 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local DialogTypeModule = require(MomentsCreation.Enums.DialogType)
-local GetFFlagMomentsGenerateTextInTextOverlayFunction = SharedFlagsModule.GetFFlagMomentsGenerateTextInTextOverlay
+local GetFFlagMomentsTextGenTonePickerModule = require(MomentsCreation.Flags.GetFFlagMomentsTextGenTonePicker)
+local GetFFlagMomentsGenerateTextInTextOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsGenerateTextInTextOverlay)
+local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
 
 return {
 	kind = "generateText",
@@ -14,17 +15,17 @@ return {
 		localizationKey = "Feature.Moments.Action.GenerateText",
 		icon = BuilderIconsModule.Icon.TagSparkle,
 		analyticsEvent = MomentsCommonModule.Analytics.EventNames.EditingFlowGenerateTextButtonPressed,
-		order = if SharedFlagsModule.FFlagEnableMomentTextGeneration then 5 else 4
+		order = if GetFFlagEnableMomentTextGenerationFunction() then 5 else 4
 	},
 	supportedCaptureTypes = { Enum.CaptureType.Video },
 	isAvailable = function(p1): boolean
-		-- upvalues: GetFFlagMomentsGenerateTextInTextOverlayFunction (copy)
-		return not GetFFlagMomentsGenerateTextInTextOverlayFunction() and p1.canGenerateText == true
+		-- upvalues: GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
+		return not GetFFlagMomentsGenerateTextInTextOverlayModule() and p1.canGenerateText == true
 	end,
 	apply = function(p1)
-		-- upvalues: SharedFlagsModule (copy), DialogTypeModule (copy)
+		-- upvalues: GetFFlagMomentsTextGenTonePickerModule (copy), DialogTypeModule (copy)
 		local IsStudio = game:GetService("RunService"):IsStudio()
-		local CaptureServiceMomentTextToneEngineFeature = SharedFlagsModule.FFlagMomentsTextGenTonePicker and (game:GetEngineFeature("CaptureServiceMomentTextTone") or IsStudio)
+		local CaptureServiceMomentTextToneEngineFeature = GetFFlagMomentsTextGenTonePickerModule() and (game:GetEngineFeature("CaptureServiceMomentTextTone") or IsStudio)
 		
 		if CaptureServiceMomentTextToneEngineFeature then
 			p1.showModal({

@@ -1,39 +1,35 @@
 ﻿local HttpService = game:GetService("HttpService")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local Analytics = require(Parent.MomentsCommon).Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
-local RecommendationSource = Analytics.RecommendationSource
 local ConstantsModule = require(Moments.Constants)
 local ConstantsModule1 = require(Moments.ExperienceDetailsSheet.Constants)
 local _ = require(Moments.ExperienceDetailsSheet.Types)
 local EmitRecommendationActionModule = require(Moments.Analytics.emitRecommendationAction)
-local RecommendationFeedTypeModule = require(Moments.Analytics.RecommendationFeedType)
 local MomentsFeedTypeModule = require(Moments.Enums.MomentsFeedType)
 local UseMomentsSessionFunction = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 local SessionUtilModule = require(Moments.Analytics.sessionUtil)
 local GetToastStoreModule = require(Moments.Stores.GetToastStore)
 local ListenForTeleportFailureModule = require(script.Parent.listenForTeleportFailure)
-local FFlagMomentsPlayEvent = SharedFlagsModule.FFlagMomentsPlayEvent
-local FFlagMomentsRecommendationFeedType = SharedFlagsModule.FFlagMomentsRecommendationFeedType
-local FFlagMomentsSurfaceEngagementTelemetry = SharedFlagsModule.FFlagMomentsSurfaceEngagementTelemetry
-local FFlagMomentsShowIarcRating = SharedFlagsModule.FFlagMomentsShowIarcRating
+local FFlagMomentsPlayEventModule = require(Moments.Flags.FFlagMomentsPlayEvent)
+local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local FFlagMomentsShowIarcRatingModule = require(Moments.Flags.FFlagMomentsShowIarcRating)
 local FFlagGameJoinRatingContextParams = require(Parent.SharedFlags).FFlagGameJoinRatingContextParams
 local config = { joining = ConstantsModule1.LocalizationKeys.joining }
 
 local function _(Following)
-	-- upvalues: RecommendationSource (copy), MomentsFeedTypeModule (copy)
-	return if Following == RecommendationSource.Following then MomentsFeedTypeModule.Following elseif Following == RecommendationSource.Trending then MomentsFeedTypeModule.Trending else nil
+	-- upvalues: Analytics (copy), MomentsFeedTypeModule (copy)
+	return if Following == Analytics.RecommendationSource.Following then MomentsFeedTypeModule.Following elseif Following == Analytics.RecommendationSource.Trending then MomentsFeedTypeModule.Trending else nil
 end
 
 return function()
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), ReactModule (copy), GetMomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsRecommendationFeedType (copy), RecommendationSource (copy), HttpService (copy), MomentsFeedTypeModule (copy), FFlagMomentsSurfaceEngagementTelemetry (copy), RecommendationFeedTypeModule (copy), EmitRecommendationActionModule (copy), ConstantsModule (copy), GetToastStoreModule (copy), SessionUtilModule (copy), FFlagMomentsPlayEvent (copy), Moments (copy), ListenForTeleportFailureModule (copy), LaunchGameFunction (copy), ConstantsModule1 (copy), FFlagMomentsShowIarcRating (copy), FFlagGameJoinRatingContextParams (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), ReactModule (copy), GetMomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsRecommendationFeedTypeModule (copy), HttpService (copy), EmitRecommendationActionModule (copy), ConstantsModule (copy), MomentsFeedTypeModule (copy), GetToastStoreModule (copy), SessionUtilModule (copy), FFlagMomentsPlayEventModule (copy), Moments (copy), ListenForTeleportFailureModule (copy), LaunchGameFunction (copy), ConstantsModule1 (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagGameJoinRatingContextParams (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
 	local UseRefResult = ReactModule.useRef(nil)
@@ -49,7 +45,7 @@ return function()
 	end, {})
 	
 	return ReactModule.useCallback(function(p1, p2, ViewId)
-		-- upvalues: GetMomentsPreferencesStoreModule (upval), UseRefResult (copy), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), FFlagMomentsRecommendationFeedType (upval), RecommendationSource (upval), HttpService (upval), MomentsFeedTypeModule (upval), FFlagMomentsSurfaceEngagementTelemetry (upval), RecommendationFeedTypeModule (upval), EmitRecommendationActionModule (upval), ConstantsModule (upval), GetToastStoreModule (upval), UseLocalizationResult (copy), SessionUtilModule (upval), FFlagMomentsPlayEvent (upval), Moments (upval), ListenForTeleportFailureModule (upval), LaunchGameFunction (upval), ConstantsModule1 (upval), FFlagMomentsShowIarcRating (upval), FFlagGameJoinRatingContextParams (upval)
+		-- upvalues: GetMomentsPreferencesStoreModule (upval), UseRefResult (copy), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), FFlagMomentsRecommendationFeedTypeModule (upval), HttpService (upval), EmitRecommendationActionModule (upval), ConstantsModule (upval), MomentsFeedTypeModule (upval), GetToastStoreModule (upval), UseLocalizationResult (copy), SessionUtilModule (upval), FFlagMomentsPlayEventModule (upval), Moments (upval), ListenForTeleportFailureModule (upval), LaunchGameFunction (upval), ConstantsModule1 (upval), FFlagMomentsShowIarcRatingModule (upval), FFlagGameJoinRatingContextParams (upval)
 		local MomentsPreferencesStoreModule = GetMomentsPreferencesStoreModule(false)
 		
 		if UseRefResult.current ~= nil then
@@ -74,26 +70,25 @@ return function()
 			})
 		end
 		local Guid = nil
-		if FFlagMomentsRecommendationFeedType or p1.recommendationSource ~= RecommendationSource.Following then
-			local Following = nil
-			if FFlagMomentsRecommendationFeedType then
-				local RecommendationSource1 = p1.recommendationSource
-				Following = if RecommendationSource1 == RecommendationSource.Following then MomentsFeedTypeModule.Following elseif RecommendationSource1 == RecommendationSource.Trending then MomentsFeedTypeModule.Trending else nil
-			else
-				Following = nil
-			end
-			if FFlagMomentsSurfaceEngagementTelemetry then
-				Following = RecommendationFeedTypeModule.fromSurfaceSource(p1.recommendationSource) or Following
-			end
-			Guid = EmitRecommendationActionModule({
+		if FFlagMomentsRecommendationFeedTypeModule or p1.recommendationSource ~= Analytics.RecommendationSource.Following then
+			local config = {
 				itemId = FeedItemId,
 				tracingId = TracingId,
 				momentsSessionId = MomentsSessionId,
 				actionType = ConstantsModule.RecommendationActionType.Play,
 				destinationPlaceId = P2,
-				contentType = p1.contentType,
-				feedType = Following
-			})
+				contentType = p1.contentType
+			}
+			local Following = nil
+			
+			if FFlagMomentsRecommendationFeedTypeModule then
+				local RecommendationSource = p1.recommendationSource
+				Following = if RecommendationSource == Analytics.RecommendationSource.Following then MomentsFeedTypeModule.Following elseif RecommendationSource == Analytics.RecommendationSource.Trending then MomentsFeedTypeModule.Trending else nil
+			else
+				Following = nil
+			end
+			config.feedType = Following
+			Guid = EmitRecommendationActionModule(config)
 		else
 			Guid = HttpService:GenerateGUID(false)
 		end
@@ -102,7 +97,7 @@ return function()
 		if Guid then
 			SessionUtilModule.setPlayIntent(Guid)
 		end
-		if FFlagMomentsPlayEvent and Guid ~= nil and p1.feedItemId ~= nil and p1.feedItemId ~= "" then
+		if FFlagMomentsPlayEventModule and Guid ~= nil and p1.feedItemId ~= nil and p1.feedItemId ~= "" then
 			FireAnalyticsEventFunction(EventNames.MomentsPlayEvent, require(Moments.Analytics.makeMomentsPlayFields)({
 				feedItemId = p1.feedItemId,
 				momentsPlayIntentId = Guid,
@@ -117,7 +112,7 @@ return function()
 		end)
 		LaunchGameFunction(tostring(P2), ConstantsModule1.JoinReferralPage, {
 			moments_play_intent_id = Guid,
-			universeId = if FFlagMomentsShowIarcRating and FFlagGameJoinRatingContextParams and p1.universeId > 0 then p1.universeId else nil
+			universeId = if FFlagMomentsShowIarcRatingModule and FFlagGameJoinRatingContextParams and p1.universeId > 0 then p1.universeId else nil
 		}, nil, ConstantsModule1.JoinLaunchSource)
 	end, { UseLocalizationResult.joining, UseMomentsSessionResult })
 end

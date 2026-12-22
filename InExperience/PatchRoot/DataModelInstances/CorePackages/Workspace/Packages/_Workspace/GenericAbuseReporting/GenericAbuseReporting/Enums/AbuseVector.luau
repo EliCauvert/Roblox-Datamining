@@ -6,7 +6,6 @@
 	CommunityLooks = "community_looks",
 	ContentPostScreenshot = "content_post_screenshot",
 	DeveloperProduct = "developer_product",
-	FriendsCall = "friends_call",
 	GamePass = "game_pass",
 	GameTile = "game_tile",
 	Group = "group",

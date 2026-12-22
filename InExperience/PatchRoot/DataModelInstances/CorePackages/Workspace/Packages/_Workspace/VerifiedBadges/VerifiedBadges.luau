@@ -10,6 +10,5 @@ return {
 	},
 	appendVerifiedBadge = require(script.Utils.appendVerifiedBadge),
 	appendPremiumBadge = require(script.Utils.appendPremiumBadge),
-	isCreatorOfGameVerified = require(script.Utils.isCreatorOfGameVerified),
-	["jest.config"] = script["jest.config"]
+	isCreatorOfGameVerified = require(script.Utils.isCreatorOfGameVerified)
 }

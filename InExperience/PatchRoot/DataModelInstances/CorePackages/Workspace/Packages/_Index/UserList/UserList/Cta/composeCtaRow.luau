@@ -2,12 +2,13 @@
 local Parent = UserList.Parent
 local _ = require(Parent.React)
 local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
+local FFlagUserListCtaAnalyticsEnabled = require(Parent.SharedFlags).FFlagUserListCtaAnalyticsEnabled
 local _ = require(Parent.DataHydration)
 local _ = require(UserList.Common.Types)
 local FFlagUserListSurfacePresenceWins = require(Parent.SharedFlags).FFlagUserListSurfacePresenceWins
 
 return function(p1, p2, p3, p4)
-	-- upvalues: FFlagUserRowCtaAnalytics (copy), FFlagUserListSurfacePresenceWins (copy)
+	-- upvalues: FFlagUserRowCtaAnalytics (copy), FFlagUserListCtaAnalyticsEnabled (copy), FFlagUserListSurfacePresenceWins (copy)
 	local HasPrimaryCtaMinWidth: boolean = p2 ~= nil and (p2.showLoadingPlaceholder ~= false and p2.primaryCtaMinWidth ~= nil)
 	local Config = if p4.isLoading and HasPrimaryCtaMinWidth and p2 then {
 		minWidth = p2.primaryCtaMinWidth,
@@ -19,7 +20,10 @@ return function(p1, p2, p3, p4)
 	
 	if FFlagUserRowCtaAnalytics and p2 then
 		Analytics = p2.analytics
-		OnCtaActivated = p2.onCtaActivated
+		
+		if FFlagUserListCtaAnalyticsEnabled then
+			OnCtaActivated = p2.onCtaActivated
+		end
 	end
 	local RenderRowFunction = p1.renderRow
 	

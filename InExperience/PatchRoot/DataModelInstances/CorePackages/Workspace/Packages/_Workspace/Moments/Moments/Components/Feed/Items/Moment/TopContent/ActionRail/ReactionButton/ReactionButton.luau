@@ -1,13 +1,12 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local FFlagMomentsFeedHeartReactions = SharedFlagsModule.FFlagMomentsFeedHeartReactions
-local FFlagMomentsUseSharedReactions = SharedFlagsModule.FFlagMomentsUseSharedReactions
+local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
+local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
 local Icon = FoundationModule.Icon
 local View = FoundationModule.View
 local Popover = FoundationModule.Popover
@@ -17,8 +16,8 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local ReactionModule = if FFlagMomentsUseSharedReactions then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
-local ReactionPickerPopoverModule = if FFlagMomentsUseSharedReactions then require(Parent.Reactions.ReactionPickerPopover) else nil
+local ReactionModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
+local ReactionPickerPopoverModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.ReactionPickerPopover) else nil
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
 local ReactionType = MomentsCommonModule.Enums.ReactionType
 local RailItemModule = require(script.Parent.Parent.RailItem)
@@ -31,13 +30,13 @@ local UseMomentGesturesModule = require(script.Parent.Parent.Parent.Parent.React
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local UsePreferredInputModule = require(Moments.Hooks.usePreferredInput)
 local FFlagLuaSupportMicroGamepadPreferredInput = require(Parent.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
-local Heart = if FFlagMomentsFeedHeartReactions then BuilderIconsModule.Icon.Heart else BuilderIconsModule.Icon.ThumbUp
+local Heart = if FFlagMomentsFeedHeartReactionsModule then BuilderIconsModule.Icon.Heart else BuilderIconsModule.Icon.ThumbUp
 local config = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 
-local function v33() end
+local function v32() end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactions (copy), ReactionTruthTableModule (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactions (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), RailItemModule (copy), v33 (copy), View (copy), Icon (copy), Heart (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactionsModule (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), RailItemModule (copy), v32 (copy), View (copy), Icon (copy), Heart (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
 	local IsUsePreferredInputModuleResultMatch: boolean = UsePreferredInputModuleResult == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and UsePreferredInputModuleResult == Enum.PreferredInput.MicroGamepad
@@ -45,7 +44,7 @@ return ReactModule.memo(function(Frame)
 	local UseReactionCommitModuleResult = UseReactionCommitModule()
 	local UseSignalStateResult = UseSignalStateFunction(Store.getIsReactionPickerOpen)
 	local UseSignalStateResult1 = UseSignalStateFunction(Store.getSelectedReaction)
-	local NormalizeDisplayReactionResult = if FFlagMomentsFeedHeartReactions then ReactionTruthTableModule.normalizeDisplayReaction(UseSignalStateResult1) else UseSignalStateResult1
+	local NormalizeDisplayReactionResult = if FFlagMomentsFeedHeartReactionsModule then ReactionTruthTableModule.normalizeDisplayReaction(UseSignalStateResult1) else UseSignalStateResult1
 	local HasNormalizeDisplayReactionResult = NormalizeDisplayReactionResult ~= nil
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: Store (copy)
@@ -56,7 +55,7 @@ return ReactModule.memo(function(Frame)
 		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), HasNormalizeDisplayReactionResult (copy)
 		UseAnimatedBindingResult2(ReactOtterModule.spring(if HasNormalizeDisplayReactionResult then 1 else 0, { frequency = 6, dampingRatio = 1 }))
 	end, { HasNormalizeDisplayReactionResult })
-	local UseRefResult = ReactModule.useRef(if FFlagMomentsFeedHeartReactions then ReactionTruthTableModule.DEFAULT_REACTION else ReactionType.ThumbsUp)
+	local UseRefResult = ReactModule.useRef(if FFlagMomentsFeedHeartReactionsModule then ReactionTruthTableModule.DEFAULT_REACTION else ReactionType.ThumbsUp)
 	
 	if NormalizeDisplayReactionResult ~= nil then
 		UseRefResult.current = NormalizeDisplayReactionResult
@@ -70,14 +69,14 @@ return ReactModule.memo(function(Frame)
 		Store.setReactionPickerOpen(true)
 	end, { Store, UseReactionCommitModuleResult })
 	local NoIsDisabled: boolean = not IsUsePreferredInputModuleResultMatch and not Frame.isDisabled
-	local UseMomentGesturesModuleResult = UseMomentGesturesModule(not FFlagMomentsUseSharedReactions and NoIsDisabled, { onTap = UseResult1 })
+	local UseMomentGesturesModuleResult = UseMomentGesturesModule(not FFlagMomentsUseSharedReactionsModule and NoIsDisabled, { onTap = UseResult1 })
 	local UseRefResult1 = nil
 	local Reactions = nil
 	local UseResult2 = nil
 	local UseResult3 = nil
 	local UseMemoResult = nil
 	
-	if FFlagMomentsUseSharedReactions then
+	if FFlagMomentsUseSharedReactionsModule then
 		UseRefResult1 = ReactModule.useRef(nil)
 		Reactions = UsePickerReactionsModule()
 		UseResult2 = ReactModule.useCallback(function()
@@ -97,9 +96,9 @@ return ReactModule.memo(function(Frame)
 	local Element = ReactModule.createElement(RailItemModule, {
 		animationRatio = Frame.animationRatio,
 		isDisabled = Frame.isDisabled,
-		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v33,
+		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v32,
 		LayoutOrder = Frame.LayoutOrder,
-		nativeRef = if FFlagMomentsUseSharedReactions then UseRefResult1 else UseMomentGesturesModuleResult.ref,
+		nativeRef = if FFlagMomentsUseSharedReactionsModule then UseRefResult1 else UseMomentGesturesModuleResult.ref,
 		slot = ReactModule.createElement(View, { tag = "size-800-800" }, {
 			Thumb = ReactModule.createElement(Icon, {
 				name = Heart,
@@ -130,7 +129,7 @@ return ReactModule.memo(function(Frame)
 		})
 	})
 	
-	if FFlagMomentsUseSharedReactions then
+	if FFlagMomentsUseSharedReactionsModule then
 		assert(ReactionPickerPopoverModule ~= nil, "expected ReactionPickerPopover when FFlagMomentsUseSharedReactions is on")
 		assert(UseRefResult1 ~= nil and UseResult3 ~= nil, "expected the shared picker hooks when FFlagMomentsUseSharedReactions is on")
 		

@@ -1,24 +1,15 @@
-﻿local GameInvite = script:FindFirstAncestor("GameInvite")
-local Parent = GameInvite.Parent
+﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local _ = require(script.Parent.useAddPrivateServerMemberConfirmationViewModel)
-local FFlagGameInviteInExpGamepadNavigationModule = require(GameInvite.Flags.FFlagGameInviteInExpGamepadNavigation)
-local UseSuspendGameInviteModalFocusModule = if FFlagGameInviteInExpGamepadNavigationModule then require(GameInvite.utils.useSuspendGameInviteModalFocus) else nil
 local Dialog = FoundationModule.Dialog
 local Text = FoundationModule.Text
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local DialogSize = FoundationModule.Enums.DialogSize
-local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
-local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
-local EventMap = {
-	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
-}
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagGameInviteInExpGamepadNavigationModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseSuspendGameInviteModalFocusModule (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), Text (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), Text (copy), ButtonVariant (copy)
 	local User = UseLocalizationFunction({ user = "Feature.Squads.Description.User" }).user
 	local DisplayName = p1.displayName or User
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -34,22 +25,11 @@ return function(p1)
 			username = DisplayName
 		}
 	})
-	local Ref = nil
 	
-	if FFlagGameInviteInExpGamepadNavigationModule then
-		Ref = UseFocusRootFunction({
-			isAutoFocusRoot = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = EventMap,
-			eventHandlers = p1.focusEventHandlers
-		})
-		UseSuspendGameInviteModalFocusModule(true)
-	end
 	return ReactModule.createElement(Dialog.Root, {
 		testId = "--game-invite-dialog-add-private-server-member",
 		hasBackdrop = true,
 		disablePortal = false,
-		ref = Ref,
 		size = DialogSize.Medium,
 		onClose = p1.onCancel
 	}, {

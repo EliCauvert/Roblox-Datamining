@@ -1,1 +1,0 @@
-﻿return (require(script.Parent.Parent._Workspace.AvatarExperienceInspectAndBuy.AvatarExperienceInspectAndBuy.Components.Common.SelectableItemCardList.SelectableItemCardList))

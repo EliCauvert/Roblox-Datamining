@@ -4,7 +4,6 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.DataHydration.AvatarInventory)
-local FFlagAvatarWorkshopSwitchToR15PromptModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopSwitchToR15Prompt)
 local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local AvatarCompatibilityStateModule = require(AvatarWorkshop.Enums.AvatarCompatibilityState)
 local UseAvatarCompatibilityModule = require(AvatarWorkshop.Hooks.useAvatarCompatibility)
@@ -19,21 +18,15 @@ local UsePinnedOutfitIdModule = require(AvatarWorkshop.Hooks.usePinnedOutfitId)
 local UseStartSaveAvatarFlowModule = require(AvatarWorkshop.Hooks.useStartSaveAvatarFlow)
 local GetInventoryPageStoreModule = require(AvatarWorkshop.Stores.Getters.getInventoryPageStore)
 local GetUiStateStoreModule = require(AvatarWorkshop.Stores.Getters.getUiStateStore)
-local _ = require(AvatarWorkshop.Stores.Creators.createUiStateStore)
 local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
-local FFlagAvatarWorkshopPreviewSlotAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewSlotAnimations)
 local GetUniverseIdModule = require(AvatarWorkshop.Utils.getUniverseId)
 local GetEquippedAssetIdsOfTypesModule = require(AvatarWorkshop.Utils.getEquippedAssetIdsOfTypes)
 local GetOutfitKindModule = require(AvatarWorkshop.Utils.getOutfitKind)
 local GetPreviewAnimationRequestModule = require(AvatarWorkshop.Utils.getPreviewAnimationRequest)
 local GetOutfitAvatarStateModule = require(AvatarWorkshop.Utils.getOutfitAvatarState)
-local IsR15OnlyAssetTypeModule = require(AvatarWorkshop.Utils.isR15OnlyAssetType)
 local IsWearingOutfitModule = require(AvatarWorkshop.Utils.isWearingOutfit)
 local PinEquippedItemsModule = require(AvatarWorkshop.Utils.pinEquippedItems)
 local FFlagAvatarWorkshopCompatibilityWarningsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCompatibilityWarnings)
-local FFlagAvatarWorkshopUnifiedEventsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopUnifiedEvents)
-local SendUnifiedEventModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.sendUnifiedEvent) else nil
-local UnifiedEventElementsModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.UnifiedEventElements) else nil
 local InventoryGridConstantsModule = require(script.Parent.InventoryGridConstants)
 local _ = require(script.Parent.InventoryGridTypes)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -58,20 +51,8 @@ local function getPinnedAssets(p1, AssetTypes)
 	return config
 end
 
-local function hasR15OnlyAsset(OutfitDetail): boolean
-	-- upvalues: AssetTypeFromId (copy), IsR15OnlyAssetTypeModule (copy)
-	for _, asset in OutfitDetail.assets do
-		local AssetTypeFromIdEntry = AssetTypeFromId[asset.assetType.id]
-		
-		if AssetTypeFromIdEntry and IsR15OnlyAssetTypeModule(AssetTypeFromIdEntry) then
-			return true
-		end
-	end
-	return false
-end
-
 return function(p2)
-	-- upvalues: UseTokensFunction (copy), GetInventoryPageStoreModule (copy), UseSignalStateFunction (copy), GetUiStateStoreModule (copy), GetAvatarStateStoreModule (copy), FFlagAvatarWorkshopSwitchToR15PromptModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), UseStartSaveAvatarFlowModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), ReactModule (copy), getPinnedAssets (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), GetPreviewAnimationRequestModule (copy), FFlagAvatarWorkshopPreviewSlotAnimationsModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), UsePinnedOutfitIdModule (copy), GetUniverseIdModule (copy), PinEquippedItemsModule (copy), InventoryGridConstantsModule (copy), FFlagAvatarWorkshopUnifiedEventsModule (copy), SendUnifiedEventModule (copy), UnifiedEventElementsModule (copy), doNothing (copy), GetOutfitKindModule (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), hasR15OnlyAsset (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), AvatarBackgroundModule (copy), AssetTypeFromId (copy), IsR15OnlyAssetTypeModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), AvatarCompatibilityStateModule (copy)
+	-- upvalues: UseTokensFunction (copy), GetInventoryPageStoreModule (copy), UseSignalStateFunction (copy), GetUiStateStoreModule (copy), GetAvatarStateStoreModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), UseStartSaveAvatarFlowModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), ReactModule (copy), getPinnedAssets (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), GetPreviewAnimationRequestModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), UsePinnedOutfitIdModule (copy), GetUniverseIdModule (copy), PinEquippedItemsModule (copy), InventoryGridConstantsModule (copy), doNothing (copy), GetOutfitKindModule (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), AvatarBackgroundModule (copy), AssetTypeFromId (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), AvatarCompatibilityStateModule (copy)
 	local PageData = p2.pageData
 	local GetAssetCardStateFunction = p2.getAssetCardState
 	local AssetTypes = PageData.assetTypes
@@ -89,7 +70,6 @@ return function(p2)
 	local UseSignalStateResult8 = UseSignalStateFunction(UseSignalStateResult.getLastMeasuredGridWidth)
 	local UseSignalStateResult9 = UseSignalStateFunction(UseSignalStateResult1.getEquippedAssetIds)
 	local UseSignalStateResult10 = UseSignalStateFunction(UseSignalStateResult1.getAvatarState)
-	local UseSignalStateResult11 = if FFlagAvatarWorkshopSwitchToR15PromptModule then UseSignalStateFunction(UseSignalStateResult1.getRigType) else nil
 	local UseAvatarCompatibilityModuleResult = if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModule() else nil
 	local FetchNextPageFunction = InventoryPageStoreModule.fetchNextPage
 	local UseStartSaveAvatarFlowModuleResult = UseStartSaveAvatarFlowModule()
@@ -117,17 +97,6 @@ return function(p2)
 			UseStateResult2((getPinnedAssets(UseSignalStateResult10, AssetTypes)))
 		end
 	end, { UseStateResult, AssetTypes, UseSignalStateResult10 })
-	local IsUseSignalStateResultMatch: boolean = if FFlagAvatarWorkshopSwitchToR15PromptModule then UseSignalStateResult11 == Enum.HumanoidRigType.R6 else false
-	local SetR15Prompt = if FFlagAvatarWorkshopSwitchToR15PromptModule then UseSignalStateResult.setR15Prompt else nil
-	
-	local function _(p3, OnActivated)
-		-- upvalues: IsUseSignalStateResultMatch (copy), SetR15Prompt (copy)
-		return if IsUseSignalStateResultMatch and p3 then function()
-			-- upvalues: SetR15Prompt (copy), OnActivated (copy)
-			SetR15Prompt({ onSwitch = OnActivated })
-		end else OnActivated
-	end
-	
 	local Callback = nil
 	
 	if FFlagAvatarWorkshopPreviewAnimationsModule then
@@ -147,17 +116,6 @@ return function(p2)
 				UseSignalStateResult.setPreviewAnimationRequest(PreviewAnimationRequestModule, Current)
 			end
 		end, { PageData, UseSignalStateResult, Current })
-		
-		if FFlagAvatarWorkshopPreviewSlotAnimationsModule then
-			ReactModule.useEffect(function()
-				-- upvalues: GetPreviewAnimationRequestModule (upval), PageData (copy), UseSignalStateResult (copy), Current (copy)
-				local PreviewAnimationRequestModule = GetPreviewAnimationRequestModule(PageData, nil)
-				
-				if PreviewAnimationRequestModule then
-					UseSignalStateResult.setPreviewAnimationRequest(PreviewAnimationRequestModule, Current)
-				end
-			end, { PageData, UseSignalStateResult, Current })
-		end
 	end
 	local UsePinnedOutfitIdModuleResult = if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModule(GetUniverseIdModule()) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -185,7 +143,7 @@ return function(p2)
 		IsPageDataMatch
 	}) else UseMemoResult
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult1 (ref), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), FFlagAvatarWorkshopUnifiedEventsModule (upval), SendUnifiedEventModule (upval), UnifiedEventElementsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), FFlagAvatarWorkshopCompatibilityWarningsModule (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseAvatarCompatibilityModuleResult (copy), UseSignalStateResult1 (copy), FFlagAvatarWorkshopSwitchToR15PromptModule (upval), hasR15OnlyAsset (upval), IsUseSignalStateResultMatch (copy), SetR15Prompt (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (upval), AvatarBackgroundModule (upval), AssetTypeFromId (upval), UseStateResult (copy), GetAssetCardStateFunction (copy), UseSignalStateResult9 (copy), AssetTypes (copy), IsR15OnlyAssetTypeModule (upval), Callback (ref), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy), FFlagAXAvatarWorkshopPinningModule (upval), UsePinnedOutfitIdModuleResult (copy)
+		-- upvalues: UseMemoResult1 (ref), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), FFlagAvatarWorkshopCompatibilityWarningsModule (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseAvatarCompatibilityModuleResult (copy), UseSignalStateResult1 (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (upval), AvatarBackgroundModule (upval), AssetTypeFromId (upval), UseStateResult (copy), GetAssetCardStateFunction (copy), UseSignalStateResult9 (copy), AssetTypes (copy), Callback (ref), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy), FFlagAXAvatarWorkshopPinningModule (upval), UsePinnedOutfitIdModuleResult (copy)
 		local Buffer = table.create(#UseMemoResult1 + (if IsPageDataMatch then 1 else 0))
 		
 		if IsPageDataMatch then
@@ -194,10 +152,7 @@ return function(p2)
 				isSelected = false,
 				id = InventoryGridConstantsModule.ADD_NEW_ITEM_ID,
 				onActivated = function()
-					-- upvalues: FFlagAvatarWorkshopUnifiedEventsModule (upval), SendUnifiedEventModule (upval), UnifiedEventElementsModule (upval), UseStartSaveAvatarFlowModuleResult (upval)
-					if FFlagAvatarWorkshopUnifiedEventsModule then
-						SendUnifiedEventModule(UnifiedEventElementsModule.ADD_AVATAR_TILE)
-					end
+					-- upvalues: UseStartSaveAvatarFlowModuleResult (upval)
 					UseStartSaveAvatarFlowModuleResult()
 				end
 			})
@@ -224,14 +179,6 @@ return function(p2)
 						-- upvalues: UseSignalStateResult1 (upval), OutfitDetail (copy), OutfitKindModule (copy)
 						UseSignalStateResult1.toggleOutfit(OutfitDetail, OutfitKindModule)
 					end
-					
-					if FFlagAvatarWorkshopSwitchToR15PromptModule then
-						local HasR15OnlyAsset = not IsSelected and (OutfitKindModule ~= "EditableAvatar" and OutfitKindModule ~= "FullyQualifiedOutfit" and hasR15OnlyAsset(OutfitDetail))
-						OnActivatedFunction = if IsUseSignalStateResultMatch and HasR15OnlyAsset then function()
-							-- upvalues: SetR15Prompt (copy), OnActivatedFunction (copy)
-							SetR15Prompt({ onSwitch = OnActivatedFunction })
-						end else OnActivatedFunction
-					end
 				end
 				if FFlagAXAvatarWorkshopOutfitBackgroundsModule and OutfitDetail then
 					local Background = OutfitDetail.background
@@ -256,14 +203,6 @@ return function(p2)
 					OnActivatedFunction = function()
 						-- upvalues: UseSignalStateResult1 (upval), Number (copy), AssetTypeFromIdEntry (copy), AssetTypes (upval)
 						UseSignalStateResult1.toggleAsset(Number, AssetTypeFromIdEntry, AssetTypes)
-					end
-					
-					if FFlagAvatarWorkshopSwitchToR15PromptModule then
-						local IsR15OnlyAssetTypeModule1 = not IsSelected and IsR15OnlyAssetTypeModule(AssetTypeFromIdEntry)
-						OnActivatedFunction = if IsUseSignalStateResultMatch and IsR15OnlyAssetTypeModule1 then function()
-							-- upvalues: SetR15Prompt (copy), OnActivatedFunction (copy)
-							SetR15Prompt({ onSwitch = OnActivatedFunction })
-						end else OnActivatedFunction
 					end
 				end
 			end
@@ -292,25 +231,22 @@ return function(p2)
 		UseMemoResult1, UseStateResult, InventoryPageStoreModule,
 		UseSignalStateResult1, UseSignalStateResult9, UseSignalStateResult10,
 		IsPageDataMatch, UseStartSaveAvatarFlowModuleResult, IsShowTitles, AssetTypes,
-		GetAssetCardStateFunction,
-		if FFlagAvatarWorkshopSwitchToR15PromptModule then IsUseSignalStateResultMatch else false,
-		if FFlagAvatarWorkshopSwitchToR15PromptModule then SetR15Prompt else false,
-		Callback,
+		GetAssetCardStateFunction, Callback,
 		if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModuleResult else nil,
 		if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModuleResult else nil
 	})
-	local V66 = v1 or IsPageDataMatch and UseSignalStateResult5
+	local V56 = v1 or IsPageDataMatch and UseSignalStateResult5
 	
 	return {
 		fallbackNumColumns = 5,
 		minColumns = 3,
 		items = UseMemoResult2,
 		tileShape = PageData.tileShape or "Square",
-		isLoadingInitialPage = if UseSignalStateResult3 then not V66 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not V66)),
-		isLoadingNextPage = UseSignalStateResult3 and V66,
+		isLoadingInitialPage = if UseSignalStateResult3 then not V56 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not V56)),
+		isLoadingNextPage = UseSignalStateResult3 and V56,
 		isEmpty = UseSignalStateResult4 and (UseSignalStateResult7 and (not UseSignalStateResult3 and (not UseSignalStateResult6 and not (#UseMemoResult2 > 0)))),
-		hasFetchError = UseSignalStateResult6 and not V66,
-		hasNextPageError = UseSignalStateResult6 and V66,
+		hasFetchError = UseSignalStateResult6 and not V56,
+		hasNextPageError = UseSignalStateResult6 and V56,
 		minItemWidth = UseTokensResult.Size.Size_2000,
 		lastMeasuredGridWidth = UseSignalStateResult8,
 		onGridWidthChanged = UseSignalStateResult.setLastMeasuredGridWidth,

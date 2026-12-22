@@ -13,6 +13,7 @@ local FFlagLuaAppCompositionAlways = SharedFlagsModule.FFlagLuaAppCompositionAlw
 local FFlagMobileGameJoinCardVideo = SharedFlagsModule.FFlagMobileGameJoinCardVideo
 local FFlagLuaAppFriendsSortHeaderByPosition = SharedFlagsModule.FFlagLuaAppFriendsSortHeaderByPosition
 local FFlagLuaAppHomeFriendsRemoveItemImpressions = SharedFlagsModule.FFlagLuaAppHomeFriendsRemoveItemImpressions
+local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselShareQREnabled
 local FIntLuaAppFriendsSortHeaderMaxHiddenPosition = SharedFlagsModule.FIntLuaAppFriendsSortHeaderMaxHiddenPosition
 local SORTINDEXSELECTIONORDERMULTIPLIER = DiscoveryTypesModule.Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER
 local SORTSELECTIONORDERBASE = DiscoveryTypesModule.Constants.SORT_SELECTION_ORDER_BASE
@@ -23,7 +24,7 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: FindAnalyticsFieldFunction (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), SORTSELECTIONORDERBASE (copy), SORTINDEXSELECTIONORDERMULTIPLIER (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagLuaAppCompositionAlways (copy), OpenProfileQRCodePageBridgeModule (copy), FFlagMobileGameJoinCardVideo (copy), AppPage (copy)
+	-- upvalues: FindAnalyticsFieldFunction (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), SORTSELECTIONORDERBASE (copy), SORTINDEXSELECTIONORDERMULTIPLIER (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagLuaAppCompositionAlways (copy), FFlagSocialCarouselShareQREnabled (copy), OpenProfileQRCodePageBridgeModule (copy), FFlagMobileGameJoinCardVideo (copy), AppPage (copy)
 	local Number: number = tonumber(FindAnalyticsFieldFunction("collectionPosition", p1.analyticsContext.analyticsData or {}, -1)) or -1
 	
 	return ReactModule.createElement(SocialCarouselModule.Entry, {
@@ -49,7 +50,7 @@ return function(p1)
 		source = SocialCarouselModule.Constants.ANALYTICS.SRC.HOMEPAGE_FRIENDS_CAROUSEL,
 		hideCarouselHeader = if FFlagLuaAppFriendsSortHeaderByPosition then FIntLuaAppFriendsSortHeaderMaxHiddenPosition >= Number and (FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp()) elseif FFlagFlyoutHideFriendsHeader and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() then true else nil,
 		appCompositionEnabled = if FFlagLuaAppCompositionAlways then true else p1.sduiContext.appCompositionEnabled,
-		navigateToQRCodePage = OpenProfileQRCodePageBridgeModule.requestOpen,
+		navigateToQRCodePage = if FFlagSocialCarouselShareQREnabled then OpenProfileQRCodePageBridgeModule.requestOpen else nil,
 		isJoinCardVideoEnabled = if FFlagMobileGameJoinCardVideo then p1.sduiContext.appPage == AppPage.Home else nil,
 		videoPlaybackContext = if FFlagMobileGameJoinCardVideo then p1.sduiContext.videoPlaybackContext else nil
 	})

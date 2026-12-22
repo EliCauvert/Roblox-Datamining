@@ -14,6 +14,7 @@ local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedC
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetConversationConsentUpdateModule = require(script.Parent.getConversationConsentUpdate)
 local FFlagAppChatEnableU13ChatOptIn = require(Parent.SharedFlags).FFlagAppChatEnableU13ChatOptIn
+local FFlagFriendsChatEnableConversationConsent = require(Parent.SharedFlags).FFlagFriendsChatEnableConversationConsent
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
 
 local function _(p1, p2)
@@ -26,30 +27,32 @@ local _ = function(p1, p2, MULTIUSERCONVERSATION)
 	return if p1 then ConstantsModule.OptInVariant.OsaContextCard elseif FFlagAppChatEnableU13ChatOptIn and p2 and MULTIUSERCONVERSATION == ConversationModule.Type.MULTI_USER_CONVERSATION then ConstantsModule.OptInVariant.ChatOptInInfoCard else nil
 end
 
-local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, ConversationType, Callback1, Callback, p1)
-	-- upvalues: GetOverlayStoreModule (copy), OverlayTypesModule (copy), GetConversationConsentUpdateModule (copy), GetConversationStoreModule (copy), CryoModule (copy), EnumScreensModule (copy), ConversationModule (copy), RemovedConversationModule (copy)
+local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, ConversationType, Callback, Callback1, p1)
+	-- upvalues: GetOverlayStoreModule (copy), OverlayTypesModule (copy), FFlagFriendsChatEnableConversationConsent (copy), GetConversationConsentUpdateModule (copy), GetConversationStoreModule (copy), CryoModule (copy), EnumScreensModule (copy), ConversationModule (copy), RemovedConversationModule (copy)
 	local OverlayStoreModule = GetOverlayStoreModule(false)
 	OverlayStoreModule.showOverlay(OverlayTypesModule.GroupOSADialog, {
 		conversationId = ConversationId,
 		impressionId = ImpressionId,
 		modalVariant = ModalVariant,
 		onJoin = function()
-			-- upvalues: GetConversationConsentUpdateModule (upval), ModalVariant (copy), GetConversationStoreModule (upval), ConversationId (copy), CryoModule (upval), OverlayStoreModule (copy), Callback1 (copy), p1 (copy), EnumScreensModule (upval)
-			local ConversationConsentUpdateModule = GetConversationConsentUpdateModule(ModalVariant)
-			
-			if ConversationConsentUpdateModule then
-				local Conversation = GetConversationStoreModule(false).getConversation(ConversationId, false)
+			-- upvalues: FFlagFriendsChatEnableConversationConsent (upval), GetConversationConsentUpdateModule (upval), ModalVariant (copy), GetConversationStoreModule (upval), ConversationId (copy), CryoModule (upval), OverlayStoreModule (copy), Callback (copy), p1 (copy), EnumScreensModule (upval)
+			if FFlagFriendsChatEnableConversationConsent then
+				local ConversationConsentUpdateModule = GetConversationConsentUpdateModule(ModalVariant)
 				
-				if Conversation then
-					GetConversationStoreModule(false).upsertConversation(CryoModule.Dictionary.join(Conversation, {
-						[ConversationConsentUpdateModule.field] = ConversationConsentUpdateModule.value
-					}), false)
+				if ConversationConsentUpdateModule then
+					local Conversation = GetConversationStoreModule(false).getConversation(ConversationId, false)
+					
+					if Conversation then
+						GetConversationStoreModule(false).upsertConversation(CryoModule.Dictionary.join(Conversation, {
+							[ConversationConsentUpdateModule.field] = ConversationConsentUpdateModule.value
+						}), false)
+					end
 				end
 			end
 			OverlayStoreModule.dismissOverlay()
 			
-			if Callback1 then
-				Callback1(ConversationId)
+			if Callback then
+				Callback(ConversationId)
 				
 				return
 			else
@@ -60,10 +63,10 @@ local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, Conver
 			end
 		end,
 		onDecline = function()
-			-- upvalues: ConversationId (copy), ConversationType (copy), ConversationModule (upval), GetConversationStoreModule (upval), Callback (copy), RemovedConversationModule (upval), OverlayStoreModule (copy)
+			-- upvalues: ConversationId (copy), ConversationType (copy), ConversationModule (upval), GetConversationStoreModule (upval), Callback1 (copy), RemovedConversationModule (upval), OverlayStoreModule (copy)
 			if ConversationId and ConversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then
 				GetConversationStoreModule(false).removeConversation(ConversationId)
-				Callback(RemovedConversationModule(ConversationId))
+				Callback1(RemovedConversationModule(ConversationId))
 			end
 			OverlayStoreModule.dismissOverlay()
 		end

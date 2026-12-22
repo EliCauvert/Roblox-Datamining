@@ -1,22 +1,23 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
+local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local UseUserDataModule = require(AppChat.Hooks.useUserData)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local Repeated = string.rep("W", 20)
 local config = { showDivider = true }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseUserDataModuleResult = UseUserDataModule(UnionResult.userId)
 	local UseTokensResult = UseTokensFunction()
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(UnionResult.userId)
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck then UnionResult.userId else nil)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UnionResult (copy)
 		if UnionResult.onActivated then
@@ -47,7 +48,7 @@ return ReactModule.memo(function(p1)
 			userPresence = UseUserDataModuleResult.presence,
 			size = FoundationModule.Enums.InputSize.Medium,
 			backgroundStyle = UseTokensResult.Color.Shift.Shift_300,
-			includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction()
+			includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule
 		}),
 		UserInfo = ReactModule.createElement(FoundationModule.View, { tag = "col fill auto-y clip", LayoutOrder = 2 }, {
 			UserDataSkeleton = ReactModule.createElement(FoundationModule.Skeleton, {
@@ -63,7 +64,7 @@ return ReactModule.memo(function(p1)
 				}).Y),
 				Visible = UseUserDataModuleResult.isLoading
 			}),
-			DisplayName = if UseIsRobloxSubscriberResult then ReactModule.createElement(FoundationModule.View, {
+			DisplayName = if FFlagEnableBlackbirdCheck and UseIsRobloxSubscriberResult then ReactModule.createElement(FoundationModule.View, {
 				tag = "row align-y-center gap-xxsmall auto-xy",
 				LayoutOrder = 1,
 				Visible = UseUserDataModuleResult.isLoading:map(function(p2): boolean

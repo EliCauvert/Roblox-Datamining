@@ -4,7 +4,7 @@ return {
 	displayName = "RoactUtils",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
-		JestConfigsModule.setupFiles.ErrorLogHandler,
+		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.createPromiseRejectionHandler(),
 		JestConfigsModule.setupFiles.RetryTimes
 	}

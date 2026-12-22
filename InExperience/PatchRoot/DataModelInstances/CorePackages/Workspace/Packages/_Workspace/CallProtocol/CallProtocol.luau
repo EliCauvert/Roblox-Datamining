@@ -2,6 +2,5 @@
 
 return {
 	CallProtocol = require(script.CallProtocol),
-	Enums = require(script.Enums),
-	["jest.config"] = script["jest.config"]
+	Enums = require(script.Enums)
 }

@@ -15,6 +15,5 @@ return {
 	NetworkProfiler = require(script.NetworkProfiler),
 	Logger = {
 		GreenlistedEndpointsForLogging = require(script.Logger.GreenlistedEndpointsForLogging)
-	},
-	["jest.config"] = script["jest.config"]
+	}
 }

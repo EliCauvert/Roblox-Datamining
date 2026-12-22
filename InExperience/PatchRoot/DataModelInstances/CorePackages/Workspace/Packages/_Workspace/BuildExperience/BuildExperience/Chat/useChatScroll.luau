@@ -1,10 +1,9 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local ReactModule = require(Parent.React)
+local ReactModule = require(BuildExperience.Parent.React)
 local ChatScrollModule = require(script.Parent.chatScroll)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
 
-return if require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) and FFlagBuildExperienceChatAccordionScrollAnchorModule then require(Parent.BuildUI).ChatCore.useChatScroll else function(p1)
+return function(p1)
 	-- upvalues: ReactModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)

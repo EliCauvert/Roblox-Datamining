@@ -13,7 +13,6 @@ local AnalyticActionsModule = require(Songbird.Analytics.AnalyticActions)
 local SendAudioPlayerAnalyticsModule = require(Songbird.Analytics.sendAudioPlayerAnalytics)
 local UseStopSongOnPageNavigationModule = require(Songbird.Hooks.useStopSongOnPageNavigation)
 local GetFFlagAudioPlayerCanSkipTracksFunction = require(Songbird.Parent.SharedFlags).GetFFlagAudioPlayerCanSkipTracks
-local FFlagUserLibrary = require(Songbird.Parent.SharedFlags).FFlagUserLibrary
 local GetFFlagAudioPreviewLuaFunction = MediaPlaybackModule.getFFlagAudioPreviewLua
 local GetAudioPlaybackStoreFunction = MediaPlaybackModule.getAudioPlaybackStore
 local UseAudioStoreFunction = MediaPlaybackModule.useAudioStore
@@ -28,7 +27,7 @@ local config = { isNavigationFocus = true }
 local _Vector2 = Vector2.new(320, 320)
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), UseLocalizationFunction (copy), UseAudioStoreFunction (copy), GetFFlagAudioPreviewLuaFunction (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), GetFFlagAudioPlayerCanSkipTracksFunction (copy), GetAudioPlaybackStoreFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), FFlagUserLibrary (copy), AnalyticActionsModule (copy), UseRefFunction (copy), UseStopSongOnPageNavigationModule (copy), UsePreviousFunction (copy), UseEffectFunction (copy), ReactModule (copy), FoundationModule (copy), _Vector2 (copy), AudioPlaybackTimelineModule (copy), RoundIconButtonModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), UseLocalizationFunction (copy), UseAudioStoreFunction (copy), GetFFlagAudioPreviewLuaFunction (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), GetFFlagAudioPlayerCanSkipTracksFunction (copy), GetAudioPlaybackStoreFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), AnalyticActionsModule (copy), UseRefFunction (copy), UseStopSongOnPageNavigationModule (copy), UsePreviousFunction (copy), UseEffectFunction (copy), ReactModule (copy), FoundationModule (copy), _Vector2 (copy), AudioPlaybackTimelineModule (copy), RoundIconButtonModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local NextOrder = CreateNextOrderFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ songPreview = "Feature.SongDetails.Label.SongPreview" })
@@ -42,20 +41,18 @@ return function(p1)
 	local UseSignalStateResult5 = if GetFFlagAudioPlayerCanSkipTracksFunction() then UseSignalStateFunction(UseSignalStateResult3.hasPrevSong) else nil
 	local UseSignalStateResult4_1 = UseSignalStateResult4 or UseSignalStateResult5
 	local UseCallbackResult = UseCallbackFunction(function(Action)
-		-- upvalues: JoinResult (copy), SendAudioPlayerAnalyticsModule (upval), FFlagUserLibrary (upval), UseSignalBindingResult (copy)
+		-- upvalues: JoinResult (copy), SendAudioPlayerAnalyticsModule (upval), UseSignalBindingResult (copy)
 		SendAudioPlayerAnalyticsModule({
 			action = Action,
 			songId = JoinResult.audio.assetId:gsub("rbxassetid://", ""),
 			thumbnailId = (if JoinResult.audio.thumbnailAssetId then JoinResult.audio.thumbnailAssetId:gsub("rbxassetid://", "") else nil) or "-1",
 			source = JoinResult.analyticsSource,
-			origin = if FFlagUserLibrary then JoinResult.analyticsOrigin else nil,
 			listenDurationSeconds = UseSignalBindingResult:getValue()
 		})
 	end, {
 		JoinResult.audio.assetId,
 		JoinResult.audio.thumbnail,
 		JoinResult.analyticsSource,
-		JoinResult.analyticsOrigin,
 		UseSignalBindingResult
 	})
 	local UseCallbackResult1 = UseCallbackFunction(function()

@@ -5,12 +5,13 @@ local DashModule = require(Parent.Dash)
 local _ = require(ProfilePlatform.Common.Types)
 local InspectAvatarUtilsModule = require(ProfilePlatform.Components.InspectAvatar.InspectAvatarUtils)
 local _ = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
+local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.FFlagProfileUnifiedPurchaseLogging)
 local IsItemPurchasableFunction = InspectAvatarUtilsModule.isItemPurchasable
 local GetPriceStatusFunction = InspectAvatarUtilsModule.getPriceStatus
 local PriceStatusEnum = InspectAvatarUtilsModule.PriceStatusEnum
 
 return function(p1)
-	-- upvalues: ReactModule (copy), IsItemPurchasableFunction (copy), DashModule (copy), InspectAvatarUtilsModule (copy), GetPriceStatusFunction (copy), PriceStatusEnum (copy)
+	-- upvalues: ReactModule (copy), IsItemPurchasableFunction (copy), DashModule (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), InspectAvatarUtilsModule (copy), GetPriceStatusFunction (copy), PriceStatusEnum (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local UseRefResult = ReactModule.useRef({})
 	ReactModule.useEffect(function()
@@ -48,9 +49,9 @@ return function(p1)
 			end)
 		end, {}),
 		purchaseData = ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), UseStateResult (copy), IsItemPurchasableFunction (upval), InspectAvatarUtilsModule (upval), GetPriceStatusFunction (upval), PriceStatusEnum (upval)
+			-- upvalues: FFlagProfileUnifiedPurchaseLoggingModule (upval), p1 (copy), UseStateResult (copy), IsItemPurchasableFunction (upval), InspectAvatarUtilsModule (upval), GetPriceStatusFunction (upval), PriceStatusEnum (upval)
 			local LineItems = {}
-			local PurchasedItems = {}
+			local T = if FFlagProfileUnifiedPurchaseLoggingModule then {} else nil
 			local TotalPrice = 0
 			local Count = 0
 			
@@ -64,12 +65,15 @@ return function(p1)
 							collectibleProductId = GetPriceStatusFunction(value) == PriceStatusEnum.PurchaseFromResale and value.collectibleItemDetails and value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or value.collectibleProductId,
 							agreedPriceRobux = EffectivePrice
 						})
-						table.insert(PurchasedItems, {
-							itemId = Id,
-							itemType = value.itemType,
-							itemSubType = tonumber(value.itemSubType),
-							priceInRobux = EffectivePrice
-						})
+						
+						if FFlagProfileUnifiedPurchaseLoggingModule and T then
+							table.insert(T, {
+								itemId = Id,
+								itemType = value.itemType,
+								itemSubType = tonumber(value.itemSubType),
+								priceInRobux = EffectivePrice
+							})
+						end
 						TotalPrice += EffectivePrice
 						Count += 1
 					end
@@ -79,7 +83,7 @@ return function(p1)
 				lineItems = LineItems,
 				totalPrice = TotalPrice,
 				count = Count,
-				purchasedItems = PurchasedItems
+				purchasedItems = T
 			}
 		end, { p1, UseStateResult })
 	}

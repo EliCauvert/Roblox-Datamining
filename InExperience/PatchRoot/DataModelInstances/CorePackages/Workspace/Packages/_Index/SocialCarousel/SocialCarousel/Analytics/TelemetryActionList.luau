@@ -1,6 +1,8 @@
 ﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
-local SupportedTelemetryBackends = require(SocialCarousel.Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends
+local Parent = SocialCarousel.Parent
+local SupportedTelemetryBackends = require(Parent.SocialLuaAnalytics).Analytics.Enums.SupportedTelemetryBackends
 local EventNamesModule = require(script.Parent.EventNames)
+local FFlagSocialCarouselShareQREnabled = require(Parent.SharedFlags).FFlagSocialCarouselShareQREnabled
 local FFlagSocialCarouselLogNewFriendRequestsBadgeModule = require(SocialCarousel.Flags.FFlagSocialCarouselLogNewFriendRequestsBadge)
 
 return {
@@ -50,11 +52,11 @@ return {
 			{ type = SupportedTelemetryBackends.RobloxTelemetryCounter }
 		}
 	},
-	[EventNamesModule.ShareQRPressed] = {
+	[EventNamesModule.ShareQRPressed] = if FFlagSocialCarouselShareQREnabled then {
 		description = "User pressed on the share QR tile",
 		lastUpdated = { 26, 4, 14 },
 		backendsList = {
 			{ type = SupportedTelemetryBackends.RobloxTelemetryCounter }
 		}
-	}
+	} else nil
 }

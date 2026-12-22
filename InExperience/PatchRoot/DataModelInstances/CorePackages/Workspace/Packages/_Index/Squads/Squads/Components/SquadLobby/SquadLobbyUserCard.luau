@@ -39,11 +39,12 @@ local SquadLobbyUserOverflowMenuContainerModule = require(Squads.Components.Squa
 local PartyVoiceActivityIndicatorDebounceMs = game:DefineFastInt("PartyVoiceActivityIndicatorDebounceMs", 100)
 local PartyVoiceActivityIndicatorAnimationMs = game:DefineFastInt("PartyVoiceActivityIndicatorAnimationMs", 100)
 local FFlagEnablePartyVoiceChangersInLua = SharedFlags.FFlagEnablePartyVoiceChangersInLua
+local FFlagEnableBlackbirdCheck = SharedFlags.FFlagEnableBlackbirdCheck
 local FFlagSquadMemberJoinDialogAndOverflowMenuModule = require(Squads.Flags.FFlagSquadMemberJoinDialogAndOverflowMenu)
 local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), UseAnimatedTransparencyFunction (copy), PartyVoiceActivityIndicatorAnimationMs (copy), UseIsRobloxSubscriberFunction (copy), UserProfilesModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), UseLocalUserIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UseIsMicPermissionsErrorFunction (copy), UseParticipantFunction (copy), UseIsVoiceConnectingFunction (copy), UseIsActiveParticipantFunction (copy), UseIsLocalPlayerPartyVoiceEligibleFunction (copy), UseIsUserPartyVoiceEligibleFunction (copy), UseIsCurrentSquadPartyVoiceEligibleFunction (copy), UseIsParticipantMutedLocallyFunction (copy), UseIsParticipantMutedFunction (copy), UseIsParticipantInOtherAudioContextFunction (copy), FFlagEnablePartyVoiceChangersInLua (copy), React (copy), CrossExperienceVoiceModule (copy), PartyVoiceActivityIndicatorDebounceMs (copy), SquadUserPartyStatusModule (copy), Foundation (copy), IconSize (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), BuilderIconsModule (copy), UseSquadUserDropdownMenuButtonsModule (copy), FFlagSquadMemberJoinDialogAndOverflowMenuModule (copy), StateLayerAffordance (copy), ImageSetLabel (copy), SquadLobbyUserOverflowMenuContainerModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), UseAnimatedTransparencyFunction (copy), PartyVoiceActivityIndicatorAnimationMs (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), UserProfilesModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), UseLocalUserIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UseIsMicPermissionsErrorFunction (copy), UseParticipantFunction (copy), UseIsVoiceConnectingFunction (copy), UseIsActiveParticipantFunction (copy), UseIsLocalPlayerPartyVoiceEligibleFunction (copy), UseIsUserPartyVoiceEligibleFunction (copy), UseIsCurrentSquadPartyVoiceEligibleFunction (copy), UseIsParticipantMutedLocallyFunction (copy), UseIsParticipantMutedFunction (copy), UseIsParticipantInOtherAudioContextFunction (copy), FFlagEnablePartyVoiceChangersInLua (copy), React (copy), CrossExperienceVoiceModule (copy), PartyVoiceActivityIndicatorDebounceMs (copy), SquadUserPartyStatusModule (copy), Foundation (copy), IconSize (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), BuilderIconsModule (copy), UseSquadUserDropdownMenuButtonsModule (copy), FFlagSquadMemberJoinDialogAndOverflowMenuModule (copy), StateLayerAffordance (copy), ImageSetLabel (copy), SquadLobbyUserOverflowMenuContainerModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		connectingText = "Feature.Squads.Label.Connecting",
 		inExperiencePresenceText = "Common.Presence.Label.InExperience",
@@ -53,7 +54,7 @@ return function(p1)
 	})
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedTransparencyResult, UseAnimatedTransparencyResult2 = UseAnimatedTransparencyFunction(1, PartyVoiceActivityIndicatorAnimationMs, Enum.EasingStyle.Cubic)
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction((tostring(p1.user.userId)))
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck then tostring(p1.user.userId) else nil)
 	local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 		userIds = { (tostring(p1.user.userId)) },
 		query = UserProfilesModule.Queries.userProfilesCombinedNameByUserIds
@@ -158,7 +159,7 @@ return function(p1)
 		SocialName
 	})
 	local UseMemoResult3 = React.useMemo(function()
-		-- upvalues: CombinedNameFromId (ref), React (upval), UseTokensResult (copy), p1 (copy), Foundation (upval), IconSize (upval), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), v6 (ref), v4 (ref), v2 (ref), v3 (ref), FFlagEnablePartyVoiceChangersInLua (upval), IsVoiceChangerActive (ref), BuilderIconsModule (upval), UseIsRobloxSubscriberResult (copy)
+		-- upvalues: CombinedNameFromId (ref), React (upval), UseTokensResult (copy), p1 (copy), Foundation (upval), IconSize (upval), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy), v6 (ref), v4 (ref), v2 (ref), v3 (ref), FFlagEnablePartyVoiceChangersInLua (upval), IsVoiceChangerActive (ref), BuilderIconsModule (upval), FFlagEnableBlackbirdCheck (upval), UseIsRobloxSubscriberResult (copy)
 		return if CombinedNameFromId == "" then nil else React.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
@@ -213,7 +214,22 @@ return function(p1)
 				style = UseTokensResult.Color.Content.Emphasis,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--voice-changer-icon` else nil
 			}) else nil,
-			NameAndBadge = React.createElement("Frame", {
+			NameTextLabel = if FFlagEnableBlackbirdCheck then nil else React.createElement(Foundation.Text, {
+				TextWrapped = false,
+				AutomaticSize = Enum.AutomaticSize.Y,
+				backgroundStyle = UseTokensResult.Color.None,
+				colorstyle = UseTokensResult.Color.Content.Emphasis,
+				fontStyle = UseTokensResult.Typography.TitleMedium,
+				LayoutOrder = if FFlagEnablePartyVoiceChangersInLua then 7 else 6,
+				Text = CombinedNameFromId,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--name` else nil
+			}, {
+				UIFlexItem = React.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill })
+			}),
+			NameAndBadge = if FFlagEnableBlackbirdCheck then React.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Size = UDim2.fromScale(0, 0),
@@ -248,12 +264,13 @@ return function(p1)
 					style = UseTokensResult.Color.Content.Emphasis,
 					testId = if FFlagSquadsEnableFoundationTestIdsModule then `{SocialName}--subscription-badge` else nil
 				}) else nil
-			})
+			}) else nil
 		})
 	end, {
 		CombinedNameFromId, v4, v6, p1.isBlocked, UseTokensResult, v2, v3,
 		if FFlagEnablePartyVoiceChangersInLua then IsVoiceChangerActive else nil,
-		UseIsRobloxSubscriberResult, SocialName
+		if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
+		SocialName
 	})
 	local UseMemoResult4 = React.useMemo(function()
 		-- upvalues: React (upval), UseTokensResult (copy), UseMemoResult2 (copy), Foundation (upval), UseMemoResult1 (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), SocialName (copy)
@@ -349,7 +366,7 @@ return function(p1)
 				})
 			}, {})
 		}),
-		InactiveOverlay = if IsConnecting or v2 or (v5 or p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse) then React.createElement(Foundation.View, {
+		InactiveOverlay = if IsConnecting or (v2 or v5 or p1.user.partyStatus == SquadUserPartyStatusModule.Invited or p1.user.partyStatus == SquadUserPartyStatusModule.NoResponse) then React.createElement(Foundation.View, {
 			tag = "size-full radius-medium",
 			backgroundStyle = {
 				Transparency = 0.25,
@@ -379,7 +396,7 @@ return function(p1)
 			Name = UseMemoResult3,
 			Presence = if p1.isBlocked then nil else UseMemoResult4
 		}),
-		OverflowMenu = if FFlagSquadMemberJoinDialogAndOverflowMenuModule and (not IsNumberMatch and not IsConnecting1 and OpenSquadVoiceAbuseReport) then React.createElement(SquadLobbyUserOverflowMenuContainerModule, {
+		OverflowMenu = if FFlagSquadMemberJoinDialogAndOverflowMenuModule and not IsNumberMatch and not IsConnecting1 and OpenSquadVoiceAbuseReport then React.createElement(SquadLobbyUserOverflowMenuContainerModule, {
 			userId = tostring(p1.user.userId),
 			isInExperience = p1.isInExperience,
 			openSquadVoiceAbuseReport = OpenSquadVoiceAbuseReport

@@ -10,11 +10,12 @@ local UseEntitiesModule = require(UserList.Hooks.useEntities)
 local UseEntitySelectionHandlerModule = require(UserList.Hooks.useEntitySelectionHandler)
 local UseRenderEntityModule = require(UserList.Hooks.useRenderEntity)
 local UseFixedRowLayoutModule = require(UserList.Hooks.useFixedRowLayout)
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListRowSelectionOriginSourceModule = require(UserList.Flags.FFlagUserListRowSelectionOriginSource)
 local FFlagUserListDisableVirtualizationConfigModule = require(UserList.Flags.FFlagUserListDisableVirtualizationConfig)
 local FFlagUserListFixedRowHeightConfig = require(Parent.SharedFlags).FFlagUserListFixedRowHeightConfig
-local CtaModule = require(UserList.Cta)
+local CtaModule = if FFlagUserListCtaIntegrationEnabled then require(UserList.Cta) else nil
 local config = {
 	BackgroundTransparency = 1,
 	ScrollBarThickness = 0,
@@ -106,9 +107,11 @@ local function VerticalUserList(p1)
 	})
 end
 
-return function(Tbl)
-	-- upvalues: ReactModule (copy), CtaModule (copy), VerticalUserList (copy)
-	return if Tbl.ctaConfig == nil then ReactModule.createElement(VerticalUserList, Tbl) else ReactModule.createElement(CtaModule.CtaRenderRowBridge, {
+local function VerticalUserListWithCta(Tbl)
+	-- upvalues: CtaModule (copy), ReactModule (copy), VerticalUserList (copy)
+	local HasCtaConfig: boolean = CtaModule ~= nil and Tbl.ctaConfig ~= nil
+	
+	return if HasCtaConfig then ReactModule.createElement(CtaModule.CtaRenderRowBridge, {
 		ctaConfig = Tbl.ctaConfig,
 		renderRow = Tbl.renderRow,
 		render = function(RenderRow)
@@ -118,5 +121,7 @@ return function(Tbl)
 			
 			return ReactModule.createElement(VerticalUserList, Copy)
 		end
-	})
+	}) else ReactModule.createElement(VerticalUserList, Tbl)
 end
+
+return if FFlagUserListCtaIntegrationEnabled then VerticalUserListWithCta else VerticalUserList

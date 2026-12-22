@@ -5,14 +5,15 @@ local SurfaceNameModule = require(RobloxSubscriptionPurchaseApp.Enums.SurfaceNam
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local _ = require(RobloxSubscriptionPurchaseApp.types)
 local _ = require(RobloxSubscriptionPurchaseApp.Enums.ErrorReason)
+local FFlagEnablePlusReferralTelemetryModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralTelemetry)
 local FFlagEnablePlusReferralEntrypointTelemetry = require(Parent.SharedFlags).FFlagEnablePlusReferralEntrypointTelemetry
 
 function logRobloxSubscriptionUpsellCounter(p1)
-	-- upvalues: RobloxSubscriptionStoreModule (copy), SurfaceNameModule (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), LoggingProtocolModule (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), SurfaceNameModule (copy), FFlagEnablePlusReferralTelemetryModule (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), LoggingProtocolModule (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local EntryContext = GetResult.getEntryContext()
 	local ErrorReason = GetResult.getErrorReason()
-	local ReferrerId: number = GetResult.getReferrerId()
+	local ReferrerId = if FFlagEnablePlusReferralTelemetryModule then GetResult.getReferrerId() else nil
 	local ReferrerId1 = if ReferrerId and ReferrerId > 0 then ReferrerId else nil
 	LoggingProtocolModule.default:logRobloxTelemetryCounter(p1, 1, {
 		surface = if EntryContext then EntryContext.surfaceName else SurfaceNameModule.Unspecified,

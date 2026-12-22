@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
+local GetFFlagMomentsCreationAccurateDirtyTrackingModule = require(MomentsCreation.Flags.GetFFlagMomentsCreationAccurateDirtyTracking)
 local CreateSignalFunction = require(MomentsCreation.Parent.Signals).createSignal
 
 local function draftsEqual(List, List1): boolean
@@ -23,7 +24,7 @@ local function draftsEqual(List, List1): boolean
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), draftsEqual (copy)
+	-- upvalues: CreateSignalFunction (copy), GetFFlagMomentsCreationAccurateDirtyTrackingModule (copy), draftsEqual (copy)
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
 	local v1 = nil
@@ -38,9 +39,16 @@ return function()
 			Signal2_1(false)
 		end,
 		update = function(p1)
-			-- upvalues: Signal2 (copy), Signal2_1 (copy), draftsEqual (upval), v1 (ref)
+			-- upvalues: Signal2 (copy), GetFFlagMomentsCreationAccurateDirtyTrackingModule (upval), Signal2_1 (copy), draftsEqual (upval), v1 (ref)
 			Signal2(p1)
-			Signal2_1(not draftsEqual(p1, v1))
+			
+			if GetFFlagMomentsCreationAccurateDirtyTrackingModule then
+				Signal2_1(not draftsEqual(p1, v1))
+				
+				return
+			else
+				Signal2_1(true)
+			end
 		end,
 		commit = function()
 			-- upvalues: Signal (copy), v1 (ref), Signal2_1 (copy)

@@ -1,9 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local Parent = MomentsCreation.Parent
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
-local FFlagMomentsCommentsCreatorControl = SharedFlagsModule.FFlagMomentsCommentsCreatorControl
-local FFlagMomentsCreationSessionId = SharedFlagsModule.FFlagMomentsCreationSessionId
+local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
+local FFlagMomentsTextOverlayV2Redesign = require(Parent.MomentsCommon).Flags.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsCommentsCreatorControlModule = require(MomentsCreation.Flags.FFlagMomentsCommentsCreatorControl)
+local FFlagMomentsCreationSessionIdModule = require(MomentsCreation.Flags.FFlagMomentsCreationSessionId)
 
 local function _(p1)
 	return if typeof(p1) == "EnumItem" then p1.Name else p1
@@ -53,13 +54,13 @@ local function convertTextOverlay(p1)
 end
 
 return function(p1, Capture, CreationSessionId)
-	-- upvalues: FFlagMomentsCreationSessionId (copy), FFlagMomentsCommentsCreatorControl (copy), convertTextOverlay (copy), SharedFlagsModule (copy), FFlagMomentsTextOverlayV2Redesign (copy)
+	-- upvalues: FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), convertTextOverlay (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsTextOverlayV2Redesign (copy)
 	local config = { caption = p1.description }
 	
-	if FFlagMomentsCreationSessionId and CreationSessionId ~= nil and CreationSessionId ~= "" then
+	if FFlagMomentsCreationSessionIdModule and CreationSessionId ~= nil and CreationSessionId ~= "" then
 		config.creationSessionId = CreationSessionId
 	end
-	if FFlagMomentsCommentsCreatorControl and p1.commentsEnabled == false then
+	if FFlagMomentsCommentsCreatorControlModule and p1.commentsEnabled == false then
 		config.commentsEnabled = false
 	end
 	local CaptureType = p1.captureType
@@ -89,7 +90,7 @@ return function(p1, Capture, CreationSessionId)
 			end
 			config.textOverlays = TextOverlays
 		end
-		if SharedFlagsModule.FFlagMomentsTTSAudioOverlay and p1.edits.tts and p1.edits.tts.text ~= nil and p1.edits.tts.text ~= "" then
+		if GetFFlagMomentsTTSAudioOverlayModule and p1.edits.tts and p1.edits.tts.text ~= nil and p1.edits.tts.text ~= "" then
 			local Tts = p1.edits.tts
 			config.textToSpeech = {
 				{

@@ -7,7 +7,6 @@ local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local WasLastInputGamepadFunction = require(Parent.RoactUtils).wasLastInputGamepad
 local FlexLayoutModule = require(AvatarExperienceSearch.Components.FlexLayout)
-local SearchBarSubmitModule = require(AvatarExperienceSearch.Utils.SearchBarSubmit)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local ImageSetButton = UIBloxModule.Core.ImageSet.ImageSetButton
@@ -18,9 +17,6 @@ local Focusable = require(Parent.RoactGamepad).Focusable
 local AXRecentlyViewedSearchItemsIXPTest = require(Parent.AXCommon).Experiments.AXRecentlyViewedSearchItemsIXPTest
 local AXFixConditionalUseRefSearchBar = game:DefineFastFlag("AXFixConditionalUseRefSearchBar", false)
 local FFlagAXEnableInventorySearch = require(Parent.AvatarExperienceFlags).FFlagAXEnableInventorySearch
-local FFlagAXSearchBarReleaseFocusOnSubmit = require(Parent.AvatarExperienceFlags).FFlagAXSearchBarReleaseFocusOnSubmit
-local RunService = if FFlagAXSearchBarReleaseFocusOnSubmit then game:GetService("RunService") else nil
-local UserInputService = if FFlagAXSearchBarReleaseFocusOnSubmit then game:GetService("UserInputService") else nil
 local config = {
 	clear = Images["icons/actions/edit/clear_small"],
 	search = Images["icons/common/search_small"]
@@ -48,7 +44,7 @@ local function mapTokens(p1)
 end
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseLocalizationFunction (copy), config1 (copy), UseDesignTokensFunction (copy), mapTokens (copy), FFlagAXEnableInventorySearch (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), ReactModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), AXFixConditionalUseRefSearchBar (copy), WasLastInputGamepadFunction (copy), FFlagAXSearchBarReleaseFocusOnSubmit (copy), SearchBarSubmitModule (copy), UserInputService (copy), RunService (copy), FlexLayoutModule (copy), ImageSetLabel (copy), config (copy), Focusable (copy), NormalizeFontFaceFunction (copy), ImageSetButton (copy)
+	-- upvalues: UseLocalizationFunction (copy), config1 (copy), UseDesignTokensFunction (copy), mapTokens (copy), FFlagAXEnableInventorySearch (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), ReactModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), AXFixConditionalUseRefSearchBar (copy), WasLastInputGamepadFunction (copy), FlexLayoutModule (copy), ImageSetLabel (copy), config (copy), Focusable (copy), NormalizeFontFaceFunction (copy), ImageSetButton (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config1)
 	local UseDesignTokensResult = UseDesignTokensFunction(mapTokens)
 	local Theme = if FFlagAXEnableInventorySearch then UseStyleFunction().Theme else nil
@@ -74,7 +70,7 @@ return ReactModule.forwardRef(function(p1, p2)
 		end
 	end, { p1.autofocus })
 	
-	local function v37()
+	local function v33()
 		-- upvalues: AXFixConditionalUseRefSearchBar (upval), P2 (copy), p1 (copy)
 		if (not AXFixConditionalUseRefSearchBar or P2) and P2.current then
 			if p1.onClear then
@@ -139,24 +135,14 @@ return ReactModule.forwardRef(function(p1, p2)
 						p1.onFocus(p3)
 					end
 				end,
-				[ReactModule.Event.FocusLost] = function(p3, p4, p5)
-					-- upvalues: FFlagAXSearchBarReleaseFocusOnSubmit (upval), SearchBarSubmitModule (upval), UserInputService (upval), RunService (upval), p1 (copy)
-					if FFlagAXSearchBarReleaseFocusOnSubmit then
-						if SearchBarSubmitModule.shouldSubmitOnFocusLost(p4, p5, UserInputService:GetPlatform(), RunService:IsStudio()) then
-							SearchBarSubmitModule.submit(p3, p1.onSubmit)
-						end
-						return
-					elseif p4 and p1.onSubmit then
+				[ReactModule.Event.FocusLost] = function(p3, p4, _)
+					-- upvalues: p1 (copy)
+					if p4 and p1.onSubmit then
 						p1.onSubmit(p3.Text or "")
 					end
 				end,
 				[ReactModule.Event.ReturnPressedFromOnScreenKeyboard] = function(p3)
-					-- upvalues: FFlagAXSearchBarReleaseFocusOnSubmit (upval), SearchBarSubmitModule (upval), p1 (copy)
-					if FFlagAXSearchBarReleaseFocusOnSubmit then
-						SearchBarSubmitModule.submit(p3, p1.onSubmit)
-						
-						return
-					end
+					-- upvalues: p1 (copy)
 					if p1.onSubmit then
 						p1.onSubmit(p3.Text or "")
 					end
@@ -176,7 +162,7 @@ return ReactModule.forwardRef(function(p1, p2)
 				ImageTransparency = UseDesignTokensResult.textIconTransparency,
 				Position = UDim2.new(1, Negated, 0.5, 0),
 				Size = UDim2.fromOffset(UseDesignTokensResult.iconSize, UseDesignTokensResult.iconSize),
-				[ReactModule.Event.Activated] = v37,
+				[ReactModule.Event.Activated] = v33,
 				[ReactModule.Tag] = "data-testid=AvatarExperienceSearch_SearchBar_ClearButton",
 				SelectionImageObject = UseSelectionCursorResult1,
 				NextSelectionDown = p1.nextSelectionDown,

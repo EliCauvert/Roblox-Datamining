@@ -48,16 +48,7 @@ local function inlineRule(p2, Handler)
 	if CommonRuleResult ~= nil then
 		return CommonRuleResult
 	end
-	if type(Handler.handler) == "function" then
-		if type(Handler.text) ~= "function" then
-			error(`The rule for {p2} has a handler, so it needs a text function for its plain text`)
-		end
-		return table.freeze({
-			form = "handler",
-			handler = Handler.handler,
-			text = Handler.text
-		})
-	elseif Handler.style ~= nil then
+	if Handler.style ~= nil then
 		if not Frozen1[Handler.style] then
 			error(`The rule for {p2} has an unknown style {Handler.style}`)
 		end

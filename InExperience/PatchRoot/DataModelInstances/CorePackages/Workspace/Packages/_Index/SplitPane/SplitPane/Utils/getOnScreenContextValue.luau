@@ -2,7 +2,6 @@
 local AppSplitViewModule = require(Parent.AppSplitView)
 local NavigationModule = require(Parent.Navigation)
 local Constants = require(Parent.NavigationRodux).Constants
-local FFlagSplitPaneTopOverlayOnScreen = require(Parent.SharedFlags).FFlagSplitPaneTopOverlayOnScreen
 local _ = require(script.Parent.Parent.Hooks.useSplitLayoutStatus)
 local GetCurrentNavigationStateFunction = NavigationModule.getCurrentNavigationState
 local SupportPaneMode = AppSplitViewModule.Enums.SupportPaneMode
@@ -23,8 +22,8 @@ local function _(p1)
 	end
 end
 
-return function(p1, ContentTopCandidate, p2, p3)
-	-- upvalues: SupportPaneMode (copy), FFlagSplitPaneTopOverlayOnScreen (copy), config (copy), TempRnSwitchNavigatorName (copy), GetCurrentNavigationStateFunction (copy)
+return function(p1, ContentTopCandidate, p2)
+	-- upvalues: SupportPaneMode (copy), config (copy), TempRnSwitchNavigatorName (copy), GetCurrentNavigationStateFunction (copy)
 	local v1 = false
 	local ContentTopCandidate1 = nil
 	local PaneIndice = nil
@@ -45,12 +44,7 @@ return function(p1, ContentTopCandidate, p2, p3)
 	if not v1 then
 		return nil
 	end
-	local IsContentTopCandidateMatch: boolean = ContentTopCandidate == PaneIndice or ContentTopCandidate == ContentTopCandidate1 and SupportPaneMode1 ~= SupportPaneMode.Expanded
-	
-	if FFlagSplitPaneTopOverlayOnScreen and p3 ~= nil and ContentTopCandidate1 ~= nil then
-		IsContentTopCandidateMatch = IsContentTopCandidateMatch or ContentTopCandidate1 < ContentTopCandidate and p3[ContentTopCandidate] == true
-	end
-	if not IsContentTopCandidateMatch then
+	if ContentTopCandidate ~= PaneIndice and (ContentTopCandidate ~= ContentTopCandidate1 or SupportPaneMode1 == SupportPaneMode.Expanded) then
 		return config
 	end
 	local config1 = { isOnScreen = true }

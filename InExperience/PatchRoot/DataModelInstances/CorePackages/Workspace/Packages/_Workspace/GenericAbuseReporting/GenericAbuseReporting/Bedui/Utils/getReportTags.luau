@@ -9,18 +9,26 @@ local ValueToAbuseCategoryModule = require(GenericAbuseReporting.Enums.ValueToAb
 local FFlagLuaAppEnableReportBadge = SharedFlagsModule.FFlagLuaAppEnableReportBadge
 local FFlagEnableReportingFlowForDevSubs = SharedFlagsModule.FFlagEnableReportingFlowForDevSubs
 local FFlagEnableReportingFlowForExperienceShop = SharedFlagsModule.FFlagEnableReportingFlowForExperienceShop
-
-local function _(p1)
-	-- upvalues: ValueToAbuseCategoryModule (copy), AbuseCategoryModule (copy)
-	return {
-		ENTRY_POINT = "in-app",
-		SUBMITTER_USER_ID = p1.localPlayerUserId,
-		REPORTED_ABUSE_CATEGORY = ValueToAbuseCategoryModule[p1.formData.legacy_abuse_category] or (p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID),
-		REPORTER_COMMENT = p1.formData.free_comment or ""
-	}
-end
+local FFlagGenericAbuseReportingUnifyReportTagsModule = require(GenericAbuseReporting.Flags.FFlagGenericAbuseReportingUnifyReportTags)
 
 local function v12(p1)
+	-- upvalues: FFlagGenericAbuseReportingUnifyReportTagsModule (copy), ValueToAbuseCategoryModule (copy), AbuseCategoryModule (copy)
+	local config = {
+		ENTRY_POINT = "in-app",
+		SUBMITTER_USER_ID = p1.localPlayerUserId
+	}
+	
+	if FFlagGenericAbuseReportingUnifyReportTagsModule then
+		config.REPORTED_ABUSE_CATEGORY = ValueToAbuseCategoryModule[p1.formData.legacy_abuse_category] or (p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID)
+	else
+		config.REPORTED_ABUSE_CATEGORY = p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID
+	end
+	config.REPORTER_COMMENT = p1.formData.free_comment or ""
+	
+	return config
+end
+
+local function v13(p1)
 	-- upvalues: DashModule (copy), AbuseVectorModule (copy), FFlagEnableReportingFlowForDevSubs (copy), FFlagEnableReportingFlowForExperienceShop (copy), FFlagLuaAppEnableReportBadge (copy)
 	local CopyResult = DashModule.copy(p1.tags)
 	local TargetId = p1.targetId
@@ -73,21 +81,15 @@ local function v12(p1)
 end
 
 return function(p1)
-	-- upvalues: ValueToAbuseCategoryModule (copy), AbuseCategoryModule (copy), v12 (copy), DashModule (copy)
-	local config = {
-		formData = p1.formData,
-		localPlayerUserId = p1.localPlayerUserId
-	}
-	local TagValues = v12({
+	-- upvalues: v12 (copy), v13 (copy), DashModule (copy)
+	local TagValues = v13({
 		abuseVector = p1.abuseVector,
 		custom = p1.custom,
 		targetId = p1.targetId,
-		tags = {
-			ENTRY_POINT = "in-app",
-			SUBMITTER_USER_ID = config.localPlayerUserId,
-			REPORTED_ABUSE_CATEGORY = ValueToAbuseCategoryModule[config.formData.legacy_abuse_category] or (config.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID),
-			REPORTER_COMMENT = config.formData.free_comment or ""
-		}
+		tags = v12({
+			formData = p1.formData,
+			localPlayerUserId = p1.localPlayerUserId
+		})
 	})
 	DashModule.forEach(p1.additionalReportTags or {}, function(p2)
 		-- upvalues: TagValues (ref)

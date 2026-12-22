@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -11,17 +10,17 @@ local _ = require(script.Parent.Parent.Rows.CommentRowTypes)
 local CommentsReadOnlyNoticeViewModule = require(Moments.Components.Comments.Panel.CommentsReadOnlyNoticeView)
 local PendingCommentRowViewModule = require(script.Parent.Parent.Rows.PendingCommentRowView)
 local _ = require(Moments.Components.Comments.GetCommentCollectionStore.CommentCollectionTypes)
-local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
-local FFlagMomentsEngagementToasts = SharedFlagsModule.FFlagMomentsEngagementToasts
+local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
 local UseCommentsListRowFunction = require(script.Parent.CommentsListRowContext).useCommentsListRow
-local SizeFull0AutoYPaddingXMedium: string = if FFlagMomentsCommentsAttachSheetScroller then "size-full-0 auto-y padding-x-medium" else "size-full-0 auto-y padding-x-small"
-local SizeFull0AutoYPaddingXXlarge: string = if FFlagMomentsCommentsAttachSheetScroller then "size-full-0 auto-y padding-x-xlarge" else "size-full-0 auto-y padding-x-large"
+local SizeFull0AutoYPaddingXMedium: string = if FFlagMomentsCommentsAttachSheetScrollerModule then "size-full-0 auto-y padding-x-medium" else "size-full-0 auto-y padding-x-small"
+local SizeFull0AutoYPaddingXXlarge: string = if FFlagMomentsCommentsAttachSheetScrollerModule then "size-full-0 auto-y padding-x-xlarge" else "size-full-0 auto-y padding-x-large"
 local config = {
 	readiness = ViewRecyclerModule.RecyclableViewReadiness.ReadyOnCommit
 }
 local Frozen = table.freeze({
 	comment = ViewRecyclerModule.createRecyclableView(function(p1)
-		-- upvalues: SignalsReactModule (copy), UseCommentsListRowFunction (copy), ReactModule (copy), FoundationModule (copy), SizeFull0AutoYPaddingXMedium (copy), CommentRowContainerModule (copy), FFlagMomentsEngagementToasts (copy)
+		-- upvalues: SignalsReactModule (copy), UseCommentsListRowFunction (copy), ReactModule (copy), FoundationModule (copy), SizeFull0AutoYPaddingXMedium (copy), CommentRowContainerModule (copy), FFlagMomentsEngagementToastsModule (copy)
 		local UseSignalStateResult = SignalsReactModule.useSignalState(p1.itemSignal)
 		local UseCommentsListRowResult = UseCommentsListRowFunction()
 		
@@ -46,7 +45,7 @@ local Frozen = table.freeze({
 				onToggleExpanded = UseCommentsListRowResult.onToggleCommentExpanded,
 				translationState = UseSignalStateResult.translationState,
 				onToggleTranslation = UseCommentsListRowResult.onToggleCommentTranslation,
-				isPinned = if FFlagMomentsEngagementToasts then UseSignalStateResult.isPinned else nil
+				isPinned = if FFlagMomentsEngagementToastsModule then UseSignalStateResult.isPinned else nil
 			})
 		}) else nil
 	end, config),

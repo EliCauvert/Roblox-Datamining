@@ -1,7 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagMomentsSearchInterface = SharedFlagsModule.FFlagMomentsSearchInterface
+local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -25,7 +24,7 @@ local CreationMenuContainerModule = require(Moments.Components.CreationMenuConta
 local NavigationMenuModule = require(Moments.Components.NavigationMenu)
 local ConstantsModule = require(Moments.Constants)
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
-local FFlagMomentsFixFeedForDeviceSafeInsets = SharedFlagsModule.FFlagMomentsFixFeedForDeviceSafeInsets
+local FFlagMomentsFixFeedForDeviceSafeInsetsModule = require(Moments.Flags.FFlagMomentsFixFeedForDeviceSafeInsets)
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
 
 local function renderFeedTypeChips(FeedTypeChips)
@@ -78,7 +77,7 @@ local function renderCreateAction(p1, LayoutOrder)
 end
 
 return function(p1)
-	-- upvalues: renderAction (copy), ChevronLargeLeft (copy), FFlagMomentsCreateAvatarPosts (copy), renderCreateAction (copy), PlusLarge (copy), ReactModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), NavigationMenuModule (copy), View (copy), renderFeedTypeChips (copy), FlyoutSidePanelIXP (copy), FlyoutLeftHeader (copy), Text (copy), FFlagMomentsSearchInterface (copy), BuilderIconsModule (copy), FoundationModule (copy), Coachmark (copy), CirclePerson (copy), HeaderBar (copy), GradientBackdrop (copy), FFlagMomentsFixFeedForDeviceSafeInsets (copy), ShouldUseDeviceSafeInsets (copy), ConstantsModule (copy)
+	-- upvalues: renderAction (copy), ChevronLargeLeft (copy), FFlagMomentsCreateAvatarPosts (copy), renderCreateAction (copy), PlusLarge (copy), ReactModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), NavigationMenuModule (copy), View (copy), renderFeedTypeChips (copy), FlyoutSidePanelIXP (copy), FlyoutLeftHeader (copy), Text (copy), FFlagMomentsSearchInterfaceModule (copy), BuilderIconsModule (copy), FoundationModule (copy), Coachmark (copy), CirclePerson (copy), HeaderBar (copy), GradientBackdrop (copy), FFlagMomentsFixFeedForDeviceSafeInsetsModule (copy), ShouldUseDeviceSafeInsets (copy), ConstantsModule (copy)
 	local RenderLeft: (() -> any)? = nil
 	local RenderRight: (() -> any)? = nil
 	local FeedTypeChips = nil
@@ -154,7 +153,7 @@ return function(p1)
 			})
 		end
 		
-		local Element = if FFlagMomentsSearchInterface and p1.onSearch ~= nil then ReactModule.createElement(IconButton, {
+		local Element = if FFlagMomentsSearchInterfaceModule and p1.onSearch ~= nil then ReactModule.createElement(IconButton, {
 			LayoutOrder = 0,
 			isCircular = true,
 			Selectable = true,
@@ -269,7 +268,7 @@ return function(p1)
 			rotation = 90,
 			zIndex = 1,
 			color3 = Color3.new(0, 0, 0),
-			position = if FFlagMomentsFixFeedForDeviceSafeInsets and ShouldUseDeviceSafeInsets then UDim2.fromOffset(0, p1.scrimTopOffset or 0) else UDim2.fromScale(0, 0),
+			position = if FFlagMomentsFixFeedForDeviceSafeInsetsModule and ShouldUseDeviceSafeInsets then UDim2.fromOffset(0, p1.scrimTopOffset or 0) else UDim2.fromScale(0, 0),
 			size = UDim2.new(1, 0, 0, p1.scrimHeight)
 		})
 	end

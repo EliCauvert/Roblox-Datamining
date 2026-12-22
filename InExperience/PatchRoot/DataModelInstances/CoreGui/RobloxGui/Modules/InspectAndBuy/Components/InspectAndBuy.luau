@@ -49,12 +49,14 @@ local UpdateStoreIdModule = require(Parent.Actions.UpdateStoreId)
 local GetAssetsFromHumanoidDescriptionV2Module = if require(Parent.Flags.FFlagAXEnableFetchAvatarPreview) then require(Parent.Thunks.GetAssetsFromHumanoidDescriptionV2) else require(Parent.Thunks.GetAssetsFromHumanoidDescription)
 local UpdateOwnedStatusModule = require(Parent.Thunks.UpdateOwnedStatus)
 local ReportPurchaseSuccessUnifiedEventModule = require(Parent.Thunks.ReportPurchaseSuccessUnifiedEvent)
+local FFlagAXIaBSinglePurchaseUnifiedEventsModule = require(Parent.Flags.FFlagAXIaBSinglePurchaseUnifiedEvents)
 local GetCharacterModelFromUserIdModule = require(Parent.Thunks.GetCharacterModelFromUserId)
 local GetPlayerNameModule = require(Parent.Thunks.GetPlayerName)
 local InspectAndBuyContextModule = require(Parent.Components.InspectAndBuyContext)
 local CloseOverlayModule = require(Parent.Actions.CloseOverlay)
-local GetViewTypeModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.getViewType)
-local InspectAndBuyVersion = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy).Enums.InspectAndBuyVersion
+local AvatarExperienceInspectAndBuyModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
+local GetViewTypeFunction = AvatarExperienceInspectAndBuyModule.Utils.getViewType
+local InspectAndBuyVersion = AvatarExperienceInspectAndBuyModule.Enums.InspectAndBuyVersion
 local AvatarExperienceFlagsModule = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local FFlagEnableInspectAndBuyV2RootFlag = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag
 local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlagsModule.FFlagAXEnableInspectAndBuyFocusNavigation
@@ -92,11 +94,11 @@ function InspectAndBuy.configureInputType(p1, p2)
 end
 
 function InspectAndBuy.updateView(p1)
-	-- upvalues: FFlagAXEnableNewInspectAndBuyContainerModule (copy), SetViewModule (copy), GetViewTypeModule (copy), ConstantsModule (copy)
+	-- upvalues: FFlagAXEnableNewInspectAndBuyContainerModule (copy), SetViewModule (copy), GetViewTypeFunction (copy), ConstantsModule (copy)
 	local ViewportSize = workspace.CurrentCamera.ViewportSize
 	
 	if FFlagAXEnableNewInspectAndBuyContainerModule then
-		p1.state.store:dispatch(SetViewModule(GetViewTypeModule(ViewportSize)))
+		p1.state.store:dispatch(SetViewModule(GetViewTypeFunction(ViewportSize)))
 		
 		return
 	else
@@ -105,7 +107,7 @@ function InspectAndBuy.updateView(p1)
 end
 
 function InspectAndBuy.init(p1)
-	-- upvalues: NetworkModule (copy), AnalyticsModule (copy), FFlagEnableInspectAndBuyV2RootFlag (copy), InspectAndBuyVersion (copy), RoduxModule (copy), InspectAndBuyReducerModule (copy), ThunkModule (copy), ConstantsModule (copy), CompactViewModule (copy), WideViewModule (copy), WideLandscapeViewModule (copy), UpdateStoreIdModule (copy), SetPlayerNameModule (copy), SetLocaleModule (copy), LocalizationService (copy), SetPlayerIdModule (copy), GetAssetsFromHumanoidDescriptionV2Module (copy), ReportPurchaseSuccessUnifiedEventModule (copy), UpdateOwnedStatusModule (copy), SetItemBeingPurchasedModule (copy)
+	-- upvalues: NetworkModule (copy), AnalyticsModule (copy), FFlagEnableInspectAndBuyV2RootFlag (copy), InspectAndBuyVersion (copy), RoduxModule (copy), InspectAndBuyReducerModule (copy), ThunkModule (copy), ConstantsModule (copy), CompactViewModule (copy), WideViewModule (copy), WideLandscapeViewModule (copy), UpdateStoreIdModule (copy), SetPlayerNameModule (copy), SetLocaleModule (copy), LocalizationService (copy), SetPlayerIdModule (copy), GetAssetsFromHumanoidDescriptionV2Module (copy), FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy), ReportPurchaseSuccessUnifiedEventModule (copy), UpdateOwnedStatusModule (copy), SetItemBeingPurchasedModule (copy)
 	local PlayerId = p1.props.playerId
 	local PlayerName = p1.props.playerName
 	local Ctx = p1.props.ctx
@@ -138,12 +140,16 @@ function InspectAndBuy.init(p1)
 		p1.state.store:dispatch(GetAssetsFromHumanoidDescriptionV2Module(p1.humanoidDescription, false))
 	end
 	function p1:onPromptPurchaseFinished(p2, p3)
-		-- upvalues: p1 (copy), ConstantsModule (upval), ReportPurchaseSuccessUnifiedEventModule (upval), UpdateOwnedStatusModule (upval), SetItemBeingPurchasedModule (upval)
+		-- upvalues: p1 (copy), ConstantsModule (upval), FFlagAXIaBSinglePurchaseUnifiedEventsModule (upval), ReportPurchaseSuccessUnifiedEventModule (upval), UpdateOwnedStatusModule (upval), SetItemBeingPurchasedModule (upval)
 		local ItemBeingPurchased = p1.state.store:getState().itemBeingPurchased
 		p1.analytics.sendCounter(ConstantsModule.Counters.PurchaseFinished)
 		
 		if p3 and tostring(p2) == ItemBeingPurchased.itemId then
-			p1.state.store:dispatch(ReportPurchaseSuccessUnifiedEventModule(ItemBeingPurchased.itemId, ItemBeingPurchased.itemType, ItemBeingPurchased.resalePrice))
+			if FFlagAXIaBSinglePurchaseUnifiedEventsModule then
+				p1.state.store:dispatch(ReportPurchaseSuccessUnifiedEventModule(ItemBeingPurchased.itemId, ItemBeingPurchased.itemType, ItemBeingPurchased.resalePrice))
+			else
+				p1.analytics.reportPurchaseSuccess(ItemBeingPurchased.itemType, ItemBeingPurchased.itemId)
+			end
 			p1.state.store:dispatch(UpdateOwnedStatusModule(ItemBeingPurchased.itemId, ItemBeingPurchased.itemType))
 			
 			if ItemBeingPurchased.itemType == ConstantsModule.ItemType.Asset then

@@ -4,21 +4,21 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local FFlagProfileRenderAvatarMoments = require(Parent.SharedFlags).FFlagProfileRenderAvatarMoments
-local FFlagMomentsAvatarSceneStage = require(Parent.SharedFlags).FFlagMomentsAvatarSceneStage
+local FFlagMomentsAvatarSceneStageModule = require(Moments.Flags.FFlagMomentsAvatarSceneStage)
 local MomentItemModule = require(Moments.Components.Feed.Items.Moment.MomentItem)
 local _ = require(Moments.Components.Feed.Items.Moment.MomentContext)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 local _ = require(Parent.MomentsTypes)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MomentsCommonModule (copy), GetMomentsPreferencesStoreModule (copy), FFlagMomentsAvatarSceneStage (copy), FoundationModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentItemModule (copy)
+	-- upvalues: ReactModule (copy), MomentsCommonModule (copy), GetMomentsPreferencesStoreModule (copy), FFlagMomentsAvatarSceneStageModule (copy), FoundationModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentItemModule (copy)
 	local Element = ReactModule.createElement(MomentsCommonModule.Media.MomentMediaView, {
 		suppressTapToToggle = true,
 		momentId = p1.moment.momentId,
 		getScaleType = GetMomentsPreferencesStoreModule(false).getMediaScaleType
 	})
 	
-	if FFlagMomentsAvatarSceneStage and p1.viewportFrameRef ~= nil then
+	if FFlagMomentsAvatarSceneStageModule and p1.viewportFrameRef ~= nil then
 		Element = ReactModule.createElement(FoundationModule.View, {
 			tag = "size-full",
 			backgroundStyle = { Transparency = 1 }
@@ -37,7 +37,7 @@ return function(p1)
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full",
 		backgroundStyle = { Transparency = 1 },
-		ref = if FFlagProfileRenderAvatarMoments or FFlagMomentsAvatarSceneStage then p1.pageRef else nil
+		ref = if FFlagProfileRenderAvatarMoments or FFlagMomentsAvatarSceneStageModule then p1.pageRef else nil
 	}, {
 		Moment = ReactModule.createElement(MomentItemModule, {
 			isStaticMedia = true,

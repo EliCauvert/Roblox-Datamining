@@ -1,1 +1,0 @@
-﻿return require(script.Parent.Parent.Dev.JestConfigs).createReactProfileConfig("ChatUIPrimitivesReactProfiles")

@@ -10,9 +10,11 @@ local AdvanceHistoryScrollModule = require(script.Parent.advanceHistoryScroll)
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local DebounceModule = require(ExpChat.ChatWindow.Helpers.debounce)
 local GetFFlagExpChatSendWindowScrollEventModule = require(ExpChat.Flags.getFFlagExpChatSendWindowScrollEvent)
+local FFlagExpChatLimitScrollingV2WindowModule = require(ExpChat.Flags.FFlagExpChatLimitScrollingV2Window)
 local FFlagExpChatScrollbarInsetModule = require(ExpChat.Flags.FFlagExpChatScrollbarInset)
 local FFlagExpChatRenderHistoricalMessagesModule = require(ExpChat.Flags.FFlagExpChatRenderHistoricalMessages)
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
+local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatPerfTrackerTabName
 local _ = require(Parent.SocialLuaAnalytics)
 local ExpChatScrollLockThresholdRatio = game:DefineFastInt("ExpChatScrollLockThreshold", 90) / 100
 
@@ -35,7 +37,7 @@ local Callback = DebounceModule(function()
 end, (game:DefineFastInt("ExpChatWindowScrollV3Debounce", 0)))
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy)
 	local Theme = UseStyleFunction().Theme
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsScrollToTopOnReset = p1.scrollToTopOnReset == true
@@ -88,10 +90,10 @@ return ReactModule.memo(function(p1)
 	local UseRefResult8 = ReactModule.useRef(p1.selectedChannelName)
 	UseRefResult8.current = p1.selectedChannelName
 	local UseResult2 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseRefResult7 (copy), UseRefResult8 (copy), ExpChatPerfTracker (upval), UseRefResult1 (copy), ExpChatScrollLockThresholdRatio (upval), GetFFlagExpChatSendWindowScrollEventModule (upval), Callback (upval), p1 (copy)
+		-- upvalues: UseRefResult7 (copy), UseRefResult8 (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseRefResult1 (copy), ExpChatScrollLockThresholdRatio (upval), GetFFlagExpChatSendWindowScrollEventModule (upval), Callback (upval), p1 (copy)
 		if UseRefResult7.current == nil then
 			local Current = UseRefResult8.current
-			UseRefResult7.current = ExpChatPerfTracker.startChatWindowScrollInterval(ExpChatPerfTracker.Events.ChatWindowScrollInterval, ScrollFrame, {}, if Current then { tabName = Current } else nil)
+			UseRefResult7.current = ExpChatPerfTracker.startChatWindowScrollInterval(ExpChatPerfTracker.Events.ChatWindowScrollInterval, ScrollFrame, {}, if FFlagExpChatPerfTrackerTabName and Current then { tabName = Current } else nil)
 		end
 		if UseRefResult7.current then
 			UseRefResult7.current.onScrollTick()
@@ -207,7 +209,7 @@ return ReactModule.memo(function(p1)
 			end),
 			ScrollBarThickness = ConfigModule.ChatWindowScrollBarThickness,
 			VerticalScrollBarInset = if FFlagExpChatScrollbarInsetModule then Enum.ScrollBarInset.Always else nil,
-			ScrollingDirection = Enum.ScrollingDirection.Y,
+			ScrollingDirection = if FFlagExpChatLimitScrollingV2WindowModule then Enum.ScrollingDirection.Y else nil,
 			Selectable = false,
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),

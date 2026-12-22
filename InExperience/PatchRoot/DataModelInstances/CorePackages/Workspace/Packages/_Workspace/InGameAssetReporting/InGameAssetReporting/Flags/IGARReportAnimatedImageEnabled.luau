@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("InGameAssetReporting").Flags.FFlagIGARReportAnimatedImage) and game:GetEngineFeature("ExperienceStateCaptureAnimatedImageLabels")

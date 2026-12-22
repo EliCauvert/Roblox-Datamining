@@ -11,35 +11,11 @@ local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local InputHandlersModule = require(Parent.InputHandlers)
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
-local FoundationModule = require(Parent.Foundation)
-local View = FoundationModule.View
-local Text = FoundationModule.Text
 local WithLocalizationFunction = require(Parent.Localization).withLocalization
 local ScrollingPicker = require(Parent.AuthCommon).Components.ScrollingPicker
 local DateHelper = require(Parent.Time).DateHelper
 local GetFFlagSignUpBirthdayRefactorNestedDefinitionFunction = require(Parent.SharedFlags).GetFFlagSignUpBirthdayRefactorNestedDefinition
 local GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction = require(Parent.SharedFlags).GetFFlagSignUpBirthdayPickerRequireManualSelection
-local FFlagSignUpBirthdayPickerFoundationStyle = require(Parent.SharedFlags).FFlagSignUpBirthdayPickerFoundationStyle
-local XScale: number = if FFlagSignUpBirthdayPickerFoundationStyle then 0.38 else 0.45
-local XScale1: number = if FFlagSignUpBirthdayPickerFoundationStyle then 0.25 else 0.2
-local XScale2: number = if FFlagSignUpBirthdayPickerFoundationStyle then 0.37 else 0.35
-
-local function getWheelEdgeFade(p1: number, YOffset: number): NumberSequence
-	local v1 = p1 / (p1 + YOffset)
-	local List = {
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(v1 * 0.38, 0),
-		NumberSequenceKeypoint.new(v1 * 0.62, 0),
-		NumberSequenceKeypoint.new(v1, 1)
-	}
-	
-	if YOffset > 0 then
-		table.insert(List, NumberSequenceKeypoint.new(1, 1))
-	end
-	return NumberSequence.new(List)
-end
-
-local Emphasized: string = if FFlagSignUpBirthdayPickerFoundationStyle then "Emphasized" else "Muted"
 local List = {}
 
 for i = 1, 31 do
@@ -53,46 +29,16 @@ local ReasonDateInvalid = DateHelper.ReasonDateInvalid
 local MonthsLocalizationKeys = DateHelper.MonthsLocalizationKeys
 local DateTypeOrder = DateHelper.DateTypeOrder
 
-local function wrapInWheelEdgeFade(p1, p2, YOffset)
-	-- upvalues: RoactModule (copy), CryoModule (copy), getWheelEdgeFade (copy)
-	return {
-		EdgeFade = RoactModule.createElement("CanvasGroup", {
-			BorderSizePixel = 0,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 1, YOffset)
-		}, CryoModule.Dictionary.join(p1, {
-			Gradient = RoactModule.createElement("UIGradient", {
-				Rotation = 90,
-				Transparency = getWheelEdgeFade(p2, YOffset)
-			})
-		}))
-	}
-end
-
-local function renderWheelContainer(p1, ShouldExpandTapTarget, FocusNavigationRef, p2, TapTargetExpansionSize)
-	-- upvalues: RoactModule (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), wrapInWheelEdgeFade (copy)
+local function renderWheelContainer(p1, ShouldExpandTapTarget, FocusNavigationRef)
+	-- upvalues: RoactModule (copy)
 	return RoactModule.createElement("Frame", {
 		LayoutOrder = 2,
-		Size = UDim2.new(1, 0, 0, FFlagSignUpBirthdayPickerFoundationStyle and p2 or 200),
+		Size = UDim2.new(1, 0, 0, 200),
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
 		ClipsDescendants = not ShouldExpandTapTarget,
 		[RoactModule.Ref] = FocusNavigationRef
-	}, if FFlagSignUpBirthdayPickerFoundationStyle then wrapInWheelEdgeFade(p1, p2 or 200, ShouldExpandTapTarget and TapTargetExpansionSize or 0) else p1)
-end
-
-local config1 = {
-	Default = "text-body-large content-default",
-	Muted = "text-body-large content-muted",
-	Emphasized = "text-title-large content-default"
-}
-
-local function renderFoundationEntryText(Text1, p1)
-	-- upvalues: RoactModule (copy), Text (copy), config1 (copy)
-	return RoactModule.createElement(Text, {
-		Text = Text1,
-		tag = "size-full text-align-x-center text-align-y-center " .. config1[p1]
-	})
+	}, p1)
 end
 
 local function _(p1, p2, p3)
@@ -128,7 +74,7 @@ local function useFocusNavigationBindings(p1)
 end
 
 function BirthdayPicker.init(p1)
-	-- upvalues: _DateTime (copy), TimeUnit (copy), ArgCheckModule (copy), GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction (copy), RoactModule (copy), WithStyleFunction (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), renderFoundationEntryText (copy), wrapInWheelEdgeFade (copy), GetFFlagSignUpBirthdayRefactorNestedDefinitionFunction (copy), renderWheelContainer (copy)
+	-- upvalues: _DateTime (copy), TimeUnit (copy), ArgCheckModule (copy), GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction (copy), RoactModule (copy), WithStyleFunction (copy), GetFFlagSignUpBirthdayRefactorNestedDefinitionFunction (copy), renderWheelContainer (copy)
 	p1.isMounted = false
 	local Values = _DateTime.now():GetValues()
 	p1.currentDate = {
@@ -215,25 +161,22 @@ function BirthdayPicker.init(p1)
 		end)
 	end
 	
-	if FFlagSignUpBirthdayPickerFoundationStyle then
-		p1.renderEntryTextfunction = renderFoundationEntryText
-	end
-	function p1.renderWheelContainerFunction(p2, p3)
-		-- upvalues: RoactModule (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), p1 (copy), wrapInWheelEdgeFade (upval)
+	function p1.renderWheelContainerFunction(p2)
+		-- upvalues: RoactModule (upval), p1 (copy)
 		return RoactModule.createElement("Frame", {
 			LayoutOrder = 2,
-			Size = UDim2.new(1, 0, 0, FFlagSignUpBirthdayPickerFoundationStyle and p3 or 200),
+			Size = UDim2.new(1, 0, 0, 200),
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			ClipsDescendants = not p1.shouldExpandTapTarget,
 			[RoactModule.Ref] = p1.props.focusNavigationRef
-		}, if FFlagSignUpBirthdayPickerFoundationStyle then wrapInWheelEdgeFade(p2, p3 or 200, if p1.shouldExpandTapTarget then p1.tapTargetExpansionSize else 0) else p2)
+		}, p2)
 	end
 	
 	if GetFFlagSignUpBirthdayRefactorNestedDefinitionFunction() then
-		function p1.renderWheelContainerFunction(p2, p3)
-			-- upvalues: renderWheelContainer (upval), p1 (copy), FFlagSignUpBirthdayPickerFoundationStyle (upval)
-			return renderWheelContainer(p2, p1.shouldExpandTapTarget, p1.props.focusNavigationRef, p3, if FFlagSignUpBirthdayPickerFoundationStyle then p1.tapTargetExpansionSize else nil)
+		function p1.renderWheelContainerFunction(p2)
+			-- upvalues: renderWheelContainer (upval), p1 (copy)
+			return renderWheelContainer(p2, p1.shouldExpandTapTarget, p1.props.focusNavigationRef)
 		end
 	end
 	local function _(p2, p3)
@@ -459,13 +402,11 @@ function BirthdayPicker.didUpdate(p2)
 end
 
 function BirthdayPicker.render(p2)
-	-- upvalues: LocalizationService (copy), DateTypeOrder (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction (copy), MonthsLocalizationKeys (copy), CryoModule (copy), List (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), RoactModule (copy), FitChildren (copy), View (copy), ScrollingPicker (copy), TimeUnit (copy), XScale (copy), Emphasized (copy), XScale1 (copy), DateHelper (copy), XScale2 (copy)
+	-- upvalues: LocalizationService (copy), DateTypeOrder (copy), GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction (copy), MonthsLocalizationKeys (copy), CryoModule (copy), List (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), RoactModule (copy), FitChildren (copy), ScrollingPicker (copy), TimeUnit (copy), DateHelper (copy)
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	local DateTypeOrderEntry = DateTypeOrder[RobloxLocaleId]
 	local NoShouldExpandTapTarget: boolean = not p2.shouldExpandTapTarget or p2.tapTargetExpansionSize <= 0
 	local LayoutOrder = p2.props.layoutOrder
-	local Size1000 = if FFlagSignUpBirthdayPickerFoundationStyle then p2.props.foundationTokens.Size.Size_1000 else 50
-	local YOffset = if FFlagSignUpBirthdayPickerFoundationStyle then Size1000 * 5 else 200
 	local FFlagSignUpBirthdayPickerRequireManualSelection = p2.props.requireManualSelection and GetFFlagSignUpBirthdayPickerRequireManualSelectionFunction()
 	local PlaceholderTextMonth = p2.props.placeholderTextMonth
 	local PlaceholderTextDay = p2.props.placeholderTextDay
@@ -487,9 +428,9 @@ function BirthdayPicker.render(p2)
 	local HasUserPickedYear = p2.state.hasUserPickedYear
 	
 	return WithStyleFunction(function(_)
-		-- upvalues: WithLocalizationFunction (upval), RoactModule (upval), FitChildren (upval), LayoutOrder (copy), FFlagSignUpBirthdayPickerFoundationStyle (upval), View (upval), Size1000 (copy), p2 (copy), NoShouldExpandTapTarget (copy), ScrollingPicker (upval), DateTypeOrderEntry (copy), TimeUnit (upval), XScale (upval), YOffset (copy), PlaceholderTextMonth (copy), HasUserPickedMonth (copy), Emphasized (upval), WithStyleFunction (upval), JoinResult (copy), SelectedMonthIndex (copy), MinTargetIndex (copy), XScale1 (upval), HasUserPickedDay (copy), PlaceholderTextDay (copy), DateHelper (upval), JoinResult1 (copy), SelectedDayIndex (copy), RobloxLocaleId (copy), ActualMonth (copy), ActualYear (copy), MinTargetIndex1 (copy), XScale2 (upval), HasUserPickedYear (copy), PlaceholderTextYear (copy), JoinResult2 (copy), SelectedYearIndex (copy), MinTargetIndex2 (copy)
+		-- upvalues: WithLocalizationFunction (upval), RoactModule (upval), FitChildren (upval), LayoutOrder (copy), p2 (copy), NoShouldExpandTapTarget (copy), ScrollingPicker (upval), DateTypeOrderEntry (copy), TimeUnit (upval), PlaceholderTextMonth (copy), HasUserPickedMonth (copy), WithStyleFunction (upval), JoinResult (copy), SelectedMonthIndex (copy), MinTargetIndex (copy), HasUserPickedDay (copy), PlaceholderTextDay (copy), DateHelper (upval), JoinResult1 (copy), SelectedDayIndex (copy), RobloxLocaleId (copy), ActualMonth (copy), ActualYear (copy), MinTargetIndex1 (copy), HasUserPickedYear (copy), PlaceholderTextYear (copy), JoinResult2 (copy), SelectedYearIndex (copy), MinTargetIndex2 (copy)
 		return WithLocalizationFunction({ continueText = "Authentication.SignUp.Label.Continue" })(function(_)
-			-- upvalues: RoactModule (upval), FitChildren (upval), LayoutOrder (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), View (upval), Size1000 (upval), p2 (upval), NoShouldExpandTapTarget (upval), ScrollingPicker (upval), DateTypeOrderEntry (upval), TimeUnit (upval), XScale (upval), YOffset (upval), PlaceholderTextMonth (upval), HasUserPickedMonth (upval), Emphasized (upval), WithStyleFunction (upval), WithLocalizationFunction (upval), JoinResult (upval), SelectedMonthIndex (upval), MinTargetIndex (upval), XScale1 (upval), HasUserPickedDay (upval), PlaceholderTextDay (upval), DateHelper (upval), JoinResult1 (upval), SelectedDayIndex (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), MinTargetIndex1 (upval), XScale2 (upval), HasUserPickedYear (upval), PlaceholderTextYear (upval), JoinResult2 (upval), SelectedYearIndex (upval), MinTargetIndex2 (upval)
+			-- upvalues: RoactModule (upval), FitChildren (upval), LayoutOrder (upval), p2 (upval), NoShouldExpandTapTarget (upval), ScrollingPicker (upval), DateTypeOrderEntry (upval), TimeUnit (upval), PlaceholderTextMonth (upval), HasUserPickedMonth (upval), WithStyleFunction (upval), WithLocalizationFunction (upval), JoinResult (upval), SelectedMonthIndex (upval), MinTargetIndex (upval), HasUserPickedDay (upval), PlaceholderTextDay (upval), DateHelper (upval), JoinResult1 (upval), SelectedDayIndex (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), MinTargetIndex1 (upval), HasUserPickedYear (upval), PlaceholderTextYear (upval), JoinResult2 (upval), SelectedYearIndex (upval), MinTargetIndex2 (upval)
 			return RoactModule.createElement(FitChildren.FitFrame, {
 				BorderSizePixel = 0,
 				BackgroundTransparency = 1,
@@ -509,11 +450,7 @@ function BirthdayPicker.render(p2)
 					Size = UDim2.new(1, 0, 0, 0),
 					fitAxis = FitChildren.FitAxis.Height
 				}, {
-					CenterFrame = if FFlagSignUpBirthdayPickerFoundationStyle then RoactModule.createElement(View, {
-						tag = "position-center-left anchor-center-left radius-medium bg-surface-300",
-						ZIndex = 0,
-						Size = UDim2.new(1, 0, 0, Size1000)
-					}) else RoactModule.createElement("ImageLabel", {
+					CenterFrame = RoactModule.createElement("ImageLabel", {
 						Image = "rbxasset://textures/ui/LuaApp/graphic/Auth/DatePickerDivider.png",
 						BackgroundTransparency = 1,
 						ZIndex = 2,
@@ -554,17 +491,16 @@ function BirthdayPicker.render(p2)
 								PaddingBottom = UDim.new(0, 5)
 							}),
 							MonthWheel = RoactModule.createElement(ScrollingPicker, {
+								entrySizeOnScrollingAxis = 50,
 								layoutOrder = DateTypeOrderEntry[TimeUnit.Months],
-								size = UDim2.new(XScale, 0, 0, YOffset),
+								size = UDim2.new(0.45, 0, 0, 200),
 								renderEntry = function(MonthText)
-									-- upvalues: PlaceholderTextMonth (upval), HasUserPickedMonth (upval), p2 (upval), Emphasized (upval), WithStyleFunction (upval), WithLocalizationFunction (upval), JoinResult (upval), SelectedMonthIndex (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval)
-									return if MonthText == PlaceholderTextMonth then if HasUserPickedMonth then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextMonth, Emphasized) else WithStyleFunction(function(_)
-										-- upvalues: WithLocalizationFunction (upval), MonthText (copy), JoinResult (upval), SelectedMonthIndex (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), HasUserPickedMonth (upval), p2 (upval)
+									-- upvalues: PlaceholderTextMonth (upval), HasUserPickedMonth (upval), p2 (upval), WithStyleFunction (upval), WithLocalizationFunction (upval), JoinResult (upval), SelectedMonthIndex (upval)
+									return if MonthText == PlaceholderTextMonth then if HasUserPickedMonth then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextMonth, "Muted") else WithStyleFunction(function(_)
+										-- upvalues: WithLocalizationFunction (upval), MonthText (copy), JoinResult (upval), SelectedMonthIndex (upval), HasUserPickedMonth (upval), p2 (upval)
 										return WithLocalizationFunction({ monthText = MonthText })(function(p3)
-											-- upvalues: JoinResult (upval), SelectedMonthIndex (upval), MonthText (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), HasUserPickedMonth (upval), p2 (upval)
-											local IsMonthTextMatch = MonthText == JoinResult[SelectedMonthIndex]
-											
-											return p2.renderEntryTextfunction(p3.monthText, if FFlagSignUpBirthdayPickerFoundationStyle then if IsMonthTextMatch then "Emphasized" else "Default" elseif IsMonthTextMatch and HasUserPickedMonth then "Emphasized" else "Default")
+											-- upvalues: JoinResult (upval), SelectedMonthIndex (upval), MonthText (upval), HasUserPickedMonth (upval), p2 (upval)
+											return p2.renderEntryTextfunction(p3.monthText, if MonthText == JoinResult[SelectedMonthIndex] and HasUserPickedMonth then "Emphasized" else "Default")
 										end)
 									end)
 								end,
@@ -575,7 +511,6 @@ function BirthdayPicker.render(p2)
 									}
 								end,
 								entries = JoinResult,
-								entrySizeOnScrollingAxis = Size1000,
 								onSelectedIndexChanged = p2.onSelectedIndexChangedForMonth,
 								parentSpecifiedTarget = SelectedMonthIndex,
 								minTargetIndex = MinTargetIndex,
@@ -584,27 +519,19 @@ function BirthdayPicker.render(p2)
 								tapTargetExpansionSize = p2.tapTargetExpansionSize
 							}),
 							DayWheel = RoactModule.createElement(ScrollingPicker, {
+								entrySizeOnScrollingAxis = 50,
 								layoutOrder = DateTypeOrderEntry[TimeUnit.Days],
-								size = UDim2.new(XScale1, 0, 0, YOffset),
+								size = UDim2.new(0.2, 0, 0, 200),
 								renderEntry = function(p3)
-									-- upvalues: HasUserPickedDay (upval), p2 (upval), PlaceholderTextDay (upval), Emphasized (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult1 (upval), SelectedDayIndex (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval)
+									-- upvalues: HasUserPickedDay (upval), p2 (upval), PlaceholderTextDay (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult1 (upval), SelectedDayIndex (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval)
 									return if type(p3) == "number" then WithLocalizationFunction({ dayAffix = DateHelper.DayAffixLocalizationKey })(function(p4)
-										-- upvalues: JoinResult1 (upval), SelectedDayIndex (upval), p3 (copy), DateHelper (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), HasUserPickedDay (upval), p2 (upval)
+										-- upvalues: JoinResult1 (upval), SelectedDayIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), ActualMonth (upval), ActualYear (upval), HasUserPickedDay (upval), p2 (upval)
 										local IsJoinResultEntryMatch = p3 == JoinResult1[SelectedDayIndex]
-										local FormattedDayString = DateHelper:GetFormattedDayString(if FFlagSignUpBirthdayPickerFoundationStyle and DateHelper.DayAffixType[RobloxLocaleId] ~= "Suffix" then string.format("%02d", p3) else p3, p4.dayAffix, RobloxLocaleId)
-										local Muted = nil
 										
-										if FFlagSignUpBirthdayPickerFoundationStyle then
-											local IsInvalidDayOfTheMonth = ActualMonth and (ActualYear and DateHelper:isInvalidDayOfTheMonth(ActualMonth, p3, ActualYear))
-											Muted = if IsInvalidDayOfTheMonth then "Muted" elseif IsJoinResultEntryMatch then "Emphasized" else "Default"
-										else
-											Muted = if ActualMonth and ActualYear and DateHelper:isInvalidDayOfTheMonth(ActualMonth, p3, ActualYear) then "Muted" elseif IsJoinResultEntryMatch and HasUserPickedDay then "Emphasized" else "Default"
-										end
-										return p2.renderEntryTextfunction(FormattedDayString, Muted)
-									end) elseif HasUserPickedDay then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextDay, Emphasized)
+										return p2.renderEntryTextfunction(DateHelper:GetFormattedDayString(p3, p4.dayAffix, RobloxLocaleId), if ActualMonth and ActualYear and DateHelper:isInvalidDayOfTheMonth(ActualMonth, p3, ActualYear) then "Muted" elseif IsJoinResultEntryMatch and HasUserPickedDay then "Emphasized" else "Default")
+									end) elseif HasUserPickedDay then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextDay, "Muted")
 								end,
 								entries = JoinResult1,
-								entrySizeOnScrollingAxis = Size1000,
 								onSelectedIndexChanged = p2.onSelectedIndexChangedForDay,
 								parentSpecifiedTarget = SelectedDayIndex,
 								minTargetIndex = MinTargetIndex1,
@@ -613,19 +540,17 @@ function BirthdayPicker.render(p2)
 								tapTargetExpansionSize = p2.tapTargetExpansionSize
 							}),
 							YearWheel = RoactModule.createElement(ScrollingPicker, {
+								entrySizeOnScrollingAxis = 50,
 								layoutOrder = DateTypeOrderEntry[TimeUnit.Years],
-								size = UDim2.new(XScale2, 0, 0, YOffset),
+								size = UDim2.new(0.35, 0, 0, 200),
 								renderEntry = function(p3)
-									-- upvalues: HasUserPickedYear (upval), p2 (upval), PlaceholderTextYear (upval), Emphasized (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult2 (upval), SelectedYearIndex (upval), RobloxLocaleId (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval)
+									-- upvalues: HasUserPickedYear (upval), p2 (upval), PlaceholderTextYear (upval), WithLocalizationFunction (upval), DateHelper (upval), JoinResult2 (upval), SelectedYearIndex (upval), RobloxLocaleId (upval)
 									return if type(p3) == "number" then WithLocalizationFunction({ yearAffix = DateHelper.YearAffixLocalizationKey })(function(p4)
-										-- upvalues: JoinResult2 (upval), SelectedYearIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), FFlagSignUpBirthdayPickerFoundationStyle (upval), HasUserPickedYear (upval), p2 (upval)
-										local IsJoinResultEntryMatch = p3 == JoinResult2[SelectedYearIndex]
-										
-										return p2.renderEntryTextfunction(DateHelper:GetFormattedYearString(p3, p4.yearAffix, RobloxLocaleId), if FFlagSignUpBirthdayPickerFoundationStyle then if IsJoinResultEntryMatch then "Emphasized" else "Default" elseif IsJoinResultEntryMatch and HasUserPickedYear then "Emphasized" else "Default")
-									end) elseif HasUserPickedYear then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextYear, Emphasized)
+										-- upvalues: JoinResult2 (upval), SelectedYearIndex (upval), p3 (copy), DateHelper (upval), RobloxLocaleId (upval), HasUserPickedYear (upval), p2 (upval)
+										return p2.renderEntryTextfunction(DateHelper:GetFormattedYearString(p3, p4.yearAffix, RobloxLocaleId), if p3 == JoinResult2[SelectedYearIndex] and HasUserPickedYear then "Emphasized" else "Default")
+									end) elseif HasUserPickedYear then p2.renderEntryTextfunction("", "Default") else p2.renderEntryTextfunction(PlaceholderTextYear, "Muted")
 								end,
 								entries = JoinResult2,
-								entrySizeOnScrollingAxis = Size1000,
 								onSelectedIndexChanged = p2.onSelectedIndexChangedForYear,
 								parentSpecifiedTarget = SelectedYearIndex,
 								minTargetIndex = MinTargetIndex2,
@@ -633,7 +558,7 @@ function BirthdayPicker.render(p2)
 								shouldExpandTapTarget = p2.shouldExpandTapTarget,
 								tapTargetExpansionSize = p2.tapTargetExpansionSize
 							})
-						}, if FFlagSignUpBirthdayPickerFoundationStyle then YOffset else nil)
+						})
 					})
 				})
 			})
@@ -642,11 +567,10 @@ function BirthdayPicker.render(p2)
 end
 
 return function(p2)
-	-- upvalues: ReactFocusNavigationModule (copy), useFocusNavigationBindings (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), FoundationModule (copy), RoactModule (copy), BirthdayPicker (copy), CryoModule (copy)
+	-- upvalues: ReactFocusNavigationModule (copy), useFocusNavigationBindings (copy), RoactModule (copy), BirthdayPicker (copy), CryoModule (copy)
 	return RoactModule.createElement(BirthdayPicker, CryoModule.Dictionary.join(p2, {
 		focusedGuiObject = ReactFocusNavigationModule.useFocusedGuiObject(),
 		focusGuiObject = ReactFocusNavigationModule.useFocusGuiObject(),
-		focusNavigationRef = useFocusNavigationBindings(nil),
-		foundationTokens = if FFlagSignUpBirthdayPickerFoundationStyle then FoundationModule.Hooks.useTokens() else nil
+		focusNavigationRef = useFocusNavigationBindings(nil)
 	}))
 end

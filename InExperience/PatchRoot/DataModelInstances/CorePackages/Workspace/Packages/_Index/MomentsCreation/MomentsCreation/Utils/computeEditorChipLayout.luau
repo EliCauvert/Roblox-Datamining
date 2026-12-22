@@ -2,7 +2,7 @@
 local TextService = game:GetService("TextService")
 local ConstantsModule = require(MomentsCreation.Constants)
 local FitTextOverlayFontSizeModule = require(MomentsCreation.Utils.fitTextOverlayFontSize)
-local FFlagMomentsTextOverlayNativeTextFit = require(MomentsCreation.Parent.SharedFlags).FFlagMomentsTextOverlayNativeTextFit
+local FFlagMomentsTextOverlayNativeTextFitModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayNativeTextFit)
 
 local function measureNativeTextGrowth(Text: string, p1)
 	-- upvalues: ConstantsModule (copy), TextService (copy)
@@ -49,11 +49,11 @@ local function measureNativeTextGrowth(Text: string, p1)
 end
 
 return function(p2)
-	-- upvalues: ConstantsModule (copy), FFlagMomentsTextOverlayNativeTextFit (copy), measureNativeTextGrowth (copy), FitTextOverlayFontSizeModule (copy), TextService (copy)
+	-- upvalues: ConstantsModule (copy), FFlagMomentsTextOverlayNativeTextFitModule (copy), measureNativeTextGrowth (copy), FitTextOverlayFontSizeModule (copy), TextService (copy)
 	local Smallest = math.min(p2.itemWidth / 2, p2.maxChipWidth - p2.chipPadding * 2)
 	local MinFontSize: number = ConstantsModule.TextOverlay.MinFontSize
 	local KeyboardTop = p2.keyboardTop or p2.viewportHeight - p2.keyboardHeight
-	local IsNativeTextFit: boolean = FFlagMomentsTextOverlayNativeTextFit and p2.nativeTextFit == true
+	local IsNativeTextFit: boolean = FFlagMomentsTextOverlayNativeTextFitModule and p2.nativeTextFit == true
 	local v2 = 1
 	local v3 = 1
 	local X: number = Smallest

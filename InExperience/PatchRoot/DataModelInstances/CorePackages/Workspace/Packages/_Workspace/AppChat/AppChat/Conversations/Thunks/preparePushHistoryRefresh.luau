@@ -4,18 +4,16 @@ local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local PromiseModule = require(Parent.Promise)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
 local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local GetConversationMessageListStoreModule = require(AppChat.Stores.GetConversationMessageListStore)
 local GetConversationMessageStoreModule = require(AppChat.Stores.GetConversationMessageStore)
-local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 local MessageStatus = require(AppChat.MessageData.Enums).MessageStatus
 local ReconciledPushHistoryModule = require(AppChat.Conversations.Actions.ReconciledPushHistory)
 local NewResult = require(AppChat.Logger):new(script.Name)
 
 return function(p1)
-	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), GetConversationMessageListStoreModule (copy), GetConversationMessageStoreModule (copy), MessageStatus (copy), PromiseModule (copy), AppChatNetworkingModule (copy), FFlagAppChatEnableReactions (copy), ReconciledPushHistoryModule (copy), NewResult (copy)
+	-- upvalues: ConversationRoduxSeedModule (copy), GetConversationMessageListStoreModule (copy), GetConversationMessageStoreModule (copy), MessageStatus (copy), PromiseModule (copy), AppChatNetworkingModule (copy), FFlagAppChatEnableReactions (copy), ReconciledPushHistoryModule (copy), NewResult (copy)
 	return function(p2)
-		-- upvalues: p1 (copy), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), ConversationRoduxSeedModule (upval), GetConversationMessageListStoreModule (upval), GetConversationMessageStoreModule (upval), MessageStatus (upval), PromiseModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), NewResult (upval)
+		-- upvalues: p1 (copy), ConversationRoduxSeedModule (upval), GetConversationMessageListStoreModule (upval), GetConversationMessageStoreModule (upval), MessageStatus (upval), PromiseModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), NewResult (upval)
 		local function _()
 			-- upvalues: p2 (copy), p1 (upval)
 			local ChatAppReducer = p2:getState().ChatAppReducer
@@ -23,25 +21,10 @@ return function(p1)
 			return if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
 		end
 		
-		local _ = function()
-			-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p1 (upval), p2 (copy)
-			if FFlagAppChatUseSignalsForConversationsModule then
-				return GetConversationStoreModule(false).getConversation(p1, false)
-			else
-				local ChatAppReducer = p2:getState().ChatAppReducer
-				
-				return if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-			end
-		end
-		local Conversation = nil
+		local ChatAppReducer = p2:getState().ChatAppReducer
+		local Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
 		
-		if FFlagAppChatUseSignalsForConversationsModule then
-			Conversation = nil
-		else
-			local ChatAppReducer = p2:getState().ChatAppReducer
-			Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-		end
-		if ConversationRoduxSeedModule.isFriendsPlaceholderConversation(p1, if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversation(p1, false) else Conversation) then
+		if ConversationRoduxSeedModule.isFriendsPlaceholderConversation(p1, Conversation) then
 			return nil
 		end
 		local ConversationMessageListStoreModule = GetConversationMessageListStoreModule(false)
@@ -71,16 +54,11 @@ return function(p1)
 		PushHistory.prepared = Prepared
 		
 		return function()
-			-- upvalues: PushHistory (copy), Prepared (copy), ConversationMessageListStoreModule (copy), p1 (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (copy), PromiseModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), AnchorId (ref), NewResult (upval)
+			-- upvalues: PushHistory (copy), Prepared (copy), ConversationMessageListStoreModule (copy), p1 (upval), p2 (copy), PromiseModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), AnchorId (ref), NewResult (upval)
 			if PushHistory.prepared == Prepared and ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory) then
-				local Conversation = nil
-				if FFlagAppChatUseSignalsForConversationsModule then
-					Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-				else
-					local ChatAppReducer = p2:getState().ChatAppReducer
-					Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-				end
-				if Conversation then
+				local ChatAppReducer = p2:getState().ChatAppReducer
+				
+				if if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil then
 					PushHistory.prepared = nil
 					local Resume = nil
 					local t = {}
@@ -89,7 +67,7 @@ return function(p1)
 					local Value = nil
 					
 					local function _()
-						-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval)
+						-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), p2 (upval)
 						local IsCurrentPushHistory = ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory)
 						
 						if IsCurrentPushHistory then
@@ -99,14 +77,8 @@ return function(p1)
 								IsCurrentPushHistory = false
 								
 								if PushHistory.backfill.resume == Resume then
-									local Conversation = nil
-									if FFlagAppChatUseSignalsForConversationsModule then
-										Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-									else
-										local ChatAppReducer = p2:getState().ChatAppReducer
-										Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-									end
-									IsCurrentPushHistory = Conversation ~= nil
+									local ChatAppReducer = p2:getState().ChatAppReducer
+									IsCurrentPushHistory = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 								end
 							end
 						end
@@ -114,9 +86,9 @@ return function(p1)
 					end
 					
 					local function fetchPage(p3)
-						-- upvalues: AppChatNetworkingModule (upval), p1 (upval), v1 (ref), FFlagAppChatEnableReactions (upval), ConversationMessageListStoreModule (upval), PushHistory (upval), Resume (ref), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval), ReconciledPushHistoryModule (upval), Id (ref), Value (ref), AnchorId (upval), t (copy), fetchPage (copy)
+						-- upvalues: AppChatNetworkingModule (upval), p1 (upval), v1 (ref), FFlagAppChatEnableReactions (upval), ConversationMessageListStoreModule (upval), PushHistory (upval), Resume (ref), p2 (upval), ReconciledPushHistoryModule (upval), Id (ref), Value (ref), AnchorId (upval), t (copy), fetchPage (copy)
 						return AppChatNetworkingModule.http.GetConversationMessages(nil, p1, v1, FFlagAppChatEnableReactions):andThen(function(Result)
-							-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval), ReconciledPushHistoryModule (upval), Id (upval), Value (upval), AnchorId (upval), t (upval), v1 (upval), p3 (copy), fetchPage (upval)
+							-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (upval), p2 (upval), ReconciledPushHistoryModule (upval), Id (upval), Value (upval), AnchorId (upval), t (upval), v1 (upval), p3 (copy), fetchPage (upval)
 							local IsCurrentPushHistory = ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory)
 							
 							if IsCurrentPushHistory then
@@ -126,14 +98,8 @@ return function(p1)
 									IsCurrentPushHistory = false
 									
 									if PushHistory.backfill.resume == Resume then
-										local Conversation = nil
-										if FFlagAppChatUseSignalsForConversationsModule then
-											Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-										else
-											local ChatAppReducer = p2:getState().ChatAppReducer
-											Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-										end
-										IsCurrentPushHistory = Conversation ~= nil
+										local ChatAppReducer = p2:getState().ChatAppReducer
+										IsCurrentPushHistory = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 									end
 								end
 							end
@@ -166,14 +132,8 @@ return function(p1)
 									IsCurrentPushHistory1 = false
 									
 									if PushHistory.backfill.resume == Resume then
-										local Conversation = nil
-										if FFlagAppChatUseSignalsForConversationsModule then
-											Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-										else
-											local ChatAppReducer = p2:getState().ChatAppReducer
-											Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-										end
-										IsCurrentPushHistory1 = Conversation ~= nil
+										local ChatAppReducer = p2:getState().ChatAppReducer
+										IsCurrentPushHistory1 = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 									end
 								end
 							end
@@ -200,7 +160,7 @@ return function(p1)
 					local Flag = false
 					
 					local function run(p4)
-						-- upvalues: Flag (ref), ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval), PromiseModule (upval), AppChatNetworkingModule (upval), v1 (ref), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), Id (ref), Value (ref), AnchorId (upval), t (copy), fetchPage (copy), NewResult (upval)
+						-- upvalues: Flag (ref), ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), p2 (upval), PromiseModule (upval), AppChatNetworkingModule (upval), v1 (ref), FFlagAppChatEnableReactions (upval), ReconciledPushHistoryModule (upval), Id (ref), Value (ref), AnchorId (upval), t (copy), fetchPage (copy), NewResult (upval)
 						if not Flag then
 							local IsCurrentPushHistory = ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory)
 							
@@ -211,14 +171,8 @@ return function(p1)
 									IsCurrentPushHistory = false
 									
 									if PushHistory.backfill.resume == Resume then
-										local Conversation = nil
-										if FFlagAppChatUseSignalsForConversationsModule then
-											Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-										else
-											local ChatAppReducer = p2:getState().ChatAppReducer
-											Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-										end
-										IsCurrentPushHistory = Conversation ~= nil
+										local ChatAppReducer = p2:getState().ChatAppReducer
+										IsCurrentPushHistory = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 									end
 								end
 							end
@@ -226,7 +180,7 @@ return function(p1)
 								Flag = true
 								
 								return AppChatNetworkingModule.http.GetConversationMessages(nil, p1, v1, FFlagAppChatEnableReactions):andThen(function(Result)
-									-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval), ReconciledPushHistoryModule (upval), Id (upval), Value (upval), AnchorId (upval), t (upval), v1 (upval), p4 (copy), fetchPage (upval)
+									-- upvalues: ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (upval), p2 (upval), ReconciledPushHistoryModule (upval), Id (upval), Value (upval), AnchorId (upval), t (upval), v1 (upval), p4 (copy), fetchPage (upval)
 									local IsCurrentPushHistory = ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory)
 									
 									if IsCurrentPushHistory then
@@ -236,14 +190,8 @@ return function(p1)
 											IsCurrentPushHistory = false
 											
 											if PushHistory.backfill.resume == Resume then
-												local Conversation = nil
-												if FFlagAppChatUseSignalsForConversationsModule then
-													Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-												else
-													local ChatAppReducer = p2:getState().ChatAppReducer
-													Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-												end
-												IsCurrentPushHistory = Conversation ~= nil
+												local ChatAppReducer = p2:getState().ChatAppReducer
+												IsCurrentPushHistory = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 											end
 										end
 									end
@@ -276,14 +224,8 @@ return function(p1)
 											IsCurrentPushHistory1 = false
 											
 											if PushHistory.backfill.resume == Resume then
-												local Conversation = nil
-												if FFlagAppChatUseSignalsForConversationsModule then
-													Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-												else
-													local ChatAppReducer = p2:getState().ChatAppReducer
-													Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-												end
-												IsCurrentPushHistory1 = Conversation ~= nil
+												local ChatAppReducer = p2:getState().ChatAppReducer
+												IsCurrentPushHistory1 = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 											end
 										end
 									end
@@ -324,7 +266,7 @@ return function(p1)
 					PushHistory.backfill = {
 						resume = Resume,
 						acceptHeadPage = function(p5, Entry)
-							-- upvalues: Value (ref), ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p2 (upval), ReconciledPushHistoryModule (upval)
+							-- upvalues: Value (ref), ConversationMessageListStoreModule (upval), p1 (upval), PushHistory (upval), Resume (ref), p2 (upval), ReconciledPushHistoryModule (upval)
 							if Value and table.find(Entry, Value) then
 								local IsCurrentPushHistory = ConversationMessageListStoreModule.isCurrentPushHistory(p1, PushHistory)
 								
@@ -335,14 +277,8 @@ return function(p1)
 										IsCurrentPushHistory = false
 										
 										if PushHistory.backfill.resume == Resume then
-											local Conversation = nil
-											if FFlagAppChatUseSignalsForConversationsModule then
-												Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-											else
-												local ChatAppReducer = p2:getState().ChatAppReducer
-												Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-											end
-											IsCurrentPushHistory = Conversation ~= nil
+											local ChatAppReducer = p2:getState().ChatAppReducer
+											IsCurrentPushHistory = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 										end
 									end
 								end
@@ -357,14 +293,8 @@ return function(p1)
 											IsCurrentPushHistory1 = false
 											
 											if PushHistory.backfill.resume == Resume then
-												local Conversation = nil
-												if FFlagAppChatUseSignalsForConversationsModule then
-													Conversation = GetConversationStoreModule(false).getConversation(p1, false)
-												else
-													local ChatAppReducer = p2:getState().ChatAppReducer
-													Conversation = if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil
-												end
-												IsCurrentPushHistory1 = Conversation ~= nil
+												local ChatAppReducer = p2:getState().ChatAppReducer
+												IsCurrentPushHistory1 = (if ChatAppReducer and ChatAppReducer.Conversations then ChatAppReducer.Conversations[p1] else nil) ~= nil
 											end
 										end
 									end

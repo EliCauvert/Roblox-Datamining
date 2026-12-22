@@ -1,15 +1,22 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
+local UIBloxModule = require(Parent.UIBlox)
+local ColorSystem = UIBloxModule.Common.Style.ColorSystem
 local CryoModule = require(Parent.Cryo)
 local ChatBubbleEnumModule = require(script.Parent.ChatBubbleEnum)
 local ChatBubbleGroupableModule = require(script.Parent.ChatBubbleGroupable)
-local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
+local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseSelectedThemeFunction = require(Parent.RoactUtils).Hooks.useSelectedTheme
 local RepliedToMarkerModule = require(script.Parent.RepliedToMarker)
 local FocusedBubbleContextModule = require(script.Parent.FocusedBubbleContext)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseCursorFunction = FoundationModule.Hooks.useCursor
+local ColorMode = FoundationModule.Enums.ColorMode
+local UnfilteredMessageColorConfigModule = require(AppChat.Flags.unfilteredMessageColorConfig)
+local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
+local FFlagAppChatBubbleThemeTokensModule = require(AppChat.Flags.FFlagAppChatBubbleThemeTokens)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
 local BUBBLEVARIANTS = ChatBubbleEnumModule.BUBBLE_VARIANTS
 local config = {
@@ -26,10 +33,10 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), BUBBLEVARIANTS (copy), FoundationModule (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), FoundationModule (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), FFlagAppChatBubbleThemeTokensModule (copy), ColorMode (copy), ColorSystem (copy), UnfilteredMessageColorConfigModule (copy), BUBBLEVARIANTS (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
-	local UseCursorResult = UseCursorFunction({ radius = UDim.new(0, UseTokensResult.Size.Size_500) })
+	local UseCursorResult = UseCursorFunction(if FFlagAppChatConsoleFocusFixesModule then { radius = UDim.new(0, UseTokensResult.Size.Size_500) } else FoundationModule.Enums.CursorType.RoundedSlot)
 	local UseStyleResult = UseStyleFunction()
 	local Children = JoinResult.children or {}
 	local IsIncoming = JoinResult.isIncoming
@@ -39,10 +46,13 @@ return ReactModule.memo(function(p1)
 	local UseContextResult = if FFlagAppChatEnableReactions then ReactModule.useContext(FocusedBubbleContextModule) else nil
 	
 	local function setBubbleStyle()
-		-- upvalues: JoinResult (copy), UseTokensResult (copy), IsIncoming (copy), UseStateResult2 (copy)
-		UseStateResult2(if JoinResult.isRepliedTo then {
+		-- upvalues: JoinResult (copy), FFlagAppChatBubbleThemeTokensModule (upval), UseTokensResult (copy), UseSelectedThemeResult (copy), ColorMode (upval), ColorSystem (upval), IsIncoming (copy), UseStateResult2 (copy)
+		UseStateResult2(if JoinResult.isRepliedTo and FFlagAppChatBubbleThemeTokensModule then {
 			Color = UseTokensResult.Color.Shift.Shift_200.Color3,
 			Transparency = UseTokensResult.Color.Shift.Shift_200.Transparency
+		} elseif JoinResult.isRepliedTo then {
+			Transparency = 0,
+			Color = if UseSelectedThemeResult == string.lower(ColorMode.Light) then ColorSystem.Gray[30] else ColorSystem.Gray[90]
 		} elseif JoinResult.isAssetCard then {
 			Color = UseTokensResult.Color.Shift.Shift_400.Color3,
 			Transparency = UseTokensResult.Color.Shift.Shift_400.Transparency
@@ -56,8 +66,22 @@ return ReactModule.memo(function(p1)
 	end
 	
 	local function setPressedBubbleStyle()
-		-- upvalues: JoinResult (copy), IsIncoming (copy), UseTokensResult (copy), UseStateResult2 (copy)
+		-- upvalues: JoinResult (copy), FFlagAppChatBubbleThemeTokensModule (upval), IsIncoming (copy), UseTokensResult (copy), UseStateResult2 (copy), UseSelectedThemeResult (copy), ColorMode (upval), ColorSystem (upval), UnfilteredMessageColorConfigModule (upval)
 		if JoinResult.isRepliedTo or JoinResult.isPending then return end
+		if not FFlagAppChatBubbleThemeTokensModule then
+			UseStateResult2(if IsIncoming then {
+				Transparency = 0.35,
+				Color = if UseSelectedThemeResult == string.lower(ColorMode.Light) then ColorSystem.Gray[50] else ColorSystem.Gray[70]
+			} elseif JoinResult.isAssetCard then {
+				Transparency = 0.4,
+				Color = if UseSelectedThemeResult == string.lower(ColorMode.Light) then ColorSystem.Gray[50] else ColorSystem.Gray[70]
+			} else {
+				Color = if UseSelectedThemeResult == ColorMode.Light then UnfilteredMessageColorConfigModule.UnfilteredMessagePressedLightColor3 else UnfilteredMessageColorConfigModule.UnfilteredMessagePressedDarkColor3,
+				Transparency = UnfilteredMessageColorConfigModule.UnfilteredMessageTransparency
+			})
+			
+			return
+		end
 		local config = nil
 		if IsIncoming or JoinResult.isAssetCard then
 			local Press = UseTokensResult.Color.State.Press
@@ -97,7 +121,7 @@ return ReactModule.memo(function(p1)
 		BackgroundTransparency = 1,
 		LayoutOrder = JoinResult.LayoutOrder,
 		selection = {
-			Selectable = not JoinResult.isRepliedTo,
+			Selectable = not FFlagAppChatConsoleFocusFixesModule or not JoinResult.isRepliedTo,
 			SelectionImageObject = UseCursorResult
 		},
 		layout = {
@@ -105,7 +129,7 @@ return ReactModule.memo(function(p1)
 			HorizontalAlignment = IsIncoming and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Right,
 			Padding = UDim.new(0, ChatBubbleEnumModule.REPLIED_TO_MARKER_GAP)
 		},
-		ref = JoinResult.bubbleRef
+		ref = if FFlagAppChatConsoleFocusFixesModule then JoinResult.bubbleRef else nil
 	}
 	local t = {}
 	local CreateElementFunction = ReactModule.createElement

@@ -31,7 +31,6 @@ return {
 		HEADING = { type = NodeTypeModule.TextBlock },
 		STYLED_TEXT = { type = NodeTypeModule.InlineSpan },
 		LINK = { type = NodeTypeModule.InlineSpan },
-		MENTION = { type = NodeTypeModule.InlineSpan },
 		IMAGE = { type = NodeTypeModule.InlineLeaf },
 		ACTION = { type = NodeTypeModule.InlineLeaf },
 		TABLE_DIVIDER = { type = NodeTypeModule.Block },

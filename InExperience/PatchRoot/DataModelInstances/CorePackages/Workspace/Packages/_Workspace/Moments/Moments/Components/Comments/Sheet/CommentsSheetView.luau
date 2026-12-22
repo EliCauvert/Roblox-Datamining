@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -16,8 +15,8 @@ local CommentsComposerContainerModule = require(Moments.Components.Comments.Comp
 local CommentsPanelBodyContainerModule = require(Moments.Components.Comments.Panel.CommentsPanelBody.CommentsPanelBodyContainer)
 local SheetShimModule = require(Moments.Components.SheetShim)
 local CommentsSheetSnapPointsModule = require(script.Parent.CommentsSheetSnapPoints)
-local FFlagMomentsCommentsSheetFocusNavigation = SharedFlagsModule.FFlagMomentsCommentsSheetFocusNavigation
-local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
+local FFlagMomentsCommentsSheetFocusNavigationModule = require(Moments.Flags.FFlagMomentsCommentsSheetFocusNavigation)
+local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
 
 local function sizeContentForList(p1)
 	if p1 ~= nil then
@@ -54,7 +53,7 @@ local function useTopSnapPointReporter(Callback)
 end
 
 return function(p1)
-	-- upvalues: useTopSnapPointReporter (copy), UseComposedRefFunction (copy), FFlagMomentsCommentsAttachSheetScroller (copy), sizeContentForList (copy), sizeContentToFit (copy), FFlagMomentsCommentsSheetFocusNavigation (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), SheetShimModule (copy), DialogSize (copy), CommentsSheetSnapPointsModule (copy), Sheet (copy), Text (copy), View (copy), CommentsPanelBodyContainerModule (copy), CommentsComposerContainerModule (copy)
+	-- upvalues: useTopSnapPointReporter (copy), UseComposedRefFunction (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), sizeContentForList (copy), sizeContentToFit (copy), FFlagMomentsCommentsSheetFocusNavigationModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), SheetShimModule (copy), DialogSize (copy), CommentsSheetSnapPointsModule (copy), Sheet (copy), Text (copy), View (copy), CommentsPanelBodyContainerModule (copy), CommentsComposerContainerModule (copy)
 	return ReactModule.createElement(SheetShimModule.Root, {
 		hideBackdrop = true,
 		testId = "moments-comments-sheet",
@@ -64,7 +63,7 @@ return function(p1)
 		onContentInsetChanged = p1.onContentInsetChanged,
 		size = DialogSize.Medium,
 		snapPoints = CommentsSheetSnapPointsModule,
-		ref = if FFlagMomentsCommentsSheetFocusNavigation then UseFocusRootFunction({
+		ref = if FFlagMomentsCommentsSheetFocusNavigationModule then UseFocusRootFunction({
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 			isFocusable = p1.isOpen
 		}) else nil
@@ -76,14 +75,14 @@ return function(p1)
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, {
-			scrollingFrameRef = UseComposedRefFunction(UseComposedRefFunction(p1.scrollingFrameRef, (useTopSnapPointReporter(p1.onSnapPointChanged))), if FFlagMomentsCommentsAttachSheetScroller then p1.onScrollingFrameChanged elseif p1.isListDisplayed then sizeContentForList else sizeContentToFit),
-			isContentFullBleed = if FFlagMomentsCommentsAttachSheetScroller then p1.isListDisplayed else nil
+			scrollingFrameRef = UseComposedRefFunction(UseComposedRefFunction(p1.scrollingFrameRef, (useTopSnapPointReporter(p1.onSnapPointChanged))), if FFlagMomentsCommentsAttachSheetScrollerModule then p1.onScrollingFrameChanged elseif p1.isListDisplayed then sizeContentForList else sizeContentToFit),
+			isContentFullBleed = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.isListDisplayed else nil
 		}, {
 			ContentSlot = ReactModule.createElement(View, {
 				testId = "moments-comments-content-slot",
 				tag = {
-					["size-full"] = not FFlagMomentsCommentsAttachSheetScroller and p1.isListDisplayed,
-					["size-full-0 auto-y"] = FFlagMomentsCommentsAttachSheetScroller or not p1.isListDisplayed
+					["size-full"] = not FFlagMomentsCommentsAttachSheetScrollerModule and p1.isListDisplayed,
+					["size-full-0 auto-y"] = FFlagMomentsCommentsAttachSheetScrollerModule or not p1.isListDisplayed
 				}
 			}, {
 				PanelBody = ReactModule.createElement(CommentsPanelBodyContainerModule, p1.panelBodyProps)

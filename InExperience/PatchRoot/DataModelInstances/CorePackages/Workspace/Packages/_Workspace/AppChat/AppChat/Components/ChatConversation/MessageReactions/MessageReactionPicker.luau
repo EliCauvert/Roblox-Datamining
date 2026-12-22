@@ -7,7 +7,6 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactionsModule = require(Parent.Reactions)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetMessageReactionPickerStoreModule = require(AppChat.Stores.GetMessageReactionPickerStore)
-local FFlagAppChatReactionChipOnLastSegmentModule = require(AppChat.Flags.FFlagAppChatReactionChipOnLastSegment)
 local FocusedBubbleContextModule = require(script.Parent.Parent.Bubble.FocusedBubbleContext)
 local MessageReactionChipModule = require(script.Parent.MessageReactionChip)
 local GetFocusedMessageOffsetModule = require(script.Parent.Parent.Utils.getFocusedMessageOffset)
@@ -40,7 +39,7 @@ local _ = function(p1)
 end
 
 local function OpenReactionPickerContent(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), UseMessageReactionPickerViewModelModule (copy), GetFocusedMessageOffsetModule (copy), toScale (copy), _Vector2 (copy), ReactRobloxModule (copy), StateLayerAffordance (copy), FocusedBubbleContextModule (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy), MessageReactionChipModule (copy), ignorePress (copy), ReactionsModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), UseMessageReactionPickerViewModelModule (copy), GetFocusedMessageOffsetModule (copy), toScale (copy), _Vector2 (copy), ReactRobloxModule (copy), StateLayerAffordance (copy), FocusedBubbleContextModule (copy), MessageReactionChipModule (copy), ignorePress (copy), ReactionsModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local OpenPicker = p1.openPicker
@@ -167,7 +166,7 @@ local function OpenReactionPickerContent(p1)
 								return { isUngrouped = IsOpen1 }
 							end, { IsOpen1 })
 						}, OpenPicker.renderBubble()),
-						ReactionChip = if FFlagAppChatReactionChipOnLastSegmentModule and OpenPicker.isLastMessageSegment == false then nil else ReactModule.createElement(MessageReactionChipModule, {
+						ReactionChip = ReactModule.createElement(MessageReactionChipModule, {
 							layoutOrder = 1,
 							isDisabled = true,
 							conversationId = OpenPicker.conversationId,

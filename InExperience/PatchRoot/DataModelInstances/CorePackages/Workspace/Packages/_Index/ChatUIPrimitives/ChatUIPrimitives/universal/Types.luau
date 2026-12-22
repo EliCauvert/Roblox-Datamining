@@ -2,7 +2,6 @@
 local Parent = ChatUIPrimitives.Parent
 local TModule = require(Parent.t)
 local FFlagExpChatIdentityDisplayColorModule = require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor)
-local FFlagExpChatMessageListThreadsAndReactionsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListThreadsAndReactions)
 local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local PlainTextTypesModule = require(script.Parent.ContentKinds.PlainText.PlainTextTypes)
 local PresetTypesModule = require(script.Parent.ContentKinds.Preset.PresetTypes)
@@ -22,31 +21,6 @@ local InterfaceResult1 = TModule.interface({
 	contents = ArrayResult1,
 	repliesToIds = TModule.optional(TModule.array(TModule.string))
 })
-local ArrayResult2 = if FFlagExpChatMessageListThreadsAndReactionsModule then TModule.array(TModule.interface({
-	reactionId = TModule.string,
-	count = TModule.number,
-	reactedByViewer = TModule.boolean
-})) else nil
-
-local function isValidReactions(List)
-	-- upvalues: ArrayResult2 (copy)
-	assert(ArrayResult2 ~= nil, "reaction validation is behind FFlagExpChatMessageListThreadsAndReactions")
-	local ArrayResultResult, ArrayResultResult2 = ArrayResult2(List)
-	
-	if not ArrayResultResult then
-		return false, ArrayResultResult2
-	end
-	local t = {}
-	
-	for _, value in List do
-		if t[value.reactionId] then
-			return false, `duplicate reactionId {value.reactionId}`
-		end
-		t[value.reactionId] = true
-	end
-	return true
-end
-
 local InterfaceResult2 = TModule.interface({
 	id = TModule.string,
 	sentAtUnixMilliseconds = TModule.number,
@@ -74,9 +48,7 @@ local InterfaceResult2 = TModule.interface({
 			fallbackText = TModule.string
 		})),
 		label = TModule.optional(TModule.string)
-	}))),
-	thread = if FFlagExpChatMessageListThreadsAndReactionsModule then TModule.optional(TModule.interface({ replyCount = TModule.number, label = TModule.string })) else nil,
-	reactions = if FFlagExpChatMessageListThreadsAndReactionsModule then TModule.optional(isValidReactions) else nil
+	})))
 })
 local StrictInterfaceResult = TModule.strictInterface({
 	kind = TModule.literal("draft"),

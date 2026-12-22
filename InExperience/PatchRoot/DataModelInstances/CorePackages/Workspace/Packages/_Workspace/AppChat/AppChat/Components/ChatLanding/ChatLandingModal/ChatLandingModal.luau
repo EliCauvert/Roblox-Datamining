@@ -13,6 +13,7 @@ local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useCha
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local FoundationModule = require(Parent.Foundation)
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
+local FFlagAppChatLandingModalThemedBackgroundModule = require(AppChat.Flags.FFlagAppChatLandingModalThemedBackground)
 local IconsActionsFavoriteOn = UIBloxModule.App.ImageSet.Images["icons/actions/favoriteOn"]
 local X = FoundationModule.Enums.IconName.X
 local config = {
@@ -68,7 +69,7 @@ local config1 = {
 }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: CryoModule (copy), config1 (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), ReactModule (copy), config (copy), NewResult (copy), LabelModule (copy), IconsActionsFavoriteOn (copy), NormalizeFontFaceFunction (copy), X (copy), ButtonStack (copy)
+	-- upvalues: CryoModule (copy), config1 (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), ReactModule (copy), config (copy), NewResult (copy), FFlagAppChatLandingModalThemedBackgroundModule (copy), LabelModule (copy), IconsActionsFavoriteOn (copy), NormalizeFontFaceFunction (copy), X (copy), ButtonStack (copy)
 	local JoinResult = CryoModule.Dictionary.join(config1, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
@@ -111,8 +112,8 @@ return ReactModule.forwardRef(function(p1, Ref)
 			PaddingRight = UDim.new(0, UseChatPagePaddingModuleResult.right)
 		}),
 		Content = ReactModule.createElement("Frame", {
-			BackgroundTransparency = Style.Theme.BackgroundUIDefault.Transparency,
-			BackgroundColor3 = Style.Theme.BackgroundUIDefault.Color,
+			BackgroundTransparency = if FFlagAppChatLandingModalThemedBackgroundModule then Style.Theme.BackgroundUIDefault.Transparency else Style.Theme.SystemPrimaryContent.Transparency,
+			BackgroundColor3 = if FFlagAppChatLandingModalThemedBackgroundModule then Style.Theme.BackgroundUIDefault.Color else Style.Theme.SystemPrimaryContent.Color,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
 		}, {

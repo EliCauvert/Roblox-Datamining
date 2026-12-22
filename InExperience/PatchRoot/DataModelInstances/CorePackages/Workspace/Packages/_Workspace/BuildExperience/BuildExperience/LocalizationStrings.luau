@@ -1,9 +1,8 @@
 ﻿local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagBuildExperienceSavePlaceTool = require(Parent.DataHydration.CreatorAgentChat).FFlagBuildExperienceSavePlaceTool
+local FFlagBuildExperienceToolLocalizationModule = require(BuildExperience.Flags.FFlagBuildExperienceToolLocalization)
+local SharedFlagsModule = require(BuildExperience.Parent.SharedFlags)
 local FFlagEnableShareSheet = SharedFlagsModule.FFlagEnableShareSheet
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
 
@@ -173,37 +172,39 @@ config.search_client_datamodel = {
 	failed = "Feature.Build.Label.ToolClientDMFailed",
 	running = "Feature.Build.Label.ToolClientDMRunning"
 }
-config.ask_analytics_agent = {
-	completed = "Feature.Build.Label.ToolAnalyticsDone",
-	failed = "Feature.Build.Label.ToolAnalyticsFailed",
-	running = "Feature.Build.Label.ToolAnalyticsRunning"
-}
-config.check_ad_campaign_eligibility = {
-	completed = "Feature.Build.Label.ToolAdEligibilityDone",
-	failed = "Feature.Build.Label.ToolAdEligibilityFailed",
-	running = "Feature.Build.Label.ToolAdEligibilityRunning"
-}
-config.compile_luau = {
-	completed = "Feature.Build.Label.ToolCompileDone",
-	failed = "Feature.Build.Label.ToolCompileFailed",
-	running = "Feature.Build.Label.ToolCompileRunning"
-}
-config.verify_luau = {
-	completed = "Feature.Build.Label.ToolVerifyDone",
-	failed = "Feature.Build.Label.ToolVerifyFailed",
-	running = "Feature.Build.Label.ToolVerifyRunning"
-}
-config.lookup_engine_api_docs = {
-	completed = "Feature.Build.Label.ToolApiDocsDone",
-	failed = "Feature.Build.Label.ToolApiDocsFailed",
-	running = "Feature.Build.Label.ToolApiDocsRunning"
-}
-config.restore_version = {
-	completed = "Feature.Build.Label.ToolRestoreVersionDone",
-	failed = "Feature.Build.Label.ToolRestoreVersionFailed",
-	running = "Feature.Build.Label.ToolRestoreVersionRunning"
-}
 
+if FFlagBuildExperienceToolLocalizationModule then
+	config.ask_analytics_agent = {
+		completed = "Feature.Build.Label.ToolAnalyticsDone",
+		failed = "Feature.Build.Label.ToolAnalyticsFailed",
+		running = "Feature.Build.Label.ToolAnalyticsRunning"
+	}
+	config.check_ad_campaign_eligibility = {
+		completed = "Feature.Build.Label.ToolAdEligibilityDone",
+		failed = "Feature.Build.Label.ToolAdEligibilityFailed",
+		running = "Feature.Build.Label.ToolAdEligibilityRunning"
+	}
+	config.compile_luau = {
+		completed = "Feature.Build.Label.ToolCompileDone",
+		failed = "Feature.Build.Label.ToolCompileFailed",
+		running = "Feature.Build.Label.ToolCompileRunning"
+	}
+	config.verify_luau = {
+		completed = "Feature.Build.Label.ToolVerifyDone",
+		failed = "Feature.Build.Label.ToolVerifyFailed",
+		running = "Feature.Build.Label.ToolVerifyRunning"
+	}
+	config.lookup_engine_api_docs = {
+		completed = "Feature.Build.Label.ToolApiDocsDone",
+		failed = "Feature.Build.Label.ToolApiDocsFailed",
+		running = "Feature.Build.Label.ToolApiDocsRunning"
+	}
+	config.restore_version = {
+		completed = "Feature.Build.Label.ToolRestoreVersionDone",
+		failed = "Feature.Build.Label.ToolRestoreVersionFailed",
+		running = "Feature.Build.Label.ToolRestoreVersionRunning"
+	}
+end
 return {
 	AD_UPSELL_CARD_CREATE = "Feature.Build.Action.Create",
 	AD_UPSELL_CARD_DESC = "Feature.Build.Description.BoostAudienceForPlays",
@@ -296,11 +297,6 @@ return {
 	BUILD_SUBLINE = "Feature.Build.Message.WhatToCreate",
 	BUILD_NEW_USER_SUBLINE = "Feature.Build.Message.MakeTheGame",
 	BUILD_NEW_USER_TITLE = "Feature.Build.Message.Welcome",
-	FTUX_HINT_GENRE = "Feature.Build.Message.FtuxHintGenre",
-	FTUX_HINT_ART_STYLE = "Feature.Build.Message.FtuxHintArtStyle",
-	FTUX_HINT_WORLD = "Feature.Build.Message.FtuxHintWorld",
-	FTUX_HINT_CORE_LOOP = "Feature.Build.Message.FtuxHintCoreLoop",
-	FTUX_HINT_SEND = "Feature.Build.Message.FtuxHintSend",
 	BUILD_MENU_AUDIENCE = "Feature.Build.Title.Audience",
 	BUILD_MENU_BACK_TO_BUILD = "Feature.Build.Label.BackToBuild",
 	BUILD_MENU_GET_USERS = "Feature.Build.Title.GetUsers",
@@ -334,14 +330,6 @@ return {
 	CREATOR_CREDIT_FREE_USAGE_CAPTION = "Feature.Build.Label.ResetsDaily",
 	CREATOR_CREDIT_FREE_USAGE_CAPTION_WEEKLY = "Feature.Build.Label.ResetsWeekly",
 	CREATOR_CREDIT_FREE_USAGE_CAPTION_MONTHLY = "Feature.Build.Label.ResetsMonthly",
-	PROMO_SHEET_TITLE = "Feature.Build.Heading.PromoSheetTitle",
-	PROMO_SHEET_BODY = "Feature.Build.Description.PromoSheetBody2",
-	PROMO_SHEET_CTA = "Feature.Build.Action.StartCreating",
-	PROMO_SHEET_VIEW_BOOST = "Feature.Build.Action.ViewBoost",
-	PROMO_SHEET_ENDS_ON = "Feature.Build.Label.PromoEndsDate",
-	PROMO_USAGE_TOOLTIP_TITLE = "Feature.Build.Heading.PromoUsageTooltipTitle",
-	PROMO_USAGE_TOOLTIP_BODY = "Feature.Build.Description.PromoUsageTooltipBody",
-	PROMO_USAGE_TOOLTIP_BODY_NO_DATE = "Feature.Build.Description.PromoUsageTooltipBodyNoDate",
 	CREATOR_CREDIT_ADDITIONAL_USAGE_LABEL = "Feature.Build.Label.GetMoreBuildUsage",
 	CREATOR_CREDIT_ADDITIONAL_DAILY_USAGE_LABEL = "Feature.Build.Label.AdditionalUsage",
 	CREATOR_CREDIT_ADDITIONAL_USED = "Feature.Build.Label.AdditionalUsed",
@@ -476,14 +464,6 @@ return {
 	CHAT_PLAYTEST = "Feature.Build.Action.Playtest",
 	CHAT_POLICY_REJECTION = "Feature.Build.Message.SafetyPolicy",
 	CHAT_PORTRAIT_REQUIRED = "Feature.Build.Message.TurnToPortrait",
-	PROMPT_QUEUE_TASKS = "Feature.Build.Title.QueueTasks",
-	PROMPT_QUEUE_TASKS_PAUSED = "Feature.Build.Title.QueueTasksPaused",
-	PROMPT_QUEUE_COUNT = "Feature.Build.Label.QueueCount",
-	PROMPT_QUEUE_RESUME = "Feature.Build.Action.QueueResume",
-	PROMPT_QUEUE_PAUSED = "Feature.Build.Label.QueuePaused",
-	PROMPT_QUEUE_SEND_NOW = "Feature.Build.Action.QueueSendNow",
-	PROMPT_QUEUE_EDIT = "Feature.Build.Action.QueueEdit",
-	PROMPT_QUEUE_REMOVE = "Feature.Build.Action.QueueRemove",
 	CHAT_QUESTION_COMPOSER_ANSWER = "Feature.Build.Message.AnswerBuildQuestion",
 	CHAT_QUESTION_MULTIPLE = "Feature.Build.Title.BuildQuestions",
 	CHAT_QUESTION_SINGLE = "Feature.Build.Title.BuildQuestion",
@@ -786,13 +766,13 @@ return {
 	formatGameSharedWithTarget = formatGameSharedWithTarget,
 	formatShareExperience = formatShareExperience,
 	getChatToolActivityLocalizationKey = function(p1, p2)
-		-- upvalues: FFlagBuildExperienceSavePlaceTool (copy), config (copy)
+		-- upvalues: config (copy)
 		if p1 == nil then
 			return nil
 		else
-			local SaveAndPublish = if FFlagBuildExperienceSavePlaceTool and p1 == "save_place" then config.save_and_publish else config[p1]
+			local Entry = config[p1]
 			
-			return if SaveAndPublish == nil then nil elseif p2 == "completed" then SaveAndPublish.completed elseif p2 == "failed" then SaveAndPublish.failed else SaveAndPublish.running
+			return if Entry == nil then nil elseif p2 == "completed" then Entry.completed elseif p2 == "failed" then Entry.failed else Entry.running
 		end
 	end,
 	formatAdCampaignSheetDate = formatAdCampaignSheetDate,

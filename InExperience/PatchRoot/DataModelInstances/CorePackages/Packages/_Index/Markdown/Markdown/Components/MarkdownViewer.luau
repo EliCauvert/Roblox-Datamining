@@ -92,20 +92,17 @@ return function(p1)
 		return if UseMemoResult1 then MarkdownRendererModule.render(UseMemoResult2, {
 			userRenderers = UseMemoResult,
 			linkCallback = p1.LinkCallback,
-			interactions = p1.Interactions,
 			markdownRendererProps = p1.MarkdownRendererProps,
 			colorScheme = p1.ColorScheme,
 			tokens = UseTokensResult,
 			recycledInlineLayout = RecycledInlineLayoutModule
 		}) else nil
 	end, if Flags.FFlagMarkdownAssistantParity then {
-		UseMemoResult1, UseMemoResult2, p1.LinkCallback, p1.Interactions,
-		p1.MarkdownRendererProps, p1.ColorScheme, UseMemoResult, UseTokensResult,
-		RecycledInlineLayoutModule
+		UseMemoResult1, UseMemoResult2, p1.LinkCallback, p1.MarkdownRendererProps,
+		p1.ColorScheme, UseMemoResult, UseTokensResult, RecycledInlineLayoutModule
 	} else {
-		UseMemoResult1, UseMemoResult2, p1.LinkCallback, p1.Interactions,
-		p1.MarkdownRendererProps, p1.ColorScheme, UseMemoResult,
-		RecycledInlineLayoutModule
+		UseMemoResult1, UseMemoResult2, p1.LinkCallback, p1.MarkdownRendererProps,
+		p1.ColorScheme, UseMemoResult, RecycledInlineLayoutModule
 	})
 	
 	if Flags.FFlagMarkdownAssistantParity and not p1.Markdown and not p1.Ast then

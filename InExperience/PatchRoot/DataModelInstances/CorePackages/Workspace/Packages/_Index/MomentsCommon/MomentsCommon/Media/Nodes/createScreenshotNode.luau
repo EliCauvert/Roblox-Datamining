@@ -1,13 +1,12 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local View = require(Parent.Foundation).View
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local PreloadFastIntsModule = require(MomentsCommon.Media.Preload.preloadFastInts)
-local FFlagMomentsPreloadScreenshotImageLabel = SharedFlagsModule.FFlagMomentsPreloadScreenshotImageLabel
+local FFlagMomentsPreloadScreenshotImageLabelModule = require(MomentsCommon.Flags.FFlagMomentsPreloadScreenshotImageLabel)
 
 local function _(CornerRadius)
 	-- upvalues: ReactModule (copy)
@@ -17,7 +16,7 @@ end
 return {
 	kind = "screenshot",
 	create = function(p1, p2)
-		-- upvalues: PreloadFastIntsModule (copy), SignalsModule (copy), FFlagMomentsPreloadScreenshotImageLabel (copy), ReactModule (copy), View (copy)
+		-- upvalues: PreloadFastIntsModule (copy), SignalsModule (copy), FFlagMomentsPreloadScreenshotImageLabelModule (copy), ReactModule (copy), View (copy)
 		local Image = p1.image
 		assert(Image ~= nil or p1.imageContent ~= nil, "createScreenshotNode: screenshot content is required")
 		local Poster = p1.poster
@@ -67,9 +66,9 @@ return {
 				return if PosterContent == nil then { ImageContent } else { ImageContent, PosterContent }
 			end,
 			download = function()
-				-- upvalues: Flag1 (ref), FFlagMomentsPreloadScreenshotImageLabel (upval), ImageContent (copy), PosterContent (copy), p2 (copy)
+				-- upvalues: Flag1 (ref), FFlagMomentsPreloadScreenshotImageLabelModule (upval), ImageContent (copy), PosterContent (copy), p2 (copy)
 				if Flag1 then return end
-				if FFlagMomentsPreloadScreenshotImageLabel then
+				if FFlagMomentsPreloadScreenshotImageLabelModule then
 					local List = {}
 					local ImageLabel = nil
 					

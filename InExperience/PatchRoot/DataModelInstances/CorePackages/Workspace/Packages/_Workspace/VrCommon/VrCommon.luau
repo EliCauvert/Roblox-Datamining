@@ -9,8 +9,5 @@
 	getWebTask = function()
 		return require(script.webtask)
 	end,
-	getVRFoundationOverlayProvider = function()
-		return require(script.VRFoundationOverlayProvider)
-	end,
 	["jest.config"] = script["jest.config"]
 }

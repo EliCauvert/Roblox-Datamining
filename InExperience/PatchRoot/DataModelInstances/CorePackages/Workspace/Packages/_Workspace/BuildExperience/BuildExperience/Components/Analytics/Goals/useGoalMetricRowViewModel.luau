@@ -8,9 +8,7 @@ local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
 local UseGoalMetricSummaryModule = require(BuildExperience.Analytics.Goals.useGoalMetricSummary)
 local AnalyticsUnitModule = require(BuildExperience.Analytics.AnalyticsUnit)
 local AnalyticsKeysModule = require(BuildExperience.Analytics.AnalyticsKeys)
-local CompactDurationModule = require(BuildExperience.Analytics.compactDuration)
 local FFlagBuildAnalyticsFunnelTrackingCTAModule = require(BuildExperience.Flags.FFlagBuildAnalyticsFunnelTrackingCTA)
-local FFlagBuildAnalyticsSubMinuteSecondsModule = require(BuildExperience.Flags.FFlagBuildAnalyticsSubMinuteSeconds)
 local FormatStatNumberModule = require(BuildExperience.Analytics.formatStatNumber)
 local FFlagBuildAnalyticsTwoDecimalPlacesModule = require(BuildExperience.Flags.FFlagBuildAnalyticsTwoDecimalPlaces)
 local MetricValueRoundsToZeroModule = require(BuildExperience.Analytics.metricValueRoundsToZero)
@@ -21,27 +19,15 @@ local NoDataPlaceholderModule = require(BuildExperience.Components.Analytics.noD
 local _ = require(script.Parent.GoalMetricRowView)
 
 local function getNumberValueText(Summary, p1)
-	-- upvalues: LocalizationService (copy), FFlagBuildAnalyticsSubMinuteSecondsModule (copy), AnalyticsUnitModule (copy), CompactDurationModule (copy), FormatStatNumberModule (copy), MetricUnitTemplateModule (copy)
-	local RobloxLocaleId = LocalizationService.RobloxLocaleId
+	-- upvalues: LocalizationService (copy), FormatStatNumberModule (copy), MetricUnitTemplateModule (copy)
+	local Regular = FormatStatNumberModule(p1.value, Summary.format.unit, "Regular", LocalizationService.RobloxLocaleId)
+	local TemplateForResult = MetricUnitTemplateModule.templateFor(Summary.format.unit)
 	
-	if FFlagBuildAnalyticsSubMinuteSecondsModule and Summary.format.unit == AnalyticsUnitModule.Minutes then
-		local Template, Template2 = CompactDurationModule.getTemplate(p1.value, RobloxLocaleId)
-		
-		return {
-			type = "translationTemplate",
-			template = Template,
-			values = Template2
-		}
-	else
-		local Regular = FormatStatNumberModule(p1.value, Summary.format.unit, "Regular", RobloxLocaleId)
-		local TemplateForResult = MetricUnitTemplateModule.templateFor(Summary.format.unit)
-		
-		return if TemplateForResult == nil then { type = "raw", value = Regular } else {
-			type = "translationTemplate",
-			template = TemplateForResult,
-			values = { number = Regular }
-		}
-	end
+	return if TemplateForResult == nil then { type = "raw", value = Regular } else {
+		type = "translationTemplate",
+		template = TemplateForResult,
+		values = { number = Regular }
+	}
 end
 
 local function getBreakdownValueText(Summary, p1)
@@ -94,18 +80,18 @@ end
 local function buildLocalizationRequest(List)
 	local Keys = {}
 	
-	for i, NumberValueText in List do
-		if NumberValueText.type ~= "translationTemplate" then
-			if NumberValueText.type == "translationKey" then
-				Keys[i] = NumberValueText.key
+	for i, value in List do
+		if value.type ~= "translationTemplate" then
+			if value.type == "translationKey" then
+				Keys[i] = value.key
 				continue
 			end
 			continue
 		end
-		local list = { NumberValueText.template }
+		local list = { value.template }
 		
-		for i1, value in NumberValueText.values do
-			list[i1] = value
+		for i1, value1 in value.values do
+			list[i1] = value1
 		end
 		Keys[i] = list
 	end

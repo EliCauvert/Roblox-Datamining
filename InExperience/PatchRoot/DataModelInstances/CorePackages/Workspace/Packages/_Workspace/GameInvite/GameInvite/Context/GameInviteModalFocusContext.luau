@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("GameInvite").Parent.React).createContext(nil)

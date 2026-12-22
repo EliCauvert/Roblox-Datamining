@@ -46,7 +46,6 @@ local DevConsoleAdminSeesDevTabs = game:DefineFastFlag("DevConsoleAdminSeesDevTa
 local InputDebugDevConsoleEngineFeature = game:GetEngineFeature("InputDebugDevConsole")
 local v1: number = if InputDebugDevConsoleEngineFeature then 1 else 0
 local MainViewInputDebugModule = if InputDebugDevConsoleEngineFeature then require(Components.InputDebug.MainViewInputDebug) else nil
-local FFlagDevConsoleLoadOnFirstUseModule = require(CoreGui.RobloxGui.Modules.Flags.FFlagDevConsoleLoadOnFirstUse)
 local Default = require(CoreGui.RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local v2 = false
 local Tbl = {
@@ -390,19 +389,18 @@ function Module:SetVisibility(NoIsVisible)
 	end
 end
 
-if not FFlagDevConsoleLoadOnFirstUseModule then
-	StarterGui:RegisterGetCore("DevConsoleVisible", function()
-		-- upvalues: NewModule (copy)
-		return NewModule:GetVisibility()
-	end)
-	StarterGui:RegisterSetCore("DevConsoleVisible", function(p1: boolean)
-		-- upvalues: NewModule (copy)
-		if type(p1) ~= "boolean" then
-			error("DevConsoleVisible must be given a boolean value.")
-		end
-		NewModule:SetVisibility(p1)
-	end)
-end
+StarterGui:RegisterGetCore("DevConsoleVisible", function()
+	-- upvalues: NewModule (copy)
+	return NewModule:GetVisibility()
+end)
+StarterGui:RegisterSetCore("DevConsoleVisible", function(p1: boolean)
+	-- upvalues: NewModule (copy)
+	if type(p1) ~= "boolean" then
+		error("DevConsoleVisible must be given a boolean value.")
+	end
+	NewModule:SetVisibility(p1)
+end)
+
 if GetFFlagVoiceDebugConsoleV2Module() then
 	NewModule.Klass = Module
 end

@@ -45,9 +45,6 @@ local AdsStatsViewModule = require(script.Parent.Components.Ads.AdsStatsView)
 local UseAdsStatsPageViewModelModule = require(script.Parent.Components.Ads.useAdsStatsPageViewModel)
 local AdsManagerMenuButtonModule = require(script.Parent.Components.Ads.AdsManagerMenuButton)
 local AdCampaignCreatedToastModule = require(script.Parent.Components.Ads.AdCampaignCreatedToast)
-local FFlagBuildMegaCookBonus = SharedFlagsModule.FFlagBuildMegaCookBonus
-local BuildPromoSheetModule = if FFlagBuildMegaCookBonus then require(script.Parent.Components.BuildPromo.BuildPromoSheet) else nil
-local UseBuildPromoSheetViewModelModule = if FFlagBuildMegaCookBonus then require(script.Parent.Components.BuildPromo.useBuildPromoSheetViewModel) else nil
 local _ = require(script.Parent.Chat.chatTypes)
 local UseSessionSummaryModule = require(script.Parent.Chat.useSessionSummary)
 local UseScrollPerformanceTrackerModule = require(script.Parent.Telemetry.useScrollPerformanceTracker)
@@ -103,6 +100,7 @@ local BuildEligibilityDialogModule = require(script.Parent.Components.BuildEligi
 local UseBuildPageEligibilityModule = require(script.Parent.useBuildPageEligibility)
 local BuildComingSoonViewModule = require(script.Parent.Components.BuildComingSoon.BuildComingSoonView)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
+local FFlagBuildComingSoonModule = require(script.Parent.Flags.FFlagBuildComingSoon)
 local PublishSheetControllerModule = if FFlagBuildPublishNavigationSheetModule then require(script.Parent.Components.PublishSheet.PublishSheetController) else nil
 local UseTTINavigationTrackingFunction = require(Parent.TTINavigationTracking).useTTINavigationTracking
 
@@ -262,7 +260,7 @@ local function BuildMonetizationScreen(p2)
 end
 
 local function BuildHomeScreen(p2)
-	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), FFlagBuildMegaCookBonus (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), UseBuildPromoSheetViewModelModule (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), BuildPromoSheetModule (copy)
+	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
 	local ScreenProps = p2.screenProps or {}
 	local Navigation = p2.navigation
 	local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
@@ -342,13 +340,6 @@ local function BuildHomeScreen(p2)
 			Navigation.navigate(config.BuildInspirationSeeMore, { sort = Sort })
 		end, { Navigation })
 	end
-	local UseBuildPromoSheetViewModelModuleResult = if FFlagBuildMegaCookBonus then UseBuildPromoSheetViewModelModule(UseNavigationFocusResult, (ReactModule.useCallback(function()
-		-- upvalues: Navigation (copy), config (upval), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval)
-		Navigation.navigate(config.BuildCreatorCredit, {
-			entryContext = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then "promo_sheet" else nil
-		})
-	end, { Navigation }))) else nil
-	local SuppressAutoOpen = UseBuildPromoSheetViewModelModuleResult ~= nil and UseBuildPromoSheetViewModelModuleResult.suppressAutoOpen
 	local Element = ReactModule.createElement(MyCreationsTabModule, {
 		LayoutOrder = 3,
 		creatorAgentChatStore = ScreenProps.creatorAgentChatStore,
@@ -357,7 +348,7 @@ local function BuildHomeScreen(p2)
 		searchQueryStore = ScreenProps.searchQueryStore,
 		isActiveTab = IsGames,
 		isFocused = UseNavigationFocusResult,
-		autoOpenNewGame = ScreenProps.universeId == nil and ScreenProps.sessionId == nil and (IsUseTabResultMatch and not SuppressAutoOpen),
+		autoOpenNewGame = ScreenProps.universeId == nil and ScreenProps.sessionId == nil and IsUseTabResultMatch,
 		onOpenChat = UseOpenBuildChatResult,
 		onOpenConfigurationPage = if UseHomeConfigurationPagesResult == nil then nil else UseHomeConfigurationPagesResult.onOpenConfigurationPage
 	})
@@ -404,9 +395,15 @@ local function BuildHomeScreen(p2)
 			onClose = UseHomeConfigurationPagesResult.onClosePublishSheet,
 			navigateToSubPage = UseHomeConfigurationPagesResult.navigateToPublishSubPage,
 			isCovered = if FFlagBuildPublishSheetReturnOnBackModule then not UseNavigationFocusResult else nil
-		}) else nil,
-		PromoSheet = if UseBuildPromoSheetViewModelModuleResult == nil then nil else ReactModule.createElement(BuildPromoSheetModule, UseBuildPromoSheetViewModelModuleResult.sheetProps)
+		}) else nil
 	})
+end
+
+local function BuildHomeOrComingSoonScreen(p2)
+	-- upvalues: UniversalAppPolicyModule (copy), ReactModule (copy), BuildComingSoonViewModule (copy), BuildHomeScreen (copy)
+	return if UniversalAppPolicyModule.useAppPolicy(function(p3)
+		return p3.getCanViewBuildComingSoon()
+	end) then ReactModule.createElement(BuildComingSoonViewModule) else ReactModule.createElement(BuildHomeScreen, p2)
 end
 
 local function BuildSearchResults(p2)
@@ -622,12 +619,7 @@ end
 local List = {
 	{
 		[config.BuildHome] = {
-			screen = function(p2)
-				-- upvalues: UniversalAppPolicyModule (copy), ReactModule (copy), BuildComingSoonViewModule (copy), BuildHomeScreen (copy)
-				return if UniversalAppPolicyModule.useAppPolicy(function(p3)
-					return p3.getCanViewBuildComingSoon()
-				end) then ReactModule.createElement(BuildComingSoonViewModule) else ReactModule.createElement(BuildHomeScreen, p2)
-			end
+			screen = if FFlagBuildComingSoonModule then BuildHomeOrComingSoonScreen else BuildHomeScreen
 		}
 	},
 	{

@@ -4,14 +4,10 @@ local FoundationModule = require(Parent.Foundation)
 local MarkdownModule = require(Parent.Markdown)
 local ReactModule = require(Parent.React)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
-local FFlagBuildExperienceStepBodyMediumTextModule = require(BuildExperience.Flags.FFlagBuildExperienceStepBodyMediumText)
-local FFlagBuildExperienceStepChevronSizeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepChevronSize)
 local FFlagBuildExperienceStepTextAnimationModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTextAnimation)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local TurnWorkTelemetryContextModule = require(BuildExperience.Chat.TurnWorkTelemetryContext)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
-local NoFFlagBuildExperienceStepChevronSizeModule: boolean = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) and (FFlagBuildExperienceTurnWorkTelemetryModule and (FFlagBuildExperienceChatAccordionScrollAnchorModule and (not FFlagBuildExperienceStepBodyMediumTextModule and not FFlagBuildExperienceStepChevronSizeModule)))
-local StepActivityRow = if NoFFlagBuildExperienceStepChevronSizeModule then require(Parent.BuildUI).ChatUI.StepActivityRow else nil
 local HeightRevealModule = if FFlagBuildExperienceStepTextAnimationModule then require(script.Parent.HeightReveal) else nil
 local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdownRendererProps)
@@ -52,84 +48,13 @@ local function getBodyText(Body, Answers)
 	return table.concat(List, "\n\n")
 end
 
-local function createBody(p1, p2)
-	-- upvalues: ReactModule (copy), View (copy), Text (copy), FFlagBuildExperienceStepBodyMediumTextModule (copy), MarkdownViewer (copy)
-	return ReactModule.createElement(View, {
-		LayoutOrder = 2,
-		tag = "row gap-small size-full-0 auto-y padding-y-xxsmall"
-	}, {
-		Gutter = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "self-stretch",
-			Size = UDim2.fromOffset(p1.markerSize, 0)
-		}, {
-			Rail = if p1.showRail then ReactModule.createElement(View, {
-				tag = "bg-shift-400",
-				AnchorPoint = Vector2.new(0.5, 0),
-				Position = UDim2.fromScale(0.5, 0),
-				Size = UDim2.new(0, 1, 1, 0),
-				testId = if p2 then nil else "StepActivityRow.Rail"
-			}) else nil
-		}),
-		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
-			Text = if p1.bodyText == nil then nil else ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				RichText = p1.hasAnswers,
-				Text = p1.bodyText,
-				testId = if p2 then nil else "StepActivityRow.Body",
-				tag = if FFlagBuildExperienceStepBodyMediumTextModule then "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted" else "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted"
-			}),
-			Markdown = if p1.markdown == nil then nil else ReactModule.createElement(MarkdownViewer, {
-				Markdown = p1.markdown,
-				WrapperProps = {
-					LayoutOrder = 2,
-					tag = "col size-full-0 auto-y text-body-small content-muted",
-					testId = if p2 then nil else "StepActivityRow.Markdown"
-				},
-				MarkdownRendererProps = p1.markdownRendererProps
-			})
-		})
-	})
-end
-
-local function renderHeightRevealBodyContainer(IsOpen, Body, MeasureChildren)
-	-- upvalues: ReactModule (copy), HeightRevealModule (copy)
-	return ReactModule.createElement(HeightRevealModule, {
-		LayoutOrder = 2,
-		isOpen = IsOpen,
-		measureChildren = MeasureChildren
-	}, { Body = Body })
-end
-
-local function BuildUIStepActivityRowAdapter(Frame)
-	-- upvalues: StepActivityRow (copy), ReactModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), renderHeightRevealBodyContainer (copy), MarkdownViewer (copy)
-	assert(StepActivityRow ~= nil, "BuildUIStepActivityRow is required when FFlagBuildExperienceUseBuildUI is on")
-	
-	return ReactModule.createElement(StepActivityRow, {
-		testIdPrefix = "StepActivityRow",
-		LayoutOrder = Frame.LayoutOrder,
-		index = Frame.index,
-		title = Frame.title,
-		isRunning = Frame.isRunning,
-		isFailed = Frame.isFailed,
-		isLast = Frame.isLast,
-		body = Frame.body,
-		markdown = Frame.markdown,
-		answers = Frame.answers,
-		isExpanded = Frame.isExpanded,
-		onToggle = Frame.onToggle,
-		renderBodyContainer = if FFlagBuildExperienceStepTextAnimationModule then renderHeightRevealBodyContainer else nil,
-		MarkdownViewerComponent = MarkdownViewer
-	})
-end
-
-local function StepActivityRow1(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), FFlagBuildExperienceStepChevronSizeModule (copy), HeightRevealModule (copy)
+return function(Frame)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), View (copy), Text (copy), MarkdownViewer (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), HeightRevealModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local Size500 = UseTokensResult.Size.Size_500
 	local Answers = Frame.answers
-	local HasAnswers: boolean = Answers ~= nil and #Answers > 0
+	local RichText: boolean = Answers ~= nil and #Answers > 0
 	local BodyText = getBodyText(Frame.body, Answers)
 	local Markdown = Frame.markdown
 	local HasBodyText: boolean = BodyText ~= nil or Markdown ~= nil
@@ -186,15 +111,42 @@ local function StepActivityRow1(Frame)
 	if Match2 ~= nil and Match2 ~= "" then
 		Text1 ..= ` <font color="{`#{UseTokensResult.Color.Content.Muted.Color3:ToHex()}`}">{EscapeRichTextModule(Match2)}</font>`
 	end
-	local config = {
-		markerSize = Size500,
-		showRail = Frame.isLast ~= true or HasAnswers,
-		hasAnswers = HasAnswers,
-		bodyText = BodyText,
-		markdown = Markdown,
-		markdownRendererProps = UseMemoResult
-	}
-	local Body = if FFlagBuildExperienceStepTextAnimationModule or IsIsExpanded and (BodyText ~= nil or Markdown ~= nil) then createBody(config, false) else nil
+	local Element = if FFlagBuildExperienceStepTextAnimationModule or IsIsExpanded and (BodyText ~= nil or Markdown ~= nil) then ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "row gap-small size-full-0 auto-y padding-y-xxsmall"
+	}, {
+		Gutter = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			tag = "self-stretch",
+			Size = UDim2.fromOffset(Size500, 0)
+		}, {
+			Rail = if Frame.isLast == true and not RichText then nil else ReactModule.createElement(View, {
+				testId = "StepActivityRow.Rail",
+				tag = "bg-shift-400",
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.fromScale(0.5, 0),
+				Size = UDim2.new(0, 1, 1, 0)
+			})
+		}),
+		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
+			Text = if BodyText == nil then nil else ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				testId = "StepActivityRow.Body",
+				tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted",
+				RichText = RichText,
+				Text = BodyText
+			}),
+			Markdown = if Markdown == nil then nil else ReactModule.createElement(MarkdownViewer, {
+				Markdown = Markdown,
+				WrapperProps = {
+					LayoutOrder = 2,
+					tag = "col size-full-0 auto-y text-body-small content-muted",
+					testId = "StepActivityRow.Markdown"
+				},
+				MarkdownRendererProps = UseMemoResult
+			})
+		})
+	}) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y",
@@ -245,14 +197,14 @@ local function StepActivityRow1(Frame)
 			}),
 			Chevron = if HasBodyText then ReactModule.createElement(View, {
 				LayoutOrder = 3,
-				Size = UDim2.fromOffset(if FFlagBuildExperienceStepChevronSizeModule then Size500 else UseTokensResult.Size.Size_300, Size500)
+				Size = UDim2.fromOffset(UseTokensResult.Size.Size_300, Size500)
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					testId = "StepActivityRow.Chevron",
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, 0.5),
 					name = if IsIsExpanded then IconName.ChevronSmallUp else IconName.ChevronSmallDown,
-					size = if FFlagBuildExperienceStepChevronSizeModule then IconSize.Medium else IconSize.XSmall,
+					size = IconSize.XSmall,
 					style = UseTokensResult.Color.Content.Muted
 				}),
 				HitArea = ReactModule.createElement(View, {
@@ -266,11 +218,7 @@ local function StepActivityRow1(Frame)
 				})
 			}) else nil
 		}),
-		Body = if FFlagBuildExperienceStepTextAnimationModule then ReactModule.createElement(HeightRevealModule, {
-			LayoutOrder = 2,
-			isOpen = IsIsExpanded and HasBodyText,
-			measureChildren = createBody(config, true)
-		}, { Body = Body }) else Body,
+		Body = if FFlagBuildExperienceStepTextAnimationModule then ReactModule.createElement(HeightRevealModule, { LayoutOrder = 2, isOpen = IsIsExpanded and HasBodyText }, { Body = Element }) else Element,
 		Connector = if Frame.isLast == true then nil else ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "align-x-center align-y-center",
@@ -284,5 +232,3 @@ local function StepActivityRow1(Frame)
 		})
 	})
 end
-
-return if NoFFlagBuildExperienceStepChevronSizeModule and StepActivityRow ~= nil then BuildUIStepActivityRowAdapter else StepActivityRow1

@@ -11,7 +11,7 @@ local LocalizationService = game:GetService("LocalizationService")
 local LocalizationModule = require(Parent.Localization)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local AbbreviateCountFunction = LocalizationModule.abbreviateCount
-local ReactionModule = if require(Parent.SharedFlags).FFlagMomentsUseSharedReactions then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
+local ReactionModule = if require(Moments.Flags.FFlagMomentsUseSharedReactions) then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
 local UseConfigurationModule = require(Moments.Hooks.useConfiguration)
 local config = { title = "Feature.Moments.Label.Reactions" }

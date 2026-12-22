@@ -14,15 +14,15 @@ local IconSize = FoundationModule.Enums.IconSize
 local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local Radius = FoundationModule.Enums.Radius
+local FFlagSocialCarouselShowLoadingSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowLoadingSkeleton)
 local FFlagSocialCarouselUnselectableSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselUnselectableSkeleton)
 local FFlagSocialCarouselXSmallTileTextModule = require(SocialCarousel.Flags.FFlagSocialCarouselXSmallTileText)
 local FFlagSocialCarouselXXSmallTilesModule = require(SocialCarousel.Flags.FFlagSocialCarouselXXSmallTiles)
 local UseXSmallTileTypographyModule = require(SocialCarousel.Hooks.useXSmallTileTypography)
 local FIntSocalCarouselMaxNewRequestsCountModule = require(SocialCarousel.Flags.FIntSocalCarouselMaxNewRequestsCount)
-local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), UseXSmallTileTypographyModule (copy), GetTextSizeFunction (copy), View (copy), Image (copy), Enums (copy), Text (copy), StatusIndicator (copy), FFlagLuaAppAddTestIdsForArrow (copy), StatusIndicatorVariant (copy), FIntSocalCarouselMaxNewRequestsCountModule (copy), FFlagSocialCarouselUnselectableSkeletonModule (copy), Skeleton (copy), Radius (copy), Icon (copy), IconSize (copy)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), UseXSmallTileTypographyModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy), GetTextSizeFunction (copy), View (copy), Image (copy), Enums (copy), Text (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FIntSocalCarouselMaxNewRequestsCountModule (copy), FFlagSocialCarouselUnselectableSkeletonModule (copy), Skeleton (copy), Radius (copy), Icon (copy), IconSize (copy)
 	local TileRef = p1.tileRef or ReactModule.useRef(nil)
 	local UseTokensResult = UseTokensFunction()
 	local v1 = nil
@@ -48,7 +48,7 @@ return function(p1)
 	local UseXSmallTileTypographyModuleResult = if FFlagSocialCarouselXSmallTileTextModule then UseXSmallTileTypographyModule() else nil
 	local Title = if UseXSmallTileTypographyModuleResult then UseXSmallTileTypographyModuleResult.title else UseTokensResult.Typography.TitleSmall
 	local Label = if UseXSmallTileTypographyModuleResult then UseXSmallTileTypographyModuleResult.label else UseTokensResult.Typography.LabelSmall
-	local IsLoading = p1.isLoading
+	local IsLoading = FFlagSocialCarouselShowLoadingSkeletonModule and p1.isLoading
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), GetTextSizeFunction (upval), Title (copy)
 		return if p1.title then GetTextSizeFunction(p1.title, Title.FontSize, Title.Font, Vector2.new(500, 500), { addTemporaryPadding = false }) else Vector2.new(0, 0)
@@ -96,19 +96,15 @@ return function(p1)
 		if FFlagSocialCarouselXSmallTileTextModule then Label else nil
 	})
 	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), StatusIndicator (upval), FFlagLuaAppAddTestIdsForArrow (upval), StatusIndicatorVariant (upval), FIntSocalCarouselMaxNewRequestsCountModule (upval)
+		-- upvalues: p1 (copy), ReactModule (upval), StatusIndicator (upval), StatusIndicatorVariant (upval), FIntSocalCarouselMaxNewRequestsCountModule (upval)
 		return if p1.badge then ReactModule.createElement(StatusIndicator, {
-			testId = if FFlagLuaAppAddTestIdsForArrow and p1.testId then `{p1.testId}--badge` else nil,
 			Position = UDim2.new(0.9, 0, 0.1, 0),
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			variant = StatusIndicatorVariant.Emphasis,
 			value = tonumber(p1.badge),
 			max = FIntSocalCarouselMaxNewRequestsCountModule
 		}) else nil
-	end, {
-		p1.badge,
-		if FFlagLuaAppAddTestIdsForArrow then p1.testId else nil
-	})
+	end, { p1.badge })
 	
 	return ReactModule.createElement(View, {
 		tag = "auto-none",

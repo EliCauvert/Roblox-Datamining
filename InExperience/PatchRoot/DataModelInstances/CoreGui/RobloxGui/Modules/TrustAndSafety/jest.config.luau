@@ -1,7 +1,7 @@
 ﻿local JestConfigsModule = require(game:GetService("CorePackages").Workspace.Packages.JestConfigs)
 
 return {
-	displayName = "TrustAndSafety",
+	displayName = "TrustAndSafetyJest3",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

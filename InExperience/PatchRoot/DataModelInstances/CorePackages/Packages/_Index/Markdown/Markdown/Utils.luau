@@ -1,10 +1,4 @@
-﻿local InteractionsModule = require(script.interactions)
-
-return {
-	interactions = {
-		handlersFor = InteractionsModule.handlersFor,
-		spanProps = InteractionsModule.spanProps
-	},
+﻿return {
 	joinTags = require(script.joinTags),
 	mergeContexts = require(script.mergeContexts),
 	processSoftBreaks = require(script.processSoftBreaks)

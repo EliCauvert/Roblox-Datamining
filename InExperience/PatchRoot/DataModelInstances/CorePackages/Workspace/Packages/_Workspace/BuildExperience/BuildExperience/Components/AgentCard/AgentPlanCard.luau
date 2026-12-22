@@ -11,8 +11,6 @@ local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdown
 local FFlagBuildExperienceMarkdownCommonMarkProfileModule = require(BuildExperience.Flags.FFlagBuildExperienceMarkdownCommonMarkProfile)
 local ChatCardPriorityModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
-local PlanProposalCard = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.PlanProposalCard else nil
 local Button = FoundationModule.Button
 local Sheet = FoundationModule.Sheet
 local Text = FoundationModule.Text
@@ -68,101 +66,64 @@ local function AgentPlanSheet(p1)
 	})
 end
 
-local function BuildUIAgentPlanCard(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), PlanProposalCard (copy), MarkdownViewer (copy), FFlagBuildExperienceMarkdownCommonMarkProfileModule (copy)
+return function(p1)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), AgentCardModule (copy), AgentCardActionsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentPlanSheet (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		build = LocalizationStringsModule.AGENT_PLAN_BUILD,
-		view = LocalizationStringsModule.AGENT_PLAN_VIEW,
-		overview = LocalizationStringsModule.AGENT_PLAN_OVERVIEW
+		view = LocalizationStringsModule.AGENT_PLAN_VIEW
 	})
 	local TestId = p1.testId or "agent-plan-card"
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if p1.isBuildDisabled == true then nil else ChatCardPriorityModule.AgentProposal)
 	
-	return ReactModule.createElement(PlanProposalCard, {
-		planProposal = {
-			toolCallId = TestId,
+	return ReactModule.createElement(ReactModule.Fragment, nil, {
+		Card = ReactModule.createElement(AgentCardModule, {
+			title = p1.title,
+			textContent = p1.summary or p1.textContent,
+			layoutOrder = p1.layoutOrder,
+			testId = TestId
+		}, {
+			Actions = ReactModule.createElement(AgentCardActionsModule, nil, {
+				Build = ReactModule.createElement(Button, {
+					LayoutOrder = 1,
+					text = UseLocalizationResult.build,
+					size = InputSize.Small,
+					variant = if UseChatCardEmphasisModuleResult == false then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis,
+					fillBehavior = FillBehavior.Fill,
+					isDisabled = p1.isBuildDisabled == true,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy)
+						if p1.isBuildDisabled ~= true then
+							p1.onBuild()
+							
+							return
+						end
+					end, { p1.isBuildDisabled, p1.onBuild }),
+					testId = `{TestId}-build-button`
+				}),
+				View = ReactModule.createElement(Button, {
+					LayoutOrder = 2,
+					text = UseLocalizationResult.view,
+					size = InputSize.Small,
+					variant = ButtonVariant.Standard,
+					fillBehavior = FillBehavior.Fill,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseStateResult2 (copy)
+						UseStateResult2(true)
+					end, {}),
+					testId = `{TestId}-view-button`
+				})
+			})
+		}),
+		Sheet = ReactModule.createElement(AgentPlanSheet, {
 			title = p1.title,
 			textContent = p1.textContent,
-			summary = p1.summary or p1.textContent
-		},
-		isBuildDisabled = p1.isBuildDisabled == true,
-		onPlanAccepted = p1.onBuild,
-		MarkdownViewerComponent = MarkdownViewer,
-		parserProfile = if FFlagBuildExperienceMarkdownCommonMarkProfileModule then "CommonMark" else nil,
-		buildLabel = UseLocalizationResult.build,
-		viewLabel = UseLocalizationResult.view,
-		overviewLabel = UseLocalizationResult.overview,
-		testId = TestId,
-		summaryTestId = `{TestId}-text-content`,
-		buildButtonTestId = `{TestId}-build-button`,
-		viewButtonTestId = `{TestId}-view-button`,
-		sheetTestId = `{TestId}-sheet`,
-		sheetContentTestId = `{TestId}-sheet-text-content`,
-		LayoutOrder = p1.layoutOrder
+			isOpen = UseStateResult,
+			onClose = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(false)
+			end, {}),
+			testId = `{TestId}-sheet`
+		})
 	})
-end
-
-return function(p1)
-	-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), ReactModule (copy), BuildUIAgentPlanCard (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), AgentCardModule (copy), AgentCardActionsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentPlanSheet (copy)
-	if FFlagBuildExperienceUseBuildUIModule then
-		return ReactModule.createElement(BuildUIAgentPlanCard, p1)
-	else
-		local UseLocalizationResult = UseLocalizationFunction({
-			build = LocalizationStringsModule.AGENT_PLAN_BUILD,
-			view = LocalizationStringsModule.AGENT_PLAN_VIEW
-		})
-		local TestId = p1.testId or "agent-plan-card"
-		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-		local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if p1.isBuildDisabled == true then nil else ChatCardPriorityModule.AgentProposal)
-		
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Card = ReactModule.createElement(AgentCardModule, {
-				title = p1.title,
-				textContent = p1.summary or p1.textContent,
-				layoutOrder = p1.layoutOrder,
-				testId = TestId
-			}, {
-				Actions = ReactModule.createElement(AgentCardActionsModule, nil, {
-					Build = ReactModule.createElement(Button, {
-						LayoutOrder = 1,
-						text = UseLocalizationResult.build,
-						size = InputSize.Small,
-						variant = if UseChatCardEmphasisModuleResult == false then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis,
-						fillBehavior = FillBehavior.Fill,
-						isDisabled = p1.isBuildDisabled == true,
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: p1 (copy)
-							if p1.isBuildDisabled ~= true then
-								p1.onBuild()
-								
-								return
-							end
-						end, { p1.isBuildDisabled, p1.onBuild }),
-						testId = `{TestId}-build-button`
-					}),
-					View = ReactModule.createElement(Button, {
-						LayoutOrder = 2,
-						text = UseLocalizationResult.view,
-						size = InputSize.Small,
-						variant = ButtonVariant.Standard,
-						fillBehavior = FillBehavior.Fill,
-						onActivated = ReactModule.useCallback(function()
-							-- upvalues: UseStateResult2 (copy)
-							UseStateResult2(true)
-						end, {}),
-						testId = `{TestId}-view-button`
-					})
-				})
-			}),
-			Sheet = ReactModule.createElement(AgentPlanSheet, {
-				title = p1.title,
-				textContent = p1.textContent,
-				isOpen = UseStateResult,
-				onClose = ReactModule.useCallback(function()
-					-- upvalues: UseStateResult2 (copy)
-					UseStateResult2(false)
-				end, {}),
-				testId = `{TestId}-sheet`
-			})
-		})
-	end
 end

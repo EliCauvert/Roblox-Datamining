@@ -15,13 +15,14 @@ local FFlagAXEnableTimedOptionsForCatalogRowCard = AvatarExperienceFlagsModule.F
 local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
 local FFlagAXMISSmallUIChanges = AvatarExperienceFlagsModule.FFlagAXMISSmallUIChanges
 local FFlagAXMISWithOffers = AvatarExperienceFlagsModule.FFlagAXMISWithOffers
+local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
 local FFlagAXGifting = AvatarExperienceFlagsModule.FFlagAXGifting
 local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlagsModule.FFlagAXIaBPlusExclusiveUpsell
 local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), ReactModule (copy), CryoModule (copy), FFlagAXMISWithOffers (copy), IconSize (copy), FoundationModule (copy), ItemCardPriceLine (copy), FFlagAXMISSmallUIChanges (copy), FFlagAXIaBPlusExclusiveUpsell (copy), FFlagAXGifting (copy), ItemCardTitle (copy), Text (copy), Icon (copy), VerifiedBadgesModule (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), ReactModule (copy), CryoModule (copy), FFlagAXMISWithOffers (copy), IconSize (copy), FoundationModule (copy), ItemCardPriceLine (copy), FFlagAXMISSmallUIChanges (copy), FFlagAXIaBPlusExclusiveUpsell (copy), FFlagAXGifting (copy), FFlagAXDurables2Option (copy), ItemCardTitle (copy), Text (copy), Icon (copy), VerifiedBadgesModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Price = nil
 	local SetSelectedTimedOptionPriceFunction = nil
@@ -93,95 +94,7 @@ return function(Frame: Frame)
 		AutomaticSize = Frame.AutomaticSize,
 		LayoutOrder = Frame.LayoutOrder
 	}, {
-		TopSection = if FFlagAXGifting and (Frame.onRemove or Frame.giftButton) then ReactModule.createElement(FoundationModule.View, {
-			tag = if ActionButton then "row size-full-0 auto-y gap-small" else "row size-full-0 auto-y"
-		}, {
-			Left = ReactModule.createElement(FoundationModule.View, {
-				tag = "col align-x-left fill gap-xsmall size-full-0 auto-y",
-				LayoutOrder = 1
-			}, {
-				ItemCardFooterTitle = ReactModule.createElement(ItemCardTitle, { LayoutOrder = 1, title = Frame.title or "" }),
-				ItemCardFooterInfo = if Frame.itemSubType or Frame.creatorName then ReactModule.createElement(FoundationModule.View, {
-					tag = "row align-x-left gap-xxsmall size-full-0 auto-y",
-					LayoutOrder = 2
-				}, {
-					ItemSubType = if Frame.itemSubType then ReactModule.createElement(Text, {
-						LayoutOrder = 1,
-						textStyle = UseTokensResult.Color.Content.Default,
-						fontStyle = UseTokensResult.Typography.BodyMedium,
-						Text = Frame.itemSubType,
-						TextXAlignment = Enum.TextXAlignment.Left,
-						AutomaticSize = Enum.AutomaticSize.XY,
-						TextTruncate = Enum.TextTruncate.SplitWord
-					}) else nil,
-					Spacer = if Frame.itemSubType and not FFlagAXMISSmallUIChanges then ReactModule.createElement(Icon, {
-						name = "icons/controls/keys/period",
-						LayoutOrder = 2,
-						size = IconSize.Small
-					}) else nil,
-					Divider = if Frame.creatorName and FFlagAXMISSmallUIChanges then ReactModule.createElement(Icon, {
-						name = "icons/controls/keys/period",
-						LayoutOrder = 2,
-						size = IconSize.Small
-					}) else nil,
-					CreatorName = if Frame.creatorName then ReactModule.createElement(Text, {
-						tag = "fill self-stretch",
-						LayoutOrder = 3,
-						textStyle = UseTokensResult.Color.Content.Default,
-						fontStyle = UseTokensResult.Typography.BodyMedium,
-						Text = if Frame.creatorHasVerifiedBadge then `{Frame.creatorName}{VerifiedBadgesModule.emoji.verified}` else Frame.creatorName,
-						TextXAlignment = Enum.TextXAlignment.Left,
-						AutomaticSize = Enum.AutomaticSize.XY,
-						TextTruncate = Enum.TextTruncate.SplitWord
-					}) else nil
-				}) else nil,
-				BundleParts = if Frame.bundlePartsText and not Frame.timedOptions then ReactModule.createElement(FoundationModule.View, {
-					tag = "auto-xy padding-xsmall radius-small bg-surface-100",
-					LayoutOrder = 3
-				}, {
-					Text = ReactModule.createElement(Text, {
-						textStyle = UseTokensResult.Color.Content.Default,
-						fontStyle = UseTokensResult.Typography.BodySmall,
-						Text = Frame.bundlePartsText,
-						TextXAlignment = Enum.TextXAlignment.Left,
-						AutomaticSize = Enum.AutomaticSize.XY,
-						TextTruncate = Enum.TextTruncate.SplitWord
-					})
-				}) else nil
-			}),
-			ActionButton = if ActionButton then ReactModule.createElement(FoundationModule.View, {
-				tag = "auto-xy",
-				LayoutOrder = 3,
-				testId = "catalogRowItemCardActionButton"
-			}, ActionButton) else nil,
-			Right = if Frame.onRemove or FFlagAXGifting and Frame.giftButton then ReactModule.createElement(FoundationModule.View, {
-				LayoutOrder = 2,
-				tag = if FFlagAXGifting then {
-					["auto-xy"] = true,
-					["row gap-small"] = Frame.giftButton ~= nil
-				} else "auto-xy"
-			}, if FFlagAXGifting then {
-				GiftButton = if Frame.giftButton == nil then nil else ReactModule.createElement(FoundationModule.View, {
-					tag = "auto-xy",
-					LayoutOrder = 1,
-					testId = "catalogRowItemCardGiftButton"
-				}, Frame.giftButton),
-				RemoveButton = if Frame.onRemove then ReactModule.createElement(FoundationModule.IconButton, {
-					icon = "x",
-					isCircular = true,
-					testId = "catalogRowItemCardRemoveButton",
-					LayoutOrder = 2,
-					variant = FoundationModule.Enums.ButtonVariant.Standard,
-					onActivated = Frame.onRemove
-				}) else nil
-			} elseif Frame.onRemove then ReactModule.createElement(FoundationModule.IconButton, {
-				icon = "x",
-				isCircular = true,
-				testId = "catalogRowItemCardRemoveButton",
-				variant = FoundationModule.Enums.ButtonVariant.Standard,
-				onActivated = Frame.onRemove
-			}) else nil) else nil
-		}) elseif ActionButton then ReactModule.createElement(FoundationModule.View, {
+		TopSection = if (if FFlagAXGifting then Frame.onRemove or Frame.giftButton else FFlagAXDurables2Option and Frame.onRemove) or ActionButton then ReactModule.createElement(FoundationModule.View, {
 			tag = if ActionButton then "row size-full-0 auto-y gap-small" else "row size-full-0 auto-y"
 		}, {
 			Left = ReactModule.createElement(FoundationModule.View, {
@@ -351,10 +264,10 @@ return function(Frame: Frame)
 			tag = "auto-xy row gap-xsmall position-bottom-left anchor-bottom-left"
 		}, UseMemoResult),
 		BottomContent = if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and v1 then ReactModule.createElement(FoundationModule.View, {
-			tag = "auto-xy row gap-xsmall align-y-center position-bottom-left anchor-bottom-left",
+			tag = if FFlagAXDurables2Option and Frame.hideTimedOptionSelections then "auto-x row gap-xsmall align-y-center position-bottom-left anchor-bottom-left" else "auto-xy row gap-xsmall align-y-center position-bottom-left anchor-bottom-left",
 			Size = UDim2.fromOffset(0, UseTokensResult.Size.Size_800)
-		}, CryoModule.Dictionary.join(UseMemoResult, {
-			WearTimeOptions = if Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-left-small", LayoutOrder = 100 }, {
+		}, CryoModule.Dictionary.join(if FFlagAXDurables2Option and Frame.hideTimedOptionSelections and Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) and Frame.itemStatusInCheckout == nil then {} else UseMemoResult, {
+			WearTimeOptions = if FFlagAXDurables2Option and Frame.hideTimedOptionSelections then nil elseif Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-left-small", LayoutOrder = 100 }, {
 				WearTimeSelectedOptionInList = if Frame.wearTimeSelectedOptionInList then ReactModule.createElement(Frame.wearTimeSelectedOptionInList, {
 					options = Frame.timedOptions,
 					selectedTimedOptionIndexInReducer = if FFlagAXDurablesForMIS then Frame.selectedTimedOptionIndexInReducer else nil,
@@ -373,7 +286,36 @@ return function(Frame: Frame)
 					end
 				}) else nil
 			}) else nil,
-			OfferAppliedBadge = if Frame.offerApplied and (not Frame.timedOptions or Frame.isOwned and not Frame.expirationTime) then ReactModule.createElement(FoundationModule.Badge, {
+			Badge = if FFlagAXDurables2Option and Frame.offerApplied then ReactModule.createElement(FoundationModule.Popover.Root, { isOpen = Frame.showOfferPillTooltip or false }, {
+				Anchor = ReactModule.createElement(FoundationModule.Popover.Anchor, { LayoutOrder = 101 }, {
+					Badge = ReactModule.createElement(FoundationModule.Badge, {
+						icon = {
+							name = FoundationModule.Enums.IconName.TagSparkle,
+							position = FoundationModule.Enums.IconPosition.Left
+						},
+						text = Frame.offersLocalized and Frame.offersLocalized.OfferApplied,
+						variant = FoundationModule.Enums.BadgeVariant.Neutral,
+						shape = FoundationModule.Enums.BadgeShape.Pill,
+						size = FoundationModule.Enums.BadgeSize.XSmall
+					})
+				}),
+				Content = ReactModule.createElement(FoundationModule.Popover.Content, {
+					align = FoundationModule.Enums.PopoverAlign.Center,
+					side = FoundationModule.Enums.PopoverSide.Top,
+					radius = FoundationModule.Enums.Radius.Medium,
+					backgroundStyle = UseTokensResult.Color.System.Contrast
+				}, {
+					TooltipContent = ReactModule.createElement(FoundationModule.View, {
+						tag = "col gap-xsmall auto-xy padding-x-medium padding-y-small"
+					}, {
+						TooltipText = ReactModule.createElement(Text, {
+							tag = "auto-xy text-title-medium text-truncate-end content-inverse-emphasis",
+							Text = Frame.offersLocalized and Frame.offersLocalized.OfferAppliedTooltip
+						})
+					})
+				})
+			}) else nil,
+			OfferAppliedBadge = if FFlagAXDurables2Option or not Frame.offerApplied or Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) then nil else ReactModule.createElement(FoundationModule.Badge, {
 				LayoutOrder = 101,
 				icon = {
 					name = FoundationModule.Enums.IconName.TagSparkle,
@@ -383,7 +325,7 @@ return function(Frame: Frame)
 				variant = FoundationModule.Enums.BadgeVariant.Neutral,
 				shape = FoundationModule.Enums.BadgeShape.Pill,
 				size = FoundationModule.Enums.BadgeSize.XSmall
-			}) else nil
+			})
 		})) else nil
 	})
 end

@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("CapturesGalleryScene3DViewerEnvironment", false) and game:GetEngineFeature("CaptureServiceScene3DSnapshot")

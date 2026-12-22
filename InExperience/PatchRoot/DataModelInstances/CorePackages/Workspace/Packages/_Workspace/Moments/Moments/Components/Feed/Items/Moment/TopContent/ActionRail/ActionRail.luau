@@ -18,13 +18,14 @@ local ContextualMenuModule = require(Moments.Components.Feed.ContextualMenu)
 local UseMomentsSessionFunction = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 local UseCommentCapabilitiesModule = require(Moments.Components.Comments.useCommentCapabilities)
-local FFlagMomentsActionRailNarrowWidth = SharedFlagsModule.FFlagMomentsActionRailNarrowWidth
-local FFlagMomentsActionRailSpacing = SharedFlagsModule.FFlagMomentsActionRailSpacing
-local FFlagMomentsCreatorAnalytics = SharedFlagsModule.FFlagMomentsCreatorAnalytics
+local FFlagMomentsActionRailNarrowWidthModule = require(Moments.Flags.FFlagMomentsActionRailNarrowWidth)
+local FFlagMomentsActionRailSpacingModule = require(Moments.Flags.FFlagMomentsActionRailSpacing)
+local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentsListCountRefresh = SharedFlagsModule.FFlagMomentsCommentsListCountRefresh
 local FFlagMomentsCommentsIxpEnabled = SharedFlagsModule.FFlagMomentsCommentsIxpEnabled
+local FFlagMomentsServeEDPVideos = SharedFlagsModule.FFlagMomentsServeEDPVideos
 local UseConfigurationModule = require(Moments.Hooks.useConfiguration)
 local FeedMuteToggleContainerModule = require(Moments.Components.FeedMuteToggle.FeedMuteToggleContainer)
 local GetFeedMuteVariantModule = require(Moments.Components.FeedMuteToggle.getFeedMuteVariant)
@@ -34,7 +35,7 @@ local ArrowThickToRight = BuilderIconsModule.Icon.ArrowThickToRight
 local SpeechBubbleAlignLeft = BuilderIconsModule.Icon.SpeechBubbleAlignLeft
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsListCountRefresh (copy), FFlagMomentsOptimisticProfilePending (copy), GetFeedMuteVariantModule (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsCreatorAnalytics (copy), View (copy), FeedMuteToggleContainerModule (copy), FFlagMomentsActionRailSpacing (copy), FFlagMomentsActionRailNarrowWidth (copy)
+	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsListCountRefresh (copy), FFlagMomentsOptimisticProfilePending (copy), GetFeedMuteVariantModule (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), View (copy), FeedMuteToggleContainerModule (copy), FFlagMomentsActionRailSpacingModule (copy), FFlagMomentsActionRailNarrowWidthModule (copy)
 	local NextOrder = ReactUtilsModule.createNextOrder()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local Store = UseMomentResult.store
@@ -64,7 +65,7 @@ return ReactModule.memo(function(Frame)
 	local MomentsPreferencesStoreModule = GetMomentsPreferencesStoreModule(false)
 	local UseSignalStateResult3 = UseSignalStateFunction(UseMomentsSessionResult.getHideDetails)
 	local Comments = if Frame.moment == nil then nil else Frame.moment.comments
-	local IsEdpVideo: boolean = Frame.moment ~= nil and Frame.moment.entityType == "edpVideo"
+	local IsEdpVideo: boolean = FFlagMomentsServeEDPVideos and (Frame.moment ~= nil and Frame.moment.entityType == "edpVideo")
 	local NoComments = UseCommentCapabilitiesModule().canRead and (not UseSignalStateResult3 and (not IsAd and (not IsEdpVideo and (Comments == nil or Comments.viewerCanRead))))
 	
 	if FFlagMomentsComments or FFlagMomentsCommentsIxpEnabled then
@@ -131,7 +132,7 @@ return ReactModule.memo(function(Frame)
 			layoutOrder = NextOrder(),
 			moment = Frame.moment,
 			contentType = Data.contentType,
-			momentStore = if FFlagMomentsCreatorAnalytics then Store else nil,
+			momentStore = if FFlagMomentsCreatorAnalyticsModule then Store else nil,
 			playbackVolume = UseMemoResult
 		})
 	end
@@ -146,7 +147,7 @@ return ReactModule.memo(function(Frame)
 	end
 	return ReactModule.createElement(View, {
 		LayoutOrder = Frame.LayoutOrder,
-		tag = if FFlagMomentsActionRailNarrowWidth then if FFlagMomentsActionRailSpacing then "col align-x-center gap-large size-1000-0 auto-y" else "col align-x-center size-1000-0 auto-y" elseif FFlagMomentsActionRailSpacing then "col align-x-center gap-large size-1200-0 auto-y" else "col size-1200-0 auto-y",
-		testId = if FFlagMomentsActionRailSpacing or FFlagMomentsActionRailNarrowWidth then "moments-action-rail" else nil
+		tag = if FFlagMomentsActionRailNarrowWidthModule then if FFlagMomentsActionRailSpacingModule then "col align-x-center gap-large size-1000-0 auto-y" else "col align-x-center size-1000-0 auto-y" elseif FFlagMomentsActionRailSpacingModule then "col align-x-center gap-large size-1200-0 auto-y" else "col size-1200-0 auto-y",
+		testId = if FFlagMomentsActionRailSpacingModule or FFlagMomentsActionRailNarrowWidthModule then "moments-action-rail" else nil
 	}, t)
 end)

@@ -6,8 +6,10 @@ local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local CreateProxyFunction = SignalsExperimentalModule.createProxy
 local ArraySetModule = require(AppChat.DataStructures.ArraySet)
+local FFlagAppChatBatchMessageListPagePublicationModule = require(AppChat.Flags.FFlagAppChatBatchMessageListPagePublication)
+local FFlagAppChatIncrementalPaginationProjectionModule = require(AppChat.Flags.FFlagAppChatIncrementalPaginationProjection)
+local FFlagAppChatGroupedVariantNeighbourIdsModule = require(AppChat.Flags.FFlagAppChatGroupedVariantNeighbourIds)
 local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 
 local function _()
 	-- upvalues: ArraySetModule (copy)
@@ -23,7 +25,7 @@ local _ = function()
 end
 
 return function()
-	-- upvalues: CreateProxyFunction (copy), FFlagAppChatRefreshHistoryOnPush (copy), SignalsModule (copy), SignalsExperimentalModule (copy), ArraySetModule (copy), CryoModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy)
+	-- upvalues: CreateProxyFunction (copy), FFlagAppChatRefreshHistoryOnPush (copy), SignalsModule (copy), SignalsExperimentalModule (copy), ArraySetModule (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (copy), FFlagAppChatIncrementalPaginationProjectionModule (copy), CryoModule (copy), FFlagAppChatBatchMessageListPagePublicationModule (copy)
 	local Proxy = CreateProxyFunction({})
 	local Proxy1 = CreateProxyFunction({})
 	local Proxy2 = CreateProxyFunction({})
@@ -135,34 +137,68 @@ return function()
 		end
 	end
 	
+	local _ = function(p2)
+		-- upvalues: FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+		if not FFlagAppChatGroupedVariantNeighbourIdsModule then
+			local v1: () -> () = p2
+			v1()
+			
+			return
+		end
+		local v1 = nil
+		local v2 = nil
+		SignalsExperimentalModule.batch(function()
+			-- upvalues: Count (upval), v1 (ref), v2 (ref), p2 (copy), addTraceback (upval), publishQueuedMutations (upval)
+			Count += 1
+			v1, v60 = xpcall(p2, addTraceback)
+			Count -= 1
+			
+			if Count == 0 then
+				publishQueuedMutations()
+			end
+		end)
+		
+		if not v1 then
+			error(v2, 0)
+		end
+	end
+	
 	local function prependMessagesInternal(Key, List)
-		-- upvalues: Proxy (copy), ArraySetModule (upval), publishMutation (copy), writeNeighbourIds (copy)
+		-- upvalues: Proxy (copy), ArraySetModule (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), writeNeighbourIds (copy)
 		local ProxyEntry = Proxy[Key]
 		local Config = if ProxyEntry == nil then { messageIds = ArraySetModule.new({}) } else ProxyEntry
 		local SizeResult = Config.messageIds:size()
-		local BoundaryMessageId = Config.messageIds:at(1)
+		local BoundaryMessageId = nil
 		local List1 = {}
-		local t = {}
 		
-		for _, value in List do
-			if not Config.messageIds:has(value) and not t[value] then
-				t[value] = true
-				table.insert(List1, value)
+		if FFlagAppChatIncrementalPaginationProjectionModule then
+			BoundaryMessageId = Config.messageIds:at(1)
+			local t = {}
+			
+			for _, value in List do
+				if not Config.messageIds:has(value) and not t[value] then
+					t[value] = true
+					table.insert(List1, value)
+				end
 			end
 		end
 		if Config.messageIds:prependAll(List) then
 			Proxy[Key] = table.clone(Config)
-			writeNeighbourIds(Key, Config, 1, Config.messageIds:size() - SizeResult + 1)
-			publishMutation(Key, "Prepend", List, List1, BoundaryMessageId)
 			
+			if FFlagAppChatGroupedVariantNeighbourIdsModule then
+				writeNeighbourIds(Key, Config, 1, Config.messageIds:size() - SizeResult + 1)
+			end
+			if FFlagAppChatIncrementalPaginationProjectionModule then
+				publishMutation(Key, "Prepend", List, List1, BoundaryMessageId)
+			end
 			return
-		elseif #List > 0 then
+		elseif FFlagAppChatIncrementalPaginationProjectionModule and #List > 0 then
 			publishMutation(Key, "Prepend", List, {}, nil)
 		end
 	end
 	
 	local function appendMessagesInternal(Key, List)
-		-- upvalues: Proxy (copy), ArraySetModule (upval), writeNeighbourIds (copy)
+		-- upvalues: Proxy (copy), ArraySetModule (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), writeNeighbourIds (copy)
 		local ProxyEntry = Proxy[Key]
 		local Config = if ProxyEntry == nil then { messageIds = ArraySetModule.new({}) } else ProxyEntry
 		local SizeResult = Config.messageIds:size()
@@ -177,23 +213,23 @@ return function()
 		if #List1 > 0 then
 			Proxy[Key] = table.clone(Config)
 		end
-		if #List1 > 0 then
+		if FFlagAppChatGroupedVariantNeighbourIdsModule and #List1 > 0 then
 			writeNeighbourIds(Key, Config, SizeResult, Config.messageIds:size())
 		end
 		return List1, v1
 	end
 	
 	local _ = function(p2, p3)
-		-- upvalues: appendMessagesInternal (copy), publishMutation (copy)
+		-- upvalues: appendMessagesInternal (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy)
 		local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p2, p3)
 		
-		if #p3 > 0 then
+		if FFlagAppChatIncrementalPaginationProjectionModule and #p3 > 0 then
 			publishMutation(p2, "Append", p3, AppendMessagesInternalResult, AppendMessagesInternalResult2)
 		end
 	end
 	
 	local function removeMessageInternal(Key, p2)
-		-- upvalues: Proxy (copy), Proxy2 (copy), Proxy3 (copy), writeNeighbourIds (copy), publishMutation (copy)
+		-- upvalues: Proxy (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), Proxy2 (copy), Proxy3 (copy), writeNeighbourIds (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy)
 		local ProxyEntry = Proxy[Key]
 		
 		if ProxyEntry == nil then return end
@@ -202,17 +238,21 @@ return function()
 		if IndexOfResult == nil or not ProxyEntry.messageIds:remove(p2) then return end
 		Proxy[Key] = table.clone(ProxyEntry)
 		
-		for _, value in { p2 } do
-			local Text = Key .. "\0" .. value
-			Proxy2[Text] = nil
-			Proxy3[Text] = nil
+		if FFlagAppChatGroupedVariantNeighbourIdsModule then
+			for _, value in { p2 } do
+				local Text = Key .. "\0" .. value
+				Proxy2[Text] = nil
+				Proxy3[Text] = nil
+			end
+			writeNeighbourIds(Key, ProxyEntry, IndexOfResult - 1, IndexOfResult)
 		end
-		writeNeighbourIds(Key, ProxyEntry, IndexOfResult - 1, IndexOfResult)
-		publishMutation(Key, "Remove", { p2 }, {}, nil)
+		if FFlagAppChatIncrementalPaginationProjectionModule then
+			publishMutation(Key, "Remove", { p2 }, {}, nil)
+		end
 	end
 	
-	local function updatePagination(Key, p3, p4)
-		-- upvalues: Proxy1 (copy), CryoModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval)
+	local function updatePagination(Key, p3, FetchedOldest)
+		-- upvalues: Proxy1 (copy), CryoModule (upval)
 		local ProxyEntry = Proxy1[Key]
 		local Config = if ProxyEntry == nil then {
 			nextPageCursor = nil,
@@ -222,38 +262,46 @@ return function()
 		Proxy1[Key] = CryoModule.Dictionary.union(Config, {
 			isLoading = false,
 			nextPageCursor = if p3 and p3 ~= "" then p3 else Config.nextPageCursor,
-			fetchedOldest = FFlagAppChatUseSignalsForConversationsModule and Config.fetchedOldest or p4
+			fetchedOldest = FetchedOldest
 		})
 	end
 	
 	local _ = function(p3, p4, p5)
-		-- upvalues: appendMessagesInternal (copy), updatePagination (copy), publishMutation (copy)
+		-- upvalues: appendMessagesInternal (copy), updatePagination (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy)
 		local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p3, p4)
 		updatePagination(p3, p5, p5 == nil or p5 == "")
-		publishMutation(p3, "AppendAndAdvanceCursor", p4, AppendMessagesInternalResult, AppendMessagesInternalResult2)
+		
+		if FFlagAppChatIncrementalPaginationProjectionModule then
+			publishMutation(p3, "AppendAndAdvanceCursor", p4, AppendMessagesInternalResult, AppendMessagesInternalResult2)
+		end
 	end
 	
 	local function clearConversationInternal(Key)
-		-- upvalues: T (copy), Proxy (copy), Proxy2 (copy), Proxy3 (copy), Proxy1 (copy), publishMutation (copy)
+		-- upvalues: T (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), Proxy (copy), Proxy2 (copy), Proxy3 (copy), Proxy1 (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy)
 		if T then
 			T[Key] = nil
 		end
-		local ProxyEntry = Proxy[Key]
-		
-		if ProxyEntry ~= nil then
-			for _, value in ProxyEntry.messageIds:values() do
-				local Text = Key .. "\0" .. value
-				Proxy2[Text] = nil
-				Proxy3[Text] = nil
+		if FFlagAppChatGroupedVariantNeighbourIdsModule then
+			local ProxyEntry = Proxy[Key]
+			
+			if ProxyEntry ~= nil then
+				for _, value in ProxyEntry.messageIds:values() do
+					local Text = Key .. "\0" .. value
+					Proxy2[Text] = nil
+					Proxy3[Text] = nil
+				end
 			end
 		end
 		Proxy[Key] = nil
 		Proxy1[Key] = nil
-		publishMutation(Key, "Reset", {}, {}, nil)
+		
+		if FFlagAppChatIncrementalPaginationProjectionModule then
+			publishMutation(Key, "Reset", {}, {}, nil)
+		end
 	end
 	
 	local function clearInternal()
-		-- upvalues: T (copy), Proxy (copy), Proxy2 (copy), Proxy3 (copy), Proxy1 (copy), t (copy), publishMutation (copy)
+		-- upvalues: T (copy), Proxy (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), Proxy2 (copy), Proxy3 (copy), Proxy1 (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), t (copy), publishMutation (copy)
 		if T then
 			table.clear(T)
 		end
@@ -264,7 +312,7 @@ return function()
 			table.insert(List, i)
 			t3[i] = true
 			
-			if value ~= nil then
+			if FFlagAppChatGroupedVariantNeighbourIdsModule and value ~= nil then
 				for _, value1 in value.messageIds:values() do
 					local Text = i .. "\0" .. value1
 					Proxy2[Text] = nil
@@ -276,13 +324,15 @@ return function()
 		for i1 in Proxy1 do
 			Proxy1[i1] = nil
 		end
-		for i2 in t do
-			if not t3[i2] then
-				table.insert(List, i2)
+		if FFlagAppChatIncrementalPaginationProjectionModule then
+			for i2 in t do
+				if not t3[i2] then
+					table.insert(List, i2)
+				end
 			end
-		end
-		for _, value2 in List do
-			publishMutation(value2, "Reset", {}, {}, nil)
+			for _, value2 in List do
+				publishMutation(value2, "Reset", {}, {}, nil)
+			end
 		end
 	end
 	
@@ -310,7 +360,7 @@ return function()
 			SignalsExperimentalModule.batch(function()
 				-- upvalues: Count (upval), v2 (ref), v3 (ref), p3 (copy), addTraceback (upval), publishQueuedMutations (upval)
 				Count += 1
-				v2, v51 = xpcall(p3, addTraceback)
+				v2, v54 = xpcall(p3, addTraceback)
 				Count -= 1
 				
 				if Count == 0 then
@@ -323,18 +373,25 @@ return function()
 			end
 		end,
 		prependMessages = function(p3, p4)
-			-- upvalues: prependMessagesInternal (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
-			local function v62()
+			-- upvalues: prependMessagesInternal (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			local function v67()
 				-- upvalues: prependMessagesInternal (upval), p3 (copy), p4 (copy)
 				prependMessagesInternal(p3, p4)
 			end
 			
+			if not FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local v2: (any, any) -> () = prependMessagesInternal
+				local v3 = p3
+				v2(v3, p4)
+				
+				return
+			end
 			local v2 = nil
 			local v3 = nil
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: Count (upval), v2 (ref), v3 (ref), v62 (copy), addTraceback (upval), publishQueuedMutations (upval)
+				-- upvalues: Count (upval), v2 (ref), v3 (ref), v67 (copy), addTraceback (upval), publishQueuedMutations (upval)
 				Count += 1
-				v2, v64 = xpcall(v62, addTraceback)
+				v2, v69 = xpcall(v67, addTraceback)
 				Count -= 1
 				
 				if Count == 0 then
@@ -347,35 +404,46 @@ return function()
 			end
 		end,
 		appendMessages = function(p3, p4)
-			-- upvalues: appendMessagesInternal (copy), publishMutation (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
-			local function v72()
-				-- upvalues: p3 (copy), p4 (copy), appendMessagesInternal (upval), publishMutation (upval)
+			-- upvalues: appendMessagesInternal (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			local function v77()
+				-- upvalues: p3 (copy), p4 (copy), appendMessagesInternal (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (upval)
 				local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p3, p4)
 				
-				if #p4 > 0 then
+				if FFlagAppChatIncrementalPaginationProjectionModule and #p4 > 0 then
 					publishMutation(p3, "Append", p4, AppendMessagesInternalResult, AppendMessagesInternalResult2)
 				end
 			end
 			
-			local v2 = nil
-			local v3 = nil
-			SignalsExperimentalModule.batch(function()
-				-- upvalues: Count (upval), v2 (ref), v3 (ref), v72 (copy), addTraceback (upval), publishQueuedMutations (upval)
-				Count += 1
-				v2, v74 = xpcall(v72, addTraceback)
-				Count -= 1
+			if FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local v2 = nil
+				local v3 = nil
+				SignalsExperimentalModule.batch(function()
+					-- upvalues: Count (upval), v2 (ref), v3 (ref), v77 (copy), addTraceback (upval), publishQueuedMutations (upval)
+					Count += 1
+					v2, v79 = xpcall(v77, addTraceback)
+					Count -= 1
+					
+					if Count == 0 then
+						publishQueuedMutations()
+					end
+				end)
 				
-				if Count == 0 then
-					publishQueuedMutations()
+				if not v2 then
+					error(v3, 0)
 				end
-			end)
-			
-			if not v2 then
-				error(v3, 0)
+				return
+			else
+				local v2 = appendMessagesInternal
+				local v3 = p3
+				local CallbackResult, CallbackResult2 = v2(v3, p4)
+				
+				if FFlagAppChatIncrementalPaginationProjectionModule and #p4 > 0 then
+					publishMutation(p3, "Append", p4, CallbackResult, CallbackResult2)
+				end
 			end
 		end,
 		reconcileHistory = function(p3, p4, Callback)
-			-- upvalues: Proxy (copy), ArraySetModule (upval), CryoModule (upval), publishMutation (copy), writeNeighbourIds (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			-- upvalues: Proxy (copy), ArraySetModule (upval), CryoModule (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), writeNeighbourIds (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
 			local ProxyEntry = Proxy[p3]
 			local MessageIds = (if ProxyEntry == nil then { messageIds = ArraySetModule.new({}) } else ProxyEntry).messageIds
 			local NewArraySet = ArraySetModule.new(p4)
@@ -411,29 +479,27 @@ return function()
 			for i1 = Count1, NewArraySet:size() do
 				NewArraySet1:add((NewArraySet:at(i1)))
 			end
-			if CryoModule.List.equals(NewArraySet1:values(), MessageIds:values()) then
-				local ValuesResult = NewArraySet:values()
-				
-				if #ValuesResult > 0 then
-					publishMutation(p3, "Update", ValuesResult, {}, nil)
-				end
-				return
-			else
-				local function v93()
-					-- upvalues: NewArraySet1 (copy), Proxy (upval), p3 (copy), writeNeighbourIds (upval), publishMutation (upval)
+			if not CryoModule.List.equals(NewArraySet1:values(), MessageIds:values()) then
+				local function v99()
+					-- upvalues: NewArraySet1 (copy), Proxy (upval), p3 (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), writeNeighbourIds (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (upval)
 					local config = { messageIds = NewArraySet1 }
 					Proxy[p3] = config
-					writeNeighbourIds(p3, config, 1, NewArraySet1:size())
-					publishMutation(p3, "Reset", {}, {}, nil)
-					publishMutation(p3, "Append", NewArraySet1:values(), NewArraySet1:values(), nil)
+					
+					if FFlagAppChatGroupedVariantNeighbourIdsModule then
+						writeNeighbourIds(p3, config, 1, NewArraySet1:size())
+					end
+					if FFlagAppChatIncrementalPaginationProjectionModule then
+						publishMutation(p3, "Reset", {}, {}, nil)
+						publishMutation(p3, "Append", NewArraySet1:values(), NewArraySet1:values(), nil)
+					end
 				end
 				
 				local v3 = nil
 				local v4 = nil
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: Count (upval), v3 (ref), v4 (ref), v93 (copy), addTraceback (upval), publishQueuedMutations (upval)
+					-- upvalues: Count (upval), v3 (ref), v4 (ref), v99 (copy), addTraceback (upval), publishQueuedMutations (upval)
 					Count += 1
-					v3, v95 = xpcall(v93, addTraceback)
+					v3, v101 = xpcall(v99, addTraceback)
 					Count -= 1
 					
 					if Count == 0 then
@@ -444,21 +510,35 @@ return function()
 				if not v3 then
 					error(v4, 0)
 				end
+				return
+			elseif FFlagAppChatIncrementalPaginationProjectionModule then
+				local ValuesResult = NewArraySet:values()
+				
+				if #ValuesResult > 0 then
+					publishMutation(p3, "Update", ValuesResult, {}, nil)
+				end
 			end
 		end,
 		removeMessage = function(p5, p6)
-			-- upvalues: removeMessageInternal (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
-			local function v80()
+			-- upvalues: removeMessageInternal (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			local function v87()
 				-- upvalues: removeMessageInternal (upval), p5 (copy), p6 (copy)
 				removeMessageInternal(p5, p6)
 			end
 			
+			if not FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local v5: (any, any) -> () = removeMessageInternal
+				local v6 = p5
+				v5(v6, p6)
+				
+				return
+			end
 			local v5 = nil
 			local v6 = nil
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: Count (upval), v5 (ref), v6 (ref), v80 (copy), addTraceback (upval), publishQueuedMutations (upval)
+				-- upvalues: Count (upval), v5 (ref), v6 (ref), v87 (copy), addTraceback (upval), publishQueuedMutations (upval)
 				Count += 1
-				v5, v82 = xpcall(v80, addTraceback)
+				v5, v89 = xpcall(v87, addTraceback)
 				Count -= 1
 				
 				if Count == 0 then
@@ -487,29 +567,61 @@ return function()
 		end,
 		updatePagination = updatePagination,
 		receivePage = function(p5, p6, p7)
-			-- upvalues: appendMessagesInternal (copy), updatePagination (copy), publishMutation (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
-			local function v102()
-				-- upvalues: p5 (copy), p6 (copy), p7 (copy), appendMessagesInternal (upval), updatePagination (upval), publishMutation (upval)
-				local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p5, p6)
-				updatePagination(p5, p7, p7 == nil or p7 == "")
-				publishMutation(p5, "AppendAndAdvanceCursor", p6, AppendMessagesInternalResult, AppendMessagesInternalResult2)
-			end
-			
-			local v5 = nil
-			local v6 = nil
-			SignalsExperimentalModule.batch(function()
-				-- upvalues: Count (upval), v5 (ref), v6 (ref), v102 (copy), addTraceback (upval), publishQueuedMutations (upval)
-				Count += 1
-				v5, v104 = xpcall(v102, addTraceback)
-				Count -= 1
-				
-				if Count == 0 then
-					publishQueuedMutations()
+			-- upvalues: FFlagAppChatGroupedVariantNeighbourIdsModule (upval), appendMessagesInternal (copy), updatePagination (copy), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy), FFlagAppChatBatchMessageListPagePublicationModule (upval)
+			if FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local function v109()
+					-- upvalues: p5 (copy), p6 (copy), p7 (copy), appendMessagesInternal (upval), updatePagination (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (upval)
+					local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p5, p6)
+					updatePagination(p5, p7, p7 == nil or p7 == "")
+					
+					if FFlagAppChatIncrementalPaginationProjectionModule then
+						publishMutation(p5, "AppendAndAdvanceCursor", p6, AppendMessagesInternalResult, AppendMessagesInternalResult2)
+					end
 				end
-			end)
-			
-			if not v5 then
-				error(v6, 0)
+				
+				local v5 = nil
+				local v6 = nil
+				SignalsExperimentalModule.batch(function()
+					-- upvalues: Count (upval), v5 (ref), v6 (ref), v109 (copy), addTraceback (upval), publishQueuedMutations (upval)
+					Count += 1
+					v5, v111 = xpcall(v109, addTraceback)
+					Count -= 1
+					
+					if Count == 0 then
+						publishQueuedMutations()
+					end
+				end)
+				
+				if not v5 then
+					error(v6, 0)
+				end
+				return
+			elseif FFlagAppChatBatchMessageListPagePublicationModule then
+				local function v5()
+					-- upvalues: p5 (copy), p6 (copy), p7 (copy), appendMessagesInternal (upval), updatePagination (upval), FFlagAppChatIncrementalPaginationProjectionModule (upval), publishMutation (upval)
+					local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(p5, p6)
+					updatePagination(p5, p7, p7 == nil or p7 == "")
+					
+					if FFlagAppChatIncrementalPaginationProjectionModule then
+						publishMutation(p5, "AppendAndAdvanceCursor", p6, AppendMessagesInternalResult, AppendMessagesInternalResult2)
+					end
+				end
+				
+				SignalsExperimentalModule.batch(v5)
+				
+				return
+			else
+				local v5 = p5
+				local v6 = p6
+				local AppendMessagesInternalResult, AppendMessagesInternalResult2 = appendMessagesInternal(v5, v6)
+				v6 = updatePagination
+				v6(p5, p7, p7 == nil or p7 == "")
+				v6 = FFlagAppChatIncrementalPaginationProjectionModule
+				
+				if v6 then
+					v6 = publishMutation
+					v6(p5, "AppendAndAdvanceCursor", p6, AppendMessagesInternalResult, AppendMessagesInternalResult2)
+				end
 			end
 		end,
 		getPushHistory = function(Key)
@@ -560,18 +672,25 @@ return function()
 			return if Entry and Entry.backfill then Entry.backfill.resume() else nil
 		end,
 		clearConversation = function(Key)
-			-- upvalues: clearConversationInternal (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
-			local function v109()
+			-- upvalues: clearConversationInternal (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			local function v120()
 				-- upvalues: clearConversationInternal (upval), Key (copy)
 				clearConversationInternal(Key)
 			end
 			
+			if not FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local v5: (any) -> () = clearConversationInternal
+				local v6 = Key
+				v5(v6)
+				
+				return
+			end
 			local v5 = nil
 			local v6 = nil
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: Count (upval), v5 (ref), v6 (ref), v109 (copy), addTraceback (upval), publishQueuedMutations (upval)
+				-- upvalues: Count (upval), v5 (ref), v6 (ref), v120 (copy), addTraceback (upval), publishQueuedMutations (upval)
 				Count += 1
-				v5, v111 = xpcall(v109, addTraceback)
+				v5, v122 = xpcall(v120, addTraceback)
 				Count -= 1
 				
 				if Count == 0 then
@@ -584,13 +703,19 @@ return function()
 			end
 		end,
 		clear = function()
-			-- upvalues: clearInternal (copy), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			-- upvalues: clearInternal (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), SignalsExperimentalModule (upval), Count (ref), addTraceback (copy), publishQueuedMutations (copy)
+			if not FFlagAppChatGroupedVariantNeighbourIdsModule then
+				local v5: () -> () = clearInternal
+				v5()
+				
+				return
+			end
 			local v5 = nil
 			local v6 = nil
 			SignalsExperimentalModule.batch(function()
 				-- upvalues: Count (upval), v5 (ref), v6 (ref), clearInternal (copy), addTraceback (upval), publishQueuedMutations (upval)
 				Count += 1
-				v5, v116 = xpcall(clearInternal, addTraceback)
+				v5, v127 = xpcall(clearInternal, addTraceback)
 				Count -= 1
 				
 				if Count == 0 then

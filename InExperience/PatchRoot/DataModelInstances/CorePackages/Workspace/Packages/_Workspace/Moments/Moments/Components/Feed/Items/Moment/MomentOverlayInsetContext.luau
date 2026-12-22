@@ -1,7 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
-local ReactModule = require(Parent.React)
+﻿local Moments = script:FindFirstAncestor("Moments")
+local ReactModule = require(Moments.Parent.React)
+local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
 local Context = ReactModule.createContext(0)
-local Context1 = if require(Parent.SharedFlags).FFlagMomentsHideNavBarOnScroll then ReactModule.createContext(nil) else nil
+local Context1 = if FFlagMomentsHideNavBarOnScrollModule then ReactModule.createContext(nil) else nil
 
 return {
 	Context = Context,

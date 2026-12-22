@@ -12,8 +12,6 @@ local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactFocusNavigation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-local UseConversationSelectorModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useConversationSelector) else nil
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
 local AppFocusRoot = FocusNavigationUtilsModule.AppFocusRoot
@@ -40,26 +38,21 @@ local config = {
 }
 local config1 = { skipFetch = true }
 
-local function selectIsGroupConversation(p1): boolean
-	-- upvalues: ConversationModule (copy)
-	return p1 ~= nil and p1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
-end
-
 function ParticipantDialogContainerDeprecated(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseAppPolicyModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseConversationSelectorModule (copy), selectIsGroupConversation (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), config1 (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), config1 (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseAppPolicyModuleResult = UseAppPolicyModule(function(p2)
 		return p2.getChatViewProfileOption()
 	end)
-	local UseConversationSelectorModuleResult = if FFlagAppChatUseSignalsForConversationsModule then UseConversationSelectorModule(JoinResult.conversationId, selectIsGroupConversation) else UseSelectorFunction(function(p2): boolean
+	local UseSelectorResult = UseSelectorFunction(function(p2): boolean
 		-- upvalues: JoinResult (copy), ConversationModule (upval)
 		local Conversations = p2.ChatAppReducer and p2.ChatAppReducer.Conversations
 		local Conversation = Conversations and Conversations[JoinResult.conversationId]
 		
 		return Conversation and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
 	end)
-	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseConversationSelectorModuleResult then nil else config1) == Enum.FriendStatus.Friend
-	local ShowChatButton: boolean = if UseConversationSelectorModuleResult and IsUseGetFriendshipStatusResultMatch then true else false
+	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else config1) == Enum.FriendStatus.Friend
+	local ShowChatButton: boolean = if UseSelectorResult and IsUseGetFriendshipStatusResultMatch then true else false
 	local UseLocalizationResult = UseLocalizationFunction({
 		viewProfileText = JoinResult.viewProfileText,
 		chatText = JoinResult.chatText,

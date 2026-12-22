@@ -36,6 +36,7 @@ local function DynamicReportV2Adapter(p1)
 		analyticsTargetId = if TargetId == nil then p1.analyticsTargetId else TargetId,
 		onClose = p1.onClose,
 		onSubmit = p1.onSubmit,
+		onCustomSubmit = p1.onCustomSubmit,
 		clientActionHandlers = p1.clientActionHandlers,
 		custom = p1.custom
 	})
@@ -46,12 +47,13 @@ return ReactModule.memo(function(p1)
 	if FFlagAbuseReportAttributes and p1.targetId ~= nil and (p1.attributes ~= nil or p1.analyticsTargetId ~= nil) then
 		error("targetId is mutually exclusive with attributes and analyticsTargetId")
 	end
-	if p1.abuseVector == AbuseVectorModule.UserProfile or p1.abuseVector == AbuseVectorModule.MomentsFeed or FFlagEnableMomentsCommentReporting and p1.abuseVector == AbuseVectorModule.MomentComment or (p1.abuseVector == AbuseVectorModule.GameTile or FFlagAbuseReportAttributes and p1.abuseVector == AbuseVectorModule.FriendsCall) or FFlagEnableGroupAnnouncementReporting and p1.abuseVector == AbuseVectorModule.GroupAnnouncement then
+	if p1.abuseVector == AbuseVectorModule.UserProfile or p1.abuseVector == AbuseVectorModule.MomentsFeed or FFlagEnableMomentsCommentReporting and p1.abuseVector == AbuseVectorModule.MomentComment or (p1.abuseVector == AbuseVectorModule.GameTile or FFlagEnableGroupAnnouncementReporting and p1.abuseVector == AbuseVectorModule.GroupAnnouncement) then
 		return if FFlagAbuseReportAttributes then ReactModule.createElement(DynamicReportV2Adapter, p1) else ReactModule.createElement(DynamicReportV2ContainerModule, {
 			abuseVector = p1.abuseVector,
 			targetId = p1.targetId,
 			onClose = p1.onClose,
 			onSubmit = p1.onSubmit,
+			onCustomSubmit = p1.onCustomSubmit,
 			clientActionHandlers = p1.clientActionHandlers,
 			custom = p1.custom
 		})

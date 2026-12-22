@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildExperienceStepTextAnimation2", false)
+﻿return game:DefineFastFlag("BuildExperienceStepTextAnimation", false)

@@ -1,1 +1,0 @@
-﻿return { Inline = "Inline", Stacked = "Stacked" }

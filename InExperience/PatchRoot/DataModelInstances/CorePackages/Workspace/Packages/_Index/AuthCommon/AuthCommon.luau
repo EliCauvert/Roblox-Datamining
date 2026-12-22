@@ -1,6 +1,4 @@
 ﻿local _ = require(script.Utils.getPasskeyAssertion)
-local _ = require(script.Analytics.PasskeyHungRequestTelemetry)
-local _ = require(script.Components.SwitchAccountGuardContext)
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -22,9 +20,6 @@ return {
 	Stores = require(script.Stores),
 	DesignTokenMappers = require(script.DesignTokenMappers),
 	Flags = {
-		FFlagEnableCrossDeviceApproverDialog = require(script.Flags.FFlagEnableCrossDeviceApproverDialog),
-		FFlagCrossDeviceLoginRejectEmptyResponse = require(script.Flags.FFlagCrossDeviceLoginRejectEmptyResponse),
-		FFlagEnableDeferredSignupAccountCreation = require(script.Flags.FFlagEnableDeferredSignupAccountCreation),
-		FFlagLoginPasskeyHungRequestTelemetry = require(script.Flags.FFlagLoginPasskeyHungRequestTelemetry)
+		FFlagEnableCrossDeviceApproverDialog = require(script.Flags.FFlagEnableCrossDeviceApproverDialog)
 	}
 }

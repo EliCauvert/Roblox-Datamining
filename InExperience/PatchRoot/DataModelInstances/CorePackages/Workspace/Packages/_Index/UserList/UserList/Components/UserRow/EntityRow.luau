@@ -6,10 +6,11 @@ local EnumsModule = require(UserList.Common.Enums)
 local _ = require(UserList.Common.Types)
 local UserRowModule = require(script.Parent.UserRow)
 local ContactRowModule = require(script.Parent.ContactRow)
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), EnumsModule (copy), ContactRowModule (copy), FFlagUserRowCtaAnalytics (copy), UserRowModule (copy), FFlagUserListClientRowProps (copy)
+	-- upvalues: ReactModule (copy), EnumsModule (copy), ContactRowModule (copy), FFlagUserRowCtaAnalytics (copy), UserRowModule (copy), FFlagUserListCtaIntegrationEnabled (copy), FFlagUserListClientRowProps (copy)
 	local Entity = p1.entity
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), Entity (copy)
@@ -44,7 +45,7 @@ return ReactModule.memo(function(p1)
 		onActivated = UseResult,
 		primaryCta = p1.primaryCta,
 		secondaryCta = p1.secondaryCta,
-		ctaLoading = p1.ctaLoading,
+		ctaLoading = if FFlagUserListCtaIntegrationEnabled then p1.ctaLoading else nil,
 		contextualInfo = p1.contextualInfo,
 		layoutOrder = p1.layoutOrder,
 		loadingState = p1.loadingState,

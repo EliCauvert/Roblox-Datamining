@@ -19,6 +19,7 @@ local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.usePro
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local HandlePurchaseItemsSuccessModule = require(script.Parent.HandlePurchaseItemsSuccess)
 local SendProfilePurchaseEventsModule = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
+local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.FFlagProfileUnifiedPurchaseLogging)
 local FFlagSocialEnableProfileInspectAndBuyAnalytics = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuyAnalytics
 local FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav
 local FFlagProfileInspectAndBuyAutoFocusModule = require(ProfilePlatform.Flags.FFlagProfileInspectAndBuyAutoFocus)
@@ -41,7 +42,7 @@ local IconName = FoundationModule.Enums.IconName
 local GetIconRichTextFunction = FoundationModule.Utility.getIconRichText
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseProfileAnalyticsContextModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ReactModule (copy), AvatarSaveContext (copy), FFlagProfileInspectAvatarSpin (copy), RobloxAppHooksModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), EventNamesModule (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), PurchaseBulkItemsModule (copy), HandlePurchaseItemsSuccessModule (copy), GetIsInsufficientRobuxErrorFunction (copy), SetCurrentToastMessageFunction (copy), NumberLocalization (copy), LocalizationService (copy), GetIconRichTextFunction (copy), IconName (copy), View (copy), Text (copy), FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav (copy), InputHandlersModule (copy), FFlagProfileInspectAndBuyAutoFocusModule (copy), ReactFocusNavigationModule (copy), Dialog (copy), DialogSize (copy), Checkbox (copy), InputSize (copy), Orientation (copy), ButtonVariant (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy)
+	-- upvalues: UseNavigationFunction (copy), UseProfileAnalyticsContextModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ReactModule (copy), AvatarSaveContext (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), FFlagProfileInspectAvatarSpin (copy), RobloxAppHooksModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), EventNamesModule (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), PurchaseBulkItemsModule (copy), HandlePurchaseItemsSuccessModule (copy), GetIsInsufficientRobuxErrorFunction (copy), SetCurrentToastMessageFunction (copy), NumberLocalization (copy), LocalizationService (copy), GetIconRichTextFunction (copy), IconName (copy), View (copy), Text (copy), FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav (copy), InputHandlersModule (copy), FFlagProfileInspectAndBuyAutoFocusModule (copy), ReactFocusNavigationModule (copy), Dialog (copy), DialogSize (copy), Checkbox (copy), InputSize (copy), Orientation (copy), ButtonVariant (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseDispatchResult = UseDispatchFunction()
@@ -50,7 +51,7 @@ return function(p1)
 	local Params = p1.navigation.state.params or {}
 	local TotalPrice = Params.totalPrice or 0
 	local PurchasableLineItems = Params.purchasableLineItems or {}
-	local PurchasedItems = Params.purchasedItems
+	local PurchasedItems = if FFlagProfileUnifiedPurchaseLoggingModule then Params.purchasedItems else nil
 	local UserId = Params.userId or ""
 	local PurchasedWearIds = Params.purchasedWearIds or {}
 	local OwnedAssetIds = Params.ownedAssetIds or {}
@@ -101,7 +102,7 @@ return function(p1)
 		end
 	end, { UseStateResult, UseNavigationResult })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), PurchasableLineItems (copy), UseStateResult2 (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), Source (copy), SendProfilePurchaseEventsModule (upval), MarketplaceUnifiedAction (upval), PurchasedItems (copy), PurchaseBulkItemsModule (upval), UserId (copy), HandlePurchaseItemsSuccessModule (upval), UseStateResult1 (copy), PurchasedWearIds (copy), OwnedAssetIds (copy), WearTypeMap (copy), UseContextResult (copy), UseDispatchResult (copy), UseMemoResult (copy), UseNavigationResult (copy), GetIsInsufficientRobuxErrorFunction (upval), UseResult (copy), SetCurrentToastMessageFunction (upval), UseLocalizationResult (copy)
+		-- upvalues: UseStateResult (copy), PurchasableLineItems (copy), UseStateResult2 (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), Source (copy), FFlagProfileUnifiedPurchaseLoggingModule (upval), SendProfilePurchaseEventsModule (upval), MarketplaceUnifiedAction (upval), PurchasedItems (copy), PurchaseBulkItemsModule (upval), UserId (copy), HandlePurchaseItemsSuccessModule (upval), UseStateResult1 (copy), PurchasedWearIds (copy), OwnedAssetIds (copy), WearTypeMap (copy), UseContextResult (copy), UseDispatchResult (copy), UseMemoResult (copy), UseNavigationResult (copy), GetIsInsufficientRobuxErrorFunction (upval), UseResult (copy), SetCurrentToastMessageFunction (upval), UseLocalizationResult (copy)
 		if UseStateResult or #PurchasableLineItems == 0 then return end
 		UseStateResult2(true)
 		
@@ -113,16 +114,18 @@ return function(p1)
 		else
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.CatalogItemOpened, { btnContext = "InspectAvatarBuyAll" })
 		end
-		SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_ATTEMPT, PurchasedItems or {}, UseProfileWrapperContextModuleResult.profileType)
+		if FFlagProfileUnifiedPurchaseLoggingModule then
+			SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_ATTEMPT, PurchasedItems or {}, UseProfileWrapperContextModuleResult.profileType)
+		end
 		PurchaseBulkItemsModule({ userId = UserId, lineItems = PurchasableLineItems }):andThen(function(Result)
-			-- upvalues: HandlePurchaseItemsSuccessModule (upval), UseStateResult1 (upval), PurchasedWearIds (upval), OwnedAssetIds (upval), WearTypeMap (upval), PurchasedItems (upval), UseProfileWrapperContextModuleResult (upval), UseContextResult (upval), UseDispatchResult (upval), UseMemoResult (upval), UseNavigationResult (upval)
+			-- upvalues: HandlePurchaseItemsSuccessModule (upval), UseStateResult1 (upval), PurchasedWearIds (upval), OwnedAssetIds (upval), WearTypeMap (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), PurchasedItems (upval), UseProfileWrapperContextModuleResult (upval), UseContextResult (upval), UseDispatchResult (upval), UseMemoResult (upval), UseNavigationResult (upval)
 			HandlePurchaseItemsSuccessModule({
 				result = Result,
 				isWearAfterPurchaseChecked = UseStateResult1,
 				purchasedWearIds = PurchasedWearIds,
 				ownedAssetIds = OwnedAssetIds,
 				wearTypeMap = WearTypeMap,
-				purchasedItems = PurchasedItems,
+				purchasedItems = if FFlagProfileUnifiedPurchaseLoggingModule then PurchasedItems else nil,
 				profileWrapperContext = UseProfileWrapperContextModuleResult,
 				avatarSaveContext = UseContextResult,
 				dispatch = UseDispatchResult,
@@ -153,7 +156,8 @@ return function(p1)
 		UseNavigationResult, UseDispatchResult, UseMemoResult,
 		UseProfileWrapperContextModuleResult, UseContextResult, UseResult,
 		UseLocalizationResult.purchaseFailed,
-		FFlagProfileInspectAvatarSpin and Source or false, PurchasedItems
+		FFlagProfileInspectAvatarSpin and Source or false,
+		if FFlagProfileUnifiedPurchaseLoggingModule then PurchasedItems else nil
 	})
 	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
@@ -202,7 +206,7 @@ return function(p1)
 	local v2 = nil
 	
 	if FFlagProfileInspectAndBuyAutoFocusModule then
-		v1, v63 = ReactFocusNavigationModule.useDefaultFocusBehavior()
+		v1, v64 = ReactFocusNavigationModule.useDefaultFocusBehavior()
 	end
 	local Element1 = ReactModule.createElement(Dialog.Root, {
 		size = DialogSize.Small,

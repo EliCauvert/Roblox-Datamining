@@ -1,14 +1,12 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local ReactModule = require(Parent.React)
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local ReactModule = require(BuildExperience.Parent.React)
 local AttachmentIconModule = require(script.Parent.AttachmentIcon)
 local ChatAttachmentTileModule = require(script.Parent.ChatAttachmentTile)
 local _ = require(BuildExperience.Chat.chatTypes)
 local IconTextTileContentModule = require(script.Parent.IconTextTileContent)
 local TileAspectRatioModule = require(script.Parent.TileAspectRatio)
 
-local function ResourceTile(Tile)
+return function(Tile)
 	-- upvalues: ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), AttachmentIconModule (copy)
 	local TestId = Tile.testId or "ResourceTile"
 	local Attachment = Tile.attachment
@@ -26,5 +24,3 @@ local function ResourceTile(Tile)
 		})
 	})
 end
-
-return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatAttachmentTile.ResourceTile else ResourceTile

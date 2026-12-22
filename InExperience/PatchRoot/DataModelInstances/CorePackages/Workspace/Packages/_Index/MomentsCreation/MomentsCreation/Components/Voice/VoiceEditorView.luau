@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -19,10 +18,11 @@ local AudioWaveformOverlayModule = require(MomentsCreation.Components.Voice.Audi
 local VideoTimelineModule = require(MomentsCreation.Components.VideoTimeline)
 local VoiceActionBarModule = require(MomentsCreation.Components.Voice.VoiceActionBar)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
-local Medium = InputSize.Medium
+local GetFFlagMomentsTTSStartTimePositioningModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSStartTimePositioning)
+local Medium = if require(MomentsCreation.Flags.FFlagMomentsTTSCompactActionBar) then InputSize.Medium else InputSize.Large
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), VideoTimelineModule (copy), SharedFlagsModule (copy), AudioWaveformOverlayModule (copy), TextArea (copy), InputSize (copy), InputVariant (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), FoundationModule (copy), VoiceActionBarModule (copy), Button (copy), Medium (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), VideoTimelineModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), AudioWaveformOverlayModule (copy), TextArea (copy), InputSize (copy), InputVariant (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), FoundationModule (copy), VoiceActionBarModule (copy), Button (copy), Medium (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local IsGenerating = p1.isGenerating
@@ -43,7 +43,7 @@ return function(p1)
 			layoutOrder = 1,
 			playback = p1.playback,
 			capture = p1.capture,
-			dragOnly = SharedFlagsModule.FFlagMomentsTTSStartTimePositioning,
+			dragOnly = GetFFlagMomentsTTSStartTimePositioningModule,
 			onSeek = p1.onTimelineSeek,
 			playheadPosition = p1.playheadPosition
 		}, {
@@ -154,7 +154,7 @@ return function(p1)
 			primaryOnActivated = if p1.showSave then p1.onSave else p1.onCreateVoiceover,
 			primaryIsDisabled = not p1.showSave and (not p1.canGenerate and not IsGenerating),
 			primaryIsLoading = not p1.showSave and IsGenerating,
-			primaryVariant = if p1.showSave or p1.canGenerate or IsGenerating then FoundationModule.Enums.ButtonVariant.Emphasis else FoundationModule.Enums.ButtonVariant.Standard
+			primaryVariant = if p1.showSave or (p1.canGenerate or IsGenerating) then FoundationModule.Enums.ButtonVariant.Emphasis else FoundationModule.Enums.ButtonVariant.Standard
 		}) elseif p1.showSave then ReactModule.createElement(Button, {
 			LayoutOrder = 3,
 			fillBehavior = FoundationModule.Enums.FillBehavior.Fill,

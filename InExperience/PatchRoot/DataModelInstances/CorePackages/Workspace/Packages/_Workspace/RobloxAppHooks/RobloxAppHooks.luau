@@ -14,6 +14,5 @@
 	useStatusBarHeight = require(script.useStatusBarHeight),
 	useSystemInfo = require(script.useSystemInfo),
 	useTopBarHeight = require(script.useTopBarHeight),
-	useUiModeInfo = require(script.useUiModeInfo),
-	["jest.config"] = script["jest.config"]
+	useUiModeInfo = require(script.useUiModeInfo)
 }

@@ -15,7 +15,6 @@ local CaptureModeMessageId = MessageBusService:GetMessageId("CaptureMode", "scen
 local SceneAnalysisModule = require(script.Analysis.SceneAnalysis)
 local InGameAssetReportModeModule = require(script.InGameAssetReportUI.Components.InGameAssetReportMode)
 local GetHighlightModeVariantModule = require(script.Utility.getHighlightModeVariant)
-local IGARReportAnimatedImageEnabledModule = require(script.Flags.IGARReportAnimatedImageEnabled)
 local HighlightModeVariants = require(script.InGameAssetReportUI.Resources.Constants).HighlightModeVariants
 local config = {
 	[HighlightModeVariants.Default] = InGameAssetReportModeModule,
@@ -27,7 +26,7 @@ return {
 	extractItemsFromInterpretations = SceneAnalysisModule.extractItemsFromInterpretations,
 	__setRandomGenerator = SceneAnalysisModule.__setRandomGenerator,
 	initialize = function()
-		-- upvalues: InGameAssetReportModeModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantModule (copy), HighlightModeVariants (copy), config (copy), ReactModule (copy), LayerCollectorProvider (copy), FoundationProvider (copy), RoactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), MessageBusService (copy), CaptureModeMessageId (copy), ExperienceStateCaptureService (copy), IGARReportAnimatedImageEnabledModule (copy), CoreGui (copy)
+		-- upvalues: InGameAssetReportModeModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantModule (copy), HighlightModeVariants (copy), config (copy), ReactModule (copy), LayerCollectorProvider (copy), FoundationProvider (copy), RoactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), MessageBusService (copy), CaptureModeMessageId (copy), ExperienceStateCaptureService (copy), CoreGui (copy)
 		local InGameAssetReportModeModule1 = InGameAssetReportModeModule
 		
 		if FFlagHighlightModePreciseSelectionEnabled then
@@ -72,9 +71,6 @@ return {
 		
 		if game:GetEngineFeature("ExperienceStateCaptureHiddenSelection") then
 			ExperienceStateCaptureService.HiddenSelectionEnabled = true
-		end
-		if IGARReportAnimatedImageEnabledModule then
-			ExperienceStateCaptureService.AnimatedImageLabelSelectionEnabled = true
 		end
 		RoactModule.mount(ScreenGui, CoreGui, "InGameAssetReportMode")
 	end,

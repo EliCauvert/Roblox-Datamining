@@ -1,7 +1,5 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
-local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
+local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.chatTypes)
 local FFlagBuildExperienceDevProductRecoveryModule = require(BuildExperience.Flags.FFlagBuildExperienceDevProductRecovery)
 
@@ -84,7 +82,7 @@ local function getProductToolName(p3)
 	return nil
 end
 
-local config1 = {
+return {
 	areStepsEqual = function(List, List1): boolean
 		-- upvalues: areFieldsEqual (copy)
 		if List == List1 then
@@ -215,5 +213,3 @@ local config1 = {
 		return if p4.isActive then true else p4.planProposal ~= nil and p4.planProposal.feedbackText ~= nil
 	end
 }
-
-return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.localToolSteps else config1

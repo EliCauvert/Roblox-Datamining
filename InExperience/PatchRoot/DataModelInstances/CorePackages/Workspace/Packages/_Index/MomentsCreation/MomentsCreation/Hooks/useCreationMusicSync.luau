@@ -1,34 +1,34 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local UseAudioPlaybackModule = require(MomentsCreation.Hooks.useAudioPlayback)
+local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
 local GetTtsDuckScalarModule = require(MomentsCreation.Audio.getTtsDuckScalar)
 
 return function(p1, p2, p3)
-	-- upvalues: ReactModule (copy), SharedFlagsModule (copy), SignalsModule (copy), GetTtsDuckScalarModule (copy), UseAudioPlaybackModule (copy)
+	-- upvalues: ReactModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), SignalsModule (copy), GetTtsDuckScalarModule (copy), UseAudioPlaybackModule (copy)
 	local Playback = p1.playback
 	local UseStateResult, UseStateResult2 = ReactModule.useState((Playback.getMusic(false)))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Playback.getIsMuted(false))
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(Playback.getIsPlaying(false))
-	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(SharedFlagsModule.FFlagMomentsTTSAudioOverlay and (p3 ~= nil and p3.getState(false) == "playing"))
+	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(GetFFlagMomentsTTSAudioOverlayModule and (p3 ~= nil and p3.getState(false) == "playing"))
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), UseStateResult2 (copy), Playback (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), SharedFlagsModule (upval), UseStateResult2_3 (copy), p3 (copy)
+		-- upvalues: SignalsModule (upval), UseStateResult2 (copy), Playback (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), GetFFlagMomentsTTSAudioOverlayModule (upval), UseStateResult2_3 (copy), p3 (copy)
 		return SignalsModule.createEffect(function(p4)
-			-- upvalues: UseStateResult2 (upval), Playback (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), SharedFlagsModule (upval), UseStateResult2_3 (upval), p3 (upval)
+			-- upvalues: UseStateResult2 (upval), Playback (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), UseStateResult2_3 (upval), p3 (upval)
 			UseStateResult2(Playback.getMusic(p4))
 			UseStateResult2_1(Playback.getIsMuted(p4))
 			UseStateResult2_2(Playback.getIsPlaying(p4))
 			
-			if SharedFlagsModule.FFlagMomentsTTSAudioOverlay then
+			if GetFFlagMomentsTTSAudioOverlayModule then
 				UseStateResult2_3(p3 ~= nil and p3.getState(p4) == "playing")
 			end
 		end)
 	end, { Playback })
-	local UseStateResult4_1 = SharedFlagsModule.FFlagMomentsTTSAudioOverlay and UseStateResult4
+	local UseStateResult4_1 = GetFFlagMomentsTTSAudioOverlayModule and UseStateResult4
 	local UseAudioPlaybackModuleResult = UseAudioPlaybackModule(UseStateResult ~= nil, if UseStateResult == nil then nil else UseStateResult.assetId, {
 		autoplay = true,
 		looping = true,

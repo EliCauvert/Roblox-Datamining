@@ -1,4 +1,4 @@
-﻿local SharedFlagsModule = require(script:FindFirstAncestor("MomentsCreation").Parent.SharedFlags)
+﻿local GetFIntMomentsTTSDefaultVoiceIdModule = require(script:FindFirstAncestor("MomentsCreation").Flags.GetFIntMomentsTTSDefaultVoiceId)
 local list = {
 	{
 		id = 9,
@@ -122,8 +122,8 @@ for _, value in list do
 end
 local VoiceCatalogModule = {
 	getDefaultVoiceId = function()
-		-- upvalues: SharedFlagsModule (copy)
-		return SharedFlagsModule.FIntMomentsTTSDefaultVoiceId
+		-- upvalues: GetFIntMomentsTTSDefaultVoiceIdModule (copy)
+		return GetFIntMomentsTTSDefaultVoiceIdModule()
 	end,
 	getVoiceById = function(p1)
 		-- upvalues: t (copy)

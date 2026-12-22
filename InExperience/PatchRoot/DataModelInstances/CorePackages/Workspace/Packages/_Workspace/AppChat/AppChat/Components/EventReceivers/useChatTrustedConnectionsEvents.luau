@@ -15,14 +15,11 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local ConversationModerationTypeChangedModule = require(AppChat.Conversations.Actions.ConversationModerationTypeChanged)
 local CryoModule = require(Parent.Cryo)
 local NewResult = require(AppChat.Logger):new(script.Name)
-local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseSelectorFunction (copy), UseGetConversationFromIdModule (copy), UseIsInExperienceModule (copy), UseLocalUserIdFunction (copy), ReactModule (copy), ConversationChannelsModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), GetConversationStoreModule (copy), CryoModule (copy), ConversationModerationTypeChangedModule (copy), SearchIntroducedConversationIdsModule (copy), ReloadMessagesForConversationsModule (copy), RealtimeDeliveryModule (copy), TrustedConnections (copy), NewResult (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), UseGetConversationFromIdModule (copy), UseIsInExperienceModule (copy), UseLocalUserIdFunction (copy), ReactModule (copy), ConversationChannelsModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), CryoModule (copy), ConversationModerationTypeChangedModule (copy), ReloadMessagesForConversationsModule (copy), RealtimeDeliveryModule (copy), TrustedConnections (copy), NewResult (copy)
 	local UseDispatchResult = UseDispatchFunction()
-	local UseSelectorResult = if FFlagAppChatUseSignalsForConversationsModule then nil else UseSelectorFunction(function(p2)
+	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.ChatAppReducer.Conversations
 	end)
 	local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(p1.activeConversationId)
@@ -44,22 +41,21 @@ return function(p1)
 		UseIsInExperienceModuleResult
 	})
 	local UseResult1 = ReactModule.useCallback(function(p3, p4)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), UseSelectorResult (copy), ConversationChannelsModule (upval), CryoModule (upval), UseDispatchResult (copy), ConversationModerationTypeChangedModule (upval)
-		local Conversations = if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversations(false) else UseSelectorResult
-		for _, conversation in pairs(Conversations) do
-			if conversation.type == ConversationChannelsModule.Type.OneToOne and conversation.participants and conversation.source == ConversationChannelsModule.Source.Friends and CryoModule.List.find(conversation.participants, p3) then
-				UseDispatchResult(ConversationModerationTypeChangedModule(conversation.id, p4))
+		-- upvalues: UseSelectorResult (copy), ConversationChannelsModule (upval), CryoModule (upval), UseDispatchResult (copy), ConversationModerationTypeChangedModule (upval)
+		for _, value in UseSelectorResult do
+			if value.type == ConversationChannelsModule.Type.OneToOne and value.participants and value.source == ConversationChannelsModule.Source.Friends and CryoModule.List.find(value.participants, p3) then
+				UseDispatchResult(ConversationModerationTypeChangedModule(value.id, p4))
 				break
 			end
 		end
 	end, { UseDispatchResult, UseSelectorResult })
 	local UseResult2 = ReactModule.useCallback(function(p5)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), UseSelectorResult (copy), SearchIntroducedConversationIdsModule (upval), CryoModule (upval), UseDispatchResult (copy), ReloadMessagesForConversationsModule (upval)
+		-- upvalues: UseSelectorResult (copy), CryoModule (upval), UseDispatchResult (copy), ReloadMessagesForConversationsModule (upval)
 		local Ids = {}
-		local Conversations = if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversations(false) else UseSelectorResult
-		for _, conversation in pairs(Conversations) do
-			if (not FFlagAppChatUseSignalsForConversationsModule or not SearchIntroducedConversationIdsModule.has(conversation.id)) and (conversation.participants and CryoModule.List.find(conversation.participants, p5)) then
-				table.insert(Ids, conversation.id)
+		
+		for _, value in UseSelectorResult do
+			if value.participants and CryoModule.List.find(value.participants, p5) then
+				table.insert(Ids, value.id)
 			end
 		end
 		if #Ids ~= 0 then

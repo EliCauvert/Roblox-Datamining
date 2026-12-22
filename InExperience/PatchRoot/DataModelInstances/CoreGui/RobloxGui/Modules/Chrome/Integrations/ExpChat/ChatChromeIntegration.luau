@@ -44,7 +44,6 @@ local FFlagExpChatInitializeWindowFromGameSettings = SharedFlagsModule.FFlagExpC
 local FFlagRemoveFriendsChatUnibarEntrypoints = SharedFlagsModule.FFlagRemoveFriendsChatUnibarEntrypoints
 local FFlagExpChatCanShowFriendsTab = SharedFlagsModule.FFlagExpChatCanShowFriendsTab
 local FFlagSideSheetHeaderChatIcon = SharedFlagsModule.FFlagSideSheetHeaderChatIcon
-local SideSheetHeaderChatAlwaysOpen = game:DefineFastFlag("SideSheetHeaderChatAlwaysOpen", false)
 local FFlagExpChatHistoricalMessagesUnibarUnread = SharedFlagsModule.FFlagExpChatHistoricalMessagesUnibarUnread
 local FFlagExpChatHistoricalUnreadExcludeLocalUser = SharedFlagsModule.FFlagExpChatHistoricalUnreadExcludeLocalUser
 local FFlagExpChatContinuousListeningChatIconDot = SharedFlagsModule.FFlagExpChatContinuousListeningChatIconDot
@@ -72,7 +71,7 @@ if FFlagExpChatInitializeWindowFromGameSettings then
 else
 	ChatVisible = ChatSelectorModule:GetVisibility()
 end
-local RegisterResult = nil
+local RegisterResult1 = nil
 local VisibilityStateChanged = ChatSelectorModule.VisibilityStateChanged
 local Smallest = 0
 local Flag = false
@@ -103,8 +102,8 @@ local _ = function()
 end
 
 local function updateUnreadNotification()
-	-- upvalues: RegisterResult (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref), GetFriendsChatIconUnreadStoreModule (copy), Count (ref), ChatVisible (ref)
-	if not RegisterResult.notification then return end
+	-- upvalues: RegisterResult1 (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref), GetFriendsChatIconUnreadStoreModule (copy), Count (ref), ChatVisible (ref)
+	if not RegisterResult1.notification then return end
 	local HistoricalWindowUnreadCountDelta = nil
 	if FFlagExpChatHistoricalMessagesUnibarUnread then
 		local MessagesStore = GetMessagesStoreFunction(false)
@@ -118,11 +117,11 @@ local function updateUnreadNotification()
 	local NewCount = Count + GetFriendsChatIconUnreadStoreModule(false).getUnreadCountToDisplay(false) + HistoricalWindowUnreadCountDelta
 	
 	if ChatVisible or NewCount == 0 then
-		RegisterResult.notification:clear()
+		RegisterResult1.notification:clear()
 		
 		return
 	else
-		RegisterResult.notification:fireCount(NewCount)
+		RegisterResult1.notification:fireCount(NewCount)
 	end
 end
 
@@ -192,21 +191,21 @@ local _ = function()
 	end
 end
 
-local function revealChat()
-	-- upvalues: InExperienceAppChatModalModule (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult (ref)
+local _ = function()
+	-- upvalues: InExperienceAppChatModalModule (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref)
 	if InExperienceAppChatModalModule:getVisible() then
 		InExperienceAppChatModalModule.default:setVisible(false)
 	end
 	ChatSelectorModule:SetVisible(true)
 	
 	if FFlagEnableConsoleExpControls then
-		FocusSelectExpChatModule(RegisterResult.id)
+		FocusSelectExpChatModule(RegisterResult1.id)
 	end
 end
 
 local function isChatOpenAvailable(): boolean
-	-- upvalues: RegisterResult (ref), ServiceModule (copy)
-	return RegisterResult.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable
+	-- upvalues: RegisterResult1 (ref), ServiceModule (copy)
+	return RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable
 end
 
 local _ = function(): boolean
@@ -215,7 +214,7 @@ local _ = function(): boolean
 end
 
 local function ensureOpenChat(Callback)
-	-- upvalues: ChatVisible (ref), InExperienceAppChatModalModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult (ref), ChromeIntegrationUtilsModule (copy), ServiceModule (copy)
+	-- upvalues: ChatVisible (ref), InExperienceAppChatModalModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref), ChromeIntegrationUtilsModule (copy), ServiceModule (copy)
 	if not ChatVisible then
 		if IsInExperienceUIVREnabled and (IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter()) then
 			if InExperienceAppChatModalModule:getVisible() then
@@ -224,21 +223,21 @@ local function ensureOpenChat(Callback)
 			ChatSelectorModule:SetVisible(true)
 			
 			if FFlagEnableConsoleExpControls then
-				FocusSelectExpChatModule(RegisterResult.id)
+				FocusSelectExpChatModule(RegisterResult1.id)
 				
 				return
 			end
 		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
-				-- upvalues: Callback (copy), RegisterResult (upval), ServiceModule (upval), InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval)
-				if Callback() and RegisterResult.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then
+				-- upvalues: Callback (copy), RegisterResult1 (upval), ServiceModule (upval), InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval)
+				if Callback() and RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then
 					if InExperienceAppChatModalModule:getVisible() then
 						InExperienceAppChatModalModule.default:setVisible(false)
 					end
 					ChatSelectorModule:SetVisible(true)
 					
 					if FFlagEnableConsoleExpControls then
-						FocusSelectExpChatModule(RegisterResult.id)
+						FocusSelectExpChatModule(RegisterResult1.id)
 					end
 				end
 			end)
@@ -252,47 +251,40 @@ local function ensureOpenChat(Callback)
 	end
 end
 
-RegisterResult = ServiceModule:register({
+RegisterResult1 = ServiceModule:register({
 	id = "chat",
 	label = "CoreScripts.TopBar.Chat",
 	sideSheetPlacement = if FFlagSideSheetHeaderChatIcon or FFlagRemoveFriendsChatUnibarEntrypoints and FFlagExpChatCanShowFriendsTab then SideSheetPlacement.Unibar else SideSheetPlacement.None,
-	activated = function(p1)
-		-- upvalues: SideSheetHeaderChatAlwaysOpen (copy), ServiceModule (copy), ChatVisible (ref), ChatSelectorModule (copy), ExpChatPerfTracker (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChromeIntegrationUtilsModule (copy), revealChat (copy), InExperienceAppChatModalModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult (ref)
-		local WithinOpenSideSheetResult = SideSheetHeaderChatAlwaysOpen and (ServiceModule.withinOpenSideSheet and ServiceModule:withinOpenSideSheet(p1.id))
-		
-		if ChatVisible and not WithinOpenSideSheetResult then
+	activated = function(_)
+		-- upvalues: ChatVisible (ref), ChatSelectorModule (copy), ExpChatPerfTracker (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChromeIntegrationUtilsModule (copy), InExperienceAppChatModalModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref)
+		if ChatVisible then
 			ChatSelectorModule:SetVisible(false)
 			
 			return
 		end
 		ExpChatPerfTracker.start(ExpChatPerfTracker.Events.ChatWindowMountTTI, {})
 		
-		if WithinOpenSideSheetResult or (not IsInExperienceUIVREnabled or (not IsSpatialFunction() or InExperienceUIVRIXP:isMovePanelToCenter())) then
+		if IsInExperienceUIVREnabled and (IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter()) then
+			ChatSelectorModule:SetVisible(true)
+			
+			return
+		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
-				-- upvalues: WithinOpenSideSheetResult (copy), revealChat (upval), InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval), RegisterResult (upval)
-				if WithinOpenSideSheetResult then
-					task.defer(revealChat)
-					
-					return
-				end
+				-- upvalues: InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval), RegisterResult1 (upval)
 				if InExperienceAppChatModalModule:getVisible() then
 					InExperienceAppChatModalModule.default:setVisible(false)
 				end
 				ChatSelectorModule:SetVisible(true)
 				
 				if FFlagEnableConsoleExpControls then
-					FocusSelectExpChatModule(RegisterResult.id)
+					FocusSelectExpChatModule(RegisterResult1.id)
 				end
 			end)
-			
-			return
-		else
-			ChatSelectorModule:SetVisible(true)
 		end
 	end,
 	isActivated = NewMappedSignal,
 	selected = if FFlagEnableConsoleExpControls then function(p1)
-		-- upvalues: ServiceModule (copy), UserInputService (copy), GamepadUtils (copy), FocusSelectExpChatModule (copy), RegisterResult (ref)
+		-- upvalues: ServiceModule (copy), UserInputService (copy), GamepadUtils (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref)
 		local Connection = nil
 		local Connection1 = nil
 		local Connection2 = nil
@@ -304,17 +296,17 @@ RegisterResult = ServiceModule:register({
 			Connection2:Disconnect()
 		end)
 		Connection1 = UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: GamepadUtils (upval), FocusSelectExpChatModule (upval), RegisterResult (upval)
+			-- upvalues: GamepadUtils (upval), FocusSelectExpChatModule (upval), RegisterResult1 (upval)
 			if Input.KeyCode == Enum.KeyCode.Thumbstick1 and GamepadUtils.mapPositionToDirection(Vector2.new(Input.Position.X, Input.Position.Y)) == Enum.KeyCode.Down then
-				FocusSelectExpChatModule(RegisterResult.id)
+				FocusSelectExpChatModule(RegisterResult1.id)
 			end
 		end)
 		Connection2 = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: FocusSelectExpChatModule (upval), RegisterResult (upval)
+			-- upvalues: FocusSelectExpChatModule (upval), RegisterResult1 (upval)
 			local KeyCode = Input.KeyCode
 			
 			if KeyCode == Enum.KeyCode.DPadDown or KeyCode == Enum.KeyCode.Down then
-				FocusSelectExpChatModule(RegisterResult.id)
+				FocusSelectExpChatModule(RegisterResult1.id)
 			end
 		end)
 	end else nil,
@@ -343,22 +335,22 @@ RegisterResult = ServiceModule:register({
 		end
 	}
 })
-RegisterResult.chatOpenCapability = {
+RegisterResult1.chatOpenCapability = {
 	isAvailable = isChatOpenAvailable,
 	ensureOpenChat = ensureOpenChat
 }
 SignalsUtilsModule.createDetachedEffect(function(p1)
-	-- upvalues: Default (copy), RegisterResult (ref), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy)
+	-- upvalues: Default (copy), RegisterResult1 (ref), FFlagExpChatWindowSyncUnibar (copy), ExpChatModule (copy)
 	if Default.getIsChatIconVisible(p1) then
-		RegisterResult.availability:available()
+		RegisterResult1.availability:available()
 	else
-		RegisterResult.availability:unavailable()
+		RegisterResult1.availability:unavailable()
 	end
 	if FFlagExpChatWindowSyncUnibar then
 		ExpChatModule.Events.ChatTopBarButtonActivated((Default.getIsChatWindowVisible(p1)))
 	end
 end)
-ChromeUtilsModule.setCoreGuiAvailability(RegisterResult, Enum.CoreGuiType.Chat, function(p1)
+ChromeUtilsModule.setCoreGuiAvailability(RegisterResult1, Enum.CoreGuiType.Chat, function(p1)
 	-- upvalues: Default (copy)
 	Default.setCoreGuiEnabled(p1)
 end)
@@ -450,7 +442,7 @@ if FStringOpenChatOnJoinNotificationTypes ~= "" then
 	require(CorePackages.Workspace.Packages.NotificationsCommon).DeeplinkTapListeners.connect(ExpChatJoinIntentModule.handleDeeplinkTap)
 end
 local function openChatForJoinIntent(p1)
-	-- upvalues: ExpChatJoinIntentModule (copy), TextChatService (copy), ChatVisible (ref), RegisterResult (ref), ServiceModule (copy), GameSettings (copy), ChatSelectorModule (copy), ExpChatSharedModule (copy)
+	-- upvalues: ExpChatJoinIntentModule (copy), TextChatService (copy), ChatVisible (ref), RegisterResult1 (ref), ServiceModule (copy), GameSettings (copy), ChatSelectorModule (copy), ExpChatSharedModule (copy)
 	local ReadResult = ExpChatJoinIntentModule.read(game.PlaceId)
 	
 	if ReadResult.result == "none" then return end
@@ -461,7 +453,7 @@ local function openChatForJoinIntent(p1)
 			game.Loaded:Wait()
 		end
 		local ChatWindowConfiguration = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
-		Result = if p1 then if ChatVisible then "alreadyOpen" elseif RegisterResult.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then if ChatWindowConfiguration and not ChatWindowConfiguration.Enabled then "chatWindowDisabled" else "opened" else "chatUnavailable" else "cannotChat"
+		Result = if p1 then if ChatVisible then "alreadyOpen" elseif RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then if ChatWindowConfiguration and not ChatWindowConfiguration.Enabled then "chatWindowDisabled" else "opened" else "chatUnavailable" else "cannotChat"
 	end
 	if Result == "opened" then
 		GameSettings.ChatVisible = true
@@ -519,4 +511,4 @@ function _simulateChat()
 	end
 end
 
-return RegisterResult
+return RegisterResult1

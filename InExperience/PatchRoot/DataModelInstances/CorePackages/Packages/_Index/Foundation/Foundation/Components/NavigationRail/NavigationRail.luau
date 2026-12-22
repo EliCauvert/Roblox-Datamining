@@ -1,9 +1,6 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
-local AffixedEdgeModule = require(Foundation.Enums.AffixedEdge)
-local AffixedPortalModule = require(Foundation.Providers.Spatial.AffixedPortal)
 local DividerModule = require(Foundation.Components.Divider)
-local FlagsModule = require(Foundation.Utility.Flags)
 local NavigationRailBreakModule = require(script.Parent.NavigationRailBreak)
 local NavigationRailItemContextModule = require(script.Parent.NavigationRailItem.NavigationRailItemContext)
 local NavigationRailItemModule = require(script.Parent.NavigationRailItem)
@@ -11,11 +8,9 @@ local OrientationModule = require(Foundation.Enums.Orientation)
 local PaneModule = require(script.Parent.Pane.Pane)
 local _ = require(script.Parent.Pane.PaneTypes)
 local ScrollViewModule = require(Foundation.Components.ScrollView)
-local SpatialLayerModule = require(Foundation.Enums.SpatialLayer)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local VisibilityModule = require(Foundation.Enums.Visibility)
-local SpatialSpecModule = require(Foundation.Providers.Spatial.spatialSpec)
 local UseEasedProgressModule = require(script.Parent.Pane.useEasedProgress)
 local UseNavigationRailVariantsModule = require(script.Parent.useNavigationRailVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
@@ -26,8 +21,7 @@ local config = {
 	isCollapsed = false,
 	stickyFooter = false,
 	stickyHeader = false,
-	testId = "--foundation-navigation-rail",
-	spatialLayer = SpatialLayerModule.Affixed
+	testId = "--foundation-navigation-rail"
 }
 
 local function renderItems(p1)
@@ -66,14 +60,13 @@ local function renderItems(p1)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseNavigationRailVariantsModule (copy), UseEasedProgressModule (copy), ReactModule (copy), ViewModule (copy), renderItems (copy), WithCommonPropsModule (copy), NavigationRailItemContextModule (copy), ScrollViewModule (copy), VisibilityModule (copy), PaneModule (copy), DividerModule (copy), OrientationModule (copy), FlagsModule (copy), AffixedPortalModule (copy), AffixedEdgeModule (copy), SpatialSpecModule (copy), SpatialLayerModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseNavigationRailVariantsModule (copy), UseEasedProgressModule (copy), ReactModule (copy), ViewModule (copy), renderItems (copy), WithCommonPropsModule (copy), NavigationRailItemContextModule (copy), ScrollViewModule (copy), VisibilityModule (copy), PaneModule (copy), DividerModule (copy), OrientationModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p2, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseNavigationRailVariantsModuleResult = UseNavigationRailVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.isCollapsed)
 	local NavigationBar = UseTokensModuleResult.Color.Common.NavigationBar
-	local Width = UseNavigationRailVariantsModuleResult.container.width
 	local Widths = UseNavigationRailVariantsModuleResult.widths
-	local UseEasedProgressModuleResult, UseEasedProgressModuleResult2 = UseEasedProgressModule(Width)
+	local UseEasedProgressModuleResult, UseEasedProgressModuleResult2 = UseEasedProgressModule(UseNavigationRailVariantsModuleResult.container.width)
 	local NoUseEasedProgressModuleResult2: boolean = WithDefaultsModuleResult.isCollapsed and not UseEasedProgressModuleResult2
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseEasedProgressModuleResult (copy), Widths (copy)
@@ -158,7 +151,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 		}, WithDefaultsModuleResult.footer),
 		FooterItems = Element
 	})
-	local Element3 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+	
+	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		selectionGroup = true,
 		tag = UseNavigationRailVariantsModuleResult.container.tag,
 		backgroundStyle = NavigationBar,
@@ -237,12 +231,4 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 			testId = `{WithDefaultsModuleResult.testId}--edge`
 		})
 	})
-	
-	return if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(AffixedPortalModule, {
-		edge = AffixedEdgeModule.Start,
-		order = SpatialSpecModule.AFFIXED_ORDER.Chrome,
-		isAffixed = WithDefaultsModuleResult.spatialLayer == SpatialLayerModule.Affixed,
-		size = Width + (if Pane == nil or not Pane.isOpen then 0 else Expanded),
-		testId = WithDefaultsModuleResult.testId
-	}, Element3) else Element3
 end))
