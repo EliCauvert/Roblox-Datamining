@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("LuaAppInExperienceDetailsPrompt3", false) and game:GetEngineFeature("ExperienceDetailsPrompt")

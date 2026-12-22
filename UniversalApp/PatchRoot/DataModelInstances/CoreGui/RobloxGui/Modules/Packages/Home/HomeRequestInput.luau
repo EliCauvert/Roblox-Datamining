@@ -1,0 +1,1 @@
+﻿return table.freeze({ RequestIntent = "requestIntent", TopicId = "topicId" })

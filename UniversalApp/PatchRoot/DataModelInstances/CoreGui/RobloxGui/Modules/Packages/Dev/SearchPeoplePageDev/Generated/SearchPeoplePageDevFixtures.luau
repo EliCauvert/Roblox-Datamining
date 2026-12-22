@@ -1,0 +1,3 @@
+﻿return table.freeze({
+	page = "{\n\t\"searchResults\": [\n\t\t{\n\t\t\t\"contentGroupType\": \"User\",\n\t\t\t\"topicId\": \"1\",\n\t\t\t\"contents\": [\n\t\t\t\t{\n\t\t\t\t\t\"contentType\": \"User\",\n\t\t\t\t\t\"contentId\": 156,\n\t\t\t\t\t\"username\": \"builderman\",\n\t\t\t\t\t\"displayName\": \"builderman\",\n\t\t\t\t\t\"previousUsernames\": [],\n\t\t\t\t\t\"isPreviousUsernameMatch\": false\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\t\"contentType\": \"User\",\n\t\t\t\t\t\"contentId\": 261,\n\t\t\t\t\t\"username\": \"shedletsky\",\n\t\t\t\t\t\"displayName\": \"Shedletsky\",\n\t\t\t\t\t\"previousUsernames\": [\"erik\"],\n\t\t\t\t\t\"isPreviousUsernameMatch\": false\n\t\t\t\t}\n\t\t\t]\n\t\t}\n\t],\n\t\"nextPageToken\": \"\",\n\t\"paginationMethod\": \"Scroll\"\n}\n"
+})

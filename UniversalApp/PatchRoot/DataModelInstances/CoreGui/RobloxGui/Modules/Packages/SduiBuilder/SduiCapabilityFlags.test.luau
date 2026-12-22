@@ -1,0 +1,26 @@
+﻿local SduiBuilder = script:FindFirstAncestor("SduiBuilder")
+local Parent = SduiBuilder.Parent
+local FakeRuntimeHostsModule = require(Parent.Dev.HostDev.fakeRuntimeHosts)
+local JestGlobalsModule = require(Parent.Dev.JestGlobals)
+local DescribeFunction: (any, any) -> () = JestGlobalsModule.describe
+local ExpectFunction = JestGlobalsModule.expect
+local ItFunction = JestGlobalsModule.it
+local SduiCapabilityFlagsModule = require(SduiBuilder.SduiCapabilityFlags)
+local Callback = FakeRuntimeHostsModule(JestGlobalsModule.afterEach)
+DescribeFunction("SduiCapabilityFlags", function()
+	-- upvalues: ItFunction (copy), Callback (copy), SduiCapabilityFlagsModule (copy), ExpectFunction (copy)
+	ItFunction("SHOULD return the same frozen table on every read in one host", function()
+		-- upvalues: Callback (upval), SduiCapabilityFlagsModule (upval), ExpectFunction (upval)
+		Callback()
+		local SduiCapabilityFlagsModuleResult = SduiCapabilityFlagsModule()
+		ExpectFunction((rawequal(SduiCapabilityFlagsModule(), SduiCapabilityFlagsModuleResult))).toBe(true)
+		ExpectFunction(table.isfrozen(SduiCapabilityFlagsModuleResult)).toBe(true)
+	end)
+	ItFunction("SHOULD build a new table for a new host", function()
+		-- upvalues: Callback (upval), SduiCapabilityFlagsModule (upval), ExpectFunction (upval)
+		Callback()
+		local SduiCapabilityFlagsModuleResult = SduiCapabilityFlagsModule()
+		Callback()
+		ExpectFunction((rawequal(SduiCapabilityFlagsModule(), SduiCapabilityFlagsModuleResult))).toBe(false)
+	end)
+end)

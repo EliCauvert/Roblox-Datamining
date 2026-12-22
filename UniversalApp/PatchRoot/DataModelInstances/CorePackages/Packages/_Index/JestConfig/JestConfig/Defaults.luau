@@ -1,0 +1,48 @@
+﻿local Parent = script.Parent.Parent
+local _ = require(Parent.JestTypes)
+
+return {
+	default = {
+		automock = false,
+		bail = 0,
+		changedFilesWithAncestor = false,
+		ci = false,
+		clearMocks = false,
+		coveragePathIgnorePatterns = {},
+		expand = false,
+		globals = {},
+		injectGlobals = true,
+		listTests = false,
+		maxConcurrency = 5,
+		maxWorkers = "50%",
+		mockDataModel = false,
+		noStackTrace = false,
+		stackDepth = 0,
+		notify = false,
+		oldFunctionSpying = true,
+		passWithNoTests = false,
+		resetMocks = false,
+		resetModules = false,
+		restoreMocks = false,
+		roots = { "<rootDir>" },
+		runTestsByPath = false,
+		runner = "jest-runner",
+		setupFiles = {},
+		setupFilesAfterEnv = {},
+		skipFilter = false,
+		slowTestThreshold = 5,
+		snapshotSerializers = {},
+		testEnvironment = Parent.JestEnvironmentLuau,
+		testEnvironmentOptions = {},
+		testFailureExitCode = 1,
+		testLocationInResults = false,
+		testMatch = { "**/__tests__/**/*", "**/?(*.)+(spec|test)?(.lua|.luau)" },
+		testPathIgnorePatterns = {},
+		testRegex = {},
+		timers = "real",
+		useStderr = false,
+		watch = false,
+		watchPathIgnorePatterns = {},
+		watchman = true
+	}
+}

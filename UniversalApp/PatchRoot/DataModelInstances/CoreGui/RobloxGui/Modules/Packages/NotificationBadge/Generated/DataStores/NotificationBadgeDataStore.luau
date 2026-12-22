@@ -1,0 +1,1 @@
+﻿return require(script:FindFirstAncestor("NotificationBadge").Parent.Data.hostScopedEntityStore)({ name = "NotificationBadge.NotificationBadge" })

@@ -1,0 +1,3 @@
+﻿local FFlagLuaAppUnifyPlayButtonAllSurfacesIxp5Module = require(script.Parent.FFlagLuaAppUnifyPlayButtonAllSurfacesIxp5)
+
+return game:DefineFastFlag("LuaAppJoinTextPlayableButton", false) or FFlagLuaAppUnifyPlayButtonAllSurfacesIxp5Module

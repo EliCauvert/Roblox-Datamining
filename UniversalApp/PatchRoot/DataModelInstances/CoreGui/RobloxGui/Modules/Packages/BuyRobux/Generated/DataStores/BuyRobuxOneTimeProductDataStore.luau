@@ -1,0 +1,1 @@
+﻿return require(script:FindFirstAncestor("BuyRobux").Parent.Data.hostScopedEntityStore)({ name = "BuyRobux.BuyRobuxOneTimeProduct" })

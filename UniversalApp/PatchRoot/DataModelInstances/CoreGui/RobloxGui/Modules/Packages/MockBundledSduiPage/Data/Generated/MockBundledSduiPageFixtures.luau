@@ -1,0 +1,3 @@
+﻿return table.freeze({
+	response = "{\"templates\":{\"mock-bundled-body-v1\":{\"template\":{\"view\":{\"shared\":{\"componentType\":203},\"props\":{\"children\":{\"itemList\":{\"items\":[{\"inlineComponent\":{\"text\":{\"shared\":{\"componentType\":202},\"props\":{\"text\":{\"translation\":{\"namespace\":\"Feature.Bundled\",\"key\":\"bundledText\",\"mapKey\":\"LuaAppsNext.MockBundledSduiPage.BundledText\"}}}}}}]}}}}},\"robloxComponent\":\"MockBundledBody\"}},\"pageEntries\":[{\"pageEntry\":{\"robloxComponent\":\"MockBundledBody\"}}],\"localizedLiterals\":{\"LuaAppsNext.MockBundledSduiPage.BundledText\":\"Bundled text (pinned)\"}}\n"
+})
