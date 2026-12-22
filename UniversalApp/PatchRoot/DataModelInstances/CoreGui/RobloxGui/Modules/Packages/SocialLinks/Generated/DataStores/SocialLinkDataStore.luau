@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("SocialLinks").Parent.Data.hostScopedEntityStore)({ name = "SocialLinks.SocialLink" })
