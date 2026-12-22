@@ -1,164 +1,414 @@
-﻿local Success, Result = pcall(function()
-	local PreviewBuildStamp = Instance.new("ScreenGui")
-	PreviewBuildStamp.Name = "PreviewBuildStamp"
-	PreviewBuildStamp.DisplayOrder = 999999
-	PreviewBuildStamp.IgnoreGuiInset = true
-	local Label = Instance.new("TextLabel")
-	Label.AnchorPoint = Vector2.new(0, 1)
-	Label.Position = UDim2.new(0, 8, 1, -8)
-	Label.AutomaticSize = Enum.AutomaticSize.XY
-	Label.BackgroundTransparency = 0.3
-	Label.BackgroundColor3 = Color3.new(0, 0, 0)
-	Label.TextColor3 = Color3.new(1, 1, 1)
-	Label.TextSize = 11
-	Label.TextXAlignment = Enum.TextXAlignment.Left
-	Label.Text = "lua-apps-next\n60662da3382\n12-21 11:34 PST"
-	Label.Parent = PreviewBuildStamp
-	PreviewBuildStamp.Parent = game:GetService("CoreGui")
-	task.delay(10, function()
-		-- upvalues: PreviewBuildStamp (copy)
-		PreviewBuildStamp:Destroy()
-	end)
-end)
+﻿_G.LUAUWEAVE_SENTRY_DEBUG_IDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS or {}
+local DebugInfo = debug.info(1, "s")
 
-if not Success then
-	warn("[Preview] build stamp failed:", Result)
+if DebugInfo and type(DebugInfo) == "string" then
+	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "b26e25ed-57b9-5fee-a6aa-cb7ebe6081a3"
 end
-local CoreGui = game:GetService("CoreGui")
+local _ = _G.LUAUWEAVE_SENTRY_DEBUG_IDS
+_G.ENVIRONMENT = "PRODUCTION"
+_ = "apps/UniversalApp/build/app/bootstrap.luau"
 local v1 = nil
-local List = {}
-game:GetService("ScriptContext").Error:Connect(function(Message, Text: string)
-	-- upvalues: List (copy), v1 (ref), CoreGui (copy)
-	if #List >= 6 then return end
-	table.insert(List, Message .. "\n" .. string.sub(Text, 1, 300))
-	local Success, Result = pcall(function()
-		-- upvalues: v1 (upval), CoreGui (upval), List (upval)
-		if v1 == nil then
-			local PreviewErrors = Instance.new("ScreenGui")
-			PreviewErrors.Name = "PreviewErrors"
-			PreviewErrors.DisplayOrder = 1000000
-			PreviewErrors.IgnoreGuiInset = true
-			local Label = Instance.new("TextLabel")
-			Label.Size = UDim2.fromScale(1, 0.5)
-			Label.BackgroundTransparency = 0.2
-			Label.BackgroundColor3 = Color3.new(0, 0, 0)
-			Label.TextColor3 = Color3.new(1, 0.4, 0.4)
-			Label.TextSize = 14
-			Label.TextWrapped = true
-			Label.TextXAlignment = Enum.TextXAlignment.Left
-			Label.TextYAlignment = Enum.TextYAlignment.Top
-			Label.Font = Enum.Font.Code
-			Label.Parent = PreviewErrors
-			PreviewErrors.Parent = CoreGui
-			v1 = Label
+v1 = {
+	cache = {},
+	load = function(p1)
+		-- upvalues: v1 (ref)
+		if not v1.cache[p1] then
+			v1.cache[p1] = { c = v1[p1]() }
 		end
-		if v1 then
-			v1.Text = "[Preview] script errors:\n" .. table.concat(List, "\n\n")
-		end
-	end)
-	
-	if not Success then
-		warn("[Preview] error overlay failed:", Result)
+		return v1.cache[p1].c
+	end,
+	b = function()
+		return {}
+	end,
+	c = function()
+		return {
+			chunkMounted = function(OnChunkMounted, ChunkName, LoadingMs)
+				if OnChunkMounted ~= nil then
+					pcall(OnChunkMounted, table.freeze({ chunkName = ChunkName, loadingMs = LoadingMs }))
+				end
+			end,
+			chunkError = function(OnChunkError, ChunkName, p1, LoadingMs)
+				if OnChunkError ~= nil then
+					pcall(OnChunkError, table.freeze({ chunkName = ChunkName, loadingMs = LoadingMs, error = p1 }))
+				end
+			end,
+			moduleLoaded = function(OnModuleLoaded, ChunkName, ModuleId, LoadingMs)
+				if OnModuleLoaded ~= nil then
+					pcall(OnModuleLoaded, table.freeze({
+						chunkName = ChunkName,
+						moduleId = ModuleId,
+						loadingMs = LoadingMs
+					}))
+				end
+			end,
+			moduleError = function(OnModuleError, ChunkName, ModuleId, p1, LoadingMs)
+				if OnModuleError ~= nil then
+					pcall(OnModuleError, table.freeze({
+						chunkName = ChunkName,
+						moduleId = ModuleId,
+						loadingMs = LoadingMs,
+						error = p1
+					}))
+				end
+			end
+		}
 	end
-end)
-local HttpService = game:GetService("HttpService")
-local Players = game:GetService("Players")
-local Flag = false
-local Success1, Result1 = pcall(function()
-	-- upvalues: HttpService (copy), Flag (ref), Players (copy)
-	HttpService:RequestInternal({
-		Url = "https://users.roblox.com/v1/users/authenticated/app-launch-info",
-		Method = "GET"
-	}):Start(function(p1, p2)
-		-- upvalues: Flag (upval), HttpService (upval), Players (upval)
-		Flag = true
-		
-		if not p1 or p2.StatusCode ~= 200 then
-			warn("[Preview] not signed in:", p1, p2 and p2.StatusCode)
-			
-			return
-		end
-		local Success, Result = pcall(HttpService.JSONDecode, HttpService, p2.Body)
-		
-		if not Success then
-			warn("[Preview] app-launch-info decode failed:", Result)
-			
-			return
-		end
-		local Premium = if Result.isPremium then Enum.MembershipType.Premium else Enum.MembershipType.None
-		local Success1, Result1 = pcall(function()
-			-- upvalues: Players (upval), Result (copy), Premium (copy)
-			Players:SetLocalPlayerInfo(Result.id, Result.name, Result.displayName or "", Premium, Result.ageBracket == 1)
-		end)
-		
-		if not Success1 then
-			warn("[Preview] SetLocalPlayerInfo failed:", Result1)
-		end
-	end)
-end)
+}
 
-if not Success1 then
-	warn("[Preview] app-launch-info request failed:", Result1)
-end
-local ClockTime = os.clock()
-while Success1 and (not Flag and os.clock() - ClockTime < 10) do
-	task.wait(0.05)
-end
-task.wait()
-local Success2, Result2 = pcall(function()
-	game:GetService("AppUpdateService"):CheckForUpdate(function(p1)
-		print("[Preview] CheckForUpdate:", p1)
-	end)
-end)
-
-if not Success2 then
-	warn("[Preview] CheckForUpdate failed:", Result2)
-end
-local Packages = game:GetService("CoreGui").RobloxGui.Modules.Packages
-local Watch = require(Packages.ErrorRecovery.watchStartup)((require(Packages.RobloxAppHost.connectScriptErrors)))
-local ReactModule = require(Packages.React)
-local ReactRobloxModule = require(Packages.ReactRoblox)
-local RobloxAppReactModule = require(Packages.RobloxApp.View.React.RobloxAppReact)
-local RobloxApp = Instance.new("ScreenGui")
-RobloxApp.Name = "RobloxApp"
-require(Packages.Adaptivity.Display.configureRootGui)(RobloxApp)
-RobloxApp.Parent = game:GetService("CoreGui")
-ReactRobloxModule.createRoot(RobloxApp):render((ReactModule.createElement(RobloxAppReactModule, {
-	watch = Watch,
-	registry = require(Packages.Pages.PagesRoot),
-	pageStrings = require(Packages.Pages.PagesStrings)
-})))
-Watch.markRootMounted()
-task.defer(function()
-	game:GetService("RunService").Heartbeat:Wait()
-	local Success, Result = pcall(function()
-		game:GetService("AppLifecycleObserverService"):TriggerOnLuaAppReadyToRender()
-	end)
+function v1.a()
+	-- upvalues: v1 (ref)
+	local _ = v1.load("b")
+	local C = v1.load("c")
 	
-	if not Success then
-		warn("[Preview] TriggerOnLuaAppReadyToRender failed:", Result)
+	local function newSlot()
+		return {
+			state = "loading",
+			value = nil,
+			error = nil,
+			waiters = {},
+			loadingThread = coroutine.running()
+		}
 	end
-	local Success1, Result1 = pcall(function()
-		game:GetService("GuiService"):BroadcastNotification("Home", 10)
-	end)
 	
-	if not Success1 then
-		warn("[Preview] APP_READY broadcast failed:", Result1)
-	end
-	local Success2, Result2 = pcall(function()
-		local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
-		local LocalPlayer = game:GetService("Players").LocalPlayer
+	local Frozen = table.freeze({})
+	
+	local function wakeWaiters(Tbl)
+		-- upvalues: Frozen (copy)
+		local Frozen1 = table.freeze(Tbl.waiters)
+		Tbl.waiters = Frozen
+		table.freeze(Tbl)
 		
-		if LocalPlayer and LocalPlayer.UserId > 0 then
-			AppLifecycleObserverService:TriggerOnLuaAppInteractive()
+		for _, value in Frozen1 do
+			coroutine.resume(value)
+		end
+	end
+	
+	local function waitForSlot(Slot, ChunkName)
+		if Slot.state == "ready" then
+			return Slot.value
+		end
+		if Slot.state == "errored" then
+			error(Slot.error)
+		elseif Slot.loadingThread == coroutine.running() then
+			error(`circular require: {ChunkName}`)
+		elseif not coroutine.isyieldable() then
+			error("cannot yield from non-yieldable coroutine")
+		end
+		table.insert(Slot.waiters, coroutine.running())
+		coroutine.yield()
+		
+		if Slot.state == "ready" then
+			return Slot.value
+		end
+		if Slot.state == "errored" then
+			error(Slot.error)
+		end
+		error(`unexpected slot state: {Slot.state}`)
+	end
+	
+	local function fillSlot(Slot, p1)
+		-- upvalues: wakeWaiters (copy)
+		local ClockTime = os.clock()
+		local Success, Result = pcall(p1)
+		local Elapsed = os.clock() - ClockTime
+		Slot.loadingThread = nil
+		
+		if Success then
+			Slot.state = "ready"
+			Slot.value = Result
+		else
+			Slot.state = "errored"
+			Slot.error = Result
+		end
+		wakeWaiters(Slot)
+		
+		return Success, Result, Elapsed * 1000
+	end
+	
+	return {
+		createContainer = function(p1)
+			-- upvalues: waitForSlot (copy), newSlot (copy), fillSlot (copy), C (copy)
+			local t = {}
+			
+			local function _(p2)
+				-- upvalues: waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval), p1 (copy)
+				local t = {}
+				
+				return function(ModuleId, p3)
+					-- upvalues: t (copy), waitForSlot (upval), p2 (copy), newSlot (upval), fillSlot (upval), C (upval), p1 (upval)
+					local v2 = t[ModuleId]
+					
+					if v2 then
+						return waitForSlot(v2, `{p2}:{ModuleId}`)
+					end
+					local v3 = newSlot()
+					t[ModuleId] = v3
+					local v4, v5, LoadingMs = fillSlot(v3, p3)
+					
+					if v4 then
+						C.moduleLoaded(p1.onModuleLoaded, p2, ModuleId, LoadingMs)
+						
+						return v5
+					else
+						C.moduleError(p1.onModuleError, p2, ModuleId, v5, LoadingMs)
+						error(v5)
+					end
+				end
+			end
+			
+			local function resolveChunk(ChunkName)
+				-- upvalues: t (copy), waitForSlot (upval), newSlot (upval), fillSlot (upval), p1 (copy), resolveChunk (copy), C (upval)
+				local Entry = t[ChunkName]
+				
+				if Entry then
+					return waitForSlot(Entry, `chunk {ChunkName}`)
+				end
+				local Slot = newSlot()
+				t[ChunkName] = Slot
+				local FillSlotResult, FillSlotResult2, FillSlotResult3 = fillSlot(Slot, function()
+					-- upvalues: p1 (upval), ChunkName (copy), resolveChunk (upval), waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval)
+					local t = {}
+					
+					return p1.loadChunk(ChunkName).mount(table.freeze({
+						resolveChunk = resolveChunk,
+						loadModule = function(ModuleId, p2)
+							-- upvalues: t (copy), waitForSlot (upval), ChunkName (copy), newSlot (upval), fillSlot (upval), C (upval), p1 (upval)
+							local v2 = t[ModuleId]
+							
+							if v2 then
+								return waitForSlot(v2, `{ChunkName}:{ModuleId}`)
+							end
+							local v3 = newSlot()
+							t[ModuleId] = v3
+							local v4, v5, LoadingMs = fillSlot(v3, p2)
+							
+							if v4 then
+								C.moduleLoaded(p1.onModuleLoaded, ChunkName, ModuleId, LoadingMs)
+								
+								return v5
+							else
+								C.moduleError(p1.onModuleError, ChunkName, ModuleId, v5, LoadingMs)
+								error(v5)
+							end
+						end
+					}))
+				end)
+				
+				if FillSlotResult then
+					C.chunkMounted(p1.onChunkMounted, ChunkName, FillSlotResult3)
+					
+					return FillSlotResult2
+				else
+					C.chunkError(p1.onChunkError, ChunkName, FillSlotResult2, FillSlotResult3)
+					error(FillSlotResult2)
+				end
+			end
+			
+			return table.freeze({
+				resolveChunk = resolveChunk,
+				preloadChunk = function(ChunkName, p2)
+					-- upvalues: resolveChunk (copy)
+					coroutine.resume((coroutine.create(function()
+						-- upvalues: resolveChunk (upval), ChunkName (copy), p2 (copy)
+						local ResolveChunkResult = resolveChunk(ChunkName)
+						
+						if p2 then
+							ResolveChunkResult.loadModule(p2)
+						end
+					end)))
+				end
+			})
+		end
+	}
+end
+
+local LuaAppLoadChunksFallbackToEmbedded = game:DefineFastFlag("LuaAppLoadChunksFallbackToEmbedded", false)
+
+if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
+	local InsertService = game:GetService("InsertService")
+	local TelemetryService = game:GetService("TelemetryService")
+	local Frozen = table.freeze({
+		eventName = "LuauForgeChunkError",
+		throttlingPercentage = 10000,
+		description = "Fired when a LuauForge container chunk fails to mount.",
+		backends = { "EventIngest" },
+		lastUpdated = { 2026, 8, 24 }
+	})
+	local Frozen1 = table.freeze({
+		eventName = "LuauForgeModuleError",
+		throttlingPercentage = 10000,
+		description = "Fired when a module factory inside a LuauForge chunk errors.",
+		backends = { "EventIngest" },
+		lastUpdated = { 2026, 8, 24 }
+	})
+	
+	local function onChunkError(p1)
+		-- upvalues: TelemetryService (copy), Frozen (copy)
+		TelemetryService:LogEvent(Frozen, {
+			customFields = {
+				chunkName = p1.chunkName,
+				loadingMs = p1.loadingMs,
+				error = tostring(p1.error)
+			}
+		})
+	end
+	
+	local function _()
+		return require("@game/CorePackages/LuauForgeContentManifest")
+	end
+	
+	local function resolveEmbeddedChunk(ChunkName)
+		return require(`@game/CorePackages/LuauForgeChunks/{ChunkName}`)
+	end
+	
+	local function unpackChunk(AssetWithBytecodeAsync)
+		local Bundle = AssetWithBytecodeAsync:FindFirstChild("bundle")
+		
+		if Bundle == nil or not Bundle:IsA("ModuleScript") then
+			error("Chunk is not a ModuleScript named bundle")
 			
 			return
 		else
-			AppLifecycleObserverService:TriggerOnLandingPageMount()
+			return require(Bundle)
 		end
-	end)
-	
-	if not Success2 then
-		warn("[Preview] interactive signal failed:", Result2)
 	end
-end)
+	
+	local function resolveContentChunk(LuauForgeContentManifestModuleEntry)
+		-- upvalues: InsertService (copy), unpackChunk (copy)
+		return unpackChunk((InsertService:LoadAssetWithBytecodeAsync(LuauForgeContentManifestModuleEntry)))
+	end
+	
+	v1.load("a").createContainer(table.freeze({
+		loadChunk = function(ChunkName)
+			-- upvalues: LuaAppLoadChunksFallbackToEmbedded (copy), resolveContentChunk (copy), onChunkError (copy), resolveEmbeddedChunk (copy)
+			print(`Loading chunk {ChunkName}`)
+			local LuauForgeContentManifestModuleEntry = require("@game/CorePackages/LuauForgeContentManifest")[ChunkName]
+			
+			if LuauForgeContentManifestModuleEntry ~= nil then
+				print(`Loading content chunk {LuauForgeContentManifestModuleEntry}`)
+				
+				if not LuaAppLoadChunksFallbackToEmbedded then
+					return resolveContentChunk(LuauForgeContentManifestModuleEntry)
+				end
+				local ClockTime = os.clock()
+				local Success, Result = pcall(resolveContentChunk, LuauForgeContentManifestModuleEntry)
+				
+				if Success then
+					return Result
+				end
+				onChunkError({
+					chunkName = ChunkName,
+					loadingMs = (os.clock() - ClockTime) * 1000,
+					error = Result
+				})
+			end
+			print(`Loading embedded chunk {ChunkName}`)
+			
+			return resolveEmbeddedChunk(ChunkName)
+		end,
+		onChunkError = onChunkError,
+		onModuleError = function(p1)
+			-- upvalues: TelemetryService (copy), Frozen1 (copy)
+			TelemetryService:LogEvent(Frozen1, {
+				customFields = {
+					chunkName = p1.chunkName,
+					moduleId = p1.moduleId,
+					loadingMs = p1.loadingMs,
+					error = tostring(p1.error)
+				}
+			})
+		end
+	})).resolveChunk("bundled").loadModule("LUAUWEAVE_MAIN")
+else
+	local _ = function(_)
+		local t = {}
+		
+		return function(Key, Callback)
+			-- upvalues: t (copy)
+			local v2 = t[Key]
+			
+			if v2 == nil then
+				local CallbackResult = Callback()
+				t[Key] = { c = CallbackResult }
+				
+				return CallbackResult
+			else
+				return v2.c
+			end
+		end
+	end
+	
+	local _ = function(Callback)
+		local MountResults = {}
+		
+		local function resolveChunk(Key)
+			-- upvalues: MountResults (copy), Callback (copy), resolveChunk (copy)
+			local MountResult = MountResults[Key]
+			
+			if MountResult then
+				return MountResult
+			else
+				local t = {}
+				local MountResult1 = Callback(Key).mount(table.freeze({
+					resolveChunk = resolveChunk,
+					loadModule = function(Key, Callback)
+						-- upvalues: t (copy)
+						local v2 = t[Key]
+						
+						if v2 == nil then
+							local CallbackResult = Callback()
+							t[Key] = { c = CallbackResult }
+							
+							return CallbackResult
+						else
+							return v2.c
+						end
+					end
+				}))
+				MountResults[Key] = MountResult1
+				
+				return MountResult1
+			end
+		end
+		
+		return resolveChunk
+	end
+	
+	local function requireChunk(p1)
+		return require(`@game/CorePackages/LuauForgeChunks/{p1}`)
+	end
+	
+	local MountResults = {}
+	
+	local function resolveChunk(Key)
+		-- upvalues: MountResults (copy), requireChunk (copy), resolveChunk (copy)
+		local MountResult = MountResults[Key]
+		
+		if MountResult then
+			return MountResult
+		else
+			local t = {}
+			local MountResult1 = requireChunk(Key).mount(table.freeze({
+				resolveChunk = resolveChunk,
+				loadModule = function(Key, Callback)
+					-- upvalues: t (copy)
+					local v2 = t[Key]
+					
+					if v2 == nil then
+						local CallbackResult = Callback()
+						t[Key] = { c = CallbackResult }
+						
+						return CallbackResult
+					else
+						return v2.c
+					end
+				end
+			}))
+			MountResults[Key] = MountResult1
+			
+			return MountResult1
+		end
+	end
+	
+	resolveChunk("bundled").loadModule("LUAUWEAVE_MAIN")
+end

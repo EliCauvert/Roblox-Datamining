@@ -1,1 +1,0 @@
-﻿return table.freeze({ "Focus target 1", "Focus target 2" })

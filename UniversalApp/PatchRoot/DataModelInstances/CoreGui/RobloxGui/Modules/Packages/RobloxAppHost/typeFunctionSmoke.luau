@@ -1,1 +1,0 @@
-﻿return { absent = nil, present = 1 }

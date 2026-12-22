@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("MediaAssets").Parent.Data.hostScopedEntityStore)({ name = "MediaAssets.MediaAsset" })

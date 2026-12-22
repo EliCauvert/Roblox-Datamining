@@ -1,1 +1,0 @@
-﻿return "Multi-line text"

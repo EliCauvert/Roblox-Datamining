@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("EnableSplitPaneV1", false)
