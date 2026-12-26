@@ -1,6 +1,8 @@
-Production channels - first snapshot
-Checked 2026-12-26T15:39:03Z
+Production channels (0 flag change(s))
+Checked 2026-12-26T20:54:25Z
 
   zproduction : Zproduction, 27761 flag(s), flipped 12/25/2026 01:47:36, flag repo fe99f85151fb
 
-Channel list: 229 channel(s), list in channel-list.json / channels.txt
+Channel list: 230 channel(s), list in channel-list.json / channels.txt
+New (1)
+  + zfixpolicystaleplayerupdates
