@@ -1,4 +1,7 @@
-﻿local LumberyakModule = require(script:FindFirstAncestor("Foundation").Parent.Lumberyak)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local LumberyakModule = require(script:FindFirstAncestor("Foundation").Parent.Lumberyak)
 local Logger = LumberyakModule.Logger
 local FoundationSink = {
 	maxLevel = Logger.Levels.Info,
@@ -6,27 +9,23 @@ local FoundationSink = {
 		-- upvalues: Logger (copy)
 		if p2.level == Logger.Levels.Error or p2.level == Logger.Levels.Warning then
 			warn(p1)
-			
-			return
 		else
 			print(p1)
 		end
 	end
 }
 
-local function _(p1)
+local function v3(Str) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: LumberyakModule (copy), FoundationSink (copy)
-	local NewResult = LumberyakModule.Logger.new(nil, p1)
+	local NewResult = LumberyakModule.Logger.new(nil, Str)
 	NewResult:setContext({ prefix = "[{loggerName} - {level}] - " })
 	NewResult:addSink(FoundationSink)
 	
 	return NewResult
 end
 
-local Foundation = LumberyakModule.Logger.new(nil, "Foundation")
-Foundation:setContext({ prefix = "[{loggerName} - {level}] - " })
-Foundation:addSink(FoundationSink)
-local LoggerModule = {
+local Foundation = v3("Foundation")
+local Module = {
 	foundationSink = FoundationSink,
 	setLogLevel = function(p1, MaxLevel)
 		p1.foundationSink.maxLevel = MaxLevel
@@ -37,6 +36,6 @@ local LoggerModule = {
 		p1:setLogLevel(Logger.Levels.Trace)
 	end
 }
-setmetatable(LoggerModule, { __index = Foundation })
+setmetatable(Module, { __index = Foundation })
 
-return LoggerModule
+return Module

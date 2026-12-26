@@ -1,42 +1,45 @@
-﻿local _ = require(script.Parent.types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local _ = require(script.Parent.types)
 
 return function()
-	local t = {}
+	local T = {}
 	local Tbl = {}
 	local Flag = false
 	
 	return {
 		subscribe = function(_, Callback)
-			-- upvalues: Flag (ref), t (copy), Tbl (copy)
-			local config = { unsubscribed = false, callback = Callback }
+			-- upvalues: Flag (ref), T (copy), Tbl (copy)
+			local Data = { unsubscribed = false, callback = Callback }
 			
-			if Flag and not t[Callback] then
-				Tbl[Callback] = config
+			if Flag and not T[Callback] then
+				Tbl[Callback] = Data
 			else
-				t[Callback] = config
+				T[Callback] = Data
 			end
 			return {
 				unsubscribe = function(_)
-					-- upvalues: config (copy), t (upval), Callback (copy), Tbl (upval)
-					config.unsubscribed = true
-					t[Callback] = nil
+					-- upvalues: Data (copy), T (upval), Callback (copy), Tbl (upval)
+					Data.unsubscribed = true
+					T[Callback] = nil
 					Tbl[Callback] = nil
 				end
 			}
 		end
 	}, function(p1)
-		-- upvalues: Flag (ref), t (copy), Tbl (copy)
+		-- upvalues: Flag (ref), T (copy), Tbl (copy)
 		Flag = true
 		
-		for i, value in t do
-			if not value.unsubscribed and not Tbl[i] then
+		for i, Value in T do
+			if not Value.unsubscribed and not Tbl[i] then
 				i(p1)
 			end
 		end
 		Flag = false
 		
-		for i1, value1 in Tbl do
-			t[i1] = value1
+		for i, Value1 in Tbl do
+			T[i] = Value1
 		end
 		table.clear(Tbl)
 	end

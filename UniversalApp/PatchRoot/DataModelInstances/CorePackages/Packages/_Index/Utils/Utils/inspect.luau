@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -13,7 +16,7 @@ local Callback4 = nil
 local Callback5 = nil
 local GraphQLError = require(Parent.GraphQL).GraphQLError
 local IsAggregateErrorFunction = require(script.Parent.AggregateError).isAggregateError
-local InspectModule = {
+local Module = {
 	inspect = function(p1)
 		-- upvalues: Callback (ref)
 		return Callback(p1, {})
@@ -30,14 +33,20 @@ Callback = function(JSON, ConcatResult)
 		local DebugInfo = debug.info(JSON, "n")
 		
 		return if Boolean.toJSBoolean(DebugInfo) then ("[function %s]"):format(DebugInfo) else "[function]"
+	elseif ValueType == "table" then
+		return Callback1(JSON, ConcatResult)
 	else
-		return if ValueType == "table" then Callback1(JSON, ConcatResult) else tostring(JSON)
+		return (tostring(JSON))
 	end
 end
 
 local function formatError(JSON): string
 	-- upvalues: InstanceofFunction (copy), GraphQLError (copy)
-	return if InstanceofFunction(JSON, GraphQLError) then tostring(JSON) else ("%s: %s;\n %s"):format(tostring(JSON.name), tostring(JSON.message), (tostring(JSON.stack)))
+	if InstanceofFunction(JSON, GraphQLError) then
+		return (tostring(JSON))
+	else
+		return ("%s: %s;\n %s"):format(tostring(JSON.name), tostring(JSON.message), (tostring(JSON.stack)))
+	end
 end
 
 Callback1 = function(JSON, p1)
@@ -45,24 +54,27 @@ Callback1 = function(JSON, p1)
 	if JSON == nil then
 		return "null"
 	end
-	if InstanceofFunction(JSON, Error) then
-		return if IsAggregateErrorFunction(JSON) then (if InstanceofFunction(JSON, GraphQLError) then tostring(JSON) else ("%s: %s;\n %s"):format(tostring(JSON.name), tostring(JSON.message), (tostring(JSON.stack)))) .. "\n" .. Callback2(JSON.errors, p1) else formatError(JSON)
-	end
-	if Boolean.toJSBoolean(Array.includes(p1, JSON)) then
-		return "[Circular]"
-	end
-	local ConcatResult = Array.concat({}, p1, { JSON })
-	
-	if Boolean.toJSBoolean(Callback3(JSON)) then
-		local JSON1 = JSON:toJSON()
-		
-		if JSON1 ~= JSON then
-			return if typeof(JSON1) == "string" then JSON1 else Callback(JSON1, ConcatResult)
+	if not InstanceofFunction(JSON, Error) then
+		if Boolean.toJSBoolean(Array.includes(p1, JSON)) then
+			return "[Circular]"
 		end
-	elseif Boolean.toJSBoolean(Array.isArray(JSON)) then
-		return Callback2(JSON, ConcatResult)
+		local ConcatResult = Array.concat({}, p1, { JSON })
+		
+		if Boolean.toJSBoolean(Callback3(JSON)) then
+			local JSON1 = JSON:toJSON()
+			
+			if JSON1 ~= JSON then
+				return if typeof(JSON1) == "string" then JSON1 else Callback(JSON1, ConcatResult)
+			end
+		elseif Boolean.toJSBoolean(Array.isArray(JSON)) then
+			return Callback2(JSON, ConcatResult)
+		end
+		return Callback4(JSON, ConcatResult)
+	elseif IsAggregateErrorFunction(JSON) then
+		return (if InstanceofFunction(JSON, GraphQLError) then tostring(JSON) else ("%s: %s;\n %s"):format(tostring(JSON.name), tostring(JSON.message), (tostring(JSON.stack)))) .. "\n" .. Callback2(JSON.errors, p1)
+	else
+		return formatError(JSON)
 	end
-	return Callback4(JSON, ConcatResult)
 end
 
 Callback3 = function(JSON): boolean
@@ -92,10 +104,10 @@ Callback2 = function(Errors, ConcatResult): string
 	local CountErrors = #Errors
 	local CountErrors1 = #Errors
 	local List = {}
-	local Count = 1
-	while Count <= CountErrors do
-		table.insert(List, Callback(Errors[Count], ConcatResult))
-		Count += 1
+	local Index = 1
+	while Index <= CountErrors do
+		table.insert(List, Callback(Errors[Index], ConcatResult))
+		Index += 1
 	end
 	if CountErrors1 == 1 then
 		table.insert(List, "... 1 more item")
@@ -109,4 +121,4 @@ Callback5 = function(_): string
 	return "Object"
 end
 
-return InspectModule
+return Module

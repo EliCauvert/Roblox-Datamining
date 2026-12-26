@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -57,7 +60,7 @@ return function(p1)
 	local ScreenGui = if UseOverlayModuleResult then UseOverlayModuleResult:FindFirstAncestorWhichIsA("ScreenGui") else nil
 	local IsScreenInsetsMatch: boolean = ScreenGui ~= nil and ScreenGui.ScreenInsets == Enum.ScreenInsets.DeviceSafeInsets
 	local Largest = math.max(p1.outerBleed, if IsScreenInsetsMatch then if IsSideMatch then UseHardwareInsetsModuleResult.right else UseHardwareInsetsModuleResult.left else 0)
-	local config = {
+	local Map = {
 		Active = false,
 		AnchorPoint = Vector2.new(if IsSideMatch then 1 else 0, 0),
 		Size = UDim2.new(0, (if EdgeWidth == nil then UseTokensModuleResult.Size.Size_600 else EdgeWidth) + Largest, 1, 0),
@@ -71,5 +74,5 @@ return function(p1)
 		[ReactModule.Tag] = GetTestIdTagModule(p1.testId, "edge")
 	}
 	
-	return UseOverlayModuleResult and ReactRobloxModule.createPortal(ReactModule.createElement("Frame", config), UseOverlayModuleResult)
+	return UseOverlayModuleResult and ReactRobloxModule.createPortal(ReactModule.createElement("Frame", Map), UseOverlayModuleResult)
 end

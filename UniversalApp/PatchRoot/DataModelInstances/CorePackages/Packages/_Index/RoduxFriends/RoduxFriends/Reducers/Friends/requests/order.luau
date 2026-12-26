@@ -1,24 +1,27 @@
-﻿local RoduxModule = require(script:FindFirstAncestor("RoduxFriends").Parent.Rodux)
-local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local RoduxModule = require(script:FindFirstAncestor("RoduxFriends").Parent.Rodux)
+local T = {}
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), t (copy)
-	return RoduxModule.createReducer(t, {
+	-- upvalues: RoduxModule (copy), T (copy)
+	return RoduxModule.createReducer(T, {
 		[p1.friendsNetworking.GetFriendRequests.Succeeded.name] = function(p2, p3)
-			local P1 = p2 or {}
-			local Count = P1.count or 0
-			local RequestsById = P1.requestsById or {}
+			local p4 = p2 or {}
+			local Count = p4.count or 0
+			local RequestsById = p4.requestsById or {}
 			local Data = p3.responseBody.data
 			local NextPageCursor = p3.responseBody.nextPageCursor
 			
-			if NextPageCursor == P1.lastCursor and NextPageCursor ~= nil then
-				return P1
+			if NextPageCursor == p4.lastCursor and NextPageCursor ~= nil then
+				return p4
 			end
-			for i, entry in ipairs(Data) do
+			for i, Entry in ipairs(Data) do
 				local NewCount = Count + i
 				
-				if not RequestsById[tostring(entry.id)] then
-					RequestsById[tostring(entry.id)] = NewCount
+				if not RequestsById[tostring(Entry.id)] then
+					RequestsById[tostring(Entry.id)] = NewCount
 				end
 			end
 			return {

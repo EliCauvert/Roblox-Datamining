@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local IconModule = require(Foundation.Components.Icon)
 local TextModule = require(Foundation.Components.Text)
@@ -28,11 +31,11 @@ return function(Frame: Frame)
 			})
 		})
 	else
-		local v1: boolean = ResolveKeyResult.kind == "Text" and (utf8.len(ResolveKeyResult.text) or 0) > 1
+		local Enabled: boolean = ResolveKeyResult.kind == "Text" and (utf8.len(ResolveKeyResult.text) or 0) > 1
 		
 		return ReactModule.createElement(ViewModule, {
 			tag = VariantProps.cap.tag,
-			padding = if v1 then {
+			padding = if Enabled then {
 				left = UDim.new(0, VariantProps.capWide.padding),
 				right = UDim.new(0, VariantProps.capWide.padding)
 			} else nil,

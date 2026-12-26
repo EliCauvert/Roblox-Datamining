@@ -1,4 +1,7 @@
-﻿local AssetService = game:GetService("AssetService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 13.6ms ]]
+
+local AssetService = game:GetService("AssetService")
 local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local BodyAssetMasksRendererModule = require(Parent.util.bodyAssetMasksRenderer)
@@ -16,17 +19,17 @@ local TryYieldModule = require(Parent.util.tryYield)
 local ValidateAccurateBoundingBoxFlagsModule = require(Parent.flags.validateAccurateBoundingBoxFlags)
 local GetFFlagUGCValidateTinyTrianglesIntersectFixModule = require(Parent.flags.getFFlagUGCValidateTinyTrianglesIntersectFix)
 
-local function _(Object)
+local function getHeadNeckAttachmentMeshLocalPosition(Object) --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: GetAttachmentCFrameInPartSpaceModule (copy)
 	local NeckRigAttachment = Object:FindFirstChild("NeckRigAttachment", true)
 	
 	return if NeckRigAttachment then GetAttachmentCFrameInPartSpaceModule(NeckRigAttachment).Position / (Object.Size / Object.MeshSize) else nil
 end
 
-local function projectMeshLocalPointToImageRow(PositionRatio, p1): number
+local function projectMeshLocalPointToImageRow(Scale, p1): number
 	local ViewSpaceBounds = p1.viewSpaceBounds
 	
-	return (((p1.view:Inverse() * PositionRatio).Y - (ViewSpaceBounds.max.Y + ViewSpaceBounds.min.Y) / 2) / ((ViewSpaceBounds.max.Y - ViewSpaceBounds.min.Y) / 2) * -0.5 + 0.5) * (p1.mask.Size.Y - 1)
+	return (((p1.view:Inverse() * Scale).Y - (ViewSpaceBounds.max.Y + ViewSpaceBounds.min.Y) / 2) / ((ViewSpaceBounds.max.Y - ViewSpaceBounds.min.Y) / 2) * -0.5 + 0.5) * (p1.mask.Size.Y - 1)
 end
 
 local function cloneMaskZeroedBelowRow(Mask, Value: number)
@@ -46,20 +49,20 @@ local function cloneMaskZeroedBelowRow(Mask, Value: number)
 	return EditableImage
 end
 
-local _ = function(p1, X, X1, Y, Y1)
-	local ScaledVector = Vector2.new(X, Y) * p1.size
+local function sampleAreaTable(NewResult, X, X1, Y, Y1) --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
+	local ScaledVector = Vector2.new(X, Y) * NewResult.size
 	
-	return (p1:GetAreaDensityContinuous(ScaledVector, Vector2.new(X1, Y1) * p1.size - ScaledVector))
+	return (NewResult:GetAreaDensityContinuous(ScaledVector, Vector2.new(X1, Y1) * NewResult.size - ScaledVector))
 end
 
 local function shrinkBounds(SimplexEntry, Callback, Size)
 	-- upvalues: FloatVectorModule (copy)
-	local function _(p1: number): number
-		return if p1 % 2 == 0 then p1 - 1 else p1 + 1
+	local function v41(A: number): number --[[ Line: 102 | Recovered 1 call inlined by the compiler ]]
+		return if A % 2 == 0 then A - 1 else A + 1
 	end
 	
 	for i = 1, 4 do
-		local SimplexEntry1 = SimplexEntry[if i % 2 == 0 then i - 1 else i + 1]
+		local SimplexEntry1 = SimplexEntry[v41(i)]
 		local v1 = 1 / Size[if i < 3 then "X" else "Y"]
 		local NewFloatVector = FloatVectorModule.new(SimplexEntry)
 		local CallbackResult = Callback(SimplexEntry)
@@ -85,20 +88,20 @@ local function shrinkBounds(SimplexEntry, Callback, Size)
 	end
 end
 
-local function createSimplex(NewResult, p1)
+local function createSimplex(NewResult, A)
 	-- upvalues: FloatVectorModule (copy)
-	local List = {}
-	table.insert(List, NewResult)
-	table.insert(List, NewResult + FloatVectorModule.new(p1, 0, 0, 0))
-	table.insert(List, NewResult + FloatVectorModule.new(0, p1, 0, 0))
-	table.insert(List, NewResult + FloatVectorModule.new(0, 0, p1, 0))
-	table.insert(List, NewResult + FloatVectorModule.new(0, 0, 0, p1))
+	local NewNewResults = {}
+	table.insert(NewNewResults, NewResult)
+	table.insert(NewNewResults, NewResult + FloatVectorModule.new(A, 0, 0, 0))
+	table.insert(NewNewResults, NewResult + FloatVectorModule.new(0, A, 0, 0))
+	table.insert(NewNewResults, NewResult + FloatVectorModule.new(0, 0, A, 0))
+	table.insert(NewNewResults, NewResult + FloatVectorModule.new(0, 0, 0, A))
 	
-	return List
+	return NewNewResults
 end
 
 local function calculateMinimumBoundsForView(p1, p2)
-	-- upvalues: FloatVectorModule (copy), createSimplex (copy), SummedAreaTableModule (copy), ValidateAccurateBoundingBoxFlagsModule (copy), NelderMeadModule (copy), TryYieldModule (copy), shrinkBounds (copy)
+	-- upvalues: FloatVectorModule (copy), createSimplex (copy), SummedAreaTableModule (copy), ValidateAccurateBoundingBoxFlagsModule (copy), NelderMeadModule (copy), TryYieldModule (copy), shrinkBounds (copy), sampleAreaTable (copy)
 	local Simplex = createSimplex(FloatVectorModule.new(0, 1, 0, 1), 0.9)
 	local Mask = p1.mask
 	local Size = Mask.Size
@@ -117,22 +120,25 @@ local function calculateMinimumBoundsForView(p1, p2)
 		local PercentageWeightResult = ValidateAccurateBoundingBoxFlagsModule.percentageWeight()
 		
 		local function v57(Entry)
-			-- upvalues: NewSummedAreaTable (copy), AreaDensity (copy), TargetPercentageResult (copy), PercentageWeightResult (copy)
+			-- upvalues: NewSummedAreaTable (copy), AreaDensity (copy), TargetPercentageResult (copy), PercentageWeightResult (copy), sampleAreaTable (upval)
 			assert(Entry:getSize() == 4)
-			local AreaDensityContinuous = 0
+			local v2 = 0
 			
 			if Entry[1] <= Entry[2] and Entry[3] <= Entry[4] then
-				local ScaledVector = Vector2.new(Entry[1], Entry[3]) * NewSummedAreaTable.size
-				AreaDensityContinuous = NewSummedAreaTable:GetAreaDensityContinuous(ScaledVector, Vector2.new(Entry[2], Entry[4]) * NewSummedAreaTable.size - ScaledVector)
+				local Entry1 = Entry[2]
+				local Entry2 = Entry[4]
+				v2 = sampleAreaTable(NewSummedAreaTable, Entry[1], Entry1, Entry[3], Entry2)
 			end
-			local ScaledMagnitude = math.abs(AreaDensityContinuous / AreaDensity * 100 - TargetPercentageResult) * PercentageWeightResult
+			local ScaledAbsoluteAreaDensity = math.abs(v2 / AreaDensity * 100 - TargetPercentageResult) * PercentageWeightResult
 			local _Vector2 = Vector2.new(Entry[2] - Entry[1], Entry[4] - Entry[3])
 			
-			return ScaledMagnitude + (_Vector2.X + _Vector2.Y)
+			return ScaledAbsoluteAreaDensity + (_Vector2.X + _Vector2.Y)
 		end
 		
 		local MaxIterationsResult = ValidateAccurateBoundingBoxFlagsModule.maxIterations()
-		local ScaledMagnitude = Vector2.new(1 / Size.X, 1 / Size.Y).Magnitude * ValidateAccurateBoundingBoxFlagsModule.convergedLength()
+		local _Vector2 = Vector2.new(1 / Size.X, 1 / Size.Y)
+		local ConvergedLengthResult = ValidateAccurateBoundingBoxFlagsModule.convergedLength()
+		local ScaledMagnitude = _Vector2.Magnitude * ConvergedLengthResult
 		local NewNelderMead = NelderMeadModule.new(Simplex, v57, function(p3, p4): boolean
 			-- upvalues: MaxIterationsResult (copy), NelderMeadModule (upval), ScaledMagnitude (copy), TryYieldModule (upval), p2 (copy)
 			if MaxIterationsResult <= p4 then
@@ -153,24 +159,24 @@ local function calculateMinimumBoundsForView(p1, p2)
 	end
 end
 
-local _ = function(CF, Vector): boolean
+local function transformIsAlignedWithAxis(CF, Vector): boolean --[[ Line: 242 | Recovered 3 calls inlined by the compiler ]]
 	return if Vector:FuzzyEq(CF.XVector:Abs()) then true elseif Vector:FuzzyEq(CF.YVector:Abs()) then true else false
 end
 
 local function alignedExtentsFromReprojectedPoint(Vector, CF)
-	-- upvalues: ExtentsModule (copy)
-	local Vector1 = { X = -1e999, Y = -1e999, Z = -1e999 }
-	local Vector4 = { X = 1e999, Y = 1e999, Z = 1e999 }
+	-- upvalues: ExtentsModule (copy), transformIsAlignedWithAxis (copy)
+	local Vector1 = { X = -math.huge, Y = -math.huge, Z = -math.huge }
+	local Vector4 = { X = math.huge, Y = math.huge, Z = math.huge }
 	
-	if if (vector.create(1, 0, 0)):FuzzyEq(CF.XVector:Abs()) then true elseif (vector.create(1, 0, 0)):FuzzyEq(CF.YVector:Abs()) then true else false then
+	if transformIsAlignedWithAxis(CF, Vector3.new(1, 0, 0)) then
 		Vector1.X = math.max(Vector1.X, Vector.X)
 		Vector4.X = math.min(Vector4.X, Vector.X)
 	end
-	if if (vector.create(0, 1, 0)):FuzzyEq(CF.XVector:Abs()) then true elseif (vector.create(0, 1, 0)):FuzzyEq(CF.YVector:Abs()) then true else false then
+	if transformIsAlignedWithAxis(CF, Vector3.new(0, 1, 0)) then
 		Vector1.Y = math.max(Vector1.Y, Vector.Y)
 		Vector4.Y = math.min(Vector4.Y, Vector.Y)
 	end
-	if if (vector.create(0, 0, 1)):FuzzyEq(CF.XVector:Abs()) then true elseif (vector.create(0, 0, 1)):FuzzyEq(CF.YVector:Abs()) then true else false then
+	if transformIsAlignedWithAxis(CF, Vector3.new(0, 0, 1)) then
 		Vector1.Z = math.max(Vector1.Z, Vector.Z)
 		Vector4.Z = math.min(Vector4.Z, Vector.Z)
 	end
@@ -182,16 +188,22 @@ local function calculateValidBounds(BodyAssetMasks, p1)
 	local NewExtents = ExtentsModule.new()
 	local T = if GetFFlagUGCValidateTinyTrianglesIntersectFixModule() then {} else nil
 	local MinimumBoundsForView2 = nil
-	for i, bodyAssetMask in BodyAssetMasks do
+	
+	for i, BodyAssetMask in BodyAssetMasks do
 		local MinimumBoundsForView
-		MinimumBoundsForView, MinimumBoundsForView2 = calculateMinimumBoundsForView(bodyAssetMask, p1)
+		MinimumBoundsForView, MinimumBoundsForView2 = calculateMinimumBoundsForView(BodyAssetMask, p1)
 		
 		if not MinimumBoundsForView then
 			return false, MinimumBoundsForView2
 		end
-		local ScaledView = bodyAssetMask.view * BodyAssetMasksRendererModule.getViewSpacePositionFromNormalized(Vector2.new(MinimumBoundsForView2[1], MinimumBoundsForView2[4]), bodyAssetMask.viewSpaceBounds)
-		local AlignedExtentsFromReprojectedPointResult = alignedExtentsFromReprojectedPoint(bodyAssetMask.view * BodyAssetMasksRendererModule.getViewSpacePositionFromNormalized(Vector2.new(MinimumBoundsForView2[2], MinimumBoundsForView2[3]), bodyAssetMask.viewSpaceBounds), bodyAssetMask.view)
-		local AlignedExtentsFromReprojectedPointResult1 = alignedExtentsFromReprojectedPoint(ScaledView, bodyAssetMask.view)
+		local _Vector2 = Vector2.new(MinimumBoundsForView2[2], MinimumBoundsForView2[3])
+		local _Vector2_1 = Vector2.new(MinimumBoundsForView2[1], MinimumBoundsForView2[4])
+		local ViewSpacePositionFromNormalized = BodyAssetMasksRendererModule.getViewSpacePositionFromNormalized(_Vector2, BodyAssetMask.viewSpaceBounds)
+		local ScaledView = BodyAssetMask.view * ViewSpacePositionFromNormalized
+		local ViewSpacePositionFromNormalized1 = BodyAssetMasksRendererModule.getViewSpacePositionFromNormalized(_Vector2_1, BodyAssetMask.viewSpaceBounds)
+		local ScaledView1 = BodyAssetMask.view * ViewSpacePositionFromNormalized1
+		local AlignedExtentsFromReprojectedPointResult = alignedExtentsFromReprojectedPoint(ScaledView, BodyAssetMask.view)
+		local AlignedExtentsFromReprojectedPointResult1 = alignedExtentsFromReprojectedPoint(ScaledView1, BodyAssetMask.view)
 		
 		if GetFFlagUGCValidateTinyTrianglesIntersectFixModule() then
 			local UnionExtentsResult = ExtentsModule.new():unionExtents(AlignedExtentsFromReprojectedPointResult):unionExtents(AlignedExtentsFromReprojectedPointResult1)
@@ -207,21 +219,21 @@ local function calculateValidBounds(BodyAssetMasks, p1)
 		end
 	end
 	if GetFFlagUGCValidateTinyTrianglesIntersectFixModule() then
-		for _, value in T do
-			NewExtents = NewExtents:unionExtents(value)
+		for _, Value in T do
+			NewExtents = NewExtents:unionExtents(Value)
 		end
 		assert(NewExtents:isValid())
 	end
 	return true, NewExtents
 end
 
-local _ = function(p2, p3)
-	return p3.CFrame * (p2 * (p3.Size / p3.MeshSize))
+local function worldSpacePositionFromPointInMeshPart(Scale, p2) --[[ Line: 336 | Recovered 1 call inlined by the compiler ]]
+	return p2.CFrame * (Scale * (p2.Size / p2.MeshSize))
 end
 
 local function getHighestInflatingPointInEachAxis(p2, AssetMeshesValidationSpaceTransforms, EditableMeshes, Callback, p3)
-	-- upvalues: GetMeshVertsModule (copy)
-	local config = {
+	-- upvalues: GetMeshVertsModule (copy), worldSpacePositionFromPointInMeshPart (copy)
+	local Config = {
 		X = {
 			positive = { inflationScale = 0, furthestPointWorldSpace = nil },
 			negative = { inflationScale = 0, furthestPointWorldSpace = nil }
@@ -238,74 +250,74 @@ local function getHighestInflatingPointInEachAxis(p2, AssetMeshesValidationSpace
 	local SizeResult = p2:size()
 	local MeshVertsModule2 = nil
 	
-	for FullName, editableMesh in EditableMeshes do
+	for FullName, EditableMesh in EditableMeshes do
 		local MeshVertsModule, MeshVertsModule3
-		MeshVertsModule, MeshVertsModule2, MeshVertsModule3 = GetMeshVertsModule({ editableMesh = editableMesh, fullName = FullName }, p3)
+		MeshVertsModule, MeshVertsModule2, MeshVertsModule3 = GetMeshVertsModule({ editableMesh = EditableMesh, fullName = FullName }, p3)
 		
 		if not MeshVertsModule then
 			return false, MeshVertsModule2
 		end
 		local AssetMeshesValidationSpaceTransform = AssetMeshesValidationSpaceTransforms[FullName]
 		
-		for _, value in MeshVertsModule3 do
-			local ScaledScale = AssetMeshesValidationSpaceTransform.CFrame * (value * AssetMeshesValidationSpaceTransform.scale)
+		for _, Value in MeshVertsModule3 do
+			local ScaledScale = AssetMeshesValidationSpaceTransform.CFrame * (Value * AssetMeshesValidationSpaceTransform.scale)
 			local CallbackResult = Callback(FullName)
-			local ScaledSize = CallbackResult.CFrame * (value * (CallbackResult.Size / CallbackResult.MeshSize))
+			local WorldSpacePositionFromPointInMeshPartResult = worldSpacePositionFromPointInMeshPart(Value, CallbackResult)
 			local ScaledScaleRatio = (ScaledScale - p2.max) / SizeResult
 			local MinRatio = (p2.min - ScaledScale) / SizeResult
 			
-			for _, value1 in { "X", "Y", "Z" } do
-				local Entry = config[value1]
-				local Positive = Entry.positive
-				local ScaledScaleRatioEntry = ScaledScaleRatio[value1]
+			for _, Value1 in { "X", "Y", "Z" } do
+				local Setting = Config[Value1]
+				local Positive = Setting.positive
+				local ScaledScaleRatioEntry = ScaledScaleRatio[Value1]
 				
 				if Positive.inflationScale < ScaledScaleRatioEntry then
-					Positive.furthestPointWorldSpace = ScaledSize
+					Positive.furthestPointWorldSpace = WorldSpacePositionFromPointInMeshPartResult
 					Positive.inflationScale = ScaledScaleRatioEntry
 				end
-				local Negative = Entry.negative
-				local MinRatioEntry = MinRatio[value1]
+				local Negative = Setting.negative
+				local MinRatioEntry = MinRatio[Value1]
 				
 				if Negative.inflationScale < MinRatioEntry then
-					Negative.furthestPointWorldSpace = ScaledSize
+					Negative.furthestPointWorldSpace = WorldSpacePositionFromPointInMeshPartResult
 					Negative.inflationScale = MinRatioEntry
 				end
 			end
 		end
 	end
-	return true, config
+	return true, Config
 end
 
 local function getBodyPartAssetEditableMeshes(Part: Part, p4)
 	-- upvalues: GetEditableMeshFromContextModule (copy)
-	local List = {}
+	local Parts = {}
 	
 	if Part:IsA("MeshPart") and p4.assetTypeEnum == Enum.AssetType.DynamicHead then
-		table.insert(List, Part)
+		table.insert(Parts, Part)
 	else
 		for _, Part1 in Part:GetChildren() do
 			if Part1:IsA("MeshPart") then
-				table.insert(List, Part1)
+				table.insert(Parts, Part1)
 			end
 		end
 	end
-	local t = {}
+	local T = {}
 	local Formatted = nil
 	
-	for _, value in List do
-		local MeshId, MeshId2 = GetEditableMeshFromContextModule(value, "MeshId", p4)
+	for _, Part2 in Parts do
+		local MeshId, MeshId2 = GetEditableMeshFromContextModule(Part2, "MeshId", p4)
 		
 		if not MeshId then
-			Formatted = string.format("Failed to load mesh for MeshPart '%s'. Make sure mesh exists and try again.", value.Name)
+			Formatted = string.format("Failed to load mesh for MeshPart '%s'. Make sure mesh exists and try again.", Part2.Name)
 			
 			if not p4.isServer then
 				return false, { Formatted }
 			end
 			error(Formatted)
 		end
-		t[value.Name] = MeshId2
+		T[Part2.Name] = MeshId2
 	end
-	return true, t
+	return true, T
 end
 
 local function tryReportInflationError(p5, AssetTypeEnum)
@@ -313,10 +325,10 @@ local function tryReportInflationError(p5, AssetTypeEnum)
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 	local AssetTypeToAxisThreshold = ValidateAccurateBoundingBoxFlagsModule.AssetTypeToAxisThresholds[AssetTypeEnum]
 	
-	for _, value in { "X", "Y", "Z" } do
-		local v2 = p5[value]
+	for _, Value in { "X", "Y", "Z" } do
+		local v2 = p5[Value]
 		local NewInflationScale = v2.negative.inflationScale + v2.positive.inflationScale
-		local AssetTypeToAxisThresholdEntry: number = AssetTypeToAxisThreshold[value]
+		local AssetTypeToAxisThresholdEntry: number = AssetTypeToAxisThreshold[Value]
 		
 		if AssetTypeToAxisThresholdEntry < NewInflationScale then
 			local FurthestPointWorldSpaces = {}
@@ -337,85 +349,85 @@ local function tryReportInflationError(p5, AssetTypeEnum)
 				end
 			end
 			NewFailureReasonsAccumulator:updateReasons(false, {
-				string.format("Detected low visibility geometry%s that increases %s bounding box size by %.2f%% (threshold is %.2f%%) in the %s axis. Remove the geometry or increase its size so that it is more visible", Text, AssetTypeEnum.Name, NewInflationScale * 100, AssetTypeToAxisThresholdEntry * 100, value)
+				string.format("Detected low visibility geometry%s that increases %s bounding box size by %.2f%% (threshold is %.2f%%) in the %s axis. Remove the geometry or increase its size so that it is more visible", Text, AssetTypeEnum.Name, NewInflationScale * 100, AssetTypeToAxisThresholdEntry * 100, Value)
 			})
 		end
 	end
 	return NewFailureReasonsAccumulator
 end
 
-local Config = nil
-local ValidateAccurateBoundingBoxRasterMethodModule = {
+local Map = nil
+local Module = {
 	getBoundsViewsForAssetType = function(AssetTypeEnum)
-		-- upvalues: Config (ref), BodyAssetMasksRendererModule (copy)
-		if not Config then
+		-- upvalues: Map (ref), BodyAssetMasksRendererModule (copy)
+		if not Map then
 			local function _()
 				-- upvalues: BodyAssetMasksRendererModule (upval)
-				local t = {}
+				local T = {}
 				
-				for _, viewId in BodyAssetMasksRendererModule.viewIds do
-					t[viewId] = true
+				for _, ViewId in BodyAssetMasksRendererModule.viewIds do
+					T[ViewId] = true
 				end
-				return t
+				return T
 			end
 			
-			local t = {}
+			local T = {}
 			
-			for _, viewId in BodyAssetMasksRendererModule.viewIds do
-				t[viewId] = true
+			for _, ViewId in BodyAssetMasksRendererModule.viewIds do
+				T[ViewId] = true
 			end
-			t[BodyAssetMasksRendererModule.viewIds.Left] = false
-			t[BodyAssetMasksRendererModule.viewIds.Bottom] = false
-			local t1 = {}
+			T[BodyAssetMasksRendererModule.viewIds.Left] = false
+			T[BodyAssetMasksRendererModule.viewIds.Bottom] = false
+			local T1 = {}
 			
-			for _, viewId1 in BodyAssetMasksRendererModule.viewIds do
-				t1[viewId1] = true
+			for _, ViewId1 in BodyAssetMasksRendererModule.viewIds do
+				T1[ViewId1] = true
 			end
-			t1[BodyAssetMasksRendererModule.viewIds.Right] = false
-			t1[BodyAssetMasksRendererModule.viewIds.Bottom] = false
-			local t2 = {}
+			T1[BodyAssetMasksRendererModule.viewIds.Right] = false
+			T1[BodyAssetMasksRendererModule.viewIds.Bottom] = false
+			local T2 = {}
 			
-			for _, viewId2 in BodyAssetMasksRendererModule.viewIds do
-				t2[viewId2] = true
+			for _, ViewId2 in BodyAssetMasksRendererModule.viewIds do
+				T2[ViewId2] = true
 			end
-			t2[BodyAssetMasksRendererModule.viewIds.Left] = false
-			t2[BodyAssetMasksRendererModule.viewIds.Bottom] = false
-			local t3 = {}
+			T2[BodyAssetMasksRendererModule.viewIds.Left] = false
+			T2[BodyAssetMasksRendererModule.viewIds.Bottom] = false
+			local T3 = {}
 			
-			for _, viewId3 in BodyAssetMasksRendererModule.viewIds do
-				t3[viewId3] = true
+			for _, ViewId3 in BodyAssetMasksRendererModule.viewIds do
+				T3[ViewId3] = true
 			end
-			t3[BodyAssetMasksRendererModule.viewIds.Right] = false
-			t3[BodyAssetMasksRendererModule.viewIds.Bottom] = false
-			Config = {
+			T3[BodyAssetMasksRendererModule.viewIds.Right] = false
+			T3[BodyAssetMasksRendererModule.viewIds.Bottom] = false
+			Map = {
 				[Enum.AssetType.DynamicHead] = nil,
 				[Enum.AssetType.Torso] = nil,
-				[Enum.AssetType.LeftArm] = t,
-				[Enum.AssetType.RightArm] = t1,
-				[Enum.AssetType.LeftLeg] = t2,
-				[Enum.AssetType.RightLeg] = t3
+				[Enum.AssetType.LeftArm] = T,
+				[Enum.AssetType.RightArm] = T1,
+				[Enum.AssetType.LeftLeg] = T2,
+				[Enum.AssetType.RightLeg] = T3
 			}
 		end
-		return Config[AssetTypeEnum]
+		return Map[AssetTypeEnum]
 	end
 }
 
-function ValidateAccurateBoundingBoxRasterMethodModule.validate(Object, p6, p7)
-	-- upvalues: ValidateAccurateBoundingBoxRasterMethodModule (copy), ValidateAccurateBoundingBoxFlagsModule (copy), GetAttachmentCFrameInPartSpaceModule (copy), BodyAssetMasksRendererModule (copy), projectMeshLocalPointToImageRow (copy), cloneMaskZeroedBelowRow (copy), calculateValidBounds (copy), AssetCalculatorModule (copy), getBodyPartAssetEditableMeshes (copy), getHighestInflatingPointInEachAxis (copy), tryReportInflationError (copy), AnalyticsModule (copy)
+function Module.validate(Part, p6, p7)
+	-- upvalues: Module (copy), ValidateAccurateBoundingBoxFlagsModule (copy), GetAttachmentCFrameInPartSpaceModule (copy), BodyAssetMasksRendererModule (copy), projectMeshLocalPointToImageRow (copy), cloneMaskZeroedBelowRow (copy), calculateValidBounds (copy), AssetCalculatorModule (copy), getBodyPartAssetEditableMeshes (copy), getHighestInflatingPointInEachAxis (copy), tryReportInflationError (copy), AnalyticsModule (copy), getHeadNeckAttachmentMeshLocalPosition (copy)
 	local AssetTypeEnum = p7.assetTypeEnum
 	assert(AssetTypeEnum)
 	
 	local function findMeshHandle(ChildName)
-		-- upvalues: AssetTypeEnum (copy), Object (copy)
-		return if AssetTypeEnum == Enum.AssetType.DynamicHead then Object else Object:FindFirstChild(ChildName)
+		-- upvalues: AssetTypeEnum (copy), Part (copy)
+		return if AssetTypeEnum == Enum.AssetType.DynamicHead then Part else Part:FindFirstChild(ChildName)
 	end
 	
-	local BoundsViewsForAssetType = ValidateAccurateBoundingBoxRasterMethodModule.getBoundsViewsForAssetType(AssetTypeEnum)
+	local BoundsViewsForAssetType = Module.getBoundsViewsForAssetType(AssetTypeEnum)
 	local BodyAssetMasks = {}
 	
 	if BoundsViewsForAssetType then
-		for i, value in BoundsViewsForAssetType do
-			if value then
+		for i, Value in BoundsViewsForAssetType do
+			if Value then
 				assert(p6.bodyAssetMasks[i])
 				BodyAssetMasks[i] = p6.bodyAssetMasks[i]
 			end
@@ -423,43 +435,42 @@ function ValidateAccurateBoundingBoxRasterMethodModule.validate(Object, p6, p7)
 	else
 		BodyAssetMasks = p6.bodyAssetMasks
 	end
-	local List = {}
+	local Masks = {}
 	
 	if AssetTypeEnum == Enum.AssetType.DynamicHead and ValidateAccurateBoundingBoxFlagsModule.neckAttachmentCrop() then
-		local NeckRigAttachment = Object:FindFirstChild("NeckRigAttachment", true)
-		local PositionRatio = if NeckRigAttachment then GetAttachmentCFrameInPartSpaceModule(NeckRigAttachment).Position / (Object.Size / Object.MeshSize) else nil
+		local HeadNeckAttachmentMeshLocalPosition = getHeadNeckAttachmentMeshLocalPosition(Part)
 		
-		if PositionRatio then
+		if HeadNeckAttachmentMeshLocalPosition then
 			local NeckAttachmentCropMarginResult = ValidateAccurateBoundingBoxFlagsModule.neckAttachmentCropMargin()
-			local t = {}
+			local T = {}
 			
-			for i1, bodyAssetMask in BodyAssetMasks do
-				if i1 ~= BodyAssetMasksRendererModule.viewIds.Top and i1 ~= BodyAssetMasksRendererModule.viewIds.Bottom then
-					local Mask = bodyAssetMask.mask
-					local CloneMaskZeroedBelowRowResult = cloneMaskZeroedBelowRow(Mask, projectMeshLocalPointToImageRow(PositionRatio, bodyAssetMask) + NeckAttachmentCropMarginResult * (Mask.Size.Y - 1) / 2)
-					table.insert(List, CloneMaskZeroedBelowRowResult)
-					t[i1] = {
+			for i, BodyAssetMask in BodyAssetMasks do
+				if i ~= BodyAssetMasksRendererModule.viewIds.Top and i ~= BodyAssetMasksRendererModule.viewIds.Bottom then
+					local Mask = BodyAssetMask.mask
+					local CloneMaskZeroedBelowRowResult = cloneMaskZeroedBelowRow(Mask, projectMeshLocalPointToImageRow(HeadNeckAttachmentMeshLocalPosition, BodyAssetMask) + NeckAttachmentCropMarginResult * (Mask.Size.Y - 1) / 2)
+					table.insert(Masks, CloneMaskZeroedBelowRowResult)
+					T[i] = {
 						mask = CloneMaskZeroedBelowRowResult,
-						view = bodyAssetMask.view,
-						viewSpaceBounds = bodyAssetMask.viewSpaceBounds,
-						viewId = bodyAssetMask.viewId
+						view = BodyAssetMask.view,
+						viewSpaceBounds = BodyAssetMask.viewSpaceBounds,
+						viewId = BodyAssetMask.viewId
 					}
 				else
-					t[i1] = bodyAssetMask
+					T[i] = BodyAssetMask
 				end
 			end
-			BodyAssetMasks = t
+			BodyAssetMasks = T
 		end
 	end
 	local v3, v4 = (function()
-		-- upvalues: calculateValidBounds (upval), BodyAssetMasks (ref), p7 (copy), AssetCalculatorModule (upval), Object (copy), getBodyPartAssetEditableMeshes (upval), getHighestInflatingPointInEachAxis (upval), findMeshHandle (copy), tryReportInflationError (upval), AssetTypeEnum (copy), AnalyticsModule (upval)
+		-- upvalues: calculateValidBounds (upval), BodyAssetMasks (ref), p7 (copy), AssetCalculatorModule (upval), Part (copy), getBodyPartAssetEditableMeshes (upval), getHighestInflatingPointInEachAxis (upval), findMeshHandle (copy), tryReportInflationError (upval), AssetTypeEnum (copy), AnalyticsModule (upval)
 		local ValidBounds, ValidBounds2 = calculateValidBounds(BodyAssetMasks, p7)
 		
 		if not ValidBounds then
 			return false, ValidBounds2
 		end
-		local AssetMeshesValidationSpaceTransforms = AssetCalculatorModule.getAssetMeshesValidationSpaceTransforms(Object, p7)
-		local BodyPartAssetEditableMeshes, BodyPartAssetEditableMeshes2 = getBodyPartAssetEditableMeshes(Object, p7)
+		local AssetMeshesValidationSpaceTransforms = AssetCalculatorModule.getAssetMeshesValidationSpaceTransforms(Part, p7)
+		local BodyPartAssetEditableMeshes, BodyPartAssetEditableMeshes2 = getBodyPartAssetEditableMeshes(Part, p7)
 		
 		if not BodyPartAssetEditableMeshes then
 			return false, BodyPartAssetEditableMeshes2
@@ -477,10 +488,10 @@ function ValidateAccurateBoundingBoxRasterMethodModule.validate(Object, p6, p7)
 		return TryReportInflationErrorResult:getFinalResults()
 	end)()
 	
-	for _, value1 in List do
-		value1:Destroy()
+	for _, Mask in Masks do
+		Mask:Destroy()
 	end
 	return v3, v4
 end
 
-return ValidateAccurateBoundingBoxRasterMethodModule
+return Module

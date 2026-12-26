@@ -1,6 +1,9 @@
-﻿local Typeof1 = typeof or type
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.7ms ]]
 
-local function _(p1)
+local Typeof1 = typeof or type
+
+local function primitive(p1)
 	-- upvalues: Typeof1 (copy)
 	return function(p2)
 		-- upvalues: Typeof1 (upval), p1 (copy)
@@ -22,463 +25,463 @@ local function any(p1)
 	end
 end
 
-local v1 = "boolean"
+local Str = "boolean"
 
 local function Boolean(p1)
-	-- upvalues: Typeof1 (copy), v1 (copy)
+	-- upvalues: Typeof1 (copy), Str (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v1 then
+	if TypeofResult == Str then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v1, TypeofResult)
+		return false, string.format("%s expected, got %s", Str, TypeofResult)
 	end
 end
 
-local v2 = "thread"
+local Str1 = "thread"
 
 local function Thread(p1)
-	-- upvalues: Typeof1 (copy), v2 (copy)
+	-- upvalues: Typeof1 (copy), Str1 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v2 then
+	if TypeofResult == Str1 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v2, TypeofResult)
+		return false, string.format("%s expected, got %s", Str1, TypeofResult)
 	end
 end
 
-local v3 = "function"
+local Str2 = "function"
 
 local function Callback(p1)
-	-- upvalues: Typeof1 (copy), v3 (copy)
+	-- upvalues: Typeof1 (copy), Str2 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v3 then
+	if TypeofResult == Str2 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v3, TypeofResult)
+		return false, string.format("%s expected, got %s", Str2, TypeofResult)
 	end
 end
 
-local v4 = "nil"
+local Str3 = "nil"
 
 local function None(p1)
-	-- upvalues: Typeof1 (copy), v4 (copy)
+	-- upvalues: Typeof1 (copy), Str3 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v4 then
+	if TypeofResult == Str3 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v4, TypeofResult)
+		return false, string.format("%s expected, got %s", Str3, TypeofResult)
 	end
 end
 
-local v5 = "string"
+local Str4 = "string"
 
 local function v12(p1)
-	-- upvalues: Typeof1 (copy), v5 (copy)
+	-- upvalues: Typeof1 (copy), Str4 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v5 then
+	if TypeofResult == Str4 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v5, TypeofResult)
+		return false, string.format("%s expected, got %s", Str4, TypeofResult)
 	end
 end
 
-local v6 = "table"
+local Str5 = "table"
 
 local function v14(p1)
-	-- upvalues: Typeof1 (copy), v6 (copy)
+	-- upvalues: Typeof1 (copy), Str5 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v6 then
+	if TypeofResult == Str5 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v6, TypeofResult)
+		return false, string.format("%s expected, got %s", Str5, TypeofResult)
 	end
 end
 
-local v7 = "userdata"
+local Str6 = "userdata"
 
 local function Userdata(p1)
-	-- upvalues: Typeof1 (copy), v7 (copy)
+	-- upvalues: Typeof1 (copy), Str6 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v7 then
+	if TypeofResult == Str6 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v7, TypeofResult)
+		return false, string.format("%s expected, got %s", Str6, TypeofResult)
 	end
 end
 
-local v8 = "Axes"
+local Str7 = "Axes"
 
 local function Axes(p1)
-	-- upvalues: Typeof1 (copy), v8 (copy)
+	-- upvalues: Typeof1 (copy), Str7 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v8 then
+	if TypeofResult == Str7 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v8, TypeofResult)
+		return false, string.format("%s expected, got %s", Str7, TypeofResult)
 	end
 end
 
-local v9 = "BrickColor"
+local Str8 = "BrickColor"
 
 local function v20(p1)
-	-- upvalues: Typeof1 (copy), v9 (copy)
+	-- upvalues: Typeof1 (copy), Str8 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v9 then
+	if TypeofResult == Str8 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v9, TypeofResult)
+		return false, string.format("%s expected, got %s", Str8, TypeofResult)
 	end
 end
 
-local v10 = "CFrame"
+local Str9 = "CFrame"
 
 local function v22(p1)
-	-- upvalues: Typeof1 (copy), v10 (copy)
+	-- upvalues: Typeof1 (copy), Str9 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v10 then
+	if TypeofResult == Str9 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v10, TypeofResult)
+		return false, string.format("%s expected, got %s", Str9, TypeofResult)
 	end
 end
 
-local v11 = "Color3"
+local Str10 = "Color3"
 
 local function v24(p1)
-	-- upvalues: Typeof1 (copy), v11 (copy)
+	-- upvalues: Typeof1 (copy), Str10 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v11 then
+	if TypeofResult == Str10 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v11, TypeofResult)
+		return false, string.format("%s expected, got %s", Str10, TypeofResult)
 	end
 end
 
-local v12 = "ColorSequence"
+local Str11 = "ColorSequence"
 
 local function ColorSequence(p1)
-	-- upvalues: Typeof1 (copy), v12 (copy)
+	-- upvalues: Typeof1 (copy), Str11 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v12 then
+	if TypeofResult == Str11 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v12, TypeofResult)
+		return false, string.format("%s expected, got %s", Str11, TypeofResult)
 	end
 end
 
-local v13 = "ColorSequenceKeypoint"
+local Str12 = "ColorSequenceKeypoint"
 
 local function ColorSequenceKeypoint(p1)
-	-- upvalues: Typeof1 (copy), v13 (copy)
+	-- upvalues: Typeof1 (copy), Str12 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v13 then
+	if TypeofResult == Str12 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v13, TypeofResult)
+		return false, string.format("%s expected, got %s", Str12, TypeofResult)
 	end
 end
 
-local v14 = "DockWidgetPluginGuiInfo"
+local Str13 = "DockWidgetPluginGuiInfo"
 
 local function DockWidgetPluginGuiInfo(p1)
-	-- upvalues: Typeof1 (copy), v14 (copy)
+	-- upvalues: Typeof1 (copy), Str13 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v14 then
+	if TypeofResult == Str13 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v14, TypeofResult)
+		return false, string.format("%s expected, got %s", Str13, TypeofResult)
 	end
 end
 
-local v15 = "Faces"
+local Str14 = "Faces"
 
 local function Faces(p1)
-	-- upvalues: Typeof1 (copy), v15 (copy)
+	-- upvalues: Typeof1 (copy), Str14 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v15 then
+	if TypeofResult == Str14 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v15, TypeofResult)
+		return false, string.format("%s expected, got %s", Str14, TypeofResult)
 	end
 end
 
-local v16 = "Instance"
+local Str15 = "Instance"
 
 local function v34(p1)
-	-- upvalues: Typeof1 (copy), v16 (copy)
+	-- upvalues: Typeof1 (copy), Str15 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v16 then
+	if TypeofResult == Str15 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v16, TypeofResult)
+		return false, string.format("%s expected, got %s", Str15, TypeofResult)
 	end
 end
 
-local v17 = "NumberRange"
+local Str16 = "NumberRange"
 
 local function v36(p1)
-	-- upvalues: Typeof1 (copy), v17 (copy)
+	-- upvalues: Typeof1 (copy), Str16 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v17 then
+	if TypeofResult == Str16 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v17, TypeofResult)
+		return false, string.format("%s expected, got %s", Str16, TypeofResult)
 	end
 end
 
-local v18 = "NumberSequence"
+local Str17 = "NumberSequence"
 
 local function NumberSequence(p1)
-	-- upvalues: Typeof1 (copy), v18 (copy)
+	-- upvalues: Typeof1 (copy), Str17 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v18 then
+	if TypeofResult == Str17 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v18, TypeofResult)
+		return false, string.format("%s expected, got %s", Str17, TypeofResult)
 	end
 end
 
-local v19 = "NumberSequenceKeypoint"
+local Str18 = "NumberSequenceKeypoint"
 
 local function NumberSequenceKeypoint(p1)
-	-- upvalues: Typeof1 (copy), v19 (copy)
+	-- upvalues: Typeof1 (copy), Str18 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v19 then
+	if TypeofResult == Str18 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v19, TypeofResult)
+		return false, string.format("%s expected, got %s", Str18, TypeofResult)
 	end
 end
 
-local v20 = "PathWaypoint"
+local Str19 = "PathWaypoint"
 
 local function PathWaypoint(p1)
-	-- upvalues: Typeof1 (copy), v20 (copy)
+	-- upvalues: Typeof1 (copy), Str19 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v20 then
+	if TypeofResult == Str19 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v20, TypeofResult)
+		return false, string.format("%s expected, got %s", Str19, TypeofResult)
 	end
 end
 
-local v21 = "PhysicalProperties"
+local Str20 = "PhysicalProperties"
 
 local function PhysicalProperties(p1)
-	-- upvalues: Typeof1 (copy), v21 (copy)
+	-- upvalues: Typeof1 (copy), Str20 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v21 then
+	if TypeofResult == Str20 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v21, TypeofResult)
+		return false, string.format("%s expected, got %s", Str20, TypeofResult)
 	end
 end
 
-local v22 = "Random"
+local Str21 = "Random"
 
 local function v46(p1)
-	-- upvalues: Typeof1 (copy), v22 (copy)
+	-- upvalues: Typeof1 (copy), Str21 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v22 then
+	if TypeofResult == Str21 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v22, TypeofResult)
+		return false, string.format("%s expected, got %s", Str21, TypeofResult)
 	end
 end
 
-local v23 = "Ray"
+local Str22 = "Ray"
 
 local function v48(p1)
-	-- upvalues: Typeof1 (copy), v23 (copy)
+	-- upvalues: Typeof1 (copy), Str22 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v23 then
+	if TypeofResult == Str22 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v23, TypeofResult)
+		return false, string.format("%s expected, got %s", Str22, TypeofResult)
 	end
 end
 
-local v24 = "Rect"
+local Str23 = "Rect"
 
 local function v50(p1)
-	-- upvalues: Typeof1 (copy), v24 (copy)
+	-- upvalues: Typeof1 (copy), Str23 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v24 then
+	if TypeofResult == Str23 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v24, TypeofResult)
+		return false, string.format("%s expected, got %s", Str23, TypeofResult)
 	end
 end
 
-local v25 = "Region3"
+local Str24 = "Region3"
 
 local function v52(p1)
-	-- upvalues: Typeof1 (copy), v25 (copy)
+	-- upvalues: Typeof1 (copy), Str24 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v25 then
+	if TypeofResult == Str24 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v25, TypeofResult)
+		return false, string.format("%s expected, got %s", Str24, TypeofResult)
 	end
 end
 
-local v26 = "Region3int16"
+local Str25 = "Region3int16"
 
 local function Region3int16(p1)
-	-- upvalues: Typeof1 (copy), v26 (copy)
+	-- upvalues: Typeof1 (copy), Str25 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v26 then
+	if TypeofResult == Str25 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v26, TypeofResult)
+		return false, string.format("%s expected, got %s", Str25, TypeofResult)
 	end
 end
 
-local v27 = "TweenInfo"
+local Str26 = "TweenInfo"
 
 local function v56(p1)
-	-- upvalues: Typeof1 (copy), v27 (copy)
+	-- upvalues: Typeof1 (copy), Str26 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v27 then
+	if TypeofResult == Str26 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v27, TypeofResult)
+		return false, string.format("%s expected, got %s", Str26, TypeofResult)
 	end
 end
 
-local v28 = "UDim"
+local Str27 = "UDim"
 
 local function v58(p1)
-	-- upvalues: Typeof1 (copy), v28 (copy)
+	-- upvalues: Typeof1 (copy), Str27 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v28 then
+	if TypeofResult == Str27 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v28, TypeofResult)
+		return false, string.format("%s expected, got %s", Str27, TypeofResult)
 	end
 end
 
-local v29 = "UDim2"
+local Str28 = "UDim2"
 
 local function v60(p1)
-	-- upvalues: Typeof1 (copy), v29 (copy)
+	-- upvalues: Typeof1 (copy), Str28 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v29 then
+	if TypeofResult == Str28 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v29, TypeofResult)
+		return false, string.format("%s expected, got %s", Str28, TypeofResult)
 	end
 end
 
-local v30 = "Vector2"
+local Str29 = "Vector2"
 
 local function v62(p1)
-	-- upvalues: Typeof1 (copy), v30 (copy)
+	-- upvalues: Typeof1 (copy), Str29 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v30 then
+	if TypeofResult == Str29 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v30, TypeofResult)
+		return false, string.format("%s expected, got %s", Str29, TypeofResult)
 	end
 end
 
-local v31 = "Vector3"
+local Str30 = "Vector3"
 
 local function v64(p1)
-	-- upvalues: Typeof1 (copy), v31 (copy)
+	-- upvalues: Typeof1 (copy), Str30 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v31 then
+	if TypeofResult == Str30 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v31, TypeofResult)
+		return false, string.format("%s expected, got %s", Str30, TypeofResult)
 	end
 end
 
-local v32 = "Vector3int16"
+local Str31 = "Vector3int16"
 
 local function Vector3int16(p1)
-	-- upvalues: Typeof1 (copy), v32 (copy)
+	-- upvalues: Typeof1 (copy), Str31 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v32 then
+	if TypeofResult == Str31 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v32, TypeofResult)
+		return false, string.format("%s expected, got %s", Str31, TypeofResult)
 	end
 end
 
-local v33 = "Enum"
+local Str32 = "Enum"
 
 local function v68(p1)
-	-- upvalues: Typeof1 (copy), v33 (copy)
+	-- upvalues: Typeof1 (copy), Str32 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v33 then
+	if TypeofResult == Str32 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v33, TypeofResult)
+		return false, string.format("%s expected, got %s", Str32, TypeofResult)
 	end
 end
 
-local v34 = "EnumItem"
+local Str33 = "EnumItem"
 
 local function EnumItem(p1)
-	-- upvalues: Typeof1 (copy), v34 (copy)
+	-- upvalues: Typeof1 (copy), Str33 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v34 then
+	if TypeofResult == Str33 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v34, TypeofResult)
+		return false, string.format("%s expected, got %s", Str33, TypeofResult)
 	end
 end
 
-local v35 = "RBXScriptSignal"
+local Str34 = "RBXScriptSignal"
 
 local function RBXScriptSignal(p1)
-	-- upvalues: Typeof1 (copy), v35 (copy)
+	-- upvalues: Typeof1 (copy), Str34 (copy)
 	local TypeofResult = Typeof1(p1)
 	
-	if TypeofResult == v35 then
+	if TypeofResult == Str34 then
 		return true
 	else
-		return false, string.format("%s expected, got %s", v35, TypeofResult)
+		return false, string.format("%s expected, got %s", Str34, TypeofResult)
 	end
 end
 
-local v36 = "RBXScriptConnection"
-local TModule = {
+local Str35 = "RBXScriptConnection"
+local Module = {
 	any = any,
 	boolean = Boolean,
 	thread = Thread,
@@ -535,81 +538,81 @@ local TModule = {
 	EnumItem = EnumItem,
 	RBXScriptSignal = RBXScriptSignal,
 	RBXScriptConnection = function(p1)
-		-- upvalues: Typeof1 (copy), v36 (copy)
+		-- upvalues: Typeof1 (copy), Str35 (copy)
 		local TypeofResult = Typeof1(p1)
 		
-		if TypeofResult == v36 then
+		if TypeofResult == Str35 then
 			return true
 		else
-			return false, string.format("%s expected, got %s", v36, TypeofResult)
+			return false, string.format("%s expected, got %s", Str35, TypeofResult)
 		end
 	end
 }
 
-function TModule.literal(...)
-	-- upvalues: TModule (copy)
+function Module.literal(...)
+	-- upvalues: Module (copy)
 	local Selected = select("#", ...)
 	
 	if Selected == 1 then
-		local v37 = (...)
+		local v1 = (...)
 		
 		return function(p1)
-			-- upvalues: v37 (copy)
-			if p1 == v37 then
+			-- upvalues: v1 (copy)
+			if p1 == v1 then
 				return true
 			else
-				return false, string.format("expected %s, got %s", tostring(v37), (tostring(p1)))
+				return false, string.format("expected %s, got %s", tostring(v1), (tostring(p1)))
 			end
 		end
 	end
 	local LiteralResults = {}
 	
 	for i = 1, Selected do
-		LiteralResults[i] = TModule.literal((select(i, ...)))
+		LiteralResults[i] = Module.literal((select(i, ...)))
 	end
-	return TModule.union(unpack(LiteralResults))
+	return Module.union(unpack(LiteralResults))
 end
 
-TModule.exactly = TModule.literal
+Module.exactly = Module.literal
 
-function TModule.keyOf(List)
-	-- upvalues: TModule (copy)
-	local t = {}
+function Module.keyOf(List)
+	-- upvalues: Module (copy)
+	local T = {}
 	
 	for i in pairs(List) do
-		t[#t + 1] = i
+		T[#T + 1] = i
 	end
-	return TModule.literal(unpack(t))
+	return Module.literal(unpack(T))
 end
 
-function TModule.valueOf(List)
-	-- upvalues: TModule (copy)
-	local t = {}
+function Module.valueOf(List)
+	-- upvalues: Module (copy)
+	local T = {}
 	
-	for _, value in pairs(List) do
-		t[#t + 1] = value
+	for _, Value in pairs(List) do
+		T[#T + 1] = Value
 	end
-	return TModule.literal(unpack(t))
+	return Module.literal(unpack(T))
 end
 
-function TModule.integer(p1: number)
-	-- upvalues: TModule (copy)
-	local NumberResult, NumberResult2 = TModule.number(p1)
+function Module.integer(A: number)
+	-- upvalues: Module (copy)
+	local NumberResult, NumberResult2 = Module.number(A)
 	
 	if not NumberResult then
 		return false, NumberResult2 or ""
-	elseif p1 % 1 == 0 then
+	elseif A % 1 == 0 then
 		return true
 	else
-		return false, string.format("integer expected, got %s", p1)
+		return false, string.format("integer expected, got %s", A)
 	end
 end
 
-function TModule.numberMin(p1)
-	-- upvalues: TModule (copy)
+function Module.numberMin(p1)
+	-- upvalues: Module (copy)
 	return function(p2)
-		-- upvalues: TModule (upval), p1 (copy)
-		local NumberResult, NumberResult2 = TModule.number(p2)
+		-- upvalues: Module (upval), p1 (copy)
+		local NumberResult, NumberResult2 = Module.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -621,11 +624,11 @@ function TModule.numberMin(p1)
 	end
 end
 
-function TModule.numberMax(p1)
-	-- upvalues: TModule (copy)
+function Module.numberMax(p1)
+	-- upvalues: Module (copy)
 	return function(p2)
-		-- upvalues: TModule (upval), p1 (copy)
-		local NumberResult, NumberResult2 = TModule.number(p2)
+		-- upvalues: Module (upval), p1 (copy)
+		local NumberResult, NumberResult2 = Module.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2
@@ -637,11 +640,11 @@ function TModule.numberMax(p1)
 	end
 end
 
-function TModule.numberMinExclusive(p1)
-	-- upvalues: TModule (copy)
+function Module.numberMinExclusive(p1)
+	-- upvalues: Module (copy)
 	return function(p2)
-		-- upvalues: TModule (upval), p1 (copy)
-		local NumberResult, NumberResult2 = TModule.number(p2)
+		-- upvalues: Module (upval), p1 (copy)
+		local NumberResult, NumberResult2 = Module.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -653,11 +656,11 @@ function TModule.numberMinExclusive(p1)
 	end
 end
 
-function TModule.numberMaxExclusive(p1)
-	-- upvalues: TModule (copy)
+function Module.numberMaxExclusive(p1)
+	-- upvalues: Module (copy)
 	return function(p2)
-		-- upvalues: TModule (upval), p1 (copy)
-		local NumberResult, NumberResult2 = TModule.number(p2)
+		-- upvalues: Module (upval), p1 (copy)
+		local NumberResult, NumberResult2 = Module.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -669,14 +672,14 @@ function TModule.numberMaxExclusive(p1)
 	end
 end
 
-TModule.numberPositive = TModule.numberMinExclusive(0)
-TModule.numberNegative = TModule.numberMaxExclusive(0)
+Module.numberPositive = Module.numberMinExclusive(0)
+Module.numberNegative = Module.numberMaxExclusive(0)
 
-function TModule.numberConstrained(p1, p2)
-	-- upvalues: TModule (copy)
-	assert(TModule.number(p1) and TModule.number(p2))
-	local NumberMinResult = TModule.numberMin(p1)
-	local NumberMaxResult = TModule.numberMax(p2)
+function Module.numberConstrained(p1, p2)
+	-- upvalues: Module (copy)
+	assert(Module.number(p1) and Module.number(p2))
+	local NumberMinResult = Module.numberMin(p1)
+	local NumberMaxResult = Module.numberMax(p2)
 	
 	return function(p3)
 		-- upvalues: NumberMinResult (copy), NumberMaxResult (copy)
@@ -695,11 +698,11 @@ function TModule.numberConstrained(p1, p2)
 	end
 end
 
-function TModule.numberConstrainedExclusive(p1, p2)
-	-- upvalues: TModule (copy)
-	assert(TModule.number(p1) and TModule.number(p2))
-	local NumberMinExclusiveResult = TModule.numberMinExclusive(p1)
-	local NumberMaxExclusiveResult = TModule.numberMaxExclusive(p2)
+function Module.numberConstrainedExclusive(p1, p2)
+	-- upvalues: Module (copy)
+	assert(Module.number(p1) and Module.number(p2))
+	local NumberMinExclusiveResult = Module.numberMinExclusive(p1)
+	local NumberMaxExclusiveResult = Module.numberMaxExclusive(p2)
 	
 	return function(p3)
 		-- upvalues: NumberMinExclusiveResult (copy), NumberMaxExclusiveResult (copy)
@@ -718,16 +721,16 @@ function TModule.numberConstrainedExclusive(p1, p2)
 	end
 end
 
-function TModule.match(Pattern)
-	-- upvalues: TModule (copy)
-	assert(TModule.string(Pattern))
+function Module.match(Pattern)
+	-- upvalues: Module (copy)
+	assert(Module.string(Pattern))
 	
 	return function(Text: string)
-		-- upvalues: TModule (upval), Pattern (copy)
-		local v38, v39 = TModule.string(Text)
+		-- upvalues: Module (upval), Pattern (copy)
+		local v2, v3 = Module.string(Text)
 		
-		if not v38 then
-			return false, v39
+		if not v2 then
+			return false, v3
 		elseif string.match(Text, Pattern) == nil then
 			return false, string.format("\"%s\" failed to match pattern \"%s\"", Text, Pattern)
 		else
@@ -736,9 +739,9 @@ function TModule.match(Pattern)
 	end
 end
 
-function TModule.optional(Callback)
-	-- upvalues: TModule (copy)
-	assert(TModule.callback(Callback))
+function Module.optional(Callback)
+	-- upvalues: Module (copy)
+	assert(Module.callback(Callback))
 	
 	return function(p1)
 		-- upvalues: Callback (copy)
@@ -755,36 +758,36 @@ function TModule.optional(Callback)
 	end
 end
 
-function TModule.tuple(...)
-	local list = { ... }
+function Module.tuple(...)
+	local List = { ... }
 	
 	return function(...)
-		-- upvalues: list (copy)
-		local list1 = { ... }
-		local v38 = nil
+		-- upvalues: List (copy)
+		local List1 = { ... }
+		local v2 = nil
 		
-		for i = 1, #list do
-			local v39
-			v39, v115 = list[i](list1[i])
+		for i = 1, #List do
+			local v3
+			v3, v115 = List[i](List1[i])
 			
-			if v39 == false then
-				return false, string.format("Bad tuple index #%s:\n\t%s", i, v38 or "")
+			if v3 == false then
+				return false, string.format("Bad tuple index #%s:\n\t%s", i, v2 or "")
 			end
 		end
 		return true
 	end
 end
 
-function TModule.keys(Callback)
-	-- upvalues: TModule (copy)
-	assert(TModule.callback(Callback))
+function Module.keys(Callback)
+	-- upvalues: Module (copy)
+	assert(Module.callback(Callback))
 	
 	return function(List)
-		-- upvalues: TModule (upval), Callback (copy)
-		local v38, v39 = TModule.table(List)
+		-- upvalues: Module (upval), Callback (copy)
+		local v2, v3 = Module.table(List)
 		
-		if v38 == false then
-			return false, v39 or ""
+		if v2 == false then
+			return false, v3 or ""
 		end
 		local CallbackResult2 = nil
 		for i in pairs(List) do
@@ -799,21 +802,21 @@ function TModule.keys(Callback)
 	end
 end
 
-function TModule.values(Callback)
-	-- upvalues: TModule (copy)
-	assert(TModule.callback(Callback))
+function Module.values(Callback)
+	-- upvalues: Module (copy)
+	assert(Module.callback(Callback))
 	
 	return function(List)
-		-- upvalues: TModule (upval), Callback (copy)
-		local v38, v39 = TModule.table(List)
+		-- upvalues: Module (upval), Callback (copy)
+		local v2, v3 = Module.table(List)
 		
-		if v38 == false then
-			return false, v39 or ""
+		if v2 == false then
+			return false, v3 or ""
 		end
 		local CallbackResult2 = nil
-		for i, value in pairs(List) do
+		for i, Value in pairs(List) do
 			local CallbackResult
-			CallbackResult, CallbackResult2 = Callback(value)
+			CallbackResult, CallbackResult2 = Callback(Value)
 			
 			if CallbackResult == false then
 				return false, string.format("bad value for key %s:\n\t%s", tostring(i), CallbackResult2 or "")
@@ -823,11 +826,11 @@ function TModule.values(Callback)
 	end
 end
 
-function TModule.map(Any, Callback)
-	-- upvalues: TModule (copy)
-	assert(TModule.callback(Any), TModule.callback(Callback))
-	local KeysResult = TModule.keys(Any)
-	local ValuesResult = TModule.values(Callback)
+function Module.map(Any, Callback)
+	-- upvalues: Module (copy)
+	assert(Module.callback(Any), Module.callback(Callback))
+	local KeysResult = Module.keys(Any)
+	local ValuesResult = Module.values(Callback)
 	
 	return function(p1)
 		-- upvalues: KeysResult (copy), ValuesResult (copy)
@@ -846,12 +849,12 @@ function TModule.map(Any, Callback)
 	end
 end
 
-local KeysResult = TModule.keys(TModule.integer)
+local KeysResult = Module.keys(Module.integer)
 
-function TModule.array(Callback)
-	-- upvalues: TModule (copy), KeysResult (copy)
-	assert(TModule.callback(Callback))
-	local ValuesResult = TModule.values(Callback)
+function Module.array(Callback)
+	-- upvalues: Module (copy), KeysResult (copy)
+	assert(Module.callback(Callback))
+	local ValuesResult = Module.values(Callback)
 	
 	return function(List)
 		-- upvalues: KeysResult (upval), ValuesResult (copy)
@@ -880,17 +883,17 @@ function TModule.array(Callback)
 	end
 end
 
-local ArrayResult = TModule.array(TModule.callback)
+local ArrayResult = Module.array(Module.callback)
 
-function TModule.union(...)
+function Module.union(...)
 	-- upvalues: ArrayResult (copy)
-	local list = { ... }
-	assert(ArrayResult(list))
+	local List = { ... }
+	assert(ArrayResult(List))
 	
 	return function(p1)
-		-- upvalues: list (copy)
-		for _, value in pairs(list) do
-			if value(p1) then
+		-- upvalues: List (copy)
+		for _, Value in pairs(List) do
+			if Value(p1) then
 				return true
 			end
 		end
@@ -898,95 +901,95 @@ function TModule.union(...)
 	end
 end
 
-TModule.some = TModule.union
+Module.some = Module.union
 
-function TModule.intersection(...)
+function Module.intersection(...)
 	-- upvalues: ArrayResult (copy)
-	local list = { ... }
-	assert(ArrayResult(list))
+	local List = { ... }
+	assert(ArrayResult(List))
 	
 	return function(p1)
-		-- upvalues: list (copy)
-		local v38 = nil
-		for _, value in pairs(list) do
-			local v39
-			v39, v139 = value(p1)
+		-- upvalues: List (copy)
+		local v2 = nil
+		for _, Value in pairs(List) do
+			local v3
+			v3, v139 = Value(p1)
 			
-			if not v39 then
-				return false, v38 or ""
+			if not v3 then
+				return false, v2 or ""
 			end
 		end
 		return true
 	end
 end
 
-TModule.every = TModule.intersection
-local MapResult = TModule.map(TModule.any, TModule.callback)
+Module.every = Module.intersection
+local MapResult = Module.map(Module.any, Module.callback)
 
-function TModule.interface(p1)
-	-- upvalues: MapResult (copy), TModule (copy)
+function Module.interface(p1)
+	-- upvalues: MapResult (copy), Module (copy)
 	assert(MapResult(p1))
 	
 	return function(p2)
-		-- upvalues: TModule (upval), p1 (copy)
-		local v38, v39 = TModule.table(p2)
+		-- upvalues: Module (upval), p1 (copy)
+		local v2, v3 = Module.table(p2)
 		
-		if v38 == false then
-			return false, v39 or ""
+		if v2 == false then
+			return false, v3 or ""
 		end
-		local v40 = nil
-		for i, value in pairs(p1) do
-			local v41
-			v41, v143 = value(p2[i])
+		local v4 = nil
+		for i, Value in pairs(p1) do
+			local v5
+			v5, v143 = Value(p2[i])
 			
-			if v41 == false then
-				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v40 or "")
+			if v5 == false then
+				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v4 or "")
 			end
 		end
 		return true
 	end
 end
 
-function TModule.strictInterface(p2)
-	-- upvalues: MapResult (copy), TModule (copy)
+function Module.strictInterface(p2)
+	-- upvalues: MapResult (copy), Module (copy)
 	assert(MapResult(p2))
 	
 	return function(List)
-		-- upvalues: TModule (upval), p2 (copy)
-		local v38, v39 = TModule.table(List)
+		-- upvalues: Module (upval), p2 (copy)
+		local v2, v3 = Module.table(List)
 		
-		if v38 == false then
-			return false, v39 or ""
+		if v2 == false then
+			return false, v3 or ""
 		end
-		local v40 = nil
-		for i, value in pairs(p2) do
-			local v41
-			v41, v147 = value(List[i])
+		local v4 = nil
+		for i, Value in pairs(p2) do
+			local v5
+			v5, v147 = Value(List[i])
 			
-			if v41 == false then
-				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v40 or "")
+			if v5 == false then
+				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v4 or "")
 			end
 		end
-		for i1 in pairs(List) do
-			if not p2[i1] then
-				return false, string.format("[interface] unexpected field '%s'", (tostring(i1)))
+		for i in pairs(List) do
+			if not p2[i] then
+				return false, string.format("[interface] unexpected field '%s'", (tostring(i)))
 			end
 		end
 		return true
 	end
 end
 
-function TModule.instanceOf(ClassName, p3)
-	-- upvalues: TModule (copy)
-	assert(TModule.string(ClassName))
-	local ChildrenResult = if p3 == nil then nil else TModule.children(p3)
+function Module.instanceOf(ClassName, p3)
+	-- upvalues: Module (copy)
+	assert(Module.string(ClassName))
+	local ChildrenResult = if p3 == nil then nil else Module.children(p3)
 	
 	return function(p4)
-		-- upvalues: TModule (upval), ClassName (copy), ChildrenResult (ref)
-		local v42, v43 = TModule.Instance(p4)
+		-- upvalues: Module (upval), ClassName (copy), ChildrenResult (ref)
+		local v6, v7 = Module.Instance(p4)
 		
-		if not v42 then
-			return false, v43 or ""
+		if not v6 then
+			return false, v7 or ""
 		end
 		if p4.ClassName ~= ClassName then
 			return false, string.format("%s expected, got %s", ClassName, p4.ClassName)
@@ -1002,19 +1005,19 @@ function TModule.instanceOf(ClassName, p3)
 	end
 end
 
-TModule.instance = TModule.instanceOf
+Module.instance = Module.instanceOf
 
-function TModule.instanceIsA(ClassName, p3)
-	-- upvalues: TModule (copy)
-	assert(TModule.string(ClassName))
-	local ChildrenResult = if p3 == nil then nil else TModule.children(p3)
+function Module.instanceIsA(ClassName, p3)
+	-- upvalues: Module (copy)
+	assert(Module.string(ClassName))
+	local ChildrenResult = if p3 == nil then nil else Module.children(p3)
 	
 	return function(Object)
-		-- upvalues: TModule (upval), ClassName (copy), ChildrenResult (ref)
-		local v42, v43 = TModule.Instance(Object)
+		-- upvalues: Module (upval), ClassName (copy), ChildrenResult (ref)
+		local v6, v7 = Module.Instance(Object)
 		
-		if not v42 then
-			return false, v43 or ""
+		if not v6 then
+			return false, v7 or ""
 		end
 		if not Object:IsA(ClassName) then
 			return false, string.format("%s expected, got %s", ClassName, Object.ClassName)
@@ -1030,13 +1033,13 @@ function TModule.instanceIsA(ClassName, p3)
 	end
 end
 
-function TModule.enum(EnumType)
-	-- upvalues: TModule (copy)
-	assert(TModule.Enum(EnumType))
+function Module.enum(EnumType)
+	-- upvalues: Module (copy)
+	assert(Module.Enum(EnumType))
 	
 	return function(p3)
-		-- upvalues: TModule (upval), EnumType (copy)
-		local EnumItemResult, EnumItemResult2 = TModule.EnumItem(p3)
+		-- upvalues: Module (upval), EnumType (copy)
+		local EnumItemResult, EnumItemResult2 = Module.EnumItem(p3)
 		
 		if not EnumItemResult then
 			return false, EnumItemResult2
@@ -1048,9 +1051,9 @@ function TModule.enum(EnumType)
 	end
 end
 
-local TupleResult = TModule.tuple(TModule.callback, TModule.callback)
+local TupleResult = Module.tuple(Module.callback, Module.callback)
 
-function TModule.wrap(Callback1, Callback)
+function Module.wrap(Callback1, Callback)
 	-- upvalues: TupleResult (copy)
 	assert(TupleResult(Callback1, Callback))
 	
@@ -1062,50 +1065,50 @@ function TModule.wrap(Callback1, Callback)
 	end
 end
 
-function TModule.strict(Callback)
+function Module.strict(Callback)
 	return function(...)
 		-- upvalues: Callback (copy)
 		assert(Callback(...))
 	end
 end
 
-local MapResult1 = TModule.map(TModule.string, TModule.callback)
+local MapResult1 = Module.map(Module.string, Module.callback)
 
-function TModule.children(p3)
-	-- upvalues: MapResult1 (copy), TModule (copy)
+function Module.children(p3)
+	-- upvalues: MapResult1 (copy), Module (copy)
 	assert(MapResult1(p3))
 	
 	return function(Object)
-		-- upvalues: TModule (upval), p3 (copy)
-		local v42, v43 = TModule.Instance(Object)
+		-- upvalues: Module (upval), p3 (copy)
+		local v6, v7 = Module.Instance(Object)
 		
-		if not v42 then
-			return false, v43 or ""
+		if not v6 then
+			return false, v7 or ""
 		end
-		local t = {}
+		local T = {}
 		local Name = nil
 		
-		for i, child in pairs(Object:GetChildren()) do
-			Name = child.Name
+		for i, Child in pairs(Object:GetChildren()) do
+			Name = Child.Name
 			
 			if p3[Name] then
-				if t[Name] then
+				if T[Name] then
 					return false, string.format("Cannot process multiple children with the same name \"%s\"", Name)
 				end
-				t[Name] = child
+				T[Name] = Child
 			end
 		end
-		local v44 = nil
-		for i, value in pairs(p3) do
-			local v45
-			v45, v165 = value(t[i])
+		local v8 = nil
+		for i, Value in pairs(p3) do
+			local v9
+			v9, v165 = Value(T[i])
 			
-			if not v45 then
-				return false, string.format("[%s.%s] %s", Object:GetFullName(), i, v44 or "")
+			if not v9 then
+				return false, string.format("[%s.%s] %s", Object:GetFullName(), i, v8 or "")
 			end
 		end
 		return true
 	end
 end
 
-return TModule
+return Module

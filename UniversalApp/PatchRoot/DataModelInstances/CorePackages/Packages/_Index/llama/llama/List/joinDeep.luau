@@ -1,10 +1,13 @@
-﻿local NoneModule = require(script.Parent.Parent.None)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local NoneModule = require(script.Parent.Parent.None)
 local CopyDeepModule = require(script.Parent.copyDeep)
 
 local function joinDeep(...)
 	-- upvalues: CopyDeepModule (copy), joinDeep (copy), NoneModule (copy)
-	local t = {}
-	local Count = 1
+	local T = {}
+	local Index = 1
 	
 	for i = 1, select("#", ...) do
 		local Selected = select(i, ...)
@@ -12,19 +15,19 @@ local function joinDeep(...)
 		if Selected then
 			for i1 = 1, #Selected do
 				if type(Selected[i1]) == "table" then
-					if t[Count] == nil or type(t[Count] ~= "table") then
-						t[Count] = CopyDeepModule(Selected[i1])
+					if T[Index] == nil or type(T[Index] ~= "table") then
+						T[Index] = CopyDeepModule(Selected[i1])
 					else
-						t[Count] = joinDeep(t[Count], Selected[i1])
+						T[Index] = joinDeep(T[Index], Selected[i1])
 					end
 				elseif Selected[i1] ~= NoneModule then
-					t[Count] = Selected[i1]
+					T[Index] = Selected[i1]
 				end
-				Count += 1
+				Index += 1
 			end
 		end
 	end
-	return t
+	return T
 end
 
 return joinDeep

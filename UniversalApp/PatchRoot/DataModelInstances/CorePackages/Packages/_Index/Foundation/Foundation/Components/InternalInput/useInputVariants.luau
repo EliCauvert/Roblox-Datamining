@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
@@ -7,15 +10,15 @@ local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext
 
 local function variantsFactory(p1)
 	-- upvalues: InputSizeModule (copy)
-	local Ceiled = math.ceil(p1.Stroke.Standard)
+	local CeiledStandard = math.ceil(p1.Stroke.Standard)
 	
 	return {
 		common = {
 			container = {
 				tag = "row align-x-left align-y-top auto-xy",
-				padding = UDim.new(0, Ceiled)
+				padding = UDim.new(0, CeiledStandard)
 			},
-			input = { stroke = { thickness = Ceiled } }
+			input = { stroke = { thickness = CeiledStandard } }
 		},
 		sizes = {
 			[InputSizeModule.XSmall] = { container = { tag = "gap-medium" } },

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -12,7 +15,7 @@ local BindModule = require(Parent.Utility.bind)
 local UseStyleModule = require(Parent.Core.Style.useStyle)
 local StyleDefaultsModule = require(script.Parent.StyleDefaults)
 
-local function _(p1)
+local function getCellDataKey(p1) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
 	return if p1.key == nil then p1.text else p1.key
 end
 
@@ -66,7 +69,7 @@ function DropdownMenu.didUpdate(p1, _, p2)
 end
 
 function DropdownMenu.init(p1)
-	-- upvalues: CryoModule (copy), BindModule (copy)
+	-- upvalues: CryoModule (copy), BindModule (copy), getCellDataKey (copy)
 	p1:setState({
 		menuOpen = false,
 		selectedKey = p1.props.defaultKey,
@@ -90,11 +93,11 @@ function DropdownMenu.init(p1)
 	end
 	
 	function p1.mapCellData(p2)
-		-- upvalues: CryoModule (upval), BindModule (upval), p1 (copy)
-		local Text = if p2.key == nil then p2.text else p2.key
+		-- upvalues: CryoModule (upval), BindModule (upval), p1 (copy), getCellDataKey (upval)
+		local CellDataKey = getCellDataKey(p2)
 		local JoinResult = CryoModule.Dictionary.join(p2, { key = CryoModule.None })
-		JoinResult.onActivated = BindModule(p1.onSelect, Text)
-		JoinResult.selected = p1.state.selectedKey == Text
+		JoinResult.onActivated = BindModule(p1.onSelect, CellDataKey)
+		JoinResult.selected = p1.state.selectedKey == CellDataKey
 		
 		return JoinResult
 	end
@@ -106,11 +109,11 @@ function DropdownMenu.init(p1)
 end
 
 function DropdownMenu.getDerivedStateFromProps(p1, p2)
-	-- upvalues: RoactModule (copy)
+	-- upvalues: RoactModule (copy), getCellDataKey (copy)
 	local Flag = false
 	
-	for _, cellData in p1.cellDatas do
-		if (if cellData.key == nil then cellData.text else cellData.key) == p2.selectedKey then
+	for _, CellData in p1.cellDatas do
+		if getCellDataKey(CellData) == p2.selectedKey then
 			Flag = true
 			break
 		end
@@ -127,8 +130,8 @@ function DropdownMenu.render(p3)
 	end)
 	local Placeholder = if Where == nil then p3.props.placeholder else MapResult[Where].text
 	local IsXAbove = p3.state.absoluteSize.X > 640
-	local ButtonStateColorMap = nil
-	local ContentStateColorMap = nil
+	local Map = nil
+	local Map1 = nil
 	
 	if p3.props.enableTokenOverride then
 		local ButtonDefault = p3.props.menuStateColors.buttonDefault
@@ -137,21 +140,21 @@ function DropdownMenu.render(p3)
 		if p3.props.errorState then
 			ButtonDefault = p3.props.menuStateColors.alert
 		end
-		ButtonStateColorMap = { [ControlStateModule.Default] = ButtonDefault }
-		ContentStateColorMap = { [ControlStateModule.Default] = ContentDefault }
+		Map = { [ControlStateModule.Default] = ButtonDefault }
+		Map1 = { [ControlStateModule.Default] = ContentDefault }
 	else
-		local v1 = "SecondaryDefault"
-		local SecondaryOnHover: string = if p3.state.menuOpen then v1 else "SecondaryOnHover"
+		local Str = "SecondaryDefault"
+		local SecondaryOnHover: string = if p3.state.menuOpen then Str else "SecondaryOnHover"
 		
 		if p3.props.errorState then
-			v1 = "Alert"
+			Str = "Alert"
 			SecondaryOnHover = "Alert"
 		end
-		ButtonStateColorMap = {
-			[ControlStateModule.Default] = v1,
+		Map = {
+			[ControlStateModule.Default] = Str,
 			[ControlStateModule.Hover] = SecondaryOnHover
 		}
-		ContentStateColorMap = { [ControlStateModule.Default] = "TextEmphasis" }
+		Map1 = { [ControlStateModule.Default] = "TextEmphasis" }
 	end
 	if p3.props.isForcedClosed and p3.state.menuOpen then
 		p3:setState({ menuOpen = false })
@@ -168,8 +171,8 @@ function DropdownMenu.render(p3)
 				userInteractionEnabled = true,
 				Size = UDim2.fromScale(1, 1),
 				buttonImage = ImagesModule["component_assets/circle_17_stroke_1"],
-				buttonStateColorMap = ButtonStateColorMap,
-				contentStateColorMap = ContentStateColorMap,
+				buttonStateColorMap = Map,
+				contentStateColorMap = Map1,
 				icon = p3.state.menuOpen and ImagesModule["truncate_arrows/actions_truncationCollapse"] or ImagesModule["truncate_arrows/actions_truncationExpand"],
 				text = Placeholder,
 				isDisabled = p3.props.isDisabled,
@@ -179,8 +182,6 @@ function DropdownMenu.render(p3)
 					-- upvalues: p3 (copy)
 					if p3.state.menuOpen then
 						p3.closeMenu()
-						
-						return
 					else
 						p3.openMenu()
 					end
@@ -204,7 +205,7 @@ function DropdownMenu.render(p3)
 				selectionOrder = if SelectionOrder then SelectionOrder + 1 else nil,
 				menuPositionFixed = p3.props.dropdownMenuListPositionFixed
 			}),
-			UISizeConstraint = IsXAbove and RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(300, 1e999) }) or nil
+			UISizeConstraint = IsXAbove and RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(300, math.huge) }) or nil
 		}) or nil
 	})
 end

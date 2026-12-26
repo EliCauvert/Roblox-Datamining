@@ -1,26 +1,44 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local BlockQuoteModule = require(CommonMark.node.BlockQuote)
+local BulletListModule = require(CommonMark.node.BulletList)
+local CodeModule = require(CommonMark.node.Code)
 local _ = require(CommonMark.node.CustomBlock)
 local _ = require(CommonMark.node.CustomNode)
 local _ = require(CommonMark.node.Delimited)
+local DocumentModule = require(CommonMark.node.Document)
+local EmphasisModule = require(CommonMark.node.Emphasis)
+local FencedCodeBlockModule = require(CommonMark.node.FencedCodeBlock)
+local HardLineBreakModule = require(CommonMark.node.HardLineBreak)
+local HeadingModule = require(CommonMark.node.Heading)
+local HtmlBlockModule = require(CommonMark.node.HtmlBlock)
+local HtmlInlineModule = require(CommonMark.node.HtmlInline)
+local ImageModule = require(CommonMark.node.Image)
+local IndentedCodeBlockModule = require(CommonMark.node.IndentedCodeBlock)
+local LinkModule = require(CommonMark.node.Link)
+local LinkReferenceDefinitionModule = require(CommonMark.node.LinkReferenceDefinition)
 local _ = require(CommonMark.node.ListBlock)
+local ListItemModule = require(CommonMark.node.ListItem)
 local _ = require(CommonMark.node.Node)
 
 return {
-	BlockQuote = require(CommonMark.node.BlockQuote),
-	BulletList = require(CommonMark.node.BulletList),
-	Code = require(CommonMark.node.Code),
-	Document = require(CommonMark.node.Document),
-	Emphasis = require(CommonMark.node.Emphasis),
-	FencedCodeBlock = require(CommonMark.node.FencedCodeBlock),
-	HardLineBreak = require(CommonMark.node.HardLineBreak),
-	Heading = require(CommonMark.node.Heading),
-	HtmlBlock = require(CommonMark.node.HtmlBlock),
-	HtmlInline = require(CommonMark.node.HtmlInline),
-	Image = require(CommonMark.node.Image),
-	IndentedCodeBlock = require(CommonMark.node.IndentedCodeBlock),
-	Link = require(CommonMark.node.Link),
-	LinkReferenceDefinition = require(CommonMark.node.LinkReferenceDefinition),
-	ListItem = require(CommonMark.node.ListItem),
+	BlockQuote = BlockQuoteModule,
+	BulletList = BulletListModule,
+	Code = CodeModule,
+	Document = DocumentModule,
+	Emphasis = EmphasisModule,
+	FencedCodeBlock = FencedCodeBlockModule,
+	HardLineBreak = HardLineBreakModule,
+	Heading = HeadingModule,
+	HtmlBlock = HtmlBlockModule,
+	HtmlInline = HtmlInlineModule,
+	Image = ImageModule,
+	IndentedCodeBlock = IndentedCodeBlockModule,
+	Link = LinkModule,
+	LinkReferenceDefinition = LinkReferenceDefinitionModule,
+	ListItem = ListItemModule,
 	OrderedList = require(CommonMark.node.OrderedList),
 	Paragraph = require(CommonMark.node.Paragraph),
 	SoftLineBreak = require(CommonMark.node.SoftLineBreak),

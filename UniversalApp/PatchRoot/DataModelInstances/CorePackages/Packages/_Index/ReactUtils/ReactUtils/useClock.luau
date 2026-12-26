@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("ReactUtils").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("ReactUtils").Parent.React)
 
 return function()
 	-- upvalues: ReactModule (copy)
@@ -8,7 +11,8 @@ return function()
 		local SpawnedThread = task.spawn(function()
 			-- upvalues: UseBindingResult2 (upval), UseBindingResult (upval)
 			while true do
-				UseBindingResult2(UseBindingResult:getValue() + task.wait())
+				local Elapsed = task.wait()
+				UseBindingResult2(UseBindingResult:getValue() + Elapsed)
 			end
 		end)
 		

@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local RoactFitComponents = DependenciesModule.RoactFitComponents
 local FitFrameOnAxis = RoactFitComponents.FitFrameOnAxis
 local Roact = DependenciesModule.Roact
@@ -25,7 +28,7 @@ function ChatBubbleContainer.render(p1)
 	-- upvalues: UIBlox (copy), Roact (copy), FitFrameOnAxis (copy), _Rect (copy), RoactFitComponents (copy)
 	return UIBlox.Style.withStyle(function(p2)
 		-- upvalues: p1 (copy), Roact (upval), FitFrameOnAxis (upval), _Rect (upval), RoactFitComponents (upval)
-		local Prop = p1.props[Roact.Children] or {}
+		local Property = p1.props[Roact.Children] or {}
 		local HasTail = p1.props.hasTail
 		local IsIncoming = p1.props.isIncoming
 		local IsPending = p1.props.isPending
@@ -66,7 +69,7 @@ function ChatBubbleContainer.render(p1)
 					p1.updateBubbleSize(Frame.AbsoluteSize)
 					p1.props[Roact.Change.AbsoluteSize](Frame)
 				end
-			}, Prop),
+			}, Property),
 			tail = Roact.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
 				AnchorPoint = IsIncoming and Vector2.new(0, 0) or Vector2.new(1, 0),

@@ -1,7 +1,10 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
 local ConstantsModule = require(Markdown.Parsers.Constants)
 local _ = require(Markdown.Types)
-local config = {
+local Config = {
 	BOLD = { char = "*", length = 1 },
 	BOLD_2 = { char = "*", length = 2 },
 	ITALIC = { char = "_", length = 1 },
@@ -9,10 +12,10 @@ local config = {
 	STRIKE = { char = "~", length = 1 },
 	INLINE_CODE = { char = "`", length = 1 }
 }
-local Utils = {
+local Module = {
 	getDelimiterInfo = function(p1)
-		-- upvalues: config (copy)
-		return config[p1]
+		-- upvalues: Config (copy)
+		return Config[p1]
 	end,
 	causesLineBreak = function(p1): boolean
 		return p1.name ~= "TEXT" or string.find(p1.text, "\n", 0, true) ~= nil
@@ -26,18 +29,18 @@ local Utils = {
 	addDelimiterMatch = function(p1, p2)
 		local Matches = p1.matches or {}
 		p1.matches = Matches
-		local v1 = 1
+		local A = 1
 		local CountMatches = #Matches
 		local NewCountMatches = CountMatches + 1
 		local StartIdx = p2.with.startIdx
-		while v1 <= CountMatches do
-			local Floored = math.floor((v1 + CountMatches) / 2)
+		while A <= CountMatches do
+			local FlooredCountMatches = math.floor((A + CountMatches) / 2)
 			
-			if StartIdx < Matches[Floored].with.startIdx then
-				NewCountMatches = Floored
-				CountMatches = Floored - 1
+			if StartIdx < Matches[FlooredCountMatches].with.startIdx then
+				NewCountMatches = FlooredCountMatches
+				CountMatches = FlooredCountMatches - 1
 			else
-				v1 = Floored + 1
+				A = FlooredCountMatches + 1
 			end
 		end
 		table.insert(Matches, NewCountMatches, p2)
@@ -52,44 +55,44 @@ local Utils = {
 	end
 }
 
-function Utils.isLeftFlanking(PrevChar, NextChar)
-	-- upvalues: Utils (copy)
-	return not Utils.isWhitespace(NextChar) and (not Utils.isPunctuation(NextChar) or (Utils.isWhitespace(PrevChar) or Utils.isPunctuation(PrevChar)))
+function Module.isLeftFlanking(PrevChar, NextChar)
+	-- upvalues: Module (copy)
+	return not Module.isWhitespace(NextChar) and (not Module.isPunctuation(NextChar) or (Module.isWhitespace(PrevChar) or Module.isPunctuation(PrevChar)))
 end
 
-function Utils.isRightFlanking(PrevChar, NextChar)
-	-- upvalues: Utils (copy)
-	return not Utils.isWhitespace(PrevChar) and (not Utils.isPunctuation(PrevChar) or (Utils.isWhitespace(NextChar) or Utils.isPunctuation(NextChar)))
+function Module.isRightFlanking(PrevChar, NextChar)
+	-- upvalues: Module (copy)
+	return not Module.isWhitespace(PrevChar) and (not Module.isPunctuation(PrevChar) or (Module.isWhitespace(NextChar) or Module.isPunctuation(NextChar)))
 end
 
-function Utils.canOpenEmphasis(CharacterContext)
-	-- upvalues: Utils (copy)
-	return CharacterContext.char == "`" or (if Utils.isLeftFlanking(CharacterContext.prevChar, CharacterContext.nextChar) then CharacterContext.char ~= "_" or (not Utils.isRightFlanking(CharacterContext.prevChar, CharacterContext.nextChar) or Utils.isPunctuation(CharacterContext.prevChar)) else false)
+function Module.canOpenEmphasis(CharacterContext)
+	-- upvalues: Module (copy)
+	return CharacterContext.char == "`" or (if Module.isLeftFlanking(CharacterContext.prevChar, CharacterContext.nextChar) then CharacterContext.char ~= "_" or (not Module.isRightFlanking(CharacterContext.prevChar, CharacterContext.nextChar) or Module.isPunctuation(CharacterContext.prevChar)) else false)
 end
 
-function Utils.canCloseEmphasis(CharacterContext)
-	-- upvalues: Utils (copy)
-	return CharacterContext.char == "`" or (if Utils.isRightFlanking(CharacterContext.prevChar, CharacterContext.nextChar) then CharacterContext.char ~= "_" or (not Utils.isLeftFlanking(CharacterContext.prevChar, CharacterContext.nextChar) or Utils.isPunctuation(CharacterContext.nextChar)) else false)
+function Module.canCloseEmphasis(CharacterContext)
+	-- upvalues: Module (copy)
+	return CharacterContext.char == "`" or (if Module.isRightFlanking(CharacterContext.prevChar, CharacterContext.nextChar) then CharacterContext.char ~= "_" or (not Module.isLeftFlanking(CharacterContext.prevChar, CharacterContext.nextChar) or Module.isPunctuation(CharacterContext.nextChar)) else false)
 end
 
-function Utils.getCharacterContext(Text, p3: number, p4: number)
+function Module.getCharacterContext(Text, A: number, B: number)
 	if #Text == 0 then
 		return {}
 	end
 	local Character: string? = nil
 	local Character1: string? = nil
 	
-	if p3 > 1 then
-		local OffsetResult = utf8.offset(Text, -1, p3)
+	if A > 1 then
+		local OffsetResult = utf8.offset(Text, -1, A)
 		
 		if OffsetResult then
 			Character = utf8.char(utf8.codepoint(Text, OffsetResult))
 		end
 	end
-	local v2 = p3 + p4
+	local C = A + B
 	
-	if v2 <= #Text then
-		local OffsetResult = utf8.offset(Text, 1, v2)
+	if C <= #Text then
+		local OffsetResult = utf8.offset(Text, 1, C)
 		
 		if OffsetResult then
 			Character1 = utf8.char(utf8.codepoint(Text, OffsetResult))
@@ -98,46 +101,46 @@ function Utils.getCharacterContext(Text, p3: number, p4: number)
 	return { prevChar = Character, nextChar = Character1 }
 end
 
-function Utils.isInsideInlineCode(p3, p4, p5): boolean
+function Module.isInsideInlineCode(p3, p4, p5): boolean
 	local List = {}
-	local v2 = nil
-	local P18 = p5 or #p3
-	for i = P18, 1, -1 do
-		local v3 = p3[i]
+	local v1 = nil
+	local p6 = p5 or #p3
+	for i = p6, 1, -1 do
+		local v2 = p3[i]
 		
-		if v3.offset <= p4 then break end
-		if v3.name == "INLINE_CODE" then
-			if v2 and v2.offset - 1 == v3.offset then
-				v2.length += 1
-				v2.offset -= 1
+		if v2.offset <= p4 then break end
+		if v2.name == "INLINE_CODE" then
+			if v1 and v1.offset - 1 == v2.offset then
+				v1.length += 1
+				v1.offset -= 1
 			else
-				v2 = { offset = v3.offset, length = #v3.text }
-				table.insert(List, 1, v2)
+				v1 = { offset = v2.offset, length = #v2.text }
+				table.insert(List, 1, v1)
 			end
 		end
 	end
 	local Flag = false
-	local v4 = 1
-	local v5 = nil
-	while v4 <= #List do
-		local Length = List[v4].length
-		v5 = nil
+	local A = 1
+	local v3 = nil
+	while A <= #List do
+		local Length = List[A].length
+		v3 = nil
 		
-		for i1 = v4 + 1, #List do
-			if List[i1].length ~= Length then
+		for i = A + 1, #List do
+			if List[i].length ~= Length then
 				continue
 			end
-			v5 = i1
+			v3 = i
 			break
 		end
-		if not v5 then
+		if not v3 then
 			Flag = true
 			
 			return Flag
 		end
-		v4 = v5 + 1
+		A = v3 + 1
 	end
 	return Flag
 end
 
-return Utils
+return Module

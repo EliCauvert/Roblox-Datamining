@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
+
+local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local AssetCalculatorModule = require(Parent.util.AssetCalculator)
 local CurveAnimationHierarchyUtilsModule = require(Parent.util.CurveAnimationHierarchyUtils)
@@ -30,24 +33,24 @@ local function hasFloatCurveKeys(Object)
 	return IsFloatCurve
 end
 
-local function _(Vector3Curve)
+local function hasPositionKeys(Vector3Curve) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: hasFloatCurveKeys (copy)
 	return if Vector3Curve and Vector3Curve:IsA("Vector3Curve") then hasFloatCurveKeys(Vector3Curve) else false
 end
 
-local _ = function(EulerRotationCurve)
+local function hasRotationKeys(EulerRotationCurve) --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: hasFloatCurveKeys (copy)
 	return if EulerRotationCurve and EulerRotationCurve:IsA("EulerRotationCurve") then hasFloatCurveKeys(EulerRotationCurve) else false
 end
 
 return {
 	calculateAnimFramesAtOrigin = function(p1)
-		-- upvalues: GetFIntUGCValidateMaxAnimationFPSModule (copy), CurveAnimationHierarchyUtilsModule (copy), hasFloatCurveKeys (copy), ConstantsModule (copy), FaceControlsName (copy), RigBuilderModule (copy), AssetCalculatorModule (copy)
-		local Amount = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
+		-- upvalues: GetFIntUGCValidateMaxAnimationFPSModule (copy), CurveAnimationHierarchyUtilsModule (copy), hasFloatCurveKeys (copy), ConstantsModule (copy), FaceControlsName (copy), RigBuilderModule (copy), AssetCalculatorModule (copy), hasPositionKeys (copy), hasRotationKeys (copy)
+		local A = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
 		
 		local function getCurveTracks()
-			-- upvalues: CurveAnimationHierarchyUtilsModule (upval), p1 (copy), hasFloatCurveKeys (upval), ConstantsModule (upval), FaceControlsName (upval)
-			local t = {}
+			-- upvalues: CurveAnimationHierarchyUtilsModule (upval), p1 (copy), hasFloatCurveKeys (upval), ConstantsModule (upval), FaceControlsName (upval), hasPositionKeys (upval), hasRotationKeys (upval)
+			local T = {}
 			local BodyPartFolderRoot = CurveAnimationHierarchyUtilsModule.getBodyPartFolderRoot(p1)
 			assert(BodyPartFolderRoot, "CurveAnimation must have one and only one body part Folder child or HumanoidRootPart child.")
 			local Descendants = BodyPartFolderRoot:GetDescendants()
@@ -57,17 +60,18 @@ return {
 				if Folder:IsA("Folder") and CurveAnimationHierarchyUtilsModule.getBodyPartToParentMap()[Folder.Name] then
 					local Position = Folder:FindFirstChild("Position")
 					local Rotation = Folder:FindFirstChild("Rotation")
-					local HasFloatCurveKeys = if Position and Position:IsA("Vector3Curve") then hasFloatCurveKeys(Position) else false
-					local Position1 = if HasFloatCurveKeys then Position else nil
-					local HasFloatCurveKeys1 = if Rotation and Rotation:IsA("EulerRotationCurve") then hasFloatCurveKeys(Rotation) else false
-					t[Folder.Name] = {
+					local Name = Folder.Name
+					local HasPositionKeys = hasPositionKeys(Position)
+					local Position1 = if HasPositionKeys then Position else nil
+					local HasRotationKeys = hasRotationKeys(Rotation)
+					T[Name] = {
 						pos = Position1,
-						rot = if HasFloatCurveKeys1 then Rotation else nil,
+						rot = if HasRotationKeys then Rotation else nil,
 						faceControls = if Folder.Name == ConstantsModule.NAMED_R15_BODY_PARTS.Head then Folder:FindFirstChild(FaceControlsName) else nil
 					}
 				end
 			end
-			return t
+			return T
 		end
 		
 		local function calculateCurveAnimLength(List): number
@@ -78,47 +82,48 @@ return {
 				if not FaceControls then return end
 				for _, FloatCurve in FaceControls:GetChildren() do
 					if FloatCurve:IsA("FloatCurve") then
-						for _, key in FloatCurve:GetKeys() do
-							Largest = math.max(Largest, key.Time)
+						for _, Key in FloatCurve:GetKeys() do
+							Largest = math.max(Largest, Key.Time)
 						end
 					end
 				end
 			end
 			
-			for _, value in List do
-				getMaxTimeFromFloatCurveChildren(value.pos)
-				getMaxTimeFromFloatCurveChildren(value.rot)
-				getMaxTimeFromFloatCurveChildren(value.faceControls)
+			for _, Value in List do
+				getMaxTimeFromFloatCurveChildren(Value.pos)
+				getMaxTimeFromFloatCurveChildren(Value.rot)
+				getMaxTimeFromFloatCurveChildren(Value.faceControls)
 			end
 			return Largest
 		end
 		
-		local function calculateTransformsAtTime(Total, List)
-			local t = {}
+		local function calculateTransformsAtTime(p2, List)
+			local T = {}
 			
-			for i, value in List do
-				t[i] = (if value.rot then value.rot:GetRotationAtTime(Total) else CFrame.new()) + (if value.pos then Vector3.new(unpack(value.pos:GetValueAtTime(Total))) else vector.create(0, 0, 0))
+			for i, Value in List do
+				local _Vector3 = if Value.pos then Vector3.new(unpack(Value.pos:GetValueAtTime(p2))) else Vector3.new(0, 0, 0)
+				T[i] = (if Value.rot then Value.rot:GetRotationAtTime(p2) else CFrame.new()) + _Vector3
 			end
-			return t
+			return T
 		end
 		
-		local function calculatePositionMagnitudeResultsAtTime(Total, List)
+		local function calculatePositionMagnitudeResultsAtTime(p3, List)
 			local Magnitudes = {}
 			
-			for i, value in List do
-				if value.pos then
-					Magnitudes[i] = Vector3.new(unpack(value.pos:GetValueAtTime(Total))).Magnitude
+			for i, Value in List do
+				if Value.pos then
+					Magnitudes[i] = Vector3.new(unpack(Value.pos:GetValueAtTime(p3))).Magnitude
 				end
 			end
 			return Magnitudes
 		end
 		
 		local DefaultCharacter = RigBuilderModule.createDefaultCharacter(false)
-		local t = {}
+		local T = {}
 		
-		for _, child in DefaultCharacter:GetChildren() do
-			if CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(child.Name) then
-				t[child.Name] = child
+		for _, Child in DefaultCharacter:GetChildren() do
+			if CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(Child.Name) then
+				T[Child.Name] = Child
 			end
 		end
 		local CurveTracks = getCurveTracks()
@@ -126,21 +131,19 @@ return {
 		local AllTransformsForFullBodies = {}
 		local List = {}
 		
-		local function _(p2)
-			-- upvalues: calculateTransformsAtTime (copy), CurveTracks (copy), AssetCalculatorModule (upval), t (copy), AllTransformsForFullBodies (copy), List (copy), calculatePositionMagnitudeResultsAtTime (copy)
-			table.insert(AllTransformsForFullBodies, (AssetCalculatorModule.calculateAllTransformsForFullBody(t, (calculateTransformsAtTime(p2, CurveTracks)))))
-			table.insert(List, (calculatePositionMagnitudeResultsAtTime(p2, CurveTracks)))
+		local function addData(Total) --[[ Line: 149 | Recovered 2 calls inlined by the compiler ]]
+			-- upvalues: calculateTransformsAtTime (copy), CurveTracks (copy), AssetCalculatorModule (upval), T (copy), AllTransformsForFullBodies (copy), List (copy), calculatePositionMagnitudeResultsAtTime (copy)
+			table.insert(AllTransformsForFullBodies, (AssetCalculatorModule.calculateAllTransformsForFullBody(T, (calculateTransformsAtTime(Total, CurveTracks)))))
+			table.insert(List, (calculatePositionMagnitudeResultsAtTime(Total, CurveTracks)))
 		end
 		
 		local Total = 0
 		while Total <= CurveAnimLength do
-			table.insert(AllTransformsForFullBodies, (AssetCalculatorModule.calculateAllTransformsForFullBody(t, (calculateTransformsAtTime(Total, CurveTracks)))))
-			table.insert(List, (calculatePositionMagnitudeResultsAtTime(Total, CurveTracks)))
-			Total += Amount
+			addData(Total)
+			Total += A
 		end
 		if CurveAnimLength >= 0 then
-			table.insert(AllTransformsForFullBodies, (AssetCalculatorModule.calculateAllTransformsForFullBody(t, (calculateTransformsAtTime(CurveAnimLength, CurveTracks)))))
-			table.insert(List, (calculatePositionMagnitudeResultsAtTime(CurveAnimLength, CurveTracks)))
+			addData(CurveAnimLength)
 		end
 		DefaultCharacter:Destroy()
 		

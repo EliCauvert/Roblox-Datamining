@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -33,33 +36,33 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v11 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, v11 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_follow = VarInt ~= 0
 			elseif Tag == 2 then
 				local VarInt1
-				VarInt1, v11 = ProtoModule.readVarInt(Buf, v1)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_following = VarInt1 ~= 0
 			else
 				local _
-				_, v11 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
-			v1 = VarInt2_1 + VarInt2
+			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2_1 + VarInt2
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v11 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v11 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -68,15 +71,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.can_follow then
-		t.canFollow = self.can_follow
+		T.canFollow = self.can_follow
 	end
 	if self.is_following then
-		t.isFollowing = self.is_following
+		T.isFollowing = self.is_following
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -102,7 +105,7 @@ Module.descriptor = {
 	name = "UniverseUserFollowData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UniverseUserFollowData"
 }
-local config = { UniverseUserFollowData = Module }
-TypeRegistryModule.default:register(config.UniverseUserFollowData)
+local Data = { UniverseUserFollowData = Module }
+TypeRegistryModule.default:register(Data.UniverseUserFollowData)
 
-return { UniverseUserFollowData = config.UniverseUserFollowData }
+return { UniverseUserFollowData = Data.UniverseUserFollowData }

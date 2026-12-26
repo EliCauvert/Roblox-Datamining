@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local UGCValidationAddThumbnailFrustumCheckingv2 = game:DefineFastFlag("UGCValidationAddThumbnailFrustumCheckingv2", false)
 local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)

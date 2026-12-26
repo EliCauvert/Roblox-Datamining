@@ -1,14 +1,17 @@
-﻿local SymbolRobloxModule = require(script.Parent["Symbol.roblox"])
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local SymbolRobloxModule = require(script.Parent["Symbol.roblox"])
 local Proxy = newproxy(true)
 local NamedResults = {}
 
-local function _(Key)
+local function addType(Key) --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: NamedResults (copy), SymbolRobloxModule (copy)
 	NamedResults[Key] = SymbolRobloxModule.named("Roact" .. Key)
 end
 
-NamedResults.HostChangeEvent = SymbolRobloxModule.named("RoactHostChangeEvent")
-NamedResults.HostEvent = SymbolRobloxModule.named("RoactHostEvent")
+addType("HostChangeEvent")
+addType("HostEvent")
 
 function NamedResults.of(p1)
 	-- upvalues: Proxy (copy)

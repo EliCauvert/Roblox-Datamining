@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -6,11 +9,19 @@ local GetTestIdTagModule = require(Foundation.Utility.getTestIdTag)
 local MapBindableModule = require(Foundation.Utility.mapBindable)
 local _ = require(Foundation.Components.Types)
 
-local function _(p1)
+local function toUDim(p1)
 	-- upvalues: MapBindableModule (copy)
-	return if p1 == nil then nil else MapBindableModule(p1, function(Offset)
-		return if typeof(Offset) == "number" then UDim.new(0, Offset) else Offset
-	end)
+	if p1 == nil then
+		return nil
+	else
+		return MapBindableModule(p1, function(Offset)
+			if typeof(Offset) == "number" then
+				return UDim.new(0, Offset)
+			else
+				return Offset
+			end
+		end)
+	end
 end
 
 local function getCornerRadius(Offset)
@@ -39,15 +50,27 @@ local function getCornerRadius(Offset)
 	elseif typeof(Offset) == "table" then
 		local TopLeft = Offset.topLeft
 		local MapBindableModuleResult = if TopLeft == nil then nil else MapBindableModule(TopLeft, function(Offset)
-			return if typeof(Offset) == "number" then UDim.new(0, Offset) else Offset
+			if typeof(Offset) == "number" then
+				return UDim.new(0, Offset)
+			else
+				return Offset
+			end
 		end)
 		local TopRight = Offset.topRight
 		local MapBindableModuleResult1 = if TopRight == nil then nil else MapBindableModule(TopRight, function(Offset)
-			return if typeof(Offset) == "number" then UDim.new(0, Offset) else Offset
+			if typeof(Offset) == "number" then
+				return UDim.new(0, Offset)
+			else
+				return Offset
+			end
 		end)
 		local BottomRight = Offset.bottomRight
 		local MapBindableModuleResult2 = if BottomRight == nil then nil else MapBindableModule(BottomRight, function(Offset)
-			return if typeof(Offset) == "number" then UDim.new(0, Offset) else Offset
+			if typeof(Offset) == "number" then
+				return UDim.new(0, Offset)
+			else
+				return Offset
+			end
 		end)
 		local BottomLeft = Offset.bottomLeft
 		
@@ -56,7 +79,11 @@ local function getCornerRadius(Offset)
 			TopRightRadius = MapBindableModuleResult1,
 			BottomRightRadius = MapBindableModuleResult2,
 			BottomLeftRadius = if BottomLeft == nil then nil else MapBindableModule(BottomLeft, function(Offset)
-				return if typeof(Offset) == "number" then UDim.new(0, Offset) else Offset
+				if typeof(Offset) == "number" then
+					return UDim.new(0, Offset)
+				else
+					return Offset
+				end
 			end)
 		}
 	else

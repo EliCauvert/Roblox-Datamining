@@ -1,5 +1,8 @@
-﻿return function(...)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(...)
+	local T = {}
 	local Selected = select("#", ...)
 	local Flag = nil
 	
@@ -14,8 +17,8 @@
 			break
 		end
 		if Flag then
-			t[i1] = true
+			T[i1] = true
 		end
 	end
-	return t
+	return T
 end

@@ -1,4 +1,7 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local DataSource = require(ViewRecyclerReact.Parent.ViewRecycler).DataSource
 local ReactModule = require(ViewRecyclerReact.Parent.React)
@@ -19,8 +22,6 @@ return function(Tbl, p1)
 		if not FFlagViewRecyclerReact084 or Tbl ~= nil and p1 ~= nil then
 			DataSource.reconcileSnapshot(UseStateResult, UseRefResult.current, Tbl, p1)
 			UseRefResult.current = table.clone(Tbl)
-			
-			return
 		end
 	end, { UseStateResult, Tbl, p1 })
 	

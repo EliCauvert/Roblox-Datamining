@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local AssetTraversalUtilsModule = require(Parent.util.AssetTraversalUtils)
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
@@ -7,16 +10,16 @@ local GetAttachmentCFrameInPartSpaceModule = require(Parent.util.getAttachmentCF
 
 return function(p1, Object, p2, AssetType, p3): boolean
 	-- upvalues: AssetTraversalUtilsModule (copy), ConstantsInterfaceModule (copy), R15plusUtilsModule (copy), GetAttachmentCFrameInPartSpaceModule (copy)
-	local t = {}
+	local T = {}
 	
 	if Enum.AssetType.DynamicHead == AssetType then
-		AssetTraversalUtilsModule.calculateBounds(AssetType, p2, CFrame.new(), t, p3)
+		AssetTraversalUtilsModule.calculateBounds(AssetType, p2, CFrame.new(), T, p3)
 		p1.CFrame = CFrame.new()
 		Object.CFrame = CFrame.new()
 		p1.Size = Object.Size
 	else
 		local AssetHierarchyEntry = AssetTraversalUtilsModule.assetHierarchy[AssetType]
-		AssetTraversalUtilsModule.traverseHierarchy(nil, p2, AssetType, nil, CFrame.new(), AssetHierarchyEntry.root, AssetHierarchyEntry, t, p3)
+		AssetTraversalUtilsModule.traverseHierarchy(nil, p2, AssetType, nil, CFrame.new(), AssetHierarchyEntry.root, AssetHierarchyEntry, T, p3)
 		
 		local function moveParts(Object, ChildName, ScaledInverted, ChildName1, p4)
 			-- upvalues: ConstantsInterfaceModule (upval), AssetType (copy), R15plusUtilsModule (upval), GetAttachmentCFrameInPartSpaceModule (upval), moveParts (copy)
@@ -24,14 +27,17 @@ return function(p1, Object, p2, AssetType, p3): boolean
 			local ScaledInverted1 = ScaledInverted
 			
 			if ChildName then
+				local ChildName3 = Object:FindFirstChild(ChildName)
 				local RigAttachmentToParent = ConstantsInterfaceModule.getRigAttachmentToParent(AssetType, ChildName1)
-				ScaledInverted1 = ScaledInverted1 * GetAttachmentCFrameInPartSpaceModule((Object:FindFirstChild(ChildName):FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd()))) * GetAttachmentCFrameInPartSpaceModule((ChildName2:FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd()))):Inverse()
+				local RigAttachmentToParent1 = ChildName3:FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
+				local RigAttachmentToParent2 = ChildName2:FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
+				ScaledInverted1 = ScaledInverted1 * GetAttachmentCFrameInPartSpaceModule(RigAttachmentToParent1) * GetAttachmentCFrameInPartSpaceModule(RigAttachmentToParent2):Inverse()
 			end
 			ChildName2.CFrame = ScaledInverted1
 			
 			if p4.children then
-				for i, child in p4.children do
-					moveParts(Object, ChildName1, ScaledInverted1, i, child)
+				for i, Child in p4.children do
+					moveParts(Object, ChildName1, ScaledInverted1, i, Child)
 				end
 			end
 		end
@@ -41,16 +47,16 @@ return function(p1, Object, p2, AssetType, p3): boolean
 		Object:FindFirstChild(Root).CFrame = _CFrame
 		
 		if AssetHierarchyEntry.children then
-			for i, child in AssetHierarchyEntry.children do
-				moveParts(Object, Root, _CFrame, i, child)
+			for i, Child in AssetHierarchyEntry.children do
+				moveParts(Object, Root, _CFrame, i, Child)
 			end
 		end
 		local _ = Vector3.new()
 		local _ = Vector3.new()
-		local MaxOverall = if t.maxOverall then t.maxOverall else Vector3.new()
-		local MinOverall = if t.minOverall then t.minOverall else Vector3.new()
+		local MaxOverall = if T.maxOverall then T.maxOverall else Vector3.new()
+		local MinOverall = if T.minOverall then T.minOverall else Vector3.new()
 		
-		if t.minOverall == nil or t.maxOverall == nil then
+		if T.minOverall == nil or T.maxOverall == nil then
 			return false
 		end
 		p1.Size = Vector3.new(MaxOverall.X - MinOverall.X, MaxOverall.Y - MinOverall.Y, MaxOverall.Z - MinOverall.Z)

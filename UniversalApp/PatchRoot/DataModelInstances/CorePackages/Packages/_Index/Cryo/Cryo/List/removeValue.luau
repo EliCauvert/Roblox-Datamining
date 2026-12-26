@@ -1,12 +1,15 @@
-﻿return function(p1, p2)
-	local t = {}
-	local Count = 1
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return function(p1, p2)
+	local T = {}
+	local Index = 1
 	
 	for i = 1, #p1 do
 		if p1[i] ~= p2 then
-			t[Count] = p1[i]
-			Count += 1
+			T[Index] = p1[i]
+			Index += 1
 		end
 	end
-	return t
+	return T
 end

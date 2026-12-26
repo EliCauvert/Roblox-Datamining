@@ -1,10 +1,13 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReactModule = require(script.Parent.Parent.Parent.Parent.Parent.React)
 local _ = require(script.Parent.Types)
 local ProgressIconModule = require(script.Parent.ProgressIcon)
 
-local function useRenderStepped(p1, p2, p3)
+local function useRenderStepped(p1, p2, AnimationInfo)
 	-- upvalues: ReactModule (copy), RunService (copy)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(0)
@@ -15,20 +18,20 @@ local function useRenderStepped(p1, p2, p3)
 	local OnAnimationRunningFunction = p2.onAnimationRunning
 	local OnCompleteFunction = p2.onComplete
 	local OnResetFunction = p2.onReset
-	local AnimationTriggerTime = p3.animationTriggerTime
-	local AnimationKeyHoldingTime = p3.animationKeyHoldingTime
-	local AnimationCoolDownTime = p3.animationCoolDownTime
-	local UseResult = ReactModule.useCallback(function(p4)
+	local AnimationTriggerTime = AnimationInfo.animationTriggerTime
+	local AnimationKeyHoldingTime = AnimationInfo.animationKeyHoldingTime
+	local AnimationCoolDownTime = AnimationInfo.animationCoolDownTime
+	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: UseRefResult1 (copy), AnimationTriggerTime (copy), OnKeyHoldingFunction (copy)
-		UseRefResult1.current += p4
+		UseRefResult1.current += p3
 		
 		if AnimationTriggerTime <= UseRefResult1.current then
 			OnKeyHoldingFunction()
 		end
 	end, { OnKeyHoldingFunction, AnimationTriggerTime })
-	local UseResult1 = ReactModule.useCallback(function(p4)
+	local UseResult1 = ReactModule.useCallback(function(p3)
 		-- upvalues: UseRefResult (copy), AnimationKeyHoldingTime (copy), OnAnimationRunningFunction (copy), OnCompleteFunction (copy)
-		UseRefResult.current = math.clamp(UseRefResult.current + p4 / AnimationKeyHoldingTime, 0, 1)
+		UseRefResult.current = math.clamp(UseRefResult.current + p3 / AnimationKeyHoldingTime, 0, 1)
 		OnAnimationRunningFunction(UseRefResult.current)
 		
 		if UseRefResult.current >= 1 then
@@ -39,9 +42,9 @@ local function useRenderStepped(p1, p2, p3)
 		AnimationKeyHoldingTime,
 		OnCompleteFunction
 	})
-	local UseResult2 = ReactModule.useCallback(function(p4)
+	local UseResult2 = ReactModule.useCallback(function(p3)
 		-- upvalues: UseRefResult (copy), AnimationCoolDownTime (copy), OnAnimationRunningFunction (copy), OnResetFunction (copy)
-		UseRefResult.current = math.clamp(UseRefResult.current - p4 / AnimationCoolDownTime, 0, 1)
+		UseRefResult.current = math.clamp(UseRefResult.current - p3 / AnimationCoolDownTime, 0, 1)
 		OnAnimationRunningFunction(UseRefResult.current)
 		
 		if UseRefResult.current <= 0 then
@@ -133,12 +136,8 @@ return function(p1)
 				
 				if UseStateResult3 then
 					UseStateResult2_1(true)
-					
-					return
 				else
 					UseBindingResult2(nil)
-					
-					return
 				end
 			elseif Input.UserInputState == Enum.UserInputState.End then
 				UseStateResult2(false)

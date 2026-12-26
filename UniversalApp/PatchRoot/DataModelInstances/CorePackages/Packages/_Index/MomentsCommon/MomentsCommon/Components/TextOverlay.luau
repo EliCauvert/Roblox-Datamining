@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -25,23 +28,10 @@ return function(p1)
 			p1.onDragEnd()
 		end
 	end, { p1.onActivated, p1.onDragEnd })
-	
-	return ReactModule.createElement(View, {
-		tag = "auto-xy anchor-center-center bg-contrast padding-medium position-center-center radius-medium",
-		ref = p1.containerRef,
-		onActivated = p1.onActivated,
-		Position = p1.textOverlayEdit.position,
-		Rotation = p1.textOverlayEdit.rotation,
-		scale = p1.textOverlayEdit.scale * (p1.additionalScale or 1),
-		sizeConstraint = { MaxSize = Vector2.new(300, 1e999) },
-		stateLayer = {
-			affordance = FoundationModule.Enums.StateLayerAffordance.None
-		},
-		ZIndex = p1.textOverlayEdit.zIndex
-	}, {
-		UIDragDetector = ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), ReactModule (upval), UseRefResult (copy), UseCallbackResult (copy), UseCallbackResult1 (copy)
-			return if p1.draggable then ReactModule.createElement("UIDragDetector", {
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), UseRefResult (copy), UseCallbackResult (copy), UseCallbackResult1 (copy)
+		if p1.draggable then
+			return ReactModule.createElement("UIDragDetector", {
 				BoundingBehavior = Enum.UIDragDetectorBoundingBehavior.EntireObject,
 				BoundingUI = p1.boundingUI,
 				DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane,
@@ -50,13 +40,31 @@ return function(p1)
 				ResponseStyle = Enum.UIDragDetectorResponseStyle.Scale,
 				[ReactModule.Event.DragStart] = UseCallbackResult,
 				[ReactModule.Event.DragEnd] = UseCallbackResult1
-			}) else nil
-		end, {
-			p1.boundingUI,
-			p1.draggable,
-			UseCallbackResult,
-			UseCallbackResult1
-		}),
+			})
+		else
+			return nil
+		end
+	end, {
+		p1.boundingUI,
+		p1.draggable,
+		UseCallbackResult,
+		UseCallbackResult1
+	})
+	
+	return ReactModule.createElement(View, {
+		tag = "auto-xy anchor-center-center bg-contrast padding-medium position-center-center radius-medium",
+		ref = p1.containerRef,
+		onActivated = p1.onActivated,
+		Position = p1.textOverlayEdit.position,
+		Rotation = p1.textOverlayEdit.rotation,
+		scale = p1.textOverlayEdit.scale * (p1.additionalScale or 1),
+		sizeConstraint = { MaxSize = Vector2.new(300, math.huge) },
+		stateLayer = {
+			affordance = FoundationModule.Enums.StateLayerAffordance.None
+		},
+		ZIndex = p1.textOverlayEdit.zIndex
+	}, {
+		UIDragDetector = UseMemoResult,
 		TextInput = ReactModule.createElement("TextBox", {
 			AutomaticSize = Enum.AutomaticSize.XY,
 			BackgroundTransparency = 1,

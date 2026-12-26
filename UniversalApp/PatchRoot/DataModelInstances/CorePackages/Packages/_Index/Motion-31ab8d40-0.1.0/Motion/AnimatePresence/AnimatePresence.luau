@@ -1,10 +1,17 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local PresenceChildModule = require(script.Parent.PresenceChild)
 local PresenceStateModule = require(Parent.Enums.PresenceState)
 
-local function _(p1, p2)
-	return if typeof(p2) == "table" and p2.props and p2.props.presenceId then string.format("%s:%s", p1, (tostring(p2.props.presenceId))) else p1
+local function getCompositeKey(p1, p2)
+	if typeof(p2) == "table" and p2.props and p2.props.presenceId then
+		return string.format("%s:%s", p1, (tostring(p2.props.presenceId)))
+	else
+		return p1
+	end
 end
 
 return function(p1)
@@ -16,58 +23,58 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef({})
 	ReactModule.useEffect(function()
 		-- upvalues: Children (copy), PresenceStateModule (upval), UseStateResult (copy), UseStateResult2 (copy), UseRefResult (copy)
-		local t = {}
+		local T = {}
 		
 		if Children ~= nil and typeof(Children) == "table" then
-			for DictionaryKey, child in pairs(Children) do
-				if typeof(child) == "table" and child.type ~= nil then
-					t[if typeof(child) == "table" and child.props and child.props.presenceId then string.format("%s:%s", DictionaryKey, (tostring(child.props.presenceId))) else DictionaryKey] = {
+			for DictionaryKey, Child in pairs(Children) do
+				if typeof(Child) == "table" and Child.type ~= nil then
+					T[if typeof(Child) == "table" and Child.props and Child.props.presenceId then string.format("%s:%s", DictionaryKey, (tostring(Child.props.presenceId))) else DictionaryKey] = {
 						type = PresenceStateModule.Entering,
-						component = child,
+						component = Child,
 						dictionaryKey = DictionaryKey
 					}
 				end
 			end
 		end
 		local Flag = nil
-		for i, value in pairs(UseStateResult) do
+		for i, Value in pairs(UseStateResult) do
 			Flag = false
 			
 			if Children ~= nil and typeof(Children) == "table" then
-				for i1, child1 in pairs(Children) do
-					if typeof(child1) == "table" and child1.type ~= nil and (if typeof(child1) == "table" and child1.props and child1.props.presenceId then string.format("%s:%s", i1, (tostring(child1.props.presenceId))) else i1) == i then
+				for i1, Child in pairs(Children) do
+					if typeof(Child) == "table" and Child.type ~= nil and (if typeof(Child) == "table" and Child.props and Child.props.presenceId then string.format("%s:%s", i1, (tostring(Child.props.presenceId))) else i1) == i then
 						Flag = true
 						break
 					end
 				end
 			end
-			if not Flag and value.isPresent then
-				t[i] = {
+			if not Flag and Value.isPresent then
+				T[i] = {
 					type = PresenceStateModule.Exiting,
-					component = value.component,
-					dictionaryKey = value.dictionaryKey
+					component = Value.component,
+					dictionaryKey = Value.dictionaryKey
 				}
 			end
 		end
-		if next(t) ~= nil then
+		if next(T) ~= nil then
 			UseStateResult2(function(Tbl)
-				-- upvalues: t (copy), PresenceStateModule (upval), UseRefResult (upval)
+				-- upvalues: T (copy), PresenceStateModule (upval), UseRefResult (upval)
 				local Copy = table.clone(Tbl)
 				
-				for i, value in pairs(t) do
-					if value.type == PresenceStateModule.Entering then
+				for i, Value in pairs(T) do
+					if Value.type == PresenceStateModule.Entering then
 						Copy[i] = {
 							isPresent = true,
 							safeToRemove = false,
-							component = value.component,
-							dictionaryKey = value.dictionaryKey
+							component = Value.component,
+							dictionaryKey = Value.dictionaryKey
 						}
-					elseif value.type == PresenceStateModule.Exiting and Copy[i] and Copy[i].isPresent then
+					elseif Value.type == PresenceStateModule.Exiting and Copy[i] and Copy[i].isPresent then
 						Copy[i] = {
 							isPresent = false,
 							safeToRemove = false,
-							component = value.component,
-							dictionaryKey = value.dictionaryKey
+							component = Value.component,
+							dictionaryKey = Value.dictionaryKey
 						}
 						UseRefResult.current[i] = true
 					end
@@ -98,46 +105,46 @@ return function(p1)
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), OnExitComplete (copy)
-		local t = {}
+		local T = {}
 		local Flag = false
 		
-		for i, value in pairs(UseStateResult) do
-			if value.safeToRemove then
+		for i, Value in pairs(UseStateResult) do
+			if Value.safeToRemove then
 				Flag = true
-				t[i] = true
+				T[i] = true
 			end
 		end
 		if Flag then
 			UseStateResult2(function(List)
-				-- upvalues: t (copy), OnExitComplete (upval)
-				local t1 = {}
+				-- upvalues: T (copy), OnExitComplete (upval)
+				local T1 = {}
 				
-				for i, value in pairs(List) do
-					if not t[i] then
-						t1[i] = value
+				for i, Value in pairs(List) do
+					if not T[i] then
+						T1[i] = Value
 					elseif OnExitComplete then
 						OnExitComplete(i)
 					end
 				end
-				return t1
+				return T1
 			end)
 		end
 	end, { UseStateResult })
 	local Elements = {}
 	
-	for Key, value in pairs(UseStateResult) do
-		if not value.safeToRemove then
+	for Key, Value in pairs(UseStateResult) do
+		if not Value.safeToRemove then
 			table.insert(Elements, ReactModule.createElement(PresenceChildModule, {
 				key = Key,
 				presenceId = Key,
-				isPresent = value.isPresent,
+				isPresent = Value.isPresent,
 				onExitComplete = function()
 					-- upvalues: UseResult (copy), Key (copy)
 					UseResult(Key)
 				end,
 				childData = ChildData,
-				children = value.component
-			}, value.component))
+				children = Value.component
+			}, Value.component))
 		end
 	end
 	return ReactModule.createElement(ReactModule.Fragment, {}, Elements)

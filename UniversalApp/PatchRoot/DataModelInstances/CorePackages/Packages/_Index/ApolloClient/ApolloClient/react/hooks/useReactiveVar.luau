@@ -1,13 +1,16 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local UseEffectFunction = ReactModule.useEffect
 local UseStateFunction = ReactModule.useState
 local _ = require(Parent.cache)
-local config = { __value = "nil placeholder" }
+local Metatable = { __value = "nil placeholder" }
 
 return {
 	useReactiveVar = function(Callback)
-		-- upvalues: UseStateFunction (copy), UseEffectFunction (copy), config (copy)
+		-- upvalues: UseStateFunction (copy), UseEffectFunction (copy), Metatable (copy)
 		local CallbackResult = Callback()
 		local _, UseStateResult2 = UseStateFunction(CallbackResult)
 		UseEffectFunction(function()
@@ -19,7 +22,7 @@ return {
 			else
 				UseStateResult2(CallbackResult1)
 			end
-		end, { CallbackResult or config })
+		end, { CallbackResult or Metatable })
 		
 		return CallbackResult
 	end

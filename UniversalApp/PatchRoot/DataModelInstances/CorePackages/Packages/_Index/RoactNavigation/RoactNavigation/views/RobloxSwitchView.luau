@@ -1,26 +1,29 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Object = require(Parent1.LuauPolyfill).Object
 local ReactModule = require(Parent1.React)
 local SceneViewModule = require(Parent.SceneView)
-local config = { keepVisitedScreensMounted = false }
+local Flags = { keepVisitedScreensMounted = false }
 local RobloxSwitchView = ReactModule.Component:extend("RobloxSwitchView")
 
 function RobloxSwitchView.getDerivedStateFromProps(p1, p2)
-	-- upvalues: Object (copy), config (copy)
+	-- upvalues: Object (copy), Flags (copy)
 	local State = p1.navigation.state
 	local Key = State.routes[State.index].key
 	local Descriptors = p1.descriptors
-	local VisitedScreenKeys = { [Key] = true }
+	local Map = { [Key] = true }
 	
-	if Object.assign(table.clone(config), p1.navigationConfig or {}).keepVisitedScreensMounted and p2.visitedScreenKeys then
-		for visitedScreenKey in p2.visitedScreenKeys do
-			if Descriptors[visitedScreenKey] ~= nil then
-				VisitedScreenKeys[visitedScreenKey] = true
+	if Object.assign(table.clone(Flags), p1.navigationConfig or {}).keepVisitedScreensMounted and p2.visitedScreenKeys then
+		for VisitedScreenKey in p2.visitedScreenKeys do
+			if Descriptors[VisitedScreenKey] ~= nil then
+				Map[VisitedScreenKey] = true
 			end
 		end
 	end
-	return { visitedScreenKeys = VisitedScreenKeys }
+	return { visitedScreenKeys = Map }
 end
 
 function RobloxSwitchView.init(p3)
@@ -35,7 +38,7 @@ function RobloxSwitchView.render(p3)
 	local Key = State.routes[State.index].key
 	local Frames = {}
 	
-	for i, descriptor in p3.props.descriptors do
+	for i, Descriptor in p3.props.descriptors do
 		local IsKeyMatch = i == Key
 		
 		if VisitedScreenKeys[i] == true then
@@ -47,8 +50,8 @@ function RobloxSwitchView.render(p3)
 				Visible = IsKeyMatch
 			}, {
 				Content = ReactModule.createElement(SceneViewModule, {
-					component = descriptor.getComponent(),
-					navigation = descriptor.navigation,
+					component = Descriptor.getComponent(),
+					navigation = Descriptor.navigation,
 					screenProps = ScreenProps
 				})
 			})

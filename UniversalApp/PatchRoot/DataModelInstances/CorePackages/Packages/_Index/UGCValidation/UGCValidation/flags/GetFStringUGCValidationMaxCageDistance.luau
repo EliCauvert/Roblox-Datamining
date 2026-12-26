@@ -1,13 +1,16 @@
-﻿game:DefineFastString("UGCValidationMaxCageDistance", "0.3")
-local GetFStringUGCValidationMaxCageDistanceModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+game:DefineFastString("UGCValidationMaxCageDistance", "0.3")
+local Module = {
 	asString = function()
 		return game:GetFastString("UGCValidationMaxCageDistance")
 	end
 }
 
-function GetFStringUGCValidationMaxCageDistanceModule.asNumber(): number
-	-- upvalues: GetFStringUGCValidationMaxCageDistanceModule (copy)
-	return (tonumber(GetFStringUGCValidationMaxCageDistanceModule.asString()))
+function Module.asNumber(): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString()))
 end
 
-return GetFStringUGCValidationMaxCageDistanceModule
+return Module

@@ -1,67 +1,70 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.parser.SourceLine)
 local _ = require(CommonMark.node.SourceSpan)
-local SourceLinesModule = {}
-SourceLinesModule.__index = SourceLinesModule
+local Module = {}
+Module.__index = Module
 
-function SourceLinesModule.new()
-	-- upvalues: SourceLinesModule (copy)
-	return (setmetatable({ _lines = {} }, SourceLinesModule))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ _lines = {} }, Module))
 end
 
-function SourceLinesModule.empty()
-	-- upvalues: SourceLinesModule (copy)
-	return SourceLinesModule.new()
+function Module.empty()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-function SourceLinesModule.of(p1)
-	-- upvalues: SourceLinesModule (copy)
-	local NewSourceLines = SourceLinesModule.new()
-	NewSourceLines:addLine(p1)
+function Module.of(p1)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	NewModule:addLine(p1)
 	
-	return NewSourceLines
+	return NewModule
 end
 
-function SourceLinesModule.ofList(p1)
-	-- upvalues: SourceLinesModule (copy)
-	local NewSourceLines = SourceLinesModule.new()
-	table.move(p1, 1, #p1, 1, NewSourceLines._lines)
+function Module.ofList(p1)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new()
+	table.move(p1, 1, #p1, 1, NewModule._lines)
 	
-	return NewSourceLines
+	return NewModule
 end
 
-function SourceLinesModule:addLine(p1)
+function Module:addLine(p1)
 	table.insert(self._lines, p1)
 end
 
-function SourceLinesModule:getLines()
+function Module:getLines()
 	return self._lines
 end
 
-function SourceLinesModule:isEmpty(): boolean
+function Module:isEmpty(): boolean
 	return #self._lines == 0
 end
 
-function SourceLinesModule:getContent(): string
+function Module:getContent(): string
 	local Buffer = table.create(#self._lines)
 	
-	for i, line in ipairs(self._lines) do
-		Buffer[i] = line:getContent()
+	for i, Line in ipairs(self._lines) do
+		Buffer[i] = Line:getContent()
 	end
 	return table.concat(Buffer, "\n")
 end
 
-function SourceLinesModule.getSourceSpans(p1)
-	local List = {}
+function Module.getSourceSpans(p1)
+	local SourceSpans = {}
 	
-	for _, line in ipairs(p1._lines) do
-		local SourceSpan = line:getSourceSpan()
+	for _, Line in ipairs(p1._lines) do
+		local SourceSpan = Line:getSourceSpan()
 		
 		if SourceSpan ~= nil then
-			table.insert(List, SourceSpan)
+			table.insert(SourceSpans, SourceSpan)
 		end
 	end
-	return List
+	return SourceSpans
 end
 
-return SourceLinesModule
+return Module

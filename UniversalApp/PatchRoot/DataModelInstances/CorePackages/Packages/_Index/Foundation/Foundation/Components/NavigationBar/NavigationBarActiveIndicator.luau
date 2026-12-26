@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(script.Parent.NavigationBarTab)
 local OrientationModule = require(Foundation.Enums.Orientation)
@@ -14,7 +17,7 @@ return function(p1)
 	local Indicator = UseNavigationBarVariantsModule(UseTokensModule(), p1.orientation, not p1.isCapsule, p1.hasLabels).indicator
 	local UseAnimatedHighlightByOrientationModuleResult = UseAnimatedHighlightByOrientationModule(p1.orientation, p1.activeItemId, p1.containerRef, p1.tabRefs, { p1.items, p1.hasLabels })
 	
-	local function _(YOffset, XOffset): UDim2
+	local function toOffset(YOffset, XOffset): UDim2 --[[ Line: 40 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: IsOrientationMatch (copy)
 		return if IsOrientationMatch then UDim2.fromOffset(XOffset, YOffset) else UDim2.fromOffset(YOffset, XOffset)
 	end
@@ -26,18 +29,18 @@ return function(p1)
 			UseAnimatedHighlightByOrientationModuleResult.size,
 			UseAnimatedHighlightByOrientationModuleResult.crossSize
 		}):map(function(Entry): UDim2
-			-- upvalues: Indicator (copy), IsOrientationMatch (copy)
+			-- upvalues: Indicator (copy), IsOrientationMatch (copy), toOffset (copy)
 			local NewEntry = Entry[1] + 2 * Indicator.overhang
 			local Thickness = Indicator.thickness or Entry[2] - 2 * Indicator.inset
 			
-			return if IsOrientationMatch then UDim2.fromOffset(Thickness, NewEntry) else UDim2.fromOffset(NewEntry, Thickness)
+			return toOffset(NewEntry, Thickness)
 		end),
 		Position = UseAnimatedHighlightByOrientationModuleResult.position:map(function(p2): UDim2
-			-- upvalues: Indicator (copy), IsOrientationMatch (copy)
-			local YOffset = p2 - Indicator.overhang
+			-- upvalues: Indicator (copy), IsOrientationMatch (copy), toOffset (copy)
+			local v1 = p2 - Indicator.overhang
 			local Inset = Indicator.inset
 			
-			return if IsOrientationMatch then UDim2.fromOffset(Inset, YOffset) else UDim2.fromOffset(YOffset, Inset)
+			return toOffset(v1, Inset)
 		end),
 		Visible = p1.isVisible,
 		ZIndex = Indicator.ZIndex,

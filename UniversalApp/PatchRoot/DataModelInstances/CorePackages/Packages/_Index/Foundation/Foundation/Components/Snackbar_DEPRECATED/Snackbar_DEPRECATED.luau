@@ -1,8 +1,12 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
-local IconVariant = require(Parent.BuilderIcons).IconVariant
+local IconVariant = BuilderIconsModule.IconVariant
 local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
 local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
 local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
@@ -21,12 +25,12 @@ local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = { testId = "--foundation-snackbar" }
-local config1 = { colorNamespace = ColorNamespaceModule.Inverse }
+local Config = { testId = "--foundation-snackbar" }
+local Data = { colorNamespace = ColorNamespaceModule.Inverse }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), IconVariant (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), config1 (copy), IconModule (copy), DashModule (copy), TextModule (copy), StateLayerModeModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), UseScaledValueModule (copy), IconVariant (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), Data (copy), IconModule (copy), DashModule (copy), TextModule (copy), StateLayerModeModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseTokensModuleResult = UseTokensModule()
 	local IsNotIconMatch: boolean = WithDefaultsModuleResult.icon and WithDefaultsModuleResult.icon ~= ""
 	local IsNotTextMatch: boolean = WithDefaultsModuleResult.action ~= nil and WithDefaultsModuleResult.action.text ~= ""
@@ -34,7 +38,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local IsNotIconMatch1: boolean = IsNotIconMatch or IsNotTextMatch1
 	local UseScaledValueModuleResult = UseScaledValueModule(371)
 	local UseScaledValueModuleResult1 = UseScaledValueModule(if IsNotIconMatch then 304 else 272)
-	local Config = if typeof(WithDefaultsModuleResult.icon) == "string" then {
+	local Data1 = if typeof(WithDefaultsModuleResult.icon) == "string" then {
 		name = WithDefaultsModuleResult.icon,
 		variant = IconVariant.Regular
 	} else WithDefaultsModuleResult.icon
@@ -44,7 +48,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Size = if IsNotTextMatch1 then UDim2.fromOffset(UseScaledValueModuleResult, 0) else UDim2.fromOffset(0, 0),
 		sizeConstraint = if IsNotTextMatch1 then nil else {
 			MinSize = Vector2.new(0, 0),
-			MaxSize = Vector2.new(UseScaledValueModuleResult1, 1e999)
+			MaxSize = Vector2.new(UseScaledValueModuleResult1, math.huge)
 		},
 		tag = {
 			["row align-y-center gap-large padding-y-xsmall radius-medium bg-system-contrast"] = true,
@@ -54,13 +58,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			["auto-y padding-right-small"] = IsNotTextMatch1
 		},
 		ref = Ref
-	}), ReactModule.createElement(PresentationContextModule.Provider, { value = config1 }, {
+	}), ReactModule.createElement(PresentationContextModule.Provider, { value = Data }, {
 		Content = ReactModule.createElement(ViewModule, {
 			LayoutOrder = 1,
 			tag = "row align-y-center fill gap-small auto-xy padding-y-small",
 			testId = `{WithDefaultsModuleResult.testId}--content`
 		}, {
-			Icon = if IsNotIconMatch then ReactModule.createElement(IconModule, DashModule.join(Config, {
+			Icon = if IsNotIconMatch then ReactModule.createElement(IconModule, DashModule.join(Data1, {
 				LayoutOrder = 1,
 				style = UseTokensModuleResult.Inverse.Content.Emphasis,
 				testId = `{WithDefaultsModuleResult.testId}--icon`
@@ -71,7 +75,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Text = WithDefaultsModuleResult.title,
 				sizeConstraint = {
 					MinSize = Vector2.new(0, 0),
-					MaxSize = Vector2.new(1e999, UseTokensModuleResult.Typography.CaptionLarge.FontSize * UseTokensModuleResult.Typography.CaptionLarge.LineHeight * 2)
+					MaxSize = Vector2.new(math.huge, UseTokensModuleResult.Typography.CaptionLarge.FontSize * UseTokensModuleResult.Typography.CaptionLarge.LineHeight * 2)
 				},
 				testId = `{WithDefaultsModuleResult.testId}--title`
 			})

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local OtterModule = require(Parent.Otter)
 local TModule = require(Parent.t)
@@ -13,16 +16,16 @@ function AnimatedComponent.update(p1, Values)
 	-- upvalues: RoactModule (copy)
 	local Nones = {}
 	
-	for i, value in pairs(Values) do
+	for i, Value in pairs(Values) do
 		if type(i) == "function" then
-			i(value)
+			i(Value)
 		else
-			Nones[i] = value
+			Nones[i] = Value
 		end
 	end
-	for i1, _ in pairs(p1.state) do
-		if not Values[i1] then
-			Nones[i1] = RoactModule.None
+	for i, _ in pairs(p1.state) do
+		if not Values[i] then
+			Nones[i] = RoactModule.None
 		end
 	end
 	if next(Nones) ~= nil then
@@ -49,8 +52,8 @@ function AnimatedComponent.didUpdate(p2, p3)
 	if Values ~= p3.values or IsNotOptionsMatch then
 		local SpringResults = {}
 		
-		for i, value in pairs(Values) do
-			SpringResults[i] = OtterModule.spring(value, Options)
+		for i, Value in pairs(Values) do
+			SpringResults[i] = OtterModule.spring(Value, Options)
 		end
 		p2.motor:setGoal(SpringResults)
 	end

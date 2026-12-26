@@ -1,4 +1,7 @@
-﻿local Escape = require(script:FindFirstAncestor("RecycledInlineLayout").Parent.MarkdownCore).Utils.Escape
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Escape = require(script:FindFirstAncestor("RecycledInlineLayout").Parent.MarkdownCore).Utils.Escape
 
 local function openTag(p1): string
 	local Attributes = p1.attributes
@@ -8,16 +11,16 @@ local function openTag(p1): string
 	end
 	local List = {}
 	
-	for attribute in Attributes do
-		table.insert(List, attribute)
+	for Attribute in Attributes do
+		table.insert(List, Attribute)
 	end
 	table.sort(List)
 	local List1 = { p1.name }
 	
-	for _, value in List do
-		local Text: string = Attributes[value]
-		local v1: string = if string.find(Text, "\"", 1, true) then "'" else "\""
-		table.insert(List1, `{value}={v1}{Text}{v1}`)
+	for _, Value in List do
+		local Text: string = Attributes[Value]
+		local Str: string = if string.find(Text, "\"", 1, true) then "'" else "\""
+		table.insert(List1, `{Value}={Str}{Text}{Str}`)
 	end
 	return `<{table.concat(List1, " ")}>`
 end
@@ -30,8 +33,8 @@ return {
 		end
 		local EscapeRichFormattingResult = Escape.escapeRichFormatting(p2)
 		
-		for _, value in List do
-			EscapeRichFormattingResult = `{openTag(value)}{EscapeRichFormattingResult}</{value.name}>`
+		for _, Value in List do
+			EscapeRichFormattingResult = `{openTag(Value)}{EscapeRichFormattingResult}</{Value.name}>`
 		end
 		return EscapeRichFormattingResult
 	end,

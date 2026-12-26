@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BaseMenuModule = require(Foundation.Components.BaseMenu)
 local PopoverModule = require(Foundation.Components.Popover)
@@ -12,7 +15,7 @@ local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
 local DropdownControlModule = require(script.Parent.DropdownControl)
 local MarkSelectedItemModule = require(script.Parent.markSelectedItem)
-local config = {
+local Data = {
 	testId = "--foundation-dropdown",
 	variant = InputVariantModule.Standard,
 	width = UDim.new(0, 400),
@@ -21,8 +24,8 @@ local config = {
 local Side = { offset = 5, position = PopoverSideModule.Bottom }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), MarkSelectedItemModule (copy), PopoverModule (copy), DropdownControlModule (copy), WithCommonPropsModule (copy), PopoverAlignModule (copy), Side (copy), RadiusModule (copy), BaseMenuModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), MarkSelectedItemModule (copy), PopoverModule (copy), DropdownControlModule (copy), WithCommonPropsModule (copy), PopoverAlignModule (copy), Side (copy), RadiusModule (copy), BaseMenuModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)

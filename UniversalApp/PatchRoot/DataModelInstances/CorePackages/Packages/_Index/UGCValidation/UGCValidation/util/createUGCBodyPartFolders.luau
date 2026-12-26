@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.util.BundlesMetadata)
 local ConstantsModule = require(Parent.Constants)
 
@@ -10,55 +13,53 @@ local function getUGCBodyPartsAssetTypeMap(Model: Model, p1, p2)
 	if v1 == nil then
 		return {}
 	end
-	local t = {}
+	local T = {}
 	
-	for _, uGCBODYPART in ConstantsModule.UGC_BODY_PARTS do
-		local Child = Model:FindFirstChild(uGCBODYPART)
-		local NoChild = Child == nil
-		local UGCBODYPARTNAMESTOASSETTYPEEntry = nil
+	for _, UgcBodyPart in ConstantsModule.UGC_BODY_PARTS do
+		local Child = Model:FindFirstChild(UgcBodyPart)
 		
-		if not NoChild then
-			UGCBODYPARTNAMESTOASSETTYPEEntry = ConstantsModule.UGC_BODY_PART_NAMES_TO_ASSET_TYPE[uGCBODYPART]
-			assert(UGCBODYPARTNAMESTOASSETTYPEEntry ~= nil, "Body part doesn't map to an asset type")
-			NoChild = v1.allowedAssetTypeSettings[UGCBODYPARTNAMESTOASSETTYPEEntry.Name] == nil
-		end
-		if not NoChild then
-			if t[UGCBODYPARTNAMESTOASSETTYPEEntry] == nil then
-				t[UGCBODYPARTNAMESTOASSETTYPEEntry] = { Child }
-			else
-				table.insert(t[UGCBODYPARTNAMESTOASSETTYPEEntry], Child)
+		if Child ~= nil then
+			local UgcBodyPartNamesToAssetTypeEntry = ConstantsModule.UGC_BODY_PART_NAMES_TO_ASSET_TYPE[UgcBodyPart]
+			assert(UgcBodyPartNamesToAssetTypeEntry ~= nil, "Body part doesn't map to an asset type")
+			
+			if v1.allowedAssetTypeSettings[UgcBodyPartNamesToAssetTypeEntry.Name] ~= nil then
+				if T[UgcBodyPartNamesToAssetTypeEntry] == nil then
+					T[UgcBodyPartNamesToAssetTypeEntry] = { Child }
+				else
+					table.insert(T[UgcBodyPartNamesToAssetTypeEntry], Child)
+				end
 			end
 		end
 	end
-	return t
+	return T
 end
 
 return function(Model: Model, p3, p4, p5)
 	-- upvalues: getUGCBodyPartsAssetTypeMap (copy), ConstantsModule (copy)
 	assert(Model:IsA("Model"), "Invalid root instance, must be a model")
-	local t = {}
+	local T = {}
 	
-	for i, value in getUGCBodyPartsAssetTypeMap(Model, p3, p4) do
+	for i, Value in getUGCBodyPartsAssetTypeMap(Model, p3, p4) do
 		if table.find(ConstantsModule.ASSET_TYPES_THAT_SKIP_FOLDER, i) ~= nil then
-			t[i] = value
+			T[i] = Value
 			continue
 		end
 		local Folder = Instance.new("Folder")
 		Folder.Name = ConstantsModule.FOLDER_NAMES.R15ArtistIntent
 		
-		for _, value1 in value do
-			value1.Parent = Folder
+		for _, Value1 in Value do
+			Value1.Parent = Folder
 		end
-		t[i] = { Folder }
+		T[i] = { Folder }
 		
 		if p5 then
 			local FolderClone = Folder:Clone()
 			FolderClone.Name = ConstantsModule.FOLDER_NAMES.R15Fixed
-			table.insert(t[i], FolderClone)
+			table.insert(T[i], FolderClone)
 			local Folder1 = Instance.new("Folder")
 			Folder1.Name = ConstantsModule.FOLDER_NAMES.R6
-			table.insert(t[i], Folder1)
+			table.insert(T[i], Folder1)
 		end
 	end
-	return t
+	return T
 end

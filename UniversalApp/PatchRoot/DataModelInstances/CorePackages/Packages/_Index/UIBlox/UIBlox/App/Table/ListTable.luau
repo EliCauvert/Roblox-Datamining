@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
 local TModule = require(Parent1.t)
@@ -27,7 +30,7 @@ function ListTable.render(p1)
 		if not Size then
 			Size = if AutomaticSize then if AutomaticSize == Enum.AutomaticSize.X then UDim2.fromScale(0, 1) elseif AutomaticSize == Enum.AutomaticSize.Y then UDim2.fromScale(1, 0) elseif AutomaticSize == Enum.AutomaticSize.XY then UDim2.fromScale(0, 0) else UDim2.fromScale(1, 1) else UDim2.fromScale(1, 1)
 		end
-		local config = {
+		local Data = {
 			ListLayout = RoactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Vertical
@@ -35,15 +38,15 @@ function ListTable.render(p1)
 		}
 		local Cells = p1.props.cells
 		
-		for LayoutOrder, cell in ipairs(Cells) do
-			config["Cell " .. LayoutOrder] = RoactModule.createElement("Frame", {
+		for LayoutOrder, Cell in ipairs(Cells) do
+			Data["Cell " .. LayoutOrder] = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
 				LayoutOrder = LayoutOrder,
 				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y
 			}, {
-				Content = cell,
+				Content = Cell,
 				Divider = p1.props.showDividers and LayoutOrder < #Cells and RoactModule.createElement("Frame", {
 					BorderSizePixel = 0,
 					ZIndex = 100,
@@ -61,7 +64,7 @@ function ListTable.render(p1)
 			AutomaticSize = AutomaticSize,
 			AnchorPoint = p1.props.anchorPoint,
 			Position = p1.props.position
-		}, config)
+		}, Data)
 	end)
 end
 

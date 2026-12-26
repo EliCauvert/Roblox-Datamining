@@ -1,4 +1,7 @@
-﻿local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local T = {}
 local Parent = script.Parent.Parent
 local WeakMap = require(Parent.LuauPolyfill).WeakMap
 local _ = require(script.Parent.ReactFiberLane)
@@ -35,7 +38,7 @@ local ProfilerEventTypes = {
 if EnableSchedulingProfiler and HasPerformance then
 	Performance.mark("--react-init-" .. tostring(ReactVersion))
 end
-function t.markCommitStarted(p1)
+function T.markCommitStarted(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -47,7 +50,7 @@ function t.markCommitStarted(p1)
 	end
 end
 
-function t.markCommitStopped(p1)
+function T.markCommitStopped(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -71,7 +74,7 @@ function getWakeableID(p1)
 	return NewWeakMap:get(p1)
 end
 
-function t.markComponentSuspended(p1, Promise)
+function T.markComponentSuspended(p1, Promise)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), GetComponentNameFunction (copy), Performance (copy)
 	if EnableSchedulingProfiler and HasPerformance then
 		local WakeableID = getWakeableID(Promise)
@@ -87,7 +90,7 @@ function t.markComponentSuspended(p1, Promise)
 	end
 end
 
-function t.markLayoutEffectsStarted(p1)
+function T.markLayoutEffectsStarted(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -99,7 +102,7 @@ function t.markLayoutEffectsStarted(p1)
 	end
 end
 
-function t.markLayoutEffectsStopped()
+function T.markLayoutEffectsStopped()
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -111,7 +114,7 @@ function t.markLayoutEffectsStopped()
 	end
 end
 
-function t.markPassiveEffectsStarted(p1)
+function T.markPassiveEffectsStarted(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -123,7 +126,7 @@ function t.markPassiveEffectsStarted(p1)
 	end
 end
 
-function t.markPassiveEffectsStopped(p1)
+function T.markPassiveEffectsStopped(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -135,7 +138,7 @@ function t.markPassiveEffectsStopped(p1)
 	end
 end
 
-function t.markRenderStarted(p1)
+function T.markRenderStarted(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -147,7 +150,7 @@ function t.markRenderStarted(p1)
 	end
 end
 
-function t.markRenderYielded()
+function T.markRenderYielded()
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -159,7 +162,7 @@ function t.markRenderYielded()
 	end
 end
 
-function t.markRenderStopped()
+function T.markRenderStopped()
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy), Callback (ref), ProfilerEventTypes (copy)
 	if EnableSchedulingProfiler then
 		if HasPerformance then
@@ -171,30 +174,32 @@ function t.markRenderStopped()
 	end
 end
 
-function t.markRenderScheduled(p1)
+function T.markRenderScheduled(p1)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), Performance (copy)
 	if EnableSchedulingProfiler and HasPerformance then
 		Performance.mark("--schedule-render-" .. formatLanes(p1))
 	end
 end
 
-function t.markForceUpdateScheduled(p1, p2)
+function T.markForceUpdateScheduled(p1, p2)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), GetComponentNameFunction (copy), Performance (copy)
 	if EnableSchedulingProfiler and HasPerformance then
-		Performance.mark("--schedule-forced-update-" .. formatLanes(p2) .. "-" .. (GetComponentNameFunction(p1.type) or "Unknown"))
+		local ComponentName = GetComponentNameFunction(p1.type) or "Unknown"
+		Performance.mark("--schedule-forced-update-" .. formatLanes(p2) .. "-" .. ComponentName)
 	end
 end
 
-function t.markStateUpdateScheduled(p1, p2)
+function T.markStateUpdateScheduled(p1, p2)
 	-- upvalues: EnableSchedulingProfiler (copy), HasPerformance (copy), GetComponentNameFunction (copy), Performance (copy)
 	if EnableSchedulingProfiler and HasPerformance then
-		Performance.mark("--schedule-state-update-" .. formatLanes(p2) .. "-" .. (GetComponentNameFunction(p1.type) or "Unknown"))
+		local ComponentName = GetComponentNameFunction(p1.type) or "Unknown"
+		Performance.mark("--schedule-state-update-" .. formatLanes(p2) .. "-" .. ComponentName)
 	end
 end
 
-t.profilerEventTypes = ProfilerEventTypes
+T.profilerEventTypes = ProfilerEventTypes
 
-function t.registerProfilerEventCallback(p1)
+function T.registerProfilerEventCallback(p1)
 	-- upvalues: Callback (ref)
 	if Callback then
 		warn("SchedulingProfiler: Another event callback was already registered.")
@@ -202,4 +207,4 @@ function t.registerProfilerEventCallback(p1)
 	Callback = p1
 end
 
-return t
+return T

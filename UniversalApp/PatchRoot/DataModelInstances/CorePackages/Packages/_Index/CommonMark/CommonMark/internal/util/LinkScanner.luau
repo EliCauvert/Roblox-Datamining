@@ -1,17 +1,20 @@
-﻿local _ = require(script:FindFirstAncestor("CommonMark").parser.beta.Scanner)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local _ = require(script:FindFirstAncestor("CommonMark").parser.beta.Scanner)
 local ByteFunction = string.byte
-local t = {}
+local T = {}
 
 for i = 1, 32 do
-	t[ByteFunction("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~", i)] = true
+	T[ByteFunction("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~", i)] = true
 end
-local function _(p1): boolean
-	-- upvalues: t (copy)
-	return t[p1] == true
+local function isEscapable(PeekResult): boolean --[[ Line: 31 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: T (copy)
+	return T[PeekResult] == true
 end
 
 local function scanLinkDestinationWithBalancedParens(p1): boolean
-	-- upvalues: t (copy)
+	-- upvalues: T (copy), isEscapable (copy)
 	local Count = 0
 	local Flag = true
 	while p1:hasNext() do
@@ -23,7 +26,7 @@ local function scanLinkDestinationWithBalancedParens(p1): boolean
 		if PeekResult == 92 then
 			p1:next()
 			
-			if t[p1:peek()] == true then
+			if isEscapable(p1:peek()) then
 				p1:next()
 			end
 		elseif PeekResult == 40 then
@@ -50,16 +53,16 @@ local function scanLinkDestinationWithBalancedParens(p1): boolean
 	return true
 end
 
-local LinkScannerModule = {
+local Module = {
 	scanLinkLabelContent = function(p2): boolean
-		-- upvalues: t (copy)
+		-- upvalues: T (copy), isEscapable (copy)
 		while p2:hasNext() do
 			local PeekResult = p2:peek()
 			
 			if PeekResult == 92 then
 				p2:next()
 				
-				if t[p2:peek()] == true then
+				if isEscapable(p2:peek()) then
 					p2:next()
 				end
 			else
@@ -75,7 +78,7 @@ local LinkScannerModule = {
 		return true
 	end,
 	scanLinkDestination = function(p3)
-		-- upvalues: t (copy), scanLinkDestinationWithBalancedParens (copy)
+		-- upvalues: T (copy), scanLinkDestinationWithBalancedParens (copy), isEscapable (copy)
 		if not p3:hasNext() then
 			return false
 		end
@@ -88,7 +91,7 @@ local LinkScannerModule = {
 			if PeekResult == 92 then
 				p3:next()
 				
-				if t[p3:peek()] == true then
+				if isEscapable(p3:peek()) then
 					p3:next()
 				end
 			else
@@ -107,8 +110,8 @@ local LinkScannerModule = {
 	end
 }
 
-function LinkScannerModule.scanLinkTitle(p4): boolean
-	-- upvalues: LinkScannerModule (copy)
+function Module.scanLinkTitle(p4): boolean
+	-- upvalues: Module (copy)
 	if not p4:hasNext() then
 		return false
 	end
@@ -127,7 +130,7 @@ function LinkScannerModule.scanLinkTitle(p4): boolean
 	end
 	p4:next()
 	
-	if not LinkScannerModule.scanLinkTitleContent(p4, v1) then
+	if not Module.scanLinkTitleContent(p4, v1) then
 		return false
 	elseif p4:hasNext() then
 		p4:next()
@@ -138,15 +141,15 @@ function LinkScannerModule.scanLinkTitle(p4): boolean
 	end
 end
 
-function LinkScannerModule.scanLinkTitleContent(p4, p5): boolean
-	-- upvalues: t (copy)
+function Module.scanLinkTitleContent(p4, p5): boolean
+	-- upvalues: T (copy), isEscapable (copy)
 	while p4:hasNext() do
 		local PeekResult = p4:peek()
 		
 		if PeekResult == 92 then
 			p4:next()
 			
-			if t[p4:peek()] == true then
+			if isEscapable(p4:peek()) then
 				p4:next()
 			end
 		else
@@ -162,4 +165,4 @@ function LinkScannerModule.scanLinkTitleContent(p4, p5): boolean
 	return true
 end
 
-return LinkScannerModule
+return Module

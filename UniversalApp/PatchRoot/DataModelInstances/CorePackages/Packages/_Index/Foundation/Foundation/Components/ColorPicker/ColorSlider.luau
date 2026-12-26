@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
@@ -14,10 +17,10 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ColorSequence1 = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.new(1, 0, 0)),
-	ColorSequenceKeypoint.new(0.16666666666666666, Color3.new(1, 1, 0)),
-	ColorSequenceKeypoint.new(0.3333333333333333, Color3.new(0, 1, 0)),
+	ColorSequenceKeypoint.new(1 / 6, Color3.new(1, 1, 0)),
+	ColorSequenceKeypoint.new(1 / 3, Color3.new(0, 1, 0)),
 	ColorSequenceKeypoint.new(0.5, Color3.new(0, 1, 1)),
-	ColorSequenceKeypoint.new(0.6666666666666666, Color3.new(0, 0, 1)),
+	ColorSequenceKeypoint.new(2 / 3, Color3.new(0, 0, 1)),
 	ColorSequenceKeypoint.new(0.8333333333333334, Color3.new(1, 0, 1)),
 	ColorSequenceKeypoint.new(1, Color3.new(1, 0, 0))
 })
@@ -29,14 +32,14 @@ local function createAlphaGradient(p1): ColorSequence
 	})
 end
 
-local config = {
+local Data = {
 	sliderType = ColorSliderTypeModule.Hue,
 	baseColor = ReactModule.createBinding(Color3.new(1, 1, 1))
 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ColorSliderTypeModule (copy), ColorSequence1 (copy), createAlphaGradient (copy), ReactModule (copy), SliderModule (copy), InputSizeModule (copy), SliderVariantModule (copy), VisibilityModule (copy), KnobModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ColorSliderTypeModule (copy), ColorSequence1 (copy), createAlphaGradient (copy), ReactModule (copy), SliderModule (copy), InputSizeModule (copy), SliderVariantModule (copy), VisibilityModule (copy), KnobModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local SliderType = WithDefaultsModuleResult.sliderType
 	local Value = WithDefaultsModuleResult.value
@@ -84,35 +87,39 @@ return function(p1)
 		})
 	})
 	
-	return if IsSliderTypeMatch then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "size-full-300" }), {
-		Background = ReactModule.createElement(ViewModule, {
-			tag = "size-full stroke-standard stroke-emphasis radius-circle",
-			ClipsDescendants = true,
-			ZIndex = 1
-		}, {
-			Checkerboard = ReactModule.createElement(ImageModule, {
-				Image = "component_assets/checkerboard_12",
-				tag = "size-full",
-				ZIndex = 1,
-				ScaleType = Enum.ScaleType.Tile,
-				TileSize = UDim2.fromOffset(UseTokensModuleResult.Size.Size_300, UseTokensModuleResult.Size.Size_300),
-				cornerRadius = UDim.new(1, 0)
-			}),
-			GradientOverlay = ReactModule.createElement(ViewModule, {
-				tag = "size-full",
-				ZIndex = 2,
-				backgroundStyle = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
-				cornerRadius = UDim.new(1, 0)
+	if IsSliderTypeMatch then
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "size-full-300" }), {
+			Background = ReactModule.createElement(ViewModule, {
+				tag = "size-full stroke-standard stroke-emphasis radius-circle",
+				ClipsDescendants = true,
+				ZIndex = 1
 			}, {
-				Gradient = ReactModule.createElement("UIGradient", { Color = ColorSequence2, Transparency = NumberSequence1 })
-			})
-		}),
-		SliderContainer = ReactModule.createElement(ViewModule, { tag = "row align-y-center size-full", ZIndex = 2 }, { Slider = Element })
-	}) else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = "row align-y-center size-full-300 stroke-standard stroke-emphasis radius-circle",
-		backgroundStyle = UseTokensModuleResult.Color.Extended.White.White_100
-	}), {
-		Gradient = ReactModule.createElement("UIGradient", { Color = ColorSequence2 }),
-		Slider = Element
-	})
+				Checkerboard = ReactModule.createElement(ImageModule, {
+					Image = "component_assets/checkerboard_12",
+					tag = "size-full",
+					ZIndex = 1,
+					ScaleType = Enum.ScaleType.Tile,
+					TileSize = UDim2.fromOffset(UseTokensModuleResult.Size.Size_300, UseTokensModuleResult.Size.Size_300),
+					cornerRadius = UDim.new(1, 0)
+				}),
+				GradientOverlay = ReactModule.createElement(ViewModule, {
+					tag = "size-full",
+					ZIndex = 2,
+					backgroundStyle = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
+					cornerRadius = UDim.new(1, 0)
+				}, {
+					Gradient = ReactModule.createElement("UIGradient", { Color = ColorSequence2, Transparency = NumberSequence1 })
+				})
+			}),
+			SliderContainer = ReactModule.createElement(ViewModule, { tag = "row align-y-center size-full", ZIndex = 2 }, { Slider = Element })
+		})
+	else
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			tag = "row align-y-center size-full-300 stroke-standard stroke-emphasis radius-circle",
+			backgroundStyle = UseTokensModuleResult.Color.Extended.White.White_100
+		}), {
+			Gradient = ReactModule.createElement("UIGradient", { Color = ColorSequence2 }),
+			Slider = Element
+		})
+	end
 end

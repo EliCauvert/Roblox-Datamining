@@ -1,29 +1,31 @@
-﻿local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
 
 return {
 	UniqueOperationTypesRule = function(p1)
 		-- upvalues: GraphQLError (copy)
 		local Schema = p1:getSchema()
-		local t = {}
-		local Config = Schema and {
+		local T = {}
+		local Data = Schema and {
 			query = Schema:getQueryType(),
 			mutation = Schema:getMutationType(),
 			subscription = Schema:getSubscriptionType()
 		} or {}
 		
 		local function checkOperationTypes(_, p2): boolean
-			-- upvalues: t (copy), Config (copy), p1 (copy), GraphQLError (upval)
-			local OperationTypes = p2.operationTypes or {}
-			for _, operationType in ipairs(OperationTypes) do
-				local Operation = operationType.operation
-				local Entry = t[Operation]
+			-- upvalues: T (copy), Data (copy), p1 (copy), GraphQLError (upval)
+			for _, Value in ipairs(p2.operationTypes or {}) do
+				local Operation = Value.operation
+				local Entry = T[Operation]
 				
-				if Config[Operation] then
-					p1:reportError(GraphQLError.new(("Type for %s already defined in the schema. It cannot be redefined."):format(Operation), operationType))
+				if Data[Operation] then
+					p1:reportError(GraphQLError.new(("Type for %s already defined in the schema. It cannot be redefined."):format(Operation), Value))
 				elseif Entry then
-					p1:reportError(GraphQLError.new(("There can be only one %s type in schema."):format(Operation), { Entry, operationType }))
+					p1:reportError(GraphQLError.new(("There can be only one %s type in schema."):format(Operation), { Entry, Value }))
 				else
-					t[Operation] = operationType
+					T[Operation] = Value
 				end
 			end
 			return false

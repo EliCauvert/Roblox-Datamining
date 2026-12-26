@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
 local ValidateSingleInstanceModule = require(Parent.validation.validateSingleInstance)
@@ -17,13 +20,13 @@ return function(p1)
 		return ValidateSingleInstanceModuleResult, ValidateSingleInstanceModuleResult2
 	end
 	local InstancesEntry = Instances[1]
-	local t = {}
-	local t1 = {}
+	local T = {}
+	local T1 = {}
 	
 	if not RestrictedUserIds or #RestrictedUserIds == 0 then
 		return true
-	elseif ParseContentIdsModule.parseWithErrorCheck(t, t1, InstancesEntry, ConstantsModule.PACKAGE_CONTENT_ID_FIELDS, nil, p1) then
-		return ValidateAssetCreatorModule(t1, p1)
+	elseif ParseContentIdsModule.parseWithErrorCheck(T, T1, InstancesEntry, ConstantsModule.PACKAGE_CONTENT_ID_FIELDS, nil, p1) then
+		return ValidateAssetCreatorModule(T1, p1)
 	else
 		AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validatePackage_FailedToParse, nil, p1)
 		

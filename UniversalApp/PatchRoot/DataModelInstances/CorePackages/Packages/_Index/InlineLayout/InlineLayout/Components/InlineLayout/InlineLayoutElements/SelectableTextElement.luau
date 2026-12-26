@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Components").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script:FindFirstAncestor("Components").Parent
 local Parent1 = Parent.Parent
 local DashModule = require(Parent1.Dash)
 local FoundationModule = require(Parent1.Foundation)
@@ -14,6 +17,7 @@ end
 
 local function TextElementWrapper(Frame)
 	-- upvalues: GetFontFaceModule (copy), ReactModule (copy), View (copy), DashModule (copy)
+	local FontFaceModule = GetFontFaceModule(Frame.fontStyle)
 	local TextStyle = if typeof(Frame.textStyle) == "table" then Frame.textStyle else {}
 	
 	return ReactModule.createElement(View, {
@@ -29,7 +33,7 @@ local function TextElementWrapper(Frame)
 			ClearTextOnFocus = false,
 			RichText = false,
 			Text = Frame.Text,
-			FontFace = GetFontFaceModule(Frame.fontStyle),
+			FontFace = FontFaceModule,
 			TextSize = Frame.fontStyle and Frame.fontStyle.FontSize,
 			TextColor3 = TextStyle.Color3,
 			TextTransparency = TextStyle.Transparency,

@@ -1,4 +1,7 @@
-﻿local Boolean = require((nil).LuauPolyfill).Boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Boolean = require((nil).LuauPolyfill).Boolean
 
 return {
 	observableToAsyncIterable = function(p1)
@@ -11,8 +14,6 @@ return {
 			-- upvalues: List (copy), List1 (copy)
 			if List.length == 0 then
 				table.insert(List1, { done = false, value = Value })
-				
-				return
 			else
 				table.remove(List, 1)({ done = false, value = Value })
 			end
@@ -22,8 +23,6 @@ return {
 			-- upvalues: List (copy), List1 (copy)
 			if List.length == 0 then
 				table.insert(List1, { done = false, value = { errors = { p2 } } })
-				
-				return
 			else
 				table.remove(List, 1)({ done = false, value = { errors = { p2 } } })
 			end
@@ -33,21 +32,17 @@ return {
 			-- upvalues: List (copy), List1 (copy)
 			if List.length == 0 then
 				table.insert(List1, { done = true })
-				
-				return
 			else
 				table.remove(List, 1)({ done = true })
 			end
 		end
 		
-		local function _()
+		local function pullValue()
 			-- upvalues: List1 (copy), List (copy)
 			return Promise.new(function(Callback: (any) -> ())
 				-- upvalues: List1 (upval), List (upval)
 				if List1.length == 0 then
 					table.insert(List, Callback)
-					
-					return
 				else
 					Callback((table.remove(List1, 1)))
 				end
@@ -75,8 +70,8 @@ return {
 				Flag = false
 				SubscribeResult:unsubscribe()
 				
-				for _, value in List do
-					value({ value = nil, done = true })
+				for _, Value in List do
+					Value({ value = nil, done = true })
 				end
 				List.length = 0
 				List1.length = 0
@@ -90,8 +85,6 @@ return {
 					-- upvalues: List1 (upval), List (upval)
 					if List1.length == 0 then
 						table.insert(List, Callback)
-						
-						return
 					else
 						Callback((table.remove(List1, 1)))
 					end

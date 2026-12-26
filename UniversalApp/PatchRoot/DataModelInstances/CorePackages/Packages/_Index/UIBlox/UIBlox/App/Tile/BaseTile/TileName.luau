@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -62,7 +65,7 @@ function ItemTileName.render(p1)
 			})
 		end
 		local _Vector2 = Vector2.new(MaxWidth, MaxHeight)
-		local ColorStyle = {
+		local Properties = {
 			Color = p1.props.nameTextColor or Theme.TextEmphasis.Color,
 			Transparency = p1.props.nameTextTransparency or Theme.TextEmphasis.Transparency
 		}
@@ -74,7 +77,7 @@ function ItemTileName.render(p1)
 				fluidSizing = FluidSizing,
 				emoji = EmojiModule.Verified,
 				fontStyle = TitleFontStyle,
-				colorStyle = ColorStyle,
+				colorStyle = Properties,
 				Text = Name,
 				TextTruncate = Enum.TextTruncate.SplitWord,
 				TextXAlignment = Enum.TextXAlignment.Left,
@@ -98,7 +101,7 @@ function ItemTileName.render(p1)
 				genericTextLabelProps = {
 					fluidSizing = FluidSizing,
 					fontStyle = TitleFontStyle,
-					colorStyle = ColorStyle,
+					colorStyle = Properties,
 					Text = Name,
 					TextTruncate = Enum.TextTruncate.SplitWord,
 					RichText = RichText,

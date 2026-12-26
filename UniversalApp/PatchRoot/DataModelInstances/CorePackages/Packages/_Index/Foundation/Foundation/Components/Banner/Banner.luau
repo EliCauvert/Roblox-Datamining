@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ButtonModule = require(Foundation.Components.Button)
 local CardModule = require(Foundation.Components.Card)
@@ -14,11 +17,11 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(script.Parent.Subcomponents.Thumbnail)
 local UpsellContentModule = require(script.Parent.Subcomponents.UpsellContent)
-local config = {
+local Map = {
 	[BannerVariantModule.Standard] = CardVariantModule.Standard,
 	[BannerVariantModule.Emphasis] = CardVariantModule.Emphasis
 }
-local config1 = {
+local Data = {
 	testId = "--foundation-banner",
 	size = BannerSizeModule.Medium,
 	variant = BannerVariantModule.Emphasis,
@@ -26,20 +29,20 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), config (copy), CardDensityModule (copy), CardHeaderSizeModule (copy), BannerSizeModule (copy), ReactModule (copy), UpsellContentModule (copy), ButtonModule (copy), ButtonVariantModule (copy), InputSizeModule (copy), CardModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), Map (copy), CardDensityModule (copy), CardHeaderSizeModule (copy), BannerSizeModule (copy), ReactModule (copy), UpsellContentModule (copy), ButtonModule (copy), ButtonVariantModule (copy), InputSizeModule (copy), CardModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local Primary = if p1.actions then p1.actions.primary else nil
-	local config2 = {
-		variant = config[WithDefaultsModuleResult.variant],
+	local Data1 = {
+		variant = Map[WithDefaultsModuleResult.variant],
 		density = WithDefaultsModuleResult.density,
 		headerSize = if WithDefaultsModuleResult.density == CardDensityModule.Compact then CardHeaderSizeModule.Small else CardHeaderSizeModule.Medium,
 		onActivated = if Primary then Primary.onActivated else nil,
 		ref = Ref
 	}
-	local config3 = nil
+	local Data2 = nil
 	
 	if p1.size == BannerSizeModule.Small then
-		config3 = {
+		Data2 = {
 			UpsellContent = ReactModule.createElement(UpsellContentModule, {
 				density = WithDefaultsModuleResult.density,
 				title = WithDefaultsModuleResult.title,
@@ -54,15 +57,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		local Secondary = if p1.actions then p1.actions.secondary else nil
 		
 		if p1.onClose then
-			config2.onClose = p1.onClose
+			Data1.onClose = p1.onClose
 		end
-		config2.title = WithDefaultsModuleResult.title
-		config2.description = WithDefaultsModuleResult.description
-		config2.lineClamp = {
+		Data1.title = WithDefaultsModuleResult.title
+		Data1.description = WithDefaultsModuleResult.description
+		Data1.lineClamp = {
 			description = if WithDefaultsModuleResult.density == CardDensityModule.Compact then 2 else 3
 		}
-		config2.media = if typeof(p1.media) == "table" then { image = p1.media.image, width = p1.media.width } else p1.media
-		config3 = if Secondary then {
+		Data1.media = if typeof(p1.media) == "table" then { image = p1.media.image, width = p1.media.width } else p1.media
+		Data2 = if Secondary then {
 			SecondaryAction = ReactModule.createElement(ButtonModule, {
 				LayoutOrder = 1,
 				text = Secondary.text,
@@ -73,5 +76,5 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			})
 		} else nil
 	end
-	return ReactModule.createElement(CardModule, WithCommonPropsModule(WithDefaultsModuleResult, config2), config3)
+	return ReactModule.createElement(CardModule, WithCommonPropsModule(WithDefaultsModuleResult, Data1), Data2)
 end))

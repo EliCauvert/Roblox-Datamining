@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -63,10 +66,10 @@ function Alert.render(p1)
 	local IsMiddleContentFocusable = p1.props.isMiddleContentFocusable
 	local IsFooterContentFocusable = p1.props.isFooterContentFocusable
 	local IsRoactGamepadEnabled = p1.props.isRoactGamepadEnabled
-	local ClampedValue = math.clamp(p1.props.screenSize.X - p1.props.margin.left - p1.props.margin.right, p1.props.minWidth, p1.props.maxWidth)
+	local ClampedX = math.clamp(p1.props.screenSize.X - p1.props.margin.left - p1.props.margin.right, p1.props.minWidth, p1.props.maxWidth)
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), AlertTypeModule (upval), CryoModule (upval), RoactModule (upval), IsRoactGamepadEnabled (copy), IsMiddleContentFocusable (copy), IsFooterContentFocusable (copy), RoactGamepadModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), FitFrameOnAxis (upval), ClampedValue (copy), AlertTitleModule (upval), ButtonStackModule (upval)
+		-- upvalues: p1 (copy), AlertTypeModule (upval), CryoModule (upval), RoactModule (upval), IsRoactGamepadEnabled (copy), IsMiddleContentFocusable (copy), IsFooterContentFocusable (copy), RoactGamepadModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), FitFrameOnAxis (upval), ClampedX (copy), AlertTitleModule (upval), ButtonStackModule (upval)
 		local Theme = p2.Theme
 		local Color = nil
 		local Transparency = nil
@@ -114,7 +117,7 @@ function Alert.render(p1)
 			AlertContents = RoactModule.createElement(FitFrameOnAxis, {
 				contentPadding = UDim.new(0, 24),
 				margin = p1.props.margin,
-				minimumSize = UDim2.new(0, ClampedValue, 0, 0),
+				minimumSize = UDim2.new(0, ClampedX, 0, 0),
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
 				[RoactModule.Change.AbsoluteSize] = function(Frame)

@@ -1,10 +1,13 @@
-﻿local FRIENDSURLModule = require(script.Parent.Parent.FRIENDS_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local FriendsUrlModule = require(script.Parent.Parent.FRIENDS_URL)
 local _ = require(script.Parent.Parent.networkingFriendsTypes)
 
 return function(p1)
-	-- upvalues: FRIENDSURLModule (copy)
+	-- upvalues: FriendsUrlModule (copy)
 	return p1.roduxNetworking.POST({ Name = "AcceptFriendRequestWithToken" }, function(Callback, p2)
-		-- upvalues: FRIENDSURLModule (upval)
-		return Callback(FRIENDSURLModule, { currentUserId = p2.currentUserId }):path("v1"):path("users"):id(p2.targetUserId):path("accept-friend-request-with-token"):body({ friendingToken = p2.friendingToken })
+		-- upvalues: FriendsUrlModule (upval)
+		return Callback(FriendsUrlModule, { currentUserId = p2.currentUserId }):path("v1"):path("users"):id(p2.targetUserId):path("accept-friend-request-with-token"):body({ friendingToken = p2.friendingToken })
 	end)
 end

@@ -1,4 +1,7 @@
-﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local CompositionPlacementModule = require(ViewRecyclerReact.ReactAdapter.Private.CompositionPlacement)
 local _ = require(ViewRecyclerReact.Parent.ViewRecycler)
 local ReactModule = require(ViewRecyclerReact.Parent.React)
@@ -8,7 +11,9 @@ return function(p1, MaxPoolSize, Diagnostics)
 	-- upvalues: ReactModule (copy), CompositionPlacementModule (copy)
 	local UseStateResult = ReactModule.useState(function()
 		-- upvalues: p1 (copy), MaxPoolSize (copy), Diagnostics (copy), CompositionPlacementModule (upval)
-		return CompositionPlacementModule.new((p1.getScope({ maxPoolSize = MaxPoolSize, diagnostics = Diagnostics })))
+		local Scope = p1.getScope({ maxPoolSize = MaxPoolSize, diagnostics = Diagnostics })
+		
+		return CompositionPlacementModule.new(Scope)
 	end)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseStateResult (copy)

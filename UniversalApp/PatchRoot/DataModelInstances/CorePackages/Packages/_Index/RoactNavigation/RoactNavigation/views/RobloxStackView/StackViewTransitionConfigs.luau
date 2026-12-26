@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent
 local Object = require(Parent.Parent.Parent.Parent.LuauPolyfill).Object
 local StackViewInterpolatorModule = require(Parent.StackViewInterpolator)
 local StackPresentationStyleModule = require(Parent.StackPresentationStyle)
@@ -25,7 +28,11 @@ return {
 		-- upvalues: StackPresentationStyleModule (copy), ModalSlideFromBottom (copy), FadeInPlace (copy), SlideFromRight (copy), Object (copy)
 		local ModalSlideFromBottom1 = if Modal == StackPresentationStyleModule.Modal then ModalSlideFromBottom elseif Modal == StackPresentationStyleModule.Overlay then FadeInPlace else SlideFromRight
 		
-		return if Callback then Object.assign(table.clone(ModalSlideFromBottom1), Callback(p1, p2, Modal)) else ModalSlideFromBottom1
+		if Callback then
+			return Object.assign(table.clone(ModalSlideFromBottom1), Callback(p1, p2, Modal))
+		else
+			return ModalSlideFromBottom1
+		end
 	end,
 	SlideFromRight = SlideFromRight,
 	ModalSlideFromBottom = ModalSlideFromBottom,

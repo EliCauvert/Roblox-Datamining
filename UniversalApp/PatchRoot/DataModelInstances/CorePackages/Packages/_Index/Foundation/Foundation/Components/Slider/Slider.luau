@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 59.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -18,8 +21,10 @@ local GetGuiInputPositionModule = require(Foundation.Components.InternalSlider.g
 local GetSelectionEntryDirectionModule = require(Foundation.Components.InternalSlider.getSelectionEntryDirection)
 local UseSliderCaptureKeysModule = require(Foundation.Components.InternalSlider.useSliderCaptureKeys)
 local UseSliderDirectionalInputModule = require(script.Parent.useSliderDirectionalInput)
+local InputSizeModule = require(Foundation.Enums.InputSize)
 local VisibilityModule = require(Foundation.Enums.Visibility)
 local OrientationModule = require(Foundation.Enums.Orientation)
+local SliderVariantModule = require(Foundation.Enums.SliderVariant)
 local SliderTypeModule = require(Foundation.Enums.SliderType)
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
 local ControlStateModule = require(Foundation.Enums.ControlState)
@@ -40,31 +45,31 @@ local GetKnobSizeModule = require(Foundation.Components.Knob.getKnobSize)
 local UsePresentationContextFunction = PresentationContextModule.usePresentationContext
 local UseSliderVariantsModule = require(Foundation.Components.InternalSlider.useSliderVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local config = {
+local Data = {
 	isDisabled = false,
 	isContained = false,
 	testId = "--foundation-slider",
 	range = NumberRange.new(0, 1),
-	size = require(Foundation.Enums.InputSize).Medium,
+	size = InputSizeModule.Medium,
 	width = UDim.new(1, 0),
 	orientation = OrientationModule.Horizontal,
-	variant = require(Foundation.Enums.SliderVariant).Standard,
+	variant = SliderVariantModule.Standard,
 	knobVisibility = VisibilityModule.Auto
 }
-local config1 = { colorNamespace = ColorNamespaceModule.Inverse }
-local config2 = {
+local Data1 = { colorNamespace = ColorNamespaceModule.Inverse }
+local SelectionBehaviorInfo = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop
 }
-local config3 = {
+local SelectionBehaviorInfo1 = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Escape,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Escape,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Escape,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Escape
 }
-local SelectionGroup = {
+local SelectionBehaviorInfo2 = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
@@ -72,9 +77,9 @@ local SelectionGroup = {
 }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: FlagsModule (copy), WithDefaultsModule (copy), config (copy), OrientationModule (copy), SliderTypeModule (copy), UseTokensModule (copy), UseSliderVariantsModule (copy), UseSliderValueModule (copy), ReactModule (copy), ViewModule (copy), SliderKnobModule (copy), SliderTrackModule (copy), InternalSliderModule (copy), WithCommonPropsModule (copy), UseBindableModule (copy), PresentationContextModule (copy), config1 (copy), KnobModule (copy), BlendTransparenciesModule (copy), SizeAnchorModule (copy), CalculateSliderValueFractionModule (copy), ControlStateModule (copy), UseLastInputModeModule (copy), ReactUtilsModule (copy), UseSliderCaptureKeysModule (copy), GuiService (copy), VisibilityModule (copy), CalculateSliderStepValueModule (copy), InputModeModule (copy), CalculateSliderFractionModule (copy), GetGuiInputPositionModule (copy), UseSliderDirectionalInputModule (copy), GetSelectionEntryDirectionModule (copy), UsePresentationContextFunction (copy), GetKnobSizeModule (copy), SliderThumbModule (copy), SelectionGroup (copy), CursorTypeModule (copy), CursorComponentModule (copy), ConstantsModule (copy), config2 (copy), config3 (copy), StateLayerAffordanceModule (copy)
+	-- upvalues: FlagsModule (copy), WithDefaultsModule (copy), Data (copy), OrientationModule (copy), SliderTypeModule (copy), UseTokensModule (copy), UseSliderVariantsModule (copy), UseSliderValueModule (copy), ReactModule (copy), ViewModule (copy), SliderKnobModule (copy), SliderTrackModule (copy), InternalSliderModule (copy), WithCommonPropsModule (copy), UseBindableModule (copy), PresentationContextModule (copy), Data1 (copy), KnobModule (copy), BlendTransparenciesModule (copy), SizeAnchorModule (copy), CalculateSliderValueFractionModule (copy), ControlStateModule (copy), UseLastInputModeModule (copy), ReactUtilsModule (copy), UseSliderCaptureKeysModule (copy), GuiService (copy), VisibilityModule (copy), CalculateSliderStepValueModule (copy), InputModeModule (copy), CalculateSliderFractionModule (copy), GetGuiInputPositionModule (copy), UseSliderDirectionalInputModule (copy), GetSelectionEntryDirectionModule (copy), UsePresentationContextFunction (copy), GetKnobSizeModule (copy), SliderThumbModule (copy), SelectionBehaviorInfo2 (copy), CursorTypeModule (copy), CursorComponentModule (copy), ConstantsModule (copy), SelectionBehaviorInfo (copy), SelectionBehaviorInfo1 (copy), StateLayerAffordanceModule (copy)
 	if FlagsModule.FoundationSliderRebuild then
-		local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+		local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 		local IsOrientationMatch = WithDefaultsModuleResult.orientation == OrientationModule.Vertical
 		local IsTypeMatch = p1.type == SliderTypeModule.Range
 		local UseSliderVariantsModuleResult = UseSliderVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, IsOrientationMatch)
@@ -87,17 +92,23 @@ return ReactModule.forwardRef(function(p1, Ref)
 				onValueChanged = UseSliderValueModuleResult.onValueChanged,
 				renderThumb = ReactModule.useCallback(function(p2, p3)
 					-- upvalues: WithDefaultsModuleResult (copy), IsTypeMatch (copy), ReactModule (upval), ViewModule (upval), SliderKnobModule (upval), UseSliderVariantsModuleResult (copy), UseSliderValueModuleResult (copy)
-					return if WithDefaultsModuleResult.knob then if IsTypeMatch then WithDefaultsModuleResult.knob else ReactModule.createElement(ViewModule, {
-						tag = "size-0-0 auto-xy",
-						Visible = p3.isVisible,
-						testId = `{WithDefaultsModuleResult.testId}--custom-knob`
-					}, WithDefaultsModuleResult.knob) else ReactModule.createElement(SliderKnobModule, {
-						size = WithDefaultsModuleResult.size,
-						variant = UseSliderVariantsModuleResult.knob,
-						isVisible = p3.isVisible,
-						isDragging = p3.isDragging,
-						testId = if IsTypeMatch then `{UseSliderValueModuleResult.thumbs[p2].testId}--knob` else `{WithDefaultsModuleResult.testId}--knob`
-					})
+					if not WithDefaultsModuleResult.knob then
+						return ReactModule.createElement(SliderKnobModule, {
+							size = WithDefaultsModuleResult.size,
+							variant = UseSliderVariantsModuleResult.knob,
+							isVisible = p3.isVisible,
+							isDragging = p3.isDragging,
+							testId = if IsTypeMatch then `{UseSliderValueModuleResult.thumbs[p2].testId}--knob` else `{WithDefaultsModuleResult.testId}--knob`
+						})
+					elseif IsTypeMatch then
+						return WithDefaultsModuleResult.knob
+					else
+						return ReactModule.createElement(ViewModule, {
+							tag = "size-0-0 auto-xy",
+							Visible = p3.isVisible,
+							testId = `{WithDefaultsModuleResult.testId}--custom-knob`
+						}, WithDefaultsModuleResult.knob)
+					end
 				end, {
 					WithDefaultsModuleResult.knob, WithDefaultsModuleResult.size,
 					WithDefaultsModuleResult.testId, IsTypeMatch, UseSliderVariantsModuleResult,
@@ -173,35 +184,39 @@ return ReactModule.forwardRef(function(p1, Ref)
 						if p1.onValueChanged then
 							local Value = UseBindableModuleResult1:getValue()
 							p1.onValueChanged(if p2 == 1 then NumberRange.new(MinValue, Value.Max) else NumberRange.new(Value.Min, MinValue))
-							
-							return
 						end
 					elseif p1.onValueChanged then
 						p1.onValueChanged(MinValue)
 					end
 				end, { p1.type, p1.onValueChanged, UseBindableModuleResult1 }),
 				renderThumb = ReactModule.useCallback(function(p2, p3)
-					-- upvalues: WithDefaultsModuleResult (copy), IsTypeMatch (copy), ReactModule (upval), ViewModule (upval), PresentationContextModule (upval), config1 (upval), KnobModule (upval), UseSliderVariantsModuleResult (copy), BlendTransparenciesModule (upval), UseMemoResult (copy)
-					return if WithDefaultsModuleResult.knob then if IsTypeMatch then WithDefaultsModuleResult.knob else ReactModule.createElement(ViewModule, {
-						tag = "size-0-0 auto-xy",
-						Visible = p3.isVisible,
-						testId = `{WithDefaultsModuleResult.testId}--custom-knob`
-					}, WithDefaultsModuleResult.knob) else ReactModule.createElement(PresentationContextModule.Provider, { value = config1 }, {
-						Knob = ReactModule.createElement(KnobModule, {
-							size = WithDefaultsModuleResult.size,
-							style = if p3.isVisible then if p3.isDragging then UseSliderVariantsModuleResult.knob.dragStyle else UseSliderVariantsModuleResult.knob.style else {
-								Transparency = 1,
-								Color3 = UseSliderVariantsModuleResult.knob.style.Color3
-							},
-							stroke = if UseSliderVariantsModuleResult.knob.stroke then {
-								Color = UseSliderVariantsModuleResult.knob.stroke.Color,
-								Thickness = UseSliderVariantsModuleResult.knob.stroke.Thickness,
-								Transparency = BlendTransparenciesModule(if typeof(UseSliderVariantsModuleResult.knob.stroke.Transparency) == "number" then UseSliderVariantsModuleResult.knob.stroke.Transparency else nil, if p3.isVisible then 0 else 1)
-							} else nil,
-							hasShadow = UseSliderVariantsModuleResult.knob.hasShadow,
-							testId = if IsTypeMatch then `{UseMemoResult[p2].testId}--knob` else `{WithDefaultsModuleResult.testId}--knob`
+					-- upvalues: WithDefaultsModuleResult (copy), IsTypeMatch (copy), ReactModule (upval), ViewModule (upval), PresentationContextModule (upval), Data1 (upval), KnobModule (upval), UseSliderVariantsModuleResult (copy), BlendTransparenciesModule (upval), UseMemoResult (copy)
+					if not WithDefaultsModuleResult.knob then
+						return ReactModule.createElement(PresentationContextModule.Provider, { value = Data1 }, {
+							Knob = ReactModule.createElement(KnobModule, {
+								size = WithDefaultsModuleResult.size,
+								style = if p3.isVisible then if p3.isDragging then UseSliderVariantsModuleResult.knob.dragStyle else UseSliderVariantsModuleResult.knob.style else {
+									Transparency = 1,
+									Color3 = UseSliderVariantsModuleResult.knob.style.Color3
+								},
+								stroke = if UseSliderVariantsModuleResult.knob.stroke then {
+									Color = UseSliderVariantsModuleResult.knob.stroke.Color,
+									Thickness = UseSliderVariantsModuleResult.knob.stroke.Thickness,
+									Transparency = BlendTransparenciesModule(if typeof(UseSliderVariantsModuleResult.knob.stroke.Transparency) == "number" then UseSliderVariantsModuleResult.knob.stroke.Transparency else nil, if p3.isVisible then 0 else 1)
+								} else nil,
+								hasShadow = UseSliderVariantsModuleResult.knob.hasShadow,
+								testId = if IsTypeMatch then `{UseMemoResult[p2].testId}--knob` else `{WithDefaultsModuleResult.testId}--knob`
+							})
 						})
-					})
+					elseif IsTypeMatch then
+						return WithDefaultsModuleResult.knob
+					else
+						return ReactModule.createElement(ViewModule, {
+							tag = "size-0-0 auto-xy",
+							Visible = p3.isVisible,
+							testId = `{WithDefaultsModuleResult.testId}--custom-knob`
+						}, WithDefaultsModuleResult.knob)
+					end
 				end, {
 					WithDefaultsModuleResult.knob, WithDefaultsModuleResult.size,
 					WithDefaultsModuleResult.testId, IsTypeMatch, UseSliderVariantsModuleResult,
@@ -209,37 +224,37 @@ return ReactModule.forwardRef(function(p1, Ref)
 				}),
 				renderTrack = ReactModule.useCallback(function(p2)
 					-- upvalues: IsTypeMatch (copy), ReactModule (upval), ViewModule (upval), UseSliderVariantsModuleResult (copy), WithDefaultsModuleResult (copy), FlagsModule (upval), SizeAnchorModule (upval), IsOrientationMatch (copy), UseBindableModuleResult (copy), CalculateSliderValueFractionModule (upval)
+					local Element = if IsTypeMatch then ReactModule.createElement(ViewModule, {
+						tag = UseSliderVariantsModuleResult.fill.tag,
+						Position = p2:map(function(p3)
+							return p3.Position
+						end),
+						Size = p2:map(function(p3)
+							return p3.Size
+						end),
+						testId = `{WithDefaultsModuleResult.testId}--fill`
+					}, {
+						SizeAnchor = if FlagsModule.FoundationSliderAutoSizeFix then ReactModule.createElement(SizeAnchorModule) else nil
+					}) else ReactModule.createElement(ViewModule, {
+						tag = UseSliderVariantsModuleResult.fill.tag,
+						AnchorPoint = if IsOrientationMatch then Vector2.new(0, 1) else nil,
+						Position = if IsOrientationMatch then UDim2.fromScale(0, 1) else nil,
+						Size = UseBindableModuleResult:map(function(p3): UDim2
+							-- upvalues: CalculateSliderValueFractionModule (upval), WithDefaultsModuleResult (upval), IsOrientationMatch (upval)
+							local SliderValueFractionModule = CalculateSliderValueFractionModule(p3, WithDefaultsModuleResult.range)
+							
+							return if IsOrientationMatch then UDim2.fromScale(1, SliderValueFractionModule) else UDim2.fromScale(SliderValueFractionModule, 1)
+						end),
+						testId = `{WithDefaultsModuleResult.testId}--fill`
+					}, {
+						SizeAnchor = if FlagsModule.FoundationSliderAutoSizeFix then ReactModule.createElement(SizeAnchorModule) else nil
+					})
+					
 					return ReactModule.createElement(ViewModule, {
 						tag = UseSliderVariantsModuleResult.bar.tag,
 						Size = if IsOrientationMatch then UDim2.new(0, UseSliderVariantsModuleResult.bar.height, 1, 0) else UDim2.new(1, 0, 0, UseSliderVariantsModuleResult.bar.height),
 						testId = `{WithDefaultsModuleResult.testId}--bar`
-					}, {
-						Fill = if IsTypeMatch then ReactModule.createElement(ViewModule, {
-							tag = UseSliderVariantsModuleResult.fill.tag,
-							Position = p2:map(function(p3)
-								return p3.Position
-							end),
-							Size = p2:map(function(p3)
-								return p3.Size
-							end),
-							testId = `{WithDefaultsModuleResult.testId}--fill`
-						}, {
-							SizeAnchor = if FlagsModule.FoundationSliderAutoSizeFix then ReactModule.createElement(SizeAnchorModule) else nil
-						}) else ReactModule.createElement(ViewModule, {
-							tag = UseSliderVariantsModuleResult.fill.tag,
-							AnchorPoint = if IsOrientationMatch then Vector2.new(0, 1) else nil,
-							Position = if IsOrientationMatch then UDim2.fromScale(0, 1) else nil,
-							Size = UseBindableModuleResult:map(function(p3): UDim2
-								-- upvalues: CalculateSliderValueFractionModule (upval), WithDefaultsModuleResult (upval), IsOrientationMatch (upval)
-								local SliderValueFractionModule = CalculateSliderValueFractionModule(p3, WithDefaultsModuleResult.range)
-								
-								return if IsOrientationMatch then UDim2.fromScale(1, SliderValueFractionModule) else UDim2.fromScale(SliderValueFractionModule, 1)
-							end),
-							testId = `{WithDefaultsModuleResult.testId}--fill`
-						}, {
-							SizeAnchor = if FlagsModule.FoundationSliderAutoSizeFix then ReactModule.createElement(SizeAnchorModule) else nil
-						})
-					})
+					}, { Fill = Element })
 				end, {
 					WithDefaultsModuleResult.range, WithDefaultsModuleResult.testId, IsTypeMatch,
 					IsOrientationMatch, UseBindableModuleResult, UseSliderVariantsModuleResult
@@ -258,7 +273,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 			}))
 		end
 	else
-		local WithDefaultsModuleResult1 = WithDefaultsModule(p1, config)
+		local WithDefaultsModuleResult1 = WithDefaultsModule(p1, Data)
 		local IsOrientationMatch1 = WithDefaultsModuleResult1.orientation == OrientationModule.Vertical
 		local IsTypeMatch1 = p1.type == SliderTypeModule.Range
 		local Value = if p1.type == SliderTypeModule.Range then 0 else p1.value
@@ -299,8 +314,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			if IsOrientationMatch1 then
 				UseBindingResult2(UDim2.fromScale(0, YScale - 1))
 				UseBindingResult2_1(UDim2.fromScale(0, YScale))
-				
-				return
 			else
 				UseBindingResult2(UDim2.fromScale(-YScale, 0))
 				UseBindingResult2_1(UDim2.fromScale(1 - YScale, 0))
@@ -335,8 +348,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 				Callback(true)
 			elseif IsTypeMatch1 then
 				Callback1(not v2)
-				
-				return
 			end
 		end, { v1, IsTypeMatch1, v2 }) else nil
 		
@@ -352,7 +363,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 			end, { WithDefaultsModuleResult1.isDisabled })
 			ReactModule.useEffect(function()
 				-- upvalues: GuiService (upval), UseRefResult7 (copy), UseRefResult (copy), UseRefResult1 (copy)
-				local function redirectDragSelection()
+				local function redirectDragSelection() --[[ Line: 477 | Recovered 1 call inlined by the compiler ]]
 					-- upvalues: GuiService (upval), UseRefResult7 (upval), UseRefResult (upval), UseRefResult1 (upval)
 					local SelectedObject = GuiService.SelectedObject
 					
@@ -361,11 +372,9 @@ return ReactModule.forwardRef(function(p1, Ref)
 					end
 				end
 				
-				local SelectedObject = GuiService.SelectedObject
 				
-				if SelectedObject == UseRefResult7.current or SelectedObject ~= nil and (UseRefResult7.current ~= nil and (SelectedObject:IsDescendantOf(UseRefResult7.current) and (SelectedObject ~= UseRefResult.current and SelectedObject ~= UseRefResult1.current))) then
-					GuiService.SelectedObject = UseRefResult.current
-				end
+				
+				redirectDragSelection()
 				local Connection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(redirectDragSelection)
 				
 				return function()
@@ -404,8 +413,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			end
 			if WithDefaultsModuleResult1.knobVisibility == VisibilityModule.Always then
 				UseStateResult2_2(true)
-				
-				return
 			else
 				UseStateResult2_2(UseStateResult1 or (UseStateResult == ControlStateModule.Hover or (UseStateResult == ControlStateModule.Selected or UseStateResult == ControlStateModule.Pressed)))
 			end
@@ -466,9 +473,9 @@ return ReactModule.forwardRef(function(p1, Ref)
 			WithDefaultsModuleResult1.range.Min,
 			WithDefaultsModuleResult1.range.Max
 		})
-		local UseResult9 = ReactModule.useCallback(function(p2)
+		local UseResult9 = ReactModule.useCallback(function(Alpha)
 			-- upvalues: WithDefaultsModuleResult1 (copy)
-			return WithDefaultsModuleResult1.range.Min + p2 * (WithDefaultsModuleResult1.range.Max - WithDefaultsModuleResult1.range.Min)
+			return WithDefaultsModuleResult1.range.Min + Alpha * (WithDefaultsModuleResult1.range.Max - WithDefaultsModuleResult1.range.Min)
 		end, {
 			WithDefaultsModuleResult1.range.Min,
 			WithDefaultsModuleResult1.range.Max
@@ -528,8 +535,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			if p2 then
 				local UseResultResult, UseResultResult2 = UseResult12()
 				UseResult14((math.clamp(Value, UseResultResult, UseResultResult2)))
-				
-				return
 			else
 				local UseResultResult1, UseResultResult2_1 = UseResult11()
 				UseResult13((math.clamp(Value, UseResultResult1, UseResultResult2_1)))
@@ -542,14 +547,14 @@ return ReactModule.forwardRef(function(p1, Ref)
 			local Value = UseBindableModuleResult2:getValue()
 			local UseResultResult = UseResult8(Value.Min)
 			local UseResultResult1 = UseResult8(Value.Max)
-			local IsMagnitudeBelow: boolean = math.abs(UseResultResult1 - SliderFractionModule) < math.abs(SliderFractionModule - UseResultResult) or UseResultResult == UseResultResult1 and UseResultResult1 < SliderFractionModule
-			UseRefResult3.current = IsMagnitudeBelow
+			local IsAbsoluteUseResultResultBelow: boolean = math.abs(UseResultResult1 - SliderFractionModule) < math.abs(SliderFractionModule - UseResultResult) or UseResultResult == UseResultResult1 and UseResultResult1 < SliderFractionModule
+			UseRefResult3.current = IsAbsoluteUseResultResultBelow
 			
 			if FlagsModule.FoundationSliderCapture then
-				Callback1(IsMagnitudeBelow)
+				Callback1(IsAbsoluteUseResultResultBelow)
 			end
-			UseResult4(IsMagnitudeBelow)
-			UseResult15(SliderFractionModule, IsMagnitudeBelow)
+			UseResult4(IsAbsoluteUseResultResultBelow)
+			UseResult15(SliderFractionModule, IsAbsoluteUseResultResultBelow)
 		end, {
 			IsTypeMatch1, UseLastInputModeModuleResult, IsOrientationMatch1,
 			UseBindableModuleResult2, UseResult4, UseResult15, UseResult8
@@ -558,8 +563,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			-- upvalues: IsTypeMatch1 (copy), UseLastInputModeModuleResult (copy), InputModeModule (upval), UseRefResult7 (copy), GetGuiInputPositionModule (upval), UseResult15 (copy), CalculateSliderFractionModule (upval), IsOrientationMatch1 (copy), UseRefResult3 (copy)
 			if IsTypeMatch1 and UseLastInputModeModuleResult ~= InputModeModule.Directional and UseRefResult7.current then
 				UseResult15(CalculateSliderFractionModule(GetGuiInputPositionModule(p2, UseRefResult7.current), UseRefResult7.current, IsOrientationMatch1), UseRefResult3.current)
-				
-				return
 			end
 		end, {
 			IsTypeMatch1,
@@ -571,8 +574,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			-- upvalues: IsTypeMatch1 (copy), UseResult5 (copy)
 			if IsTypeMatch1 then
 				UseResult5()
-				
-				return
 			end
 		end, { IsTypeMatch1, UseResult5 })
 		local UseResult19 = if FlagsModule.FoundationSliderCapture then ReactModule.useCallback(function()
@@ -580,8 +581,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 			Callback(false)
 			GuiService.SelectedObject = UseRefResult.current
 		end, {}) else nil
-		local NoIsDisabled: boolean = IsUseStateResultMatch and not WithDefaultsModuleResult1.isDisabled
-		UseSliderDirectionalInputModule(if FlagsModule.FoundationSliderCapture then NoIsDisabled and v1 else NoIsDisabled and not IsTypeMatch1, WithDefaultsModuleResult1.step, WithDefaultsModuleResult1.range, IsOrientationMatch1, (ReactModule.useMemo(function()
+		local UseMemoResult2 = ReactModule.useMemo(function()
 			-- upvalues: FlagsModule (upval), IsTypeMatch1 (copy), UseBindableModuleResult2 (copy), v2 (ref), MapResult (copy), UseResult3 (copy), UseResult2 (copy), WithDefaultsModuleResult1 (copy), CalculateSliderStepValueModule (upval), UseResult19 (copy)
 			return {
 				getValue = function()
@@ -594,21 +594,19 @@ return ReactModule.forwardRef(function(p1, Ref)
 						return MapResult:getValue()
 					end
 				end,
-				onStep = if FlagsModule.FoundationSliderCapture then function(p2: number)
+				onStep = if FlagsModule.FoundationSliderCapture then function(A: number)
 					-- upvalues: IsTypeMatch1 (upval), UseBindableModuleResult2 (upval), v2 (upval), UseResult3 (upval), UseResult2 (upval)
 					if not IsTypeMatch1 then
-						UseResult2(p2)
+						UseResult2(A)
 						
 						return
 					end
 					local Value = UseBindableModuleResult2:getValue()
 					
 					if v2 then
-						UseResult3(NumberRange.new(Value.Min, (math.max(p2, Value.Min))))
-						
-						return
+						UseResult3(NumberRange.new(Value.Min, (math.max(A, Value.Min))))
 					else
-						UseResult3(NumberRange.new(math.min(p2, Value.Max), Value.Max))
+						UseResult3(NumberRange.new(math.min(A, Value.Max), Value.Max))
 					end
 				end else function(p2)
 					-- upvalues: WithDefaultsModuleResult1 (upval), CalculateSliderStepValueModule (upval), UseResult2 (upval)
@@ -624,7 +622,9 @@ return ReactModule.forwardRef(function(p1, Ref)
 			if FlagsModule.FoundationSliderCapture then v2 else nil,
 			if FlagsModule.FoundationSliderCapture then UseResult3 else nil,
 			if FlagsModule.FoundationSliderCapture then UseResult19 else nil
-		})))
+		})
+		local NoIsDisabled: boolean = IsUseStateResultMatch and not WithDefaultsModuleResult1.isDisabled
+		UseSliderDirectionalInputModule(if FlagsModule.FoundationSliderCapture then NoIsDisabled and v1 else NoIsDisabled and not IsTypeMatch1, WithDefaultsModuleResult1.step, WithDefaultsModuleResult1.range, IsOrientationMatch1, UseMemoResult2)
 		local UseResult20 = ReactModule.useCallback(function(_, _)
 			-- upvalues: UseRefResult4 (copy), WithDefaultsModuleResult1 (copy), IsOrientationMatch1 (copy), UseLastInputModeModuleResult (copy), InputModeModule (upval), UseRefResult6 (copy), UseRefResult5 (copy), MapResult (copy), UseResult (copy), UseResult2 (copy), CalculateSliderStepValueModule (upval)
 			local Current = UseRefResult4.current
@@ -637,8 +637,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 				UseRefResult5.current = (MapResult:getValue() - WithDefaultsModuleResult1.range.Min) / MaxDelta - Negated
 				UseRefResult6.current = Negated
 				UseResult(UseRefResult5.current)
-				
-				return
 			else
 				UseRefResult6.current = Negated
 				local NewMin = WithDefaultsModuleResult1.range.Min + math.clamp(UseRefResult5.current + Negated, 0, 1) * MaxDelta
@@ -662,8 +660,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			if UseLastInputModeModuleResult == InputModeModule.Directional then
 				UseRefResult5.current = (MapResult:getValue() - WithDefaultsModuleResult1.range.Min) / MaxDelta
 				UseResult(UseRefResult5.current)
-				
-				return
 			else
 				local NewMin = if UseRefResult7.current then WithDefaultsModuleResult1.range.Min + CalculateSliderFractionModule(GetGuiInputPositionModule(p2, UseRefResult7.current), UseRefResult7.current, IsOrientationMatch1) * MaxDelta else WithDefaultsModuleResult1.range.Min
 				UseRefResult5.current = (NewMin - WithDefaultsModuleResult1.range.Min) / MaxDelta
@@ -703,8 +699,6 @@ return ReactModule.forwardRef(function(p1, Ref)
 			
 			if Current then
 				Current.ReferenceUIInstance = UseRefResult7.current
-				
-				return
 			end
 		end, {})
 		local _UDim2: UDim2 = if IsOrientationMatch1 then UDim2.fromScale(0.5, 0) else UDim2.fromScale(1, 0.5)
@@ -716,7 +710,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 		end) else Vector2.new(0.5, 0.5)
 		local _UDim = UDim.new(0, GetKnobSizeModule(UseTokensModuleResult, WithDefaultsModuleResult1.size).X.Offset)
 		local _UDim2_1: UDim2 = if IsOrientationMatch1 then UDim2.new(_UDim, WithDefaultsModuleResult1.width) else UDim2.new(WithDefaultsModuleResult1.width, _UDim)
-		local UseMemoResult2 = ReactModule.useMemo(function()
+		local UseMemoResult3 = ReactModule.useMemo(function()
 			-- upvalues: UseSliderVariantsModuleResult1 (copy), BlendTransparenciesModule (upval), UseStateResult3 (copy)
 			local Stroke = UseSliderVariantsModuleResult1.knob.stroke
 			
@@ -731,31 +725,31 @@ return ReactModule.forwardRef(function(p1, Ref)
 			-- upvalues: UseBindingResult2_3 (copy)
 			UseBindingResult2_3(Frame.AbsoluteSize)
 		end, {})
-		local UseMemoResult3 = ReactModule.useMemo(function()
-			-- upvalues: WithDefaultsModuleResult1 (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseStateResult4 (copy), UseSliderVariantsModuleResult1 (copy), UseMemoResult1 (copy), UseMemoResult2 (copy)
+		local UseMemoResult4 = ReactModule.useMemo(function()
+			-- upvalues: WithDefaultsModuleResult1 (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseStateResult4 (copy), UseSliderVariantsModuleResult1 (copy), UseMemoResult1 (copy), UseMemoResult3 (copy)
 			return {
 				size = WithDefaultsModuleResult1.size,
 				style = if UseStateResult3 and UseStateResult1 and not UseStateResult4 then UseSliderVariantsModuleResult1.knob.dragStyle else UseMemoResult1,
-				stroke = UseMemoResult2,
+				stroke = UseMemoResult3,
 				hasShadow = UseSliderVariantsModuleResult1.knob.hasShadow
 			}
 		end, {
 			WithDefaultsModuleResult1.size, UseStateResult3, UseStateResult1,
 			UseStateResult4, UseSliderVariantsModuleResult1.knob.dragStyle, UseMemoResult1,
-			UseMemoResult2, UseSliderVariantsModuleResult1.knob.hasShadow
+			UseMemoResult3, UseSliderVariantsModuleResult1.knob.hasShadow
 		})
-		local UseMemoResult4 = ReactModule.useMemo(function()
-			-- upvalues: WithDefaultsModuleResult1 (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseStateResult4 (copy), UseSliderVariantsModuleResult1 (copy), UseMemoResult1 (copy), UseMemoResult2 (copy)
+		local UseMemoResult5 = ReactModule.useMemo(function()
+			-- upvalues: WithDefaultsModuleResult1 (copy), UseStateResult3 (copy), UseStateResult1 (copy), UseStateResult4 (copy), UseSliderVariantsModuleResult1 (copy), UseMemoResult1 (copy), UseMemoResult3 (copy)
 			return {
 				size = WithDefaultsModuleResult1.size,
 				style = if UseStateResult3 and UseStateResult1 and UseStateResult4 then UseSliderVariantsModuleResult1.knob.dragStyle else UseMemoResult1,
-				stroke = UseMemoResult2,
+				stroke = UseMemoResult3,
 				hasShadow = UseSliderVariantsModuleResult1.knob.hasShadow
 			}
 		end, {
 			WithDefaultsModuleResult1.size, UseStateResult3, UseStateResult1,
 			UseStateResult4, UseSliderVariantsModuleResult1.knob.dragStyle, UseMemoResult1,
-			UseMemoResult2, UseSliderVariantsModuleResult1.knob.hasShadow
+			UseMemoResult3, UseSliderVariantsModuleResult1.knob.hasShadow
 		})
 		local MapResult2 = UseBindableModuleResult2:map(function(p2)
 			-- upvalues: UseResult8 (copy)
@@ -806,8 +800,8 @@ return ReactModule.forwardRef(function(p1, Ref)
 			Fill = ReactModule.createElement(ViewModule, {
 				tag = UseSliderVariantsModuleResult1.fill.tag,
 				AnchorPoint = Vector2.new(0, 0),
-				Position = if IsOrientationMatch1 then MapResult3:map(function(p2: number): UDim2
-					return UDim2.fromScale(0, 1 - p2)
+				Position = if IsOrientationMatch1 then MapResult3:map(function(A: number): UDim2
+					return UDim2.fromScale(0, 1 - A)
 				end) else MapResult2:map(function(XScale): UDim2
 					return UDim2.fromScale(XScale, 0)
 				end),
@@ -826,7 +820,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 				isVertical = IsOrientationMatch1,
 				isDisabled = WithDefaultsModuleResult1.isDisabled,
 				isDragEnabled = not IsUseStateResultMatch1,
-				knobAppearance = UseMemoResult3,
+				knobAppearance = UseMemoResult4,
 				knob = WithDefaultsModuleResult1.knob,
 				isContained = WithDefaultsModuleResult1.isContained,
 				onSeek = UseResult13,
@@ -844,7 +838,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 				isVertical = IsOrientationMatch1,
 				isDisabled = WithDefaultsModuleResult1.isDisabled,
 				isDragEnabled = not IsUseStateResultMatch1,
-				knobAppearance = UseMemoResult4,
+				knobAppearance = UseMemoResult5,
 				knob = WithDefaultsModuleResult1.knob,
 				isContained = WithDefaultsModuleResult1.isContained,
 				onSeek = UseResult14,
@@ -864,7 +858,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 					return if IsOrientationMatch1 then UDim2.fromScale(0.5, 1 - XScale) else UDim2.fromScale(XScale, 0.5)
 				end),
 				selection = { Selectable = true },
-				selectionGroup = SelectionGroup,
+				selectionGroup = SelectionBehaviorInfo2,
 				cursor = CursorTypeModule.Invisible,
 				onStateChanged = UseResult25,
 				ref = UseRefResult1,
@@ -898,7 +892,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 					AnchorPoint = MapResult1,
 					Position = _UDim2,
 					selection = if FlagsModule.FoundationSliderCapture then { Selectable = true } else nil,
-					selectionGroup = if FlagsModule.FoundationSliderCapture then SelectionGroup else nil,
+					selectionGroup = if FlagsModule.FoundationSliderCapture then SelectionBehaviorInfo2 else nil,
 					cursor = if FlagsModule.FoundationSliderCapture then CursorTypeModule.Invisible else nil,
 					onStateChanged = UseResult25,
 					ref = UseRefResult1,
@@ -919,47 +913,51 @@ return ReactModule.forwardRef(function(p1, Ref)
 					Visible = UseStateResult3,
 					onAbsoluteSizeChanged = UseResult24,
 					testId = `{WithDefaultsModuleResult1.testId}--custom-knob`
-				}, WithDefaultsModuleResult1.knob) else ReactModule.createElement(PresentationContextModule.Provider, { value = config1 }, {
+				}, WithDefaultsModuleResult1.knob) else ReactModule.createElement(PresentationContextModule.Provider, { value = Data1 }, {
 					Knob = ReactModule.createElement(KnobModule, {
 						AnchorPoint = MapResult1,
 						Position = _UDim2,
 						size = WithDefaultsModuleResult1.size,
 						style = UseMemoResult1,
-						stroke = UseMemoResult2,
+						stroke = UseMemoResult3,
 						hasShadow = UseSliderVariantsModuleResult1.knob.hasShadow,
 						testId = `{WithDefaultsModuleResult1.testId}--knob`
 					})
 				})
 			})
 		})
-		local config4 = { DragDetector = UIDragDetector, Bar = Element }
+		local Data2 = { DragDetector = UIDragDetector, Bar = Element }
 		
-		return if FlagsModule.FoundationSliderCapture then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult1, {
-			Size = _UDim2_1,
-			GroupTransparency = if WithDefaultsModuleResult1.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
-			selectionGroup = if v1 then config2 else config3,
-			ref = if IsTypeMatch1 then UseRefResult7 else UseComposedRefResult
-		}), {
-			FocusTarget = ReactModule.createElement(ViewModule, {
-				ZIndex = 0,
-				Size = UDim2.fromScale(1, 1),
+		if FlagsModule.FoundationSliderCapture then
+			return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult1, {
+				Size = _UDim2_1,
+				GroupTransparency = if WithDefaultsModuleResult1.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
+				selectionGroup = if v1 then SelectionBehaviorInfo else SelectionBehaviorInfo1,
+				ref = if IsTypeMatch1 then UseRefResult7 else UseComposedRefResult
+			}), {
+				FocusTarget = ReactModule.createElement(ViewModule, {
+					ZIndex = 0,
+					Size = UDim2.fromScale(1, 1),
+					stateLayer = { affordance = StateLayerAffordanceModule.None },
+					cursor = if v1 then CursorTypeModule.Invisible else nil,
+					onStateChanged = UseResult23,
+					isDisabled = WithDefaultsModuleResult1.isDisabled,
+					ref = UseRefResult,
+					testId = `{WithDefaultsModuleResult1.testId}--focus-target`
+				}, { DragDetector = UIDragDetector }),
+				Bar = Element
+			})
+		else
+			return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult1, {
+				Size = _UDim2_1,
+				GroupTransparency = if WithDefaultsModuleResult1.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
 				stateLayer = { affordance = StateLayerAffordanceModule.None },
-				cursor = if v1 then CursorTypeModule.Invisible else nil,
+				selectionGroup = if IsTypeMatch1 then nil else UseSliderVariantsModuleResult1.selectionGroup,
+				cursor = CursorTypeModule.Invisible,
 				onStateChanged = UseResult23,
 				isDisabled = WithDefaultsModuleResult1.isDisabled,
-				ref = UseRefResult,
-				testId = `{WithDefaultsModuleResult1.testId}--focus-target`
-			}, { DragDetector = UIDragDetector }),
-			Bar = Element
-		}) else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult1, {
-			Size = _UDim2_1,
-			GroupTransparency = if WithDefaultsModuleResult1.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
-			stateLayer = { affordance = StateLayerAffordanceModule.None },
-			selectionGroup = if IsTypeMatch1 then nil else UseSliderVariantsModuleResult1.selectionGroup,
-			cursor = CursorTypeModule.Invisible,
-			onStateChanged = UseResult23,
-			isDisabled = WithDefaultsModuleResult1.isDisabled,
-			ref = if IsTypeMatch1 then UseRefResult7 else UseComposedRefResult
-		}), config4)
+				ref = if IsTypeMatch1 then UseRefResult7 else UseComposedRefResult
+			}), Data2)
+		end
 	end
 end)

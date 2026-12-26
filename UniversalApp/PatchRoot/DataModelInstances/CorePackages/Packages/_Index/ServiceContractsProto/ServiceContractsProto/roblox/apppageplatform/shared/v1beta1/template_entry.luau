@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local UiComponentSchemaModule = require(script.Parent.ui_component_schema)
 local Module = {}
@@ -35,33 +38,33 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), UiComponentSchemaModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v13 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v13 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v13 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.template = UiComponentSchemaModule.UiComponentSchema.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v13 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.roblox_component = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v13 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v13 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -70,15 +73,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.template ~= nil then
-		t.template = self.template:jsonEncode()
+		T.template = self.template:jsonEncode()
 	end
 	if self.roblox_component ~= nil and self.roblox_component ~= "" then
-		t.robloxComponent = self.roblox_component
+		T.robloxComponent = self.roblox_component
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -101,7 +104,7 @@ Module.descriptor = {
 	name = "TemplateEntry",
 	fullName = "roblox.apppageplatform.shared.v1beta1.TemplateEntry"
 }
-local config = { TemplateEntry = Module }
-TypeRegistryModule.default:register(config.TemplateEntry)
+local Data = { TemplateEntry = Module }
+TypeRegistryModule.default:register(Data.TemplateEntry)
 
-return { TemplateEntry = config.TemplateEntry }
+return { TemplateEntry = Data.TemplateEntry }

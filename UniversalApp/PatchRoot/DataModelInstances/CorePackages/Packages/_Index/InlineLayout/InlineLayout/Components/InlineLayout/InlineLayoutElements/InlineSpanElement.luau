@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("Components").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Parent = script:FindFirstAncestor("Components").Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local DashModule = require(Parent1.Dash)
@@ -7,15 +10,15 @@ local _ = require(Parent.Components.InlineLayout.InlineLayoutElements.Renderable
 local HardBreakElementModule = require(Parent.Components.InlineLayout.InlineLayoutElements.HardBreakElement)
 local IsInlineElementModule = require(Parent.Utils.isInlineElement)
 local RenderInMeasuredFrameModule = require(Parent.Utils.renderInMeasuredFrame)
-local InlineSpanElementModule = {}
-InlineSpanElementModule.__index = InlineSpanElementModule
-InlineSpanElementModule.__type = InlineElementTypeModule
+local Module = {}
+Module.__index = Module
+Module.__type = InlineElementTypeModule
 
 local function getSplitPoint(Elements, p1: number)
 	local Total = 0
 	
-	for i, element in Elements do
-		local Width: number = element:getWidth()
+	for i, Element in Elements do
+		local Width: number = Element:getWidth()
 		
 		if p1 < Total + Width then
 			return i, p1 - Total
@@ -25,7 +28,7 @@ local function getSplitPoint(Elements, p1: number)
 	return -1, -1
 end
 
-local function _(p2, p3, Text: string, p4, p5, p6)
+local function handleSplitTrailingElement(p2, p3, Text: string, p4, p5, p6)
 	local v1 = nil
 	
 	if p5 then
@@ -41,44 +44,44 @@ local function _(p2, p3, Text: string, p4, p5, p6)
 	end
 end
 
-function InlineSpanElementModule.new(WrapperElement, WrapperElementProps, Elements, Count)
-	-- upvalues: InlineSpanElementModule (copy), IsInlineElementModule (copy), HardBreakElementModule (copy)
-	local self = setmetatable({}, InlineSpanElementModule)
-	self.WrapperElement = WrapperElement
-	self.wrapperElementProps = WrapperElementProps
-	self.Elements = {}
-	self.startingIndex = Count or 1
+function Module.new(WrapperElement, WrapperElementProps, Elements, StartingIndex)
+	-- upvalues: Module (copy), IsInlineElementModule (copy), HardBreakElementModule (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.WrapperElement = WrapperElement
+	Meta.wrapperElementProps = WrapperElementProps
+	Meta.Elements = {}
+	Meta.startingIndex = StartingIndex or 1
 	
-	for _, element in Elements do
-		if IsInlineElementModule(element) and element ~= HardBreakElementModule then
-			table.insert(self.Elements, element)
+	for _, Element in Elements do
+		if IsInlineElementModule(Element) and Element ~= HardBreakElementModule then
+			table.insert(Meta.Elements, Element)
 		else
 			warn("InlineSpanElement: invalid element provided. Only non inline elements, excluding HardBreakElement, are allowed.")
 		end
 	end
-	if #self.Elements == 0 then
+	if #Meta.Elements == 0 then
 		warn("InlineSpanElement: no elements provided")
 	end
-	self.canForceSplit = #self.Elements > 0 and self.Elements[#self.Elements].canForceSplit
+	Meta.canForceSplit = #Meta.Elements > 0 and Meta.Elements[#Meta.Elements].canForceSplit
 	
-	return self
+	return Meta
 end
 
-function InlineSpanElementModule:getWidth()
+function Module:getWidth()
 	-- upvalues: DashModule (copy)
 	return DashModule.sum(DashModule.map(self.Elements, function(p2)
 		return p2:getWidth()
 	end))
 end
 
-function InlineSpanElementModule:_splitChildAtIndex(p2, p3)
+function Module:_splitChildAtIndex(p2, p3)
 	local Parts, Parts2 = self.Elements[p2]:split(p3, false)
 	
 	return Parts, Parts2, Parts:getWidth() <= p3
 end
 
-function InlineSpanElementModule:split(p2, p3)
-	-- upvalues: getSplitPoint (copy), InlineSpanElementModule (copy)
+function Module:split(p2, p3)
+	-- upvalues: getSplitPoint (copy), Module (copy)
 	local List = {}
 	local Elements = {}
 	local SplitPoint, SplitPoint2 = getSplitPoint(self.Elements, p2)
@@ -118,33 +121,35 @@ function InlineSpanElementModule:split(p2, p3)
 	if SplitPoint < #self.Elements then
 		table.move(self.Elements, SplitPoint + 1, #self.Elements, #Elements + 1, Elements)
 	end
-	return InlineSpanElementModule.new(self.WrapperElement, self.wrapperElementProps, List, self.startingIndex), if #Elements > 0 then InlineSpanElementModule.new(self.WrapperElement, self.wrapperElementProps, Elements, NewSplitPoint) else nil
+	return Module.new(self.WrapperElement, self.wrapperElementProps, List, self.startingIndex), if #Elements > 0 then Module.new(self.WrapperElement, self.wrapperElementProps, Elements, NewSplitPoint) else nil
 end
 
-function InlineSpanElementModule:trimStart()
-	-- upvalues: InlineSpanElementModule (copy)
+function Module:trimStart()
+	-- upvalues: Module (copy)
 	local TrimStartResult = nil
-	for i, element in self.Elements do
-		TrimStartResult = if element.trimStart then element:trimStart() else element
+	for i, Element in self.Elements do
+		TrimStartResult = if Element.trimStart then Element:trimStart() else Element
 		
-		if TrimStartResult == element and i == 1 then
+		if TrimStartResult == Element and i == 1 then
 			return self
 		elseif TrimStartResult ~= nil then
-			local list = { TrimStartResult }
-			table.move(self.Elements, i + 1, #self.Elements, 2, list)
+			local List = { TrimStartResult }
+			table.move(self.Elements, i + 1, #self.Elements, 2, List)
 			
-			return InlineSpanElementModule.new(self.WrapperElement, self.wrapperElementProps, list, self.startingIndex + i - 1)
+			return Module.new(self.WrapperElement, self.wrapperElementProps, List, self.startingIndex + i - 1)
 		end
 	end
 	return nil
 end
 
-function InlineSpanElementModule:render(Id, LayoutOrder)
+function Module:render(Id, LayoutOrder)
 	-- upvalues: DashModule (copy), RenderInMeasuredFrameModule (copy), ReactModule (copy)
-	return ReactModule.createElement(self.WrapperElement, DashModule.join(self.wrapperElementProps, { id = Id, LayoutOrder = LayoutOrder }), (DashModule.map(self.Elements, function(p2, LayoutOrder)
+	local MapResult = DashModule.map(self.Elements, function(p2, LayoutOrder)
 		-- upvalues: RenderInMeasuredFrameModule (upval), Id (copy), self (copy)
 		return RenderInMeasuredFrameModule(p2:render(`{Id}-{self.startingIndex + LayoutOrder - 1}`, LayoutOrder), p2:getWidth(), LayoutOrder)
-	end)))
+	end)
+	
+	return ReactModule.createElement(self.WrapperElement, DashModule.join(self.wrapperElementProps, { id = Id, LayoutOrder = LayoutOrder }), MapResult)
 end
 
-return InlineSpanElementModule
+return Module

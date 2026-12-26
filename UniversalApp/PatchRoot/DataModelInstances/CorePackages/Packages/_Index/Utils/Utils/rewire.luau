@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
@@ -37,33 +40,33 @@ return {
 		local NewResult = nil
 		local NewResult1 = nil
 		local rewireDirective = nil
-		local Callback1 = nil
+		local Callback = nil
 		local rewireNamedType = nil
 		local Callback2 = nil
 		local Callback4 = nil
 		local Callback3 = nil
-		local Callback = nil
+		local Callback1 = nil
 		
 		rewireDirective = function(p2)
-			-- upvalues: IsSpecifiedDirectiveFunction (upval), Callback1 (ref), GraphQLDirective (upval)
+			-- upvalues: IsSpecifiedDirectiveFunction (upval), Callback (ref), GraphQLDirective (upval)
 			if IsSpecifiedDirectiveFunction(p2) then
 				return p2
 			else
 				local Config = p2:toConfig()
-				Config.args = Callback1(Config.args)
+				Config.args = Callback(Config.args)
 				
 				return GraphQLDirective.new(Config)
 			end
 		end
 		
-		Callback1 = function(Args)
-			-- upvalues: Map (upval), Callback (ref)
+		Callback = function(Args)
+			-- upvalues: Map (upval), Callback1 (ref)
 			local NewMap = Map.new()
 			
-			for _, arg in Args do
-				local v1 = arg[1]
+			for _, Arg in Args do
+				local v1 = Arg[1]
 				local GetResult = Args:get(v1)
-				local CallbackResult = Callback(GetResult.type)
+				local CallbackResult = Callback1(GetResult.type)
 				
 				if CallbackResult ~= nil then
 					GetResult.type = CallbackResult
@@ -165,17 +168,17 @@ return {
 		end
 		
 		Callback2 = function(Fields)
-			-- upvalues: Map (upval), Callback (ref), Callback1 (ref)
+			-- upvalues: Map (upval), Callback1 (ref), Callback (ref)
 			local NewMap = Map.new()
 			
-			for _, field in Fields do
-				local v2 = field[1]
+			for _, Field in Fields do
+				local v2 = Field[1]
 				local GetResult = Fields:get(v2)
-				local CallbackResult = Callback(GetResult.type)
+				local CallbackResult = Callback1(GetResult.type)
 				
 				if CallbackResult ~= nil and GetResult.args then
 					GetResult.type = CallbackResult
-					GetResult.args = Callback1(GetResult.args)
+					GetResult.args = Callback(GetResult.args)
 					NewMap:set(v2, GetResult)
 				end
 			end
@@ -183,13 +186,13 @@ return {
 		end
 		
 		Callback4 = function(Fields)
-			-- upvalues: Map (upval), Callback (ref)
+			-- upvalues: Map (upval), Callback1 (ref)
 			local NewMap = Map.new()
 			
-			for _, field in Fields do
-				local v3 = field[1]
+			for _, Field in Fields do
+				local v3 = Field[1]
 				local GetResult = Fields:get(v3)
-				local CallbackResult = Callback(GetResult.type)
+				local CallbackResult = Callback1(GetResult.type)
 				
 				if CallbackResult ~= nil then
 					GetResult.type = CallbackResult
@@ -200,28 +203,28 @@ return {
 		end
 		
 		Callback3 = function(Interfaces)
-			-- upvalues: Callback (ref), Object (upval)
-			local List = {}
+			-- upvalues: Callback1 (ref), Object (upval)
+			local Nones = {}
 			
-			for _, interface in Interfaces do
-				local CallbackResult = Callback(interface)
+			for _, Interface in Interfaces do
+				local CallbackResult = Callback1(Interface)
 				
 				if CallbackResult ~= nil and CallbackResult ~= Object.None then
-					table.insert(List, CallbackResult)
+					table.insert(Nones, CallbackResult)
 				end
 			end
-			return List
+			return Nones
 		end
 		
-		Callback = function(Type)
-			-- upvalues: IsListTypeFunction (upval), Callback (ref), Object (upval), GraphQLList (upval), IsNonNullTypeFunction (upval), GraphQLNonNull (upval), IsNamedTypeFunction (upval), NewResult (ref), IsNamedStubFunction (upval), GetBuiltInForStubFunction (upval), rewireNamedType (ref), NewResult1 (ref)
+		Callback1 = function(Type)
+			-- upvalues: IsListTypeFunction (upval), Callback1 (ref), Object (upval), GraphQLList (upval), IsNonNullTypeFunction (upval), GraphQLNonNull (upval), IsNamedTypeFunction (upval), NewResult (ref), IsNamedStubFunction (upval), GetBuiltInForStubFunction (upval), rewireNamedType (ref), NewResult1 (ref)
 			if IsListTypeFunction(Type) then
-				local CallbackResult = Callback(Type.ofType)
+				local CallbackResult = Callback1(Type.ofType)
 				
 				return if CallbackResult == nil or CallbackResult == Object.None then nil else GraphQLList.new(CallbackResult)
 			end
 			if IsNonNullTypeFunction(Type) then
-				local CallbackResult = Callback(Type.ofType)
+				local CallbackResult = Callback1(Type.ofType)
 				
 				return if CallbackResult == nil or CallbackResult == Object.None then nil else GraphQLNonNull.new(CallbackResult)
 			end
@@ -240,32 +243,31 @@ return {
 		
 		NewResult = Map.new()
 		
-		for _, value in List do
-			local v4 = value[1]
-			NewResult:set(v4, (List:get(v4)))
+		for _, Value in List do
+			local v4 = Value[1]
+			local GetResult = List:get(v4)
+			NewResult:set(v4, GetResult)
 		end
 		NewResult1 = Map.new()
 		
-		for _, value1 in NewResult do
-			local v5 = value1[1]
+		for _, Value1 in NewResult do
+			local v5 = Value1[1]
 			local GetResult = NewResult:get(v5)
-			local NoGetResult = GetResult == nil or GetResult == Object.None or String.startsWith(v5, "__")
-			local Name = nil
 			
-			if not NoGetResult then
-				Name = GetResult.name
-				NoGetResult = String.startsWith(Name, "__")
-			end
-			if not NoGetResult then
-				if NewResult1:get(Name) == nil then
-					NewResult1:set(Name, GetResult)
-				else
-					Console.warn(("Duplicate schema type name %s found; keeping the existing one found in the schema"):format((tostring(Name))))
+			if GetResult ~= nil and GetResult ~= Object.None and not String.startsWith(v5, "__") then
+				local Name = GetResult.name
+				
+				if not String.startsWith(Name, "__") then
+					if NewResult1:get(Name) == nil then
+						NewResult1:set(Name, GetResult)
+					else
+						Console.warn(("Duplicate schema type name %s found; keeping the existing one found in the schema"):format((tostring(Name))))
+					end
 				end
 			end
 		end
-		for _, value2 in NewResult1 do
-			local v6 = value2[1]
+		for _, Value2 in NewResult1 do
+			local v6 = Value2[1]
 			NewResult1:set(v6, rewireNamedType(NewResult1:get(v6)))
 		end
 		return {

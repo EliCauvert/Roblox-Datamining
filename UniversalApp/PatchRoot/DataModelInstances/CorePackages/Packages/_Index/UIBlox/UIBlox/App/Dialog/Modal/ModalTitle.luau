@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -36,20 +39,20 @@ function ModalTitle:GetHeight(): number
 	return 48
 end
 
-local function _(Back)
+local function getCloseButtonIcon(CloseButtonIcon) --[[ Line: 57 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: CloseButtonIconModule (copy)
-	return if Back == CloseButtonIconModule.Close then "icons/navigation/close" elseif Back == CloseButtonIconModule.Back then "icons/actions/cycleLeft" else nil
+	return if CloseButtonIcon == CloseButtonIconModule.Close then "icons/navigation/close" elseif CloseButtonIcon == CloseButtonIconModule.Back then "icons/actions/cycleLeft" else nil
 end
 
 local function renderBackgroundImage(TitleBackgroundImageProps, p1, JoinResult)
 	-- upvalues: CryoModule (copy), RoactModule (copy), GenericTextLabelModule (copy), ImageSetComponentModule (copy)
 	local Text = TitleBackgroundImageProps.text
-	local v1: boolean = Text and #Text > 0
-	local v2: boolean = Text and #Text > 0
-	local ClampedValue = math.clamp(TitleBackgroundImageProps.imageHeight, 48, 261)
+	local Enabled: boolean = Text and #Text > 0
+	local Enabled1: boolean = Text and #Text > 0
+	local ClampedImageHeight = math.clamp(TitleBackgroundImageProps.imageHeight, 48, 261)
 	
-	if v1 then
-		ClampedValue += 8
+	if Enabled then
+		ClampedImageHeight += 8
 		JoinResult = CryoModule.Dictionary.join(JoinResult, {
 			UICorner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) })
 		})
@@ -69,12 +72,12 @@ local function renderBackgroundImage(TitleBackgroundImageProps, p1, JoinResult)
 			})
 		})
 	end
-	if v2 then
+	if Enabled1 then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, {
 			BackgroundTextShadow = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 0,
 				ZIndex = 1,
-				Size = UDim2.new(1, 0, 1, if v1 then -8 else 0),
+				Size = UDim2.new(1, 0, 1, if Enabled then -8 else 0),
 				Position = UDim2.new(0, 0, 0, 0)
 			}, {
 				UIGradient = RoactModule.createElement("UIGradient", {
@@ -93,19 +96,19 @@ local function renderBackgroundImage(TitleBackgroundImageProps, p1, JoinResult)
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		AnchorPoint = Vector2.new(0, 0),
-		Size = UDim2.new(1, 0, 0, ClampedValue),
+		Size = UDim2.new(1, 0, 0, ClampedImageHeight),
 		Position = UDim2.new(0, 0, 0, 0),
 		ScaleType = Enum.ScaleType.Crop,
 		Image = TitleBackgroundImageProps.image,
 		ImageColor3 = Color3.fromRGB(255, 255, 255)
 	}, JoinResult)
 	
-	if v1 then
+	if Enabled then
 		Element = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ClipsDescendants = true,
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Size = UDim2.new(1, 0, 0, ClampedValue - 8),
+			Size = UDim2.new(1, 0, 0, ClampedImageHeight - 8),
 			Position = UDim2.new(0.5, 0, 0.5, 0)
 		}, { TitleBackground = Element })
 	end
@@ -113,23 +116,23 @@ local function renderBackgroundImage(TitleBackgroundImageProps, p1, JoinResult)
 end
 
 function ModalTitle.render(p1)
-	-- upvalues: WithStyleModule (copy), RoactModule (copy), ControllableModule (copy), ImageSetComponentModule (copy), ImagesModule (copy), CloseButtonIconModule (copy), GenericTextLabelModule (copy), renderBackgroundImage (copy)
+	-- upvalues: WithStyleModule (copy), RoactModule (copy), ControllableModule (copy), ImageSetComponentModule (copy), ImagesModule (copy), CloseButtonIconModule (copy), GenericTextLabelModule (copy), renderBackgroundImage (copy), getCloseButtonIcon (copy)
 	local TitleBackgroundImageProps = p1.props.titleBackgroundImageProps
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: RoactModule (upval), p1 (copy), ControllableModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), CloseButtonIconModule (upval), GenericTextLabelModule (upval), TitleBackgroundImageProps (copy), renderBackgroundImage (upval)
+		-- upvalues: RoactModule (upval), p1 (copy), ControllableModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), CloseButtonIconModule (upval), GenericTextLabelModule (upval), TitleBackgroundImageProps (copy), renderBackgroundImage (upval), getCloseButtonIcon (upval)
 		local _Font = p2.Font
 		local Theme = p2.Theme
 		local ScaledBaseSize = _Font.BaseSize * _Font.Header1.RelativeSize
 		local CreateElementFunction = RoactModule.createElement
-		local v1 = "Frame"
-		local config = {
+		local Str = "Frame"
+		local Map = {
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.new(1, 0, 0, 48),
 			BackgroundTransparency = 1,
 			[RoactModule.Change.AbsoluteSize] = p1.props.onTitleSizeChanged
 		}
-		local t = {}
+		local T = {}
 		local Element = nil
 		
 		if p1.props.onCloseClicked then
@@ -148,7 +151,7 @@ function ModalTitle.render(p1)
 						InputFillImage = RoactModule.createElement(ImageSetComponentModule.Label, {
 							BackgroundTransparency = 1,
 							Size = UDim2.new(0, 36, 0, 36),
-							Image = ImagesModule[if CloseButtonIcon == CloseButtonIconModule.Close then "icons/navigation/close" elseif CloseButtonIcon == CloseButtonIconModule.Back then "icons/actions/cycleLeft" else nil],
+							Image = ImagesModule[getCloseButtonIcon(CloseButtonIcon)],
 							ImageColor3 = Theme.IconEmphasis.Color,
 							ImageTransparency = Theme.IconEmphasis.Transparency,
 							AnchorPoint = Vector2.new(0.5, 0.5),
@@ -161,8 +164,8 @@ function ModalTitle.render(p1)
 		else
 			Element = nil
 		end
-		t.CloseButton = Element
-		t.Title = RoactModule.createElement(GenericTextLabelModule, {
+		T.CloseButton = Element
+		T.Title = RoactModule.createElement(GenericTextLabelModule, {
 			LayoutOrder = 1,
 			TextWrapped = true,
 			AnchorPoint = Vector2.new(0.5, 0),
@@ -180,7 +183,7 @@ function ModalTitle.render(p1)
 				PaddingBottom = UDim.new(0, 8)
 			})
 		})
-		t.Underline = not TitleBackgroundImageProps and RoactModule.createElement("Frame", {
+		T.Underline = not TitleBackgroundImageProps and RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			LayoutOrder = 2,
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -189,7 +192,7 @@ function ModalTitle.render(p1)
 			BackgroundTransparency = Theme.Divider.Transparency,
 			Size = UDim2.new(1, 0, 0, 1)
 		})
-		local Element1 = CreateElementFunction(v1, config, t)
+		local Element1 = CreateElementFunction(Str, Map, T)
 		
 		return if TitleBackgroundImageProps then renderBackgroundImage(TitleBackgroundImageProps, p2, { TitleText = Element1 }) else Element1
 	end)

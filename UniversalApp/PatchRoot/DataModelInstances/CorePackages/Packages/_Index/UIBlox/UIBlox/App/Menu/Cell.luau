@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -107,16 +110,16 @@ function Cell.getImageProperties(p1)
 	local ScaledImagesResolutionScale1 = 8 * ImagesModule.ImagesResolutionScale
 	local _Rect = Rect.new(ScaledImagesResolutionScale, ScaledImagesResolutionScale1, ImageRectSize.x - ScaledImagesResolutionScale, ImageRectSize.y - ScaledImagesResolutionScale1)
 	local X: number = ImageRectSize.X
-	local Floored = math.floor(X / 2)
+	local FlooredX = math.floor(X / 2)
 	
 	if p1.props.hasRoundTop and p1.props.hasRoundBottom then
 		return ImageRectSize, ImageRectOffset, _Rect
 	elseif p1.props.hasRoundTop then
-		return Vector2.new(X, Floored), ImageRectOffset, (Rect.new(Floored - 1, Floored - 1, Floored + 1, Floored))
+		return Vector2.new(X, FlooredX), ImageRectOffset, (Rect.new(FlooredX - 1, FlooredX - 1, FlooredX + 1, FlooredX))
 	elseif p1.props.hasRoundBottom then
-		return Vector2.new(X, Floored), ImageRectOffset + Vector2.new(0, Floored), (Rect.new(Floored - 1, 0, Floored + 1, 1))
+		return Vector2.new(X, FlooredX), ImageRectOffset + Vector2.new(0, FlooredX), (Rect.new(FlooredX - 1, 0, FlooredX + 1, 1))
 	else
-		return Vector2.new(1, 1), ImageRectOffset + Vector2.new(Floored, Floored), (Rect.new(0, 0, 0, 0))
+		return Vector2.new(1, 1), ImageRectOffset + Vector2.new(FlooredX, FlooredX), (Rect.new(0, 0, 0, 0))
 	end
 end
 
@@ -141,7 +144,13 @@ function Cell.renderWithSelectionCursor(p1, _)
 		local Settings = p2.Settings
 		local NewLeftPaddingOffset = (if p1.props.icon then p1.props.iconPaddingLeft else p1.props.textOnlyPadding) + p1.props.leftPaddingOffset
 		local KeyLabelPaddingRight = if p1.props.keyCodeLabel then p1.props.keyLabelPaddingRight elseif p1.props.selected then p1.props.selectedIconPaddingRight else 0
-		local BackgroundOnPress = if p1.state.controlState == ControlStateModule.Pressed then Theme.BackgroundOnPress elseif p1.state.controlState == ControlStateModule.Hover then Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
+		local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+		
+		if p1.state.controlState == ControlStateModule.Pressed then
+			Properties = Theme.BackgroundOnPress
+		elseif p1.state.controlState == ControlStateModule.Hover then
+			Properties = Theme.BackgroundOnHover
+		end
 		local ImageProperties, ImageProperties2, ImageProperties3 = p1:getImageProperties()
 		local NewIconPaddingLeft = 0
 		local Flag = true
@@ -165,14 +174,14 @@ function Cell.renderWithSelectionCursor(p1, _)
 		else
 			NewX = p1.props.rightSideGadgetSize.X + p1.props.iconPaddingLeft + p1.props.iconSize + p1.props.textPadding.left
 		end
-		local Config = if p1.props.textColorOverride then {
+		local Properties1 = if p1.props.textColorOverride then {
 			Color = p1.props.textColorOverride,
 			Transparency = Theme.TextEmphasis.Transparency
 		} else Theme.TextEmphasis
 		
 		if p1.state.controlState == ControlStateModule.Pressed or p1.props.disabled then
-			Config = {
-				Color = Config.Color,
+			Properties1 = {
+				Color = Properties1.Color,
 				Transparency = DivideTransparencyModule(Theme.TextEmphasis.Transparency, 2)
 			}
 		end
@@ -214,7 +223,7 @@ function Cell.renderWithSelectionCursor(p1, _)
 				AnchorPoint = Vector2.new(0, 1),
 				Visible = p1.props.hasDivider
 			}),
-			StateOverlay = p1:renderRoundedBackground(2, BackgroundOnPress),
+			StateOverlay = p1:renderRoundedBackground(2, Properties),
 			LeftAlignedContent = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 				Layout = RoactModule.createElement("UIListLayout", {
 					HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -237,7 +246,7 @@ function Cell.renderWithSelectionCursor(p1, _)
 					TextWrapped = false,
 					LayoutOrder = 2,
 					fontStyle = p1.props.fontStyle or _Font.Header2,
-					colorStyle = Config,
+					colorStyle = Properties1,
 					Size = UDim2.new(1, -NewX, 1, 0),
 					Text = p1.props.text,
 					TextTruncate = Enum.TextTruncate.AtEnd,

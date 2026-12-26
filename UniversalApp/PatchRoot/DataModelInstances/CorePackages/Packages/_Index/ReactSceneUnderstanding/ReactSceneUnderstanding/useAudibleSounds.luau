@@ -1,4 +1,7 @@
-﻿local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
 local ReactModule = require(ReactSceneUnderstanding.Parent.React)
 local ReactUtilsModule = require(ReactSceneUnderstanding.Parent.ReactUtils)
 local SceneAnalysisContextModule = require(ReactSceneUnderstanding.SceneAnalysisContext)

@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+return {
 	Size_0 = "Global.Size_0",
 	Size_25 = "Global.Size_25",
 	Size_50 = "Global.Size_50",

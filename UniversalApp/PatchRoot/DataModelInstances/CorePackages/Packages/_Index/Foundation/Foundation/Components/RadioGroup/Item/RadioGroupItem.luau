@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local Components = Foundation.Components
@@ -12,19 +15,20 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local InputPlacementModule = require(Foundation.Enums.InputPlacement)
 local UseInputGroupDefaultsModule = require(Foundation.Components.InternalInputGroup.useInputGroupDefaults)
 local UseRadioGroupModule = require(script.Parent.Parent.useRadioGroup)
-local config = {
+local Data = {
 	isDisabled = false,
 	size = InputSizeModule.Medium,
 	placement = InputPlacementModule.Start
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseInputGroupDefaultsModule (copy), config (copy), UseRadioGroupModule (copy), UseTokensModule (copy), ReactModule (copy), UseRadioGroupItemVariantsModule (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), ViewModule (copy)
-	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, config)
+	-- upvalues: UseInputGroupDefaultsModule (copy), Data (copy), UseRadioGroupModule (copy), UseTokensModule (copy), ReactModule (copy), UseRadioGroupItemVariantsModule (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), ViewModule (copy)
+	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, Data)
 	local IsDisabled = UseInputGroupDefaultsModuleResult.isDisabled
 	local UseRadioGroupModuleResult = UseRadioGroupModule()
 	local IsValueMatch = UseRadioGroupModuleResult.value == UseInputGroupDefaultsModuleResult.value
 	local Label = UseInputGroupDefaultsModuleResult.label or UseInputGroupDefaultsModuleResult.value
+	local UseTokensModuleResult = UseTokensModule()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRadioGroupModuleResult (copy), UseInputGroupDefaultsModuleResult (copy)
 		UseRadioGroupModuleResult.onValueChanged(UseInputGroupDefaultsModuleResult.value)
@@ -33,7 +37,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseInputGroupDefaultsModuleResult.value,
 		UseRadioGroupModuleResult.onValueChanged
 	})
-	local UseRadioGroupItemVariantsModuleResult = UseRadioGroupItemVariantsModule(UseTokensModule(), UseInputGroupDefaultsModuleResult.size)
+	local UseRadioGroupItemVariantsModuleResult = UseRadioGroupItemVariantsModule(UseTokensModuleResult, UseInputGroupDefaultsModuleResult.size)
 	UseInputGroupDefaultsModuleResult.testId = `{UseRadioGroupModuleResult.testId}--item-{UseInputGroupDefaultsModuleResult.value}`
 	
 	return ReactModule.createElement(InternalInputModule, WithCommonPropsModule(UseInputGroupDefaultsModuleResult, {

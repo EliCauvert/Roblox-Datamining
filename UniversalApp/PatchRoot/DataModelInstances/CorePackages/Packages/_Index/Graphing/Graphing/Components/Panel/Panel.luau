@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local ReactModule = require(Graphing.Parent.React)
 local StyleUtilModule = require(Graphing.Util.StyleUtil)
 local _ = require(Graphing.Types)
@@ -19,37 +22,43 @@ function Panel(Frame: Frame)
 		}
 	end, { Frame.Rect })
 	
-	return if UseViewportVisibilityFunction(function(p1)
+	if not UseViewportVisibilityFunction(function(p1)
 		-- upvalues: Frame (copy)
 		return p1.isRectInViewport(Frame.Rect)
-	end, { Frame.Rect }) then if Frame.Image then ReactModule.createElement("ImageLabel", {
-		Position = UseViewportBindingResult:map(function(p1)
-			return p1.position
-		end),
-		Size = UseViewportBindingResult:map(function(p1)
-			return p1.size
-		end),
-		Image = Frame.Image,
-		ImageColor3 = Frame.ImageColor3,
-		ImageTransparency = Frame.ImageTransparency,
-		BackgroundTransparency = 0,
-		BorderSizePixel = 0,
-		ZIndex = Frame.ZIndex,
-		[ReactModule.Tag] = Frame.Tag
-	}, Frame.children) else ReactModule.createElement("Frame", {
-		Position = UseViewportBindingResult:map(function(p1)
-			return p1.position
-		end),
-		Size = UseViewportBindingResult:map(function(p1)
-			return p1.size
-		end),
-		BackgroundColor3 = Frame.BackgroundColor3 or StyleUtilModule.GRID_BOX_BACKGROUND_COLOR3,
-		BackgroundTransparency = Frame.BackgroundTransparency or StyleUtilModule.GRID_BOX_BACKGROUND_TRANSPARENCY,
-		BorderColor3 = Frame.BorderColor3 or StyleUtilModule.GRID_BOX_BORDER_COLOR3,
-		BorderSizePixel = Frame.BorderThickness or StyleUtilModule.GRID_BOX_BORDER_THICKNESS,
-		ZIndex = Frame.ZIndex,
-		[ReactModule.Tag] = Frame.Tag
-	}, Frame.children) else nil
+	end, { Frame.Rect }) then
+		return nil
+	elseif Frame.Image then
+		return ReactModule.createElement("ImageLabel", {
+			Position = UseViewportBindingResult:map(function(p1)
+				return p1.position
+			end),
+			Size = UseViewportBindingResult:map(function(p1)
+				return p1.size
+			end),
+			Image = Frame.Image,
+			ImageColor3 = Frame.ImageColor3,
+			ImageTransparency = Frame.ImageTransparency,
+			BackgroundTransparency = 0,
+			BorderSizePixel = 0,
+			ZIndex = Frame.ZIndex,
+			[ReactModule.Tag] = Frame.Tag
+		}, Frame.children)
+	else
+		return ReactModule.createElement("Frame", {
+			Position = UseViewportBindingResult:map(function(p1)
+				return p1.position
+			end),
+			Size = UseViewportBindingResult:map(function(p1)
+				return p1.size
+			end),
+			BackgroundColor3 = Frame.BackgroundColor3 or StyleUtilModule.GRID_BOX_BACKGROUND_COLOR3,
+			BackgroundTransparency = Frame.BackgroundTransparency or StyleUtilModule.GRID_BOX_BACKGROUND_TRANSPARENCY,
+			BorderColor3 = Frame.BorderColor3 or StyleUtilModule.GRID_BOX_BORDER_COLOR3,
+			BorderSizePixel = Frame.BorderThickness or StyleUtilModule.GRID_BOX_BORDER_THICKNESS,
+			ZIndex = Frame.ZIndex,
+			[ReactModule.Tag] = Frame.Tag
+		}, Frame.children)
+	end
 end
 
 return Panel

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(script.Parent["ReactRobloxHostTypes.roblox"])
 local _ = require(Parent.ReactReconciler)
 local SharedModule = require(Parent.Shared)
@@ -9,38 +12,38 @@ local HostComponent2 = nil
 local HostComponent3 = nil
 local GetParentSuspenseInstance = nil
 local InvariantFunction = SharedModule.invariant
-local t = {}
-local t1 = {}
-local t2 = {}
+local T = {}
+local T1 = {}
+local T2 = {}
 local Segment = string.sub(tostring(math.random()), 3)
 local Text = "__reactFiber$" .. Segment
 local Text1 = "__reactContainer$" .. Segment
 
 return {
 	precacheFiberNode = function(p1, Key)
-		-- upvalues: t1 (copy)
-		t1[Key] = p1
+		-- upvalues: T1 (copy)
+		T1[Key] = p1
 	end,
 	uncacheFiberNode = function(Key)
-		-- upvalues: t1 (copy), t2 (copy)
-		t1[Key] = nil
-		t2[Key] = nil
+		-- upvalues: T1 (copy), T2 (copy)
+		T1[Key] = nil
+		T2[Key] = nil
 	end,
 	markContainerAsRoot = function(p1, Key)
-		-- upvalues: t (copy)
-		t[Key] = p1
+		-- upvalues: T (copy)
+		T[Key] = p1
 	end,
 	unmarkContainerAsRoot = function(Key)
-		-- upvalues: t (copy)
-		t[Key] = nil
+		-- upvalues: T (copy)
+		T[Key] = nil
 	end,
 	isContainerMarkedAsRoot = function(p1): boolean
-		-- upvalues: t (copy)
-		return not not t[p1]
+		-- upvalues: T (copy)
+		return not not T[p1]
 	end,
 	getClosestInstanceFromNode = function(Parent)
-		-- upvalues: t1 (copy), GetParentSuspenseInstance (ref)
-		local Entry = t1[Parent]
+		-- upvalues: T1 (copy), GetParentSuspenseInstance (ref)
+		local Entry = T1[Parent]
 		
 		if Entry then
 			return Entry
@@ -48,7 +51,7 @@ return {
 		local Parent1 = Parent.Parent
 		local Entry1 = nil
 		while Parent1 do
-			Entry1 = t1[Parent1]
+			Entry1 = T1[Parent1]
 			
 			if not Entry1 then
 				Parent = Parent1
@@ -64,7 +67,7 @@ return {
 				local ParentSuspenseInstance = GetParentSuspenseInstance(Parent)
 				local Entry2 = nil
 				while ParentSuspenseInstance ~= nil do
-					Entry2 = t1[ParentSuspenseInstance]
+					Entry2 = T1[ParentSuspenseInstance]
 					
 					if Entry2 then
 						return Entry2
@@ -77,7 +80,7 @@ return {
 		return nil
 	end,
 	getInstanceFromNode = function(p1)
-		-- upvalues: ReactWorkTags (ref), HostComponent (ref), SharedModule (copy), HostComponent1 (ref), HostComponent2 (ref), HostComponent3 (ref), t1 (copy), t (copy), Text (copy), Text1 (copy)
+		-- upvalues: ReactWorkTags (ref), HostComponent (ref), SharedModule (copy), HostComponent1 (ref), HostComponent2 (ref), HostComponent3 (ref), T1 (copy), T (copy), Text (copy), Text1 (copy)
 		if ReactWorkTags == nil then
 			ReactWorkTags = require(script.Parent.Parent["ReactReconciler.roblox"]).ReactWorkTags
 			HostComponent = ReactWorkTags.HostComponent
@@ -92,7 +95,7 @@ return {
 				HostComponent3 = ReactWorkTags.HostComponent
 			end
 		end
-		local Entry = if SharedModule.ReactFeatureFlags.fixGetInstanceFromNode then t1[p1] or t[p1] else p1[Text] or p1[Text1]
+		local Entry = if SharedModule.ReactFeatureFlags.fixGetInstanceFromNode then T1[p1] or T[p1] else p1[Text] or p1[Text1]
 		
 		return if Entry and (Entry.tag == HostComponent or Entry.tag == HostComponent1 or Entry.tag == HostComponent3 or Entry.tag == HostComponent2) then Entry else nil
 	end,
@@ -106,11 +109,11 @@ return {
 		end
 	end,
 	getFiberCurrentPropsFromNode = function(p1)
-		-- upvalues: t2 (copy)
-		return t2[p1]
+		-- upvalues: T2 (copy)
+		return T2[p1]
 	end,
 	updateFiberProps = function(Key, p1)
-		-- upvalues: t2 (copy)
-		t2[Key] = p1
+		-- upvalues: T2 (copy)
+		T2[Key] = p1
 	end
 }

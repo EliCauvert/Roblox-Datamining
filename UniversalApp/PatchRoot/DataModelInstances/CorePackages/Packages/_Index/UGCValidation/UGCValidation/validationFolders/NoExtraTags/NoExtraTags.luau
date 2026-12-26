@@ -1,4 +1,8 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
+local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local CollectionService = game:GetService("CollectionService")
@@ -14,15 +18,15 @@ local function collectTaggedPaths(RootInstance, List)
 	local Descendants = RootInstance:GetDescendants()
 	table.insert(Descendants, RootInstance)
 	
-	for _, descendant in Descendants do
-		if #CollectionService:GetTags(descendant) > 0 then
-			table.insert(List, descendant:GetFullName())
+	for _, Descendant in Descendants do
+		if #CollectionService:GetTags(Descendant) > 0 then
+			table.insert(List, Descendant:GetFullName())
 		end
 	end
 end
 
 return {
-	categories = require(Parent.Constants).AllAssetUploadCategories,
+	categories = ConstantsModule.AllAssetUploadCategories,
 	requiredData = List,
 	expectedFailures = {
 		"Asset_EF_TaggedJacket",
@@ -34,19 +38,19 @@ return {
 		collectTaggedPaths(p2.rootInstance, List)
 		
 		if GetFFlagUGCValidateNoExtraTagsRequireHsrAssetsModule() then
-			for _, hsrAsset in p2.hsrAssets do
-				for _, value in hsrAsset do
-					collectTaggedPaths(value, List)
+			for _, HsrAsset in p2.hsrAssets do
+				for _, Value in HsrAsset do
+					collectTaggedPaths(Value, List)
 				end
 			end
 		else
 			local HsrAssets = p2.hsrAssets
 			
 			if type(HsrAssets) == "table" then
-				for _, hsrAsset1 in HsrAssets do
-					if type(hsrAsset1) == "table" then
-						for _, value1 in hsrAsset1 do
-							collectTaggedPaths(value1, List)
+				for _, HsrAsset1 in HsrAssets do
+					if type(HsrAsset1) == "table" then
+						for _, Value1 in HsrAsset1 do
+							collectTaggedPaths(Value1, List)
 						end
 					end
 				end

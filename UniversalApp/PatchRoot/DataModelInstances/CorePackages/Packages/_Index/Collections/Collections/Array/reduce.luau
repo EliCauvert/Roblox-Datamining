@@ -1,9 +1,12 @@
-﻿local DEV = _G.__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Dev = _G.__DEV__
 local _ = require(script.Parent.Parent.Parent.ES7Types)
 
 return function(Entry, Callback, p1)
-	-- upvalues: DEV (copy)
-	if DEV then
+	-- upvalues: Dev (copy)
+	if Dev then
 		if typeof(Entry) ~= "table" then
 			error(string.format("Array.reduce called on %s", (typeof(Entry))))
 		end
@@ -12,21 +15,21 @@ return function(Entry, Callback, p1)
 		end
 	end
 	local CountEntry = #Entry
-	local v1 = 1
-	local v2 = nil
+	local A = 1
+	local v1 = nil
 	
 	if p1 == nil then
-		v1 = 2
+		A = 2
 		
 		if CountEntry == 0 then
 			error("reduce of empty array with no initial value")
 		end
-		v2 = Entry[1]
+		v1 = Entry[1]
 	else
-		v2 = p1
+		v1 = p1
 	end
-	for i = v1, CountEntry do
-		v2 = Callback(v2, Entry[i], i, Entry)
+	for i = A, CountEntry do
+		v1 = Callback(v1, Entry[i], i, Entry)
 	end
-	return v2
+	return v1
 end

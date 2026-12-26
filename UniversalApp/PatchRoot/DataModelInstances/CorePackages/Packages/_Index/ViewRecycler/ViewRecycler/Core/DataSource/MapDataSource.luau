@@ -1,4 +1,7 @@
-﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Types)
 local CreateEventModule = require(ViewRecycler.Internal.createEvent)
@@ -31,19 +34,18 @@ return function(p1, Callback)
 		end
 	end
 	
-	local function _()
+	local function connectChild()
 		-- upvalues: SubscribeResult (ref), p1 (copy), DataSourceChangeTypeModule (upval), T (ref), EventModule (copy)
 		SubscribeResult = p1.subscribe(function(p2)
 			-- upvalues: DataSourceChangeTypeModule (upval), T (upval), EventModule (upval)
-			for _, change in p2.changes do
-				if change.type == DataSourceChangeTypeModule.Reset then
+			for _, Change in p2.changes do
+				if Change.type == DataSourceChangeTypeModule.Reset then
 					T = {}
 					break
 				else
-					if change.type == DataSourceChangeTypeModule.Update or change.type == DataSourceChangeTypeModule.Remove then
-						local Keys = if change.type == DataSourceChangeTypeModule.Update then change.keys else change.keys
-						for _, key in Keys do
-							T[key] = nil
+					if Change.type == DataSourceChangeTypeModule.Update or Change.type == DataSourceChangeTypeModule.Remove then
+						for _, Value in if Change.type == DataSourceChangeTypeModule.Update then Change.keys else Change.keys do
+							T[Value] = nil
 						end
 					end
 				end
@@ -70,15 +72,14 @@ return function(p1, Callback)
 				T = {}
 				SubscribeResult = p1.subscribe(function(p4)
 					-- upvalues: DataSourceChangeTypeModule (upval), T (upval), EventModule (upval)
-					for _, change in p4.changes do
-						if change.type == DataSourceChangeTypeModule.Reset then
+					for _, Change in p4.changes do
+						if Change.type == DataSourceChangeTypeModule.Reset then
 							T = {}
 							break
 						else
-							if change.type == DataSourceChangeTypeModule.Update or change.type == DataSourceChangeTypeModule.Remove then
-								local Keys = if change.type == DataSourceChangeTypeModule.Update then change.keys else change.keys
-								for _, key in Keys do
-									T[key] = nil
+							if Change.type == DataSourceChangeTypeModule.Update or Change.type == DataSourceChangeTypeModule.Remove then
+								for _, Value in if Change.type == DataSourceChangeTypeModule.Update then Change.keys else Change.keys do
+									T[Value] = nil
 								end
 							end
 						end

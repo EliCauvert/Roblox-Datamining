@@ -1,62 +1,65 @@
-﻿local _ = require(script:FindFirstAncestor("CommonMark").parser.block.BlockParser)
-local BlockStartModule = {}
-BlockStartModule.__index = BlockStartModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-function BlockStartModule.none()
+local _ = require(script:FindFirstAncestor("CommonMark").parser.block.BlockParser)
+local Module = {}
+Module.__index = Module
+
+function Module.none()
 	return nil
 end
 
-function BlockStartModule.of(...)
-	-- upvalues: BlockStartModule (copy)
+function Module.of(...)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_newIndex = -1,
 		_newColumn = -1,
 		_replaceActiveBlockParser = false,
 		_replaceParagraphLines = 0,
 		_blockParsers = { ... }
-	}, BlockStartModule))
+	}, Module))
 end
 
-function BlockStartModule.getBlockParsers(p1)
+function Module.getBlockParsers(p1)
 	return p1._blockParsers
 end
 
-function BlockStartModule.getNewIndex(p1)
+function Module.getNewIndex(p1)
 	return p1._newIndex
 end
 
-function BlockStartModule.getNewColumn(p1)
+function Module.getNewColumn(p1)
 	return p1._newColumn
 end
 
-function BlockStartModule.isReplaceActiveBlockParser(p1)
+function Module.isReplaceActiveBlockParser(p1)
 	return p1._replaceActiveBlockParser
 end
 
-function BlockStartModule.getReplaceParagraphLines(p1)
+function Module.getReplaceParagraphLines(p1)
 	return p1._replaceParagraphLines
 end
 
-function BlockStartModule.atIndex(p1, _newIndex)
+function Module.atIndex(p1, _newIndex)
 	p1._newIndex = _newIndex
 	
 	return p1
 end
 
-function BlockStartModule.atColumn(p1, _newColumn)
+function Module.atColumn(p1, _newColumn)
 	p1._newColumn = _newColumn
 	
 	return p1
 end
 
-function BlockStartModule.replaceActiveBlockParser(p1)
+function Module.replaceActiveBlockParser(p1)
 	p1._replaceActiveBlockParser = true
 	
 	return p1
 end
 
-function BlockStartModule.replaceParagraphLines(p1, _replaceParagraphLines: number)
-	if _replaceParagraphLines < 1 then
+function Module.replaceParagraphLines(p1, _replaceParagraphLines: number)
+	if not (_replaceParagraphLines >= 1) then
 		error("Lines must be >= 1")
 	end
 	p1._replaceParagraphLines = _replaceParagraphLines
@@ -64,4 +67,4 @@ function BlockStartModule.replaceParagraphLines(p1, _replaceParagraphLines: numb
 	return p1
 end
 
-return BlockStartModule
+return Module

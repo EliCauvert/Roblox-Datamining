@@ -1,12 +1,25 @@
-﻿return function(Callback)
-	local function _(p1): string
-		return if type(p1) == "string" then string.format("%s", p1) else string.format("[%s]", (tostring(p1)))
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+return function(Callback)
+	local function makeKeyString(p1): string
+		if type(p1) == "string" then
+			return string.format("%s", p1)
+		else
+			return string.format("[%s]", (tostring(p1)))
+		end
 	end
 	
 	local function makeValueString(Key): string
 		local ValueType = type(Key)
 		
-		return if ValueType == "string" then string.format("%q", Key) elseif ValueType == "function" or ValueType == "table" then string.format("<%s>", (tostring(Key))) else string.format("%s", (tostring(Key)))
+		if ValueType == "string" then
+			return string.format("%q", Key)
+		elseif ValueType == "function" or ValueType == "table" then
+			return string.format("<%s>", (tostring(Key)))
+		else
+			return string.format("%s", (tostring(Key)))
+		end
 	end
 	
 	local function printKeypair(p1, p2, Repeated, p3)
@@ -21,11 +34,11 @@
 		if type(p1) ~= "table" then
 			error("tutils.Print must be passed a table", 2)
 		end
-		local t = {}
+		local T = {}
 		
 		local function recurse(Key, p3, Count: number)
-			-- upvalues: t (copy), Text (ref), Callback (upval), makeValueString (upval), printKeypair (upval), recurse (copy)
-			t[Key] = true
+			-- upvalues: T (copy), Text (ref), Callback (upval), makeValueString (upval), printKeypair (upval), recurse (copy)
+			T[Key] = true
 			local Repeated = string.rep(Text, Count)
 			local Repeated1 = string.rep(Text, Count + 1)
 			
@@ -34,15 +47,15 @@
 			else
 				Callback(string.format("%s%s {", Repeated, makeValueString(Key)))
 			end
-			for i, value in pairs(Key) do
-				if type(value) ~= "table" then
-					Callback(string.format("%s%s = %s,%s", Repeated1, if type(i) == "string" then string.format("%s", i) else string.format("[%s]", (tostring(i))), makeValueString(value), ""))
+			for i, Value in pairs(Key) do
+				if type(Value) ~= "table" then
+					Callback(string.format("%s%s = %s,%s", Repeated1, if type(i) == "string" then string.format("%s", i) else string.format("[%s]", (tostring(i))), makeValueString(Value), ""))
 					continue
 				end
-				if t[value] then
-					printKeypair(i, value, Repeated1, "Possible cycle")
+				if T[Value] then
+					printKeypair(i, Value, Repeated1, "Possible cycle")
 				else
-					recurse(value, i, Count + 1)
+					recurse(Value, i, Count + 1)
 				end
 			end
 			Callback(string.format("%s}%s", Repeated, if Count > 0 then "," else ""))

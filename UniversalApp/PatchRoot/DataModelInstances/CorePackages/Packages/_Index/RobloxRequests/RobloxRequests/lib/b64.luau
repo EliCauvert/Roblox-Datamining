@@ -1,4 +1,7 @@
-﻿function enc(Text: string): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+function enc(Text: string): string
 	return (Text:gsub(".", function(Text: string): string
 		local Text1 = ""
 		local ByteValue: number = Text:byte()
@@ -45,21 +48,21 @@ function dec(Text: string)
 	end))
 end
 
-function safe_enc(Text: string, p2: boolean): string
-	if p2 == nil then
-		p2 = true
+function safe_enc(Text: string, Enabled: boolean): string
+	if Enabled == nil then
+		Enabled = true
 	end
 	local Text1 = ""
-	local List = {}
+	local Segments = {}
 	while #Text > 0 do
-		table.insert(List, Text:sub(1, 204798))
+		table.insert(Segments, Text:sub(1, 204798))
 		Text = Text:sub(204799)
 	end
-	for i, value in ipairs(List) do
-		if p2 then
-			print(("[http] Encoding B64 chunk %s/%s"):format(i, #List))
+	for i, Segment in ipairs(Segments) do
+		if Enabled then
+			print(("[http] Encoding B64 chunk %s/%s"):format(i, #Segments))
 		end
-		Text1 ..= enc(value)
+		Text1 ..= enc(Segment)
 		wait()
 	end
 	return Text1

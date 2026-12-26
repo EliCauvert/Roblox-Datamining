@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -21,17 +24,17 @@ return {
 		if ConstantsModule.BANNED_NAMES[RootInstance.Name] then
 			p1:fail(ErrorSourceStringsModule.Keys.InstanceTreeBannedName, { InstancePath = RootInstance:GetFullName() })
 		end
-		for _, descendant in RootInstance:GetDescendants() do
-			for _, bANNEDCLASSNAME in ConstantsModule.BANNED_CLASS_NAMES do
-				if descendant:IsA(bANNEDCLASSNAME) then
+		for _, Descendant in RootInstance:GetDescendants() do
+			for _, BannedClassName in ConstantsModule.BANNED_CLASS_NAMES do
+				if Descendant:IsA(BannedClassName) then
 					p1:fail(ErrorSourceStringsModule.Keys.InstanceTreeBannedClass, {
-						InstancePath = descendant:GetFullName(),
-						ClassName = bANNEDCLASSNAME
+						InstancePath = Descendant:GetFullName(),
+						ClassName = BannedClassName
 					})
 				end
 			end
-			if ConstantsModule.BANNED_NAMES[descendant.Name] then
-				p1:fail(ErrorSourceStringsModule.Keys.InstanceTreeBannedName, { InstancePath = descendant:GetFullName() })
+			if ConstantsModule.BANNED_NAMES[Descendant.Name] then
+				p1:fail(ErrorSourceStringsModule.Keys.InstanceTreeBannedName, { InstancePath = Descendant:GetFullName() })
 			end
 		end
 	end

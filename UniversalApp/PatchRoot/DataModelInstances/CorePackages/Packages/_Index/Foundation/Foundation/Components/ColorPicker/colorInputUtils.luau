@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Parent.React)
@@ -32,24 +35,25 @@ return {
 			value = Value1,
 			handler = Handler3
 		})
+		local MapResult1 = DashModule.map({ "H", "S", "V" }, function(Text: string)
+			-- upvalues: p2 (copy), Handler1 (copy)
+			return {
+				minimum = 0,
+				key = Text,
+				component = Text:lower(),
+				value = p2:map(function(p3)
+					-- upvalues: Text (copy)
+					return p3[Text:lower()]
+				end),
+				handler = Handler1,
+				maximum = if Text == "H" then 360 else nil
+			}
+		end)
 		
 		return {
 			[ColorInputModeModule.RGB] = MapResult,
 			[ColorInputModeModule.RGBA] = Copy,
-			[ColorInputModeModule.HSV] = DashModule.map({ "H", "S", "V" }, function(Text: string)
-				-- upvalues: p2 (copy), Handler1 (copy)
-				return {
-					minimum = 0,
-					key = Text,
-					component = Text:lower(),
-					value = p2:map(function(p3)
-						-- upvalues: Text (copy)
-						return p3[Text:lower()]
-					end),
-					handler = Handler1,
-					maximum = if Text == "H" then 360 else nil
-				}
-			end),
+			[ColorInputModeModule.HSV] = MapResult1,
 			[ColorInputModeModule.Hex] = {
 				{
 					placeholder = "#000000",

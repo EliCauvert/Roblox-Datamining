@@ -1,4 +1,7 @@
-﻿local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
 
 return function(p1)
 	-- upvalues: Array (copy)
@@ -11,8 +14,8 @@ return function(p1)
 		local IndexOfResult = Array.indexOf(Scenes, Scene)
 		local v1 = nil
 		
-		for i, scene in Scenes do
-			if scene.isActive then
+		for i, Scene1 in Scenes do
+			if Scene1.isActive then
 				v1 = i
 				break
 			end

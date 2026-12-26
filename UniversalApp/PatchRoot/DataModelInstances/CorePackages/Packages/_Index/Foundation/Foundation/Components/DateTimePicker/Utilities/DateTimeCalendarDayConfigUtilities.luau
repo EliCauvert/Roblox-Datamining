@@ -1,99 +1,101 @@
-﻿local DateTimeCalendarConstantsModule = require(script.Parent.DateTimeCalendarConstants)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local DateTimeCalendarConstantsModule = require(script.Parent.DateTimeCalendarConstants)
 local _ = require(script.Parent.DateTimeCalendarViewUtilities)
 local DateTimePickerCalendarDayKeyPrefixModule = require(script:FindFirstAncestor("Foundation").Enums.DateTimePickerCalendarDayKeyPrefix)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
-local DAYSPERWEEK = DateTimeCalendarConstantsModule.DAYS_PER_WEEK
-local NUMELEMENTSINDATESGRID = DateTimeCalendarConstantsModule.NUM_ELEMENTS_IN_DATES_GRID
-local NUMNONDAYELEMENTS = DateTimeCalendarConstantsModule.NUM_NON_DAY_ELEMENTS
-local NUMWEEKDAYHEADERS = DateTimeCalendarConstantsModule.NUM_WEEKDAY_HEADERS
+local DaysPerWeek = DateTimeCalendarConstantsModule.DAYS_PER_WEEK
+local NumElementsInDatesGrid = DateTimeCalendarConstantsModule.NUM_ELEMENTS_IN_DATES_GRID
+local NumNonDayElements = DateTimeCalendarConstantsModule.NUM_NON_DAY_ELEMENTS
+local NumWeekdayHeaders = DateTimeCalendarConstantsModule.NUM_WEEKDAY_HEADERS
 
-local function _(p1, p2)
-	-- upvalues: DateTimeUtilitiesModule (copy), DAYSPERWEEK (copy)
-	local FirstDayOfWeek = DateTimeUtilitiesModule.getFirstDayOfWeek(p1, p2)
+local function countLeadingPadDays(Month, Year) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: DateTimeUtilitiesModule (copy), DaysPerWeek (copy)
+	local FirstDayOfWeek = DateTimeUtilitiesModule.getFirstDayOfWeek(Month, Year)
 	
-	return if FirstDayOfWeek == 0 then DAYSPERWEEK else FirstDayOfWeek
+	return if FirstDayOfWeek == 0 then DaysPerWeek else FirstDayOfWeek
 end
 
-local _ = function(p1, p2): number
-	-- upvalues: DAYSPERWEEK (copy)
-	return (DAYSPERWEEK - (p1 + p2) % DAYSPERWEEK) % DAYSPERWEEK
+local function countTrailingEmptyDays(p1, p2): number
+	-- upvalues: DaysPerWeek (copy)
+	return (DaysPerWeek - (p1 + p2) % DaysPerWeek) % DaysPerWeek
 end
 
 return {
 	buildCalendarDayConfigs = function(p1)
-		-- upvalues: NUMWEEKDAYHEADERS (copy), DateTimeUtilitiesModule (copy), DAYSPERWEEK (copy), DateTimePickerCalendarDayKeyPrefixModule (copy), NUMNONDAYELEMENTS (copy), NUMELEMENTSINDATESGRID (copy)
+		-- upvalues: NumWeekdayHeaders (copy), DateTimeUtilitiesModule (copy), DaysPerWeek (copy), DateTimePickerCalendarDayKeyPrefixModule (copy), NumNonDayElements (copy), NumElementsInDatesGrid (copy), countLeadingPadDays (copy)
 		local List = {}
-		local NewNUMWEEKDAYHEADERS = NUMWEEKDAYHEADERS + 1
+		local NewNumWeekdayHeaders = NumWeekdayHeaders + 1
 		local PrevMonthInfo, PrevMonthInfo2 = DateTimeUtilitiesModule.getPrevMonthInfo(p1.month, p1.year)
 		local DaysInMonth = DateTimeUtilitiesModule.getDaysInMonth(PrevMonthInfo, PrevMonthInfo2)
-		local FirstDayOfWeek = DateTimeUtilitiesModule.getFirstDayOfWeek(p1.month, p1.year)
-		local DAYSPERWEEK1 = if FirstDayOfWeek == 0 then DAYSPERWEEK else FirstDayOfWeek
-		for i = 1, DAYSPERWEEK1 do
+		local CountLeadingPadDaysResult = countLeadingPadDays(p1.month, p1.year)
+		for i = 1, CountLeadingPadDaysResult do
 			table.insert(List, {
-				day = DaysInMonth - DAYSPERWEEK1 + i,
+				day = DaysInMonth - CountLeadingPadDaysResult + i,
 				keyPrefix = DateTimePickerCalendarDayKeyPrefixModule.PrevMonth,
-				LayoutOrder = NewNUMWEEKDAYHEADERS,
+				LayoutOrder = NewNumWeekdayHeaders,
 				month = PrevMonthInfo,
 				year = PrevMonthInfo2
 			})
-			NewNUMWEEKDAYHEADERS += 1
+			NewNumWeekdayHeaders += 1
 		end
-		for i1 = 1, DateTimeUtilitiesModule.getDaysInMonth(p1.month, p1.year) do
+		for i = 1, DateTimeUtilitiesModule.getDaysInMonth(p1.month, p1.year) do
 			table.insert(List, {
 				applyEmphasis = true,
-				day = i1,
+				day = i,
 				keyPrefix = DateTimePickerCalendarDayKeyPrefixModule.CurrentMonth,
-				LayoutOrder = NewNUMWEEKDAYHEADERS,
+				LayoutOrder = NewNumWeekdayHeaders,
 				month = p1.month,
 				year = p1.year
 			})
-			NewNUMWEEKDAYHEADERS += 1
+			NewNumWeekdayHeaders += 1
 		end
 		local LastDayOfWeek: number = DateTimeUtilitiesModule.getLastDayOfWeek(p1.month, p1.year)
 		local NextMonthInfo, NextMonthInfo2 = DateTimeUtilitiesModule.getNextMonthInfo(p1.month, p1.year)
-		local DAYSPERWEEKDelta = DAYSPERWEEK - (LastDayOfWeek + 1)
-		local NewNUMNONDAYELEMENTS = NUMNONDAYELEMENTS + #List
+		local DaysPerWeekDelta = DaysPerWeek - (LastDayOfWeek + 1)
+		local NewNumNonDayElements = NumNonDayElements + #List
 		
-		if DAYSPERWEEKDelta + NewNUMNONDAYELEMENTS < NUMELEMENTSINDATESGRID then
-			DAYSPERWEEKDelta += NUMELEMENTSINDATESGRID - NewNUMNONDAYELEMENTS - DAYSPERWEEKDelta
+		if DaysPerWeekDelta + NewNumNonDayElements < NumElementsInDatesGrid then
+			DaysPerWeekDelta += NumElementsInDatesGrid - NewNumNonDayElements - DaysPerWeekDelta
 		end
-		for i2 = 1, DAYSPERWEEKDelta do
+		for i = 1, DaysPerWeekDelta do
 			table.insert(List, {
-				day = i2,
+				day = i,
 				keyPrefix = DateTimePickerCalendarDayKeyPrefixModule.NextMonth,
-				LayoutOrder = NewNUMWEEKDAYHEADERS,
+				LayoutOrder = NewNumWeekdayHeaders,
 				month = NextMonthInfo,
 				year = NextMonthInfo2
 			})
-			NewNUMWEEKDAYHEADERS += 1
+			NewNumWeekdayHeaders += 1
 		end
 		return List
 	end,
 	buildTwoMonthPaneCellConfigs = function(Month, Year)
-		-- upvalues: NUMWEEKDAYHEADERS (copy), DateTimeUtilitiesModule (copy), DAYSPERWEEK (copy)
+		-- upvalues: NumWeekdayHeaders (copy), DateTimeUtilitiesModule (copy), DaysPerWeek (copy)
 		local List = {}
-		local NewNUMWEEKDAYHEADERS = NUMWEEKDAYHEADERS + 1
+		local NewNumWeekdayHeaders = NumWeekdayHeaders + 1
 		local FirstDayOfWeek = DateTimeUtilitiesModule.getFirstDayOfWeek(Month, Year)
 		
 		for i = 1, FirstDayOfWeek do
-			table.insert(List, { key = `lead-{i}`, LayoutOrder = NewNUMWEEKDAYHEADERS })
-			NewNUMWEEKDAYHEADERS += 1
+			table.insert(List, { key = `lead-{i}`, LayoutOrder = NewNumWeekdayHeaders })
+			NewNumWeekdayHeaders += 1
 		end
 		local DaysInMonth = DateTimeUtilitiesModule.getDaysInMonth(Month, Year)
 		
-		for i1 = 1, DaysInMonth do
+		for i = 1, DaysInMonth do
 			table.insert(List, {
-				day = i1,
-				key = `day-{i1}`,
-				LayoutOrder = NewNUMWEEKDAYHEADERS,
+				day = i,
+				key = `day-{i}`,
+				LayoutOrder = NewNumWeekdayHeaders,
 				month = Month,
 				year = Year
 			})
-			NewNUMWEEKDAYHEADERS += 1
+			NewNumWeekdayHeaders += 1
 		end
-		for i2 = 1, (DAYSPERWEEK - (FirstDayOfWeek + DaysInMonth) % DAYSPERWEEK) % DAYSPERWEEK do
-			table.insert(List, { key = `trail-{i2}`, LayoutOrder = NewNUMWEEKDAYHEADERS })
-			NewNUMWEEKDAYHEADERS += 1
+		for i = 1, (DaysPerWeek - (FirstDayOfWeek + DaysInMonth) % DaysPerWeek) % DaysPerWeek do
+			table.insert(List, { key = `trail-{i}`, LayoutOrder = NewNumWeekdayHeaders })
+			NewNumWeekdayHeaders += 1
 		end
 		return List
 	end

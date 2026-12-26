@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -26,12 +29,12 @@ return {
 		for i1, Data1 in p2.outerCagesData do
 			table.insert(List, { name = i1 .. " (outer cage)", data = Data1 })
 		end
-		for _, value in List do
-			local Floored = math.floor(UGCValidationService:GetEditableMeshVerticesSimilarityRate(value.data.editable, vector.create(1, 1, 1)) * 100)
+		for _, Value in List do
+			local Floored = math.floor(UGCValidationService:GetEditableMeshVerticesSimilarityRate(Value.data.editable, Vector3.new(1, 1, 1)) * 100)
 			
 			if FIntUGCLCCageVerticesSimilarityMaximumModule < Floored then
 				p1:fail(ErrorSourceStringsModule.Keys.VerticesNotCoincident_TooManySimilar, {
-					cageName = value.name,
+					cageName = Value.name,
 					percentage = tostring(Floored),
 					threshold = tostring(FIntUGCLCCageVerticesSimilarityMaximumModule)
 				})

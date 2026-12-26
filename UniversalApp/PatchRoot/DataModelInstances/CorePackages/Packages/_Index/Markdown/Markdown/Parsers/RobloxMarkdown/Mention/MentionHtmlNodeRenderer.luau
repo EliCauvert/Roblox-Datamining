@@ -1,18 +1,22 @@
-﻿local _ = require(script.Parent.Mention)
-local LinkedHashMap = require(script:FindFirstAncestor("Markdown").Parent.CommonMark).Renderer.Html.LinkedHashMap
-local MentionHtmlNodeRendererModule = {}
-MentionHtmlNodeRendererModule.__index = MentionHtmlNodeRendererModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
 
-function MentionHtmlNodeRendererModule.new(_context)
-	-- upvalues: MentionHtmlNodeRendererModule (copy)
-	return (setmetatable({ _context = _context, _html = _context:getWriter() }, MentionHtmlNodeRendererModule))
+local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+local _ = require(script.Parent.Mention)
+local LinkedHashMap = CommonMarkModule.Renderer.Html.LinkedHashMap
+local Module = {}
+Module.__index = Module
+
+function Module.new(_context)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _context = _context, _html = _context:getWriter() }, Module))
 end
 
-function MentionHtmlNodeRendererModule:getNodeTypes()
+function Module:getNodeTypes()
 	return { "Mention" }
 end
 
-function MentionHtmlNodeRendererModule:render(p1)
+function Module:render(p1)
 	-- upvalues: LinkedHashMap (copy)
 	local NewLinkedHashMap = LinkedHashMap.new()
 	NewLinkedHashMap:put("id", p1.id)
@@ -24,4 +28,4 @@ function MentionHtmlNodeRendererModule:render(p1)
 	self._html:tag("/mention")
 end
 
-return MentionHtmlNodeRendererModule
+return Module

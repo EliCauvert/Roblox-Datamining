@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.LuauPolyfill)
 local GraphQLModule = require(Parent.GraphQL)
 local GraphQLObjectType = GraphQLModule.GraphQLObjectType
@@ -25,7 +28,15 @@ local function createStub(Type, p1)
 	-- upvalues: Kind (copy), GraphQLList (copy), createStub (copy), GraphQLNonNull (copy), createNamedStub (copy)
 	local Kind1 = Type.kind
 	
-	return if Kind1 == Kind.LIST_TYPE then GraphQLList.new(createStub(Type.type, p1)) elseif Kind1 == Kind.NON_NULL_TYPE then GraphQLNonNull.new(createStub(Type.type, p1)) elseif p1 == "output" then createNamedStub(Type.name.value, "object") else createNamedStub(Type.name.value, "input")
+	if Kind1 == Kind.LIST_TYPE then
+		return GraphQLList.new(createStub(Type.type, p1))
+	elseif Kind1 == Kind.NON_NULL_TYPE then
+		return GraphQLNonNull.new(createStub(Type.type, p1))
+	elseif p1 == "output" then
+		return createNamedStub(Type.name.value, "object")
+	else
+		return createNamedStub(Type.name.value, "input")
+	end
 end
 
 return {
@@ -35,8 +46,8 @@ return {
 		if p1.getFields ~= nil then
 			local Fields = p1:getFields()
 			
-			for _, field in Fields do
-				return Fields[tostring((table.unpack(field)))].name == "_fake"
+			for _, Field in Fields do
+				return Fields[tostring((table.unpack(Field)))].name == "_fake"
 			end
 		end
 		return false

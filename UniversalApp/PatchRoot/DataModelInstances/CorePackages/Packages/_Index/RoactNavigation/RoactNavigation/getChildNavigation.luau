@@ -1,4 +1,7 @@
-﻿local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
+
+local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
 local GetEventManagerModule = require(script.Parent.getEventManager)
@@ -6,7 +9,7 @@ local GetChildRouterModule = require(script.Parent.getChildRouter)
 local GetNavigationActionCreatorsModule = require(script.Parent.routers.getNavigationActionCreators)
 local GetChildrenNavigationCacheModule = require(script.Parent.getChildrenNavigationCache)
 
-local function _(State)
+local function createParamGetter(State)
 	return function(p1, p2)
 		-- upvalues: State (copy)
 		local Params = State.params
@@ -34,13 +37,19 @@ local function getChildNavigation(AssignResult, Key, Callback)
 	end
 	local ChildRouterModule = GetChildRouterModule(AssignResult.router, Route.routeName)
 	local Route1 = if Route.routes and type(Route.index) == "number" then Route.routes[Route.index] else nil
-	local AssignResult1 = Object.assign(if AssignResult.actions then table.clone(AssignResult.actions) else {}, AssignResult.router.getActionCreators(Route, AssignResult.state.key) or {}, ChildRouterModule and ChildRouterModule.getActionCreators(Route1, Route.key) or {} or {}, GetNavigationActionCreatorsModule(Route) or {})
+	local ActionCreators = ChildRouterModule and ChildRouterModule.getActionCreators(Route1, Route.key) or {}
+	local AssignFunction = Object.assign
+	local Copy = if AssignResult.actions then table.clone(AssignResult.actions) else {}
+	local ActionCreators1 = AssignResult.router.getActionCreators(Route, AssignResult.state.key) or {}
+	local ActionCreators2 = ActionCreators or {}
+	local NavigationActionCreatorsModule = GetNavigationActionCreatorsModule(Route) or {}
+	local AssignResult1 = AssignFunction(Copy, ActionCreators1, ActionCreators2, NavigationActionCreatorsModule)
 	local Tbl1 = {}
 	
-	for i, value in AssignResult1 do
+	for i, Value in AssignResult1 do
 		Tbl1[i] = function(...)
-			-- upvalues: value (copy), AssignResult (copy)
-			return AssignResult.dispatch((value(...)))
+			-- upvalues: Value (copy), AssignResult (copy)
+			return AssignResult.dispatch((Value(...)))
 		end
 	end
 	local IsIndexOfResultMatch = true
@@ -75,10 +84,9 @@ local function getChildNavigation(AssignResult, Key, Callback)
 		
 		return AssignResult3
 	else
-		local AssignResult3 = Key
-		local EventManagerModule = GetEventManagerModule(AssignResult3)
-		AssignResult3 = nil
-		AssignResult3 = Object.assign(table.clone(Tbl1), {
+		local EventManagerModule = GetEventManagerModule(Key)
+		local AssignResult2 = nil
+		AssignResult2 = Object.assign(table.clone(Tbl1), {
 			state = Route,
 			router = ChildRouterModule,
 			actions = AssignResult1,
@@ -89,8 +97,8 @@ local function getChildNavigation(AssignResult, Key, Callback)
 				return if Params and Params[p1] ~= nil then Params[p1] else p2
 			end,
 			getChildNavigation = function(Key1)
-				-- upvalues: getChildNavigation (upval), AssignResult3 (ref), Callback (copy), Key (copy)
-				return getChildNavigation(AssignResult3, Key1, function()
+				-- upvalues: getChildNavigation (upval), AssignResult2 (ref), Callback (copy), Key (copy)
+				return getChildNavigation(AssignResult2, Key1, function()
 					-- upvalues: Callback (upval), Key (upval)
 					local CallbackResult = Callback()
 					
@@ -121,9 +129,9 @@ local function getChildNavigation(AssignResult, Key, Callback)
 			addListener = EventManagerModule.addListener,
 			emit = EventManagerModule.emit
 		})
-		ChildrenNavigationCacheModule[Key] = AssignResult3
+		ChildrenNavigationCacheModule[Key] = AssignResult2
 		
-		return AssignResult3
+		return AssignResult2
 	end
 end
 

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -10,12 +13,12 @@ local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local VisibilityModule = require(Foundation.Enums.Visibility)
 local ControlStateModule = require(Foundation.Enums.ControlState)
-local config = { frequency = 2 }
-local config1 = { scrollBarVisibility = "Auto" }
+local Config = { frequency = 2 }
+local Config1 = { scrollBarVisibility = "Auto" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), WithGuiObjectPropsModule (copy), UseTokensModule (copy), UseStyleTagsModule (copy), ReactModule (copy), VisibilityModule (copy), UseCursorModule (copy), ReactOtterModule (copy), config (copy), ControlStateModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Config1 (copy), WithGuiObjectPropsModule (copy), UseTokensModule (copy), UseStyleTagsModule (copy), ReactModule (copy), VisibilityModule (copy), UseCursorModule (copy), ReactOtterModule (copy), Config (copy), ControlStateModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config1)
 	local WithGuiObjectPropsModuleResult = WithGuiObjectPropsModule({ selection = WithDefaultsModuleResult.selection }, {})
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStyleTagsModuleResult = UseStyleTagsModule(p1.tag)
@@ -28,17 +31,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
 	local UseResult = ReactModule.useCallback(function(p2, Delay)
-		-- upvalues: UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Shift400 (copy), config (upval)
+		-- upvalues: UseRefResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Shift400 (copy), Config (upval)
 		if UseRefResult.current then
 			task.cancel(UseRefResult.current)
 		end
 		if p2 then
-			UseAnimatedBindingResult2(ReactOtterModule.spring(Shift400.Transparency, config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(Shift400.Transparency, Config))
 		end
 		if Delay ~= nil then
 			UseRefResult.current = task.delay(Delay, function()
-				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
-				UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
+				UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
 			end)
 		end
 	end, { Shift400 })
@@ -51,8 +54,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 		if WithDefaultsModuleResult.scrollBarVisibility == "Always" then
 			UseResult(true)
-			
-			return
 		else
 			UseResult(WithDefaultsModuleResult.controlState == ControlStateModule.Hover or (WithDefaultsModuleResult.controlState == ControlStateModule.Selected or WithDefaultsModuleResult.controlState == ControlStateModule.Pressed), if WithDefaultsModuleResult.controlState == ControlStateModule.Default then 0 else nil)
 		end

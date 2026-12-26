@@ -1,4 +1,7 @@
-﻿local LanguageModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local Module = {
 	keyword = {
 		["and"] = "keyword",
 		["break"] = "keyword",
@@ -402,9 +405,9 @@
 		Vector3int16 = { new = "function" }
 	}
 }
-local LibrariesEnum = LanguageModule.libraries.Enum
+local LibrariesEnum = Module.libraries.Enum
 
-for _, enum in ipairs(Enum:GetEnums()) do
-	LibrariesEnum[tostring(enum)] = "Enum"
+for _, _Enum in ipairs(Enum:GetEnums()) do
+	LibrariesEnum[tostring(_Enum)] = "Enum"
 end
-return LanguageModule
+return Module

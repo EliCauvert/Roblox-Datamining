@@ -1,22 +1,25 @@
-﻿local _ = require(script:FindFirstAncestor("RecycledInlineLayout").Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local _ = require(script:FindFirstAncestor("RecycledInlineLayout").Types)
 local Inverted = not not _G.__DEV__
-local self = setmetatable({}, { __mode = "k" })
+local Meta = setmetatable({}, { __mode = "k" })
 
 local function warnUndeclared(Definition, Props)
-	-- upvalues: self (copy)
+	-- upvalues: Meta (copy)
 	local Inherit = Definition.inherit
 	
-	for prop in Props do
-		if Definition.props[prop] == nil and (not Inherit or not table.find(Inherit, prop)) then
-			local SelfEntry = self[Definition]
+	for Prop in Props do
+		if Definition.props[Prop] == nil and (not Inherit or not table.find(Inherit, Prop)) then
+			local Entry = Meta[Definition]
 			
-			if SelfEntry == nil then
-				SelfEntry = {}
-				self[Definition] = SelfEntry
+			if Entry == nil then
+				Entry = {}
+				Meta[Definition] = Entry
 			end
-			if not SelfEntry[prop] then
-				SelfEntry[prop] = true
-				warn(`RecycledInlineLayout: {Definition.name} has no prop "{prop}", so it's ignored`)
+			if not Entry[Prop] then
+				Entry[Prop] = true
+				warn(`RecycledInlineLayout: {Definition.name} has no prop "{Prop}", so it's ignored`)
 			end
 		end
 	end

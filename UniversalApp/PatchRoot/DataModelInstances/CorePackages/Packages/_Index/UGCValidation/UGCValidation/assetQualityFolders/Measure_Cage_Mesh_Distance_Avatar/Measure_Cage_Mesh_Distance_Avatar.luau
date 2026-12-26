@@ -1,14 +1,16 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
+local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local UGCValidationCageMeshDistanceMaxCageMeshDistanceAvatar = game:DefineFastInt("UGCValidationCageMeshDistanceMaxCageMeshDistanceAvatar", 60)
 local UGCValidationCageMeshDistanceMaxNegativeSDFThresholdAvatar = game:DefineFastInt("UGCValidationCageMeshDistanceMaxNegativeSDFThresholdAvatar", 30)
 local GetFFlagUGCValidateAQScoreWarningsModule = require(Parent.flags.getFFlagUGCValidateAQScoreWarnings)
 
 return {
-	categories = {
-		require(Parent.validationSystem.ValidationEnums).UploadCategory.FULL_BODY
-	},
+	categories = { ValidationEnumsModule.UploadCategory.FULL_BODY },
 	run = function(p1, p2)
 		-- upvalues: UGCValidationCageMeshDistanceMaxCageMeshDistanceAvatar (copy), ErrorSourceStringsModule (copy), UGCValidationCageMeshDistanceMaxNegativeSDFThresholdAvatar (copy), GetFFlagUGCValidateAQScoreWarningsModule (copy)
 		local FullBodyCage = p2.aqsSummaryData.Measure_Cage_Mesh_Distance_Avatar.full_body_cage

@@ -1,15 +1,18 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local REACTPROVIDERTYPE = ReactSymbols.REACT_PROVIDER_TYPE
-local REACTCONTEXTTYPE = ReactSymbols.REACT_CONTEXT_TYPE
+local ReactProviderType = ReactSymbols.REACT_PROVIDER_TYPE
+local ReactContextType = ReactSymbols.REACT_CONTEXT_TYPE
 
 return {
 	createContext = function(_currentValue, _calculateChangedBits)
-		-- upvalues: REACTCONTEXTTYPE (copy), REACTPROVIDERTYPE (copy), ReactGlobalsModule (copy), Console (copy)
-		local config = {
-			["$$typeof"] = REACTCONTEXTTYPE,
+		-- upvalues: ReactContextType (copy), ReactProviderType (copy), ReactGlobalsModule (copy), Console (copy)
+		local Map = {
+			["$$typeof"] = ReactContextType,
 			_calculateChangedBits = _calculateChangedBits,
 			_currentValue = _currentValue,
 			_currentValue2 = _currentValue,
@@ -20,34 +23,34 @@ return {
 			_currentRenderer = nil,
 			_currentRenderer2 = nil
 		}
-		config.Provider = { ["$$typeof"] = REACTPROVIDERTYPE, _context = config }
+		Map.Provider = { ["$$typeof"] = ReactProviderType, _context = Map }
 		local Flag = false
 		
 		if ReactGlobalsModule.__DEV__ then
-			local Consumer = {
-				["$$typeof"] = REACTCONTEXTTYPE,
-				_context = config,
-				_calculateChangedBits = config._calculateChangedBits
+			local Map1 = {
+				["$$typeof"] = ReactContextType,
+				_context = Map,
+				_calculateChangedBits = Map._calculateChangedBits
 			}
-			setmetatable(Consumer, {
+			setmetatable(Map1, {
 				__index = function(_, p1)
-					-- upvalues: config (copy)
-					return if p1 == "_currentValue" then config._currentValue elseif p1 == "_currentValue2" then config._currentValue2 elseif p1 == "_threadCount" then config._threadCount elseif p1 == "displayName" then config.displayName else nil
+					-- upvalues: Map (copy)
+					return if p1 == "_currentValue" then Map._currentValue elseif p1 == "_currentValue2" then Map._currentValue2 elseif p1 == "_threadCount" then Map._threadCount elseif p1 == "displayName" then Map.displayName else nil
 				end,
 				__newindex = function(_, p1, _currentValue)
-					-- upvalues: config (copy), Flag (ref), Console (upval)
+					-- upvalues: Map (copy), Flag (ref), Console (upval)
 					if p1 == "_currentValue" then
-						config._currentValue = _currentValue
+						Map._currentValue = _currentValue
 						
 						return
 					end
 					if p1 == "_currentValue2" then
-						config._currentValue2 = _currentValue
+						Map._currentValue2 = _currentValue
 						
 						return
 					end
 					if p1 == "_threadCount" then
-						config._threadCount = _currentValue
+						Map._threadCount = _currentValue
 						
 						return
 					end
@@ -57,14 +60,14 @@ return {
 					end
 				end
 			})
-			config.Consumer = Consumer
+			Map.Consumer = Map1
 		else
-			config.Consumer = config
+			Map.Consumer = Map
 		end
 		if ReactGlobalsModule.__DEV__ then
-			config._currentRenderer = nil
-			config._currentRenderer2 = nil
+			Map._currentRenderer = nil
+			Map._currentRenderer2 = nil
 		end
-		return config
+		return Map
 	end
 }

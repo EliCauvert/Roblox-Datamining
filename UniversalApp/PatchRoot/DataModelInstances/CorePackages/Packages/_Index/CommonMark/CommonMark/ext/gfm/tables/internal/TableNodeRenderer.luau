@@ -1,10 +1,13 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.renderer.NodeRenderer)
-local TableNodeRendererModule = {}
-TableNodeRendererModule.__index = TableNodeRendererModule
+local Module = {}
+Module.__index = Module
 
-function TableNodeRendererModule:getNodeTypes()
+function Module:getNodeTypes()
 	return {
 		"TableBlock",
 		"TableHead",
@@ -14,7 +17,7 @@ function TableNodeRendererModule:getNodeTypes()
 	}
 end
 
-function TableNodeRendererModule.render(p1, p2)
+function Module.render(p1, p2)
 	local Kind = p2.kind
 	
 	if Kind == "TableBlock" then
@@ -42,4 +45,4 @@ function TableNodeRendererModule.render(p1, p2)
 	end
 end
 
-return TableNodeRendererModule
+return Module

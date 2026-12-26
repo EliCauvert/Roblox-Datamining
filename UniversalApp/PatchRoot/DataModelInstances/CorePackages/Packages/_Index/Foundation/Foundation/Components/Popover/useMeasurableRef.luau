@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Foundation.Components.Types)
 local ReactModule = require(Parent.React)
@@ -31,15 +34,15 @@ Module.__index = Module
 
 function Module.new(AbsolutePosition, AbsoluteSize)
 	-- upvalues: Module (copy), createSignal (copy)
-	local self = setmetatable({
+	local Meta = setmetatable({
 		AbsolutePosition = AbsolutePosition,
 		AbsoluteSize = AbsoluteSize,
 		_signals = {}
 	}, Module)
-	self._signals.AbsolutePosition = createSignal()
-	self._signals.AbsoluteSize = createSignal()
+	Meta._signals.AbsolutePosition = createSignal()
+	Meta._signals.AbsoluteSize = createSignal()
 	
-	return self
+	return Meta
 end
 
 function Module:GetPropertyChangedSignal(p1)

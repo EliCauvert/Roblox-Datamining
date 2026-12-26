@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 30.8ms ]]
+
+local Parent = script.Parent.Parent
 local SignalsSchedulerModule = require(Parent.SignalsScheduler)
 local SignalsFlagsModule = require(Parent.SignalsFlags)
 local SignalsEffectCleanup = SignalsFlagsModule.SignalsEffectCleanup
@@ -11,7 +14,7 @@ local CallUserSpaceModule = require(script.Parent.callUserSpace)
 local ShowInternals = false
 local WarnScopelessReads = false
 local Count = 0
-local self = setmetatable({}, { __mode = "k" })
+local Meta = setmetatable({}, { __mode = "k" })
 
 local function Report(Message)
 	warn(Message)
@@ -32,7 +35,7 @@ local EndEffectRun = noop
 local HasNextEntry = false
 local Frozen = table.freeze({ __mode = "k" })
 
-local function _(p1)
+local function createWeakSet(p1) --[[ Line: 119 | Recovered 11 calls inlined by the compiler ]]
 	-- upvalues: Frozen (copy)
 	return (setmetatable(p1, Frozen))
 end
@@ -41,15 +44,15 @@ local function defaultEquals(p1, p2): boolean
 	return p1 == p2
 end
 
-local t = {}
+local T = {}
 
-local _ = function()
-	-- upvalues: t (copy), Report (ref)
+local function reportScopelessRead() --[[ Line: 135 | Recovered 6 calls inlined by the compiler ]]
+	-- upvalues: T (copy), Report (ref)
 	local DebugInfo, DebugInfo2 = debug.info(4, "sl")
 	local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
 	
-	if t[Text] == nil then
-		t[Text] = true
+	if T[Text] == nil then
+		T[Text] = true
 		Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
 	end
 end
@@ -84,8 +87,8 @@ local function callUserSpaceWithScopeValidation(p1, Callback)
 	end))
 end
 
-local SIGNALSVALIDATIONENABLED = _G.__SIGNALS_VALIDATION_ENABLED__ or _G.__DEV__
-local Callback = if SIGNALSVALIDATIONENABLED then callUserSpaceWithScopeValidation else CallUserSpaceModule
+local SignalsValidationEnabled = _G.__SIGNALS_VALIDATION_ENABLED__ or _G.__DEV__
+local Callback = if SignalsValidationEnabled then callUserSpaceWithScopeValidation else CallUserSpaceModule
 
 local function evaluateWithScope(p1, Scope)
 	-- upvalues: WarnScopelessReads (ref), Callback (copy), Count (ref)
@@ -106,106 +109,83 @@ local function evaluateWithScope(p1, Scope)
 end
 
 local function createSignal(Value, p1, Name, p2)
-	-- upvalues: defaultEquals (copy), ShowInternals (ref), CallUserSpaceModule (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref), HasNextEntry (ref), OnSignalNotify (ref), OnSignalSet (ref), FlushFunction (copy), self (copy)
+	-- upvalues: defaultEquals (copy), ShowInternals (ref), CallUserSpaceModule (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), HasNextEntry (ref), OnSignalNotify (ref), OnSignalSet (ref), FlushFunction (copy), Meta (copy), createWeakSet (copy), reportScopelessRead (copy)
 	local Flag = false
 	local ClockTime = 0
 	local Value1 = nil
-	local self1 = nil
+	local Tbl = nil
 	local DefaultEquals = if p1 == nil then defaultEquals else p1
-	local Config = if ShowInternals then { version = 0, name = Name, value = Value } else nil
+	local Data = if ShowInternals then { version = 0, name = Name, value = Value } else nil
 	
 	local function ensureInitialized()
-		-- upvalues: Flag (ref), Value1 (ref), Value (copy), CallUserSpaceModule (upval), ClockTime (ref), self1 (ref), Frozen (upval), Config (copy)
+		-- upvalues: Flag (ref), Value1 (ref), Value (copy), CallUserSpaceModule (upval), ClockTime (ref), Tbl (ref), Frozen (upval), Data (copy), createWeakSet (upval)
 		if not Flag then
 			Flag = true
 			Value1 = if typeof(Value) == "function" then CallUserSpaceModule(Value) else Value
 			ClockTime = os.clock()
-			self1 = setmetatable({}, Frozen)
+			Tbl = createWeakSet({})
 			
-			if Config then
-				Config.version = ClockTime
-				Config.value = Value1
-				Config.observers = self1
+			if Data then
+				Data.version = ClockTime
+				Data.value = Value1
+				Data.observers = Tbl
 			end
 		end
 	end
 	
 	local function source(Key, p3)
-		-- upvalues: self1 (ref), ClockTime (ref)
+		-- upvalues: Tbl (ref), ClockTime (ref)
 		if Key == nil then
 			return ClockTime
 		end
 		if p3 then
-			self1[Key] = nil
+			Tbl[Key] = nil
 		else
-			self1[Key] = true
+			Tbl[Key] = true
 		end
 		return 0
 	end
 	
-	local function _(Callback)
-		-- upvalues: source (copy), self1 (ref), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval)
+	local function connectToScope(Callback) --[[ Line: 249 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: source (copy), Tbl (ref), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), reportScopelessRead (upval)
 		if Callback then
 			local CallbackResult = Callback(source)
 			
 			if CallbackResult ~= nil then
-				self1[CallbackResult] = true
-				
-				return
+				Tbl[CallbackResult] = true
 			end
 		elseif Callback == nil and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
+			reportScopelessRead()
 		end
 	end
 	
 	local function notifyObservers()
-		-- upvalues: HasNextEntry (upval), self1 (ref), OnSignalNotify (upval)
+		-- upvalues: HasNextEntry (upval), Tbl (ref), OnSignalNotify (upval)
 		if HasNextEntry then
 			local Count = 0
 			
-			for i in self1 do
+			for i in Tbl do
 				i()
 				Count += 1
 			end
 			OnSignalNotify(Count)
 		else
-			for i1 in self1 do
+			for i1 in Tbl do
 				i1()
 			end
 		end
-		table.clear(self1)
+		table.clear(Tbl)
 	end
 	
-	local function getter(Callback)
-		-- upvalues: ensureInitialized (copy), source (copy), self1 (ref), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval), Value1 (ref)
+	local function getter(p3)
+		-- upvalues: ensureInitialized (copy), source (copy), Tbl (ref), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), Value1 (ref), connectToScope (copy)
 		ensureInitialized()
-		
-		if Callback then
-			local CallbackResult = Callback(source)
-			
-			if CallbackResult ~= nil then
-				self1[CallbackResult] = true
-			end
-		elseif Callback == nil and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
-		end
+		connectToScope(p3)
 		return Value1
 	end
 	
 	local function setter(p3)
-		-- upvalues: ensureInitialized (copy), CallUserSpaceModule (upval), Value1 (ref), DefaultEquals (copy), HasNextEntry (upval), OnSignalSet (upval), ClockTime (ref), Config (copy), notifyObservers (copy), p2 (copy), FlushFunction (upval)
+		-- upvalues: ensureInitialized (copy), CallUserSpaceModule (upval), Value1 (ref), DefaultEquals (copy), HasNextEntry (upval), OnSignalSet (upval), ClockTime (ref), Data (copy), notifyObservers (copy), p2 (copy), FlushFunction (upval)
 		ensureInitialized()
 		local CallUserSpaceModuleResult = if typeof(p3) == "function" then CallUserSpaceModule(p3, Value1) else p3
 		
@@ -216,9 +196,9 @@ local function createSignal(Value, p1, Name, p2)
 			Value1 = CallUserSpaceModuleResult
 			ClockTime = os.clock()
 			
-			if Config then
-				Config.version = ClockTime
-				Config.value = Value1
+			if Data then
+				Data.version = ClockTime
+				Data.value = Value1
 			end
 			notifyObservers()
 			
@@ -228,14 +208,14 @@ local function createSignal(Value, p1, Name, p2)
 		end
 	end
 	
-	if Config then
-		self[getter] = Config
+	if Data then
+		Meta[getter] = Data
 	end
 	return getter, setter
 end
 
 local function ensureCompactInitialized(Entry)
-	-- upvalues: CallUserSpaceModule (copy), Frozen (copy)
+	-- upvalues: CallUserSpaceModule (copy), Frozen (copy), createWeakSet (copy)
 	if not Entry[1] then
 		Entry[1] = true
 		local Entry1 = Entry[5]
@@ -245,7 +225,7 @@ local function ensureCompactInitialized(Entry)
 		local Entry2 = Entry[9]
 		
 		if Entry2 then
-			Entry[4] = setmetatable({}, Frozen)
+			Entry[4] = createWeakSet({})
 			Entry2.version = Entry[3]
 			Entry2.value = Entry[2]
 			Entry2.observers = Entry[4]
@@ -253,26 +233,26 @@ local function ensureCompactInitialized(Entry)
 	end
 end
 
-local _ = function(Entry)
-	-- upvalues: Frozen (copy)
+local function compactObservers(Entry)
+	-- upvalues: Frozen (copy), createWeakSet (copy)
 	local Entry1 = Entry[4]
 	
 	if Entry1 == nil then
-		Entry1 = setmetatable({}, Frozen)
+		Entry1 = createWeakSet({})
 		Entry[4] = Entry1
 	end
 	return Entry1
 end
 
-local _ = function(Entry)
-	-- upvalues: Frozen (copy)
+local function compactSource(Entry)
+	-- upvalues: Frozen (copy), createWeakSet (copy)
 	local Entry1 = Entry[7]
 	
 	if Entry1 then
 		return Entry1
 	else
 		local function source(Key, p3)
-			-- upvalues: Entry (copy), Frozen (upval)
+			-- upvalues: Entry (copy), Frozen (upval), createWeakSet (upval)
 			if Key == nil then
 				return Entry[3]
 			end
@@ -286,7 +266,7 @@ local _ = function(Entry)
 				local v2 = Entry[4]
 				
 				if v2 == nil then
-					v2 = setmetatable({}, Frozen)
+					v2 = createWeakSet({})
 					Entry[4] = v2
 				end
 				v2[Key] = true
@@ -300,8 +280,8 @@ local _ = function(Entry)
 	end
 end
 
-local _ = function(Entry, Callback)
-	-- upvalues: Frozen (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref)
+local function connectCompactToScope(Entry, Callback) --[[ Line: 385 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Frozen (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), reportScopelessRead (copy), createWeakSet (copy)
 	if Callback then
 		local Entry1 = Entry[7]
 		local Entry2 = nil
@@ -324,7 +304,7 @@ local _ = function(Entry, Callback)
 					local v2 = Entry[4]
 					
 					if v2 == nil then
-						v2 = setmetatable({}, Frozen)
+						v2 = createWeakSet({})
 						Entry[4] = v2
 					end
 					v2[Key] = true
@@ -341,21 +321,13 @@ local _ = function(Entry, Callback)
 			local Entry3 = Entry[4]
 			
 			if Entry3 == nil then
-				Entry3 = setmetatable({}, Frozen)
+				Entry3 = createWeakSet({})
 				Entry[4] = Entry3
 			end
 			Entry3[CallbackResult] = true
-			
-			return
 		end
 	elseif Callback == nil and WarnScopelessReads and Count > 0 then
-		local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-		local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-		
-		if t[Text] == nil then
-			t[Text] = true
-			Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-		end
+		reportScopelessRead()
 	end
 end
 
@@ -377,75 +349,22 @@ local function notifyCompactObservers(Entry)
 end
 
 local function createCompactSignal(Value, p3, Name, p4)
-	-- upvalues: ShowInternals (ref), defaultEquals (copy), ensureCompactInitialized (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref), CallUserSpaceModule (copy), HasNextEntry (ref), OnSignalSet (ref), notifyCompactObservers (copy), FlushFunction (copy), self (copy)
-	local Config = if ShowInternals then { version = 0, name = Name, value = Value } else nil
+	-- upvalues: ShowInternals (ref), defaultEquals (copy), ensureCompactInitialized (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), CallUserSpaceModule (copy), HasNextEntry (ref), OnSignalSet (ref), notifyCompactObservers (copy), FlushFunction (copy), Meta (copy), reportScopelessRead (copy), createWeakSet (copy), connectCompactToScope (copy)
+	local Data = if ShowInternals then { version = 0, name = Name, value = Value } else nil
 	local ClockTimes = {
 		false, nil, 0, nil, Value, if p3 == nil then defaultEquals else p3, nil, p4,
-		Config
+		Data
 	}
 	
-	local function getter(Callback)
-		-- upvalues: ensureCompactInitialized (upval), ClockTimes (copy), Frozen (upval), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval)
+	local function getter(p5)
+		-- upvalues: ensureCompactInitialized (upval), ClockTimes (copy), Frozen (upval), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), reportScopelessRead (upval), createWeakSet (upval), connectCompactToScope (upval)
 		ensureCompactInitialized(ClockTimes)
-		
-		if Callback then
-			local ClockTime = ClockTimes[7]
-			local ClockTime1 = nil
-			
-			if ClockTime then
-				ClockTime1 = ClockTime
-			else
-				local function source(Key, p5)
-					-- upvalues: ClockTimes (copy), Frozen (upval)
-					if Key == nil then
-						return ClockTimes[3]
-					end
-					if p5 then
-						local v1 = ClockTimes[4]
-						
-						if v1 then
-							v1[Key] = nil
-						end
-					else
-						local v2 = ClockTimes[4]
-						
-						if v2 == nil then
-							v2 = setmetatable({}, Frozen)
-							ClockTimes[4] = v2
-						end
-						v2[Key] = true
-					end
-					return 0
-				end
-				
-				ClockTimes[7] = source
-				ClockTime1 = source
-			end
-			local CallbackResult = Callback(ClockTime1)
-			
-			if CallbackResult ~= nil then
-				local ClockTime2 = ClockTimes[4]
-				
-				if ClockTime2 == nil then
-					ClockTime2 = setmetatable({}, Frozen)
-					ClockTimes[4] = ClockTime2
-				end
-				ClockTime2[CallbackResult] = true
-			end
-		elseif Callback == nil and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
-		end
+		connectCompactToScope(ClockTimes, p5)
 		return ClockTimes[2]
 	end
 	
 	local function setter(p5)
-		-- upvalues: ensureCompactInitialized (upval), ClockTimes (copy), CallUserSpaceModule (upval), HasNextEntry (upval), OnSignalSet (upval), Config (copy), notifyCompactObservers (upval), FlushFunction (upval)
+		-- upvalues: ensureCompactInitialized (upval), ClockTimes (copy), CallUserSpaceModule (upval), HasNextEntry (upval), OnSignalSet (upval), Data (copy), notifyCompactObservers (upval), FlushFunction (upval)
 		ensureCompactInitialized(ClockTimes)
 		local ClockTime = ClockTimes[2]
 		local CallUserSpaceModuleResult = if typeof(p5) == "function" then CallUserSpaceModule(p5, ClockTime) else p5
@@ -457,9 +376,9 @@ local function createCompactSignal(Value, p3, Name, p4)
 			ClockTimes[2] = CallUserSpaceModuleResult
 			ClockTimes[3] = os.clock()
 			
-			if Config then
-				Config.version = ClockTimes[3]
-				Config.value = CallUserSpaceModuleResult
+			if Data then
+				Data.version = ClockTimes[3]
+				Data.value = CallUserSpaceModuleResult
 			end
 			notifyCompactObservers(ClockTimes)
 			local ClockTime1 = ClockTimes[8]
@@ -470,47 +389,43 @@ local function createCompactSignal(Value, p3, Name, p4)
 		end
 	end
 	
-	if Config then
-		self[getter] = Config
+	if Data then
+		Meta[getter] = Data
 	end
 	return getter, setter
 end
 
 local function createComputed(p3, p4, Name)
-	-- upvalues: defaultEquals (copy), ShowInternals (ref), HasNextEntry (ref), evaluateWithScope (copy), BeginComputedEval (ref), EndComputedEval (ref), Frozen (copy), CallUserSpaceModule (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref), self (copy)
+	-- upvalues: defaultEquals (copy), ShowInternals (ref), HasNextEntry (ref), evaluateWithScope (copy), BeginComputedEval (ref), EndComputedEval (ref), Frozen (copy), CallUserSpaceModule (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), Meta (copy), createWeakSet (copy), reportScopelessRead (copy)
 	local Flag = false
 	local Flag1 = false
-	local v1 = 0
+	local A = 0
 	local ClockTime = 0
 	local Value = nil
-	local T = nil
-	local self1 = nil
+	local T1 = nil
+	local Tbl = nil
 	local DefaultEquals = if p4 == nil then defaultEquals else p4
-	local Config = if ShowInternals then { version = 0, name = Name } else nil
+	local Data = if ShowInternals then { version = 0, name = Name } else nil
 	
-	local function _()
-		-- upvalues: self1 (ref)
-		for i in self1 do
+	local function notifyObservers() --[[ Line: 477 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: Tbl (ref)
+		for i in Tbl do
 			i()
 		end
-		table.clear(self1)
+		table.clear(Tbl)
 	end
 	
 	local function observer()
-		-- upvalues: Flag1 (ref), self1 (ref)
+		-- upvalues: Flag1 (ref), Tbl (ref), notifyObservers (copy)
 		if not Flag1 then
 			Flag1 = true
-			
-			for i in self1 do
-				i()
-			end
-			table.clear(self1)
+			notifyObservers()
 		end
 	end
 	
 	local function scope(Key)
-		-- upvalues: T (ref), observer (copy)
-		T[Key] = true
+		-- upvalues: T1 (ref), observer (copy)
+		T1[Key] = true
 		
 		return observer
 	end
@@ -534,128 +449,104 @@ local function createComputed(p3, p4, Name)
 	end
 	
 	local function ensureInitialized()
-		-- upvalues: Flag (ref), self1 (ref), Frozen (upval), T (ref), Value (ref), evaluate (copy), ClockTime (ref), v1 (ref), Config (copy)
+		-- upvalues: Flag (ref), Tbl (ref), Frozen (upval), T1 (ref), Value (ref), evaluate (copy), ClockTime (ref), A (ref), Data (copy), createWeakSet (upval)
 		if not Flag then
 			Flag = true
-			self1 = setmetatable({}, Frozen)
-			T = {}
+			Tbl = createWeakSet({})
+			T1 = {}
 			Value = evaluate()
 			ClockTime = os.clock()
-			v1 = ClockTime
+			A = ClockTime
 			
-			if Config then
-				Config.version = ClockTime
-				Config.value = Value
+			if Data then
+				Data.version = ClockTime
+				Data.value = Value
 			end
 		end
 	end
 	
-	local _ = function()
-		-- upvalues: T (ref), observer (copy)
-		for i in T do
+	local function disconnectSources() --[[ Line: 526 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: T1 (ref), observer (copy)
+		for i in T1 do
 			i(observer, true)
 		end
-		table.clear(T)
+		table.clear(T1)
 	end
 	
 	local function flushNotifications()
-		-- upvalues: Flag1 (ref), T (ref), ClockTime (ref), observer (copy), evaluate (copy), CallUserSpaceModule (upval), DefaultEquals (copy), Value (ref), v1 (ref), Config (copy)
+		-- upvalues: Flag1 (ref), T1 (ref), ClockTime (ref), observer (copy), evaluate (copy), CallUserSpaceModule (upval), DefaultEquals (copy), Value (ref), A (ref), Data (copy), disconnectSources (copy)
 		if Flag1 then
 			Flag1 = false
 			
-			for i in T do
-				if ClockTime < i() then
-					for i1 in T do
-						i1(observer, true)
-					end
-					table.clear(T)
+			for i in T1 do
+				local v1 = i()
+				
+				if ClockTime < v1 then
+					disconnectSources()
 					local EvaluateResult = evaluate()
 					ClockTime = os.clock()
 					
 					if not CallUserSpaceModule(DefaultEquals, Value, EvaluateResult) then
 						Value = EvaluateResult
-						v1 = ClockTime
+						A = ClockTime
 						
-						if Config then
-							Config.version = ClockTime
-							Config.value = Value
+						if Data then
+							Data.version = ClockTime
+							Data.value = Value
 						end
 					end
 					return
 				end
 			end
-			for i2 in T do
-				i2(observer)
+			for i1 in T1 do
+				i1(observer)
 			end
 		end
 	end
 	
 	local function source(Key, p5)
-		-- upvalues: self1 (ref), flushNotifications (copy), v1 (ref)
+		-- upvalues: Tbl (ref), flushNotifications (copy), A (ref)
 		if Key == nil then
 			flushNotifications()
 			
-			return v1
+			return A
 		end
 		if p5 then
-			self1[Key] = nil
+			Tbl[Key] = nil
 		else
-			self1[Key] = true
+			Tbl[Key] = true
 		end
 		return 0
 	end
 	
-	local _ = function(Callback)
-		-- upvalues: source (copy), self1 (ref), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval)
+	local function connectToScope(Callback) --[[ Line: 573 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: source (copy), Tbl (ref), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), reportScopelessRead (upval)
 		if Callback then
 			local CallbackResult = Callback(source)
 			
 			if CallbackResult ~= nil then
-				self1[CallbackResult] = true
-				
-				return
+				Tbl[CallbackResult] = true
 			end
 		elseif Callback == nil and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
+			reportScopelessRead()
 		end
 	end
 	
-	local function getter(Callback)
-		-- upvalues: ensureInitialized (copy), flushNotifications (copy), source (copy), self1 (ref), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval), Value (ref)
+	local function getter(p5)
+		-- upvalues: ensureInitialized (copy), flushNotifications (copy), source (copy), Tbl (ref), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), Value (ref), connectToScope (copy)
 		ensureInitialized()
 		flushNotifications()
-		
-		if Callback then
-			local CallbackResult = Callback(source)
-			
-			if CallbackResult ~= nil then
-				self1[CallbackResult] = true
-			end
-		elseif Callback == nil and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
-		end
+		connectToScope(p5)
 		return Value
 	end
 	
-	if Config then
-		self[getter] = Config
+	if Data then
+		Meta[getter] = Data
 	end
 	return getter
 end
 
-local _ = function(Keys, Key, Key1)
+local function addSourceToSlot(Keys, Key, Key1) --[[ Line: 608 | Recovered 2 calls inlined by the compiler ]]
 	local Callback = Keys[Key]
 	
 	if Callback == nil then
@@ -673,13 +564,13 @@ local _ = function(Keys, Key, Key1)
 	end
 end
 
-local function disconnectSourceSlot(ClockTimes, Key, Obs)
-	local Callback: (any, any) -> () = ClockTimes[Key]
+local function disconnectSourceSlot(ClockTimes, A, Obs)
+	local Callback: (any, any) -> () = ClockTimes[A]
 	
 	if Callback ~= nil then
 		if type(Callback) == "function" then
 			Callback(Obs, true)
-			ClockTimes[Key] = nil
+			ClockTimes[A] = nil
 			
 			return
 		end
@@ -690,7 +581,7 @@ local function disconnectSourceSlot(ClockTimes, Key, Obs)
 	end
 end
 
-local _ = function(Entry)
+local function notifyCompactComputedObservers(Entry) --[[ Line: 649 | Recovered 2 calls inlined by the compiler ]]
 	local Entry1 = Entry[7]
 	
 	if Entry1 then
@@ -701,57 +592,31 @@ local _ = function(Entry)
 	end
 end
 
-local _ = function(Entry)
+local function markCompactComputedStale(Entry) --[[ Line: 659 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: notifyCompactComputedObservers (copy)
 	if not Entry[4] then
 		Entry[4] = true
-		local Entry1 = Entry[7]
-		
-		if Entry1 then
-			for i in Entry1 do
-				i()
-			end
-			table.clear(Entry1)
-		end
+		notifyCompactComputedObservers(Entry)
 	end
 end
 
 local function evaluateCompactComputed(Entry)
-	-- upvalues: HasNextEntry (ref), evaluateWithScope (copy), BeginComputedEval (ref), EndComputedEval (ref)
+	-- upvalues: HasNextEntry (ref), evaluateWithScope (copy), BeginComputedEval (ref), EndComputedEval (ref), notifyCompactComputedObservers (copy), addSourceToSlot (copy), markCompactComputedStale (copy)
 	local Entry1: (any) -> any = Entry[9]
 	
 	if Entry1 == nil then
-		local function v154()
-			-- upvalues: Entry (copy)
-			if not Entry[4] then
-				Entry[4] = true
-				local Entry1 = Entry[7]
-				
-				if Entry1 then
-					for i in Entry1 do
-						i()
-					end
-					table.clear(Entry1)
-				end
-			end
+		local function v127()
+			-- upvalues: Entry (copy), notifyCompactComputedObservers (upval), markCompactComputedStale (upval)
+			markCompactComputedStale(Entry)
 		end
 		
 		Entry1 = function(Key)
-			-- upvalues: Entry (copy), v154 (copy)
-			local Entry1 = Entry[6]
-			
-			if Entry1 == nil then
-				Entry[6] = Key
-			elseif Entry1 ~= Key then
-				if type(Entry1) == "function" then
-					Entry[6] = { [Entry1] = true, [Key] = true }
-				else
-					Entry1[Key] = true
-				end
-			end
-			return v154
+			-- upvalues: Entry (copy), v127 (copy), addSourceToSlot (upval)
+			addSourceToSlot(Entry, 6, Key)
+			return v127
 		end
 		
-		Entry[8] = v154
+		Entry[8] = v127
 		Entry[9] = Entry1
 	end
 	local Entry2 = Entry[5]
@@ -772,7 +637,7 @@ local function evaluateCompactComputed(Entry)
 	return Result
 end
 
-local _ = function(Entry)
+local function ensureCompactComputedInitialized(Entry) --[[ Line: 694 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: evaluateCompactComputed (copy)
 	if Entry[1] < 0 then
 		Entry[1] = 0
@@ -825,7 +690,6 @@ local function flushCompactComputed(Entry)
 				Entry4.value = EvaluateCompactComputedResult
 			end
 		end
-		return
 	else
 		local Entry3 = Entry[8]
 		
@@ -842,26 +706,26 @@ local function flushCompactComputed(Entry)
 	end
 end
 
-local _ = function(Entry)
-	-- upvalues: Frozen (copy)
+local function compactComputedObservers(Entry)
+	-- upvalues: Frozen (copy), createWeakSet (copy)
 	local Entry1 = Entry[7]
 	
 	if Entry1 == nil then
-		Entry1 = setmetatable({}, Frozen)
+		Entry1 = createWeakSet({})
 		Entry[7] = Entry1
 	end
 	return Entry1
 end
 
-local _ = function(Entry)
-	-- upvalues: Frozen (copy), flushCompactComputed (copy)
+local function compactComputedSource(Entry)
+	-- upvalues: Frozen (copy), flushCompactComputed (copy), createWeakSet (copy)
 	local Entry1 = Entry[10]
 	
 	if Entry1 then
 		return Entry1
 	else
 		local function source(Key, p5)
-			-- upvalues: Entry (copy), Frozen (upval), flushCompactComputed (upval)
+			-- upvalues: Entry (copy), Frozen (upval), flushCompactComputed (upval), createWeakSet (upval)
 			if Key == nil then
 				flushCompactComputed(Entry)
 				
@@ -877,7 +741,7 @@ local _ = function(Entry)
 				local v3 = Entry[7]
 				
 				if v3 == nil then
-					v3 = setmetatable({}, Frozen)
+					v3 = createWeakSet({})
 					Entry[7] = v3
 				end
 				v3[Key] = true
@@ -891,8 +755,8 @@ local _ = function(Entry)
 	end
 end
 
-local _ = function(Entry, Callback)
-	-- upvalues: Frozen (copy), flushCompactComputed (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref)
+local function connectCompactComputedToScope(Entry, Callback)
+	-- upvalues: Frozen (copy), flushCompactComputed (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), reportScopelessRead (copy), createWeakSet (copy)
 	if Callback then
 		local Entry1 = Entry[10]
 		local Entry2 = nil
@@ -917,7 +781,7 @@ local _ = function(Entry, Callback)
 					local v3 = Entry[7]
 					
 					if v3 == nil then
-						v3 = setmetatable({}, Frozen)
+						v3 = createWeakSet({})
 						Entry[7] = v3
 					end
 					v3[Key] = true
@@ -934,65 +798,43 @@ local _ = function(Entry, Callback)
 			local Entry3 = Entry[7]
 			
 			if Entry3 == nil then
-				Entry3 = setmetatable({}, Frozen)
+				Entry3 = createWeakSet({})
 				Entry[7] = Entry3
 			end
 			Entry3[CallbackResult] = true
-			
-			return
 		end
 	elseif Callback == nil and WarnScopelessReads and Count > 0 then
-		local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-		local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-		
-		if t[Text] == nil then
-			t[Text] = true
-			Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-		end
+		reportScopelessRead()
 	end
 end
 
 local function createCompactComputed(p5, p6, Name)
-	-- upvalues: ShowInternals (ref), evaluateCompactComputed (copy), flushCompactComputed (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), t (copy), Report (ref), self (copy)
-	local Config = if ShowInternals then { version = 0, name = Name } else nil
+	-- upvalues: ShowInternals (ref), evaluateCompactComputed (copy), flushCompactComputed (copy), Frozen (copy), WarnScopelessReads (ref), Count (ref), T (copy), Report (ref), Meta (copy), reportScopelessRead (copy), ensureCompactComputedInitialized (copy), createWeakSet (copy)
+	local Data = if ShowInternals then { version = 0, name = Name } else nil
 	local List = nil
-	List = if p6 == nil and Config == nil then {
+	List = if p6 == nil and Data == nil then {
 		-1, nil, 0, false, p5, nil, nil, nil, nil, nil
 	} else {
-		-1, nil, 0, false, p5, nil, nil, nil, nil, nil, p6, Config
+		-1, nil, 0, false, p5, nil, nil, nil, nil, nil, p6, Data
 	}
 	
 	local function getter(Callback)
-		-- upvalues: List (ref), evaluateCompactComputed (upval), flushCompactComputed (upval), Frozen (upval), WarnScopelessReads (upval), Count (upval), t (upval), Report (upval)
+		-- upvalues: List (ref), evaluateCompactComputed (upval), flushCompactComputed (upval), Frozen (upval), WarnScopelessReads (upval), Count (upval), T (upval), Report (upval), reportScopelessRead (upval), ensureCompactComputedInitialized (upval), createWeakSet (upval)
 		if List[1] < 0 then
 			local ClockTimes = List
-			
-			if ClockTimes[1] < 0 then
-				ClockTimes[1] = 0
-				local EvaluateCompactComputedResult = evaluateCompactComputed(ClockTimes)
-				local ClockTime = os.clock()
-				ClockTimes[2] = EvaluateCompactComputedResult
-				ClockTimes[1] = ClockTime
-				ClockTimes[3] = ClockTime
-				local ClockTime1 = ClockTimes[12]
-				
-				if ClockTime1 then
-					ClockTime1.version = ClockTime
-					ClockTime1.value = EvaluateCompactComputedResult
-				end
-			end
+			ensureCompactComputedInitialized(ClockTimes)
 		elseif List[4] then
 			flushCompactComputed(List)
 		end
 		if Callback then
-			local Entry = List[10]
+			local Item = List[10]
 			
-			if not Entry then
+			if not Item then
 				local Sources = List
 				local Source = Sources[10]
 				
 				if Source then
-					Entry = Source
+					Item = Source
 				else
 					local function source(Key, p7)
 						-- upvalues: Sources (copy), Frozen (upval), flushCompactComputed (upval)
@@ -1011,7 +853,7 @@ local function createCompactComputed(p5, p6, Name)
 							local v3 = Sources[7]
 							
 							if v3 == nil then
-								v3 = setmetatable({}, Frozen)
+								v3 = createWeakSet({})
 								Sources[7] = v3
 							end
 							v3[Key] = true
@@ -1020,39 +862,33 @@ local function createCompactComputed(p5, p6, Name)
 					end
 					
 					Sources[10] = source
-					Entry = source
+					Item = source
 				end
 			end
-			local CallbackResult = Callback(Entry)
+			local CallbackResult = Callback(Item)
 			
 			if CallbackResult ~= nil then
-				local Entry1 = List[7]
+				local Item1 = List[7]
 				
-				if not Entry1 then
+				if not Item1 then
 					local List1 = List
-					Entry1 = List1[7]
+					Item1 = List1[7]
 					
-					if Entry1 == nil then
-						Entry1 = setmetatable({}, Frozen)
-						List1[7] = Entry1
+					if Item1 == nil then
+						Item1 = createWeakSet({})
+						List1[7] = Item1
 					end
 				end
-				Entry1[CallbackResult] = true
+				Item1[CallbackResult] = true
 			end
 		elseif Callback == nil and WarnScopelessReads and Count > 0 and WarnScopelessReads and Count > 0 then
-			local DebugInfo, DebugInfo2 = debug.info(4, "sl")
-			local Text: string = `{tostring(DebugInfo)}:{tostring(DebugInfo2)}`
-			
-			if t[Text] == nil then
-				t[Text] = true
-				Report(`Signals: a source was read without naming a scope at {Text}, so nothing re-runs when it changes`)
-			end
+			reportScopelessRead()
 		end
 		return List[2]
 	end
 	
-	if Config then
-		self[getter] = Config
+	if Data then
+		Meta[getter] = Data
 	end
 	return getter
 end
@@ -1067,7 +903,7 @@ local function createEffect(p5, Callback, p6)
 	local Tbl = {}
 	local Observer = nil
 	
-	local function _()
+	local function runCleanup() --[[ Line: 859 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: v2 (ref), p6 (copy)
 		if v2 then
 			local v3 = v2
@@ -1075,12 +911,12 @@ local function createEffect(p5, Callback, p6)
 			local Success, Result = xpcall(v3, debug.traceback)
 			
 			if not Success then
-				warn(`Signals: effect cleanup errored{if p6 then ` in '{p46}'` else ""}: {Result}`)
+				warn(`Signals: effect cleanup errored{if p6 then ` in '{p49}'` else ""}: {Result}`)
 			end
 		end
 	end
 	
-	local _ = function()
+	local function disconnectSources() --[[ Line: 872 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Tbl (copy), Observer (ref)
 		for i in Tbl do
 			i(Observer, true)
@@ -1089,22 +925,10 @@ local function createEffect(p5, Callback, p6)
 	end
 	
 	local function dispose()
-		-- upvalues: Flag2 (ref), v2 (ref), p6 (copy), Tbl (copy), Observer (ref)
+		-- upvalues: Flag2 (ref), v2 (ref), p6 (copy), Tbl (copy), Observer (ref), runCleanup (copy), disconnectSources (copy)
 		Flag2 = true
-		
-		if v2 then
-			local v4 = v2
-			v2 = nil
-			local Success, Result = xpcall(v4, debug.traceback)
-			
-			if not Success then
-				warn(`Signals: effect cleanup errored{if p6 then ` in '{p46}'` else ""}: {Result}`)
-			end
-		end
-		for i in Tbl do
-			i(Observer, true)
-		end
-		table.clear(Tbl)
+		runCleanup()
+		disconnectSources()
 	end
 	
 	local function scope(Key)
@@ -1115,29 +939,21 @@ local function createEffect(p5, Callback, p6)
 	end
 	
 	local function runEffect()
-		-- upvalues: v2 (ref), p6 (copy), HasNextEntry (upval), BeginEffectRun (upval), evaluateWithScope (upval), p5 (copy), scope (copy), EndEffectRun (upval), SignalsEffectCleanup (upval), Flag2 (ref)
-		if v2 then
-			local v5 = v2
-			v2 = nil
-			local Success, Result = xpcall(v5, debug.traceback)
-			
-			if not Success then
-				warn(`Signals: effect cleanup errored{if p6 then ` in '{p46}'` else ""}: {Result}`)
-			end
-		end
+		-- upvalues: v2 (ref), p6 (copy), HasNextEntry (upval), BeginEffectRun (upval), evaluateWithScope (upval), p5 (copy), scope (copy), EndEffectRun (upval), SignalsEffectCleanup (upval), Flag2 (ref), runCleanup (copy)
+		runCleanup()
 		local EvaluateWithScopeResult = nil
 		if HasNextEntry then
 			local BeginEffectRunResult = BeginEffectRun()
-			local Success1, Result1 = xpcall(function()
+			local Success, Result = xpcall(function()
 				-- upvalues: evaluateWithScope (upval), p5 (upval), scope (upval)
 				return evaluateWithScope(p5, scope)
 			end, debug.traceback)
 			EndEffectRun(BeginEffectRunResult, p6)
 			
-			if not Success1 then
-				error(Result1, 0)
+			if not Success then
+				error(Result, 0)
 			end
-			EvaluateWithScopeResult = Result1
+			EvaluateWithScopeResult = Result
 		else
 			EvaluateWithScopeResult = evaluateWithScope(p5, scope)
 		end
@@ -1145,28 +961,28 @@ local function createEffect(p5, Callback, p6)
 			v2 = EvaluateWithScopeResult
 			
 			if Flag2 and v2 then
-				local v6 = v2
+				local v4 = v2
 				v2 = nil
-				local Success2, Result2 = xpcall(v6, debug.traceback)
+				local Success1, Result1 = xpcall(v4, debug.traceback)
 				
-				if not Success2 then
-					warn(`Signals: effect cleanup errored{if p6 then ` in '{p46}'` else ""}: {Result2}`)
+				if not Success1 then
+					warn(`Signals: effect cleanup errored{if p6 then ` in '{p49}'` else ""}: {Result1}`)
 				end
 			end
 		end
 	end
 	
-	local ProcessNotification = nil
+	local Callback1 = nil
 	
-	local _ = function()
-		-- upvalues: Callback (copy), ProcessNotification (ref), Flag1 (ref)
+	local function enqueueExternal() --[[ Line: 919 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: Callback (copy), Callback1 (ref), Flag1 (ref)
 		local Flag = false
 		local Success, Result = xpcall(function()
-			-- upvalues: Callback (upval), Flag (ref), ProcessNotification (upval)
+			-- upvalues: Callback (upval), Flag (ref), Callback1 (upval)
 			Callback(function()
-				-- upvalues: Flag (upval), ProcessNotification (upval)
+				-- upvalues: Flag (upval), Callback1 (upval)
 				assert(Flag, "Signals: scheduleWork must defer effect work")
-				ProcessNotification()
+				Callback1()
 			end)
 		end, debug.traceback)
 		Flag = true
@@ -1177,8 +993,8 @@ local function createEffect(p5, Callback, p6)
 		end
 	end
 	
-	ProcessNotification = function()
-		-- upvalues: Flag2 (ref), Flag1 (ref), Flag (ref), runEffect (copy), ClockTime (ref), Tbl (copy), Observer (ref)
+	Callback1 = function()
+		-- upvalues: Flag2 (ref), Flag1 (ref), Flag (ref), runEffect (copy), ClockTime (ref), Tbl (copy), Observer (ref), disconnectSources (copy)
 		if Flag2 then return end
 		Flag1 = false
 		
@@ -1190,68 +1006,37 @@ local function createEffect(p5, Callback, p6)
 			return
 		end
 		for i in Tbl do
-			if ClockTime < i() then
-				for i1 in Tbl do
-					i1(Observer, true)
-				end
-				table.clear(Tbl)
+			local v5 = i()
+			
+			if ClockTime < v5 then
+				disconnectSources()
 				runEffect()
 				ClockTime = os.clock()
 				
 				return
 			end
 		end
-		for i2 in Tbl do
-			i2(Observer)
+		for i1 in Tbl do
+			i1(Observer)
 		end
 	end
 	
 	Observer = function()
-		-- upvalues: Flag2 (ref), Flag1 (ref), Callback (copy), ProcessNotification (ref), ScheduleFunction (upval)
+		-- upvalues: Flag2 (ref), Flag1 (ref), Callback (copy), Callback1 (ref), ScheduleFunction (upval), enqueueExternal (copy)
 		if not Flag2 and not Flag1 then
 			Flag1 = true
 			
 			if Callback then
-				local Flag = false
-				local Success, Result = xpcall(function()
-					-- upvalues: Callback (upval), Flag (ref), ProcessNotification (upval)
-					Callback(function()
-						-- upvalues: Flag (upval), ProcessNotification (upval)
-						assert(Flag, "Signals: scheduleWork must defer effect work")
-						ProcessNotification()
-					end)
-				end, debug.traceback)
-				Flag = true
-				
-				if not Success then
-					Flag1 = false
-					error(Result, 0)
-				end
-				return
+				enqueueExternal()
 			else
-				local Flag: (any) -> () = ScheduleFunction
-				Flag(ProcessNotification)
+				ScheduleFunction(Callback1)
 			end
 		end
 	end
 	
 	if Callback then
 		Flag1 = true
-		local Flag3 = false
-		local Success, Result = xpcall(function()
-			-- upvalues: Callback (copy), Flag3 (ref), ProcessNotification (ref)
-			Callback(function()
-				-- upvalues: Flag3 (upval), ProcessNotification (upval)
-				assert(Flag3, "Signals: scheduleWork must defer effect work")
-				ProcessNotification()
-			end)
-		end, debug.traceback)
-		Flag3 = true
-		
-		if not Success then
-			Flag1 = false
-			error(Result, 0)
-		end
+		enqueueExternal()
 	else
 		runEffect()
 		ClockTime = os.clock()
@@ -1260,7 +1045,7 @@ local function createEffect(p5, Callback, p6)
 	return dispose
 end
 
-local _ = function(Entry)
+local function runCompactCleanup(Entry) --[[ Line: 1004 | Recovered 3 calls inlined by the compiler ]]
 	local Entry1 = Entry[5]
 	
 	if Entry1 then
@@ -1275,74 +1060,44 @@ local _ = function(Entry)
 end
 
 local function runCompactEffect(Entry)
-	-- upvalues: HasNextEntry (ref), BeginEffectRun (ref), evaluateWithScope (copy), EndEffectRun (ref), SignalsEffectCleanup (copy)
-	local Entry1 = Entry[5]
+	-- upvalues: HasNextEntry (ref), BeginEffectRun (ref), evaluateWithScope (copy), EndEffectRun (ref), SignalsEffectCleanup (copy), runCompactCleanup (copy), addSourceToSlot (copy)
+	runCompactCleanup(Entry)
+	local Entry1: (any) -> any = Entry[7]
 	
-	if Entry1 then
-		Entry[5] = nil
-		local Success, Result = xpcall(Entry1, debug.traceback)
+	if Entry1 == nil then
+		local Entry2 = Entry[6]
 		
-		if not Success then
-			local Entry3 = Entry[10]
-			warn(`Signals: effect cleanup errored{if Entry3 then ` in '{Entry3}'` else ""}: {Result}`)
-		end
-	end
-	local Entry2: (any) -> any = Entry[7]
-	
-	if Entry2 == nil then
-		local Entry4 = Entry[6]
-		
-		Entry2 = function(Key)
-			-- upvalues: Entry (copy), Entry4 (copy)
-			local Entry1 = Entry[4]
-			
-			if Entry1 == nil then
-				Entry[4] = Key
-			elseif Entry1 ~= Key then
-				if type(Entry1) == "function" then
-					Entry[4] = { [Entry1] = true, [Key] = true }
-				else
-					Entry1[Key] = true
-				end
-			end
-			return Entry4
+		Entry1 = function(Key)
+			-- upvalues: Entry (copy), Entry2 (copy), addSourceToSlot (upval)
+			addSourceToSlot(Entry, 4, Key)
+			return Entry2
 		end
 		
-		Entry[7] = Entry2
+		Entry[7] = Entry1
 	end
-	local Entry5 = Entry[3]
+	local Entry3 = Entry[3]
 	local EvaluateWithScopeResult = nil
 	
 	if HasNextEntry then
 		local BeginEffectRunResult = BeginEffectRun()
-		local Success1, Result1 = xpcall(function()
-			-- upvalues: evaluateWithScope (upval), Entry5 (copy), Entry2 (ref)
-			return evaluateWithScope(Entry5, Entry2)
+		local Success, Result = xpcall(function()
+			-- upvalues: evaluateWithScope (upval), Entry3 (copy), Entry1 (ref)
+			return evaluateWithScope(Entry3, Entry1)
 		end, debug.traceback)
 		EndEffectRun(BeginEffectRunResult, Entry[10])
 		
-		if not Success1 then
-			error(Result1, 0)
+		if not Success then
+			error(Result, 0)
 		end
-		EvaluateWithScopeResult = Result1
+		EvaluateWithScopeResult = Result
 	else
-		EvaluateWithScopeResult = evaluateWithScope(Entry5, Entry2)
+		EvaluateWithScopeResult = evaluateWithScope(Entry3, Entry1)
 	end
 	if SignalsEffectCleanup and typeof(EvaluateWithScopeResult) == "function" then
 		Entry[5] = EvaluateWithScopeResult
 		
 		if bit32.btest(Entry[2], 2) then
-			local Entry6 = Entry[5]
-			
-			if Entry6 then
-				Entry[5] = nil
-				local Success2, Result2 = xpcall(Entry6, debug.traceback)
-				
-				if not Success2 then
-					local Entry7 = Entry[10]
-					warn(`Signals: effect cleanup errored{if Entry7 then ` in '{Entry7}'` else ""}: {Result2}`)
-				end
-			end
+			runCompactCleanup(Entry)
 		end
 	end
 end
@@ -1438,7 +1193,7 @@ local function notifyCompactEffect(Entry)
 end
 
 local function createCompactEffect(p7, p8, p9)
-	-- upvalues: notifyCompactEffect (copy), disconnectSourceSlot (copy), enqueueCompactExternal (copy), runCompactEffect (copy)
+	-- upvalues: notifyCompactEffect (copy), disconnectSourceSlot (copy), enqueueCompactExternal (copy), runCompactEffect (copy), runCompactCleanup (copy)
 	local List = nil
 	List = if p8 == nil and p9 == nil then {
 		-1, 0, p7, nil, nil, nil, nil, nil
@@ -1454,20 +1209,10 @@ local function createCompactEffect(p7, p8, p9)
 	List[6] = obs
 	
 	local function dispose()
-		-- upvalues: List (ref), disconnectSourceSlot (upval), obs (copy)
+		-- upvalues: List (ref), disconnectSourceSlot (upval), obs (copy), runCompactCleanup (upval)
 		List[2] = bit32.bor(List[2], 2)
 		local List1 = List
-		local Entry = List1[5]
-		
-		if Entry then
-			List1[5] = nil
-			local Success, Result = xpcall(Entry, debug.traceback)
-			
-			if not Success then
-				local Entry1 = List1[10]
-				warn(`Signals: effect cleanup errored{if Entry1 then ` in '{Entry1}'` else ""}: {Result}`)
-			end
-		end
+		runCompactCleanup(List1)
 		disconnectSourceSlot(List, 4, obs)
 	end
 	
@@ -1485,25 +1230,25 @@ return {
 	createSignal = if SignalsCompactSignal then createCompactSignal else createSignal,
 	createComputed = if SignalsCompactComputed then createCompactComputed else createComputed,
 	createEffect = if SignalsCompactEffect then createCompactEffect else createEffect,
-	configure = function(p10)
+	configure = function(p7)
 		-- upvalues: ShowInternals (ref), WarnScopelessReads (ref), Report (ref)
-		if p10.showInternals ~= nil then
-			ShowInternals = p10.showInternals
+		if p7.showInternals ~= nil then
+			ShowInternals = p7.showInternals
 		end
-		if p10.warnScopelessReads ~= nil then
-			WarnScopelessReads = p10.warnScopelessReads
+		if p7.warnScopelessReads ~= nil then
+			WarnScopelessReads = p7.warnScopelessReads
 		end
-		if p10.report ~= nil then
-			Report = p10.report
+		if p7.report ~= nil then
+			Report = p7.report
 		end
 	end,
-	getDebugState = function(p10)
-		-- upvalues: self (copy)
-		return self[p10]
+	getDebugState = function(p7)
+		-- upvalues: Meta (copy)
+		return Meta[p7]
 	end,
-	setHooks = function(p10)
+	setHooks = function(p7)
 		-- upvalues: HasNextEntry (ref), OnSignalSet (ref), noop (copy), OnSignalNotify (ref), BeginComputedEval (ref), noopReturningZero (copy), EndComputedEval (ref), BeginEffectRun (ref), EndEffectRun (ref)
-		local T = if p10 == nil then {} else p10
+		local T = if p7 == nil then {} else p7
 		HasNextEntry = next(T) ~= nil
 		OnSignalSet = T.onSignalSet or noop
 		OnSignalNotify = T.onSignalNotify or noop

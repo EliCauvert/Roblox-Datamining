@@ -1,4 +1,7 @@
-﻿local IsNillishFunction = require(script.Parent.Parent.luaUtils.isNillish).isNillish
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local IsNillishFunction = require(script.Parent.Parent.luaUtils.isNillish).isNillish
 
 local function instanceOf(p1, Index): boolean
 	-- upvalues: IsNillishFunction (copy)

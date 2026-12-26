@@ -1,19 +1,22 @@
-﻿local Module = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Module = {}
 Module.__index = Module
 local Proxy = newproxy(true)
 
 function Module.new(_status, _value)
 	-- upvalues: Proxy (copy), Module (copy)
 	assert(typeof(_status) == "boolean")
-	local config = {
+	local Map = {
 		_source = debug.traceback(),
 		[Proxy] = true,
 		_status = _status,
 		_value = _value
 	}
-	setmetatable(config, Module)
+	setmetatable(Map, Module)
 	
-	return config
+	return Map
 end
 
 function Module.success(p1)
@@ -48,7 +51,11 @@ function Module:match(Callback, Callback1)
 		end
 		v1 = Callback1(self._value)
 	end
-	return if Module.is(v1) then v1 else Module.success(v1)
+	if Module.is(v1) then
+		return v1
+	else
+		return Module.success(v1)
+	end
 end
 
 function Module:matchSuccess(p1)

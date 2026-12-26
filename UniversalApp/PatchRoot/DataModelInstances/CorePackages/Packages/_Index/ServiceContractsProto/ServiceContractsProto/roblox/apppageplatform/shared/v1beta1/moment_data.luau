@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 25.1ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local Module = {}
 Module.__index = Module
 
@@ -48,47 +51,47 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v24 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v24 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.moment_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.asset_id = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.creator_id = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.status = buffer.tostring(Buffer4)
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v24 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.metadata = t.MomentData_MomentMetadata.decode(Buffer5)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.metadata = T.MomentData_MomentMetadata.decode(Buffer5)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v24 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v24 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -97,28 +100,28 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.moment_id ~= nil then
-		t.momentId = self.moment_id
+		T.momentId = self.moment_id
 	end
 	if self.asset_id ~= nil then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
 	if self.creator_id ~= nil then
-		t.creatorId = self.creator_id
+		T.creatorId = self.creator_id
 	end
 	if self.status ~= nil then
-		t.status = self.status
+		T.status = self.status
 	end
 	if self.metadata ~= nil then
-		t.metadata = self.metadata:jsonEncode()
+		T.metadata = self.metadata:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.moment_id ~= nil then
@@ -143,7 +146,7 @@ function Module:jsonDecode()
 		NewModule.status = self.status
 	end
 	if self.metadata ~= nil then
-		NewModule.metadata = t.MomentData_MomentMetadata.jsonDecode(self.metadata)
+		NewModule.metadata = T.MomentData_MomentMetadata.jsonDecode(self.metadata)
 	end
 	return NewModule
 end
@@ -152,8 +155,8 @@ Module.descriptor = {
 	name = "MomentData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MomentData"
 }
-t.MomentData = Module
-TypeRegistryModule.default:register(t.MomentData)
+T.MomentData = Module
+TypeRegistryModule.default:register(T.MomentData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -206,51 +209,51 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v55 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v55 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v55 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.capture_type = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v55 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v55 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.capture_universe_id = buffer.tostring(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, v55 = ProtoModule.readBuffer(Buf, v2)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.capture_place_id = buffer.tostring(Buffer4)
 			elseif Tag == 6 then
 				local Buffer5
-				Buffer5, v55 = ProtoModule.readBuffer(Buf, v2)
-				NewModule.edits = t.MomentData_MomentMetadata_MomentEdits.decode(Buffer5)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.edits = T.MomentData_MomentMetadata_MomentEdits.decode(Buffer5)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 1 then
-				NewModule.asset_total_duration_seconds, v55 = ProtoModule.readFloat(Buf, v2)
+				NewModule.asset_total_duration_seconds, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v55 = ProtoModule.readFixed32(Buf, v2)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v55 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -260,31 +263,31 @@ end
 
 function Module1:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.asset_total_duration_seconds ~= nil then
-		t.assetTotalDurationSeconds = ProtoModule.json.serializeNumber(self.asset_total_duration_seconds)
+		T.assetTotalDurationSeconds = ProtoModule.json.serializeNumber(self.asset_total_duration_seconds)
 	end
 	if self.capture_type ~= nil then
-		t.captureType = self.capture_type
+		T.captureType = self.capture_type
 	end
 	if self.description ~= nil then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.capture_universe_id ~= nil then
-		t.captureUniverseId = self.capture_universe_id
+		T.captureUniverseId = self.capture_universe_id
 	end
 	if self.capture_place_id ~= nil then
-		t.capturePlaceId = self.capture_place_id
+		T.capturePlaceId = self.capture_place_id
 	end
 	if self.edits ~= nil then
-		t.edits = self.edits:jsonEncode()
+		T.edits = self.edits:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module1.new()
 	
 	if self.asset_total_duration_seconds ~= nil then
@@ -315,7 +318,7 @@ function Module1:jsonDecode()
 		NewModule.capture_place_id = self.capturePlaceId
 	end
 	if self.edits ~= nil then
-		NewModule.edits = t.MomentData_MomentMetadata_MomentEdits.jsonDecode(self.edits)
+		NewModule.edits = T.MomentData_MomentMetadata_MomentEdits.jsonDecode(self.edits)
 	end
 	return NewModule
 end
@@ -324,8 +327,8 @@ Module1.descriptor = {
 	name = "MomentData_MomentMetadata",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MomentMetadata"
 }
-t.MomentData_MomentMetadata = Module1
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata)
+T.MomentData_MomentMetadata = Module1
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -354,8 +357,8 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.text_overlays ~= nil and #self.text_overlays > 0 then
-		for _, textOverlay in self.text_overlays do
-			local EncodeResult = textOverlay:encode()
+		for _, TextOverlay in self.text_overlays do
+			local EncodeResult = TextOverlay:encode()
 			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult3, WriteTagResult2_2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -367,39 +370,39 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v82 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v82 = ProtoModule.readVarInt(Buf, v3)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v82 = ProtoModule.readBuffer(Buf, v3)
-				NewModule.music = t.MomentData_MomentMetadata_MomentEdits_MusicEdit.decode(Buffer1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.music = T.MomentData_MomentMetadata_MomentEdits_MusicEdit.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v82 = ProtoModule.readBuffer(Buf, v3)
-				NewModule.trim = t.MomentData_MomentMetadata_MomentEdits_TrimEdit.decode(Buffer2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.trim = T.MomentData_MomentMetadata_MomentEdits_TrimEdit.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v82 = ProtoModule.readBuffer(Buf, v3)
-				table.insert(NewModule.text_overlays, t.MomentData_MomentMetadata_MomentEdits_TextOverlay.decode(Buffer3))
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.text_overlays, T.MomentData_MomentMetadata_MomentEdits_TextOverlay.decode(Buffer3))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v82 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v82 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -408,48 +411,48 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.music ~= nil then
-		t.music = self.music:jsonEncode()
+		T.music = self.music:jsonEncode()
 	end
 	if self.trim ~= nil then
-		t.trim = self.trim:jsonEncode()
+		T.trim = self.trim:jsonEncode()
 	end
 	if self.text_overlays ~= nil and #self.text_overlays > 0 then
 		local TextOverlays = {}
 		
-		for _, textOverlay in self.text_overlays do
-			table.insert(TextOverlays, textOverlay:jsonEncode())
+		for _, TextOverlay in self.text_overlays do
+			table.insert(TextOverlays, TextOverlay:jsonEncode())
 		end
-		t.textOverlays = TextOverlays
+		T.textOverlays = TextOverlays
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), t (copy)
+	-- upvalues: Module2 (copy), T (copy)
 	local NewModule = Module2.new()
 	
 	if self.music ~= nil then
-		NewModule.music = t.MomentData_MomentMetadata_MomentEdits_MusicEdit.jsonDecode(self.music)
+		NewModule.music = T.MomentData_MomentMetadata_MomentEdits_MusicEdit.jsonDecode(self.music)
 	end
 	if self.trim ~= nil then
-		NewModule.trim = t.MomentData_MomentMetadata_MomentEdits_TrimEdit.jsonDecode(self.trim)
+		NewModule.trim = T.MomentData_MomentMetadata_MomentEdits_TrimEdit.jsonDecode(self.trim)
 	end
 	if self.text_overlays ~= nil then
 		local Text_overlays = {}
 		
-		for _, textOverlay in self.text_overlays do
-			table.insert(Text_overlays, t.MomentData_MomentMetadata_MomentEdits_TextOverlay.jsonDecode(textOverlay))
+		for _, TextOverlay in self.text_overlays do
+			table.insert(Text_overlays, T.MomentData_MomentMetadata_MomentEdits_TextOverlay.jsonDecode(TextOverlay))
 		end
 		NewModule.text_overlays = Text_overlays
 	end
 	if self.textOverlays ~= nil then
 		local Text_overlays = {}
 		
-		for _, textOverlay1 in self.textOverlays do
-			table.insert(Text_overlays, t.MomentData_MomentMetadata_MomentEdits_TextOverlay.jsonDecode(textOverlay1))
+		for _, TextOverlay1 in self.textOverlays do
+			table.insert(Text_overlays, T.MomentData_MomentMetadata_MomentEdits_TextOverlay.jsonDecode(TextOverlay1))
 		end
 		NewModule.text_overlays = Text_overlays
 	end
@@ -460,8 +463,8 @@ Module2.descriptor = {
 	name = "MomentData_MomentMetadata_MomentEdits",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MomentEdits"
 }
-t.MomentData_MomentMetadata_MomentEdits = Module2
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata_MomentEdits)
+T.MomentData_MomentMetadata_MomentEdits = Module2
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata_MomentEdits)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -495,33 +498,33 @@ end
 function Module3.decode(Buf)
 	-- upvalues: Module3 (copy), ProtoModule (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v105 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v105 = ProtoModule.readVarInt(Buf, v4)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v105 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.asset_id = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 2 then
-				NewModule.start_time_seconds, v105 = ProtoModule.readFloat(Buf, v4)
+				NewModule.start_time_seconds, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v105 = ProtoModule.readFixed32(Buf, v4)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v105 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -531,15 +534,15 @@ end
 
 function Module3:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.asset_id ~= nil then
-		t.assetId = self.asset_id
+		T.assetId = self.asset_id
 	end
 	if self.start_time_seconds ~= nil then
-		t.startTimeSeconds = ProtoModule.json.serializeNumber(self.start_time_seconds)
+		T.startTimeSeconds = ProtoModule.json.serializeNumber(self.start_time_seconds)
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
@@ -565,8 +568,8 @@ Module3.descriptor = {
 	name = "MomentData_MomentMetadata_MomentEdits_MusicEdit",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MusicEdit"
 }
-t.MomentData_MomentMetadata_MomentEdits_MusicEdit = Module3
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata_MomentEdits_MusicEdit)
+T.MomentData_MomentMetadata_MomentEdits_MusicEdit = Module3
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata_MomentEdits_MusicEdit)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -600,29 +603,29 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v123 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v123 = ProtoModule.readVarInt(Buf, v5)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
-			v5 = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 1 then
-				NewModule.start_time_seconds, v123 = ProtoModule.readFloat(Buf, v5)
+				NewModule.start_time_seconds, A = ProtoModule.readFloat(Buf, A)
 			elseif Tag == 2 then
-				NewModule.end_time_seconds, v123 = ProtoModule.readFloat(Buf, v5)
+				NewModule.end_time_seconds, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v123 = ProtoModule.readFixed32(Buf, v5)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v123 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -632,15 +635,15 @@ end
 
 function Module4:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.start_time_seconds ~= nil then
-		t.startTimeSeconds = ProtoModule.json.serializeNumber(self.start_time_seconds)
+		T.startTimeSeconds = ProtoModule.json.serializeNumber(self.start_time_seconds)
 	end
 	if self.end_time_seconds ~= nil then
-		t.endTimeSeconds = ProtoModule.json.serializeNumber(self.end_time_seconds)
+		T.endTimeSeconds = ProtoModule.json.serializeNumber(self.end_time_seconds)
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
@@ -666,8 +669,8 @@ Module4.descriptor = {
 	name = "MomentData_MomentMetadata_MomentEdits_TrimEdit",
 	fullName = "roblox.apppageplatform.shared.v1beta1.TrimEdit"
 }
-t.MomentData_MomentMetadata_MomentEdits_TrimEdit = Module4
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata_MomentEdits_TrimEdit)
+T.MomentData_MomentMetadata_MomentEdits_TrimEdit = Module4
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata_MomentEdits_TrimEdit)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -690,13 +693,13 @@ function Module5:encode()
 	
 	if self.position ~= nil and #self.position > 0 then
 		local Buf1 = buffer.create(0)
-		local v6 = 0
+		local A = 0
 		
-		for _, value in self.position do
-			Buf1, v135 = ProtoModule.writeFloat(Buf1, v6, value)
+		for _, Value in self.position do
+			Buf1, A = ProtoModule.writeFloat(Buf1, A, Value)
 		end
 		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
-		Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, Buf1, v6)
+		Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, Buf1, A)
 	end
 	if self.rotation ~= nil then
 		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.i32)
@@ -726,59 +729,59 @@ function Module5:encode()
 end
 
 function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module5.new()
-	local v7 = 0
-	while v7 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v151 = ProtoModule.readTag(Buf, v7)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 6 then
-				NewModule.z_index, v151 = ProtoModule.readVarIntI32(Buf, v7)
+				NewModule.z_index, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v151 = ProtoModule.readVarInt(Buf, v7)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		else
 			if Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local VarInt
-					VarInt, v151 = ProtoModule.readVarInt(Buf, v7)
-					local NewVarInt = v7 + VarInt
-					while v7 < NewVarInt do
+					VarInt, A = ProtoModule.readVarInt(Buf, A)
+					local NewVarInt = A + VarInt
+					while A < NewVarInt do
 						local Float
-						Float, v151 = ProtoModule.readFloat(Buf, v7)
+						Float, A = ProtoModule.readFloat(Buf, A)
 						table.insert(NewModule.position, Float)
 					end
 				elseif Tag == 4 then
 					local Buffer1
-					Buffer1, v151 = ProtoModule.readBuffer(Buf, v7)
+					Buffer1, A = ProtoModule.readBuffer(Buf, A)
 					NewModule.text = buffer.tostring(Buffer1)
 				elseif Tag == 5 then
 					local Buffer2
-					Buffer2, v151 = ProtoModule.readBuffer(Buf, v7)
-					NewModule.style = t.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style.decode(Buffer2)
+					Buffer2, A = ProtoModule.readBuffer(Buf, A)
+					NewModule.style = T.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style.decode(Buffer2)
 				else
-					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v7)
-					v7 = VarInt2 + VarInt1
+					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+					A = VarInt2 + VarInt1
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				if Tag == 1 then
 					local Float1
-					Float1, v151 = ProtoModule.readFloat(Buf, v7)
+					Float1, A = ProtoModule.readFloat(Buf, A)
 					table.insert(NewModule.position, Float1)
 				elseif Tag == 2 then
-					NewModule.rotation, v151 = ProtoModule.readFloat(Buf, v7)
+					NewModule.rotation, A = ProtoModule.readFloat(Buf, A)
 				elseif Tag == 3 then
-					NewModule.scale, v151 = ProtoModule.readFloat(Buf, v7)
+					NewModule.scale, A = ProtoModule.readFloat(Buf, A)
 				else
 					local _
-					_, v151 = ProtoModule.readFixed32(Buf, v7)
+					_, A = ProtoModule.readFixed32(Buf, A)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v151 = ProtoModule.readFixed64(Buf, v7)
+				_, A = ProtoModule.readFixed64(Buf, A)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -789,43 +792,43 @@ end
 
 function Module5:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.position ~= nil and #self.position > 0 then
 		local Position = {}
 		
-		for _, value in self.position do
-			table.insert(Position, ProtoModule.json.serializeNumber(value))
+		for _, Value in self.position do
+			table.insert(Position, ProtoModule.json.serializeNumber(Value))
 		end
-		t.position = Position
+		T.position = Position
 	end
 	if self.rotation ~= nil then
-		t.rotation = ProtoModule.json.serializeNumber(self.rotation)
+		T.rotation = ProtoModule.json.serializeNumber(self.rotation)
 	end
 	if self.scale ~= nil then
-		t.scale = ProtoModule.json.serializeNumber(self.scale)
+		T.scale = ProtoModule.json.serializeNumber(self.scale)
 	end
 	if self.text ~= nil then
-		t.text = self.text
+		T.text = self.text
 	end
 	if self.style ~= nil then
-		t.style = self.style:jsonEncode()
+		T.style = self.style:jsonEncode()
 	end
 	if self.z_index ~= nil then
-		t.zIndex = self.z_index
+		T.zIndex = self.z_index
 	end
-	return t
+	return T
 end
 
 function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module5.new()
 	
 	if self.position ~= nil then
 		local Position = {}
 		
-		for _, value in self.position do
-			table.insert(Position, ProtoModule.json.deserializeNumber(value))
+		for _, Value in self.position do
+			table.insert(Position, ProtoModule.json.deserializeNumber(Value))
 		end
 		NewModule.position = Position
 	end
@@ -839,7 +842,7 @@ function Module5:jsonDecode()
 		NewModule.text = self.text
 	end
 	if self.style ~= nil then
-		NewModule.style = t.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style.jsonDecode(self.style)
+		NewModule.style = T.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style.jsonDecode(self.style)
 	end
 	if self.z_index ~= nil then
 		NewModule.z_index = self.z_index
@@ -854,8 +857,8 @@ Module5.descriptor = {
 	name = "MomentData_MomentMetadata_MomentEdits_TextOverlay",
 	fullName = "roblox.apppageplatform.shared.v1beta1.TextOverlay"
 }
-t.MomentData_MomentMetadata_MomentEdits_TextOverlay = Module5
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata_MomentEdits_TextOverlay)
+T.MomentData_MomentMetadata_MomentEdits_TextOverlay = Module5
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata_MomentEdits_TextOverlay)
 local Module6 = {}
 Module6.__index = Module6
 
@@ -880,13 +883,13 @@ function Module6:encode()
 	end
 	if self.font_color ~= nil and #self.font_color > 0 then
 		local Buf1 = buffer.create(0)
-		local v8 = 0
+		local A = 0
 		
-		for _, value in self.font_color do
-			Buf1, v173 = ProtoModule.writeFloat(Buf1, v8, value)
+		for _, Value in self.font_color do
+			Buf1, A = ProtoModule.writeFloat(Buf1, A, Value)
 		end
 		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
-		Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, Buf1, v8)
+		Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, Buf1, A)
 	end
 	if self.font_size ~= nil then
 		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.i32)
@@ -905,50 +908,50 @@ end
 function Module6.decode(Buf)
 	-- upvalues: Module6 (copy), ProtoModule (copy)
 	local NewModule = Module6.new()
-	local v9 = 0
-	while v9 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v182 = ProtoModule.readTag(Buf, v9)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v182 = ProtoModule.readVarInt(Buf, v9)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v182 = ProtoModule.readBuffer(Buf, v9)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.font = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local VarInt
-				VarInt, v182 = ProtoModule.readVarInt(Buf, v9)
-				local NewVarInt = v9 + VarInt
-				while v9 < NewVarInt do
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				local NewVarInt = A + VarInt
+				while A < NewVarInt do
 					local Float
-					Float, v182 = ProtoModule.readFloat(Buf, v9)
+					Float, A = ProtoModule.readFloat(Buf, A)
 					table.insert(NewModule.font_color, Float)
 				end
 			elseif Tag == 4 then
 				local Buffer2
-				Buffer2, v182 = ProtoModule.readBuffer(Buf, v9)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.text_x_alignment = buffer.tostring(Buffer2)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v9)
-				v9 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			if Tag == 2 then
 				local Float1
-				Float1, v182 = ProtoModule.readFloat(Buf, v9)
+				Float1, A = ProtoModule.readFloat(Buf, A)
 				table.insert(NewModule.font_color, Float1)
 			elseif Tag == 3 then
-				NewModule.font_size, v182 = ProtoModule.readFloat(Buf, v9)
+				NewModule.font_size, A = ProtoModule.readFloat(Buf, A)
 			else
 				local _
-				_, v182 = ProtoModule.readFixed32(Buf, v9)
+				_, A = ProtoModule.readFixed32(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v182 = ProtoModule.readFixed64(Buf, v9)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -958,26 +961,26 @@ end
 
 function Module6:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local t = {}
+	local T = {}
 	
 	if self.font ~= nil then
-		t.font = self.font
+		T.font = self.font
 	end
 	if self.font_color ~= nil and #self.font_color > 0 then
 		local FontColor = {}
 		
-		for _, value in self.font_color do
-			table.insert(FontColor, ProtoModule.json.serializeNumber(value))
+		for _, Value in self.font_color do
+			table.insert(FontColor, ProtoModule.json.serializeNumber(Value))
 		end
-		t.fontColor = FontColor
+		T.fontColor = FontColor
 	end
 	if self.font_size ~= nil then
-		t.fontSize = ProtoModule.json.serializeNumber(self.font_size)
+		T.fontSize = ProtoModule.json.serializeNumber(self.font_size)
 	end
 	if self.text_x_alignment ~= nil then
-		t.textXAlignment = self.text_x_alignment
+		T.textXAlignment = self.text_x_alignment
 	end
-	return t
+	return T
 end
 
 function Module6:jsonDecode()
@@ -990,16 +993,16 @@ function Module6:jsonDecode()
 	if self.font_color ~= nil then
 		local Font_color = {}
 		
-		for _, value in self.font_color do
-			table.insert(Font_color, ProtoModule.json.deserializeNumber(value))
+		for _, Value in self.font_color do
+			table.insert(Font_color, ProtoModule.json.deserializeNumber(Value))
 		end
 		NewModule.font_color = Font_color
 	end
 	if self.fontColor ~= nil then
 		local Font_color = {}
 		
-		for _, value1 in self.fontColor do
-			table.insert(Font_color, ProtoModule.json.deserializeNumber(value1))
+		for _, Value1 in self.fontColor do
+			table.insert(Font_color, ProtoModule.json.deserializeNumber(Value1))
 		end
 		NewModule.font_color = Font_color
 	end
@@ -1022,15 +1025,15 @@ Module6.descriptor = {
 	name = "MomentData_MomentMetadata_MomentEdits_TextOverlay_Style",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Style"
 }
-t.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style = Module6
-TypeRegistryModule.default:register(t.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style)
+T.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style = Module6
+TypeRegistryModule.default:register(T.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style)
 
 return {
-	MomentData = t.MomentData,
-	MomentData_MomentMetadata = t.MomentData_MomentMetadata,
-	MomentData_MomentMetadata_MomentEdits = t.MomentData_MomentMetadata_MomentEdits,
-	MomentData_MomentMetadata_MomentEdits_MusicEdit = t.MomentData_MomentMetadata_MomentEdits_MusicEdit,
-	MomentData_MomentMetadata_MomentEdits_TrimEdit = t.MomentData_MomentMetadata_MomentEdits_TrimEdit,
-	MomentData_MomentMetadata_MomentEdits_TextOverlay = t.MomentData_MomentMetadata_MomentEdits_TextOverlay,
-	MomentData_MomentMetadata_MomentEdits_TextOverlay_Style = t.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style
+	MomentData = T.MomentData,
+	MomentData_MomentMetadata = T.MomentData_MomentMetadata,
+	MomentData_MomentMetadata_MomentEdits = T.MomentData_MomentMetadata_MomentEdits,
+	MomentData_MomentMetadata_MomentEdits_MusicEdit = T.MomentData_MomentMetadata_MomentEdits_MusicEdit,
+	MomentData_MomentMetadata_MomentEdits_TrimEdit = T.MomentData_MomentMetadata_MomentEdits_TrimEdit,
+	MomentData_MomentMetadata_MomentEdits_TextOverlay = T.MomentData_MomentMetadata_MomentEdits_TextOverlay,
+	MomentData_MomentMetadata_MomentEdits_TextOverlay_Style = T.MomentData_MomentMetadata_MomentEdits_TextOverlay_Style
 }

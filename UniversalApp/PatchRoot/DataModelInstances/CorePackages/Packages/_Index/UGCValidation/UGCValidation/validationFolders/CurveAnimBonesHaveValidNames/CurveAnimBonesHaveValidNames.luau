@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -18,13 +21,14 @@ return {
 	},
 	run = function(p1, p2)
 		-- upvalues: CurveAnimationHierarchyUtilsModule (copy), CurveAnimBoneHierarchyUtilsModule (copy), ErrorSourceStringsModule (copy)
-		for _, curveAnimation in p2.curveAnimations do
-			for _, Folder in curveAnimation:GetDescendants() do
+		for _, CurveAnimation in p2.curveAnimations do
+			for _, Folder in CurveAnimation:GetDescendants() do
 				if Folder:IsA("Folder") then
+					local FolderHasAnimationTracksResult = CurveAnimationHierarchyUtilsModule.folderHasAnimationTracks(Folder)
 					local IsBodyPartFolderNameValid = CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(Folder.Name)
 					local IsBoneFolderName = CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder.Name)
 					
-					if CurveAnimationHierarchyUtilsModule.folderHasAnimationTracks(Folder) and not IsBodyPartFolderNameValid and not IsBoneFolderName then
+					if FolderHasAnimationTracksResult and not IsBodyPartFolderNameValid and not IsBoneFolderName then
 						p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_InvalidBoneName, { boneName = Folder.Name })
 					end
 				end

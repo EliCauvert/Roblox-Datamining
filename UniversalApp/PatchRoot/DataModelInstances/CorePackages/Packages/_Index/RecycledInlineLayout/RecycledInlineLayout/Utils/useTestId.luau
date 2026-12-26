@@ -1,5 +1,9 @@
-﻿local CollectionService = game:GetService("CollectionService")
-local ReactModule = require(script:FindFirstAncestor("RecycledInlineLayout").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script:FindFirstAncestor("RecycledInlineLayout").Parent
+local CollectionService = game:GetService("CollectionService")
+local ReactModule = require(Parent.React)
 
 return function(Id, p1, Count)
 	-- upvalues: ReactModule (copy), CollectionService (copy)
@@ -12,8 +16,8 @@ return function(Id, p1, Count)
 		
 		local function apply(p2)
 			-- upvalues: p1 (upval), Ids (copy), CollectionService (upval)
-			for i, value in p1 do
-				local Current = value.current
+			for i, Value in p1 do
+				local Current = Value.current
 				local Id = if p2.count == nil or i <= p2.count then p2.id else nil
 				
 				if Current ~= nil and Ids[Current] ~= Id then
@@ -36,8 +40,8 @@ return function(Id, p1, Count)
 			-- upvalues: SubscribeToBindingResult (copy), Ids (copy), CollectionService (upval)
 			SubscribeToBindingResult()
 			
-			for i, id in Ids do
-				CollectionService:RemoveTag(i, "data-testid=" .. id)
+			for i, Id in Ids do
+				CollectionService:RemoveTag(i, "data-testid=" .. Id)
 			end
 		end
 	end)

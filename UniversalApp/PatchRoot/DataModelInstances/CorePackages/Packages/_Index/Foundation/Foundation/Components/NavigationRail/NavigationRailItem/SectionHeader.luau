@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DividerModule = require(Foundation.Components.Divider)
 local StableFadeHostModule = require(script.Parent.Parent.StableFadeHost)
@@ -7,7 +10,7 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local UseSectionHeaderLayoutModule = require(script.Parent.useSectionHeaderLayout)
 
-local function _(p1, p2, p3)
+local function getSectionBreak(p1, p2, p3)
 	if p3 and p2 ~= nil then
 		return true, nil
 	else
@@ -53,35 +56,47 @@ local function PaddedDivider(p1)
 		transparency = p1.transparency
 	}, p1.divider)
 	
-	return if p1.dividerRevealSize == nil then Element else ReactModule.createElement(ViewModule, {
-		LayoutOrder = 1,
-		tag = "clip",
-		Size = p1.dividerRevealSize,
-		testId = `{p1.testId}--divider-clip`
-	}, { Padded = Element })
+	if p1.dividerRevealSize == nil then
+		return Element
+	else
+		return ReactModule.createElement(ViewModule, {
+			LayoutOrder = 1,
+			tag = "clip",
+			Size = p1.dividerRevealSize,
+			testId = `{p1.testId}--divider-clip`
+		}, { Padded = Element })
+	end
 end
 
 local function SectionDivider(p1)
 	-- upvalues: ReactModule (copy), PaddedDivider (copy), ViewModule (copy)
-	return if p1.isListBreak then if p1.isReplacementDivider and p1.incomingTransparency ~= nil then ReactModule.createElement(PaddedDivider, {
-		paddingTag = "size-full-0 auto-y",
-		divider = p1.divider,
-		dividerRevealSize = p1.dividerRevealSize,
-		isFading = p1.isResizing == true,
-		testId = p1.testId,
-		transparency = p1.incomingTransparency
-	}) elseif p1.sectionTitle == nil or p1.breakLinePadding == nil then p1.divider else ReactModule.createElement(ViewModule, {
-		LayoutOrder = 1,
-		tag = "size-full-0 auto-y",
-		padding = p1.breakLinePadding,
-		testId = `{p1.testId}--divider-padding`
-	}, { Line = p1.divider }) else ReactModule.createElement(PaddedDivider, {
-		divider = p1.divider,
-		dividerRevealSize = if p1.isReplacementDivider then p1.dividerRevealSize else nil,
-		isFading = p1.isResizing == true,
-		testId = p1.testId,
-		transparency = if p1.isReplacementDivider then p1.incomingTransparency else nil
-	})
+	if not p1.isListBreak then
+		return ReactModule.createElement(PaddedDivider, {
+			divider = p1.divider,
+			dividerRevealSize = if p1.isReplacementDivider then p1.dividerRevealSize else nil,
+			isFading = p1.isResizing == true,
+			testId = p1.testId,
+			transparency = if p1.isReplacementDivider then p1.incomingTransparency else nil
+		})
+	elseif p1.isReplacementDivider and p1.incomingTransparency ~= nil then
+		return ReactModule.createElement(PaddedDivider, {
+			paddingTag = "size-full-0 auto-y",
+			divider = p1.divider,
+			dividerRevealSize = p1.dividerRevealSize,
+			isFading = p1.isResizing == true,
+			testId = p1.testId,
+			transparency = p1.incomingTransparency
+		})
+	elseif p1.sectionTitle == nil or p1.breakLinePadding == nil then
+		return p1.divider
+	else
+		return ReactModule.createElement(ViewModule, {
+			LayoutOrder = 1,
+			tag = "size-full-0 auto-y",
+			padding = p1.breakLinePadding,
+			testId = `{p1.testId}--divider-padding`
+		}, { Line = p1.divider })
+	end
 end
 
 return function(Frame)
@@ -107,7 +122,7 @@ return function(Frame)
 	local Flag1: boolean = Flag or NoHasDivider and (Frame.isTargetCollapsed == true or Frame.isResizing == true)
 	
 	if Flag1 or SectionTitle2 ~= nil then
-		local config = {
+		local Data = {
 			breakLinePadding = SectionPadding,
 			divider = ReactModule.createElement(DividerModule, {
 				LayoutOrder = 1,
@@ -131,7 +146,7 @@ return function(Frame)
 			LayoutOrder = Frame.LayoutOrder,
 			testId = if Frame.sectionTitle == nil then nil else `{Frame.testId}--section`
 		}, {
-			Divider = if Flag1 then ReactModule.createElement(SectionDivider, config) else nil,
+			Divider = if Flag1 then ReactModule.createElement(SectionDivider, Data) else nil,
 			Title = if SectionTitle2 == nil then nil else ReactModule.createElement(SectionTitle, {
 				animatedTitleRowSize = UseSectionHeaderLayoutModuleResult.titleSize,
 				heldWidth = HeldWidth,

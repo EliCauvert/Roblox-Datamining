@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -39,10 +42,11 @@ function VirtualizedSectionList.init(p1)
 		if SubExtractorResult then
 			local KeyExtractorFunction = SubExtractorResult.section.keyExtractor
 			local KeyExtractor1 = if p1.props.keyExtractor then p1.props.keyExtractor else KeyExtractor
+			local KeyExtractorResult = if KeyExtractorFunction == nil then KeyExtractor1(p2.item, if SubExtractorResult.index == nil then 1 else SubExtractorResult.index) else KeyExtractorFunction(p2.item, SubExtractorResult.index)
 			
 			return Object.assign({}, p2, {
 				index = SubExtractorResult.index,
-				key = if KeyExtractorFunction == nil then KeyExtractor1(p2.item, if SubExtractorResult.index == nil then 1 else SubExtractorResult.index) else KeyExtractorFunction(p2.item, SubExtractorResult.index),
+				key = KeyExtractorResult,
 				section = SubExtractorResult.section
 			})
 		else
@@ -64,10 +68,10 @@ function VirtualizedSectionList.init(p1)
 		end
 	end
 	
-	function p1._renderItem(NewItemCount)
+	function p1._renderItem(Total)
 		-- upvalues: p1 (copy), Boolean (upval), InvariantModule (upval), ReactModule (upval), ItemWithSeparator (upval)
 		return function(p2)
-			-- upvalues: p1 (upval), Boolean (upval), NewItemCount (copy), InvariantModule (upval), ReactModule (upval), ItemWithSeparator (upval)
+			-- upvalues: p1 (upval), Boolean (upval), Total (copy), InvariantModule (upval), ReactModule (upval), ItemWithSeparator (upval)
 			local Item = p2.item
 			local Index: number = p2.index
 			local SubExtractorResult = p1:_subExtractor(Index)
@@ -79,7 +83,7 @@ function VirtualizedSectionList.init(p1)
 			
 			if Index1 ~= nil then
 				local RenderItem = SubExtractorResult.section.renderItem or p1.props.renderItem
-				local SeparatorComponent = p1:_getSeparatorComponent(Index, SubExtractorResult, NewItemCount)
+				local SeparatorComponent = p1:_getSeparatorComponent(Index, SubExtractorResult, Total)
 				InvariantModule(RenderItem, "no renderItem!")
 				
 				return ReactModule.createElement(ItemWithSeparator, {
@@ -139,8 +143,6 @@ function VirtualizedSectionList.init(p1)
 		-- upvalues: p1 (copy)
 		if p3 == nil then
 			p1._updateHighlightMap[p2] = nil
-			
-			return
 		else
 			p1._updateHighlightMap[p2] = p3
 		end
@@ -150,8 +152,6 @@ function VirtualizedSectionList.init(p1)
 		-- upvalues: p1 (copy)
 		if p3 == nil then
 			p1._updatePropsMap[p2] = nil
-			
-			return
 		else
 			p1._updatePropsMap[p2] = p3
 		end
@@ -161,10 +161,10 @@ end
 function VirtualizedSectionList.scrollToLocation(p1, p2)
 	-- upvalues: Object (copy)
 	local ItemIndex = p2.itemIndex
-	local Count = 1
-	while Count < p2.sectionIndex do
-		ItemIndex += p1.props.getItemCount(p1.props.sections[Count].data) + 2
-		Count += 1
+	local Index = 1
+	while Index < p2.sectionIndex do
+		ItemIndex += p1.props.getItemCount(p1.props.sections[Index].data) + 2
+		Index += 1
 	end
 	local ViewOffset = p2.viewOffset or 0
 	
@@ -192,29 +192,30 @@ function VirtualizedSectionList.render(p3)
 		sections = Object.None,
 		stickySectionHeadersEnabled = Object.None
 	})
-	local v1: number = if p3.props.ListHeaderComponent then 1 else 0
+	local A: number = if p3.props.ListHeaderComponent then 1 else 0
 	local T = if p3.props.stickySectionHeadersEnabled then {} else nil
-	local NewItemCount = 0
+	local Total = 0
 	
-	for _, section in ipairs(p3.props.sections) do
+	for _, Section in ipairs(p3.props.sections) do
 		if T ~= nil then
-			table.insert(T, NewItemCount + v1)
+			table.insert(T, Total + A)
 		end
-		NewItemCount += 2
-		NewItemCount += p3.props.getItemCount(section.data)
+		Total += 2
+		local ItemCount: number = p3.props.getItemCount(Section.data)
+		Total += ItemCount
 	end
 	return ReactModule.createElement(VirtualizedListModule, Object.assign({}, AssignResult, {
 		keyExtractor = p3._keyExtractor,
 		stickyHeaderIndices = T,
-		renderItem = p3._renderItem(NewItemCount),
+		renderItem = p3._renderItem(Total),
 		data = p3.props.sections,
-		getItem = function(p4, Total)
+		getItem = function(p4, p5)
 			-- upvalues: p3 (copy)
-			return p3:_getItem(p3.props, p4, Total)
+			return p3:_getItem(p3.props, p4, p5)
 		end,
 		getItemCount = function()
-			-- upvalues: NewItemCount (ref)
-			return NewItemCount
+			-- upvalues: Total (ref)
+			return Total
 		end,
 		onViewableItemsChanged = if p3.props.onViewableItemsChanged then p3._onViewableItemsChanged else nil,
 		ref = p3._captureRef
@@ -225,23 +226,23 @@ function VirtualizedSectionList:_getItem(Props, p4, p5: number)
 	if not p4 then
 		return nil
 	end
-	local Total = p5 - 1
-	local Count = 1
-	local v2 = nil
+	local A = p5 - 1
+	local Index = 1
+	local v1 = nil
 	local Data = nil
-	while Count <= #p4 do
-		v2 = p4[Count]
-		Data = v2.data
+	while Index <= #p4 do
+		v1 = p4[Index]
+		Data = v1.data
 		local ItemCount: number = Props.getItemCount(Data)
 		
-		if Total == 0 or Total == ItemCount + 1 then
-			return v2
+		if A == 0 or A == ItemCount + 1 then
+			return v1
 		end
-		if Total <= ItemCount then
-			return Props.getItem(Data, Total)
+		if A <= ItemCount then
+			return Props.getItem(Data, A)
 		end
-		Total -= ItemCount + 2
-		Count += 1
+		A -= ItemCount + 2
+		Index += 1
 	end
 	return nil
 end
@@ -254,41 +255,42 @@ function VirtualizedSectionList._subExtractor(p6, Index)
 	local GetItemCountFunction = Props.getItemCount
 	local KeyExtractor1 = Props.keyExtractor
 	local Sections = Props.sections
-	local Count = 1
+	local Index2 = 1
 	local Section = nil
 	local Data = nil
 	local Text = nil
-	while Count <= #Sections do
-		Section = Sections[Count]
+	while Index2 <= #Sections do
+		Section = Sections[Index2]
 		Data = Section.data
-		Text = if Boolean.toJSBoolean(Section.key) then tostring(Section.key) else tostring(Count)
+		Text = if Boolean.toJSBoolean(Section.key) then tostring(Section.key) else tostring(Index2)
 		Index1 -= 1
 		
-		if GetItemCountFunction(Data) + 1 >= Index1 then
-			return if Index1 == 0 then {
-				index = nil,
-				header = true,
-				section = Section,
-				key = Text .. ":header",
-				trailingSection = Sections[Count + 1]
-			} elseif Index1 == GetItemCountFunction(Data) + 1 then {
-				index = nil,
-				header = false,
-				section = Section,
-				key = Text .. ":footer",
-				trailingSection = Sections[Count + 1]
-			} else {
-				section = Section,
-				key = Text .. ":" .. tostring((Section.keyExtractor or (KeyExtractor1 or KeyExtractor))(GetItemFunction(Data, Index1), Index1)),
-				index = Index1,
-				leadingItem = GetItemFunction(Data, Index1 - 1),
-				leadingSection = Sections[Count - 1],
-				trailingItem = GetItemFunction(Data, Index1 + 1),
-				trailingSection = Sections[Count + 1]
-			}
+		if GetItemCountFunction(Data) + 1 < Index1 then
+			Index1 -= GetItemCountFunction(Data) + 1
+			Index2 += 1
+			continue
 		end
-		Index1 -= GetItemCountFunction(Data) + 1
-		Count += 1
+		return if Index1 == 0 then {
+			index = nil,
+			header = true,
+			section = Section,
+			key = Text .. ":header",
+			trailingSection = Sections[Index2 + 1]
+		} elseif Index1 == GetItemCountFunction(Data) + 1 then {
+			index = nil,
+			header = false,
+			section = Section,
+			key = Text .. ":footer",
+			trailingSection = Sections[Index2 + 1]
+		} else {
+			section = Section,
+			key = Text .. ":" .. tostring((Section.keyExtractor or (KeyExtractor1 or KeyExtractor))(GetItemFunction(Data, Index1), Index1)),
+			index = Index1,
+			leadingItem = GetItemFunction(Data, Index1 - 1),
+			leadingSection = Sections[Index2 - 1],
+			trailingItem = GetItemFunction(Data, Index1 + 1),
+			trailingSection = Sections[Index2 + 1]
+		}
 	end
 	return nil
 end
@@ -391,8 +393,6 @@ ItemWithSeparator = function(p7)
 					end
 					if PrevCellKey ~= nil then
 						UpdatePropsForFunction(PrevCellKey, Object.assign({}, UseStateResult3, p9))
-						
-						return
 					end
 				elseif p8 == "trailing" and SeparatorComponent ~= nil then
 					UseStateResult2_3(Object.assign({}, UseStateResult4, p9))

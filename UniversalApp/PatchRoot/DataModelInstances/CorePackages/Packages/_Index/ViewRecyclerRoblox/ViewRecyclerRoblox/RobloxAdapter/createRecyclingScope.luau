@@ -1,4 +1,7 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
+
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local ViewRecyclerModule = require(ViewRecyclerRoblox.Parent.ViewRecycler)
@@ -13,12 +16,12 @@ return {
 		local ItemViewAdapter = p1.itemViewAdapter
 		local MaxPoolSize = p1.maxPoolSize
 		
-		local function _(p2)
+		local function getInstance(CreateResult) --[[ Line: 40 | Recovered 4 calls inlined by the compiler ]]
 			-- upvalues: p1 (copy)
-			local _Instance = if p1.getInstance == nil then p2 else p1.getInstance(p2)
-			assert(typeof(_Instance) == "Instance" and _Instance:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
+			local CreateResult1 = if p1.getInstance == nil then CreateResult else p1.getInstance(CreateResult)
+			assert(typeof(CreateResult1) == "Instance" and CreateResult1:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
 			
-			return _Instance
+			return CreateResult1
 		end
 		
 		local T = nil
@@ -37,32 +40,27 @@ return {
 			end,
 			adapter = {
 				create = function(p2)
-					-- upvalues: ItemViewAdapter (copy), FFlagViewRecyclerReact084 (upval), T (ref), p1 (copy), FFlagViewRecyclerReact08 (upval)
+					-- upvalues: ItemViewAdapter (copy), FFlagViewRecyclerReact084 (upval), T (ref), p1 (copy), FFlagViewRecyclerReact08 (upval), getInstance (copy)
 					local NewItemViewAdapter = ItemViewAdapter.create(p2)
 					
 					if FFlagViewRecyclerReact084 then
 						local DestroyingConnections = T
-						local NewItemViewAdapter1 = if p1.getInstance == nil then NewItemViewAdapter else p1.getInstance(NewItemViewAdapter)
-						assert(typeof(NewItemViewAdapter1) == "Instance" and NewItemViewAdapter1:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
-						DestroyingConnections[NewItemViewAdapter] = NewItemViewAdapter1.Destroying:Connect(function() end)
+						DestroyingConnections[NewItemViewAdapter] = getInstance(NewItemViewAdapter).Destroying:Connect(function() end)
 						
 						return NewItemViewAdapter
 					elseif FFlagViewRecyclerReact08 then
 						local DestroyingConnections = T
-						local NewItemViewAdapter2 = if p1.getInstance == nil then NewItemViewAdapter else p1.getInstance(NewItemViewAdapter)
-						assert(typeof(NewItemViewAdapter2) == "Instance" and NewItemViewAdapter2:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
-						DestroyingConnections[NewItemViewAdapter] = NewItemViewAdapter2.Destroying:Connect(function() end)
+						DestroyingConnections[NewItemViewAdapter] = getInstance(NewItemViewAdapter).Destroying:Connect(function() end)
 						
 						return NewItemViewAdapter
 					else
-						local NewItemViewAdapter3 = if p1.getInstance == nil then NewItemViewAdapter else p1.getInstance(NewItemViewAdapter)
-						assert(typeof(NewItemViewAdapter3) == "Instance" and NewItemViewAdapter3:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
+						local _ = getInstance(NewItemViewAdapter)
 						
 						return NewItemViewAdapter
 					end
 				end,
 				destroy = function(Key)
-					-- upvalues: FFlagViewRecyclerReact084 (upval), T (ref), FFlagViewRecyclerReact08 (upval), p1 (copy)
+					-- upvalues: FFlagViewRecyclerReact084 (upval), T (ref), FFlagViewRecyclerReact08 (upval), p1 (copy), getInstance (copy)
 					local Entry = if FFlagViewRecyclerReact084 then T[Key] else nil
 					
 					if if FFlagViewRecyclerReact084 then Entry ~= nil else FFlagViewRecyclerReact08 then
@@ -79,11 +77,7 @@ return {
 						end
 					end
 					if p1.destroyItemView == nil then
-						local Key1 = if p1.getInstance == nil then Key else p1.getInstance(Key)
-						assert(typeof(Key1) == "Instance" and Key1:IsA("GuiObject"), "createRecyclingScope: ItemView host must be a GuiObject")
-						Key1:Destroy()
-						
-						return
+						getInstance(Key):Destroy()
 					else
 						p1.destroyItemView(Key)
 					end

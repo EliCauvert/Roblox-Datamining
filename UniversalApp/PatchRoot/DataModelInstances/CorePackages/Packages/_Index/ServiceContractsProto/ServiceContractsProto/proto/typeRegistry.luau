@@ -1,4 +1,7 @@
-﻿local Module = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Module = {}
 Module.__index = Module
 local _ = require(script.Parent.message)
 
@@ -6,8 +9,8 @@ function Module.new(List)
 	-- upvalues: Module (copy)
 	local _types = {}
 	
-	for _, value in List do
-		_types[value.descriptor.fullName] = value
+	for _, Value in List do
+		_types[Value.descriptor.fullName] = Value
 	end
 	return (setmetatable({ _types = _types }, Module))
 end

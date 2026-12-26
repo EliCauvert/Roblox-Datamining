@@ -1,4 +1,7 @@
-﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local PropSpecModule = require(RecycledInlineLayout.Definitions.PropSpec)
 local _ = require(RecycledInlineLayout.Types)
 local ElementsModule = require(RecycledInlineLayout.Definitions.Elements)

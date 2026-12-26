@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -23,7 +26,7 @@ local GetKnobVisibilityModule = require(script.Parent.getKnobVisibility)
 local UseSliderCaptureModule = require(script.Parent.useSliderCapture)
 local UseSliderPointerDragModule = require(script.Parent.useSliderPointerDrag)
 local UseSliderThumbsModule = require(script.Parent.useSliderThumbs)
-local config = {
+local Data = {
 	isDisabled = false,
 	isContained = false,
 	testId = "--foundation-internal-slider",
@@ -33,13 +36,13 @@ local config = {
 	orientation = OrientationModule.Horizontal,
 	knobVisibility = VisibilityModule.Auto
 }
-local SelectionGroup = {
+local SelectionBehaviorInfo = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop
 }
-local config1 = {
+local SelectionBehaviorInfo1 = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Escape,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Escape,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Escape,
@@ -54,8 +57,8 @@ local function getFullBounds()
 end
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), OrientationModule (copy), UseTokensModule (copy), PresentationContextModule (copy), UseLastInputModeModule (copy), ReactModule (copy), GetKnobSizeModule (copy), UseSliderThumbsModule (copy), FlagsModule (copy), UseSliderCaptureModule (copy), UseSliderPointerDragModule (copy), InputModeModule (copy), GetKnobVisibilityModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), CursorTypeModule (copy), SizeAnchorModule (copy), _Vector2 (copy), SelectionGroup (copy), noop (copy), CursorComponentModule (copy), SliderThumbModule (copy), getFullBounds (copy), WithCommonPropsModule (copy), ConstantsModule (copy), config1 (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), OrientationModule (copy), UseTokensModule (copy), PresentationContextModule (copy), UseLastInputModeModule (copy), ReactModule (copy), GetKnobSizeModule (copy), UseSliderThumbsModule (copy), FlagsModule (copy), UseSliderCaptureModule (copy), UseSliderPointerDragModule (copy), InputModeModule (copy), GetKnobVisibilityModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), CursorTypeModule (copy), SizeAnchorModule (copy), _Vector2 (copy), SelectionBehaviorInfo (copy), noop (copy), CursorComponentModule (copy), SliderThumbModule (copy), getFullBounds (copy), WithCommonPropsModule (copy), ConstantsModule (copy), SelectionBehaviorInfo1 (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local IsOrientationMatch = WithDefaultsModuleResult.orientation == OrientationModule.Vertical
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePresentationContextResult = PresentationContextModule.usePresentationContext()
@@ -150,7 +153,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	})
 	local _UDim = UDim.new(0, KnobSizeModule.X.Offset)
 	local _UDim2: UDim2 = if IsOrientationMatch then UDim2.new(_UDim, WithDefaultsModuleResult.width) else UDim2.new(WithDefaultsModuleResult.width, _UDim)
-	local config2 = {
+	local Data1 = {
 		FocusTarget = ReactModule.createElement(ViewModule, {
 			ZIndex = 0,
 			Size = UDim2.fromScale(1, 1),
@@ -180,7 +183,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			AnchorPoint = _Vector2,
 			Position = UseSliderThumbsModuleResult.positions[UseSliderCaptureModuleResult.activeThumbIndex],
 			selection = { Selectable = true },
-			selectionGroup = SelectionGroup,
+			selectionGroup = SelectionBehaviorInfo,
 			cursor = CursorTypeModule.Invisible,
 			onStateChanged = noop,
 			ref = UseSliderCaptureModuleResult.captureTargetRef,
@@ -196,8 +199,8 @@ return ReactModule.forwardRef(function(p1, p2)
 		}) else nil
 	}
 	
-	for i, thumb in WithDefaultsModuleResult.thumbs do
-		config2[`Thumb{i}`] = ReactModule.createElement(SliderThumbModule, {
+	for i, Thumb in WithDefaultsModuleResult.thumbs do
+		Data1[`Thumb{i}`] = ReactModule.createElement(SliderThumbModule, {
 			trackRef = UseRefResult,
 			fraction = UseSliderThumbsModuleResult.trackFractions[i],
 			isVertical = IsOrientationMatch,
@@ -221,16 +224,16 @@ return ReactModule.forwardRef(function(p1, p2)
 			end,
 			onDragEnded = UseSliderPointerDragModuleResult.onThumbDragEnded,
 			onAbsoluteSizeChanged = UseResult2,
-			testId = thumb.testId
+			testId = Thumb.testId
 		})
 	end
 	local WithCommonPropsModuleResult = WithCommonPropsModule(WithDefaultsModuleResult, {
 		Size = _UDim2,
 		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
-		selectionGroup = if UseSliderCaptureModuleResult.isCaptured then SelectionGroup else config1,
+		selectionGroup = if UseSliderCaptureModuleResult.isCaptured then SelectionBehaviorInfo else SelectionBehaviorInfo1,
 		ref = UseRefResult
 	})
 	WithCommonPropsModuleResult.onAbsoluteSizeChanged = UseResult3
 	
-	return ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, config2)
+	return ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, Data1)
 end)

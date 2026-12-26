@@ -1,10 +1,13 @@
-﻿local _ = require(script.Parent.Parent.util.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local _ = require(script.Parent.Parent.util.Types)
 
 local function destroyHelper(List)
-	for _, value in List do
-		for _, value1 in value do
-			if value1.created and value1.instance then
-				value1.instance:Destroy()
+	for _, Value in List do
+		for _, Value1 in Value do
+			if Value1.created and Value1.instance then
+				Value1.instance:Destroy()
 			end
 		end
 	end

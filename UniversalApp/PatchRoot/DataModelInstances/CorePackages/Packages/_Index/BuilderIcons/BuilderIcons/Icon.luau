@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+return {
 	["3dCubeArrowLeft"] = "3d-cube-arrow-left",
 	["5GSignalFair"] = "5-g-signal-fair",
 	["5GSignalGood"] = "5-g-signal-good",

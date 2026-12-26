@@ -1,13 +1,17 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local FoundationImagesModule = require(Parent.FoundationImages)
 local ReactModule = require(Parent.React)
-local Images = require(Parent.FoundationImages).Images
+local Images = FoundationImagesModule.Images
 local CursorComponentModule = require(script.Parent.Parent.CursorComponent)
 local CursorTypeModule = require(Foundation.Enums.CursorType)
 local _ = require(Foundation.Enums.ColorNamespace)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local GetScaledSliceModule = require(script.Parent.Parent.Parent.Parent.Components.Image.ImageSet.getScaledSlice)
-local config = {
+local Map = {
 	[CursorTypeModule.BulletUp] = {
 		Tag = "SlicedImage",
 		Image = "component_assets/bulletUp_17_stroke_3",
@@ -100,7 +104,7 @@ local config = {
 }
 
 return (ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensModule (copy), CursorTypeModule (copy), ReactModule (copy), config (copy), Images (copy), GetScaledSliceModule (copy), CursorComponentModule (copy)
+	-- upvalues: UseTokensModule (copy), CursorTypeModule (copy), ReactModule (copy), Map (copy), Images (copy), GetScaledSliceModule (copy), CursorComponentModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local ColorNamespace = p1.colorNamespace
 	
@@ -122,7 +126,7 @@ return (ReactModule.forwardRef(function(p1, Ref)
 			ref = Ref
 		})
 	else
-		local Entry = config[p1.cursorType]
+		local Entry = Map[p1.cursorType]
 		
 		if Entry.Tag == "FixedSizeImage" then
 			local _UDim2 = UDim2.fromOffset(Entry.Size, Entry.Size)
@@ -142,6 +146,12 @@ return (ReactModule.forwardRef(function(p1, Ref)
 			local InsetAdjustment = Entry.InsetAdjustment
 			local _UDim2 = UDim2.new(1, InsetAdjustment.X * 2, 1, InsetAdjustment.Y * 2)
 			local ScaledSliceModule = GetScaledSliceModule(Entry.SliceCenter)
+			local UIPadding = if Entry.Padding then ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, Entry.Padding),
+				PaddingBottom = UDim.new(0, Entry.Padding),
+				PaddingLeft = UDim.new(0, Entry.Padding),
+				PaddingRight = UDim.new(0, Entry.Padding)
+			}) else nil
 			
 			return ReactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
@@ -156,23 +166,18 @@ return (ReactModule.forwardRef(function(p1, Ref)
 				ImageColor3 = UseTokensModuleResult[ColorNamespace].Selection.Start.Color3,
 				ImageTransparency = UseTokensModuleResult[ColorNamespace].Selection.Start.Transparency,
 				ref = Ref
-			}, {
-				Padding = if Entry.Padding then ReactModule.createElement("UIPadding", {
-					PaddingTop = UDim.new(0, Entry.Padding),
-					PaddingBottom = UDim.new(0, Entry.Padding),
-					PaddingLeft = UDim.new(0, Entry.Padding),
-					PaddingRight = UDim.new(0, Entry.Padding)
-				}) else nil
-			})
-		else
-			return if Entry.Tag == "RoundedImage" then ReactModule.createElement(CursorComponentModule, {
+			}, { Padding = UIPadding })
+		elseif Entry.Tag == "RoundedImage" then
+			return ReactModule.createElement(CursorComponentModule, {
 				isVisible = p1.isVisible,
 				cornerRadius = Entry.CornerRadius,
 				offset = Entry.Offset - Entry.BorderWidth,
 				borderWidth = Entry.BorderWidth,
 				colorNamespace = p1.colorNamespace,
 				ref = Ref
-			}) else nil
+			})
+		else
+			return nil
 		end
 	end
 end))

@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local AssetService = game:GetService("AssetService")
 local DashModule = require(Parent.Dash)
@@ -17,21 +20,21 @@ local function filterRecordingCode(p1): boolean
 end
 
 local function formatMusic(FilterResult)
-	local t = {}
+	local T = {}
 	
-	for _, value in ipairs(FilterResult) do
-		if value.Id ~= nil then
-			t[value.Id] = {
-				Artist = value.Artist,
-				AssetId = value.Id,
-				AudioType = value.AudioType,
-				Duration = value.Duration,
-				RecordingCode = value.RecordingCode,
-				Title = value.Title
+	for _, Value in ipairs(FilterResult) do
+		if Value.Id ~= nil then
+			T[Value.Id] = {
+				Artist = Value.Artist,
+				AssetId = Value.Id,
+				AudioType = Value.AudioType,
+				Duration = Value.Duration,
+				RecordingCode = Value.RecordingCode,
+				Title = Value.Title
 			}
 		end
 	end
-	return t
+	return T
 end
 
 return function(SearchKeyword, p1)
@@ -50,15 +53,14 @@ return function(SearchKeyword, p1)
 			end)
 			
 			if Success then
-				local FilterResult = DashModule.filter(AssetService:GetAudioMetadataAsync((DashModule.map(DashModule.filter(Result:GetCurrentPage(), filterCreator), function(p3)
+				local CurrentPage = Result:GetCurrentPage()
+				local FilterResult = DashModule.filter(AssetService:GetAudioMetadataAsync((DashModule.map(DashModule.filter(CurrentPage, filterCreator), function(p3)
 					return p3.Id
 				end))), filterRecordingCode)
 				p2:dispatch(CreationFlowMusicInfoRetrievedModule((formatMusic(FilterResult))))
 				p2:dispatch(MusicSearchRetrievedModule(DashModule.map(FilterResult, function(p3): number
 					return (tonumber(p3.AssetId))
 				end)))
-				
-				return
 			else
 				warn("Failed to retrieve musics: " .. Result)
 			end

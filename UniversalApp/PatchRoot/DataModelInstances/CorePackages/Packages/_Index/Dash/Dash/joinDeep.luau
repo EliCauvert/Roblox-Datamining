@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent
 local NoneModule = require(Parent.None)
 local _ = require(Parent.Types)
 local ForEachModule = require(Parent.forEach)
@@ -15,8 +18,6 @@ local function joinDeep(Tbl, NoneModule1)
 		end
 		if NoneModule1 == NoneModule then
 			Copy[Key] = nil
-			
-			return
 		else
 			Copy[Key] = NoneModule1
 		end

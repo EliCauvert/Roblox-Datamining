@@ -1,4 +1,7 @@
-﻿local function _(Text)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 56.7ms ]]
+
+local function unimplemented(Text) --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("UNIMPLEMENTED ERROR: " .. tostring(Text))
@@ -11,9 +14,9 @@ local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
 local InspectFunction = LuauPolyfillModule.util.inspect
-local DEV = require(Parent.ReactGlobals).__DEV__
-local DISABLEALLWARNINGSEXCEPTPROPVALIDATION = require(Parent.ReactGlobals).__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
-local COMPATWARNINGS = require(Parent.ReactGlobals).__COMPAT_WARNINGS__
+local Dev = require(Parent.ReactGlobals).__DEV__
+local DisableAllWarningsExceptPropValidation = require(Parent.ReactGlobals).__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
+local CompatWarnings = require(Parent.ReactGlobals).__COMPAT_WARNINGS__
 do
 	local _ = require(Parent.Shared)
 	local _ = require(Parent.React)
@@ -70,7 +73,7 @@ local DescribeError = require(Parent.Shared).describeError
 local ShallowEqualFunction = require(Parent.Shared).shallowEqual
 local GetComponentNameFunction = require(Parent.Shared).getComponentName
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local REACTLAZYTYPE = ReactSymbols.REACT_LAZY_TYPE
+local ReactLazyType = ReactSymbols.REACT_LAZY_TYPE
 local _ = ReactSymbols.getIteratorFn
 local ReactStrictModeWarningsNewModule = require(script.Parent["ReactStrictModeWarnings.new"])
 local ReactCurrentFiberModule = require(script.Parent.ReactCurrentFiber)
@@ -116,45 +119,41 @@ local ReadContextFunction = ReactFiberNewContextNewModule.readContext
 local CalculateChangedBitsFunction = ReactFiberNewContextNewModule.calculateChangedBits
 local PrepareToReadContextFunction = ReactFiberNewContextNewModule.prepareToReadContext
 local PushProviderFunction = ReactFiberNewContextNewModule.pushProvider
-local config = {
+local Config = {
 	renderWithHooksRef = nil,
 	bailoutHooksRef = nil,
 	shouldSuspendRef = nil
 }
 
-local _ = function(p1)
-	-- upvalues: config (copy)
-	if not config.shouldSuspendRef then
-		config.shouldSuspendRef = require(script.Parent.ReactFiberReconciler).shouldSuspend
+local function shouldSuspend(p1)
+	-- upvalues: Config (copy)
+	if not Config.shouldSuspendRef then
+		Config.shouldSuspendRef = require(script.Parent.ReactFiberReconciler).shouldSuspend
 	end
-	return config.shouldSuspendRef(p1)
+	return Config.shouldSuspendRef(p1)
 end
 
-local _ = function()
-	-- upvalues: config (copy)
+local function initReactFiberHooks() --[[ Line: 198 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: Config (copy)
 	local ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-	config.renderWithHooksRef = ReactFiberHooksNewModule.renderWithHooks
-	config.bailoutHooksRef = ReactFiberHooksNewModule.bailoutHooks
+	Config.renderWithHooksRef = ReactFiberHooksNewModule.renderWithHooks
+	Config.bailoutHooksRef = ReactFiberHooksNewModule.bailoutHooks
 end
 
 local function renderWithHooks(...)
-	-- upvalues: config (copy)
-	if not config.renderWithHooksRef then
-		local ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-		config.renderWithHooksRef = ReactFiberHooksNewModule.renderWithHooks
-		config.bailoutHooksRef = ReactFiberHooksNewModule.bailoutHooks
+	-- upvalues: Config (copy), initReactFiberHooks (copy)
+	if not Config.renderWithHooksRef then
+		initReactFiberHooks()
 	end
-	return config.renderWithHooksRef(...)
+	return Config.renderWithHooksRef(...)
 end
 
 local function bailoutHooks(...)
-	-- upvalues: config (copy)
-	if not config.bailoutHooksRef then
-		local ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-		config.renderWithHooksRef = ReactFiberHooksNewModule.renderWithHooks
-		config.bailoutHooksRef = ReactFiberHooksNewModule.bailoutHooks
+	-- upvalues: Config (copy), initReactFiberHooks (copy)
+	if not Config.bailoutHooksRef then
+		initReactFiberHooks()
 	end
-	return config.bailoutHooksRef(...)
+	return Config.bailoutHooksRef(...)
 end
 
 local StopProfilerTimerIfRunningFunction = require(script.Parent["ReactProfilerTimer.new"]).stopProfilerTimerIfRunning
@@ -204,11 +203,11 @@ local ConsolePatchingDev = require(Parent.Shared).ConsolePatchingDev
 local DisableLogsFunction = ConsolePatchingDev.disableLogs
 local ReenableLogsFunction = ConsolePatchingDev.reenableLogs
 local ReactCurrentOwner = ReactSharedInternals.ReactCurrentOwner
-local ReactFiberBeginWorkModule = {}
+local Module = {}
 local Callback = nil
 local Callback2 = nil
 local IsNotBitsMatch = false
-local config1 = {
+local DidWarnAboutConfig = {
 	didWarnAboutBadClass = {},
 	didWarnAboutModulePatternComponent = {},
 	didWarnAboutContextTypeOnFunctionComponent = {},
@@ -218,14 +217,14 @@ local config1 = {
 }
 local Callback1 = nil
 
-if DEV then
-	config1.didWarnAboutBadClass = {}
-	config1.didWarnAboutModulePatternComponent = {}
-	config1.didWarnAboutContextTypeOnFunctionComponent = {}
-	config1.didWarnAboutGetDerivedStateOnFunctionComponent = {}
-	config1.didWarnAboutFunctionRefs = {}
-	ReactFiberBeginWorkModule.didWarnAboutReassigningProps = false
-	config1.didWarnAboutDefaultPropsOnFunctionComponent = {}
+if Dev then
+	DidWarnAboutConfig.didWarnAboutBadClass = {}
+	DidWarnAboutConfig.didWarnAboutModulePatternComponent = {}
+	DidWarnAboutConfig.didWarnAboutContextTypeOnFunctionComponent = {}
+	DidWarnAboutConfig.didWarnAboutGetDerivedStateOnFunctionComponent = {}
+	DidWarnAboutConfig.didWarnAboutFunctionRefs = {}
+	Module.didWarnAboutReassigningProps = false
+	DidWarnAboutConfig.didWarnAboutDefaultPropsOnFunctionComponent = {}
 end
 local function reconcileChildren(p1, Current, Children, p2)
 	-- upvalues: MountChildFibersFunction (copy), ReactFeatureFlags (copy), ReconcileChildFibersFunction (copy)
@@ -239,23 +238,21 @@ local function reconcileChildren(p1, Current, Children, p2)
 		
 		if ReconcileChildFibersResult ~= nil or Current.child ~= nil then
 			Current.child = ReconcileChildFibersResult
-			
-			return
 		end
 	else
 		Current.child = ReconcileChildFibersFunction(Current, p1.child, Children, p2)
 	end
 end
 
-local _ = function(p1, p2, p3, p4)
+local function forceUnmountCurrentAndReconcile(p1, Current, RenderResult, p2) --[[ Line: 357 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ReconcileChildFibersFunction (copy)
-	p2.child = ReconcileChildFibersFunction(p2, p1.child, nil, p4)
-	p2.child = ReconcileChildFibersFunction(p2, nil, p3, p4)
+	Current.child = ReconcileChildFibersFunction(Current, p1.child, nil, p2)
+	Current.child = ReconcileChildFibersFunction(Current, nil, RenderResult, p2)
 end
 
 local function updateForwardRef(p1, Current, InitResult, p2, BaseLanes)
-	-- upvalues: DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), renderWithHooks (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), IsNotBitsMatch (ref), bailoutHooks (copy), Callback (ref), PerformedWork (copy), reconcileChildren (copy)
-	if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and Current.type ~= Current.elementType then
+	-- upvalues: Dev (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), PrepareToReadContextFunction (copy), Module (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), renderWithHooks (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), IsNotBitsMatch (ref), bailoutHooks (copy), Callback (ref), PerformedWork (copy), reconcileChildren (copy)
+	if (Dev or DisableAllWarningsExceptPropValidation) and Current.type ~= Current.elementType then
 		local PropTypes = InitResult.propTypes
 		local ValidateProps = InitResult.validateProps
 		
@@ -265,10 +262,10 @@ local function updateForwardRef(p1, Current, InitResult, p2, BaseLanes)
 	end
 	local Render = InitResult.render
 	local Ref = Current.ref
-	PrepareToReadContextFunction(Current, BaseLanes, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+	PrepareToReadContextFunction(Current, BaseLanes, Module.markWorkInProgressReceivedUpdate)
 	local RenderWithHooksResult = nil
 	
-	if DEV then
+	if Dev then
 		ReactCurrentOwner.current = Current
 		SetIsRenderingFunction(true)
 		RenderWithHooksResult = renderWithHooks(p1, Current, Render, p2, Ref, BaseLanes)
@@ -303,21 +300,21 @@ local function updateForwardRef(p1, Current, InitResult, p2, BaseLanes)
 end
 
 local function updateMemoComponent(p1, Return_, InitResult, p2, Lanes, BaseLanes)
-	-- upvalues: IsSimpleFunctionComponentFunction (copy), DEV (copy), ResolveFunctionForHotReloadingFunction (copy), SimpleMemoComponent (copy), Callback1 (ref), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), CreateFiberFromTypeAndPropsFunction (copy), ReactFiberLaneModule (copy), ShallowEqualFunction (copy), Callback (ref), PerformedWork (copy), CreateWorkInProgressFunction (copy)
+	-- upvalues: IsSimpleFunctionComponentFunction (copy), Dev (copy), ResolveFunctionForHotReloadingFunction (copy), SimpleMemoComponent (copy), Callback1 (ref), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), CreateFiberFromTypeAndPropsFunction (copy), ReactFiberLaneModule (copy), ShallowEqualFunction (copy), Callback (ref), PerformedWork (copy), CreateWorkInProgressFunction (copy)
 	if p1 == nil then
 		local Type1 = InitResult.type
 		
 		if IsSimpleFunctionComponentFunction(Type1) and InitResult.compare == nil and InitResult.defaultProps == nil then
-			local ResolveFunctionForHotReloadingResult = if DEV then ResolveFunctionForHotReloadingFunction(Type1) else Type1
+			local ResolveFunctionForHotReloadingResult = if Dev then ResolveFunctionForHotReloadingFunction(Type1) else Type1
 			Return_.tag = SimpleMemoComponent
 			Return_.type = ResolveFunctionForHotReloadingResult
 			
-			if DEV then
+			if Dev then
 				validateFunctionComponentInDev(Return_, Type1)
 			end
 			return Callback1(p1, Return_, ResolveFunctionForHotReloadingResult, p2, Lanes, BaseLanes)
 		else
-			if DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION then
+			if Dev or DisableAllWarningsExceptPropValidation then
 				local PropTypes = nil
 				local ValidateProps = nil
 				
@@ -337,7 +334,7 @@ local function updateMemoComponent(p1, Return_, InitResult, p2, Lanes, BaseLanes
 			return FiberFromTypeAndProps
 		end
 	else
-		if DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION then
+		if Dev or DisableAllWarningsExceptPropValidation then
 			local Type2 = InitResult.type
 			local PropTypes = nil
 			local ValidateProps = nil
@@ -374,11 +371,11 @@ local function updateMemoComponent(p1, Return_, InitResult, p2, Lanes, BaseLanes
 end
 
 Callback1 = function(p1, Current, Type1, PendingProps, Lanes, BaseLanes)
-	-- upvalues: DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), REACTLAZYTYPE (copy), DescribeError (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), ShallowEqualFunction (copy), IsNotBitsMatch (ref), ReactFiberLaneModule (copy), Callback (ref), ForceUpdateForLegacySuspense (copy), NoFlags (copy), Callback2 (ref)
-	if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and Current.type ~= Current.elementType then
+	-- upvalues: Dev (copy), DisableAllWarningsExceptPropValidation (copy), ReactLazyType (copy), DescribeError (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), ShallowEqualFunction (copy), IsNotBitsMatch (ref), ReactFiberLaneModule (copy), Callback (ref), ForceUpdateForLegacySuspense (copy), NoFlags (copy), Callback2 (ref)
+	if (Dev or DisableAllWarningsExceptPropValidation) and Current.type ~= Current.elementType then
 		local ElementType = Current.elementType
 		
-		if ElementType["$$typeof"] == REACTLAZYTYPE then
+		if ElementType["$$typeof"] == ReactLazyType then
 			local Success, Result = xpcall(ElementType._init, DescribeError, ElementType._payload)
 			local Result1 = if Success then Result else nil
 			local PropTypes = nil
@@ -394,9 +391,9 @@ Callback1 = function(p1, Current, Type1, PendingProps, Lanes, BaseLanes)
 		end
 	end
 	if p1 ~= nil then
-		local NoDEV: boolean = not DEV or Current.type == p1.type
+		local NoDev: boolean = not Dev or Current.type == p1.type
 		
-		if ShallowEqualFunction(p1.memoizedProps, PendingProps) and p1.ref == Current.ref and NoDEV then
+		if ShallowEqualFunction(p1.memoizedProps, PendingProps) and p1.ref == Current.ref and NoDev then
 			IsNotBitsMatch = false
 			
 			if not ReactFiberLaneModule.includesSomeLane(BaseLanes, Lanes) then
@@ -480,18 +477,18 @@ function updateProfiler(p1, p2, p3)
 end
 
 do
-	local _ = function(p1, p2)
+	local function markRef(p1, Current) --[[ Line: 819 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: Ref (copy)
-		local Ref1 = p2.ref
+		local Ref1 = Current.ref
 		
 		if p1 == nil and Ref1 ~= nil or p1 ~= nil and p1.ref ~= Ref1 then
-			p2.flags = bit32.bor(p2.flags, Ref)
+			Current.flags = bit32.bor(Current.flags, Ref)
 		end
 	end
 
 	Callback2 = function(p1, Current, Callback1, p2, BaseLanes)
-		-- upvalues: DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), renderWithHooks (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), IsNotBitsMatch (ref), bailoutHooks (copy), Callback (ref), PerformedWork (copy), reconcileChildren (copy)
-		if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and (type(Callback1) ~= "function" and Current.type ~= Current.elementType) then
+		-- upvalues: Dev (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), PrepareToReadContextFunction (copy), Module (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), renderWithHooks (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), IsNotBitsMatch (ref), bailoutHooks (copy), Callback (ref), PerformedWork (copy), reconcileChildren (copy)
+		if (Dev or DisableAllWarningsExceptPropValidation) and (type(Callback1) ~= "function" and Current.type ~= Current.elementType) then
 			local PropTypes = nil
 			local ValidateProps = nil
 			
@@ -504,10 +501,10 @@ do
 			end
 		end
 		local MaskedContext = if DisableLegacyContext then nil else GetMaskedContextFunction(Current, (GetUnmaskedContextFunction(Current, Callback1, true)))
-		PrepareToReadContextFunction(Current, BaseLanes, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+		PrepareToReadContextFunction(Current, BaseLanes, Module.markWorkInProgressReceivedUpdate)
 		local RenderWithHooksResult = nil
 		
-		if DEV then
+		if Dev then
 			ReactCurrentOwner.current = Current
 			SetIsRenderingFunction(true)
 			RenderWithHooksResult = renderWithHooks(p1, Current, Callback1, p2, MaskedContext, BaseLanes)
@@ -540,8 +537,8 @@ do
 	end
 
 	local function updateClassComponent(p1, Current, InitResult, Props, BaseLanes)
-		-- upvalues: DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), Placement (copy), ConstructClassInstanceFunction (copy), MountClassInstanceFunction (copy), ResumeMountClassInstanceFunction (copy), UpdateClassInstanceFunction (copy), Console (copy)
-		if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and Current.type ~= Current.elementType then
+		-- upvalues: Dev (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), PrepareToReadContextFunction (copy), Module (copy), Placement (copy), ConstructClassInstanceFunction (copy), MountClassInstanceFunction (copy), ResumeMountClassInstanceFunction (copy), UpdateClassInstanceFunction (copy), Console (copy)
+		if (Dev or DisableAllWarningsExceptPropValidation) and Current.type ~= Current.elementType then
 			local PropTypes = InitResult.propTypes
 			local ValidateProps = InitResult.validateProps
 			
@@ -556,7 +553,7 @@ do
 		else
 			Flag = false
 		end
-		PrepareToReadContextFunction(Current, BaseLanes, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+		PrepareToReadContextFunction(Current, BaseLanes, Module.markWorkInProgressReceivedUpdate)
 		local ResumeMountClassInstanceResult = nil
 		
 		if Current.stateNode == nil then
@@ -573,26 +570,22 @@ do
 		end
 		local FinishClassComponentResult = finishClassComponent(p1, Current, InitResult, ResumeMountClassInstanceResult, Flag, BaseLanes)
 		
-		if DEV then
+		if Dev then
 			local StateNode = Current.stateNode
 			
 			if ResumeMountClassInstanceResult and StateNode.props ~= Props then
-				if not ReactFiberBeginWorkModule.didWarnAboutReassigningProps then
+				if not Module.didWarnAboutReassigningProps then
 					Console.error("It looks like %s is reassigning its own `this.props` while rendering. This is not supported and can lead to confusing bugs.", GetComponentNameFunction(Current.type) or "a component")
 				end
-				ReactFiberBeginWorkModule.didWarnAboutReassigningProps = true
+				Module.didWarnAboutReassigningProps = true
 			end
 		end
 		return FinishClassComponentResult
 	end
 
 	function finishClassComponent(p1, Current, p2, p3, p4, p5)
-		-- upvalues: Ref (copy), DidCapture (copy), NoFlags (copy), InvalidateContextProviderFunction (copy), Callback (ref), ReactCurrentOwner (copy), EnableProfilerTimer (copy), StopProfilerTimerIfRunningFunction (copy), DEV (copy), SetIsRenderingFunction (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), PerformedWork (copy), ReconcileChildFibersFunction (copy), reconcileChildren (copy)
-		local Ref1 = Current.ref
-		
-		if p1 == nil and Ref1 ~= nil or p1 ~= nil and p1.ref ~= Ref1 then
-			Current.flags = bit32.bor(Current.flags, Ref)
-		end
+		-- upvalues: Ref (copy), DidCapture (copy), NoFlags (copy), InvalidateContextProviderFunction (copy), Callback (ref), ReactCurrentOwner (copy), EnableProfilerTimer (copy), StopProfilerTimerIfRunningFunction (copy), Dev (copy), SetIsRenderingFunction (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), StrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), PerformedWork (copy), ReconcileChildFibersFunction (copy), reconcileChildren (copy), markRef (copy), forceUnmountCurrentAndReconcile (copy)
+		markRef(p1, Current)
 		local IsNotBitsMatch = bit32.band(Current.flags, DidCapture) ~= NoFlags
 		
 		if p3 or IsNotBitsMatch then
@@ -606,7 +599,7 @@ do
 				if EnableProfilerTimer then
 					StopProfilerTimerIfRunningFunction(Current)
 				end
-			elseif DEV then
+			elseif Dev then
 				SetIsRenderingFunction(true)
 				RenderResult = StateNode:render()
 				
@@ -628,8 +621,7 @@ do
 			if p1 == nil or not IsNotBitsMatch then
 				reconcileChildren(p1, Current, RenderResult, p5)
 			else
-				Current.child = ReconcileChildFibersFunction(Current, p1.child, nil, p5)
-				Current.child = ReconcileChildFibersFunction(Current, nil, RenderResult, p5)
+				forceUnmountCurrentAndReconcile(p1, Current, RenderResult, p5)
 			end
 			Current.memoizedState = StateNode.state
 			
@@ -645,7 +637,7 @@ do
 		end
 	end
 
-	local _ = function(p1)
+	local function pushHostRootContext(p1) --[[ Line: 1204 | Recovered 2 calls inlined by the compiler ]]
 		-- upvalues: PushTopLevelContextObjectFunction (copy), PushHostContainerFunction (copy)
 		local StateNode = p1.stateNode
 		
@@ -658,15 +650,8 @@ do
 	end
 
 	local function updateHostRoot(p1, Current, BaseLanes)
-		-- upvalues: PushTopLevelContextObjectFunction (copy), PushHostContainerFunction (copy), InvariantFunction (copy), CloneUpdateQueueFunction (copy), ProcessUpdateQueueFunction (copy), ResetHydrationStateFunction (copy), Callback (ref), EnterHydrationStateFunction (copy), SupportsHydration (copy), SetWorkInProgressVersionFunction (copy), MountChildFibersFunction (copy), Placement (copy), Hydrating (copy), reconcileChildren (copy)
-		local StateNode = Current.stateNode
-		
-		if StateNode.pendingContext then
-			PushTopLevelContextObjectFunction(Current, StateNode.pendingContext, StateNode.pendingContext ~= StateNode.context)
-		elseif StateNode.context then
-			PushTopLevelContextObjectFunction(Current, StateNode.context, false)
-		end
-		PushHostContainerFunction(Current, StateNode.containerInfo)
+		-- upvalues: PushTopLevelContextObjectFunction (copy), PushHostContainerFunction (copy), InvariantFunction (copy), CloneUpdateQueueFunction (copy), ProcessUpdateQueueFunction (copy), ResetHydrationStateFunction (copy), Callback (ref), EnterHydrationStateFunction (copy), SupportsHydration (copy), SetWorkInProgressVersionFunction (copy), MountChildFibersFunction (copy), Placement (copy), Hydrating (copy), reconcileChildren (copy), pushHostRootContext (copy)
+		pushHostRootContext(Current)
 		local UpdateQueue = Current.updateQueue
 		InvariantFunction(p1 ~= nil and UpdateQueue ~= nil, "If the root does not have an updateQueue, we should have already bailed out. This error is likely caused by a bug in React. Please file an issue.")
 		local PendingProps = Current.pendingProps
@@ -681,11 +666,11 @@ do
 			
 			return Callback(p1, Current, BaseLanes)
 		end
-		local StateNode1 = Current.stateNode
+		local StateNode = Current.stateNode
 		
-		if StateNode1.hydrate and EnterHydrationStateFunction(Current) then
+		if StateNode.hydrate and EnterHydrationStateFunction(Current) then
 			if SupportsHydration then
-				local MutableSourceEagerHydrationData = StateNode1.mutableSourceEagerHydrationData
+				local MutableSourceEagerHydrationData = StateNode.mutableSourceEagerHydrationData
 				
 				if MutableSourceEagerHydrationData ~= nil then
 					for i = 1, #MutableSourceEagerHydrationData, 2 do
@@ -708,7 +693,7 @@ do
 	end
 
 	local function updateHostComponent(p2, Current, BaseLanes)
-		-- upvalues: PushHostContextFunction (copy), TryToClaimNextHydratableInstanceFunction (copy), ShouldSetTextContentFunction (copy), ContentReset (copy), PerformedWork (copy), Ref (copy), reconcileChildren (copy)
+		-- upvalues: PushHostContextFunction (copy), TryToClaimNextHydratableInstanceFunction (copy), ShouldSetTextContentFunction (copy), ContentReset (copy), PerformedWork (copy), Ref (copy), reconcileChildren (copy), markRef (copy)
 		PushHostContextFunction(Current)
 		
 		if p2 == nil then
@@ -725,26 +710,22 @@ do
 			Current.flags = bit32.bor(Current.flags, ContentReset)
 		end
 		Current.flags = bit32.bor(Current.flags, PerformedWork)
-		local Ref1 = Current.ref
-		
-		if p2 == nil and Ref1 ~= nil or p2 ~= nil and p2.ref ~= Ref1 then
-			Current.flags = bit32.bor(Current.flags, Ref)
-		end
+		markRef(p2, Current)
 		reconcileChildren(p2, Current, Children, BaseLanes)
 		
 		return Current.child
 	end
 
-	local _ = function(p2, p3)
+	local function updateHostText(p2, Current) --[[ Line: 1338 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: TryToClaimNextHydratableInstanceFunction (copy)
 		if p2 == nil then
-			TryToClaimNextHydratableInstanceFunction(p3)
+			TryToClaimNextHydratableInstanceFunction(Current)
 		end
 		return nil
 	end
 
 	local function mountLazyComponent(p2, Current, ElementType, Lanes, BaseLanes)
-		-- upvalues: Placement (copy), ResolveLazyComponentTagFunction (copy), ResolveDefaultPropsFunction (copy), FunctionComponent (copy), DEV (copy), ResolveFunctionForHotReloadingFunction (copy), Callback2 (ref), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), updateClassComponent (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy), updateForwardRef (copy), MemoComponent (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), updateMemoComponent (copy), REACTLAZYTYPE (copy), InspectFunction (copy), InvariantFunction (copy)
+		-- upvalues: Placement (copy), ResolveLazyComponentTagFunction (copy), ResolveDefaultPropsFunction (copy), FunctionComponent (copy), Dev (copy), ResolveFunctionForHotReloadingFunction (copy), Callback2 (ref), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), updateClassComponent (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy), updateForwardRef (copy), MemoComponent (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), updateMemoComponent (copy), ReactLazyType (copy), InspectFunction (copy), InvariantFunction (copy)
 		if p2 ~= nil then
 			p2.alternate = nil
 			Current.alternate = nil
@@ -758,26 +739,26 @@ do
 		local ResolveDefaultPropsResult = ResolveDefaultPropsFunction(InitResult, PendingProps)
 		
 		if Tag == FunctionComponent then
-			if DEV then
+			if Dev then
 				validateFunctionComponentInDev(Current, InitResult)
 				InitResult = ResolveFunctionForHotReloadingFunction(InitResult)
 				Current.type = InitResult
 			end
 			return (Callback2(nil, Current, InitResult, ResolveDefaultPropsResult, BaseLanes))
 		elseif Tag == ClassComponent then
-			if DEV then
+			if Dev then
 				InitResult = ResolveClassForHotReloadingFunction(InitResult)
 				Current.type = InitResult
 			end
 			return (updateClassComponent(nil, Current, InitResult, ResolveDefaultPropsResult, BaseLanes))
 		elseif Tag == ForwardRef then
-			if DEV then
+			if Dev then
 				InitResult = ResolveForwardRefForHotReloadingFunction(InitResult)
 				Current.type = InitResult
 			end
 			return (updateForwardRef(nil, Current, InitResult, ResolveDefaultPropsResult, BaseLanes))
 		elseif Tag == MemoComponent then
-			if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and Current.type ~= Current.elementType then
+			if (Dev or DisableAllWarningsExceptPropValidation) and Current.type ~= Current.elementType then
 				local PropTypes = InitResult.propTypes
 				local ValidateProps = InitResult.validateProps
 				
@@ -787,25 +768,25 @@ do
 			end
 			return (updateMemoComponent(nil, Current, InitResult, ResolveDefaultPropsFunction(InitResult.type, ResolveDefaultPropsResult), Lanes, BaseLanes))
 		else
-			local v1 = ""
+			local Str = ""
 			
-			if DEV then
-				if InitResult == nil or type(InitResult) ~= "table" or InitResult["$$typeof"] ~= REACTLAZYTYPE then
+			if Dev then
+				if InitResult == nil or type(InitResult) ~= "table" or InitResult["$$typeof"] ~= ReactLazyType then
 					if type(InitResult) == "table" and InitResult["$$typeof"] == nil then
-						v1 = "\n" .. InspectFunction(InitResult)
+						Str = "\n" .. InspectFunction(InitResult)
 					end
 				else
-					v1 = " Did you wrap a component in React.lazy() more than once?"
+					Str = " Did you wrap a component in React.lazy() more than once?"
 				end
 			end
-			InvariantFunction(false, "Element type is invalid. Received a promise that resolves to: %s. Lazy element type must resolve to a class or function.%s", tostring(InitResult), v1)
+			InvariantFunction(false, "Element type is invalid. Received a promise that resolves to: %s. Lazy element type must resolve to a class or function.%s", tostring(InitResult), Str)
 			
 			return nil
 		end
 	end
 
 	function mountIncompleteClassComponent(p2, p3, p4, p5, p6)
-		-- upvalues: Placement (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), ConstructClassInstanceFunction (copy), MountClassInstanceFunction (copy)
+		-- upvalues: Placement (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), PrepareToReadContextFunction (copy), Module (copy), ConstructClassInstanceFunction (copy), MountClassInstanceFunction (copy)
 		if p2 ~= nil then
 			p2.alternate = nil
 			p3.alternate = nil
@@ -820,7 +801,7 @@ do
 		else
 			Flag = false
 		end
-		PrepareToReadContextFunction(p3, p6, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+		PrepareToReadContextFunction(p3, p6, Module.markWorkInProgressReceivedUpdate)
 		ConstructClassInstanceFunction(p3, p4, p5)
 		MountClassInstanceFunction(p3, p4, p5, p6)
 		
@@ -828,7 +809,7 @@ do
 	end
 
 	local function mountIndeterminateComponent(p2, Current, Callback, BaseLanes)
-		-- upvalues: Placement (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), DEV (copy), GetComponentNameFunction (copy), config1 (copy), Console (copy), StrictMode (copy), ReactStrictModeWarningsNewModule (copy), SetIsRenderingFunction (copy), ReactCurrentOwner (copy), renderWithHooks (copy), PerformedWork (copy), DisableModulePatternComponents (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), InitializeUpdateQueueFunction (copy), ApplyDerivedStateFromPropsFunction (copy), AdoptClassInstanceFunction (copy), MountClassInstanceFunction (copy), FunctionComponent (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), MountChildFibersFunction (copy)
+		-- upvalues: Placement (copy), DisableLegacyContext (copy), GetUnmaskedContextFunction (copy), GetMaskedContextFunction (copy), PrepareToReadContextFunction (copy), Module (copy), Dev (copy), GetComponentNameFunction (copy), DidWarnAboutConfig (copy), Console (copy), StrictMode (copy), ReactStrictModeWarningsNewModule (copy), SetIsRenderingFunction (copy), ReactCurrentOwner (copy), renderWithHooks (copy), PerformedWork (copy), DisableModulePatternComponents (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), InitializeUpdateQueueFunction (copy), ApplyDerivedStateFromPropsFunction (copy), AdoptClassInstanceFunction (copy), MountClassInstanceFunction (copy), FunctionComponent (copy), DebugRenderPhaseSideEffectsForStrictMode (copy), DisableLogsFunction (copy), DescribeError (copy), ReenableLogsFunction (copy), MountChildFibersFunction (copy)
 		if p2 ~= nil then
 			p2.alternate = nil
 			Current.alternate = nil
@@ -836,16 +817,16 @@ do
 		end
 		local PendingProps = Current.pendingProps
 		local MaskedContext = if DisableLegacyContext then nil else GetMaskedContextFunction(Current, (GetUnmaskedContextFunction(Current, Callback, false)))
-		PrepareToReadContextFunction(Current, BaseLanes, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+		PrepareToReadContextFunction(Current, BaseLanes, Module.markWorkInProgressReceivedUpdate)
 		local RenderWithHooksResult = nil
 		
-		if DEV then
+		if Dev then
 			if type(Callback) == "table" and type(Callback.render) == "function" then
 				local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 				
-				if not config1.didWarnAboutBadClass[ComponentName] then
+				if not DidWarnAboutConfig.didWarnAboutBadClass[ComponentName] then
 					Console.error("The <%s /> component appears to have a render method, but doesn't extend React.Component. This is likely to cause errors. Change %s to extend React.Component instead.", ComponentName, ComponentName)
-					config1.didWarnAboutBadClass[ComponentName] = true
+					DidWarnAboutConfig.didWarnAboutBadClass[ComponentName] = true
 				end
 			end
 			if bit32.band(Current.mode, StrictMode) ~= 0 then
@@ -861,18 +842,18 @@ do
 		Current.flags = bit32.bor(Current.flags, PerformedWork)
 		local ValueType = type(RenderWithHooksResult)
 		
-		if DEV and RenderWithHooksResult ~= nil and ValueType == "table" and type(RenderWithHooksResult.render) == "function" and RenderWithHooksResult["$$typeof"] == nil then
+		if Dev and RenderWithHooksResult ~= nil and ValueType == "table" and type(RenderWithHooksResult.render) == "function" and RenderWithHooksResult["$$typeof"] == nil then
 			local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 			
-			if not config1.didWarnAboutModulePatternComponent[ComponentName] then
+			if not DidWarnAboutConfig.didWarnAboutModulePatternComponent[ComponentName] then
 				Console.error("The <%s /> component appears to be a function component that returns a class instance. Change %s to a class that extends React.Component instead. ", ComponentName, ComponentName)
-				config1.didWarnAboutModulePatternComponent[ComponentName] = true
+				DidWarnAboutConfig.didWarnAboutModulePatternComponent[ComponentName] = true
 			end
 		end
 		if DisableModulePatternComponents or RenderWithHooksResult == nil or ValueType ~= "table" or type(RenderWithHooksResult.render) ~= "function" or RenderWithHooksResult["$$typeof"] ~= nil then
 			Current.tag = FunctionComponent
 			
-			if DEV then
+			if Dev then
 				if DisableLegacyContext and Callback.contextTypes then
 					Console.error("%s uses the legacy contextTypes API which is no longer supported. Use React.createContext() with React.useContext() instead.", GetComponentNameFunction(Callback) or "Unknown")
 				end
@@ -890,17 +871,17 @@ do
 			end
 			Current.child = MountChildFibersFunction(Current, nil, RenderWithHooksResult, BaseLanes)
 			
-			if DEV then
+			if Dev then
 				validateFunctionComponentInDev(Current, Callback)
 			end
 			return Current.child
 		else
-			if DEV then
+			if Dev then
 				local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 				
-				if not config1.didWarnAboutModulePatternComponent[ComponentName] then
+				if not DidWarnAboutConfig.didWarnAboutModulePatternComponent[ComponentName] then
 					Console.error("The <%s /> component appears to be a function component that returns a class instance. " .. "Change %s to a class that extends React.Component instead. " .. ComponentName, ComponentName)
-					config1.didWarnAboutModulePatternComponent[ComponentName] = true
+					DidWarnAboutConfig.didWarnAboutModulePatternComponent[ComponentName] = true
 				end
 			end
 			Current.tag = ClassComponent
@@ -929,8 +910,8 @@ do
 	end
 
 	function validateFunctionComponentInDev(p2, Callback)
-		-- upvalues: DEV (copy), GetCurrentFiberOwnerNameInDevOrNullFunction (copy), config1 (copy), Console (copy), WarnAboutDefaultPropsOnFunctionComponents (copy), GetComponentNameFunction (copy)
-		if DEV then
+		-- upvalues: Dev (copy), GetCurrentFiberOwnerNameInDevOrNullFunction (copy), DidWarnAboutConfig (copy), Console (copy), WarnAboutDefaultPropsOnFunctionComponents (copy), GetComponentNameFunction (copy)
+		if Dev then
 			if p2.ref ~= nil then
 				local Text = ""
 				local CurrentFiberOwnerNameInDevOrNull = GetCurrentFiberOwnerNameInDevOrNullFunction()
@@ -944,33 +925,33 @@ do
 				if DebugSource then
 					CurrentFiberOwnerNameInDevOrNull1 = DebugSource.fileName .. ":" .. DebugSource.lineNumber
 				end
-				if not config1.didWarnAboutFunctionRefs[CurrentFiberOwnerNameInDevOrNull1] then
-					config1.didWarnAboutFunctionRefs[CurrentFiberOwnerNameInDevOrNull1] = true
+				if not DidWarnAboutConfig.didWarnAboutFunctionRefs[CurrentFiberOwnerNameInDevOrNull1] then
+					DidWarnAboutConfig.didWarnAboutFunctionRefs[CurrentFiberOwnerNameInDevOrNull1] = true
 					Console.error("Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s", Text)
 				end
 			end
 			if WarnAboutDefaultPropsOnFunctionComponents and type(Callback) ~= "function" and Callback.defaultProps ~= nil then
 				local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 				
-				if not config1.didWarnAboutDefaultPropsOnFunctionComponent[ComponentName] then
+				if not DidWarnAboutConfig.didWarnAboutDefaultPropsOnFunctionComponent[ComponentName] then
 					Console.error("%s: Support for defaultProps will be removed from function components in a future major release.", ComponentName)
-					config1.didWarnAboutDefaultPropsOnFunctionComponent[ComponentName] = true
+					DidWarnAboutConfig.didWarnAboutDefaultPropsOnFunctionComponent[ComponentName] = true
 				end
 			end
 			if type(Callback) ~= "function" and Callback.getDerivedStateFromProps ~= nil and type(Callback.getDerivedStateFromProps) == "function" then
 				local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 				
-				if not config1.didWarnAboutGetDerivedStateOnFunctionComponent[ComponentName] then
+				if not DidWarnAboutConfig.didWarnAboutGetDerivedStateOnFunctionComponent[ComponentName] then
 					Console.error("%s: Function components do not support getDerivedStateFromProps.", ComponentName)
-					config1.didWarnAboutGetDerivedStateOnFunctionComponent[ComponentName] = true
+					DidWarnAboutConfig.didWarnAboutGetDerivedStateOnFunctionComponent[ComponentName] = true
 				end
 			end
 			if type(Callback) ~= "function" and Callback.contextType ~= nil and type(Callback.contextType) == "table" then
 				local ComponentName = GetComponentNameFunction(Callback) or "Unknown"
 				
-				if not config1.didWarnAboutContextTypeOnFunctionComponent[ComponentName] then
+				if not DidWarnAboutConfig.didWarnAboutContextTypeOnFunctionComponent[ComponentName] then
 					Console.error("%s: Function components do not support contextType.", ComponentName)
-					config1.didWarnAboutContextTypeOnFunctionComponent[ComponentName] = true
+					DidWarnAboutConfig.didWarnAboutContextTypeOnFunctionComponent[ComponentName] = true
 				end
 			end
 		end
@@ -981,42 +962,46 @@ do
 		retryLane = ReactFiberLaneModule.NoLane
 	}
 
-	local _ = function(BaseLanes)
+	local function mountSuspenseOffscreenState(BaseLanes)
 		return { baseLanes = BaseLanes }
 	end
 
-	local _ = function(p2, p3)
+	local function updateSuspenseOffscreenState(p2, p3)
 		-- upvalues: ReactFiberLaneModule (copy)
 		return {
 			baseLanes = ReactFiberLaneModule.mergeLanes(p2.baseLanes, p3)
 		}
 	end
 
-	local _ = function(p2, p3, _, _)
+	local function shouldRemainOnFallback(p2, p3, _, _)
 		-- upvalues: HasSuspenseContextFunction (copy), ForceSuspenseFallback (copy)
-		return (p3 == nil or p3.memoizedState ~= nil) and HasSuspenseContextFunction(p2, ForceSuspenseFallback)
+		if p3 == nil or p3.memoizedState ~= nil then
+			return HasSuspenseContextFunction(p2, ForceSuspenseFallback)
+		else
+			return false
+		end
 	end
 
-	local _ = function(p2, p3)
+	local function getRemainingWorkInPrimaryTree(p2, p3)
 		-- upvalues: ReactFiberLaneModule (copy)
 		return ReactFiberLaneModule.removeLanes(p2.childLanes, p3)
 	end
 
-	local Callback7 = nil
-	local Callback3 = nil
 	local Callback6 = nil
-	local Callback5 = nil
+	local Callback3 = nil
 	local Callback4 = nil
+	local Callback5 = nil
+	local Callback7 = nil
 
 	local function updateSuspenseComponent(p2, Return, BaseLanes)
-		-- upvalues: DEV (copy), config (copy), DidCapture (copy), SuspenseStackCursor (copy), NoFlags (copy), HasSuspenseContextFunction (copy), ForceSuspenseFallback (copy), AddSubtreeSuspenseContextFunction (copy), InvisibleParentSuspenseContext (copy), SetDefaultShallowSuspenseContextFunction (copy), PushSuspenseContextFunction (copy), TryToClaimNextHydratableInstanceFunction (copy), EnableSuspenseServerRenderer (copy), Callback3 (ref), MemoizedState (copy), ReactFiberLaneModule (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy), Callback6 (ref), Callback4 (ref), Callback5 (ref), Callback7 (ref)
+		-- upvalues: Dev (copy), Config (copy), DidCapture (copy), SuspenseStackCursor (copy), NoFlags (copy), HasSuspenseContextFunction (copy), ForceSuspenseFallback (copy), AddSubtreeSuspenseContextFunction (copy), InvisibleParentSuspenseContext (copy), SetDefaultShallowSuspenseContextFunction (copy), PushSuspenseContextFunction (copy), TryToClaimNextHydratableInstanceFunction (copy), EnableSuspenseServerRenderer (copy), Callback3 (ref), MemoizedState (copy), ReactFiberLaneModule (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy), Callback4 (ref), Callback7 (ref), Callback5 (ref), Callback6 (ref)
 		local PendingProps = Return.pendingProps
 		
-		if DEV then
-			if not config.shouldSuspendRef then
-				config.shouldSuspendRef = require(script.Parent.ReactFiberReconciler).shouldSuspend
+		if Dev then
+			if not Config.shouldSuspendRef then
+				Config.shouldSuspendRef = require(script.Parent.ReactFiberReconciler).shouldSuspend
 			end
-			if config.shouldSuspendRef(Return) then
+			if Config.shouldSuspendRef(Return) then
 				Return.flags = bit32.bor(Return.flags, DidCapture)
 			end
 		end
@@ -1058,7 +1043,7 @@ do
 				return (mountSuspenseFallbackChildren(Return, Children, Fallback, BaseLanes))
 			end
 			if PendingProps.unstable_expectedLoadTime == nil or type(PendingProps.unstable_expectedLoadTime) ~= "number" then
-				return Callback6(Return, Children, BaseLanes)
+				return Callback4(Return, Children, BaseLanes)
 			end
 			local MountSuspenseFallbackChildrenResult = mountSuspenseFallbackChildren(Return, Children, Fallback, BaseLanes)
 			Return.child.memoizedState = { baseLanes = BaseLanes }
@@ -1074,11 +1059,12 @@ do
 			
 			if MemoizedState1 == nil then
 				if not Flag then
+					local CallbackResult3 = Callback6(p2, Return, PendingProps.children, BaseLanes)
 					Return.memoizedState = nil
 					
-					return (Callback7(p2, Return, PendingProps.children, BaseLanes))
+					return CallbackResult3
 				end
-				local CallbackResult1 = Callback5(p2, Return, PendingProps.children, PendingProps.fallback, BaseLanes)
+				local CallbackResult2 = Callback5(p2, Return, PendingProps.children, PendingProps.fallback, BaseLanes)
 				local Child = Return.child
 				local MemoizedState4 = p2.child.memoizedState
 				
@@ -1092,19 +1078,20 @@ do
 				Child.childLanes = ReactFiberLaneModule.removeLanes(p2.childLanes, BaseLanes)
 				Return.memoizedState = MemoizedState
 				
-				return CallbackResult1
+				return CallbackResult2
 			else
 				if EnableSuspenseServerRenderer then
 					local Dehydrated = MemoizedState1.dehydrated
 					
 					if Dehydrated ~= nil then
 						if not IsNotBitsMatch then
-							return Callback4(p2, Return, Dehydrated, MemoizedState1, BaseLanes)
+							return Callback7(p2, Return, Dehydrated, MemoizedState1, BaseLanes)
 						elseif Return.memoizedState == nil then
+							local MountSuspenseFallbackAfterRetryWithoutHydratingResult = mountSuspenseFallbackAfterRetryWithoutHydrating(p2, Return, PendingProps.children, PendingProps.fallback, BaseLanes)
 							Return.child.memoizedState = { baseLanes = BaseLanes }
 							Return.memoizedState = MemoizedState
 							
-							return (mountSuspenseFallbackAfterRetryWithoutHydrating(p2, Return, PendingProps.children, PendingProps.fallback, BaseLanes))
+							return MountSuspenseFallbackAfterRetryWithoutHydratingResult
 						else
 							Return.child = p2.child
 							Return.flags = bit32.bor(Return.flags, DidCapture)
@@ -1114,9 +1101,10 @@ do
 					end
 				end
 				if not Flag then
+					local CallbackResult1 = Callback6(p2, Return, PendingProps.children, BaseLanes)
 					Return.memoizedState = nil
 					
-					return (Callback7(p2, Return, PendingProps.children, BaseLanes))
+					return CallbackResult1
 				end
 				local CallbackResult = Callback5(p2, Return, PendingProps.children, PendingProps.fallback, BaseLanes)
 				local Child = Return.child
@@ -1137,7 +1125,7 @@ do
 		end
 	end
 
-	Callback6 = function(Return, Children, BaseLanes)
+	Callback4 = function(Return, Children, BaseLanes)
 		-- upvalues: CreateFiberFromOffscreenFunction (copy)
 		local FiberFromOffscreen = CreateFiberFromOffscreenFunction({ mode = "visible", children = Children }, Return.mode, BaseLanes, nil)
 		FiberFromOffscreen.return_ = Return
@@ -1178,12 +1166,12 @@ do
 		return FiberFromFragment
 	end
 
-	local _ = function(p2, p3)
+	local function createWorkInProgressOffscreenFiber(p2, p3)
 		-- upvalues: CreateWorkInProgressFunction (copy)
 		return CreateWorkInProgressFunction(p2, p3)
 	end
 
-	Callback7 = function(p2, Return, Children, BaseLanes)
+	Callback6 = function(p2, Return, Children, BaseLanes)
 		-- upvalues: CreateWorkInProgressFunction (copy), BlockingMode (copy), NoMode (copy), Deletion (copy)
 		local Child = p2.child
 		local Sibling = Child.sibling
@@ -1249,10 +1237,10 @@ do
 		return WorkInProgress1
 	end
 
-	local _ = function(p2, Return, p3)
-		-- upvalues: ReconcileChildFibersFunction (copy), Callback6 (ref), Placement (copy)
+	local function retrySuspenseComponentWithoutHydrating(p2, Return, p3) --[[ Line: 2371 | Recovered 4 calls inlined by the compiler ]]
+		-- upvalues: ReconcileChildFibersFunction (copy), Callback4 (ref), Placement (copy)
 		ReconcileChildFibersFunction(Return, p2.child, nil, p3)
-		local CallbackResult = Callback6(Return, Return.pendingProps.children, p3)
+		local CallbackResult = Callback4(Return, Return.pendingProps.children, p3)
 		CallbackResult.flags = bit32.bor(CallbackResult.flags, Placement)
 		Return.memoizedState = nil
 		
@@ -1277,9 +1265,9 @@ do
 	end
 
 	Callback3 = function(p2, Dehydrated, _)
-		-- upvalues: BlockingMode (copy), NoMode (copy), DEV (copy), Console (copy), ReactFiberLaneModule (copy), IsSuspenseInstanceFallbackFunction (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy)
+		-- upvalues: BlockingMode (copy), NoMode (copy), Dev (copy), Console (copy), ReactFiberLaneModule (copy), IsSuspenseInstanceFallbackFunction (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy)
 		if bit32.band(p2.mode, BlockingMode) == NoMode then
-			if DEV then
+			if Dev then
 				Console.error("Cannot hydrate Suspense in legacy mode. Switch fromReactDOM.hydrate(element, container) to ReactDOM.createBlockingRoot(container, { hydrate: true }).render(element) or remove the Suspense componentsthe server rendered components.")
 			end
 			p2.lanes = ReactFiberLaneModule.laneToLanes(ReactFiberLaneModule.SyncLane)
@@ -1298,33 +1286,18 @@ do
 		return nil
 	end
 
-	Callback4 = function(p2, Return, Dehydrated, MemoizedState, BaseLanes)
-		-- upvalues: WarnIfHydratingFunction (copy), GetExecutionContextFunction (copy), RetryAfterError (copy), NoContext (copy), ReconcileChildFibersFunction (copy), Callback6 (ref), Placement (copy), BlockingMode (copy), NoMode (copy), IsSuspenseInstanceFallbackFunction (copy), ReactFiberLaneModule (copy), IsNotBitsMatch (ref), GetWorkInProgressRootFunction (copy), ScheduleUpdateOnFiberFunction (copy), RenderDidSuspendDelayIfPossibleFunction (copy), IsSuspenseInstancePendingFunction (copy), DidCapture (copy), RetryDehydratedSuspenseBoundaryFunction (copy), EnableSchedulerTracing (copy), UnstableWrap (ref), Parent (copy), RegisterSuspenseInstanceRetryFunction (copy), ReenterHydrationStateFromDehydratedSuspenseInstanceFunction (copy), Hydrating (copy)
+	Callback7 = function(p2, Return, Dehydrated, MemoizedState, BaseLanes)
+		-- upvalues: WarnIfHydratingFunction (copy), GetExecutionContextFunction (copy), RetryAfterError (copy), NoContext (copy), ReconcileChildFibersFunction (copy), Callback4 (ref), Placement (copy), BlockingMode (copy), NoMode (copy), IsSuspenseInstanceFallbackFunction (copy), ReactFiberLaneModule (copy), IsNotBitsMatch (ref), GetWorkInProgressRootFunction (copy), ScheduleUpdateOnFiberFunction (copy), RenderDidSuspendDelayIfPossibleFunction (copy), IsSuspenseInstancePendingFunction (copy), DidCapture (copy), RetryDehydratedSuspenseBoundaryFunction (copy), EnableSchedulerTracing (copy), UnstableWrap (ref), Parent (copy), RegisterSuspenseInstanceRetryFunction (copy), ReenterHydrationStateFromDehydratedSuspenseInstanceFunction (copy), Hydrating (copy), retrySuspenseComponentWithoutHydrating (copy)
 		WarnIfHydratingFunction()
 		
 		if bit32.band(GetExecutionContextFunction(), RetryAfterError) ~= NoContext then
-			ReconcileChildFibersFunction(Return, p2.child, nil, BaseLanes)
-			local CallbackResult = Callback6(Return, Return.pendingProps.children, BaseLanes)
-			CallbackResult.flags = bit32.bor(CallbackResult.flags, Placement)
-			Return.memoizedState = nil
-			
-			return CallbackResult
+			return retrySuspenseComponentWithoutHydrating(p2, Return, BaseLanes)
 		end
 		if bit32.band(Return.mode, BlockingMode) == NoMode then
-			ReconcileChildFibersFunction(Return, p2.child, nil, BaseLanes)
-			local CallbackResult = Callback6(Return, Return.pendingProps.children, BaseLanes)
-			CallbackResult.flags = bit32.bor(CallbackResult.flags, Placement)
-			Return.memoizedState = nil
-			
-			return CallbackResult
+			return retrySuspenseComponentWithoutHydrating(p2, Return, BaseLanes)
 		end
 		if IsSuspenseInstanceFallbackFunction(Dehydrated) then
-			ReconcileChildFibersFunction(Return, p2.child, nil, BaseLanes)
-			local CallbackResult = Callback6(Return, Return.pendingProps.children, BaseLanes)
-			CallbackResult.flags = bit32.bor(CallbackResult.flags, Placement)
-			Return.memoizedState = nil
-			
-			return CallbackResult
+			return retrySuspenseComponentWithoutHydrating(p2, Return, BaseLanes)
 		end
 		local IncludesSomeLaneResult = ReactFiberLaneModule.includesSomeLane(BaseLanes, p2.childLanes)
 		
@@ -1340,16 +1313,12 @@ do
 				end
 			end
 			RenderDidSuspendDelayIfPossibleFunction()
-			ReconcileChildFibersFunction(Return, p2.child, nil, BaseLanes)
-			local CallbackResult = Callback6(Return, Return.pendingProps.children, BaseLanes)
-			CallbackResult.flags = bit32.bor(CallbackResult.flags, Placement)
-			Return.memoizedState = nil
 			
-			return CallbackResult
+			return retrySuspenseComponentWithoutHydrating(p2, Return, BaseLanes)
 		else
 			if not IsSuspenseInstancePendingFunction(Dehydrated) then
 				ReenterHydrationStateFromDehydratedSuspenseInstanceFunction(Return, Dehydrated)
-				local CallbackResult = Callback6(Return, Return.pendingProps.children, BaseLanes)
+				local CallbackResult = Callback4(Return, Return.pendingProps.children, BaseLanes)
 				CallbackResult.flags = bit32.bor(CallbackResult.flags, Hydrating)
 				
 				return CallbackResult
@@ -1357,7 +1326,7 @@ do
 			Return.flags = bit32.bor(Return.flags, DidCapture)
 			Return.child = p2.child
 			
-			local function v260()
+			local function v254()
 				-- upvalues: RetryDehydratedSuspenseBoundaryFunction (upval), p2 (copy)
 				return RetryDehydratedSuspenseBoundaryFunction(p2)
 			end
@@ -1366,9 +1335,9 @@ do
 				if UnstableWrap == nil then
 					UnstableWrap = require(Parent.Scheduler).tracing.unstable_wrap
 				end
-				v260 = UnstableWrap(v260)
+				v254 = UnstableWrap(v254)
 			end
-			RegisterSuspenseInstanceRetryFunction(Dehydrated, v260)
+			RegisterSuspenseInstanceRetryFunction(Dehydrated, v254)
 			
 			return nil
 		end
@@ -1390,13 +1359,13 @@ do
 	local Flag = false
 
 	local function updateContextProvider(p2, Current, BaseLanes)
-		-- upvalues: DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), Array (copy), Object (copy), Flag (ref), Console (copy), CheckPropTypesFunction (copy), PushProviderFunction (copy), CalculateChangedBitsFunction (copy), HasContextChangedFunction (copy), Callback (ref), PropagateContextChangeFunction (copy), reconcileChildren (copy)
+		-- upvalues: Dev (copy), DisableAllWarningsExceptPropValidation (copy), Array (copy), Object (copy), Flag (ref), Console (copy), CheckPropTypesFunction (copy), PushProviderFunction (copy), CalculateChangedBitsFunction (copy), HasContextChangedFunction (copy), Callback (ref), PropagateContextChangeFunction (copy), reconcileChildren (copy)
 		local Context = Current.type._context
 		local PendingProps = Current.pendingProps
 		local MemoizedProps = Current.memoizedProps
 		local Value = PendingProps.value
 		
-		if DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION then
+		if Dev or DisableAllWarningsExceptPropValidation then
 			if Array.indexOf(Object.keys(PendingProps), "value") < 1 and not Flag then
 				Flag = true
 				Console.error("The `value` prop is required for the `<Context.Provider>`. Did you misspell it or forget to pass it?")
@@ -1424,19 +1393,19 @@ do
 		return Current.child
 	end
 
-	local config2 = {
+	local Flags = {
 		usingContextAsConsumer = false,
 		usingLegacyConsumer = false
 	}
 
 	function updateContextConsumer(p2, Current, p3)
-		-- upvalues: DEV (copy), config2 (copy), Console (copy), COMPATWARNINGS (copy), PrepareToReadContextFunction (copy), ReactFiberBeginWorkModule (copy), ReadContextFunction (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), PerformedWork (copy), reconcileChildren (copy)
+		-- upvalues: Dev (copy), Flags (copy), Console (copy), CompatWarnings (copy), PrepareToReadContextFunction (copy), Module (copy), ReadContextFunction (copy), ReactCurrentOwner (copy), SetIsRenderingFunction (copy), PerformedWork (copy), reconcileChildren (copy)
 		local Type1 = Current.type
 		
-		if DEV then
+		if Dev then
 			if Type1._context == nil then
-				if Type1 ~= Type1.Consumer and not config2.usingContextAsConsumer then
-					config2.usingContextAsConsumer = true
+				if Type1 ~= Type1.Consumer and not Flags.usingContextAsConsumer then
+					Flags.usingContextAsConsumer = true
 					Console.error("Rendering <Context> directly is not supported and will be removed in a future major release. Did you mean to render <Context.Consumer> instead?")
 				end
 			else
@@ -1447,22 +1416,22 @@ do
 		local RenderFunction = nil
 		
 		if PendingProps.render then
-			if DEV and COMPATWARNINGS and not config2.usingLegacyConsumer then
-				config2.usingLegacyConsumer = true
+			if Dev and CompatWarnings and not Flags.usingLegacyConsumer then
+				Flags.usingLegacyConsumer = true
 				Console.warn("Your Context.Consumer component is using legacy Roact syntax, which won't be supported in future versions of Roact. \nPlease provide no props and supply the 'render' function as a child (the 3rd argument of createElement). For example: \n       createElement(ContextConsumer, {render = function(...) end})\nbecomes:\n       createElement(ContextConsumer, nil, function(...) end)\nFor more info, reference the React documentation here: \nhttps://reactjs.org/docs/context.html#contextconsumer")
 			end
 			RenderFunction = PendingProps.render
 		else
 			RenderFunction = PendingProps.children
 		end
-		if DEV and type(RenderFunction) ~= "function" then
+		if Dev and type(RenderFunction) ~= "function" then
 			Console.error("A context consumer was rendered with multiple children, or a child that isn't a function. A context consumer expects a single child that is a function. If you did pass a function, make sure there is no trailing or leading whitespace around it.")
 		end
-		PrepareToReadContextFunction(Current, p3, ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate)
+		PrepareToReadContextFunction(Current, p3, Module.markWorkInProgressReceivedUpdate)
 		local Context = ReadContextFunction(Type1, PendingProps.unstable_observedBits)
 		local RenderResult = nil
 		
-		if DEV then
+		if Dev then
 			ReactCurrentOwner.current = Current
 			SetIsRenderingFunction(true)
 			RenderResult = RenderFunction(Context)
@@ -1476,7 +1445,7 @@ do
 		return Current.child
 	end
 
-	function ReactFiberBeginWorkModule.markWorkInProgressReceivedUpdate()
+	function Module.markWorkInProgressReceivedUpdate()
 		-- upvalues: IsNotBitsMatch (ref)
 		IsNotBitsMatch = true
 	end
@@ -1501,8 +1470,8 @@ do
 	end
 
 	function remountFiber(p2, Child, Child1)
-		-- upvalues: DEV (copy), Deletion (copy), Placement (copy)
-		if not DEV then
+		-- upvalues: Dev (copy), Deletion (copy), Placement (copy)
+		if not Dev then
 			error("Did not expect this call in production. This is a bug in React. Please file an issue.")
 			
 			return
@@ -1551,30 +1520,23 @@ do
 		return Child1
 	end
 
-	function ReactFiberBeginWorkModule.beginWork(p3, Current, BaseLanes)
-		-- upvalues: DEV (copy), CreateFiberFromTypeAndPropsFunction (copy), HasContextChangedFunction (copy), IsNotBitsMatch (ref), ReactFiberLaneModule (copy), HostRoot (copy), PushTopLevelContextObjectFunction (copy), PushHostContainerFunction (copy), ResetHydrationStateFunction (copy), HostComponent (copy), PushHostContextFunction (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), HostPortal (copy), ContextProvider (copy), PushProviderFunction (copy), Profiler (copy), EnableProfilerTimer (copy), SuspenseComponent (copy), EnableSuspenseServerRenderer (copy), PushSuspenseContextFunction (copy), SetDefaultShallowSuspenseContextFunction (copy), SuspenseStackCursor (copy), DidCapture (copy), updateSuspenseComponent (copy), Callback (ref), SuspenseListComponent (copy), OffscreenComponent (copy), LegacyHiddenComponent (copy), updateOffscreenComponent (copy), ForceUpdateForLegacySuspense (copy), NoFlags (copy), ReactWorkTagsModule (copy), mountIndeterminateComponent (copy), LazyComponent (copy), mountLazyComponent (copy), FunctionComponent (copy), ResolveDefaultPropsFunction (copy), Callback2 (ref), updateClassComponent (copy), updateHostRoot (copy), updateHostComponent (copy), HostText (copy), TryToClaimNextHydratableInstanceFunction (copy), ForwardRef (copy), updateForwardRef (copy), Fragment (copy), Mode (copy), updateContextProvider (copy), ContextConsumer (copy), MemoComponent (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), updateMemoComponent (copy), SimpleMemoComponent (copy), Callback1 (ref), IncompleteClassComponent (copy), updateOffscreenComponent (copy), InvariantFunction (copy)
+	function Module.beginWork(p3, Current, BaseLanes)
+		-- upvalues: Dev (copy), CreateFiberFromTypeAndPropsFunction (copy), HasContextChangedFunction (copy), IsNotBitsMatch (ref), ReactFiberLaneModule (copy), HostRoot (copy), PushTopLevelContextObjectFunction (copy), PushHostContainerFunction (copy), ResetHydrationStateFunction (copy), HostComponent (copy), PushHostContextFunction (copy), ClassComponent (copy), IsContextProviderFunction (copy), PushContextProviderFunction (copy), HostPortal (copy), ContextProvider (copy), PushProviderFunction (copy), Profiler (copy), EnableProfilerTimer (copy), SuspenseComponent (copy), EnableSuspenseServerRenderer (copy), PushSuspenseContextFunction (copy), SetDefaultShallowSuspenseContextFunction (copy), SuspenseStackCursor (copy), DidCapture (copy), updateSuspenseComponent (copy), Callback (ref), SuspenseListComponent (copy), OffscreenComponent (copy), LegacyHiddenComponent (copy), updateOffscreenComponent (copy), ForceUpdateForLegacySuspense (copy), NoFlags (copy), ReactWorkTagsModule (copy), mountIndeterminateComponent (copy), LazyComponent (copy), mountLazyComponent (copy), FunctionComponent (copy), ResolveDefaultPropsFunction (copy), Callback2 (ref), updateClassComponent (copy), updateHostRoot (copy), updateHostComponent (copy), HostText (copy), TryToClaimNextHydratableInstanceFunction (copy), ForwardRef (copy), updateForwardRef (copy), Fragment (copy), Mode (copy), updateContextProvider (copy), ContextConsumer (copy), MemoComponent (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), GetComponentNameFunction (copy), updateMemoComponent (copy), SimpleMemoComponent (copy), Callback1 (ref), IncompleteClassComponent (copy), updateOffscreenComponent (copy), InvariantFunction (copy), pushHostRootContext (copy), updateHostText (copy), unimplemented (copy)
 		local Lanes = Current.lanes
 		
-		if DEV and Current._debugNeedsRemount and p3 ~= nil then
+		if Dev and Current._debugNeedsRemount and p3 ~= nil then
 			return remountFiber(p3, Current, CreateFiberFromTypeAndPropsFunction(Current.type, Current.key, Current.pendingProps, Current._debugOwner or nil, Current.mode, Current.lanes))
 		end
 		if p3 == nil then
 			IsNotBitsMatch = false
-		elseif p3.memoizedProps == Current.pendingProps and not HasContextChangedFunction() and not (if DEV then Current.type ~= p3.type else false) then
+		elseif p3.memoizedProps == Current.pendingProps and not HasContextChangedFunction() and not (if Dev then Current.type ~= p3.type else false) then
 			if ReactFiberLaneModule.includesSomeLane(BaseLanes, Lanes) then
 				IsNotBitsMatch = bit32.band(p3.flags, ForceUpdateForLegacySuspense) ~= NoFlags
 			else
 				IsNotBitsMatch = false
 				
 				if Current.tag == HostRoot then
-					local StateNode = Current.stateNode
-					
-					if StateNode.pendingContext then
-						PushTopLevelContextObjectFunction(Current, StateNode.pendingContext, StateNode.pendingContext ~= StateNode.context)
-					elseif StateNode.context then
-						PushTopLevelContextObjectFunction(Current, StateNode.context, false)
-					end
-					PushHostContainerFunction(Current, StateNode.containerInfo)
+					pushHostRootContext(Current)
 					ResetHydrationStateFunction()
 				elseif Current.tag == HostComponent then
 					PushHostContextFunction(Current)
@@ -1611,10 +1573,7 @@ do
 						return if CallbackResult == nil then nil else CallbackResult.sibling
 					end
 				elseif Current.tag == SuspenseListComponent then
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("UNIMPLEMENTED ERROR: " .. tostring("beginWork: SuspenseListComponent"))
-					error("FIXME (roblox): beginWork: SuspenseListComponent is unimplemented", 2)
+					unimplemented("beginWork: SuspenseListComponent")
 				elseif Current.tag == OffscreenComponent or Current.tag == LegacyHiddenComponent then
 					Current.lanes = ReactFiberLaneModule.NoLanes
 					
@@ -1636,8 +1595,9 @@ do
 		if Current.tag == FunctionComponent then
 			local Type1 = Current.type
 			local PendingProps = Current.pendingProps
+			local PendingProps1 = if Current.elementType == Type1 then PendingProps else ResolveDefaultPropsFunction(Type1, PendingProps)
 			
-			return Callback2(p3, Current, Type1, if Current.elementType == Type1 then PendingProps else ResolveDefaultPropsFunction(Type1, PendingProps), BaseLanes)
+			return Callback2(p3, Current, Type1, PendingProps1, BaseLanes)
 		end
 		if Current.tag == ClassComponent then
 			local Type2 = Current.type
@@ -1652,10 +1612,7 @@ do
 			return (updateHostComponent(p3, Current, BaseLanes))
 		end
 		if Current.tag == HostText then
-			if p3 == nil then
-				TryToClaimNextHydratableInstanceFunction(Current)
-			end
-			return nil
+			return updateHostText(p3, Current)
 		else
 			if Current.tag == SuspenseComponent then
 				return updateSuspenseComponent(p3, Current, BaseLanes)
@@ -1688,7 +1645,7 @@ do
 				local Type5 = Current.type
 				local ResolveDefaultPropsResult = ResolveDefaultPropsFunction(Type5, Current.pendingProps)
 				
-				if (DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION) and Current.type ~= Current.elementType then
+				if (Dev or DisableAllWarningsExceptPropValidation) and Current.type ~= Current.elementType then
 					local PropTypes = nil
 					local ValidateProps = nil
 					
@@ -1721,4 +1678,4 @@ do
 	end
 
 end
-return ReactFiberBeginWorkModule
+return Module

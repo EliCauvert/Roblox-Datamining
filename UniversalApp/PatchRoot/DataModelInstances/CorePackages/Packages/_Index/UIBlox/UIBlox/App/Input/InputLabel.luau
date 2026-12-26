@@ -1,17 +1,20 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local TranslatorModule = require(Parent.Translations.Translator)
 local ReactModule = require(Parent1.React)
 local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local UseStyleModule = require(Parent.Core.Style.useStyle)
 
-local function _(InputLabel, None)
+local function labelText(InputLabel, Required) --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ReactModule (copy), TranslatorModule (copy)
-	return if None == nil or None == ReactModule.None then InputLabel elseif None then InputLabel .. "*" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = InputLabel })
+	return if Required == nil or Required == ReactModule.None then InputLabel elseif Required then InputLabel .. "*" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = InputLabel })
 end
 
 return function(Frame)
-	-- upvalues: UseStyleModule (copy), ReactModule (copy), TranslatorModule (copy), NormalizeFontFaceFunction (copy)
+	-- upvalues: UseStyleModule (copy), ReactModule (copy), TranslatorModule (copy), NormalizeFontFaceFunction (copy), labelText (copy)
 	local UseStyleModuleResult = UseStyleModule()
 	local BodySmall = UseStyleModuleResult.Tokens.Typography.BodySmall
 	local Default = UseStyleModuleResult.Tokens.Color.Content.Default
@@ -21,7 +24,7 @@ return function(Frame)
 	return ReactModule.createElement("TextLabel", {
 		TextWrapped = true,
 		BackgroundTransparency = 1,
-		Text = if Required == nil or Required == ReactModule.None then Text elseif Required then Text .. "*" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = Text }),
+		Text = labelText(Text, Required),
 		TextTransparency = Default.Transparency,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top,

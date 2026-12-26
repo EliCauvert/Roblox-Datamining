@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -74,29 +77,30 @@ return {
 				end
 				local ContainedJointLabels = HumanoidRigDescription:GetContainedJointLabels(Object.Name)
 				
-				for _, value in R15plusUtilsModule.getHrdJointLabels() do
-					local IsRigAttachmentNameMatch = `{value.Name}RigAttachment` == RigAttachmentToParent
-					local Joint = HumanoidRigDescription:GetJoint(value)
+				for _, Value in R15plusUtilsModule.getHrdJointLabels() do
+					local IsRigAttachmentNameMatch = `{Value.Name}RigAttachment` == RigAttachmentToParent
+					local Joint = HumanoidRigDescription:GetJoint(Value)
 					
 					if IsRigAttachmentNameMatch and (not Joint or Joint.Name ~= RigAttachmentToParent or Joint.ClassName ~= "Attachment") then
-						p1:fail(ErrorSourceStringsModule.Keys.HrdMissingStandardJoint, { jointName = value.Name })
+						p1:fail(ErrorSourceStringsModule.Keys.HrdMissingStandardJoint, { jointName = Value.Name })
 					end
 					if Joint then
-						if table.find(ContainedJointLabels, value) then
-							if not IsRigAttachmentNameMatch and (Joint.Name ~= value.Name or Joint.ClassName ~= "Bone") then
-								p1:fail(ErrorSourceStringsModule.Keys.HrdImproperJointMapping, { jointName = value.Name, boneName = value.Name })
+						if table.find(ContainedJointLabels, Value) then
+							if not IsRigAttachmentNameMatch and (Joint.Name ~= Value.Name or Joint.ClassName ~= "Bone") then
+								p1:fail(ErrorSourceStringsModule.Keys.HrdImproperJointMapping, { jointName = Value.Name, boneName = Value.Name })
 							end
-							local JointRangeMin = HumanoidRigDescription:GetJointRangeMin(value)
-							local JointRangeMax = HumanoidRigDescription:GetJointRangeMax(value)
-							checkSize(p1, value.Name, "size", HumanoidRigDescription:GetJointSize(value), UGCValidationHrdJointSizeHundredthsLimitRatio)
-							checkVectorRange(p1, value.Name, "rangeMin", JointRangeMin, _Vector3, _Vector3_1)
-							checkVectorRange(p1, value.Name, "rangeMax", JointRangeMax, _Vector3, _Vector3_1)
+							local JointSize = HumanoidRigDescription:GetJointSize(Value)
+							local JointRangeMin = HumanoidRigDescription:GetJointRangeMin(Value)
+							local JointRangeMax = HumanoidRigDescription:GetJointRangeMax(Value)
+							checkSize(p1, Value.Name, "size", JointSize, UGCValidationHrdJointSizeHundredthsLimitRatio)
+							checkVectorRange(p1, Value.Name, "rangeMin", JointRangeMin, _Vector3, _Vector3_1)
+							checkVectorRange(p1, Value.Name, "rangeMax", JointRangeMax, _Vector3, _Vector3_1)
 							
 							if not Vector3UtilsModule.isFirstLessOrEqual(JointRangeMin, JointRangeMax) then
-								p1:fail(ErrorSourceStringsModule.Keys.HrdProperties_MinAboveMax, { jointName = value.Name })
+								p1:fail(ErrorSourceStringsModule.Keys.HrdProperties_MinAboveMax, { jointName = Value.Name })
 							end
 						else
-							p1:fail(ErrorSourceStringsModule.Keys.HrdProperties_UncontainedJoint, { jointName = value.Name, foundMeshName = Object.Name })
+							p1:fail(ErrorSourceStringsModule.Keys.HrdProperties_UncontainedJoint, { jointName = Value.Name, foundMeshName = Object.Name })
 						end
 					end
 				end

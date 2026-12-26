@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -7,7 +10,7 @@ local ReactModule = require(Parent1.React)
 local OtterModule = require(Parent1.Otter)
 local ScenesReducerModule = require(script.Parent.ScenesReducer)
 local InvariantModule = require(Parent.utils.invariant)
-local config = { frequency = 4 }
+local Config = { frequency = 4 }
 
 local function buildTransitionProps(Props, AssignResult)
 	-- upvalues: InvariantModule (copy)
@@ -18,9 +21,9 @@ local function buildTransitionProps(Props, AssignResult)
 	local Scenes = AssignResult.scenes
 	local Scene = nil
 	
-	for _, scene in Scenes do
-		if scene.isActive then
-			Scene = scene
+	for _, Scene1 in Scenes do
+		if Scene1.isActive then
+			Scene = Scene1
 			break
 		end
 	end
@@ -37,7 +40,7 @@ local function buildTransitionProps(Props, AssignResult)
 	}
 end
 
-local function _(p1)
+local function filterStale(p1)
 	-- upvalues: Array (copy)
 	local FilterResult = Array.filter(p1, function(p2): boolean
 		return not p2.isStale
@@ -111,7 +114,6 @@ function Transitioner.didUpdate(p1, PrevProps)
 		elseif (p1._transitionQueue[#p1._transitionQueue] or {}).prevProps ~= PrevProps then
 			table.insert(p1._transitionQueue, { prevProps = PrevProps })
 		end
-		return
 	end
 end
 
@@ -139,8 +141,6 @@ function Transitioner._onAbsoluteSizeChanged(p1, Frame: Frame)
 		local AssignResult = Object.assign(table.clone(p1.state.layout), { isMeasured = true, initWidth = X, initHeight = Y })
 		p1._transitionProps = buildTransitionProps(p1.props, (Object.assign(table.clone(p1.state), { layout = AssignResult })))
 		p1:setState({ layout = AssignResult })
-		
-		return
 	end
 end
 
@@ -161,7 +161,7 @@ function Transitioner._computeScenes(p1, p2, p3)
 end
 
 function Transitioner._startTransition(p1, PrevProps, Props)
-	-- upvalues: Object (copy), buildTransitionProps (copy), config (copy), OtterModule (copy)
+	-- upvalues: Object (copy), buildTransitionProps (copy), Config (copy), OtterModule (copy)
 	local IsNotIndexMatch = PrevProps.navigation.state.index ~= Props.navigation.state.index
 	local Scenes = p1:_computeScenes(PrevProps, Props)
 	
@@ -177,19 +177,16 @@ function Transitioner._startTransition(p1, PrevProps, Props)
 			p1._isTransitionRunning = true
 		end
 		p1:setState(AssignResult, function()
-			-- upvalues: IsTransitioning (copy), IsNotIndexMatch (copy), Props (copy), p1 (copy), Index (copy), Object (upval), config (upval), Position (copy), OtterModule (upval)
+			-- upvalues: IsTransitioning (copy), IsNotIndexMatch (copy), Props (copy), p1 (copy), Index (copy), Object (upval), Config (upval), Position (copy), OtterModule (upval)
 			if IsTransitioning and IsNotIndexMatch then
 				if Props.onTransitionStart then
 					Props.onTransitionStart(p1._transitionProps, p1._prevTransitionProps)
 				end
 				if p1._positionLastValue ~= Index then
-					Position:setGoal(OtterModule.spring(Props.navigation.state.index, (Object.assign(table.clone(config), if Props.configureTransition then Props.configureTransition(p1._transitionProps, p1._prevTransitionProps) or {} else {}))))
-					
-					return
+					local ConfigureTransitionResult = if Props.configureTransition then Props.configureTransition(p1._transitionProps, p1._prevTransitionProps) or {} else {}
+					Position:setGoal(OtterModule.spring(Props.navigation.state.index, (Object.assign(table.clone(Config), ConfigureTransitionResult))))
 				else
 					Position:setGoal(OtterModule.instant(Props.navigation.state.index))
-					
-					return
 				end
 			else
 				if Props.onTransitionStart then
@@ -198,8 +195,6 @@ function Transitioner._startTransition(p1, PrevProps, Props)
 				Position:setGoal(OtterModule.instant(Index))
 			end
 		end)
-		
-		return
 	else
 		p1._prevTransitionProps = p1._transitionProps
 		
@@ -233,8 +228,6 @@ function Transitioner._onTransitionEnd(p1)
 			p1._transitionQueue = table.clone(p1._transitionQueue)
 			table.remove(p1._transitionQueue, 1)
 			p1:_startTransition(PrevProps, p1.props)
-			
-			return
 		else
 			p1._isTransitionRunning = false
 		end

@@ -1,4 +1,7 @@
-﻿local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local WeakMap = LuauPolyfillModule.WeakMap
 local NewWeakMap = WeakMap.new()

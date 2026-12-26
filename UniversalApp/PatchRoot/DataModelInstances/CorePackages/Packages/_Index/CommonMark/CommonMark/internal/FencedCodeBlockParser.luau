@@ -1,8 +1,13 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockStartModule = require(CommonMark.parser.block.BlockStart)
 local CharactersModule = require(CommonMark.text.Characters)
+local EscapingModule = require(CommonMark.internal.util.Escaping)
 local _ = require(CommonMark.parser.block.MatchedBlockParser)
 local NodesModule = require(CommonMark.node.Nodes)
 local _ = require(CommonMark.parser.block.ParserState)
@@ -11,14 +16,12 @@ local _ = require(CommonMark.parser.SourceLine)
 local ByteFunction = string.byte
 local CharFunction = string.char
 local SubFunction = string.sub
-local UnescapeStringFunction = require(CommonMark.internal.util.Escaping).unescapeString
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local UnescapeStringFunction = EscapingModule.unescapeString
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(_fenceChar, Count, FenceIndent)
-	-- upvalues: NodesModule (copy), CharFunction (copy), self (copy)
+function Meta.new(_fenceChar, Count, FenceIndent)
+	-- upvalues: NodesModule (copy), CharFunction (copy), Meta (copy)
 	local FencedCodeBlockResult = NodesModule.FencedCodeBlock()
 	FencedCodeBlockResult.fenceCharacter = CharFunction(_fenceChar)
 	FencedCodeBlockResult:setOpeningFenceLength(Count)
@@ -30,14 +33,14 @@ function self.new(_fenceChar, Count, FenceIndent)
 		_fenceChar = _fenceChar,
 		_openingFenceLength = Count,
 		_otherLines = {}
-	}, self))
+	}, Meta))
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(p1)
+function Meta:tryContinue(p1)
 	-- upvalues: ParsingModule (copy), BlockContinueModule (copy), ByteFunction (copy)
 	local NextNonSpaceIndex = p1:getNextNonSpaceIndex()
 	local Index = p1:getIndex()
@@ -55,11 +58,9 @@ function self:tryContinue(p1)
 	return BlockContinueModule.atIndex(Index)
 end
 
-function self:addLine(p2)
+function Meta:addLine(p2)
 	if self._firstLine == nil then
 		self._firstLine = p2:getContent()
-		
-		return
 	else
 		table.insert(self._otherLines, p2:getContent())
 		table.insert(self._otherLines, "\n")
@@ -79,14 +80,14 @@ local function trim(FirstLine)
 	return (SubFunction(FirstLine, Count + 1, CountFirstLine))
 end
 
-function self:closeBlock()
+function Meta:closeBlock()
 	-- upvalues: UnescapeStringFunction (copy), trim (copy)
 	self._block.info = UnescapeStringFunction((trim(self._firstLine)))
 	self._block.literal = table.concat(self._otherLines)
 end
 
 local function checkOpener(Content, NextNonSpaceIndex: number, FenceIndent)
-	-- upvalues: ByteFunction (copy), CharactersModule (copy), self (copy)
+	-- upvalues: ByteFunction (copy), CharactersModule (copy), Meta (copy)
 	local Count = 0
 	local Count1 = 0
 	
@@ -100,7 +101,17 @@ local function checkOpener(Content, NextNonSpaceIndex: number, FenceIndent)
 			Count1 += 1
 		end
 	end
-	return if Count >= 3 and Count1 == 0 then if CharactersModule.find(96, Content, NextNonSpaceIndex + Count) == -1 then self.new(96, Count, FenceIndent) else nil elseif Count1 >= 3 and Count == 0 then self.new(126, Count1, FenceIndent) else nil
+	if Count >= 3 and Count1 == 0 then
+		if CharactersModule.find(96, Content, NextNonSpaceIndex + Count) == -1 then
+			return Meta.new(96, Count, FenceIndent)
+		else
+			return nil
+		end
+	elseif Count1 >= 3 and Count == 0 then
+		return Meta.new(126, Count1, FenceIndent)
+	else
+		return nil
+	end
 end
 
 local Module = {}
@@ -117,17 +128,20 @@ function Module:tryStart(p2, _)
 	
 	if ParsingModule.CODE_BLOCK_INDENT <= Indent then
 		return BlockStartModule.none()
+	end
+	local NextNonSpaceIndex = p2:getNextNonSpaceIndex()
+	local CheckOpenerResult = checkOpener(p2:getLine():getContent(), NextNonSpaceIndex, Indent)
+	
+	if CheckOpenerResult == nil then
+		return BlockStartModule.none()
 	else
-		local NextNonSpaceIndex = p2:getNextNonSpaceIndex()
-		local CheckOpenerResult = checkOpener(p2:getLine():getContent(), NextNonSpaceIndex, Indent)
-		
-		return if CheckOpenerResult == nil then BlockStartModule.none() else BlockStartModule.of(CheckOpenerResult):atIndex(NextNonSpaceIndex + CheckOpenerResult._block:getOpeningFenceLength())
+		return BlockStartModule.of(CheckOpenerResult):atIndex(NextNonSpaceIndex + CheckOpenerResult._block:getOpeningFenceLength())
 	end
 end
 
-self.Factory = Module
+Meta.Factory = Module
 
-function self:tryClosing(Content, NextNonSpaceIndex): boolean
+function Meta:tryClosing(Content, NextNonSpaceIndex): boolean
 	-- upvalues: CharactersModule (copy)
 	local SkipResultDelta = CharactersModule.skip(self._fenceChar, Content, NextNonSpaceIndex, #Content) - NextNonSpaceIndex
 	
@@ -142,4 +156,4 @@ function self:tryClosing(Content, NextNonSpaceIndex): boolean
 	end
 end
 
-return self
+return Meta

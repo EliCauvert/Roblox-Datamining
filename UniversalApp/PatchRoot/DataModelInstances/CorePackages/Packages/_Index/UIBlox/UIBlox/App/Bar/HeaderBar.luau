@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local ReactModule = require(Parent2.React)
@@ -9,7 +12,7 @@ local UseStyleModule = require(Parent1.Core.Style.useStyle)
 local GenericTextLabelModule = require(Parent1.Core.Text.GenericTextLabel.GenericTextLabel)
 local GetTextSizeModule = require(Parent1.Core.Text.GetTextSize)
 local ThreeSectionBarModule = require(Parent1.Core.Bar.ThreeSectionBar)
-local config = {
+local Config = {
 	barHeight = 48,
 	title = "",
 	isTitleCentered = true,
@@ -54,7 +57,7 @@ local function useHeaderBarStyle(JoinResult, p1)
 		}),
 		Padding = ReactModule.useMemo(function()
 			-- upvalues: PaddingTop (copy), Tokens (copy), PaddingRight (copy), PaddingBottom (copy), PaddingLeft (copy), Margin (copy)
-			local config = {
+			local Data = {
 				Top = PaddingTop or UDim.new(0, Tokens.Size.Size_200),
 				Right = PaddingRight or UDim.new(0, Tokens.Size.Size_500),
 				Bottom = PaddingBottom or UDim.new(0, Tokens.Size.Size_200),
@@ -62,10 +65,10 @@ local function useHeaderBarStyle(JoinResult, p1)
 			}
 			
 			if Margin then
-				config.Left = UDim.new(0, Margin)
-				config.Right = UDim.new(0, Margin)
+				Data.Left = UDim.new(0, Margin)
+				Data.Right = UDim.new(0, Margin)
 			end
-			return config
+			return Data
 		end, {
 			PaddingTop, PaddingRight, PaddingBottom, PaddingLeft, Margin, Tokens
 		})
@@ -87,6 +90,13 @@ local function useRenderLeft(JoinResult, p1)
 		if (RenderLeftFunction == nil or RenderLeftFunction == ReactModule.None) and string.len(Title) > 0 then
 			RenderLeft = function(p2)
 				-- upvalues: CryoModule (upval), ReactModule (upval), Tokens (copy), GenericTextLabelModule (upval), Title (copy)
+				local JoinResult = CryoModule.Dictionary.join(p2.children, {
+					TextPadding = ReactModule.createElement("UIPadding", {
+						PaddingTop = UDim.new(0, Tokens.Size.Size_50),
+						PaddingBottom = UDim.new(0, Tokens.Size.Size_50)
+					})
+				})
+				
 				return ReactModule.createElement(ReactModule.Fragment, nil, {
 					Text = ReactModule.createElement(GenericTextLabelModule, {
 						fluidSizing = true,
@@ -94,12 +104,7 @@ local function useRenderLeft(JoinResult, p1)
 						TextXAlignment = Enum.TextXAlignment.Left,
 						fontStyle = Tokens.Typography.HeadingLarge,
 						colorStyle = Tokens.Color.Content.Emphasis
-					}, (CryoModule.Dictionary.join(p2.children, {
-						TextPadding = ReactModule.createElement("UIPadding", {
-							PaddingTop = UDim.new(0, Tokens.Size.Size_50),
-							PaddingBottom = UDim.new(0, Tokens.Size.Size_50)
-						})
-					})))
+					}, JoinResult)
 				})
 			end
 			
@@ -218,8 +223,8 @@ local function useRenderLeft(JoinResult, p1)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), ReactModule (copy), useRenderLeft (copy), GenericTextLabelModule (copy), GetTextSizeModule (copy), useHeaderBarStyle (copy), ThreeSectionBarModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	-- upvalues: CryoModule (copy), Config (copy), UseStyleModule (copy), ReactModule (copy), useRenderLeft (copy), GenericTextLabelModule (copy), GetTextSizeModule (copy), useHeaderBarStyle (copy), ThreeSectionBarModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(Config, p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local Tokens = UseStyleModuleResult.Tokens
 	local Title = JoinResult.title
@@ -271,11 +276,11 @@ return function(p1)
 		if UseRenderLeftResult and RenderCenter and RenderRight then
 			return 0
 		elseif RenderCenter or NoRenderLeft or IsSecondary or not IsTitleCentered then
-			return 1e999
+			return math.huge
 		else
 			local HeadingSmall = Tokens.Typography.HeadingSmall
 			
-			return GetTextSizeModule(Title, HeadingSmall.FontSize, HeadingSmall.Font, Vector2.new(1e999, 1e999)).X
+			return GetTextSizeModule(Title, HeadingSmall.FontSize, HeadingSmall.Font, Vector2.new(math.huge, math.huge)).X
 		end
 	end, {
 		Title, IsTitleCentered, NoRenderLeft, UseRenderLeftResult, RenderCenter,
@@ -283,7 +288,13 @@ return function(p1)
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: ContentPaddingRight (copy), NoRenderLeft (copy), Tokens (copy)
-		return if ContentPaddingRight then ContentPaddingRight elseif NoRenderLeft then UDim.new(0, 0) else UDim.new(0, Tokens.Size.Size_600)
+		if ContentPaddingRight then
+			return ContentPaddingRight
+		elseif NoRenderLeft then
+			return UDim.new(0, 0)
+		else
+			return UDim.new(0, Tokens.Size.Size_600)
+		end
 	end, { ContentPaddingRight, NoRenderLeft, Tokens })
 	local UseHeaderBarStyleResult = useHeaderBarStyle(JoinResult, UseStyleModuleResult)
 	local BackgroundStyle = UseHeaderBarStyleResult.BackgroundStyle

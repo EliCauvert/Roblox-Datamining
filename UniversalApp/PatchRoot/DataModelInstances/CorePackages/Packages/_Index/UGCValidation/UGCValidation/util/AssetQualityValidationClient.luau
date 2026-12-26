@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local CreateUGCBodyPartFoldersModule = require(Parent.util.createUGCBodyPartFolders)
 local FixUpPreValidationModule = require(Parent.util.fixUpPreValidation)
 local HttpService = game:GetService("HttpService")
-local AssetQualityValidationClientModule = {
+local Module = {
 	getAssetQualityService = function()
 		return game:GetService("AssetQualityService")
 	end,
@@ -25,12 +28,12 @@ local AssetQualityValidationClientModule = {
 				isEmissiveAllowed = p1.backendConfigs.isEmissiveAllowed
 			})
 		end
-		local config = { postQualitySteps = { "validation" }, options = Options }
+		local Data = { postQualitySteps = { "validation" }, options = Options }
 		
 		if p1.mode then
-			config.mode = p1.mode
+			Data.mode = p1.mode
 		end
-		return config
+		return Data
 	end,
 	createSingleAssetInput = function(p1, AssetType)
 		-- upvalues: FixUpPreValidationModule (copy)
@@ -51,11 +54,11 @@ local AssetQualityValidationClientModule = {
 		local List = {}
 		local Success, Result = pcall(function()
 			-- upvalues: CreateUGCBodyPartFoldersModule (upval), FixUpPreValidationModuleResult (copy), p2 (copy), p3 (copy), List (copy)
-			for AssetType, value in CreateUGCBodyPartFoldersModule(FixUpPreValidationModuleResult, p2, p3, true) do
+			for AssetType, Value in CreateUGCBodyPartFoldersModule(FixUpPreValidationModuleResult, p2, p3, true) do
 				local Model = Instance.new("Model")
 				
-				for _, value1 in value do
-					value1.Parent = Model
+				for _, Value1 in Value do
+					Value1.Parent = Model
 				end
 				table.insert(List, { model = Model, assetType = AssetType })
 			end
@@ -63,8 +66,8 @@ local AssetQualityValidationClientModule = {
 		FixUpPreValidationModuleResult:Destroy()
 		
 		if not Success then
-			for _, value in List do
-				value.model:Destroy()
+			for _, Value in List do
+				Value.model:Destroy()
 			end
 			error(Result, 0)
 		end
@@ -72,19 +75,19 @@ local AssetQualityValidationClientModule = {
 	end
 }
 
-function AssetQualityValidationClientModule.fetch(List, p4)
-	-- upvalues: AssetQualityValidationClientModule (copy), HttpService (copy)
-	local AssetQualityService = AssetQualityValidationClientModule.getAssetQualityService()
+function Module.fetch(List, p4)
+	-- upvalues: Module (copy), HttpService (copy)
+	local AssetQualityService = Module.getAssetQualityService()
+	local Models = {}
 	local List1 = {}
-	local List2 = {}
 	
 	for _, SingleAssetInput in List do
-		table.insert(List1, SingleAssetInput.model)
-		table.insert(List2, SingleAssetInput.assetType.Value)
+		table.insert(Models, SingleAssetInput.model)
+		table.insert(List1, SingleAssetInput.assetType.Value)
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: AssetQualityService (copy), List1 (copy), List2 (copy), AssetQualityValidationClientModule (upval), p4 (copy), HttpService (upval)
-		local AssetQualityValidationRawFromModelsAsync = AssetQualityService:FetchAssetQualityValidationRawFromModelsAsync(List1, List2, AssetQualityValidationClientModule.buildSettings(p4))
+		-- upvalues: AssetQualityService (copy), Models (copy), List1 (copy), Module (upval), p4 (copy), HttpService (upval)
+		local AssetQualityValidationRawFromModelsAsync = AssetQualityService:FetchAssetQualityValidationRawFromModelsAsync(Models, List1, Module.buildSettings(p4))
 		
 		if typeof(AssetQualityValidationRawFromModelsAsync) == "table" and typeof(AssetQualityValidationRawFromModelsAsync.error) == "string" then
 			local TaskId = if typeof(AssetQualityValidationRawFromModelsAsync.taskId) == "string" then AssetQualityValidationRawFromModelsAsync.taskId else nil
@@ -103,22 +106,22 @@ function AssetQualityValidationClientModule.fetch(List, p4)
 		return Result
 	end)
 	
-	for _, value in List do
-		value.model:Destroy()
+	for _, Value in List do
+		Value.model:Destroy()
 	end
 	if not Success then
 		error(Result, 0)
 	end
-	local v1: boolean = #List == 1 or p4.validateSingleAssetsInBundle == true
-	local List3 = {}
+	local Enabled: boolean = #List == 1 or p4.validateSingleAssetsInBundle == true
+	local List2 = {}
 	
 	for i, ValidationData in Result do
-		table.insert(List3, {
+		table.insert(List2, {
 			validationData = ValidationData,
-			assetType = if v1 and List[i] then List[i].assetType else nil
+			assetType = if Enabled and List[i] then List[i].assetType else nil
 		})
 	end
-	return List3
+	return List2
 end
 
-return AssetQualityValidationClientModule
+return Module

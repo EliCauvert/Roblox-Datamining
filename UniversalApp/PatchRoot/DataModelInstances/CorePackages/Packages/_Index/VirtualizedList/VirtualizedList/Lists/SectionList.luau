@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
@@ -43,14 +46,22 @@ function SectionList.getScrollResponder(p1)
 	-- upvalues: Boolean (copy)
 	local ListRef = if p1._wrapperListRef then p1._wrapperListRef:getListRef() else p1._wrapperListRef
 	
-	return if Boolean.toJSBoolean(ListRef) then ListRef:getScrollResponder() else nil
+	if Boolean.toJSBoolean(ListRef) then
+		return ListRef:getScrollResponder()
+	else
+		return nil
+	end
 end
 
 function SectionList.getScrollableNode(p1)
 	-- upvalues: Boolean (copy)
 	local ListRef = if p1._wrapperListRefthen then p1._wrapperListRef:getListRef() else p1._wrapperListRef
 	
-	return if Boolean.toJSBoolean(ListRef) then ListRef:getScrollableNode() else nil
+	if Boolean.toJSBoolean(ListRef) then
+		return ListRef:getScrollableNode()
+	else
+		return nil
+	end
 end
 
 function SectionList.setNativeProps(p1, p2)
@@ -65,8 +76,9 @@ end
 function SectionList.render(p1)
 	-- upvalues: Object (copy), ReactModule (copy), VirtualizedSectionListModule (copy)
 	local StickySectionHeadersEnabled = p1.props.stickySectionHeadersEnabled
+	local AssignResult = Object.assign({}, p1.props, { stickySectionHeadersEnabled = Object.None })
 	
-	return ReactModule.createElement(VirtualizedSectionListModule, Object.assign({}, Object.assign({}, p1.props, { stickySectionHeadersEnabled = Object.None }), {
+	return ReactModule.createElement(VirtualizedSectionListModule, Object.assign({}, AssignResult, {
 		stickySectionHeadersEnabled = StickySectionHeadersEnabled ~= nil and StickySectionHeadersEnabled,
 		ref = p1._captureRef,
 		getItemCount = function(p2): number

@@ -1,4 +1,7 @@
-﻿local v1 = script
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
+
+local v1 = script
 local GetEngineFeatureUGCValidationWithContextEntrypointModule = require(v1.flags.getEngineFeatureUGCValidationWithContextEntrypoint)
 local AnalyticsModule = require(v1.Analytics)
 local ConstantsModule = require(v1.Constants)
@@ -21,22 +24,27 @@ local ValidateShoesBundleReadyForUploadModule = require(v1.validation.validateSh
 local ValidateAnimationBundleReadyForUploadModule = require(v1.validation.validateAnimationBundleReadyForUpload)
 local ValidateDynamicHeadMeshPartFormatModule = require(v1.validation.validateDynamicHeadMeshPartFormat)
 local ValidationManagerModule = require(v1.validationSystem.ValidationManager)
+local GetFFlagDebugUGCDisableAssetQualityChecksModule = require(v1.flags.getFFlagDebugUGCDisableAssetQualityChecks)
+local GetFFlagUGCValidateBackendInExperienceViaCanPublishModule = require(v1.flags.getFFlagUGCValidateBackendInExperienceViaCanPublish)
+local GetFFlagUGCValidationAllowFullVaasModule = require(v1.flags.getFFlagUGCValidationAllowFullVaas)
 local LegacyValidationAdapterModule = require(v1.util.LegacyValidationAdapter)
+local AssetQualityValidationClientModule = require(v1.util.AssetQualityValidationClient)
+local SplitHumanoidRigDescriptionForUploadModule = require(v1.util.SplitHumanoidRigDescriptionForUpload)
 local UnpublishedDependenciesModule = require(v1.util.UnpublishedDependencies)
-local UGCValidationModule = {
+local Module = {
 	ValidateAsset = ValidationManagerModule.ValidateAsset,
 	ValidateFinalizedBundle = ValidationManagerModule.ValidateFinalizedBundle,
 	combineResultsIntoLegacy = LegacyValidationAdapterModule.combineResultsIntoLegacy,
 	mergeLegacyIntoModern = LegacyValidationAdapterModule.mergeLegacyIntoModern,
-	isBackendInExperienceViaCanPublishEnabled = require(v1.flags.getFFlagUGCValidateBackendInExperienceViaCanPublish),
-	shouldSkipAssetQualityChecks = require(v1.flags.getFFlagDebugUGCDisableAssetQualityChecks),
-	isFullVaasEnabled = require(v1.flags.getFFlagUGCValidationAllowFullVaas),
-	SplitHrdInUpload = require(v1.util.SplitHumanoidRigDescriptionForUpload).fixUploadInstance,
-	AssetQualityValidationClient = require(v1.util.AssetQualityValidationClient)
+	isBackendInExperienceViaCanPublishEnabled = GetFFlagUGCValidateBackendInExperienceViaCanPublishModule,
+	shouldSkipAssetQualityChecks = GetFFlagDebugUGCDisableAssetQualityChecksModule,
+	isFullVaasEnabled = GetFFlagUGCValidationAllowFullVaasModule,
+	SplitHrdInUpload = SplitHumanoidRigDescriptionForUploadModule.fixUploadInstance,
+	AssetQualityValidationClient = AssetQualityValidationClientModule
 }
 
 if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
-	function UGCValidationModule.validateWithContext(IsServer)
+	function Module.validateWithContext(IsServer)
 		-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), UnpublishedDependenciesModule (copy), ValidateInternalModule (copy), DestroyEditableInstancesModule (copy)
 		assert(IsServer.instances ~= nil, "instances required in validationContext for validateWithContext")
 		assert(IsServer.assetTypeEnum ~= nil, "assetTypeEnum required in validationContext for validateWithContext")
@@ -80,7 +88,7 @@ if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
 		return ValidateInternalModuleResult, ValidateInternalModuleResult2
 	end
 end
-function UGCValidationModule.validate(Instances, AssetTypeEnum, IsServer, AllowUnreviewedAssets, RestrictedUserIds, Token, UniverseId, AllowEditableInstances, BypassFlags, ShouldYield, p1, p2)
+function Module.validate(Instances, AssetTypeEnum, IsServer, AllowUnreviewedAssets, RestrictedUserIds, Token, UniverseId, AllowEditableInstances, BypassFlags, ShouldYield, p1, p2)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidateInternalModule (copy), DestroyEditableInstancesModule (copy)
 	local CurrentTime = tick()
 	AnalyticsModule.setMetadata({
@@ -96,7 +104,7 @@ function UGCValidationModule.validate(Instances, AssetTypeEnum, IsServer, AllowU
 		end
 		error(ProcessAllResult2[1])
 	end
-	local config = {
+	local Data = {
 		isAsync = false,
 		instances = Instances,
 		assetTypeEnum = AssetTypeEnum,
@@ -114,19 +122,19 @@ function UGCValidationModule.validate(Instances, AssetTypeEnum, IsServer, AllowU
 		editableImages = ProcessAllResult2.editableImages,
 		requireAllFolders = p2 == nil or p2
 	}
-	local ValidateInternalModuleResult, ValidateInternalModuleResult2 = ValidateInternalModule(config)
-	DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+	local ValidateInternalModuleResult, ValidateInternalModuleResult2 = ValidateInternalModule(Data)
+	DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	
 	if ValidateInternalModuleResult then
-		AnalyticsModule.recordScriptTime(script.Name, CurrentTime, config)
-		AnalyticsModule.reportScriptTimes(config)
+		AnalyticsModule.recordScriptTime(script.Name, CurrentTime, Data)
+		AnalyticsModule.reportScriptTimes(Data)
 	end
-	AnalyticsModule.reportCounter(ValidateInternalModuleResult, if AssetTypeEnum == Enum.AssetType.DynamicHead then "Head" else "BodyPart", config)
+	AnalyticsModule.reportCounter(ValidateInternalModuleResult, if AssetTypeEnum == Enum.AssetType.DynamicHead then "Head" else "BodyPart", Data)
 	
 	return ValidateInternalModuleResult, ValidateInternalModuleResult2
 end
 
-function UGCValidationModule.validateAsync(Instances, AssetTypeEnum, Callback: (any, any) -> (), IsServer, AllowUnreviewedAssets, RestrictedUserIds)
+function Module.validateAsync(Instances, AssetTypeEnum, Callback: (any, any) -> (), IsServer, AllowUnreviewedAssets, RestrictedUserIds)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidateInternalModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "validateAsync",
@@ -142,7 +150,7 @@ function UGCValidationModule.validateAsync(Instances, AssetTypeEnum, Callback: (
 			Callback(ProcessAllResult, ProcessAllResult2)
 		end
 	end
-	local config = {
+	local Data = {
 		token = "",
 		isAsync = true,
 		validateMeshPartAccessories = false,
@@ -155,13 +163,13 @@ function UGCValidationModule.validateAsync(Instances, AssetTypeEnum, Callback: (
 		editableImages = ProcessAllResult2.editableImages
 	}
 	coroutine.wrap(function()
-		-- upvalues: Callback (copy), ValidateInternalModule (upval), config (copy), DestroyEditableInstancesModule (upval)
-		Callback(ValidateInternalModule(config))
-		DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+		-- upvalues: Callback (copy), ValidateInternalModule (upval), Data (copy), DestroyEditableInstancesModule (upval)
+		Callback(ValidateInternalModule(Data))
+		DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	end)()
 end
 
-function UGCValidationModule.validateMeshPartFormat(Instances, AssetTypeEnum, IsServer, AllowUnreviewedAssets, RestrictedUserIds)
+function Module.validateMeshPartFormat(Instances, AssetTypeEnum, IsServer, AllowUnreviewedAssets, RestrictedUserIds)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidateDynamicHeadMeshPartFormatModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "validateMeshPartFormat",
@@ -177,7 +185,7 @@ function UGCValidationModule.validateMeshPartFormat(Instances, AssetTypeEnum, Is
 		end
 		error(ProcessAllResult2[1])
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		instances = Instances,
 		assetTypeEnum = AssetTypeEnum,
@@ -187,13 +195,13 @@ function UGCValidationModule.validateMeshPartFormat(Instances, AssetTypeEnum, Is
 		editableMeshes = ProcessAllResult2.editableMeshes,
 		editableImages = ProcessAllResult2.editableImages
 	}
-	local ValidateDynamicHeadMeshPartFormatModuleResult, ValidateDynamicHeadMeshPartFormatModuleResult2 = ValidateDynamicHeadMeshPartFormatModule(config)
-	DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+	local ValidateDynamicHeadMeshPartFormatModuleResult, ValidateDynamicHeadMeshPartFormatModuleResult2 = ValidateDynamicHeadMeshPartFormatModule(Data)
+	DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	
 	return ValidateDynamicHeadMeshPartFormatModuleResult, ValidateDynamicHeadMeshPartFormatModuleResult2
 end
 
-function UGCValidationModule.validateAsyncMeshPartFormat(Instances, AssetTypeEnum, Callback: (any, any) -> (), IsServer, AllowUnreviewedAssets, RestrictedUserIds)
+function Module.validateAsyncMeshPartFormat(Instances, AssetTypeEnum, Callback: (any, any) -> (), IsServer, AllowUnreviewedAssets, RestrictedUserIds)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidateDynamicHeadMeshPartFormatModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "validateAsyncMeshPartFormat",
@@ -210,7 +218,7 @@ function UGCValidationModule.validateAsyncMeshPartFormat(Instances, AssetTypeEnu
 			Callback(ProcessAllResult, ProcessAllResult2)
 		end
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		instances = Instances,
 		assetTypeEnum = AssetTypeEnum,
@@ -221,14 +229,14 @@ function UGCValidationModule.validateAsyncMeshPartFormat(Instances, AssetTypeEnu
 		editableImages = ProcessAllResult2.editableImages
 	}
 	coroutine.wrap(function()
-		-- upvalues: Callback (copy), ValidateDynamicHeadMeshPartFormatModule (upval), config (copy), DestroyEditableInstancesModule (upval)
-		Callback(ValidateDynamicHeadMeshPartFormatModule(config))
-		DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+		-- upvalues: Callback (copy), ValidateDynamicHeadMeshPartFormatModule (upval), Data (copy), DestroyEditableInstancesModule (upval)
+		Callback(ValidateDynamicHeadMeshPartFormatModule(Data))
+		DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	end)()
 end
 
 if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
-	function UGCValidationModule.validateMeshPartAssetFormatWithContext(IsServer)
+	function Module.validateMeshPartAssetFormatWithContext(IsServer)
 		-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), IsLayeredClothingModule (copy), ValidateLayeredClothingAccessoryMeshPartAssetFormatModule (copy), ValidateLegacyAccessoryMeshPartAssetFormatModule (copy), DestroyEditableInstancesModule (copy)
 		assert(IsServer.assetTypeEnum ~= nil, "assetTypeEnum required in validationContext for validateMeshPartAssetFormatWithContext")
 		assert(IsServer.instances ~= nil, "instances required in validationContext for validateMeshPartAssetFormatWithContext")
@@ -264,7 +272,7 @@ if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
 		return ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2
 	end
 end
-function UGCValidationModule.validateMeshPartAssetFormat2(Entry, p1, AssetTypeEnum, IsServer, AllowUnreviewedAssets, _)
+function Module.validateMeshPartAssetFormat2(Entry, p1, AssetTypeEnum, IsServer, AllowUnreviewedAssets, _)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), IsLayeredClothingModule (copy), ValidateLayeredClothingAccessoryMeshPartAssetFormatModule (copy), ValidateLegacyAccessoryMeshPartAssetFormatModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "validateMeshPartAssetFormat2",
@@ -279,7 +287,7 @@ function UGCValidationModule.validateMeshPartAssetFormat2(Entry, p1, AssetTypeEn
 		end
 		error(ProcessAllResult2[1])
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		instances = Entry,
 		assetTypeEnum = AssetTypeEnum,
@@ -292,28 +300,28 @@ function UGCValidationModule.validateMeshPartAssetFormat2(Entry, p1, AssetTypeEn
 	local ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2 = nil
 	
 	if IsLayeredClothingModule(Entry[1]) then
-		ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2 = ValidateLayeredClothingAccessoryMeshPartAssetFormatModule(p1, config)
+		ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2 = ValidateLayeredClothingAccessoryMeshPartAssetFormatModule(p1, Data)
 	else
-		ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2 = ValidateLegacyAccessoryMeshPartAssetFormatModule(p1, config)
+		ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2 = ValidateLegacyAccessoryMeshPartAssetFormatModule(p1, Data)
 	end
-	DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+	DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	
 	return ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult, ValidateLayeredClothingAccessoryMeshPartAssetFormatModuleResult2
 end
 
-UGCValidationModule.validateBundleReadyForUpload = ValidateBundleReadyForUploadModule
-UGCValidationModule.validateShoesBundleReadyForUpload = ValidateShoesBundleReadyForUploadModule
-UGCValidationModule.validateAnimationBundleReadyForUpload = ValidateAnimationBundleReadyForUploadModule
-UGCValidationModule.util = {
+Module.validateBundleReadyForUpload = ValidateBundleReadyForUploadModule
+Module.validateShoesBundleReadyForUpload = ValidateShoesBundleReadyForUploadModule
+Module.validateAnimationBundleReadyForUpload = ValidateAnimationBundleReadyForUploadModule
+Module.util = {
 	BundlesMetadata = BundlesMetadataModule,
 	createUGCBodyPartFolders = CreateUGCBodyPartFoldersModule,
 	canUploadBundlesAsync = CanUploadBundlesAsyncModule
 }
-UGCValidationModule.util.isLayeredClothingAllowed = RigidOrLayeredAllowedModule.isLayeredClothingAllowed
-UGCValidationModule.util.isRigidAccessoryAllowed = RigidOrLayeredAllowedModule.isRigidAccessoryAllowed
+Module.util.isLayeredClothingAllowed = RigidOrLayeredAllowedModule.isLayeredClothingAllowed
+Module.util.isRigidAccessoryAllowed = RigidOrLayeredAllowedModule.isRigidAccessoryAllowed
 
 if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
-	function UGCValidationModule.validateFullBodyWithContext(IsServer)
+	function Module.validateFullBodyWithContext(IsServer)
 		-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), UnpublishedDependenciesModule (copy), ValidateFullBodyModule (copy), DestroyEditableInstancesModule (copy)
 		assert(IsServer.fullBodyData ~= nil, "fullBodyData required in validationContext for validateFullBodyWithContext")
 		local IsServer1 = IsServer.isServer
@@ -327,9 +335,9 @@ if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
 		local CurrentTime = tick()
 		local List = {}
 		
-		for _, value in FullBodyData do
-			for _, allSelectedInstance in value.allSelectedInstances do
-				table.insert(List, allSelectedInstance)
+		for _, Value in FullBodyData do
+			for _, AllSelectedInstance in Value.allSelectedInstances do
+				table.insert(List, AllSelectedInstance)
 			end
 		end
 		local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List, AllowEditableInstances)
@@ -362,7 +370,7 @@ if GetEngineFeatureUGCValidationWithContextEntrypointModule() then
 		return ValidateFullBodyModuleResult, ValidateFullBodyModuleResult2
 	end
 end
-function UGCValidationModule.validateFullBody(FullBodyData, IsServer, AllowEditableInstances, BypassFlags, ShouldYield, p1)
+function Module.validateFullBody(FullBodyData, IsServer, AllowEditableInstances, BypassFlags, ShouldYield, p1)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidateFullBodyModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "validateFullBody",
@@ -372,9 +380,9 @@ function UGCValidationModule.validateFullBody(FullBodyData, IsServer, AllowEdita
 	local CurrentTime = tick()
 	local List = {}
 	
-	for _, value in FullBodyData do
-		for _, allSelectedInstance in value.allSelectedInstances do
-			table.insert(List, allSelectedInstance)
+	for _, Value in FullBodyData do
+		for _, AllSelectedInstance in Value.allSelectedInstances do
+			table.insert(List, AllSelectedInstance)
 		end
 	end
 	local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List, AllowEditableInstances)
@@ -385,7 +393,7 @@ function UGCValidationModule.validateFullBody(FullBodyData, IsServer, AllowEdita
 		end
 		error(ProcessAllResult2[1])
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		fullBodyData = FullBodyData,
 		isServer = IsServer,
@@ -397,19 +405,19 @@ function UGCValidationModule.validateFullBody(FullBodyData, IsServer, AllowEdita
 		editableImages = ProcessAllResult2.editableImages,
 		requireAllFolders = p1 == nil or p1
 	}
-	local ValidateFullBodyModuleResult, ValidateFullBodyModuleResult2 = ValidateFullBodyModule(config)
-	DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+	local ValidateFullBodyModuleResult, ValidateFullBodyModuleResult2 = ValidateFullBodyModule(Data)
+	DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	
 	if ValidateFullBodyModuleResult then
-		AnalyticsModule.recordScriptTime(script.Name, CurrentTime, config)
-		AnalyticsModule.reportScriptTimes(config)
+		AnalyticsModule.recordScriptTime(script.Name, CurrentTime, Data)
+		AnalyticsModule.reportScriptTimes(Data)
 	end
-	AnalyticsModule.reportCounter(ValidateFullBodyModuleResult, "FullBody", config)
+	AnalyticsModule.reportCounter(ValidateFullBodyModuleResult, "FullBody", Data)
 	
 	return ValidateFullBodyModuleResult, ValidateFullBodyModuleResult2
 end
 
-function UGCValidationModule.validateShoesWithContext(IsServer)
+function Module.validateShoesWithContext(IsServer)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), UnpublishedDependenciesModule (copy), ValidateShoesModule (copy), DestroyEditableInstancesModule (copy)
 	assert(IsServer.fullBodyData ~= nil, "fullBodyData required in validationContext for validateShoes")
 	local IsServer1 = IsServer.isServer
@@ -423,9 +431,9 @@ function UGCValidationModule.validateShoesWithContext(IsServer)
 	local CurrentTime = tick()
 	local List = {}
 	
-	for _, value in FullBodyData do
-		for _, allSelectedInstance in value.allSelectedInstances do
-			table.insert(List, allSelectedInstance)
+	for _, Value in FullBodyData do
+		for _, AllSelectedInstance in Value.allSelectedInstances do
+			table.insert(List, AllSelectedInstance)
 		end
 	end
 	local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List, AllowEditableInstances)
@@ -454,7 +462,7 @@ function UGCValidationModule.validateShoesWithContext(IsServer)
 	return ValidateShoesModuleResult, ValidateShoesModuleResult2
 end
 
-function UGCValidationModule.preprocessDataAsync(List, IsServer, AllowEditableInstances, BypassFlags, ShouldYield)
+function Module.preprocessDataAsync(List, IsServer, AllowEditableInstances, BypassFlags, ShouldYield)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidationHintsModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "preprocessDataAsync",
@@ -464,8 +472,8 @@ function UGCValidationModule.preprocessDataAsync(List, IsServer, AllowEditableIn
 	local CurrentTime = tick()
 	local List1 = {}
 	
-	for _, value in List do
-		table.insert(List1, value)
+	for _, Value in List do
+		table.insert(List1, Value)
 	end
 	local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List1, AllowEditableInstances)
 	
@@ -475,7 +483,7 @@ function UGCValidationModule.preprocessDataAsync(List, IsServer, AllowEditableIn
 		end
 		error(ProcessAllResult2[1])
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		isServer = IsServer,
 		allowEditableInstances = AllowEditableInstances,
@@ -485,17 +493,17 @@ function UGCValidationModule.preprocessDataAsync(List, IsServer, AllowEditableIn
 		editableMeshes = ProcessAllResult2.editableMeshes,
 		editableImages = ProcessAllResult2.editableImages
 	}
-	local PreprocessDataAsyncResult = ValidationHintsModule.preprocessDataAsync(List, config)
-	DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+	local PreprocessDataAsyncResult = ValidationHintsModule.preprocessDataAsync(List, Data)
+	DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	
 	if PreprocessDataAsyncResult.ok then
-		AnalyticsModule.recordScriptTime("preprocessDataAsync", CurrentTime, config)
-		AnalyticsModule.reportScriptTimes(config)
+		AnalyticsModule.recordScriptTime("preprocessDataAsync", CurrentTime, Data)
+		AnalyticsModule.reportScriptTimes(Data)
 	end
 	return PreprocessDataAsyncResult
 end
 
-function UGCValidationModule.isPreprocessDataCached(p2, p3, IsServer)
+function Module.isPreprocessDataCached(p2, p3, IsServer)
 	-- upvalues: AnalyticsModule (copy), ValidationHintsModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "isPreprocessDataCached",
@@ -503,14 +511,14 @@ function UGCValidationModule.isPreprocessDataCached(p2, p3, IsServer)
 		isServer = IsServer
 	})
 	local IsPreprocessDataCached = ValidationHintsModule.isPreprocessDataCached(p2, p3)
-	local config = { isServer = IsServer }
-	AnalyticsModule.recordScriptTime("isPreprocessDataCached", tick(), config)
-	AnalyticsModule.reportScriptTimes(config)
+	local Data = { isServer = IsServer }
+	AnalyticsModule.recordScriptTime("isPreprocessDataCached", tick(), Data)
+	AnalyticsModule.reportScriptTimes(Data)
 	
 	return IsPreprocessDataCached
 end
 
-function UGCValidationModule.calculateScaleToValidateBoundsAsync(List, IsServer, AllowEditableInstances, BypassFlags, ShouldYield, AllowEditableInstances1)
+function Module.calculateScaleToValidateBoundsAsync(List, IsServer, AllowEditableInstances, BypassFlags, ShouldYield, AllowEditableInstances1)
 	-- upvalues: AnalyticsModule (copy), CreateEditableInstancesForContextModule (copy), ValidationHintsModule (copy), DestroyEditableInstancesModule (copy)
 	AnalyticsModule.setMetadata({
 		entrypoint = "calculateScaleToValidateBoundsAsync",
@@ -523,8 +531,8 @@ function UGCValidationModule.calculateScaleToValidateBoundsAsync(List, IsServer,
 	if not AllowEditableInstances1 then
 		local List1 = {}
 		
-		for _, value in List do
-			table.insert(List1, value)
+		for _, Value in List do
+			table.insert(List1, Value)
 		end
 		local ProcessAllResult
 		ProcessAllResult, Entry = CreateEditableInstancesForContextModule.processAll(List1, AllowEditableInstances)
@@ -536,7 +544,7 @@ function UGCValidationModule.calculateScaleToValidateBoundsAsync(List, IsServer,
 			error(Entry[1])
 		end
 	end
-	local config = {
+	local Data = {
 		validateMeshPartAccessories = false,
 		isServer = IsServer,
 		allowEditableInstances = AllowEditableInstances,
@@ -546,21 +554,21 @@ function UGCValidationModule.calculateScaleToValidateBoundsAsync(List, IsServer,
 	}
 	
 	if not AllowEditableInstances1 then
-		config.editableMeshes = Entry.editableMeshes
-		config.editableImages = Entry.editableImages
+		Data.editableMeshes = Entry.editableMeshes
+		Data.editableImages = Entry.editableImages
 	end
-	local ScaleToValidateBoundsAsync = ValidationHintsModule.calculateScaleToValidateBoundsAsync(List, config, AllowEditableInstances1)
+	local ScaleToValidateBoundsAsync = ValidationHintsModule.calculateScaleToValidateBoundsAsync(List, Data, AllowEditableInstances1)
 	
 	if not AllowEditableInstances1 then
-		DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+		DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 	end
 	if ScaleToValidateBoundsAsync.ok then
-		AnalyticsModule.recordScriptTime("calculateScaleToValidateBoundsAsync", CurrentTime, config)
-		AnalyticsModule.reportScriptTimes(config)
+		AnalyticsModule.recordScriptTime("calculateScaleToValidateBoundsAsync", CurrentTime, Data)
+		AnalyticsModule.reportScriptTimes(Data)
 	end
 	return ScaleToValidateBoundsAsync
 end
 
-UGCValidationModule.GUIDAttributeName = ConstantsModule.GUIDAttributeName
+Module.GUIDAttributeName = ConstantsModule.GUIDAttributeName
 
-return UGCValidationModule
+return Module

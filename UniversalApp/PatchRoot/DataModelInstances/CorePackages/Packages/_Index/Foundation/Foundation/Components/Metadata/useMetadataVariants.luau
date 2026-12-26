@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local AvatarIconSizeModule = require(Foundation.Enums.AvatarIconSize)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 local MetadataSizeModule = require(Foundation.Enums.MetadataSize)
@@ -14,7 +17,7 @@ local function variantsFactory(p1)
 		FontSize = p1.Typography.CaptionSmall.FontSize,
 		LineHeight = p1.Typography.CaptionSmall.LineHeight
 	}
-	local Sizes = {
+	local Map = {
 		[MetadataSizeModule.Medium] = {
 			text = {
 				tag = "text-body-medium",
@@ -47,7 +50,7 @@ local function variantsFactory(p1)
 			}
 		}
 	}
-	local config = {
+	local Map1 = {
 		[true] = { container = { tag = "gap-small" } },
 		[false] = { container = { tag = "gap-xsmall" } }
 	}
@@ -76,10 +79,10 @@ local function variantsFactory(p1)
 				avatarWidth = p1.Size.Size_400 + p1.Padding.XXSmall
 			}
 		},
-		sizes = Sizes,
+		sizes = Map,
 		spacing = {
-			[MetadataSizeModule.Medium] = config,
-			[MetadataSizeModule.Small] = config,
+			[MetadataSizeModule.Medium] = Map1,
+			[MetadataSizeModule.Small] = Map1,
 			[MetadataSizeModule.XSmall] = {
 				[true] = { container = { tag = "gap-xsmall" } },
 				[false] = { container = { tag = "gap-xxsmall" } }

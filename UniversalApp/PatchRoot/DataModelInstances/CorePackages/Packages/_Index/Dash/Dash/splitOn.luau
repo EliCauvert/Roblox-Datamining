@@ -1,26 +1,29 @@
-﻿local InsertFunction = table.insert
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local InsertFunction = table.insert
 
 return function(Text: string, p1)
 	-- upvalues: InsertFunction (copy)
-	local t = {}
-	local t1 = {}
-	local v1 = 1
+	local T = {}
+	local T1 = {}
+	local A = 1
 	
 	if p1 then
-		local StartIndex, EndIndex = Text:find(p1, v1)
+		local StartIndex, EndIndex = Text:find(p1, A)
 		while StartIndex do
-			InsertFunction(t1, Text:sub(StartIndex, EndIndex))
-			InsertFunction(t, Text:sub(v1, StartIndex - 1))
-			v1 = EndIndex + 1
-			StartIndex, EndIndex = Text:find(p1, v1)
+			InsertFunction(T1, Text:sub(StartIndex, EndIndex))
+			InsertFunction(T, Text:sub(A, StartIndex - 1))
+			A = EndIndex + 1
+			StartIndex, EndIndex = Text:find(p1, A)
 		end
-		InsertFunction(t, Text:sub(v1))
+		InsertFunction(T, Text:sub(A))
 		
-		return t, t1
+		return T, T1
 	else
 		for i = 1, #Text do
-			InsertFunction(t, Text:sub(i, i))
+			InsertFunction(T, Text:sub(i, i))
 		end
-		return t
+		return T
 	end
 end

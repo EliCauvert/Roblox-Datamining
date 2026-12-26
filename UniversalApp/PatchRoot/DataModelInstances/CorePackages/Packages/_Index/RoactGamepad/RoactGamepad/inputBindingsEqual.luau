@@ -1,25 +1,28 @@
-﻿return function(List, List1): boolean
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+return function(List, List1): boolean
 	if List == List1 then
 		return true
 	end
-	for i, value in pairs(List) do
-		local Entry = List1[i]
+	for i, Value in pairs(List) do
+		local Item = List1[i]
 		
-		if Entry == nil then
+		if Item == nil then
 			return false
 		end
-		if value.kind ~= Entry.kind or value.keyCode ~= Entry.keyCode or value.action ~= Entry.action then
+		if Value.kind ~= Item.kind or Value.keyCode ~= Item.keyCode or Value.action ~= Item.action then
 			return false
 		end
-		local Meta = value.meta
-		local Meta1 = Entry.meta
+		local Meta = Value.meta
+		local Meta1 = Item.meta
 		
 		if Meta ~= Meta1 then
 			if typeof(Meta) ~= "table" or typeof(Meta1) ~= "table" then
 				return false
 			end
-			for i1, value1 in pairs(Meta) do
-				if value1 ~= Meta1[i1] then
+			for i1, Value1 in pairs(Meta) do
+				if Value1 ~= Meta1[i1] then
 					return false
 				end
 			end

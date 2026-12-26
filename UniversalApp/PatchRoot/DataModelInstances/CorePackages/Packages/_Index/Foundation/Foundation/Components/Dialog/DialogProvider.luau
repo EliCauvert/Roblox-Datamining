@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Enums.DialogSize)
 local GetResponsiveSizeModule = require(script.Parent.getResponsiveSize)
@@ -12,7 +15,11 @@ return function(p1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: UseOverlayModuleResult (copy), GetResponsiveSizeModule (upval), p1 (copy), UseTokensModuleResult (copy)
-		return if UseOverlayModuleResult then GetResponsiveSizeModule(UseOverlayModuleResult.AbsoluteSize.X, p1.size, UseTokensModuleResult) else p1.responsiveSize or p1.size
+		if UseOverlayModuleResult then
+			return GetResponsiveSizeModule(UseOverlayModuleResult.AbsoluteSize.X, p1.size, UseTokensModuleResult)
+		else
+			return p1.responsiveSize or p1.size
+		end
 	end)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(p1.hasHeroMedia)
 	local UseRefResult = ReactModule.useRef(nil)

@@ -1,32 +1,37 @@
-﻿local _ = require(script:FindFirstAncestor("CommonMark").node.DefinitionMap)
-local DefinitionsModule = {}
-DefinitionsModule.__index = DefinitionsModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
 
-function DefinitionsModule.new()
-	-- upvalues: DefinitionsModule (copy)
-	return (setmetatable({ _definitionsByType = {} }, DefinitionsModule))
+local _ = require(script:FindFirstAncestor("CommonMark").node.DefinitionMap)
+local Module = {}
+Module.__index = Module
+
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ _definitionsByType = {} }, Module))
 end
 
-function DefinitionsModule:addDefinitions(p1)
+function Module:addDefinitions(p1)
 	local Map = self:getMap(p1:getType())
 	
 	if Map == nil then
 		self._definitionsByType[p1:getType()] = p1
-		
-		return
 	else
 		Map:addAll(p1)
 	end
 end
 
-function DefinitionsModule:getDefinition(p1, p2)
+function Module:getDefinition(p1, p2)
 	local Map = self:getMap(p1)
 	
-	return if Map == nil then nil else Map:get(p2)
+	if Map == nil then
+		return nil
+	else
+		return Map:get(p2)
+	end
 end
 
-function DefinitionsModule:getMap(Type)
+function Module:getMap(Type)
 	return self._definitionsByType[Type]
 end
 
-return DefinitionsModule
+return Module

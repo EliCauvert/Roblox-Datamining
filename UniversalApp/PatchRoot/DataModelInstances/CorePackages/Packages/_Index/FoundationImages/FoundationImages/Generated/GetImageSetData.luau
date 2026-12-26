@@ -1,8 +1,11 @@
-﻿local Config = nil
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 214.5ms ]]
+
+local Map = nil
 
 function make_assets_1x()
-	-- upvalues: Config (ref)
-	Config = {
+	-- upvalues: Map (ref)
+	Map = {
 		["chat_bubble/chat-bubble"] = {
 			ImageSet = "img_set_1x_3",
 			ImageRectOffset = Vector2.new(490, 277),
@@ -2021,11 +2024,11 @@ function make_assets_1x()
 	}
 end
 
-local Config1 = nil
+local Map1 = nil
 
 function make_assets_2x()
-	-- upvalues: Config1 (ref)
-	Config1 = {
+	-- upvalues: Map1 (ref)
+	Map1 = {
 		["chat_bubble/chat-bubble"] = {
 			ImageSet = "img_set_2x_7",
 			ImageRectOffset = Vector2.new(433, 336),
@@ -4044,11 +4047,11 @@ function make_assets_2x()
 	}
 end
 
-local Config2 = nil
+local Map2 = nil
 
 function make_assets_3x()
-	-- upvalues: Config2 (ref)
-	Config2 = {
+	-- upvalues: Map2 (ref)
+	Map2 = {
 		["chat_bubble/chat-bubble"] = {
 			ImageSet = "img_set_3x_7",
 			ImageRectOffset = Vector2.new(223, 957),
@@ -6067,22 +6070,22 @@ function make_assets_3x()
 	}
 end
 
-return function(p1: number)
-	-- upvalues: Config2 (ref), Config1 (ref), Config (ref)
-	if p1 > 2.5 then
-		if not Config2 then
+return function(A: number)
+	-- upvalues: Map2 (ref), Map1 (ref), Map (ref)
+	if A > 2.5 then
+		if not Map2 then
 			make_assets_3x()
 		end
-		return Config2, 3
-	elseif p1 > 1.5 then
-		if not Config1 then
+		return Map2, 3
+	elseif A > 1.5 then
+		if not Map1 then
 			make_assets_2x()
 		end
-		return Config1, 2
+		return Map1, 2
 	else
-		if not Config then
+		if not Map then
 			make_assets_1x()
 		end
-		return Config, 1
+		return Map, 1
 	end
 end

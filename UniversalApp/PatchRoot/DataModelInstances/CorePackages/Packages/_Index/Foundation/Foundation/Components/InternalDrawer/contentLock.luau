@@ -1,28 +1,29 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+return {
 	lock = function(Button, Button1, p1)
 		local Actives = {}
 		local List = {}
 		local Flag = false
-		local t = {}
+		local T = {}
 		
-		local function _(Key)
-			-- upvalues: t (copy)
+		local function writeLocked(Key)
+			-- upvalues: T (copy)
 			if Key.Active then
-				t[Key] = false
+				T[Key] = false
 				Key.Active = false
-				
-				return
 			end
 		end
 		
 		local function suppress(Button)
-			-- upvalues: Actives (copy), List (copy), t (copy), Flag (ref)
+			-- upvalues: Actives (copy), List (copy), T (copy), Flag (ref)
 			if Actives[Button] ~= nil then return end
 			Actives[Button] = Button.Active
 			table.insert(List, Button:GetPropertyChangedSignal("Active"):Connect(function()
-				-- upvalues: t (upval), Button (copy), Actives (upval), Flag (upval)
-				if t[Button] == Button.Active then
-					t[Button] = nil
+				-- upvalues: T (upval), Button (copy), Actives (upval), Flag (upval)
+				if T[Button] == Button.Active then
+					T[Button] = nil
 					
 					return
 				end
@@ -30,7 +31,7 @@
 				
 				if not Flag and Button.Active then
 					if not Button.Active then return end
-					t[Button] = false
+					T[Button] = false
 					Button.Active = false
 				end
 			end))
@@ -40,10 +41,8 @@
 			end))
 			
 			if Button.Active then
-				t[Button] = false
+				T[Button] = false
 				Button.Active = false
-				
-				return
 			end
 		end
 		
@@ -80,9 +79,9 @@
 			for i, Connection in List do
 				Connection:Disconnect()
 			end
-			for i, active in Actives do
+			for i, Active in Actives do
 				if i.Parent ~= nil then
-					i.Active = active
+					i.Active = Active
 				end
 			end
 			table.clear(Actives)

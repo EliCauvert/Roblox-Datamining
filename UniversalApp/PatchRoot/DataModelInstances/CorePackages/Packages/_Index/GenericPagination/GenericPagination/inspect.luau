@@ -1,5 +1,8 @@
-﻿local Callback = tostring
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
+
+local Callback = tostring
+local Data = {
 	_VERSION = "inspect.lua 3.1.0",
 	_URL = "http://github.com/kikito/inspect.lua",
 	_DESCRIPTION = "human-readable representations of tables",
@@ -16,15 +19,15 @@ local config = {
 	})
 }
 
-local function _(p1)
+local function rawpairs(p1)
 	return next, p1, nil
 end
 
-local _ = function(Text: string): string
+local function smartQuote(Text: string): string --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
 	return if Text:match("\"") and not Text:match("'") then "'" .. Text .. "'" else "\"" .. Text:gsub("\"", "\\\"") .. "\""
 end
 
-local config1 = {
+local Map = {
 	["\a"] = "\\a",
 	["\b"] = "\\b",
 	["\f"] = "\\f",
@@ -33,30 +36,30 @@ local config1 = {
 	["\t"] = "\\t",
 	["\11"] = "\\v"
 }
-local t = {}
+local T = {}
 
 for i = 0, 31 do
 	local Character = string.char(i)
 	
-	if not config1[Character] then
-		config1[Character] = "\\" .. i
-		t[Character] = string.format("\\%03d", i)
+	if not Map[Character] then
+		Map[Character] = "\\" .. i
+		T[Character] = string.format("\\%03d", i)
 	end
 end
-local _ = function(Text: string)
-	-- upvalues: t (copy), config1 (copy)
-	return (Text:gsub("\\", "\\\\"):gsub("(%c)%f[0-9]", t):gsub("%c", config1))
+local function escape(Text: string) --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: T (copy), Map (copy)
+	return (Text:gsub("\\", "\\\\"):gsub("(%c)%f[0-9]", T):gsub("%c", Map))
 end
 
-local _ = function(p1)
+local function isIdentifier(p1) --[[ Line: 80 | Recovered 1 call inlined by the compiler ]]
 	return type(p1) == "string" and p1:match("^[_%a][_%a%d]*$")
 end
 
-local _ = function(Value: number, p1): boolean
+local function isSequenceKey(Value: number, p1): boolean
 	return type(Value) == "number" and (Value >= 1 and Value <= p1) and math.floor(Value) == Value
 end
 
-local config2 = {
+local Config = {
 	number = 1,
 	boolean = 2,
 	string = 3,
@@ -67,21 +70,21 @@ local config2 = {
 }
 
 local function sortKeys(A, B): boolean
-	-- upvalues: config2 (copy)
+	-- upvalues: Config (copy)
 	local ValueType = type(A)
 	local ValueType1 = type(B)
 	
 	if ValueType == ValueType1 and (ValueType == "string" or ValueType == "number") then
 		return A < B
 	else
-		local Entry = config2[ValueType]
-		local Entry1 = config2[ValueType1]
+		local Setting = Config[ValueType]
+		local Setting1 = Config[ValueType1]
 		
-		return if Entry and Entry1 then config2[ValueType] < config2[ValueType1] elseif Entry then true else not Entry1 and ValueType < ValueType1
+		return if Setting and Setting1 then Config[ValueType] < Config[ValueType1] elseif Setting then true else not Setting1 and ValueType < ValueType1
 	end
 end
 
-local _ = function(p1): number
+local function getSequenceLength(p1): number --[[ Line: 122 | Recovered 1 call inlined by the compiler ]]
 	local Count = 1
 	local RawValue = rawget(p1, Count)
 	while RawValue ~= nil do
@@ -91,259 +94,252 @@ local _ = function(p1): number
 	return Count - 1
 end
 
-local function getNonSequentialKeys(KEY)
-	-- upvalues: sortKeys (copy)
+local function getNonSequentialKeys(Key)
+	-- upvalues: sortKeys (copy), getSequenceLength (copy)
 	local List = {}
-	local Count = 0
-	local Count1 = 1
-	local RawValue = rawget(KEY, Count1)
-	while RawValue ~= nil do
-		Count1 += 1
-		RawValue = rawget(KEY, Count1)
-	end
-	local CountDelta = Count1 - 1
+	local Index = 0
+	local SequenceLength: number = getSequenceLength(Key)
 	
-	for i, _ in next, KEY do
-		if type(i) ~= "number" or (i < 1 or (i > CountDelta or math.floor(i) ~= i)) then
-			Count += 1
-			List[Count] = i
+	for i, _ in next, Key do
+		if not (type(i) == "number" and (i >= 1 and (i <= SequenceLength and math.floor(i) == i))) then
+			Index += 1
+			List[Index] = i
 		end
 	end
 	table.sort(List, sortKeys)
 	
-	return List, Count, CountDelta
+	return List, Index, SequenceLength
 end
 
 local function countTableAppearances(Key, p2)
 	-- upvalues: countTableAppearances (copy)
-	local P10 = p2 or {}
+	local p3 = p2 or {}
 	
 	if type(Key) == "table" then
-		if P10[Key] then
-			P10[Key] += 1
+		if p3[Key] then
+			p3[Key] += 1
 		else
-			P10[Key] = 1
+			p3[Key] = 1
 			
-			for i, value in next, Key do
-				countTableAppearances(i, P10)
-				countTableAppearances(value, P10)
+			for i, Value in next, Key do
+				countTableAppearances(i, p3)
+				countTableAppearances(Value, p3)
 			end
-			countTableAppearances(getmetatable(Key), P10)
+			countTableAppearances(getmetatable(Key), p3)
 			
-			return P10
+			return p3
 		end
 	end
-	return P10
+	return p3
 end
 
-local _ = function(p3)
-	local t = {}
-	local CountP11 = #p3
+local function _(p4)
+	local T = {}
+	local CountP11 = #p4
 	
 	for i = 1, CountP11 do
-		t[i] = p3[i]
+		T[i] = p4[i]
 	end
-	return t, CountP11
+	return T, CountP11
 end
 
-local function makePath(p4, ...)
-	local list = { ... }
-	local t = {}
-	local CountP12 = #p4
+local function makePath(p5, ...)
+	local List = { ... }
+	local T = {}
+	local CountP12 = #p5
 	
 	for i = 1, CountP12 do
-		t[i] = p4[i]
+		T[i] = p5[i]
 	end
-	for i1 = 1, #list do
-		t[CountP12 + i1] = list[i1]
+	for i = 1, #List do
+		T[CountP12 + i] = List[i]
 	end
-	return t
+	return T
 end
 
-local function processRecursive(Callback, Key, p5, p6)
-	-- upvalues: processRecursive (copy), makePath (copy), config (copy)
+local function processRecursive(Callback, Key, p6, p7)
+	-- upvalues: processRecursive (copy), makePath (copy), Data (copy)
 	if Key == nil then
 		return nil
 	end
-	if p6[Key] then
-		return p6[Key]
+	if p7[Key] then
+		return p7[Key]
 	end
-	local CallbackResult = Callback(Key, p5)
+	local CallbackResult = Callback(Key, p6)
 	
 	if type(CallbackResult) == "table" then
-		local t = {}
-		p6[Key] = t
+		local T = {}
+		p7[Key] = T
 		
-		for i, value in next, CallbackResult do
-			local ProcessRecursiveResult = processRecursive(Callback, i, makePath(p5, i, config.KEY), p6)
+		for i, Value in next, CallbackResult do
+			local ProcessRecursiveResult = processRecursive(Callback, i, makePath(p6, i, Data.KEY), p7)
 			
 			if ProcessRecursiveResult ~= nil then
-				t[ProcessRecursiveResult] = processRecursive(Callback, value, makePath(p5, ProcessRecursiveResult), p6)
+				T[ProcessRecursiveResult] = processRecursive(Callback, Value, makePath(p6, ProcessRecursiveResult), p7)
 			end
 		end
-		local ProcessRecursiveResult = processRecursive(Callback, getmetatable(CallbackResult), makePath(p5, config.METATABLE), p6)
+		local ProcessRecursiveResult = processRecursive(Callback, getmetatable(CallbackResult), makePath(p6, Data.METATABLE), p7)
 		
 		if type(ProcessRecursiveResult) ~= "table" then
 			ProcessRecursiveResult = nil
 		end
-		setmetatable(t, ProcessRecursiveResult)
-		CallbackResult = t
+		setmetatable(T, ProcessRecursiveResult)
+		CallbackResult = T
 	end
 	return CallbackResult
 end
 
-local t1 = {}
-local config3 = { __index = t1 }
+local T1 = {}
+local Metatable = { __index = T1 }
 
-function t1.puts(p7, ...)
-	local list = { ... }
-	local Buffer = p7.buffer
+function T1.puts(p8, ...)
+	local List = { ... }
+	local Buffer = p8.buffer
 	local CountBuffer = #Buffer
 	
-	for i = 1, #list do
+	for i = 1, #List do
 		CountBuffer += 1
-		Buffer[CountBuffer] = list[i]
+		Buffer[CountBuffer] = List[i]
 	end
 end
 
-function t1.down(p8, Callback: () -> ())
-	p8.level += 1
+function T1.down(p9, Callback: () -> ())
+	p9.level += 1
 	Callback()
-	p8.level -= 1
+	p9.level -= 1
 end
 
-function t1.tabify(p8)
-	p8:puts(p8.newline, string.rep(p8.indent, p8.level))
+function T1.tabify(p9)
+	p9:puts(p9.newline, string.rep(p9.indent, p9.level))
 end
 
-function t1.alreadyVisited(p8, KEY): boolean
-	return p8.ids[KEY] ~= nil
+function T1.alreadyVisited(p9, Key): boolean
+	return p9.ids[Key] ~= nil
 end
 
-function t1.getId(p8, KEY)
+function T1.getId(p9, Key)
 	-- upvalues: Callback (copy)
-	local Id = p8.ids[KEY]
+	local Id = p9.ids[Key]
 	
 	if not Id then
-		local ValueType = type(KEY)
-		Id = (p8.maxIds[ValueType] or 0) + 1
-		p8.maxIds[ValueType] = Id
-		p8.ids[KEY] = Id
+		local ValueType = type(Key)
+		Id = (p9.maxIds[ValueType] or 0) + 1
+		p9.maxIds[ValueType] = Id
+		p9.ids[Key] = Id
 	end
 	return (Callback(Id))
 end
 
-function t1.putKey(p8, p9)
-	if type(p9) == "string" and p9:match("^[_%a][_%a%d]*$") then
-		return p8:puts(p9)
+function T1.putKey(p9, p10)
+	-- upvalues: isIdentifier (copy)
+	if isIdentifier(p10) then
+		return p9:puts(p10)
 	else
-		p8:puts("[")
-		p8:putValue(p9)
-		p8:puts("]")
+		p9:puts("[")
+		p9:putValue(p10)
+		p9:puts("]")
 	end
 end
 
-function t1.putTable(p8, KEY)
-	-- upvalues: config (copy), Callback (copy), getNonSequentialKeys (copy)
-	if KEY == config.KEY or KEY == config.METATABLE then
-		p8:puts((Callback(KEY)))
+function T1.putTable(p9, Key)
+	-- upvalues: Data (copy), Callback (copy), getNonSequentialKeys (copy)
+	if Key == Data.KEY or Key == Data.METATABLE then
+		p9:puts((Callback(Key)))
 		
 		return
 	end
-	if p8:alreadyVisited(KEY) then
-		p8:puts("<table ", p8:getId(KEY), ">")
+	if p9:alreadyVisited(Key) then
+		p9:puts("<table ", p9:getId(Key), ">")
 		
 		return
 	end
-	if p8.depth <= p8.level then
-		p8:puts("{...}")
+	if p9.depth <= p9.level then
+		p9:puts("{...}")
 		
 		return
 	end
-	if p8.tableAppearances[KEY] > 1 then
-		p8:puts("<", p8:getId(KEY), ">")
+	if p9.tableAppearances[Key] > 1 then
+		p9:puts("<", p9:getId(Key), ">")
 	end
-	local NonSequentialKeys, NonSequentialKeys2, NonSequentialKeys3 = getNonSequentialKeys(KEY)
-	local Meta = getmetatable(KEY)
-	p8:puts("{")
-	p8:down(function()
-		-- upvalues: NonSequentialKeys3 (copy), p8 (copy), KEY (copy), NonSequentialKeys2 (copy), NonSequentialKeys (copy), Meta (copy)
+	local NonSequentialKeys, NonSequentialKeys2, NonSequentialKeys3 = getNonSequentialKeys(Key)
+	local Meta = getmetatable(Key)
+	p9:puts("{")
+	p9:down(function()
+		-- upvalues: NonSequentialKeys3 (copy), p9 (copy), Key (copy), NonSequentialKeys2 (copy), NonSequentialKeys (copy), Meta (copy)
 		local Count = 0
 		
 		for i = 1, NonSequentialKeys3 do
 			if Count > 0 then
-				p8:puts(",")
+				p9:puts(",")
 			end
-			p8:puts(" ")
-			p8:putValue(KEY[i])
+			p9:puts(" ")
+			p9:putValue(Key[i])
 			Count += 1
 		end
 		for i1 = 1, NonSequentialKeys2 do
 			local NonSequentialKey = NonSequentialKeys[i1]
 			
 			if Count > 0 then
-				p8:puts(",")
+				p9:puts(",")
 			end
-			p8:tabify()
-			p8:putKey(NonSequentialKey)
-			p8:puts(" = ")
-			p8:putValue(KEY[NonSequentialKey])
+			p9:tabify()
+			p9:putKey(NonSequentialKey)
+			p9:puts(" = ")
+			p9:putValue(Key[NonSequentialKey])
 			Count += 1
 		end
 		if type(Meta) == "table" then
 			if Count > 0 then
-				p8:puts(",")
+				p9:puts(",")
 			end
-			p8:tabify()
-			p8:puts("<metatable> = ")
-			p8:putValue(Meta)
+			p9:tabify()
+			p9:puts("<metatable> = ")
+			p9:putValue(Meta)
 		end
 	end)
 	
 	if NonSequentialKeys2 > 0 or type(Meta) == "table" then
-		p8:tabify()
+		p9:tabify()
 	elseif NonSequentialKeys3 > 0 then
-		p8:puts(" ")
+		p9:puts(" ")
 	end
-	p8:puts("}")
+	p9:puts("}")
 end
 
-function t1.putValue(p9, Text: string)
-	-- upvalues: t (copy), config1 (copy), Callback (copy)
-	local ValueType = type(Text)
+function T1.putValue(p10, Key: string)
+	-- upvalues: T (copy), Map (copy), Callback (copy), escape (copy), smartQuote (copy)
+	local ValueType = type(Key)
 	
 	if ValueType == "string" then
-		local C: string = Text:gsub("\\", "\\\\"):gsub("(%c)%f[0-9]", t):gsub("%c", config1)
-		p9:puts(if C:match("\"") and not C:match("'") then "'" .. C .. "'" else "\"" .. C:gsub("\"", "\\\"") .. "\"")
+		local EscapeResult: string = escape(Key)
+		p10:puts(smartQuote(EscapeResult))
 		
 		return
 	end
 	if ValueType == "number" or ValueType == "boolean" or ValueType == "nil" or ValueType == "cdata" or ValueType == "ctype" then
-		p9:puts((Callback(Text)))
+		p10:puts((Callback(Key)))
 		
 		return
 	end
 	if ValueType == "table" then
-		p9:putTable(Text)
-		
-		return
+		p10:putTable(Key)
 	else
-		p9:puts("<", ValueType, " ", p9:getId(Text), ">")
+		p10:puts("<", ValueType, " ", p10:getId(Key), ">")
 	end
 end
 
-function config.inspect(Key, p9): string
-	-- upvalues: processRecursive (copy), countTableAppearances (copy), config3 (copy)
-	local P30 = p9 or {}
-	local Depth = P30.depth or 1e999
-	local Newline = P30.newline or "\n"
-	local Indent = P30.indent or "  "
-	local Process = P30.process
+function Data.inspect(Key, p10): string
+	-- upvalues: processRecursive (copy), countTableAppearances (copy), Metatable (copy)
+	local p11 = p10 or {}
+	local Depth = p11.depth or math.huge
+	local Newline = p11.newline or "\n"
+	local Indent = p11.indent or "  "
+	local Process = p11.process
 	
 	if Process then
 		Key = processRecursive(Process, Key, {}, {})
 	end
-	local self = setmetatable({
+	local Meta = setmetatable({
 		level = 0,
 		depth = Depth,
 		buffer = {},
@@ -352,17 +348,17 @@ function config.inspect(Key, p9): string
 		newline = Newline,
 		indent = Indent,
 		tableAppearances = countTableAppearances(Key)
-	}, config3)
-	self:putValue(Key)
+	}, Metatable)
+	Meta:putValue(Key)
 	
-	return table.concat(self.buffer)
+	return table.concat(Meta.buffer)
 end
 
-setmetatable(config, {
+setmetatable(Data, {
 	__call = function(_, ...)
-		-- upvalues: config (copy)
-		return config.inspect(...)
+		-- upvalues: Data (copy)
+		return Data.inspect(...)
 	end
 })
 
-return config
+return Data

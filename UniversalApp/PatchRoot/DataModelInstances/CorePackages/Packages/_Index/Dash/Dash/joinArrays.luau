@@ -1,12 +1,15 @@
-﻿local _ = require(script.Parent.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local _ = require(script.Parent.Types)
 
 return function(...)
-	local t = {}
+	local T = {}
 	
-	for _, value in { ... } do
-		if value then
-			table.move(value, 1, #value, #t + 1, t)
+	for _, Value in { ... } do
+		if Value then
+			table.move(Value, 1, #Value, #T + 1, T)
 		end
 	end
-	return t
+	return T
 end

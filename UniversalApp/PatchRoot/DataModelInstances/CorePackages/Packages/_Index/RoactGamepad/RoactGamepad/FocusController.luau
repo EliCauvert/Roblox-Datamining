@@ -1,13 +1,16 @@
-﻿local CryoModule = require(script.Parent.Parent.Cryo)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
+
+local CryoModule = require(script.Parent.Parent.Cryo)
 local InputModule = require(script.Parent.Input)
 local CreateSignalModule = require(script.Parent.createSignal)
 local DebugPrintModule = require(script.Parent.debugPrint)
 local FocusControllerInternalApiModule = require(script.Parent.FocusControllerInternalApi)
-local FocusController = {}
-FocusController.__index = FocusController
+local Module = {}
+Module.__index = Module
 
-function FocusController.new()
-	-- upvalues: CreateSignalModule (copy), FocusController (copy)
+function Module.new()
+	-- upvalues: CreateSignalModule (copy), Module (copy)
 	return (setmetatable({
 		rootRef = nil,
 		engineInterface = nil,
@@ -21,14 +24,14 @@ function FocusController.new()
 		allNodes = {},
 		inputDisconnectors = {},
 		boundInputs = {}
-	}, FocusController))
+	}, Module))
 end
 
-function FocusController:isInitialized(): boolean
+function Module:isInitialized(): boolean
 	return self.engineInterface ~= nil
 end
 
-function FocusController:moveFocusTo(MoveFocusToOnInitialize)
+function Module:moveFocusTo(MoveFocusToOnInitialize)
 	-- upvalues: DebugPrintModule (copy)
 	if self.engineInterface == nil then
 		self.moveFocusToOnInitialize = MoveFocusToOnInitialize
@@ -44,7 +47,7 @@ function FocusController:moveFocusTo(MoveFocusToOnInitialize)
 	self:debugPrintTree()
 end
 
-function FocusController:moveFocusToNeighbor(p1)
+function Module:moveFocusToNeighbor(p1)
 	-- upvalues: DebugPrintModule (copy)
 	if self.engineInterface == nil then
 		error("FocusController is not connected to a component hierarchy!", 2)
@@ -59,15 +62,15 @@ function FocusController:moveFocusToNeighbor(p1)
 	end
 end
 
-function FocusController:getSelection()
+function Module:getSelection()
 	return self.engineInterface.getSelection()
 end
 
-function FocusController:setSelection(p1)
+function Module:setSelection(p1)
 	self.engineInterface.setSelection(p1)
 end
 
-function FocusController:registerNode(p1, RootRef, p2)
+function Module:registerNode(p1, RootRef, p2)
 	-- upvalues: DebugPrintModule (copy)
 	if p1 ~= nil then
 		DebugPrintModule("[TREE ] Registering child node", RootRef)
@@ -89,13 +92,11 @@ function FocusController:registerNode(p1, RootRef, p2)
 	end
 end
 
-function FocusController:deregisterNode(p1, p2)
+function Module:deregisterNode(p1, p2)
 	-- upvalues: DebugPrintModule (copy)
 	if p1 == nil then
 		DebugPrintModule("[TREE ] Deregistering root node", p2)
 		self.allNodes[p2] = nil
-		
-		return
 	else
 		DebugPrintModule("[TREE ] Deregistering child node", p2)
 		self.focusNodeTree[p1][p2] = nil
@@ -104,12 +105,12 @@ function FocusController:deregisterNode(p1, p2)
 	end
 end
 
-function FocusController:needsDescendantRemovedRefocus(): boolean?
+function Module:needsDescendantRemovedRefocus(): boolean?
 	if self.focusedLeaf == nil then return end
 	return self.focusedLeaf.ref:getValue() == nil
 end
 
-function FocusController:descendantRemovedRefocus()
+function Module:descendantRemovedRefocus()
 	-- upvalues: DebugPrintModule (copy)
 	if self:needsDescendantRemovedRefocus() then
 		DebugPrintModule("[FOCUS] Focused node was removed; refocusing from nearest existing ancestor")
@@ -123,12 +124,12 @@ function FocusController:descendantRemovedRefocus()
 	end
 end
 
-function FocusController.needsDescendantAddedRefocus(p1)
+function Module.needsDescendantAddedRefocus(p1)
 	-- upvalues: CryoModule (copy)
 	return if p1.focusedLeaf == nil then nil else not CryoModule.isEmpty(p1:getChildren(p1.focusedLeaf))
 end
 
-function FocusController:descendantAddedRefocus()
+function Module:descendantAddedRefocus()
 	-- upvalues: DebugPrintModule (copy)
 	if self:needsDescendantAddedRefocus() then
 		DebugPrintModule("[FOCUS] Currently-focused node is no longer a leaf; refocusing", self.focusedLeaf.ref)
@@ -136,11 +137,11 @@ function FocusController:descendantAddedRefocus()
 	end
 end
 
-function FocusController:getChildren(FocusedLeaf)
+function Module:getChildren(FocusedLeaf)
 	return self.focusNodeTree[FocusedLeaf] or {}
 end
 
-function FocusController:isNodeFocused(AllNode): boolean
+function Module:isNodeFocused(AllNode): boolean
 	if self.focusedLeaf == nil then
 		return false
 	end
@@ -157,19 +158,19 @@ function FocusController:isNodeFocused(AllNode): boolean
 	return false
 end
 
-function FocusController:setFocusedLeaf(FocusedLeaf)
+function Module:setFocusedLeaf(FocusedLeaf)
 	self.focusedLeaf = FocusedLeaf
 end
 
-function FocusController:setInProgressFocus(InProgressFocus)
+function Module:setInProgressFocus(InProgressFocus)
 	self.inProgressFocus = InProgressFocus
 end
 
-function FocusController:isInProgressFocus(InProgressFocus): boolean
+function Module:isInProgressFocus(InProgressFocus): boolean
 	return self.inProgressFocus == InProgressFocus
 end
 
-function FocusController:debugPrintTree()
+function Module:debugPrintTree()
 	-- upvalues: DebugPrintModule (copy)
 	if DebugPrintModule.isEnabled then
 		local function recursePrintTree(AllNode, Text)
@@ -181,50 +182,48 @@ function FocusController:debugPrintTree()
 			end
 			DebugPrintModule(Text, Text1)
 			
-			for _, child in pairs((self:getChildren(AllNode))) do
-				recursePrintTree(child, Text .. "  ")
+			for _, Child in pairs((self:getChildren(AllNode))) do
+				recursePrintTree(Child, Text .. "  ")
 			end
 		end
 		
 		DebugPrintModule("Focus Node Tree:")
 		recursePrintTree(self.allNodes[self.rootRef], "  ")
-		
-		return
 	end
 end
 
-function FocusController:updateInputBindings()
+function Module:updateInputBindings()
 	-- upvalues: InputModule (copy), DebugPrintModule (copy)
-	local t = {}
+	local T = {}
 	local FocusedLeaf = self.focusedLeaf
 	while FocusedLeaf ~= nil do
-		for _, inputBinding in pairs(FocusedLeaf.inputBindings) do
-			local UniqueKey = InputModule.getUniqueKey(inputBinding)
+		for _, InputBinding in pairs(FocusedLeaf.inputBindings) do
+			local UniqueKey = InputModule.getUniqueKey(InputBinding)
 			
-			if t[UniqueKey] == nil then
+			if T[UniqueKey] == nil then
 				DebugPrintModule("[INPUT] Bind input", UniqueKey)
-				t[UniqueKey] = inputBinding
+				T[UniqueKey] = InputBinding
 			end
 		end
 		FocusedLeaf = FocusedLeaf.parent
 	end
-	for _, inputDisconnector in pairs(self.inputDisconnectors) do
-		inputDisconnector()
+	for _, InputDisconnector in pairs(self.inputDisconnectors) do
+		InputDisconnector()
 	end
 	self.inputDisconnectors = {}
 	self.boundInputs = {}
 	
-	for i, value in pairs(t) do
-		self.inputDisconnectors[i] = InputModule.connectToEvent(value, self.engineInterface)
+	for i, Value in pairs(T) do
+		self.inputDisconnectors[i] = InputModule.connectToEvent(Value, self.engineInterface)
 		
-		if value.keyCode then
-			self.boundInputs[value.keyCode] = value.meta or {}
+		if Value.keyCode then
+			self.boundInputs[Value.keyCode] = Value.meta or {}
 		end
 	end
 	self.boundInputsChangedSignal:fire(self.boundInputs)
 end
 
-function FocusController:initialize(EngineInterface)
+function Module:initialize(EngineInterface)
 	-- upvalues: DebugPrintModule (copy)
 	if self.engineInterface ~= nil then
 		error("FocusController cannot be initialized more than once; make sure you are not passing it to multiple components")
@@ -241,9 +240,9 @@ function FocusController:initialize(EngineInterface)
 		if Selection ~= nil and (Value == Selection or Selection:IsDescendantOf(Value)) then
 			DebugPrintModule("[EVENT] Selection changed to", Selection, "in focus hierarchy beginning at", Value)
 			
-			for i, allNode in pairs(self.allNodes) do
+			for i, AllNode in pairs(self.allNodes) do
 				if Selection == i:getValue() then
-					self.focusedLeaf = allNode
+					self.focusedLeaf = AllNode
 					break
 				end
 			end
@@ -262,7 +261,7 @@ function FocusController:initialize(EngineInterface)
 	end
 end
 
-function FocusController:captureFocus()
+function Module:captureFocus()
 	if self.engineInterface == nil then
 		self.captureFocusOnInitialize = true
 		
@@ -270,15 +269,13 @@ function FocusController:captureFocus()
 	end
 	if self.rootRef == nil then
 		self.captureFocusOnRootRegistered = true
-		
-		return
 	else
 		self.allNodes[self.rootRef]:focus()
 		self:debugPrintTree()
 	end
 end
 
-function FocusController:releaseFocus()
+function Module:releaseFocus()
 	if self.engineInterface ~= nil then
 		self.engineInterface.setSelection(nil)
 	end
@@ -286,12 +283,12 @@ function FocusController:releaseFocus()
 	self.captureFocusOnRootRegistered = false
 end
 
-function FocusController:teardown()
+function Module:teardown()
 	if self.guiServiceConnection ~= nil then
 		self.guiServiceConnection:Disconnect()
 	end
-	for _, inputDisconnector in pairs(self.inputDisconnectors) do
-		inputDisconnector()
+	for _, InputDisconnector in pairs(self.inputDisconnectors) do
+		InputDisconnector()
 	end
 	self.rootRef = nil
 	self.engineInterface = nil
@@ -300,62 +297,62 @@ function FocusController:teardown()
 	self.focusedLeaf = nil
 end
 
-function FocusController:subscribeToSelectionChange(p1)
+function Module:subscribeToSelectionChange(p1)
 	-- upvalues: DebugPrintModule (copy)
 	DebugPrintModule("[TREE ] New subscription to selection change event")
 	
 	return self.selectionChangedSignal:subscribe(p1)
 end
 
-function FocusController.createPublicApiWrapper()
-	-- upvalues: FocusController (copy), FocusControllerInternalApiModule (copy)
-	local NewFocusController = FocusController.new()
+function Module.createPublicApiWrapper()
+	-- upvalues: Module (copy), FocusControllerInternalApiModule (copy)
+	local NewModule = Module.new()
 	
 	return {
-		[FocusControllerInternalApiModule] = NewFocusController,
+		[FocusControllerInternalApiModule] = NewModule,
 		moveFocusTo = function(...)
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:moveFocusTo(...)
+			-- upvalues: NewModule (copy)
+			NewModule:moveFocusTo(...)
 		end,
 		moveFocusLeft = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:moveFocusToNeighbor("NextSelectionLeft")
+			-- upvalues: NewModule (copy)
+			NewModule:moveFocusToNeighbor("NextSelectionLeft")
 		end,
 		moveFocusRight = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:moveFocusToNeighbor("NextSelectionRight")
+			-- upvalues: NewModule (copy)
+			NewModule:moveFocusToNeighbor("NextSelectionRight")
 		end,
 		moveFocusUp = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:moveFocusToNeighbor("NextSelectionUp")
+			-- upvalues: NewModule (copy)
+			NewModule:moveFocusToNeighbor("NextSelectionUp")
 		end,
 		moveFocusDown = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:moveFocusToNeighbor("NextSelectionDown")
+			-- upvalues: NewModule (copy)
+			NewModule:moveFocusToNeighbor("NextSelectionDown")
 		end,
 		captureFocus = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:captureFocus()
+			-- upvalues: NewModule (copy)
+			NewModule:captureFocus()
 		end,
 		releaseFocus = function()
-			-- upvalues: NewFocusController (copy)
-			NewFocusController:releaseFocus()
+			-- upvalues: NewModule (copy)
+			NewModule:releaseFocus()
 		end,
 		getCurrentFocus = function()
-			-- upvalues: NewFocusController (copy)
-			local FocusedLeaf = NewFocusController.focusedLeaf
+			-- upvalues: NewModule (copy)
+			local FocusedLeaf = NewModule.focusedLeaf
 			
 			return FocusedLeaf and FocusedLeaf.ref or nil
 		end,
 		getBoundInputs = function()
-			-- upvalues: NewFocusController (copy)
-			return NewFocusController.boundInputs
+			-- upvalues: NewModule (copy)
+			return NewModule.boundInputs
 		end,
 		subscribeToBoundInputsChanged = function(p1)
-			-- upvalues: NewFocusController (copy)
-			return NewFocusController.boundInputsChangedSignal:subscribe(p1)
+			-- upvalues: NewModule (copy)
+			return NewModule.boundInputsChangedSignal:subscribe(p1)
 		end
 	}
 end
 
-return FocusController
+return Module

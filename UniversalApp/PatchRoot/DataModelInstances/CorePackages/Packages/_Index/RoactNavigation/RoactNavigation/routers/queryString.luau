@@ -1,4 +1,7 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -9,7 +12,7 @@ local String1 = LuauPolyfillModule.String
 local Number = LuauPolyfillModule.Number
 local RegExpModule = require(Parent1.RegExp)
 
-local function _(p1)
+local function TypeError(p1)
 	return p1
 end
 
@@ -30,8 +33,8 @@ local SplitOnFirstModule = require(Parent.splitOnFirst)
 local Callback = nil
 local Callback1 = nil
 
-local _ = function(p1): number
-	return tonumber(p1) or -(0 / 0)
+local function newNumber(p1): number --[[ Line: 51 | Recovered 4 calls inlined by the compiler ]]
+	return tonumber(p1) or -math.nan
 end
 
 local function encoderForArrayFormat(AssignResult)
@@ -44,29 +47,41 @@ local function encoderForArrayFormat(AssignResult)
 			-- upvalues: AssignResult (upval), Array (upval), Callback (upval), p1 (copy)
 			local CountP7 = #p2
 			
-			return if AssignResult.skipNull and p3 == nil then p2 elseif p3 == nil then Array.concat(p2, {
-				table.concat({ Callback(p1, AssignResult), "[", CountP7, "]" }, "")
-			}) else Array.concat(p2, {
-				table.concat({
-					Callback(p1, AssignResult),
-					"[",
-					Callback(CountP7, AssignResult),
-					"]=",
-					Callback(p3, AssignResult)
-				}, "")
-			})
+			if AssignResult.skipNull and p3 == nil then
+				return p2
+			elseif p3 == nil then
+				return Array.concat(p2, {
+					table.concat({ Callback(p1, AssignResult), "[", CountP7, "]" }, "")
+				})
+			else
+				return Array.concat(p2, {
+					table.concat({
+						Callback(p1, AssignResult),
+						"[",
+						Callback(CountP7, AssignResult),
+						"]=",
+						Callback(p3, AssignResult)
+					}, "")
+				})
+			end
 		end
 	end elseif ArrayFormat == "bracket" then function(p1)
 		-- upvalues: AssignResult (copy), Array (upval), Callback (upval)
 		return function(p2, p3)
 			-- upvalues: AssignResult (upval), Array (upval), Callback (upval), p1 (copy)
-			return if AssignResult.skipNull and p3 == nil then p2 elseif p3 == nil then Array.concat(p2, { table.concat({ Callback(p1, AssignResult), "[]" }, "") }) else Array.concat(p2, {
-				table.concat({
-					Callback(p1, AssignResult),
-					"[]=",
-					Callback(p3, AssignResult)
-				}, "")
-			})
+			if AssignResult.skipNull and p3 == nil then
+				return p2
+			elseif p3 == nil then
+				return Array.concat(p2, { table.concat({ Callback(p1, AssignResult), "[]" }, "") })
+			else
+				return Array.concat(p2, {
+					table.concat({
+						Callback(p1, AssignResult),
+						"[]=",
+						Callback(p3, AssignResult)
+					}, "")
+				})
+			end
 		end
 	end elseif ArrayFormat == "comma" or ArrayFormat == "separator" then function(p1)
 		-- upvalues: Callback (upval), AssignResult (copy)
@@ -86,13 +101,19 @@ local function encoderForArrayFormat(AssignResult)
 		-- upvalues: AssignResult (copy), Array (upval), Callback (upval)
 		return function(p2, p3)
 			-- upvalues: AssignResult (upval), Array (upval), Callback (upval), p1 (copy)
-			return if AssignResult.skipNull and p3 == nil then p2 elseif p3 == nil then Array.concat(p2, { Callback(p1, AssignResult) }) else Array.concat(p2, {
-				table.concat({
-					Callback(p1, AssignResult),
-					"=",
-					Callback(p3, AssignResult)
-				}, "")
-			})
+			if AssignResult.skipNull and p3 == nil then
+				return p2
+			elseif p3 == nil then
+				return Array.concat(p2, { Callback(p1, AssignResult) })
+			else
+				return Array.concat(p2, {
+					table.concat({
+						Callback(p1, AssignResult),
+						"=",
+						Callback(p3, AssignResult)
+					}, "")
+				})
+			end
 		end
 	end
 end
@@ -128,8 +149,6 @@ local function parserForArrayFormat(AssignResult)
 		end
 		if ConcatResults[v1] == nil then
 			ConcatResults[v1] = { p1 }
-			
-			return
 		else
 			ConcatResults[v1] = Array.concat({}, ConcatResults[v1], p1)
 		end
@@ -144,63 +163,78 @@ local function parserForArrayFormat(AssignResult)
 		-- upvalues: Array (upval)
 		if ConcatResults[Key] == nil then
 			ConcatResults[Key] = p1
-			
-			return
 		else
 			ConcatResults[Key] = Array.concat({}, ConcatResults[Key], p1)
 		end
 	end
 end
 
-local _ = function(p1: string)
-	if type(p1) ~= "string" or #p1 ~= 1 then
+local function validateArrayFormatSeparator(ArrayFormatSeparator: string) --[[ Line: 207 | Recovered 2 calls inlined by the compiler ]]
+	if type(ArrayFormatSeparator) ~= "string" or #ArrayFormatSeparator ~= 1 then
 		error("arrayFormatSeparator must be single character string")
 	end
 end
 
 Callback = function(Count, AssignResult)
 	-- upvalues: strictUriEncode (copy), encodeURIComponent (copy)
-	return if AssignResult.encode then if AssignResult.strict then strictUriEncode(Count) else encodeURIComponent(Count) else Count
+	if not AssignResult.encode then
+		return Count
+	elseif AssignResult.strict then
+		return strictUriEncode(Count)
+	else
+		return encodeURIComponent(Count)
+	end
 end
 
 Callback1 = function(p1, AssignResult)
 	-- upvalues: DecodeURIComponentModule (copy)
-	return if AssignResult.decode then DecodeURIComponentModule(p1) else p1
+	if AssignResult.decode then
+		return DecodeURIComponentModule(p1)
+	else
+		return p1
+	end
 end
 
 local function keysSorter(KeysResult)
-	-- upvalues: Array (copy), keysSorter (copy), Object (copy)
-	return if Array.isArray(KeysResult) then Array.sort(KeysResult) elseif type(KeysResult) == "table" then Array.map(Array.sort(keysSorter(Object.keys(KeysResult)), function(p1, p2): number
-		return (tonumber(p1) or -(0 / 0)) - (tonumber(p2) or -(0 / 0))
-	end), function(p1)
-		-- upvalues: KeysResult (copy)
-		return KeysResult[p1]
-	end) else KeysResult
+	-- upvalues: Array (copy), keysSorter (copy), Object (copy), newNumber (copy)
+	if Array.isArray(KeysResult) then
+		return Array.sort(KeysResult)
+	elseif type(KeysResult) == "table" then
+		return Array.map(Array.sort(keysSorter(Object.keys(KeysResult)), function(p1, p2): number
+			-- upvalues: newNumber (upval)
+			return newNumber(p1) - newNumber(p2)
+		end), function(p1)
+			-- upvalues: KeysResult (copy)
+			return KeysResult[p1]
+		end)
+	else
+		return KeysResult
+	end
 end
 
-local _ = function(Text: string): string
-	local v1: number = Text:find("#")
+local function removeHash(Text: string): string
+	local A: number = Text:find("#")
 	
-	if v1 ~= nil then
-		Text = Text:sub(1, v1 - 1)
+	if A ~= nil then
+		Text = Text:sub(1, A - 1)
 	end
 	return Text
 end
 
-local _ = function(Text: string): string
+local function getHash(Text: string): string
 	local Segment = ""
-	local v1: number = Text:find("#")
+	local A: number = Text:find("#")
 	
-	if v1 ~= nil then
-		Segment = Text:sub(v1)
+	if A ~= nil then
+		Segment = Text:sub(A)
 	end
 	return Segment
 end
 
 local function parseValue(Text, AssignResult)
-	-- upvalues: Number (copy), String1 (copy)
-	if AssignResult.parseNumbers and not Number.isNaN(tonumber(Text) or -(0 / 0)) and type(Text) == "string" and String1.trim(Text) ~= "" then
-		Text = tonumber(Text) or -(0 / 0)
+	-- upvalues: Number (copy), String1 (copy), newNumber (copy)
+	if AssignResult.parseNumbers and not Number.isNaN(newNumber(Text)) and type(Text) == "string" and String1.trim(Text) ~= "" then
+		Text = newNumber(Text)
 		
 		return Text
 	end
@@ -211,7 +245,7 @@ local function parseValue(Text, AssignResult)
 end
 
 local function parse(Segment, p1)
-	-- upvalues: Object (copy), parserForArrayFormat (copy), String1 (copy), SplitOnFirstModule (copy), Callback1 (ref), parseValue (copy), Array (copy), Boolean (copy), keysSorter (copy)
+	-- upvalues: Object (copy), parserForArrayFormat (copy), String1 (copy), SplitOnFirstModule (copy), Callback1 (ref), parseValue (copy), Array (copy), Boolean (copy), keysSorter (copy), validateArrayFormatSeparator (copy)
 	local AssignResult = Object.assign({
 		decode = true,
 		sort = true,
@@ -221,72 +255,79 @@ local function parse(Segment, p1)
 		parseBooleans = false
 	}, p1)
 	local ArrayFormatSeparator = AssignResult.arrayFormatSeparator
-	
-	if type(ArrayFormatSeparator) ~= "string" or #ArrayFormatSeparator ~= 1 then
-		error("arrayFormatSeparator must be single character string")
-	end
+	validateArrayFormatSeparator(ArrayFormatSeparator)
 	local ParserForArrayFormatResult: (any, any, any) -> () = parserForArrayFormat(AssignResult)
-	local t = {}
+	local T = {}
 	
 	if type(Segment) ~= "string" then
-		return t
+		return T
 	end
 	local Replaced = string.gsub(String1.trim(Segment), "^[%?#&]", "")
 	
 	if Replaced == "" then
-		return t
+		return T
 	end
-	for i, value in Replaced:split("&") do
-		local v1 = SplitOnFirstModule(if AssignResult.decode then string.gsub(value, "%+", " ") else value, "=")
+	for i, Value in Replaced:split("&") do
+		local v1 = SplitOnFirstModule(if AssignResult.decode then string.gsub(Value, "%+", " ") else Value, "=")
 		local v2 = v1[1]
 		local v3 = v1[2]
 		
 		if v3 ~= nil and AssignResult.arrayFormat ~= "comma" then
 			v3 = Callback1(v3, AssignResult)
 		end
-		ParserForArrayFormatResult(Callback1(v2, AssignResult), v3, t)
+		ParserForArrayFormatResult(Callback1(v2, AssignResult), v3, T)
 	end
-	for i in t do
-		local Entry = t[i]
+	for i in T do
+		local Entry = T[i]
 		
 		if type(Entry) ~= "table" then
-			t[i] = parseValue(Entry, AssignResult)
+			T[i] = parseValue(Entry, AssignResult)
 			continue
 		end
 		for i1 in Entry do
 			Entry[i1] = parseValue(Entry[i1], AssignResult)
 		end
 	end
-	return if AssignResult.sort == false then t else Array.reduce(if AssignResult.sort == true then Array.sort(Object.keys(t)) else Array.sort(Object.keys(t), AssignResult.sort), function(p2, Key)
-		-- upvalues: t (copy), Boolean (upval), Array (upval), keysSorter (upval)
-		local Entry = t[Key]
+	if AssignResult.sort == false then
+		return T
+	else
+		local SortResult = if AssignResult.sort == true then Array.sort(Object.keys(T)) else Array.sort(Object.keys(T), AssignResult.sort)
 		
-		if Boolean.toJSBoolean(Entry) and type(Entry) == "table" and not Array.isArray(Entry) then
-			p2[Key] = keysSorter(Entry)
+		return Array.reduce(SortResult, function(p2, Key)
+			-- upvalues: T (copy), Boolean (upval), Array (upval), keysSorter (upval)
+			local Entry = T[Key]
 			
-			return p2
-		else
-			p2[Key] = Entry
-			
-			return p2
-		end
-	end, {})
+			if Boolean.toJSBoolean(Entry) and type(Entry) == "table" and not Array.isArray(Entry) then
+				p2[Key] = keysSorter(Entry)
+				
+				return p2
+			else
+				p2[Key] = Entry
+				
+				return p2
+			end
+		end, {})
+	end
 end
 
-local QueryStringModule = {
+local Module = {
 	extract = function(Text: string): string
-		local v4: number = Text:find("#")
+		local A: number = Text:find("#")
 		
-		if v4 ~= nil then
-			Text = Text:sub(1, v4 - 1)
+		if A ~= nil then
+			Text = Text:sub(1, A - 1)
 		end
-		local v5: number? = Text:find("?", 1, true)
+		local v4: number? = Text:find("?", 1, true)
 		
-		return if v5 == nil then "" else Text:sub(v5 + 1)
+		if v4 == nil then
+			return ""
+		else
+			return Text:sub(v4 + 1)
+		end
 	end,
 	parse = parse,
 	stringify = function(Tbl, p2): string
-		-- upvalues: Object (copy), encoderForArrayFormat (copy), Array (copy), Callback (ref)
+		-- upvalues: Object (copy), encoderForArrayFormat (copy), Array (copy), Callback (ref), validateArrayFormatSeparator (copy)
 		if not Tbl then
 			return ""
 		end
@@ -297,10 +338,7 @@ local QueryStringModule = {
 			arrayFormatSeparator = ","
 		}, p2)
 		local ArrayFormatSeparator = AssignResult.arrayFormatSeparator
-		
-		if type(ArrayFormatSeparator) ~= "string" or #ArrayFormatSeparator ~= 1 then
-			error("arrayFormatSeparator must be single character string")
-		end
+		validateArrayFormatSeparator(ArrayFormatSeparator)
 		local EncoderForArrayFormatResult = encoderForArrayFormat(AssignResult)
 		local KeysResult = Object.keys((table.clone(Tbl)))
 		
@@ -311,57 +349,63 @@ local QueryStringModule = {
 			-- upvalues: Tbl (copy), Callback (upval), AssignResult (ref), Array (upval), EncoderForArrayFormatResult (copy)
 			local Entry = Tbl[p3]
 			
-			return if Entry == nil then Callback(p3, AssignResult) elseif Array.isArray(Entry) then table.concat(Array.reduce(Entry, EncoderForArrayFormatResult(p3), {}), "&") else Callback(p3, AssignResult) + "=" + Callback(Entry, AssignResult)
+			if Entry == nil then
+				return Callback(p3, AssignResult)
+			elseif Array.isArray(Entry) then
+				return table.concat(Array.reduce(Entry, EncoderForArrayFormatResult(p3), {}), "&")
+			else
+				return Callback(p3, AssignResult) + "=" + Callback(Entry, AssignResult)
+			end
 		end), function(p3): boolean
 			return p3.length > 0
 		end), "&")
 	end,
 	parseUrl = function(p2, p3)
 		-- upvalues: parse (copy)
-		local t = {}
+		local T = {}
 		local Text: string = p2
-		local v4: number = Text:find("#")
+		local A: number = Text:find("#")
 		
-		if v4 ~= nil then
-			Text = Text:sub(1, v4 - 1)
+		if A ~= nil then
+			Text = Text:sub(1, A - 1)
 		end
-		t.url = Text:split("?")[1] or ""
+		T.url = Text:split("?")[1] or ""
 		local Text1: string = p2
-		local v5: number = Text1:find("#")
+		local B: number = Text1:find("#")
 		
-		if v5 ~= nil then
-			Text1 = Text1:sub(1, v5 - 1)
+		if B ~= nil then
+			Text1 = Text1:sub(1, B - 1)
 		end
-		local v6: number? = Text1:find("?", 1, true)
-		t.query = parse(if v6 == nil then "" else Text1:sub(v6 + 1), p3)
+		local v4: number? = Text1:find("?", 1, true)
+		T.query = parse(if v4 == nil then "" else Text1:sub(v4 + 1), p3)
 		
-		return t
+		return T
 	end
 }
 
-function QueryStringModule.stringifyUrl(p2, p3): string
-	-- upvalues: QueryStringModule (copy), Object (copy)
+function Module.stringifyUrl(p2, p3): string
+	-- upvalues: Module (copy), Object (copy)
 	local Url = p2.url
-	local v4: number = Url:find("#")
+	local A: number = Url:find("#")
 	
-	if v4 ~= nil then
-		Url = Url:sub(1, v4 - 1)
+	if A ~= nil then
+		Url = Url:sub(1, A - 1)
 	end
-	local v5 = Url:split("?")[1] or ""
-	local ParseResult = QueryStringModule.parse((QueryStringModule.extract(p2.url)))
+	local v4 = Url:split("?")[1] or ""
+	local ParseResult = Module.parse((Module.extract(p2.url)))
 	local Url1: string = p2.url
 	local Segment = ""
-	local v6: number = Url1:find("#")
+	local B: number = Url1:find("#")
 	
-	if v6 ~= nil then
-		Segment = Url1:sub(v6)
+	if B ~= nil then
+		Segment = Url1:sub(B)
 	end
-	local StringifyResult = QueryStringModule.stringify(Object.assign(ParseResult, p2.query), p3)
+	local StringifyResult = Module.stringify(Object.assign(ParseResult, p2.query), p3)
 	
 	if StringifyResult then
 		StringifyResult = ("?%s"):format(StringifyResult)
 	end
-	return ("%s%s%s"):format(v5, StringifyResult, Segment)
+	return ("%s%s%s"):format(v4, StringifyResult, Segment)
 end
 
-return QueryStringModule
+return Module

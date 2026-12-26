@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local AsciiMatcherModule = require(CommonMark.text.AsciiMatcher)
 local _ = require(CommonMark.text.CharMatcher)
 local _ = require(CommonMark.parser.beta.InlineContentParser)
@@ -9,8 +12,8 @@ local ParsedInlineModule = require(CommonMark.parser.beta.ParsedInline)
 local _ = require(CommonMark.parser.beta.Position)
 local _ = require(CommonMark.parser.beta.Scanner)
 local _ = string.byte
-local HtmlInlineParserModule = {}
-HtmlInlineParserModule.__index = HtmlInlineParserModule
+local Module = {}
+Module.__index = Module
 local BuildResult = AsciiMatcherModule.builder():range(65, 90):range(97, 122):build()
 local BuildResult1 = BuildResult:newBuilder():range(48, 57):c(45):build()
 local BuildResult2 = BuildResult:newBuilder():c(95):c(58):build()
@@ -19,8 +22,9 @@ local BuildResult4 = AsciiMatcherModule.builder():c(32):c(9):c(10):c(11):c(12):c
 
 local function htmlInline(PositionResult, ScannerResult)
 	-- upvalues: NodesModule (copy), ParsedInlineModule (copy)
+	local Content = ScannerResult:getSource(PositionResult, ScannerResult:position()):getContent()
 	local HtmlInlineResult = NodesModule.HtmlInline()
-	HtmlInlineResult.literal = ScannerResult:getSource(PositionResult, ScannerResult:position()):getContent()
+	HtmlInlineResult.literal = Content
 	
 	return ParsedInlineModule.of(HtmlInlineResult, ScannerResult:position())
 end
@@ -76,17 +80,17 @@ local function tryClosingTag(p1)
 	end
 end
 
-function HtmlInlineParserModule.new()
-	-- upvalues: HtmlInlineParserModule (copy)
+function Module.new()
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_noProcessingInstructionEnd = false,
 		_noCommentEnd = false,
 		_noCdataEnd = false,
 		_noDeclarationEnd = false
-	}, HtmlInlineParserModule))
+	}, Module))
 end
 
-function HtmlInlineParserModule:tryParse(p1)
+function Module:tryParse(p1)
 	-- upvalues: BuildResult (copy), tryOpenTag (copy), BuildResult4 (copy), htmlInline (copy), BuildResult1 (copy), BuildResult (copy), ParsedInlineModule (copy)
 	local ScannerResult = p1:scanner()
 	local PositionResult = ScannerResult:position()
@@ -134,7 +138,7 @@ function HtmlInlineParserModule:tryParse(p1)
 	return ParsedInlineModule.none()
 end
 
-function HtmlInlineParserModule:tryProcessingInstruction(ScannerResult): boolean
+function Module:tryProcessingInstruction(ScannerResult): boolean
 	if self._noProcessingInstructionEnd then
 		return false
 	end
@@ -154,7 +158,7 @@ function HtmlInlineParserModule:tryProcessingInstruction(ScannerResult): boolean
 	return false
 end
 
-function HtmlInlineParserModule:tryComment(ScannerResult): boolean
+function Module:tryComment(ScannerResult): boolean
 	if self._noCommentEnd then
 		return false
 	end
@@ -177,7 +181,7 @@ function HtmlInlineParserModule:tryComment(ScannerResult): boolean
 	end
 end
 
-function HtmlInlineParserModule:tryCdata(ScannerResult): boolean
+function Module:tryCdata(ScannerResult): boolean
 	if self._noCdataEnd then
 		return false
 	end
@@ -195,7 +199,7 @@ function HtmlInlineParserModule:tryCdata(ScannerResult): boolean
 	return false
 end
 
-function HtmlInlineParserModule:tryDeclaration(ScannerResult): boolean
+function Module:tryDeclaration(ScannerResult): boolean
 	-- upvalues: BuildResult (copy)
 	if self._noDeclarationEnd then
 		return false
@@ -215,25 +219,25 @@ function HtmlInlineParserModule:tryDeclaration(ScannerResult): boolean
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function Module1.new()
+	-- upvalues: Module1 (copy)
+	return (setmetatable({}, Module1))
 end
 
-function Module:getTriggerCharacters()
+function Module1:getTriggerCharacters()
 	return { [60] = true }
 end
 
-function Module:create()
-	-- upvalues: HtmlInlineParserModule (copy)
-	return HtmlInlineParserModule.new()
+function Module1:create()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-HtmlInlineParserModule.Factory = Module
-HtmlInlineParserModule.tryOpenTag = tryOpenTag
-HtmlInlineParserModule.tryClosingTag = tryClosingTag
+Module.Factory = Module1
+Module.tryOpenTag = tryOpenTag
+Module.tryClosingTag = tryClosingTag
 
-return HtmlInlineParserModule
+return Module

@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local VideoService = game:GetService("VideoService")
 local BuilderIconsModule = require(Parent.BuilderIcons)
@@ -57,6 +60,17 @@ return function(p1)
 			UseStateResult2_1(UseRefResult2.current:GetSamplesAtTimesAsync(List))
 		end)
 	end, { p1.selectedCapture })
+	local UseCallbackResult = UseCallbackFunction(function(p2)
+		-- upvalues: UseRefResult (copy), p1 (copy), UseRefResult1 (copy), UseStateResult2 (copy)
+		UseRefResult.current = p1.playbackController.playback.isPlaying
+		UseRefResult1.current = p1.playbackController.volume.isMuted
+		p1.playbackController.volume.mute()
+		p1.playbackController.playback.pause()
+		UseStateResult2(p2)
+	end, {
+		p1.playbackController.playback.isPlaying,
+		p1.playbackController.volume.isMuted
+	})
 	local UseTrimDragControllerModuleResult = UseTrimDragControllerModule(true, UseCallbackFunction(function()
 		-- upvalues: UseRefResult (copy), p1 (copy), UseRefResult1 (copy), UseStateResult2 (copy)
 		if UseRefResult.current then
@@ -68,17 +82,7 @@ return function(p1)
 		UseRefResult.current = false
 		UseRefResult1.current = false
 		UseStateResult2(nil)
-	end, {}), UseCallbackFunction(function(p2)
-		-- upvalues: UseRefResult (copy), p1 (copy), UseRefResult1 (copy), UseStateResult2 (copy)
-		UseRefResult.current = p1.playbackController.playback.isPlaying
-		UseRefResult1.current = p1.playbackController.volume.isMuted
-		p1.playbackController.volume.mute()
-		p1.playbackController.playback.pause()
-		UseStateResult2(p2)
-	end, {
-		p1.playbackController.playback.isPlaying,
-		p1.playbackController.volume.isMuted
-	}), UseCallbackFunction(function(p2, p3)
+	end, {}), UseCallbackResult, UseCallbackFunction(function(p2, p3)
 		-- upvalues: p1 (copy)
 		p1.onTrimUpdate({
 			startTime = math.clamp(if p2 then p2 else p1.trimEdit and p1.trimEdit.startTime or 0, 0, p1.playbackController.timeline.timeLength),
@@ -89,17 +93,60 @@ return function(p1)
 		p1.onTrimUpdate,
 		p1.trimEdit,
 		p1.playbackController.timeline.timeLength
-	}), UseCallbackFunction(function(p2)
+	}), UseCallbackFunction(function(Scale)
 		-- upvalues: p1 (copy)
-		p1.playbackController.timeline.seek(p2 * p1.playbackController.timeline.duration)
+		p1.playbackController.timeline.seek(Scale * p1.playbackController.timeline.duration)
 	end, {
 		p1.playbackController.timeline.seek,
 		p1.playbackController.timeline.duration
 	}), p1.trimEdit, p1.playbackController.timeline.timeLength)
+	local DragContainerRef = UseTrimDragControllerModuleResult.dragContainerRef
+	local LeftHandleRef = UseTrimDragControllerModuleResult.leftHandleRef
+	local RightHandleRef = UseTrimDragControllerModuleResult.rightHandleRef
 	local ScrubberDisplayRef = UseTrimDragControllerModuleResult.scrubberDisplayRef
 	local ScrubberRef = UseTrimDragControllerModuleResult.scrubberRef
+	local SegmentRef = UseTrimDragControllerModuleResult.segmentRef
 	local LeftHandlePosition = UseTrimDragControllerModuleResult.leftHandlePosition
 	local RightHandlePosition = UseTrimDragControllerModuleResult.rightHandlePosition
+	local UseCallbackResult1 = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		if p1.onTrimDiscard then
+			p1.onTrimDiscard()
+		end
+	end, { p1.onTrimDiscard })
+	local UseCallbackResult11 = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		if p1.onTrimSave then
+			p1.onTrimSave()
+		end
+	end, { p1.onTrimSave })
+	local UseCallbackResult2 = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		p1.playbackController.playback.toggle()
+	end, { p1.playbackController })
+	local UseCallbackResult3 = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		p1.playbackController.volume.toggle()
+	end, { p1.playbackController })
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), View (upval), UseStateResult1 (copy)
+		local Elements = {}
+		
+		for i = 1, math.floor(p1.playbackController.timeline.timeLength) do
+			Elements[i] = ReactModule.createElement(View, { tag = "size-full-full bg-system-neutral shrink" }, {
+				content = ReactModule.createElement("ImageLabel", {
+					BackgroundTransparency = 1,
+					Size = UDim2.fromScale(1, 1),
+					ImageContent = UseStateResult1[i] and UseStateResult1[i].Image,
+					ScaleType = Enum.ScaleType.Crop
+				})
+			})
+		end
+		return Elements
+	end, {
+		p1.playbackController.timeline.timeLength,
+		UseStateResult1
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center auto-y align-y-bottom anchor-bottom-center col gap-large position-bottom-center size-full-0",
@@ -120,12 +167,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralCtaBack),
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					if p1.onTrimDiscard then
-						p1.onTrimDiscard()
-					end
-				end, { p1.onTrimDiscard }),
+				onActivated = UseCallbackResult1,
 				size = FoundationModule.Enums.InputSize.Medium
 			}),
 			DoneButton = ReactModule.createElement(Button, {
@@ -133,12 +175,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralCtaDone),
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					if p1.onTrimSave then
-						p1.onTrimSave()
-					end
-				end, { p1.onTrimSave }),
+				onActivated = UseCallbackResult11,
 				size = FoundationModule.Enums.InputSize.Medium
 			})
 		}),
@@ -150,7 +187,7 @@ return function(p1)
 			PaddedContainer = ReactModule.createElement(View, {
 				tag = "padding-x-medium size-full-full",
 				ZIndex = 2,
-				ref = UseTrimDragControllerModuleResult.dragContainerRef
+				ref = DragContainerRef
 			}, {
 				TrimmerBar = ReactModule.createElement(View, { tag = "size-full" }, {
 					TrimTooltip = ReactModule.createElement(TrimTooltipModule, {
@@ -164,7 +201,7 @@ return function(p1)
 						position = LeftHandlePosition:map(function(XScale): UDim2
 							return UDim2.fromScale(XScale, 0.5)
 						end),
-						dragDetectorRef = UseTrimDragControllerModuleResult.leftHandleRef
+						dragDetectorRef = LeftHandleRef
 					}),
 					RightHandle = ReactModule.createElement(DragHandleModule, {
 						isFlipped = true,
@@ -172,7 +209,7 @@ return function(p1)
 						position = RightHandlePosition:map(function(XScale): UDim2
 							return UDim2.fromScale(XScale, 0.5)
 						end),
-						dragDetectorRef = UseTrimDragControllerModuleResult.rightHandleRef
+						dragDetectorRef = RightHandleRef
 					}),
 					Outline = ReactModule.createElement(View, {
 						tag = "anchor-center-left",
@@ -206,7 +243,7 @@ return function(p1)
 						}),
 						DragDetector = ReactModule.createElement("UIDragDetector", {
 							DragStyle = Enum.UIDragDetectorDragStyle.TranslateLine,
-							ref = UseTrimDragControllerModuleResult.segmentRef,
+							ref = SegmentRef,
 							ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomScale
 						})
 					}),
@@ -222,8 +259,8 @@ return function(p1)
 						tag = "anchor-center-right position-center-right",
 						ZIndex = 0,
 						backgroundStyle = UseTokensResult.Color.Extended.Black.Black_50,
-						Size = RightHandlePosition:map(function(p2: number): UDim2
-							return UDim2.fromScale(1 - p2, 1)
+						Size = RightHandlePosition:map(function(A: number): UDim2
+							return UDim2.fromScale(1 - A, 1)
 						end)
 					})
 				})
@@ -241,25 +278,7 @@ return function(p1)
 				TimelineBar = ReactModule.createElement(View, {
 					tag = "padding-x-medium size-full-full row",
 					layout = { Padding = UDim.new(0, UseTokensResult.Size.Size_50) }
-				}, (ReactModule.useMemo(function()
-					-- upvalues: p1 (copy), ReactModule (upval), View (upval), UseStateResult1 (copy)
-					local Elements = {}
-					
-					for i = 1, math.floor(p1.playbackController.timeline.timeLength) do
-						Elements[i] = ReactModule.createElement(View, { tag = "size-full-full bg-system-neutral shrink" }, {
-							content = ReactModule.createElement("ImageLabel", {
-								BackgroundTransparency = 1,
-								Size = UDim2.fromScale(1, 1),
-								ImageContent = UseStateResult1[i] and UseStateResult1[i].Image,
-								ScaleType = Enum.ScaleType.Crop
-							})
-						})
-					end
-					return Elements
-				end, {
-					p1.playbackController.timeline.timeLength,
-					UseStateResult1
-				})))
+				}, UseMemoResult)
 			})
 		}),
 		VideoControls = ReactModule.createElement(View, {
@@ -269,10 +288,7 @@ return function(p1)
 			PlaybackToggle = ReactModule.createElement(IconButton, {
 				LayoutOrder = 1,
 				icon = p1.playbackController.playback.isPlaying and PauseLarge or PlayLarge,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					p1.playbackController.playback.toggle()
-				end, { p1.playbackController }),
+				onActivated = UseCallbackResult2,
 				size = FoundationModule.Enums.InputSize.Medium
 			}),
 			DurationDisplay = ReactModule.createElement(Text, {
@@ -283,10 +299,7 @@ return function(p1)
 			MuteToggle = ReactModule.createElement(IconButton, {
 				LayoutOrder = 3,
 				icon = p1.playbackController.volume.isMuted and SpeakerSlash or Speaker,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					p1.playbackController.volume.toggle()
-				end, { p1.playbackController }),
+				onActivated = UseCallbackResult3,
 				size = FoundationModule.Enums.InputSize.Medium
 			})
 		})

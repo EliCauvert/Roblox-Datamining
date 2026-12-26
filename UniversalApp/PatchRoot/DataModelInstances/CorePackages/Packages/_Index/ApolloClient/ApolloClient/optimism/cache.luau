@@ -1,4 +1,7 @@
-﻿local Map = require(script.Parent.Parent.Parent.LuauPolyfill).Map
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Map = require(script.Parent.Parent.Parent.LuauPolyfill).Map
 
 local function defaultDispose() end
 
@@ -11,19 +14,19 @@ function Module.new(Max, Dispose)
 	local Dispose1 = Dispose
 	
 	if Max1 == nil then
-		Max1 = 1e999
+		Max1 = math.huge
 	end
 	if Dispose1 == nil then
 		Dispose1 = defaultDispose
 	end
-	local self = setmetatable({}, Module)
-	self.map = Map.new(nil)
-	self.newest = nil
-	self.oldest = nil
-	self.max = Max1
-	self.dispose = Dispose1
+	local Meta = setmetatable({}, Module)
+	Meta.map = Map.new(nil)
+	Meta.newest = nil
+	Meta.oldest = nil
+	Meta.max = Max1
+	Meta.dispose = Dispose1
 	
-	return self
+	return Meta
 end
 
 function Module:has(p1)

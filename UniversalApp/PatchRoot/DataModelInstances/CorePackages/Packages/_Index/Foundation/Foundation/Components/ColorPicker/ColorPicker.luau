@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BrickColorPickerModule = require(Foundation.Components.ColorPicker.BrickColorPicker)
 local ColorInputModeModule = require(Foundation.Enums.ColorInputMode)
@@ -14,13 +17,13 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Components.Types)
-local config = {
+local Data = {
 	initialAlpha = 1,
 	testId = "--foundation-color-picker",
 	initialMode = ColorInputModeModule.RGB
 }
 
-local function _(p1)
+local function resolveInitialHSV(p1)
 	if type(p1) == "table" then
 		return p1.H / 360, (p1.S or 100) / 100, (p1.V or 100) / 100
 	else
@@ -29,14 +32,14 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: ColorInputModeModule (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ColorInputsModule (copy), BrickColorPickerModule (copy), SVPickerModule (copy), FlagsModule (copy), ColorSliderModule1 (copy), ColorSliderTypeModule (copy), ColorSliderModule (copy)
+	-- upvalues: ColorInputModeModule (copy), WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ColorInputsModule (copy), BrickColorPickerModule (copy), SVPickerModule (copy), FlagsModule (copy), ColorSliderModule1 (copy), ColorSliderTypeModule (copy), ColorSliderModule (copy)
 	local AvailableModes = p1.availableModes or {
 		ColorInputModeModule.RGB,
 		ColorInputModeModule.HSV,
 		ColorInputModeModule.Hex,
 		ColorInputModeModule.Brick
 	}
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local MagentaColor3 = UseTokensModule().Color.Extended.Magenta.Magenta_700.Color3
 	local InitialColor = WithDefaultsModuleResult.initialColor or MagentaColor3
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(InitialColor)
@@ -69,8 +72,8 @@ return function(p1)
 		if InitialMode then
 			local Flag = false
 			
-			for _, availableMode in AvailableModes do
-				if availableMode == InitialMode then
+			for _, AvailableMode in AvailableModes do
+				if AvailableMode == InitialMode then
 					Flag = true
 					break
 				end

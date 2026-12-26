@@ -1,26 +1,29 @@
-﻿local TracingModule = require(script.Parent.Tracing)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local TracingModule = require(script.Parent.Tracing)
 local TracingSubscriptionsModule = require(script.Parent.TracingSubscriptions)
 local SchedulerHostConfigMockModule = require(script.Parent.forks["SchedulerHostConfig.mock"])
 local v1 = require(script.Parent.Scheduler)(SchedulerHostConfigMockModule)
-local UnstableMockModule = { tracing = {} }
+local Module = { tracing = {} }
 
-for i, value in v1 do
-	UnstableMockModule[i] = value
+for i, Value in v1 do
+	Module[i] = Value
 end
-for i1, value1 in TracingModule do
-	UnstableMockModule.tracing[i1] = value1
+for i1, Value1 in TracingModule do
+	Module.tracing[i1] = Value1
 end
-for i2, value2 in TracingSubscriptionsModule do
-	UnstableMockModule.tracing[i2] = value2
+for i2, Value2 in TracingSubscriptionsModule do
+	Module.tracing[i2] = Value2
 end
-UnstableMockModule.unstable_flushAllWithoutAsserting = SchedulerHostConfigMockModule.unstable_flushAllWithoutAsserting
-UnstableMockModule.unstable_flushNumberOfYields = SchedulerHostConfigMockModule.unstable_flushNumberOfYields
-UnstableMockModule.unstable_flushExpired = SchedulerHostConfigMockModule.unstable_flushExpired
-UnstableMockModule.unstable_clearYields = SchedulerHostConfigMockModule.unstable_clearYields
-UnstableMockModule.unstable_flushUntilNextPaint = SchedulerHostConfigMockModule.unstable_flushUntilNextPaint
-UnstableMockModule.unstable_flushAll = SchedulerHostConfigMockModule.unstable_flushAll
-UnstableMockModule.unstable_yieldValue = SchedulerHostConfigMockModule.unstable_yieldValue
-UnstableMockModule.unstable_advanceTime = SchedulerHostConfigMockModule.unstable_advanceTime
-UnstableMockModule.unstable_Profiling = v1.unstable_Profiling
+Module.unstable_flushAllWithoutAsserting = SchedulerHostConfigMockModule.unstable_flushAllWithoutAsserting
+Module.unstable_flushNumberOfYields = SchedulerHostConfigMockModule.unstable_flushNumberOfYields
+Module.unstable_flushExpired = SchedulerHostConfigMockModule.unstable_flushExpired
+Module.unstable_clearYields = SchedulerHostConfigMockModule.unstable_clearYields
+Module.unstable_flushUntilNextPaint = SchedulerHostConfigMockModule.unstable_flushUntilNextPaint
+Module.unstable_flushAll = SchedulerHostConfigMockModule.unstable_flushAll
+Module.unstable_yieldValue = SchedulerHostConfigMockModule.unstable_yieldValue
+Module.unstable_advanceTime = SchedulerHostConfigMockModule.unstable_advanceTime
+Module.unstable_Profiling = v1.unstable_Profiling
 
-return UnstableMockModule
+return Module

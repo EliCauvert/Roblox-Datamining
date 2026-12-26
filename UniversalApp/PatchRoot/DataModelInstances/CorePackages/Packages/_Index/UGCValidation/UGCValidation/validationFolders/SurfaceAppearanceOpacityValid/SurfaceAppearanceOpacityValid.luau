@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local FetchAllDesiredDataModule = require(Parent.validationSystem.dataFetchModules.FetchAllDesiredData)
-local config = { ColorMap = true, NormalMap = true }
+local Set = { ColorMap = true, NormalMap = true }
 local Categories = { ValidationEnumsModule.UploadCategory.RIGID_ACCESSORY }
 local ConditionalData = { ValidationEnumsModule.SharedDataMember.meshTextures }
 
@@ -24,7 +27,7 @@ return {
 	conditionalData = ConditionalData,
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: FetchAllDesiredDataModule (copy), ErrorSourceStringsModule (copy), config (copy), getIsOpaque (copy)
+		-- upvalues: FetchAllDesiredDataModule (copy), ErrorSourceStringsModule (copy), Set (copy), getIsOpaque (copy)
 		local RootInstance = p2.rootInstance
 		local MeshTextures = p2.meshTextures
 		
@@ -47,7 +50,7 @@ return {
 					local MeshTexture = MeshTextures[Part.Name]
 					
 					if MeshTexture and MeshTexture.isPBR then
-						for FieldName, _ in config do
+						for FieldName, _ in Set do
 							local MeshTextureEntry = MeshTexture[FieldName]
 							
 							if MeshTextureEntry then

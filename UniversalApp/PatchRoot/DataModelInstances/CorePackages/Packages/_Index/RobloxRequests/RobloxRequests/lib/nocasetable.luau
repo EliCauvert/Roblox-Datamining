@@ -1,5 +1,8 @@
-﻿return function(List)
-	local self = setmetatable({}, {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return function(List)
+	local Meta = setmetatable({}, {
 		__index = function(p1, Text: string)
 			return (rawget(p1, Text:lower()))
 		end,
@@ -8,8 +11,8 @@
 		end
 	})
 	
-	for i, value in pairs(List) do
-		self[i] = value
+	for i, Value in pairs(List) do
+		Meta[i] = Value
 	end
-	return self
+	return Meta
 end

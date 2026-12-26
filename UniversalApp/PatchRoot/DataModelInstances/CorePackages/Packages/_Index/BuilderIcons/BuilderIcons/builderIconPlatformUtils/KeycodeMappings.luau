@@ -1,14 +1,17 @@
-﻿local PlatformModule = require(script.Parent.Platform)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local PlatformModule = require(script.Parent.Platform)
 local IconModule = require(script.Parent.Parent.Icon)
 
-local function _(p1, List)
-	for i, value in List do
-		p1[i] = value
+local function merge(ButtonInfo, List) --[[ Line: 4 | Recovered 2 calls inlined by the compiler ]]
+	for i, Value in List do
+		ButtonInfo[i] = Value
 	end
-	return p1
+	return ButtonInfo
 end
 
-local config = {
+local ButtonInfo = {
 	ButtonA = IconModule.PsX,
 	ButtonB = IconModule.PsCircle,
 	ButtonX = IconModule.PsSquare,
@@ -26,26 +29,18 @@ local config = {
 	DPadLeft = IconModule.PsDpadLeft,
 	DPadRight = IconModule.PsDpadRight
 }
-local KeycodeMappingsModule = {}
-local PS4 = PlatformModule.PS4
-
-for i, value in {
+local Module = {}
+local Ps4 = PlatformModule.PS4
+Module[Ps4] = merge(ButtonInfo, {
 	ButtonStart = IconModule.Ps4Options,
 	ButtonSelect = IconModule.Ps4Share
-} do
-	config[i] = value
-end
-KeycodeMappingsModule[PS4] = config
-local PS5 = PlatformModule.PS5
-
-for i1, value1 in {
+})
+local Ps5 = PlatformModule.PS5
+Module[Ps5] = merge(ButtonInfo, {
 	ButtonStart = IconModule.Ps5Options,
 	ButtonSelect = IconModule.Ps5Share
-} do
-	config[i1] = value1
-end
-KeycodeMappingsModule[PS5] = config
-KeycodeMappingsModule[PlatformModule.Xbox] = {
+})
+Module[PlatformModule.Xbox] = {
 	ButtonA = IconModule.XboxA,
 	ButtonB = IconModule.XboxB,
 	ButtonX = IconModule.XboxX,
@@ -65,7 +60,7 @@ KeycodeMappingsModule[PlatformModule.Xbox] = {
 	DPadLeft = IconModule.XboxDpadLeft,
 	DPadRight = IconModule.XboxDpadRight
 }
-KeycodeMappingsModule[PlatformModule.Default] = {
+Module[PlatformModule.Default] = {
 	LeftAlt = IconModule.KeyAlt,
 	RightAlt = IconModule.KeyAlt,
 	Down = IconModule.KeyArrowDown,
@@ -96,4 +91,4 @@ KeycodeMappingsModule[PlatformModule.Default] = {
 	Thumbstick2Up = IconModule.GenericStickRUp
 }
 
-return KeycodeMappingsModule
+return Module

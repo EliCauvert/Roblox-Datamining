@@ -1,4 +1,7 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
@@ -57,16 +60,16 @@ function DropdownMenuList.render(p1)
 		local GuiInset, GuiInset2 = GuiService:GetGuiInset()
 		local NewAbsolutePosition = p1.state.absolutePosition + GuiInset
 		local Y = 0
-		local v1 = 1
+		local A = 1
 		local Y1 = p1.props.buttonSize.Y
 		local X = p1.props.buttonSize.X
 		
 		if p1.props.screenSize.Y / 2 < p1.state.absolutePosition.Y then
 			Y = 1
-			v1 = -1
+			A = -1
 			Y1 = UDim.new(0, 0)
 		end
-		local NewY: UDim = if v1 == 1 then Y1 + p1.props.openPositionY else Y1 - p1.props.openPositionY
+		local NewY: UDim = if A == 1 then Y1 + p1.props.openPositionY else Y1 - p1.props.openPositionY
 		local _UDim2 = UDim2.new(0, 0, NewY.Scale, NewY.Offset)
 		
 		if p1.props.screenSize.X < 640 and not p1.props.menuPositionFixed then

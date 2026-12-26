@@ -1,4 +1,8 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockStartModule = require(CommonMark.parser.block.BlockStart)
@@ -9,44 +13,50 @@ local NodesModule = require(CommonMark.node.Nodes)
 local _ = require(CommonMark.parser.block.ParserState)
 local ParsingModule = require(CommonMark.internal.util.Parsing)
 local _ = require(CommonMark.parser.SourceLine)
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new()
-	-- upvalues: NodesModule (copy), self (copy)
-	return (setmetatable({ _block = NodesModule.IndentedCodeBlock(), _lines = {} }, self))
+function Meta.new()
+	-- upvalues: NodesModule (copy), Meta (copy)
+	return (setmetatable({ _block = NodesModule.IndentedCodeBlock(), _lines = {} }, Meta))
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(p1)
+function Meta:tryContinue(p1)
 	-- upvalues: ParsingModule (copy), BlockContinueModule (copy)
-	return if ParsingModule.CODE_BLOCK_INDENT <= p1:getIndent() then BlockContinueModule.atColumn(p1:getColumn() + ParsingModule.CODE_BLOCK_INDENT) elseif p1:isBlank() then BlockContinueModule.atIndex(p1:getNextNonSpaceIndex()) else BlockContinueModule.none()
+	local Indent = p1:getIndent()
+	
+	if ParsingModule.CODE_BLOCK_INDENT <= Indent then
+		return BlockContinueModule.atColumn(p1:getColumn() + ParsingModule.CODE_BLOCK_INDENT)
+	elseif p1:isBlank() then
+		return BlockContinueModule.atIndex(p1:getNextNonSpaceIndex())
+	else
+		return BlockContinueModule.none()
+	end
 end
 
-function self:addLine(p1)
+function Meta:addLine(p1)
 	table.insert(self._lines, p1:getContent())
 end
 
-function self:closeBlock()
+function Meta:closeBlock()
 	-- upvalues: CharactersModule (copy)
 	local Lines = self._lines
-	local Count = #Lines - 1
-	while Count >= 0 and CharactersModule.isBlank(Lines[Count + 1]) do
-		Count -= 1
+	local A = #Lines - 1
+	while A >= 0 and CharactersModule.isBlank(Lines[A + 1]) do
+		A -= 1
 	end
 	local List = {}
-	local v1 = 0
+	local B = 0
 	
-	for i = 0, Count do
-		local v2 = v1 + 1
-		List[v2] = Lines[i + 1]
-		v1 = v2 + 1
-		List[v1] = "\n"
+	for i = 0, A do
+		local C = B + 1
+		List[C] = Lines[i + 1]
+		B = C + 1
+		List[B] = "\n"
 	end
 	self._block.literal = table.concat(List)
 end
@@ -60,10 +70,16 @@ function Module.new()
 end
 
 function Module:tryStart(p1, _)
-	-- upvalues: ParsingModule (copy), BlockStartModule (copy), self (copy)
-	return if ParsingModule.CODE_BLOCK_INDENT <= p1:getIndent() and not p1:isBlank() and p1:getActiveBlockParser():getBlock().kind ~= "Paragraph" then BlockStartModule.of(self.new()):atColumn(p1:getColumn() + ParsingModule.CODE_BLOCK_INDENT) else BlockStartModule.none()
+	-- upvalues: ParsingModule (copy), BlockStartModule (copy), Meta (copy)
+	local Indent = p1:getIndent()
+	
+	if ParsingModule.CODE_BLOCK_INDENT <= Indent and not p1:isBlank() and p1:getActiveBlockParser():getBlock().kind ~= "Paragraph" then
+		return BlockStartModule.of(Meta.new()):atColumn(p1:getColumn() + ParsingModule.CODE_BLOCK_INDENT)
+	else
+		return BlockStartModule.none()
+	end
 end
 
-self.Factory = Module
+Meta.Factory = Module
 
-return self
+return Meta

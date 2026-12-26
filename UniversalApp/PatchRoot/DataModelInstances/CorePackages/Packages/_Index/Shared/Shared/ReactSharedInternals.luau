@@ -1,8 +1,11 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.LuauPolyfill).console
 
-local function _(p1)
+local function onlyInTestError(p1)
 	-- upvalues: Console (copy)
 	return function()
 		-- upvalues: Console (upval), p1 (copy)

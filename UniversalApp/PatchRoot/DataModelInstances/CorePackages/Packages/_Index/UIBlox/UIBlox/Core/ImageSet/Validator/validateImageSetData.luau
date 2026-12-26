@@ -1,4 +1,7 @@
-﻿local TModule = require(script.Parent.Parent.Parent.Parent.Parent.t)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local TModule = require(script.Parent.Parent.Parent.Parent.Parent.t)
 
 return (TModule.strictInterface({
 	ImageRectOffset = TModule.Vector2,

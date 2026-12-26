@@ -1,19 +1,22 @@
-﻿local function dumpInstanceTree(Object, p1)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local function dumpInstanceTree(Object, p1)
 	-- upvalues: dumpInstanceTree (copy)
-	local P1 = p1 or ""
-	assert(P1 ~= nil, "indent must be a string")
+	local p2 = p1 or ""
+	assert(p2 ~= nil, "indent must be a string")
 	
 	if Object == nil then
-		print(P1 .. "[nil Instance]")
+		print(p2 .. "[nil Instance]")
 		
 		return
 	end
 	assert(Object ~= nil, "instance must be non-nil")
-	print(P1 .. Object.Name)
-	local Text = P1 .. "  "
+	print(p2 .. Object.Name)
+	local Text = p2 .. "  "
 	
-	for _, child in ipairs(Object:GetChildren()) do
-		dumpInstanceTree(child, Text)
+	for _, Child in ipairs(Object:GetChildren()) do
+		dumpInstanceTree(Child, Text)
 	end
 end
 

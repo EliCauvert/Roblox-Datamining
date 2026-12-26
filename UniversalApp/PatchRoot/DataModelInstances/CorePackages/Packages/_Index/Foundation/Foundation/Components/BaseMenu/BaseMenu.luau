@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local FlagsModule = require(Foundation.Utility.Flags)
 local ViewModule = require(Foundation.Components.View)
@@ -14,16 +17,16 @@ local BaseMenuContextModule = require(script.Parent.BaseMenuContext)
 local BaseMenuScrollContainerModule = require(script.Parent.BaseMenuScrollContainer)
 local UseSubmenuHoverModule = require(script.Parent.useSubmenuHover)
 local DeclarativeBaseMenuContentModule = require(script.Parent.DeclarativeBaseMenuContent)
-local config = { size = InputSizeModule.Medium }
-local config1 = {
+local Data = { size = InputSizeModule.Medium }
+local Map = {
 	[RadiusModule.Small] = "radius-small",
 	[RadiusModule.Medium] = "radius-medium"
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: ReactModule (copy), config (copy), WithDefaultsModule (copy), UseBindableModule (copy), UseScaledValueModule (copy), UseSubmenuHoverModule (copy), FlagsModule (copy), DeclarativeBaseMenuContentModule (copy), config1 (copy), BaseMenuContextModule (copy), BaseMenuScrollContainerModule (copy), WithCommonPropsModule (copy), ViewModule (copy)
+	-- upvalues: ReactModule (copy), Data (copy), WithDefaultsModule (copy), UseBindableModule (copy), UseScaledValueModule (copy), UseSubmenuHoverModule (copy), FlagsModule (copy), DeclarativeBaseMenuContentModule (copy), Map (copy), BaseMenuContextModule (copy), BaseMenuScrollContainerModule (copy), WithCommonPropsModule (copy), ViewModule (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
-	local Copy = table.clone(config)
+	local Copy = table.clone(Data)
 	Copy.Visible = UseBindingResult
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, Copy)
 	local UseBindableModuleResult = UseBindableModule(WithDefaultsModuleResult.width)
@@ -45,15 +48,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, {})
 	
 	if FlagsModule.FoundationPopoverPluginSettleRenders then
-		local v1 = #UseSubmenuHoverModuleResult.openPath > 0
+		local Enabled = #UseSubmenuHoverModuleResult.openPath > 0
 		ReactModule.useEffect(function()
-			-- upvalues: WithDefaultsModuleResult (copy), v1 (copy), UseSubmenuHoverModuleResult (copy)
-			if WithDefaultsModuleResult.isOpen == false and v1 then
+			-- upvalues: WithDefaultsModuleResult (copy), Enabled (copy), UseSubmenuHoverModuleResult (copy)
+			if WithDefaultsModuleResult.isOpen == false and Enabled then
 				UseSubmenuHoverModuleResult.reset()
 			end
 		end, {
 			WithDefaultsModuleResult.isOpen,
-			v1,
+			Enabled,
 			UseSubmenuHoverModuleResult.reset
 		})
 	end
@@ -86,7 +89,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			end),
 			MaxSize = if FlagsModule.FoundationBaseMenuContentSizing then nil else UseMemoResult1:map(function(p2)
 				-- upvalues: UseScaledValueModuleResult1 (upval)
-				return if p2 then Vector2.new(UseScaledValueModuleResult1, 1e999) else nil
+				return if p2 then Vector2.new(UseScaledValueModuleResult1, math.huge) else nil
 			end)
 		}
 	end, {
@@ -102,7 +105,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			size = WithDefaultsModuleResult.size
 		})
 	end
-	local Entry = if WithDefaultsModuleResult.radius == nil then "" else config1[WithDefaultsModuleResult.radius]
+	local Entry = if WithDefaultsModuleResult.radius == nil then "" else Map[WithDefaultsModuleResult.radius]
 	local Element = ReactModule.createElement(BaseMenuContextModule.Provider, {
 		value = ReactModule.useMemo(function()
 			-- upvalues: WithDefaultsModuleResult (copy), UseStateResult (copy), UseResult (copy), UseSubmenuHoverModuleResult (copy)
@@ -129,27 +132,31 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		})
 	}, Children)
 	
-	return if WithDefaultsModuleResult.maxHeight then ReactModule.createElement(BaseMenuScrollContainerModule, {
-		maxHeight = UseBindableModuleResult1,
-		autoSize = UseMemoResult1,
-		width = UseBindableModuleResult,
-		scrollViewProps = WithCommonPropsModule(WithDefaultsModuleResult, {
+	if WithDefaultsModuleResult.maxHeight then
+		return ReactModule.createElement(BaseMenuScrollContainerModule, {
+			maxHeight = UseBindableModuleResult1,
+			autoSize = UseMemoResult1,
+			width = UseBindableModuleResult,
+			scrollViewProps = WithCommonPropsModule(WithDefaultsModuleResult, {
+				ref = Ref,
+				sizeConstraint = UseMemoResult2,
+				scrollingFrameRef = WithDefaultsModuleResult.scrollingFrameRef,
+				tag = `stroke-standard stroke-default {Entry}`
+			})
+		}, Element)
+	else
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			tag = `col stroke-standard stroke-default {Entry}`,
+			AutomaticSize = UseMemoResult1:map(function(p2)
+				return if p2 then Enum.AutomaticSize.XY else Enum.AutomaticSize.Y
+			end),
+			Size = ReactModule.joinBindings({ UseMemoResult1, UseBindableModuleResult }):map(function(Entry)
+				local Entry1 = Entry[2]
+				
+				return if Entry[1] then nil else UDim2.new(Entry1, UDim.new())
+			end),
 			ref = Ref,
-			sizeConstraint = UseMemoResult2,
-			scrollingFrameRef = WithDefaultsModuleResult.scrollingFrameRef,
-			tag = `stroke-standard stroke-default {Entry}`
-		})
-	}, Element) else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = `col stroke-standard stroke-default {Entry}`,
-		AutomaticSize = UseMemoResult1:map(function(p2)
-			return if p2 then Enum.AutomaticSize.XY else Enum.AutomaticSize.Y
-		end),
-		Size = ReactModule.joinBindings({ UseMemoResult1, UseBindableModuleResult }):map(function(Entry)
-			local Entry1 = Entry[2]
-			
-			return if Entry[1] then nil else UDim2.new(Entry1, UDim.new())
-		end),
-		ref = Ref,
-		sizeConstraint = UseMemoResult2
-	}), Element)
+			sizeConstraint = UseMemoResult2
+		}), Element)
+	end
 end))

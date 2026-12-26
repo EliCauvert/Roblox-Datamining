@@ -1,9 +1,13 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local _ = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local Icon = require(Parent.BuilderIcons).Icon
+local Icon = BuilderIconsModule.Icon
 local DividerModule = require(Foundation.Components.Divider)
 local IconModule = require(Foundation.Components.Icon)
 local TextModule = require(Foundation.Components.Text)
@@ -18,9 +22,9 @@ local InputPlacementModule = require(Foundation.Enums.InputPlacement)
 local _ = require(Foundation.Enums.InputSize)
 local _ = require(Foundation.Providers.Style.Tokens)
 local UseAccordionItemVariantsModule = require(script.Parent.Parent.useAccordionItemVariants)
-local config = { hasDivider = true, isExpanded = false }
+local Flags = { hasDivider = true, isExpanded = false }
 
-local function _(p1)
+local function getCommonEaseConfig(p1)
 	return {
 		easingStyle = p1.Ease.StandardOut,
 		duration = p1.Time.Time_300
@@ -28,8 +32,8 @@ local function _(p1)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePreferencesModule (copy), ReactModule (copy), ReactOtterModule (copy), UseAccordionModule (copy), UseAccordionItemVariantsModule (copy), InputPlacementModule (copy), TextModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), DividerModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Flags (copy), UseTokensModule (copy), UsePreferencesModule (copy), ReactModule (copy), ReactOtterModule (copy), UseAccordionModule (copy), UseAccordionItemVariantsModule (copy), InputPlacementModule (copy), TextModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), DividerModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Flags)
 	local UseTokensModuleResult = UseTokensModule()
 	local ReducedMotion = UsePreferencesModule().reducedMotion
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -57,8 +61,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			UseAnimatedBindingResult2((ReactOtterModule.instant(0)))
 			UseStateResult2(false)
 			UseRefResult.current = false
-			
-			return
 		else
 			UseRefResult.current = true
 			UseAnimatedBindingResult2_1(ReactOtterModule.ease(0, UseMemoResult))
@@ -85,8 +87,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseStateResult (copy), WithDefaultsModuleResult (copy), UseResult (copy), UseStateResult2 (copy)
 		if UseStateResult and not WithDefaultsModuleResult.isExpanded then
 			UseResult()
-			
-			return
 		else
 			UseStateResult2(WithDefaultsModuleResult.isExpanded)
 		end
@@ -113,8 +113,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseStateResult (copy), UseResult (copy), UseStateResult2 (copy)
 		if UseStateResult then
 			UseResult()
-			
-			return
 		else
 			UseStateResult2(true)
 		end

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -38,8 +41,6 @@ return function(p1)
 			if p2 then
 				p1.onRequestClose(OnCloseCallbackReasonModule.Swipe)
 				UseStateResult2(true)
-				
-				return
 			else
 				DrawerMotionModule.animate(p1.motion, true, UseTokensModuleResult, ReducedMotion)
 			end

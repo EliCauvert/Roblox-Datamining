@@ -1,59 +1,50 @@
-﻿local function _(List, Key, p1)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local function addToMap(List, Callback, p1) --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
+	local T = {}
 	
-	for i, value in pairs(List) do
-		t[i] = value
+	for i, Value in pairs(List) do
+		T[i] = Value
 	end
-	t[Key] = p1
+	T[Callback] = p1
 	
-	return t
+	return T
 end
 
-local _ = function(List, p2)
-	local t = {}
+local function removeFromMap(List, Callback) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
+	local T = {}
 	
-	for i, value in pairs(List) do
-		if i ~= p2 then
-			t[i] = value
+	for i, Value in pairs(List) do
+		if i ~= Callback then
+			T[i] = Value
 		end
 	end
-	return t
+	return T
 end
 
 return function()
-	local t = {}
+	-- upvalues: addToMap (copy), removeFromMap (copy)
+	local T = {}
 	
 	return {
 		subscribe = function(_, Callback)
-			-- upvalues: t (ref)
+			-- upvalues: T (ref), addToMap (upval), removeFromMap (upval)
 			assert(typeof(Callback) == "function", "Can only subscribe to signals with a function.")
-			local config = { disconnected = false, callback = Callback }
-			local t1 = {}
-			
-			for i, value in pairs(t) do
-				t1[i] = value
-			end
-			t1[Callback] = config
-			t = t1
+			local Data = { disconnected = false, callback = Callback }
+			T = addToMap(T, Callback, Data)
 			
 			return function()
-				-- upvalues: config (copy), t (upval), Callback (copy)
-				assert(not config.disconnected, "Listeners can only be disconnected once.")
-				config.disconnected = true
-				local t2 = {}
-				
-				for i, value in pairs(t) do
-					if i ~= Callback then
-						t2[i] = value
-					end
-				end
-				t = t2
+				-- upvalues: Data (copy), T (upval), Callback (copy), removeFromMap (upval)
+				assert(not Data.disconnected, "Listeners can only be disconnected once.")
+				Data.disconnected = true
+				T = removeFromMap(T, Callback)
 			end
 		end,
 		fire = function(_, ...)
-			-- upvalues: t (ref)
-			for i, value in pairs(t) do
-				if not value.disconnected then
+			-- upvalues: T (ref)
+			for i, Value in pairs(T) do
+				if not Value.disconnected then
 					i(...)
 				end
 			end

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local BoundsCalculatorModule = require(Parent.util.BoundsCalculator)
@@ -6,12 +9,12 @@ local BoundsDataUtilsModule = require(Parent.util.BoundsDataUtils)
 local ParseContentIdsModule = require(Parent.util.ParseContentIds)
 local GetMeshInfoModule = require(Parent.util.getMeshInfo)
 local GetMeshVertsModule = require(Parent.util.getMeshVerts)
-local config = { MeshPart = { "MeshId" } }
-local config1 = { MeshPart = { MeshId = true } }
+local Config = { MeshPart = { "MeshId" } }
+local Config1 = { MeshPart = { MeshId = true } }
 
 local function validateMeshIds(Part, p1)
-	-- upvalues: ParseContentIdsModule (copy), config (copy), config1 (copy)
-	if ParseContentIdsModule.parseWithErrorCheck({}, {}, Part, config, config1, p1) then
+	-- upvalues: ParseContentIdsModule (copy), Config (copy), Config1 (copy)
+	if ParseContentIdsModule.parseWithErrorCheck({}, {}, Part, Config, Config1, p1) then
 		return true
 	else
 		return false, { Part.Name .. " does not have a MeshId" }
@@ -21,9 +24,9 @@ end
 local function validateAllMeshParts(p1, p2)
 	-- upvalues: ConstantsModule (copy), validateMeshIds (copy)
 	local ValidateMeshIdsResult2 = nil
-	for _, value in ConstantsModule.ASSET_TYPE_INFO do
-		if value.isBodyPart then
-			for i, subPart in pairs(value.subParts) do
+	for _, Value in ConstantsModule.ASSET_TYPE_INFO do
+		if Value.isBodyPart then
+			for i, SubPart in pairs(Value.subParts) do
 				local Part = p1[i]
 				
 				if not Part or Part.ClassName ~= "MeshPart" then
@@ -38,25 +41,25 @@ local function validateAllMeshParts(p1, p2)
 				if not ValidateMeshIdsResult then
 					return false, ValidateMeshIdsResult2
 				end
-				local config = { [subPart.rigAttachmentToParent.name] = 0 }
+				local Map = { [SubPart.rigAttachmentToParent.name] = 0 }
 				local Count = 1
 				
-				for otherAttachment in subPart.otherAttachments do
-					if string.find(otherAttachment, "RigAttachment$") ~= nil then
-						config[otherAttachment] = 0
+				for OtherAttachment in SubPart.otherAttachments do
+					if string.find(OtherAttachment, "RigAttachment$") ~= nil then
+						Map[OtherAttachment] = 0
 						Count += 1
 					end
 				end
 				local Count1 = 0
 				
 				for _, Attachment in Part:GetChildren() do
-					if Attachment.ClassName == "Attachment" and config[Attachment.Name] then
-						if config[Attachment.Name] == 1 then
+					if Attachment.ClassName == "Attachment" and Map[Attachment.Name] then
+						if Map[Attachment.Name] == 1 then
 							return false, {
 								i .. " has duplicate rig attachments: " .. Attachment.Name
 							}
 						end
-						config[Attachment.Name] += 1
+						Map[Attachment.Name] += 1
 						Count1 += 1
 					end
 				end
@@ -69,68 +72,68 @@ local function validateAllMeshParts(p1, p2)
 	return true
 end
 
-local function _(p3, p4): boolean
+local function isWindowValid(p3, p4): boolean
 	return p3 <= p4
 end
 
-local list = { "X", "Y", "Z" }
+local List = { "X", "Y", "Z" }
 
 local function calculateScalingWindow(CombineBoundsResult, Bounds)
-	-- upvalues: BoundsDataUtilsModule (copy), list (copy)
+	-- upvalues: BoundsDataUtilsModule (copy), List (copy)
 	local BoundsDimensions, _, BoundsDimensions3 = BoundsDataUtilsModule.calculateBoundsDimensions(CombineBoundsResult)
-	local config = {
+	local Data = {
 		meshSize = BoundsDimensions,
 		overallSize = BoundsDimensions3,
 		scaleTypes = {}
 	}
 	
-	for i, bound in Bounds do
-		local config1 = { max = 1e999, min = -1e999 }
+	for i, Bound in Bounds do
+		local Config = { max = math.huge, min = -math.huge }
 		
-		for _, value in list do
-			config1[value] = {
-				min = 0.00005 + bound.minSize[value] / BoundsDimensions[value],
-				max = bound.maxSize[value] / BoundsDimensions3[value] - 0.00005
+		for _, Value in List do
+			Config[Value] = {
+				min = 0.00005 + Bound.minSize[Value] / BoundsDimensions[Value],
+				max = Bound.maxSize[Value] / BoundsDimensions3[Value] - 0.00005
 			}
-			config1[value].ok = config1[value].min <= config1[value].max
-			config1.max = math.min(config1.max, config1[value].max)
-			config1.min = math.max(config1.min, config1[value].min)
+			Config[Value].ok = Config[Value].min <= Config[Value].max
+			Config.max = math.min(Config.max, Config[Value].max)
+			Config.min = math.max(Config.min, Config[Value].min)
 		end
-		config1.ok = config1.min <= config1.max
-		config.scaleTypes[i] = config1
+		Config.ok = Config.min <= Config.max
+		Data.scaleTypes[i] = Config
 	end
-	return config
+	return Data
 end
 
 local function combineScalingWindows(List)
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		for i, scaleType in value.scaleTypes do
-			t[i] = t[i] or { max = 1e999, min = -1e999 }
-			t[i].max = math.min(t[i].max, scaleType.max)
-			t[i].min = math.max(t[i].min, scaleType.min)
+	for _, Value in List do
+		for i, ScaleType in Value.scaleTypes do
+			T[i] = T[i] or { max = math.huge, min = -math.huge }
+			T[i].max = math.min(T[i].max, ScaleType.max)
+			T[i].min = math.max(T[i].min, ScaleType.min)
 		end
 	end
-	return t
+	return T
 end
 
 local function createFinalResults(p3)
-	-- upvalues: list (copy)
-	local config = { meshSize = p3.meshSize, overallSize = p3.overallSize }
+	-- upvalues: List (copy)
+	local Data = { meshSize = p3.meshSize, overallSize = p3.overallSize }
 	
-	for i, scaleType in p3.scaleTypes do
-		local t = {}
+	for i, ScaleType in p3.scaleTypes do
+		local T = {}
 		
-		for _, value in list do
-			t[value] = scaleType[value]
+		for _, Value in List do
+			T[Value] = ScaleType[Value]
 		end
-		t.ok = scaleType.ok
-		t.min = scaleType.min
-		t.max = scaleType.max
-		config[i] = t
+		T.ok = ScaleType.ok
+		T.min = ScaleType.min
+		T.max = ScaleType.max
+		Data[i] = T
 	end
-	return config
+	return Data
 end
 
 return {
@@ -145,11 +148,11 @@ return {
 		local MeshVertsModule2 = nil
 		local MeshInfoModule2 = nil
 		
-		for _, value in ConstantsModule.ASSET_TYPE_INFO do
-			if value.isBodyPart then
-				for subPart in value.subParts do
-					assert(p4[subPart].ClassName == "MeshPart")
-					local v1 = p4[subPart]
+		for _, Value in ConstantsModule.ASSET_TYPE_INFO do
+			if Value.isBodyPart then
+				for SubPart in Value.subParts do
+					assert(p4[SubPart].ClassName == "MeshPart")
+					local v1 = p4[SubPart]
 					local MeshInfoModule, MeshInfoModule3
 					MeshInfoModule, MeshInfoModule2, MeshInfoModule3 = GetMeshInfoModule(v1, ConstantsModule.MESH_CONTENT_TYPE.RENDER_MESH, p5)
 					
@@ -174,10 +177,10 @@ return {
 		-- upvalues: ConstantsModule (copy)
 		local MeshData = p7.meshData
 		
-		for _, value in ConstantsModule.ASSET_TYPE_INFO do
-			if value.isBodyPart then
-				for subPart in pairs(value.subParts) do
-					local Part = p6[subPart]
+		for _, Value in ConstantsModule.ASSET_TYPE_INFO do
+			if Value.isBodyPart then
+				for SubPart in pairs(Value.subParts) do
+					local Part = p6[SubPart]
 					
 					if Part and Part.ClassName == "MeshPart" and Part.MeshId ~= "" then
 						if not MeshData then
@@ -214,51 +217,50 @@ return {
 		end
 		local CombineBoundsResult = {}
 		
-		for _, value in IndividualFullBodyPartsData3 do
-			CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, value.boundsData)
+		for _, Value in IndividualFullBodyPartsData3 do
+			CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, Value.boundsData)
 		end
-		local config = {
+		local Data = {
 			FullBody = calculateScalingWindow(CombineBoundsResult, ConstantsModule.FULL_BODY_BOUNDS)
 		}
 		
-		for i, value1 in ConstantsModule.ASSET_TYPE_INFO do
-			if value1.isBodyPart then
+		for i, Value1 in ConstantsModule.ASSET_TYPE_INFO do
+			if Value1.isBodyPart then
 				local CombineBoundsResult1 = {}
 				
-				for subPart in value1.subParts do
-					CombineBoundsResult1 = BoundsDataUtilsModule.combineBounds(CombineBoundsResult1, IndividualFullBodyPartsData3[subPart].boundsData)
+				for SubPart in Value1.subParts do
+					CombineBoundsResult1 = BoundsDataUtilsModule.combineBounds(CombineBoundsResult1, IndividualFullBodyPartsData3[SubPart].boundsData)
 				end
-				config[i.Name] = calculateScalingWindow(CombineBoundsResult1, ConstantsModule.ASSET_TYPE_INFO[i].bounds)
+				Data[i.Name] = calculateScalingWindow(CombineBoundsResult1, ConstantsModule.ASSET_TYPE_INFO[i].bounds)
 			end
 		end
 		local Scale: number? = nil
 		local ScaleType = nil
 		
-		for i1, value2 in combineScalingWindows(config) do
-			if value2.min <= value2.max then
-				if value2.min <= 1 and value2.max >= 1 then
+		for i, Value2 in combineScalingWindows(Data) do
+			if Value2.min <= Value2.max then
+				if Value2.min <= 1 and Value2.max >= 1 then
 					Scale = 1
-					ScaleType = i1
+					ScaleType = i
 					break
 				else
-					local Min = if math.abs(1 - value2.min) < math.abs(1 - value2.max) then value2.min else value2.max
+					local Min = if math.abs(1 - Value2.min) < math.abs(1 - Value2.max) then Value2.min else Value2.max
 					
 					if not Scale or math.abs(1 - Min) < math.abs(1 - Scale) then
 						Scale = Min
-						ScaleType = i1
-						continue
+						ScaleType = i
 					end
 				end
 			end
 		end
-		local config1 = {
+		local Data1 = {
 			ok = true,
 			Overall = { ok = Scale ~= nil, scale = Scale, scaleType = ScaleType }
 		}
 		
-		for i2, value3 in config do
-			config1[i2] = createFinalResults(value3)
+		for i, Entry in Data do
+			Data1[i] = createFinalResults(Entry)
 		end
-		return config1
+		return Data1
 	end
 }

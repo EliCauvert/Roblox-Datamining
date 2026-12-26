@@ -1,7 +1,10 @@
-﻿local DebugPrintModule = require(script.Parent.debugPrint)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local DebugPrintModule = require(script.Parent.debugPrint)
 local InputBindingKindModule = require(script.Parent.InputBindingKind)
 local ConfigModule = require(script.Parent.Config)
-local config = {
+local Set = {
 	[Enum.UserInputType.Keyboard] = true,
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
@@ -12,9 +15,9 @@ local config = {
 	[Enum.UserInputType.Gamepad7] = true,
 	[Enum.UserInputType.Gamepad8] = true
 }
-local t = {}
+local T = {}
 
-local function _()
+local function initializeEngineGamepadState()
 	return {
 		gamepadConnectedConnection = nil,
 		gamepadDisconnectedConnection = nil,
@@ -23,97 +26,81 @@ local function _()
 	}
 end
 
-local _ = function(Key)
-	-- upvalues: t (copy)
-	if t[Key] == nil then
-		t[Key] = {
+local function getEngineState(Key) --[[ Line: 35 | Recovered 4 calls inlined by the compiler ]]
+	-- upvalues: T (copy)
+	if T[Key] == nil then
+		T[Key] = {
 			gamepadConnectedConnection = nil,
 			gamepadDisconnectedConnection = nil,
 			onStepConnections = 0,
 			primaryGamepadState = {}
 		}
 	end
-	return t[Key]
+	return T[Key]
 end
 
-local function updatePrimaryGamepad(Key)
-	-- upvalues: t (copy)
-	if t[Key] == nil then
-		t[Key] = {
-			gamepadConnectedConnection = nil,
-			gamepadDisconnectedConnection = nil,
-			onStepConnections = 0,
-			primaryGamepadState = {}
-		}
-	end
-	local Entry = t[Key]
+local function updatePrimaryGamepad(p1)
+	-- upvalues: T (copy), getEngineState (copy)
+	local EngineState = getEngineState(p1)
 	local Gamepad1 = Enum.UserInputType.Gamepad1
 	
-	for _, value in ipairs(Key.getNavigationGamepads()) do
-		if Key.getGamepadConnected(value) then
-			Gamepad1 = value
+	for _, Value in ipairs(p1.getNavigationGamepads()) do
+		if p1.getGamepadConnected(Value) then
+			Gamepad1 = Value
 			break
 		end
 	end
-	local GamepadState = Key.getGamepadState(Gamepad1)
-	Entry.primaryGamepadState = {}
+	local GamepadState = p1.getGamepadState(Gamepad1)
+	EngineState.primaryGamepadState = {}
 	
 	for _, Input in ipairs(GamepadState) do
-		Entry.primaryGamepadState[Input.KeyCode] = Input
+		EngineState.primaryGamepadState[Input.KeyCode] = Input
 	end
 end
 
-local _ = function(p1, p2)
+local function getInputEvent(p2, p3)
 	-- upvalues: DebugPrintModule (copy)
 	return function(Input)
-		-- upvalues: p2 (copy), DebugPrintModule (upval), p1 (copy)
-		if p2(Input) then
+		-- upvalues: p3 (copy), DebugPrintModule (upval), p2 (copy)
+		if p3(Input) then
 			DebugPrintModule("[EVENT] Process input: ", Input.KeyCode, "-", Input.UserInputState)
-			p1(Input)
+			p2(Input)
 		end
 	end
 end
 
-local function wrapWithGamepadStateListener(Key, Connection)
-	-- upvalues: t (copy), updatePrimaryGamepad (copy)
-	if t[Key] == nil then
-		t[Key] = {
-			gamepadConnectedConnection = nil,
-			gamepadDisconnectedConnection = nil,
-			onStepConnections = 0,
-			primaryGamepadState = {}
-		}
-	end
-	local Entry = t[Key]
+local function wrapWithGamepadStateListener(p2, Connection)
+	-- upvalues: T (copy), updatePrimaryGamepad (copy), getEngineState (copy)
+	local EngineState = getEngineState(p2)
 	
-	if Entry.onStepConnections == 0 then
-		updatePrimaryGamepad(Key)
-		Entry.gamepadConnectedConnection = Key.subscribeToGamepadConnected(function()
-			-- upvalues: updatePrimaryGamepad (upval), Key (copy)
-			updatePrimaryGamepad(Key)
+	if EngineState.onStepConnections == 0 then
+		updatePrimaryGamepad(p2)
+		EngineState.gamepadConnectedConnection = p2.subscribeToGamepadConnected(function()
+			-- upvalues: updatePrimaryGamepad (upval), p2 (copy)
+			updatePrimaryGamepad(p2)
 		end)
-		Entry.gamepadDisconnectedConnection = Key.subscribeToGamepadDisconnected(function()
-			-- upvalues: updatePrimaryGamepad (upval), Key (copy)
-			updatePrimaryGamepad(Key)
+		EngineState.gamepadDisconnectedConnection = p2.subscribeToGamepadDisconnected(function()
+			-- upvalues: updatePrimaryGamepad (upval), p2 (copy)
+			updatePrimaryGamepad(p2)
 		end)
 	end
-	Entry.onStepConnections += 1
+	EngineState.onStepConnections += 1
 	
 	return function()
-		-- upvalues: Connection (copy), Entry (copy)
+		-- upvalues: Connection (copy), EngineState (copy)
 		Connection:Disconnect()
-		Entry.onStepConnections -= 1
+		EngineState.onStepConnections -= 1
 		
-		if Entry.onStepConnections == 0 then
-			Entry.gamepadConnectedConnection:Disconnect()
-			Entry.gamepadConnectedConnection = nil
-			Entry.gamepadDisconnectedConnection:Disconnect()
-			Entry.gamepadDisconnectedConnection = nil
+		if EngineState.onStepConnections == 0 then
+			EngineState.gamepadConnectedConnection:Disconnect()
+			EngineState.gamepadConnectedConnection = nil
+			EngineState.gamepadDisconnectedConnection:Disconnect()
+			EngineState.gamepadDisconnectedConnection = nil
 		end
 	end
 end
 
-local _ = function(Kind)
+local function makeInputBinding(Kind)
 	return function(KeyCode, Action, Meta)
 		-- upvalues: Kind (copy)
 		assert(typeof(KeyCode) == "EnumItem" and KeyCode.EnumType == Enum.KeyCode, "Invalid argument #1: expected a member of Enum.KeyCode")
@@ -161,40 +148,36 @@ end
 local Step = InputBindingKindModule.Step
 
 return {
-	getUniqueKey = function(p1): string
-		return if p1.keyCode then tostring(p1.kind) .. "-" .. tostring(p1.keyCode) else tostring(p1.kind)
+	getUniqueKey = function(p2): string
+		return if p2.keyCode then tostring(p2.kind) .. "-" .. tostring(p2.keyCode) else tostring(p2.kind)
 	end,
-	connectToEvent = function(p1, Key)
-		-- upvalues: ConfigModule (copy), InputBindingKindModule (copy), config (copy), DebugPrintModule (copy), t (copy), wrapWithGamepadStateListener (copy)
-		local function _(Input): boolean
-			-- upvalues: ConfigModule (upval), p1 (copy)
-			if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p1.keyCode] or {}, Input.KeyCode) then
-				return true
-			else
-				return Input.KeyCode == p1.keyCode
-			end
+	connectToEvent = function(p2, p3)
+		-- upvalues: ConfigModule (copy), InputBindingKindModule (copy), Set (copy), DebugPrintModule (copy), T (copy), wrapWithGamepadStateListener (copy), getEngineState (copy)
+		local function matchesBindingKeyCode(Input): boolean
+			-- upvalues: ConfigModule (upval), p2 (copy)
+			return if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p2.keyCode] or {}, Input.KeyCode) then true else Input.KeyCode == p2.keyCode
 		end
 		
-		if p1.kind == InputBindingKindModule.Begin then
+		if p2.kind == InputBindingKindModule.Begin then
 			local function matchInput(Input)
-				-- upvalues: config (upval), ConfigModule (upval), p1 (copy)
-				local Entry = config[Input.UserInputType]
+				-- upvalues: Set (upval), ConfigModule (upval), p2 (copy)
+				local Entry = Set[Input.UserInputType]
 				
 				if Entry then
 					Entry = false
 					
 					if Input.UserInputState == Enum.UserInputState.Begin then
-						if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p1.keyCode] or {}, Input.KeyCode) then
+						if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p2.keyCode] or {}, Input.KeyCode) then
 							return true
 						end
-						Entry = Input.KeyCode == p1.keyCode
+						Entry = Input.KeyCode == p2.keyCode
 					end
 				end
 				return Entry
 			end
 			
-			local Action = p1.action
-			local SubscribeToInputBeganResult = Key.subscribeToInputBegan(function(Input)
+			local Action = p2.action
+			local SubscribeToInputBeganResult = p3.subscribeToInputBegan(function(Input)
 				-- upvalues: matchInput (copy), DebugPrintModule (upval), Action (copy)
 				if matchInput(Input) then
 					DebugPrintModule("[EVENT] Process input: ", Input.KeyCode, "-", Input.UserInputState)
@@ -207,26 +190,26 @@ return {
 				SubscribeToInputBeganResult:Disconnect()
 			end
 		end
-		if p1.kind == InputBindingKindModule.End then
+		if p2.kind == InputBindingKindModule.End then
 			local function matchInput1(Input)
-				-- upvalues: config (upval), ConfigModule (upval), p1 (copy)
-				local Entry = config[Input.UserInputType]
+				-- upvalues: Set (upval), ConfigModule (upval), p2 (copy)
+				local Entry = Set[Input.UserInputType]
 				
 				if Entry then
 					Entry = false
 					
 					if Input.UserInputState == Enum.UserInputState.End then
-						if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p1.keyCode] or {}, Input.KeyCode) then
+						if ConfigModule.DebugKeyboardBindings and table.find(ConfigModule.DebugKeyboardBindings[p2.keyCode] or {}, Input.KeyCode) then
 							return true
 						end
-						Entry = Input.KeyCode == p1.keyCode
+						Entry = Input.KeyCode == p2.keyCode
 					end
 				end
 				return Entry
 			end
 			
-			local ActionFunction = p1.action
-			local SubscribeToInputEndedResult = Key.subscribeToInputEnded(function(Input)
+			local ActionFunction = p2.action
+			local SubscribeToInputEndedResult = p3.subscribeToInputEnded(function(Input)
 				-- upvalues: matchInput1 (copy), DebugPrintModule (upval), ActionFunction (copy)
 				if matchInput1(Input) then
 					DebugPrintModule("[EVENT] Process input: ", Input.KeyCode, "-", Input.UserInputState)
@@ -239,44 +222,28 @@ return {
 				SubscribeToInputEndedResult:Disconnect()
 			end
 		end
-		if p1.kind == InputBindingKindModule.Step then
-			if t[Key] == nil then
-				t[Key] = {
-					gamepadConnectedConnection = nil,
-					gamepadDisconnectedConnection = nil,
-					onStepConnections = 0,
-					primaryGamepadState = {}
-				}
-			end
-			local Entry = t[Key]
+		if p2.kind == InputBindingKindModule.Step then
+			local EngineState = getEngineState(p3)
 			
-			return (wrapWithGamepadStateListener(Key, (Key.subscribeToRenderStepped(function(p2)
-				-- upvalues: p1 (copy), Entry (copy)
-				p1.action(Entry.primaryGamepadState[p1.keyCode], p2)
+			return (wrapWithGamepadStateListener(p3, (p3.subscribeToRenderStepped(function(p4)
+				-- upvalues: p2 (copy), EngineState (copy)
+				p2.action(EngineState.primaryGamepadState[p2.keyCode], p4)
 			end))))
 		else
-			if p1.kind ~= InputBindingKindModule.MoveStep then
+			if p2.kind ~= InputBindingKindModule.MoveStep then
 				return nil
 			end
-			if t[Key] == nil then
-				t[Key] = {
-					gamepadConnectedConnection = nil,
-					gamepadDisconnectedConnection = nil,
-					onStepConnections = 0,
-					primaryGamepadState = {}
-				}
-			end
-			local Entry1 = t[Key]
+			local EngineState1 = getEngineState(p3)
 			
-			return (wrapWithGamepadStateListener(Key, (Key.subscribeToRenderStepped(function(p2)
-				-- upvalues: Entry1 (copy), p1 (copy)
-				p1.action({
-					[Enum.KeyCode.Thumbstick1] = Entry1.primaryGamepadState[Enum.KeyCode.Thumbstick1],
-					[Enum.KeyCode.DPadUp] = Entry1.primaryGamepadState[Enum.KeyCode.DPadUp],
-					[Enum.KeyCode.DPadDown] = Entry1.primaryGamepadState[Enum.KeyCode.DPadDown],
-					[Enum.KeyCode.DPadLeft] = Entry1.primaryGamepadState[Enum.KeyCode.DPadLeft],
-					[Enum.KeyCode.DPadRight] = Entry1.primaryGamepadState[Enum.KeyCode.DPadRight]
-				}, p2)
+			return (wrapWithGamepadStateListener(p3, (p3.subscribeToRenderStepped(function(p4)
+				-- upvalues: EngineState1 (copy), p2 (copy)
+				p2.action({
+					[Enum.KeyCode.Thumbstick1] = EngineState1.primaryGamepadState[Enum.KeyCode.Thumbstick1],
+					[Enum.KeyCode.DPadUp] = EngineState1.primaryGamepadState[Enum.KeyCode.DPadUp],
+					[Enum.KeyCode.DPadDown] = EngineState1.primaryGamepadState[Enum.KeyCode.DPadDown],
+					[Enum.KeyCode.DPadLeft] = EngineState1.primaryGamepadState[Enum.KeyCode.DPadLeft],
+					[Enum.KeyCode.DPadRight] = EngineState1.primaryGamepadState[Enum.KeyCode.DPadRight]
+				}, p4)
 			end))))
 		end
 	end,

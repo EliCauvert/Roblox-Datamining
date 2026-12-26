@@ -1,4 +1,7 @@
-﻿local AssignModule = require(script.Parent.assign)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local AssignModule = require(script.Parent.assign)
 
 return function(Callback, p1: number, p2)
 	-- upvalues: AssignModule (copy)
@@ -6,11 +9,11 @@ return function(Callback, p1: number, p2)
 	local Largest = math.max(0, p1)
 	local Leading = AssignModuleResult.leading
 	local Trailing = AssignModuleResult.trailing
-	local ClockTime = -1e999
+	local ClockTime = -math.huge
 	local DelayedThread = nil
-	local t = {}
+	local T = {}
 	
-	local function _()
+	local function clearScheduled() --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
 		-- upvalues: DelayedThread (ref)
 		if DelayedThread then
 			task.cancel(DelayedThread)
@@ -19,30 +22,25 @@ return function(Callback, p1: number, p2)
 	end
 	
 	local function invoke()
-		-- upvalues: ClockTime (ref), DelayedThread (ref), Callback (copy), t (ref)
+		-- upvalues: ClockTime (ref), DelayedThread (ref), Callback (copy), T (ref)
 		ClockTime = os.clock()
 		DelayedThread = nil
-		Callback(table.unpack(t))
+		Callback(table.unpack(T))
 	end
 	
 	return function(...)
-		-- upvalues: t (ref), ClockTime (ref), Leading (copy), Largest (copy), DelayedThread (ref), Callback (copy), Trailing (copy), invoke (copy)
+		-- upvalues: T (ref), ClockTime (ref), Leading (copy), Largest (copy), DelayedThread (ref), Callback (copy), Trailing (copy), invoke (copy), clearScheduled (copy)
 		local ClockTime1 = os.clock()
-		t = { ... }
+		T = { ... }
 		
 		if Leading and Largest <= ClockTime1 - ClockTime then
-			if DelayedThread then
-				task.cancel(DelayedThread)
-				DelayedThread = nil
-			end
+			clearScheduled()
 			ClockTime = os.clock()
 			DelayedThread = nil
-			Callback(table.unpack(t))
-			
-			return
+			Callback(table.unpack(T))
 		else
 			if Trailing and not DelayedThread then
-				local LargestDelta = Largest - (ClockTime1 - (ClockTime == -1e999 and ClockTime1 or ClockTime))
+				local LargestDelta = Largest - (ClockTime1 - (ClockTime == -math.huge and ClockTime1 or ClockTime))
 				
 				if LargestDelta < 0 then
 					LargestDelta = 0

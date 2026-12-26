@@ -1,4 +1,7 @@
-﻿local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
 local QueryViewportModule = require(SceneUnderstanding.queryViewport)
 local FindSourceAssetsFromDescendantModule = require(SceneUnderstanding.findSourceAssetsFromDescendant)
 local GetSourceAssetsFromDescendantsModule = require(SceneUnderstanding.getSourceAssetsFromDescendants)

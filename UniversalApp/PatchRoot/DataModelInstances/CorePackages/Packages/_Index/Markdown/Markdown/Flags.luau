@@ -1,18 +1,21 @@
-﻿local Parent = script:FindFirstAncestor("Markdown").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script:FindFirstAncestor("Markdown").Parent
 local SafeFlagsModule = require(Parent.SafeFlags)
-local FlagsModule = {
+local Module = {
 	FFlagMarkdownUseRobloxProfileParser = SafeFlagsModule.createGetFFlag("MarkdownUseRobloxProfileParser")(),
 	FFlagMarkdownDefaultRobloxProfile = SafeFlagsModule.createGetFFlag("MarkdownDefaultRobloxProfile")(),
 	FFlagMarkdownCommonMarkTables = SafeFlagsModule.createGetFFlag("MarkdownCommonMarkTables")(),
 	FFlagMarkdownFormattingTags = SafeFlagsModule.createGetFFlag("MarkdownFormattingTags")()
 }
-local config = {
+local Data = {
 	FFlagMarkdownRecycledInlineLayout = SafeFlagsModule.createGetFFlag("MarkdownRecycledInlineLayout")()
 }
-setmetatable(FlagsModule, {
+setmetatable(Module, {
 	__index = function(p1, p2)
-		-- upvalues: config (copy), Parent (copy)
-		local Entry = config[p2]
+		-- upvalues: Data (copy), Parent (copy)
+		local Entry = Data[p2]
 		
 		if Entry == nil then
 			return nil
@@ -27,4 +30,4 @@ setmetatable(FlagsModule, {
 	end
 })
 
-return FlagsModule
+return Module

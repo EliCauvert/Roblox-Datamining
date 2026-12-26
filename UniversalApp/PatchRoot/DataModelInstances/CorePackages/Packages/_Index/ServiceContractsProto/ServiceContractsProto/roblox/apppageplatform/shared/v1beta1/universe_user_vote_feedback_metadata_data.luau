@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 19.8ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local _ = require(script.Parent.custom_options)
 local Module = {}
 Module.__index = Module
@@ -26,8 +29,8 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.categories ~= nil and #self.categories > 0 then
-		for _, category in self.categories do
-			local EncodeResult = category:encode()
+		for _, Category in self.categories do
+			local EncodeResult = Category:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -49,43 +52,43 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v25 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v25 = ProtoModule.readVarInt(Buf, v1)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v25 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.capabilities = t.UniverseUserVoteFeedbackMetadataData_Capabilities.decode(Buffer1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.capabilities = T.UniverseUserVoteFeedbackMetadataData_Capabilities.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v25 = ProtoModule.readBuffer(Buf, v1)
-				table.insert(NewModule.categories, t.UniverseUserVoteFeedbackMetadataData_Category.decode(Buffer2))
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.categories, T.UniverseUserVoteFeedbackMetadataData_Category.decode(Buffer2))
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v25 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.comment = t.UniverseUserVoteFeedbackMetadataData_Comment.decode(Buffer3)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.comment = T.UniverseUserVoteFeedbackMetadataData_Comment.decode(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v25 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.metadata = t.UniverseUserVoteFeedbackMetadataData_Metadata.decode(Buffer4)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.metadata = T.UniverseUserVoteFeedbackMetadataData_Metadata.decode(Buffer4)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v25 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v25 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -94,48 +97,48 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.capabilities ~= nil then
-		t.capabilities = self.capabilities:jsonEncode()
+		T.capabilities = self.capabilities:jsonEncode()
 	end
 	if self.categories ~= nil and #self.categories > 0 then
 		local Categories = {}
 		
-		for _, category in self.categories do
-			table.insert(Categories, category:jsonEncode())
+		for _, Category in self.categories do
+			table.insert(Categories, Category:jsonEncode())
 		end
-		t.categories = Categories
+		T.categories = Categories
 	end
 	if self.comment ~= nil then
-		t.comment = self.comment:jsonEncode()
+		T.comment = self.comment:jsonEncode()
 	end
 	if self.metadata ~= nil then
-		t.metadata = self.metadata:jsonEncode()
+		T.metadata = self.metadata:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.capabilities ~= nil then
-		NewModule.capabilities = t.UniverseUserVoteFeedbackMetadataData_Capabilities.jsonDecode(self.capabilities)
+		NewModule.capabilities = T.UniverseUserVoteFeedbackMetadataData_Capabilities.jsonDecode(self.capabilities)
 	end
 	if self.categories ~= nil then
 		local Categories = {}
 		
-		for _, category in self.categories do
-			table.insert(Categories, t.UniverseUserVoteFeedbackMetadataData_Category.jsonDecode(category))
+		for _, Category in self.categories do
+			table.insert(Categories, T.UniverseUserVoteFeedbackMetadataData_Category.jsonDecode(Category))
 		end
 		NewModule.categories = Categories
 	end
 	if self.comment ~= nil then
-		NewModule.comment = t.UniverseUserVoteFeedbackMetadataData_Comment.jsonDecode(self.comment)
+		NewModule.comment = T.UniverseUserVoteFeedbackMetadataData_Comment.jsonDecode(self.comment)
 	end
 	if self.metadata ~= nil then
-		NewModule.metadata = t.UniverseUserVoteFeedbackMetadataData_Metadata.jsonDecode(self.metadata)
+		NewModule.metadata = T.UniverseUserVoteFeedbackMetadataData_Metadata.jsonDecode(self.metadata)
 	end
 	return NewModule
 end
@@ -144,8 +147,8 @@ Module.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UniverseUserVoteFeedbackMetadataData"
 }
-t.UniverseUserVoteFeedbackMetadataData = Module
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData)
+T.UniverseUserVoteFeedbackMetadataData = Module
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -184,37 +187,37 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v50 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, v50 = ProtoModule.readVarInt(Buf, v2)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_submit_review = VarInt ~= 0
 			elseif Tag == 2 then
 				local VarInt1
-				VarInt1, v50 = ProtoModule.readVarInt(Buf, v2)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_submit_comment = VarInt1 ~= 0
 			elseif Tag == 3 then
 				local VarInt2
-				VarInt2, v50 = ProtoModule.readVarInt(Buf, v2)
+				VarInt2, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.can_submit_category_options = VarInt2 ~= 0
 			else
 				local _
-				_, v50 = ProtoModule.readVarInt(Buf, v2)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt3, VarInt2_1 = ProtoModule.readVarInt(Buf, v2)
-			v2 = VarInt2_1 + VarInt3
+			local VarInt3, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+			A = VarInt2_1 + VarInt3
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v50 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v50 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -223,18 +226,18 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.can_submit_review then
-		t.canSubmitReview = self.can_submit_review
+		T.canSubmitReview = self.can_submit_review
 	end
 	if self.can_submit_comment then
-		t.canSubmitComment = self.can_submit_comment
+		T.canSubmitComment = self.can_submit_comment
 	end
 	if self.can_submit_category_options ~= nil then
-		t.canSubmitCategoryOptions = self.can_submit_category_options
+		T.canSubmitCategoryOptions = self.can_submit_category_options
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -266,8 +269,8 @@ Module1.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData_Capabilities",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Capabilities"
 }
-t.UniverseUserVoteFeedbackMetadataData_Capabilities = Module1
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData_Capabilities)
+T.UniverseUserVoteFeedbackMetadataData_Capabilities = Module1
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData_Capabilities)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -299,8 +302,8 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult3, WriteTagResult2_2, if self.allows_multiple_selections then 1 else 0)
 	end
 	if self.options ~= nil and #self.options > 0 then
-		for _, option in self.options do
-			local EncodeResult = option:encode()
+		for _, Option in self.options do
+			local EncodeResult = Option:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -312,45 +315,45 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v75 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
 				local VarInt
-				VarInt, v75 = ProtoModule.readVarInt(Buf, v3)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.allows_multiple_selections = VarInt ~= 0
 			else
 				local _
-				_, v75 = ProtoModule.readVarInt(Buf, v3)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v75 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.type = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v75 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.label = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, v75 = ProtoModule.readBuffer(Buf, v3)
-				table.insert(NewModule.options, t.UniverseUserVoteFeedbackMetadataData_Category_Option.decode(Buffer3))
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.options, T.UniverseUserVoteFeedbackMetadataData_Category_Option.decode(Buffer3))
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v75 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v75 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -359,30 +362,30 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.type ~= nil and self.type ~= "" then
-		t.type = self.type
+		T.type = self.type
 	end
 	if self.label ~= nil and self.label ~= "" then
-		t.label = self.label
+		T.label = self.label
 	end
 	if self.allows_multiple_selections then
-		t.allowsMultipleSelections = self.allows_multiple_selections
+		T.allowsMultipleSelections = self.allows_multiple_selections
 	end
 	if self.options ~= nil and #self.options > 0 then
 		local Options = {}
 		
-		for _, option in self.options do
-			table.insert(Options, option:jsonEncode())
+		for _, Option in self.options do
+			table.insert(Options, Option:jsonEncode())
 		end
-		t.options = Options
+		T.options = Options
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), t (copy)
+	-- upvalues: Module2 (copy), T (copy)
 	local NewModule = Module2.new()
 	
 	if self.type ~= nil then
@@ -400,8 +403,8 @@ function Module2:jsonDecode()
 	if self.options ~= nil then
 		local Options = {}
 		
-		for _, option in self.options do
-			table.insert(Options, t.UniverseUserVoteFeedbackMetadataData_Category_Option.jsonDecode(option))
+		for _, Option in self.options do
+			table.insert(Options, T.UniverseUserVoteFeedbackMetadataData_Category_Option.jsonDecode(Option))
 		end
 		NewModule.options = Options
 	end
@@ -412,8 +415,8 @@ Module2.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData_Category",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Category"
 }
-t.UniverseUserVoteFeedbackMetadataData_Category = Module2
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData_Category)
+T.UniverseUserVoteFeedbackMetadataData_Category = Module2
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData_Category)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -447,33 +450,33 @@ end
 function Module3.decode(Buf)
 	-- upvalues: Module3 (copy), ProtoModule (copy)
 	local NewModule = Module3.new()
-	local v4 = 0
-	while v4 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v98 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v98 = ProtoModule.readVarInt(Buf, v4)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v98 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v98 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.label = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
-				v4 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v98 = ProtoModule.readFixed32(Buf, v4)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v98 = ProtoModule.readFixed64(Buf, v4)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -482,15 +485,15 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.label ~= nil and self.label ~= "" then
-		t.label = self.label
+		T.label = self.label
 	end
-	return t
+	return T
 end
 
 function Module3:jsonDecode()
@@ -510,8 +513,8 @@ Module3.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData_Category_Option",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Option"
 }
-t.UniverseUserVoteFeedbackMetadataData_Category_Option = Module3
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData_Category_Option)
+T.UniverseUserVoteFeedbackMetadataData_Category_Option = Module3
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData_Category_Option)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -555,39 +558,39 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy)
 	local NewModule = Module4.new()
-	local v5 = 0
-	while v5 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v121 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
-				NewModule.minimum_length, v121 = ProtoModule.readVarIntI32(Buf, v5)
+				NewModule.minimum_length, A = ProtoModule.readVarIntI32(Buf, A)
 			elseif Tag == 4 then
-				NewModule.maximum_length, v121 = ProtoModule.readVarIntI32(Buf, v5)
+				NewModule.maximum_length, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v121 = ProtoModule.readVarInt(Buf, v5)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v121 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.label = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v121 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.placeholder_text = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
-				v5 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v121 = ProtoModule.readFixed32(Buf, v5)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v121 = ProtoModule.readFixed64(Buf, v5)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -596,21 +599,21 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.label ~= nil and self.label ~= "" then
-		t.label = self.label
+		T.label = self.label
 	end
 	if self.placeholder_text ~= nil and self.placeholder_text ~= "" then
-		t.placeholderText = self.placeholder_text
+		T.placeholderText = self.placeholder_text
 	end
 	if self.minimum_length ~= nil and self.minimum_length ~= 0 then
-		t.minimumLength = self.minimum_length
+		T.minimumLength = self.minimum_length
 	end
 	if self.maximum_length ~= nil and self.maximum_length ~= 0 then
-		t.maximumLength = self.maximum_length
+		T.maximumLength = self.maximum_length
 	end
-	return t
+	return T
 end
 
 function Module4:jsonDecode()
@@ -645,8 +648,8 @@ Module4.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData_Comment",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Comment"
 }
-t.UniverseUserVoteFeedbackMetadataData_Comment = Module4
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData_Comment)
+T.UniverseUserVoteFeedbackMetadataData_Comment = Module4
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData_Comment)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -685,37 +688,37 @@ end
 function Module5.decode(Buf)
 	-- upvalues: Module5 (copy), ProtoModule (copy)
 	local NewModule = Module5.new()
-	local v6 = 0
-	while v6 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v142 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v142 = ProtoModule.readVarInt(Buf, v6)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v142 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.disclaimer_label = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v142 = ProtoModule.readBuffer(Buf, v6)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.submit_button_label = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v142 = ProtoModule.readBuffer(Buf, v6)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.form_title_label = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
-				v6 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v142 = ProtoModule.readFixed32(Buf, v6)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v142 = ProtoModule.readFixed64(Buf, v6)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -724,18 +727,18 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.disclaimer_label ~= nil and self.disclaimer_label ~= "" then
-		t.disclaimerLabel = self.disclaimer_label
+		T.disclaimerLabel = self.disclaimer_label
 	end
 	if self.submit_button_label ~= nil and self.submit_button_label ~= "" then
-		t.submitButtonLabel = self.submit_button_label
+		T.submitButtonLabel = self.submit_button_label
 	end
 	if self.form_title_label ~= nil and self.form_title_label ~= "" then
-		t.formTitleLabel = self.form_title_label
+		T.formTitleLabel = self.form_title_label
 	end
-	return t
+	return T
 end
 
 function Module5:jsonDecode()
@@ -767,14 +770,14 @@ Module5.descriptor = {
 	name = "UniverseUserVoteFeedbackMetadataData_Metadata",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Metadata"
 }
-t.UniverseUserVoteFeedbackMetadataData_Metadata = Module5
-TypeRegistryModule.default:register(t.UniverseUserVoteFeedbackMetadataData_Metadata)
+T.UniverseUserVoteFeedbackMetadataData_Metadata = Module5
+TypeRegistryModule.default:register(T.UniverseUserVoteFeedbackMetadataData_Metadata)
 
 return {
-	UniverseUserVoteFeedbackMetadataData = t.UniverseUserVoteFeedbackMetadataData,
-	UniverseUserVoteFeedbackMetadataData_Capabilities = t.UniverseUserVoteFeedbackMetadataData_Capabilities,
-	UniverseUserVoteFeedbackMetadataData_Category = t.UniverseUserVoteFeedbackMetadataData_Category,
-	UniverseUserVoteFeedbackMetadataData_Category_Option = t.UniverseUserVoteFeedbackMetadataData_Category_Option,
-	UniverseUserVoteFeedbackMetadataData_Comment = t.UniverseUserVoteFeedbackMetadataData_Comment,
-	UniverseUserVoteFeedbackMetadataData_Metadata = t.UniverseUserVoteFeedbackMetadataData_Metadata
+	UniverseUserVoteFeedbackMetadataData = T.UniverseUserVoteFeedbackMetadataData,
+	UniverseUserVoteFeedbackMetadataData_Capabilities = T.UniverseUserVoteFeedbackMetadataData_Capabilities,
+	UniverseUserVoteFeedbackMetadataData_Category = T.UniverseUserVoteFeedbackMetadataData_Category,
+	UniverseUserVoteFeedbackMetadataData_Category_Option = T.UniverseUserVoteFeedbackMetadataData_Category_Option,
+	UniverseUserVoteFeedbackMetadataData_Comment = T.UniverseUserVoteFeedbackMetadataData_Comment,
+	UniverseUserVoteFeedbackMetadataData_Metadata = T.UniverseUserVoteFeedbackMetadataData_Metadata
 }

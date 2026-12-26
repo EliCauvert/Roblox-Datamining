@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
+
+local Parent = script.Parent
 local CryoModule = require(Parent.Parent.Cryo)
 local ValidationRulesUtilModule = require(Parent.util.ValidationRulesUtil)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -11,62 +14,57 @@ local GetFFlagUGCValidateDisallowAeroMeshDataModule = require(Parent.flags.getFF
 local GetFFlagUGCValidateWrapLayerDeformationMapsEmptyModule = require(Parent.flags.getFFlagUGCValidateWrapLayerDeformationMapsEmpty)
 local EngineHasWrapLayerDeformationMapsModule = require(Parent.util.engineHasWrapLayerDeformationMaps)
 
-local function _(List)
-	local t = {}
+local function convertArrayToTable(List) --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
+	local T = {}
 	
-	for _, value in pairs(List) do
-		t[value] = true
+	for _, Value in pairs(List) do
+		T[Value] = true
 	end
-	return t
+	return T
 end
 
-local config = {
+local Data = {
 	MAX_HAT_TRIANGLES = ValidationRulesUtilModule:getRules().MeshRules.AccessoryMaxTriangles,
 	MAX_TEXTURE_SIZE = ValidationRulesUtilModule:getRules().TextureRules.MaxTextureSize
 }
-local t = {}
-
-for _, value in pairs({ Enum.Material.Plastic }) do
-	t[value] = true
-end
-config.MATERIAL_WHITELIST = t
-config.BANNED_CLASS_NAMES = {
+Data.MATERIAL_WHITELIST = convertArrayToTable({ Enum.Material.Plastic })
+Data.BANNED_CLASS_NAMES = {
 	"Script", "LocalScript", "ModuleScript", "ParticleEmitter", "Fire", "Smoke",
 	"Sparkles"
 }
-config.R6_BODY_PARTS = {
+Data.R6_BODY_PARTS = {
 	"Torso",
 	"Left Leg",
 	"Right Leg",
 	"Left Arm",
 	"Right Arm"
 }
-config.R15_BODY_PARTS = {
+Data.R15_BODY_PARTS = {
 	"Head", "UpperTorso", "LowerTorso", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
 	"RightUpperLeg", "RightLowerLeg", "RightFoot", "LeftUpperArm", "LeftLowerArm",
 	"LeftHand", "RightUpperArm", "RightLowerArm", "RightHand"
 }
-config.R15_CAGE_PARTS = {
+Data.R15_CAGE_PARTS = {
 	"Head_OuterCage", "UpperTorso_OuterCage", "LowerTorso_OuterCage",
 	"LeftUpperLeg_OuterCage", "LeftLowerLeg_OuterCage", "LeftFoot_OuterCage",
 	"RightUpperLeg_OuterCage", "RightLowerLeg_OuterCage", "RightFoot_OuterCage",
 	"LeftUpperArm_OuterCage", "LeftLowerArm_OuterCage", "LeftHand_OuterCage",
 	"RightUpperArm_OuterCage", "RightLowerArm_OuterCage", "RightHand_OuterCage"
 }
-config.NAMED_R15_BODY_PARTS = {}
+Data.NAMED_R15_BODY_PARTS = {}
 
-for _, r15BODYPART in config.R15_BODY_PARTS do
-	config.NAMED_R15_BODY_PARTS[r15BODYPART] = r15BODYPART
+for _, R15BodyPart in Data.R15_BODY_PARTS do
+	Data.NAMED_R15_BODY_PARTS[R15BodyPart] = R15BodyPart
 end
-config.NAMED_R15_BODY_PARTS.Head = "Head"
-setmetatable(config.NAMED_R15_BODY_PARTS, {
+Data.NAMED_R15_BODY_PARTS.Head = "Head"
+setmetatable(Data.NAMED_R15_BODY_PARTS, {
 	__index = function()
 		error("NAMED_R15_BODY_PARTS key does not exist")
 		
 		return nil
 	end
 })
-config.R15_STANDARD_JOINT_NAMES = {
+Data.R15_STANDARD_JOINT_NAMES = {
 	Root = true,
 	HumanoidRootNode = true,
 	DynamicHead = true,
@@ -86,18 +84,18 @@ config.R15_STANDARD_JOINT_NAMES = {
 	RightLowerArm = true,
 	RightHand = true
 }
-config.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES = { RBX_Leader = true, RBX_Follower = true }
+Data.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES = { RBX_Leader = true, RBX_Follower = true }
 
-for _, r15BODYPART1 in config.R15_BODY_PARTS do
-	config.R15_STANDARD_JOINT_NAMES[r15BODYPART1] = true
+for _, R15BodyPart1 in Data.R15_BODY_PARTS do
+	Data.R15_STANDARD_JOINT_NAMES[R15BodyPart1] = true
 end
-config.UGC_BODY_PARTS = {
+Data.UGC_BODY_PARTS = {
 	"Head", "UpperTorso", "LowerTorso", "LeftUpperLeg", "LeftLowerLeg", "LeftHand",
 	"RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm",
 	"LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot", "EyebrowAccessory",
 	"EyelashAccessory", "HairAccessory"
 }
-config.UGC_BODY_PART_NAMES_TO_ASSET_TYPE = {
+Data.UGC_BODY_PART_NAMES_TO_ASSET_TYPE = {
 	Head = Enum.AssetType.DynamicHead,
 	UpperTorso = Enum.AssetType.Torso,
 	LowerTorso = Enum.AssetType.Torso,
@@ -117,59 +115,59 @@ config.UGC_BODY_PART_NAMES_TO_ASSET_TYPE = {
 	EyelashAccessory = Enum.AssetType.EyelashAccessory,
 	HairAccessory = Enum.AssetType.HairAccessory
 }
-config.UGC_SHOE_NAMES_TO_ASSET_TYPE = {
+Data.UGC_SHOE_NAMES_TO_ASSET_TYPE = {
 	LeftShoeAccessory = Enum.AssetType.LeftShoeAccessory,
 	RightShoeAccessory = Enum.AssetType.RightShoeAccessory
 }
-config.BUNDLE_TO_ASSET_MAPPING = {
-	[Enum.BundleType.BodyParts] = config.UGC_BODY_PART_NAMES_TO_ASSET_TYPE,
-	[Enum.BundleType.BodyParts] = config.UGC_SHOE_NAMES_TO_ASSET_TYPE
+Data.BUNDLE_TO_ASSET_MAPPING = {
+	[Enum.BundleType.BodyParts] = Data.UGC_BODY_PART_NAMES_TO_ASSET_TYPE,
+	[Enum.BundleType.BodyParts] = Data.UGC_SHOE_NAMES_TO_ASSET_TYPE
 }
-config.ASSET_TYPES_THAT_SKIP_FOLDER = {
+Data.ASSET_TYPES_THAT_SKIP_FOLDER = {
 	Enum.AssetType.DynamicHead,
 	Enum.AssetType.EyebrowAccessory,
 	Enum.AssetType.EyelashAccessory,
 	Enum.AssetType.HairAccessory
 }
-config.FOLDER_NAMES = {
+Data.FOLDER_NAMES = {
 	R6 = "R6",
 	R15ArtistIntent = "R15ArtistIntent",
 	R15Fixed = "R15Fixed"
 }
-config.EXTRA_BANNED_NAMES = { "Head", "HumanoidRootPart", "Humanoid" }
+Data.EXTRA_BANNED_NAMES = { "Head", "HumanoidRootPart", "Humanoid" }
 
-for _, value1 in ipairs({
+for _, Value in ipairs({
 	"Body Colors", "Shirt Graphic", "Shirt", "Pants", "Health", "Animate"
 }) do
-	table.insert(config.EXTRA_BANNED_NAMES, value1)
+	table.insert(Data.EXTRA_BANNED_NAMES, Value)
 end
-config.BANNED_NAMES = {}
+Data.BANNED_NAMES = {}
 
-for _, value2 in {
-	config.R6_BODY_PARTS,
-	config.R15_BODY_PARTS,
-	config.EXTRA_BANNED_NAMES
+for _, Value1 in {
+	Data.R6_BODY_PARTS,
+	Data.R15_BODY_PARTS,
+	Data.EXTRA_BANNED_NAMES
 } do
-	for _, value3 in value2 do
-		config.BANNED_NAMES[value3] = true
+	for _, Value2 in Value1 do
+		Data.BANNED_NAMES[Value2] = true
 	end
 end
-config.ASSET_STATUS = {
+Data.ASSET_STATUS = {
 	UNKNOWN = "Unknown",
 	REVIEW_PENDING = "ReviewPending",
 	MODERATED = "Moderated"
 }
-config.MAKEUP_INFO = ValidationRulesUtilModule:getMakeupRules()
-config.ASSET_TYPE_INFO = {}
-ValidationRulesUtilModule:getAccessoryRules(config.ASSET_TYPE_INFO)
-config.FULL_BODY_BOUNDS = ValidationRulesUtilModule:getFullBodyRulesBounds()
-config.AvatarPartScaleTypes = {
+Data.MAKEUP_INFO = ValidationRulesUtilModule:getMakeupRules()
+Data.ASSET_TYPE_INFO = {}
+ValidationRulesUtilModule:getAccessoryRules(Data.ASSET_TYPE_INFO)
+Data.FULL_BODY_BOUNDS = ValidationRulesUtilModule:getFullBodyRulesBounds()
+Data.AvatarPartScaleTypes = {
 	Classic = true,
 	ProportionsSlender = true,
 	ProportionsNormal = true
 }
-ValidationRulesUtilModule:getBodyPartRules(config.ASSET_TYPE_INFO)
-config.BODYPART_TO_PARENT = {
+ValidationRulesUtilModule:getBodyPartRules(Data.ASSET_TYPE_INFO)
+Data.BODYPART_TO_PARENT = {
 	Head = nil,
 	LowerTorso = nil,
 	UpperTorso = "LowerTorso",
@@ -184,10 +182,10 @@ config.BODYPART_TO_PARENT = {
 	RightUpperLeg = nil,
 	RightLowerLeg = "RightUpperLeg"
 }
-config.BODYPART_TO_PARENT.RightFoot = "RightLowerLeg"
-config.BODYPART_TO_PARENT.LeftFoot = "LeftLowerLeg"
-config.RenderVsWrapMeshMaxDiff = ValidationRulesUtilModule:getRules().MeshRules.CageMeshMaxDistanceFromRenderMesh
-config.COMPARISON_METHODS = {
+Data.BODYPART_TO_PARENT.RightFoot = "RightLowerLeg"
+Data.BODYPART_TO_PARENT.LeftFoot = "LeftLowerLeg"
+Data.RenderVsWrapMeshMaxDiff = ValidationRulesUtilModule:getRules().MeshRules.CageMeshMaxDistanceFromRenderMesh
+Data.COMPARISON_METHODS = {
 	SMALLER = "<",
 	SMALLER_EQ = "<=",
 	FUZZY_EQ = "=",
@@ -196,23 +194,23 @@ config.COMPARISON_METHODS = {
 	GREATER = ">",
 	FOUND_IN = "one of the following:"
 }
-setmetatable(config.COMPARISON_METHODS, {
+setmetatable(Data.COMPARISON_METHODS, {
 	__index = function(_, p1)
 		return error("Invalid COMPARISON_METHOD " .. tostring(p1))
 	end
 })
-config.INCLUSION_METHODS = {
+Data.INCLUSION_METHODS = {
 	RUN_ON_ALL = "RUN_ON_ALL",
 	INCLUSION_LIST = "INCLUSION_LIST",
 	EXCLUSION_LIST = "EXCLUSION_LIST"
 }
-setmetatable(config.INCLUSION_METHODS, {
+setmetatable(Data.INCLUSION_METHODS, {
 	__index = function(_, p1)
 		return error("Invalid INCLUSION_METHOD " .. tostring(p1))
 	end
 })
 local EngineHasWrapLayerDeformationMapsModuleResult = GetFFlagUGCValidateWrapLayerDeformationMapsEmptyModule() and EngineHasWrapLayerDeformationMapsModule()
-config.PROPERTIES = {
+Data.PROPERTIES = {
 	Instance = { Archivable = true },
 	Attachment = { Visible = false },
 	Decal = {
@@ -222,8 +220,8 @@ config.PROPERTIES = {
 		UVScale = if UGCValidateMakeupDecalUVProperties then Vector2.new(1, 1) else nil
 	},
 	SpecialMesh = {
-		Offset = vector.create(0, 0, 0),
-		VertexColor = vector.create(1, 1, 1),
+		Offset = Vector3.new(0, 0, 0),
+		VertexColor = Vector3.new(1, 1, 1),
 		MeshType = Enum.MeshType.FileMesh
 	},
 	BasePart = {
@@ -236,8 +234,8 @@ config.PROPERTIES = {
 		Massless = false,
 		Reflectance = 0,
 		RootPriority = 0,
-		RotVelocity = vector.create(0, 0, 0),
-		Velocity = vector.create(0, 0, 0),
+		RotVelocity = Vector3.new(0, 0, 0),
+		Velocity = Vector3.new(0, 0, 0),
 		BackParamA = -0.5,
 		BackParamB = 0.5,
 		BackSurfaceInput = Enum.InputType.NoInput,
@@ -258,18 +256,18 @@ config.PROPERTIES = {
 		TopSurfaceInput = Enum.InputType.NoInput,
 		BackSurface = Enum.SurfaceType.Smooth,
 		BottomSurface = {
-			[config.COMPARISON_METHODS.FOUND_IN] = { Enum.SurfaceType.Smooth, Enum.SurfaceType.Inlet }
+			[Data.COMPARISON_METHODS.FOUND_IN] = { Enum.SurfaceType.Smooth, Enum.SurfaceType.Inlet }
 		},
 		FrontSurface = Enum.SurfaceType.Smooth,
 		LeftSurface = Enum.SurfaceType.Smooth,
 		RightSurface = Enum.SurfaceType.Smooth,
 		TopSurface = {
-			[config.COMPARISON_METHODS.FOUND_IN] = { Enum.SurfaceType.Smooth, Enum.SurfaceType.Studs }
+			[Data.COMPARISON_METHODS.FOUND_IN] = { Enum.SurfaceType.Smooth, Enum.SurfaceType.Studs }
 		},
-		Transparency = { [config.COMPARISON_METHODS.EXACT_EQ] = 0 },
+		Transparency = { [Data.COMPARISON_METHODS.EXACT_EQ] = 0 },
 		Color = {
-			[config.COMPARISON_METHODS.FUZZY_EQ] = BrickColor.new("Medium stone grey").Color,
-			[config.INCLUSION_METHODS.EXCLUSION_LIST] = {
+			[Data.COMPARISON_METHODS.FUZZY_EQ] = BrickColor.new("Medium stone grey").Color,
+			[Data.INCLUSION_METHODS.EXCLUSION_LIST] = {
 				Enum.AssetType.DynamicHead, Enum.AssetType.Torso, Enum.AssetType.LeftArm,
 				Enum.AssetType.RightArm, Enum.AssetType.LeftLeg, Enum.AssetType.RightLeg
 			}
@@ -282,48 +280,48 @@ config.PROPERTIES = {
 	SurfaceAppearance = {
 		AlphaMode = if GetFFlagUGCValidationEyebrowEyelashSupportModule() then {
 			{
-				[config.COMPARISON_METHODS.FOUND_IN] = { Enum.AlphaMode.Overlay, Enum.AlphaMode.Transparency },
-				[config.INCLUSION_METHODS.INCLUSION_LIST] = {
+				[Data.COMPARISON_METHODS.FOUND_IN] = { Enum.AlphaMode.Overlay, Enum.AlphaMode.Transparency },
+				[Data.INCLUSION_METHODS.INCLUSION_LIST] = {
 					Enum.AssetType.EyelashAccessory,
 					Enum.AssetType.EyebrowAccessory
 				}
 			},
 			{
-				[config.COMPARISON_METHODS.EXACT_EQ] = Enum.AlphaMode.Overlay,
-				[config.INCLUSION_METHODS.EXCLUSION_LIST] = {
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Enum.AlphaMode.Overlay,
+				[Data.INCLUSION_METHODS.EXCLUSION_LIST] = {
 					Enum.AssetType.EyelashAccessory,
 					Enum.AssetType.EyebrowAccessory
 				}
 			}
 		} else Enum.AlphaMode.Overlay,
 		EmissiveStrength = {
-			[config.COMPARISON_METHODS.GREATER_EQ] = 0,
-			[config.COMPARISON_METHODS.SMALLER_EQ] = 40
+			[Data.COMPARISON_METHODS.GREATER_EQ] = 0,
+			[Data.COMPARISON_METHODS.SMALLER_EQ] = 40
 		}
 	},
 	WrapLayer = {
 		Enabled = true,
 		CageOrigin = {
-			PositionMagnitude = { [config.COMPARISON_METHODS.SMALLER_EQ] = 10 },
+			PositionMagnitude = { [Data.COMPARISON_METHODS.SMALLER_EQ] = 10 },
 			Orientation = {
-				[config.COMPARISON_METHODS.EXACT_EQ] = vector.create(0, 0, 0)
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Vector3.new(0, 0, 0)
 			}
 		},
 		ReferenceOrigin = {
-			PositionMagnitude = { [config.COMPARISON_METHODS.SMALLER_EQ] = 10 },
+			PositionMagnitude = { [Data.COMPARISON_METHODS.SMALLER_EQ] = 10 },
 			Orientation = {
-				[config.COMPARISON_METHODS.EXACT_EQ] = vector.create(0, 0, 0)
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Vector3.new(0, 0, 0)
 			}
 		},
 		ImportOrigin = {
-			PositionMagnitude = { [config.COMPARISON_METHODS.SMALLER_EQ] = 8 }
+			PositionMagnitude = { [Data.COMPARISON_METHODS.SMALLER_EQ] = 8 }
 		},
 		BindOffset = {
 			Position = {
-				[config.COMPARISON_METHODS.EXACT_EQ] = vector.create(0, 0, 0)
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Vector3.new(0, 0, 0)
 			},
 			Orientation = {
-				[config.COMPARISON_METHODS.EXACT_EQ] = vector.create(0, 0, 0)
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Vector3.new(0, 0, 0)
 			}
 		},
 		RotateScaleDeformationMap = if EngineHasWrapLayerDeformationMapsModuleResult then Content.none else nil,
@@ -331,17 +329,17 @@ config.PROPERTIES = {
 	},
 	WrapTarget = {
 		CageOrigin = {
-			PositionMagnitude = { [config.COMPARISON_METHODS.SMALLER_EQ] = 10 },
+			PositionMagnitude = { [Data.COMPARISON_METHODS.SMALLER_EQ] = 10 },
 			Orientation = {
-				[config.COMPARISON_METHODS.EXACT_EQ] = vector.create(0, 0, 0)
+				[Data.COMPARISON_METHODS.EXACT_EQ] = Vector3.new(0, 0, 0)
 			}
 		},
 		ImportOrigin = {
-			PositionMagnitude = { [config.COMPARISON_METHODS.SMALLER_EQ] = 8 }
+			PositionMagnitude = { [Data.COMPARISON_METHODS.SMALLER_EQ] = 8 }
 		}
 	}
 }
-config.CONTENT_ID_FIELDS = {
+Data.CONTENT_ID_FIELDS = {
 	SpecialMesh = { "MeshId", "TextureId" },
 	MeshPart = { "MeshId", "TextureID" },
 	SurfaceAppearance = { "ColorMap", "MetalnessMap", "NormalMap", "RoughnessMap" },
@@ -350,21 +348,21 @@ config.CONTENT_ID_FIELDS = {
 	WrapTarget = { "CageMeshId" },
 	Animation = { "AnimationId" }
 }
-config.CONTENT_FIELDS_WITHOUT_CONTENTID = { SurfaceAppearance = { "EmissiveMaskContent" } }
+Data.CONTENT_FIELDS_WITHOUT_CONTENTID = { SurfaceAppearance = { "EmissiveMaskContent" } }
 
 if GetFFlagUGCValidateCheckTexturePackOwnerModule() then
-	table.insert(config.CONTENT_ID_FIELDS.SurfaceAppearance, "TexturePack")
+	table.insert(Data.CONTENT_ID_FIELDS.SurfaceAppearance, "TexturePack")
 end
 if GetFFlagUGCValidateCheckHSROwnerModule() then
-	table.insert(config.CONTENT_ID_FIELDS.WrapLayer, "HSRAssetId")
+	table.insert(Data.CONTENT_ID_FIELDS.WrapLayer, "HSRAssetId")
 end
-config.CONTENT_ID_REQUIRED_FIELDS = {
+Data.CONTENT_ID_REQUIRED_FIELDS = {
 	SpecialMesh = { MeshId = true, TextureId = true },
 	MeshPart = { MeshId = true },
 	WrapTarget = { CageMeshId = true },
 	Animation = { AnimationId = true }
 }
-config.CONTENT_ID_EDITABLE_PROPERTY = {
+Data.CONTENT_ID_EDITABLE_PROPERTY = {
 	MeshPart = { MeshId = "MeshContent", TextureID = "TextureContent" },
 	WrapTarget = { CageMeshId = "CageMeshContent" },
 	WrapLayer = {
@@ -378,7 +376,7 @@ config.CONTENT_ID_EDITABLE_PROPERTY = {
 		RoughnessMap = "RoughnessMapContent"
 	}
 }
-config.CONTENT_TYPED_PROPERTIES_BY_CLASS = {
+Data.CONTENT_TYPED_PROPERTIES_BY_CLASS = {
 	MeshPart = { "MeshContent", "TextureContent" },
 	WrapTarget = { "CageMeshContent" },
 	WrapLayer = { "CageMeshContent", "ReferenceMeshContent" },
@@ -397,19 +395,19 @@ config.CONTENT_TYPED_PROPERTIES_BY_CLASS = {
 	},
 	WrapTextureTransfer = { "ReferenceCageMeshContent" }
 }
-config.MESH_CONTENT_ID_FIELDS = {
+Data.MESH_CONTENT_ID_FIELDS = {
 	SpecialMesh = { "MeshId" },
 	MeshPart = { "MeshId" },
 	WrapTarget = { "CageMeshId" },
 	WrapLayer = { "CageMeshId", "ReferenceMeshId" }
 }
-config.TEXTURE_CONTENT_ID_FIELDS = {
+Data.TEXTURE_CONTENT_ID_FIELDS = {
 	SpecialMesh = { "TextureId" },
 	MeshPart = { "TextureID" },
 	SurfaceAppearance = { "ColorMap", "MetalnessMap", "NormalMap", "RoughnessMap" },
 	Decal = { "ColorMap", "MetalnessMap", "NormalMap", "RoughnessMap" }
 }
-config.ASSET_RENDER_MESH_MAX_TRIANGLES = {
+Data.ASSET_RENDER_MESH_MAX_TRIANGLES = {
 	DynamicHead = ValidationRulesUtilModule:getBodyPartMaxTrianglesRule(Enum.AssetType.DynamicHead),
 	LeftArm = ValidationRulesUtilModule:getBodyPartMaxTrianglesRule(Enum.AssetType.LeftArm),
 	RightArm = ValidationRulesUtilModule:getBodyPartMaxTrianglesRule(Enum.AssetType.RightArm),
@@ -417,7 +415,7 @@ config.ASSET_RENDER_MESH_MAX_TRIANGLES = {
 	LeftLeg = ValidationRulesUtilModule:getBodyPartMaxTrianglesRule(Enum.AssetType.LeftLeg),
 	RightLeg = ValidationRulesUtilModule:getBodyPartMaxTrianglesRule(Enum.AssetType.RightLeg)
 }
-config.WRAP_TARGET_CAGE_MESH_UV_COUNTS = {
+Data.WRAP_TARGET_CAGE_MESH_UV_COUNTS = {
 	Head = 343,
 	LeftUpperArm = 77,
 	LeftLowerArm = 77,
@@ -434,7 +432,7 @@ config.WRAP_TARGET_CAGE_MESH_UV_COUNTS = {
 	RightLowerLeg = 88,
 	RightFoot = 86
 }
-config.PACKAGE_CONTENT_ID_FIELDS = CryoModule.Dictionary.join(config.CONTENT_ID_FIELDS, {
+Data.PACKAGE_CONTENT_ID_FIELDS = CryoModule.Dictionary.join(Data.CONTENT_ID_FIELDS, {
 	Sound = { "SoundId" },
 	Decal = { "Texture" },
 	VideoFrame = { "Video" },
@@ -455,25 +453,25 @@ config.PACKAGE_CONTENT_ID_FIELDS = CryoModule.Dictionary.join(config.CONTENT_ID_
 	Pants = { "PantsTemplate" },
 	AdGui = { "FallbackImage" }
 })
-config.ExperienceAuthHeaderKey = "RBX-ExperienceAuthorization"
-config.ContentType = "Content-Type"
-config.ApplicationJson = "application/json"
-config.GUIDAttributeName = "RBXGUID"
-config.GUIDAttributeMaxLength = 100
-config.EmoteIsUGCAttributeName = "RBXisUGCEmote"
-config.EmoteMaxPartTranslationAttributeName = "RBXmaxPartTranslation"
-config.AlternateMeshIdAttributeName = "RBX_ALT_MESH_ID"
-config.MESH_CONTENT_TYPE = {
+Data.ExperienceAuthHeaderKey = "RBX-ExperienceAuthorization"
+Data.ContentType = "Content-Type"
+Data.ApplicationJson = "application/json"
+Data.GUIDAttributeName = "RBXGUID"
+Data.GUIDAttributeMaxLength = 100
+Data.EmoteIsUGCAttributeName = "RBXisUGCEmote"
+Data.EmoteMaxPartTranslationAttributeName = "RBXmaxPartTranslation"
+Data.AlternateMeshIdAttributeName = "RBX_ALT_MESH_ID"
+Data.MESH_CONTENT_TYPE = {
 	RENDER_MESH = "RenderMesh",
 	OUTER_CAGE = "OuterCage",
 	INNER_CAGE = "InnerCage"
 }
-config.MESH_CONTENT_TYPE_TO_FIELD_NAME = {
-	[config.MESH_CONTENT_TYPE.RENDER_MESH] = "MeshId",
-	[config.MESH_CONTENT_TYPE.OUTER_CAGE] = "CageMeshId",
-	[config.MESH_CONTENT_TYPE.INNER_CAGE] = "ReferenceMeshId"
+Data.MESH_CONTENT_TYPE_TO_FIELD_NAME = {
+	[Data.MESH_CONTENT_TYPE.RENDER_MESH] = "MeshId",
+	[Data.MESH_CONTENT_TYPE.OUTER_CAGE] = "CageMeshId",
+	[Data.MESH_CONTENT_TYPE.INNER_CAGE] = "ReferenceMeshId"
 }
-config.ANIMATION_ASSET_INFO = {
+Data.ANIMATION_ASSET_INFO = {
 	[Enum.AssetType.ClimbAnimation] = {
 		modelName = "ClimbAnimation",
 		stringValueNames = { "climb" }
@@ -500,7 +498,7 @@ config.ANIMATION_ASSET_INFO = {
 		stringValueNames = { "walk" }
 	}
 }
-config.AllAssetUploadCategories = {
+Data.AllAssetUploadCategories = {
 	ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS,
 	ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD,
 	ValidationEnumsModule.UploadCategory.LAYERED_CLOTHING,
@@ -508,37 +506,37 @@ config.AllAssetUploadCategories = {
 	ValidationEnumsModule.UploadCategory.RIGID_ACCESSORY,
 	ValidationEnumsModule.UploadCategory.EMOTE_ANIMATION
 }
-table.insert(config.AllAssetUploadCategories, ValidationEnumsModule.UploadCategory.ANIMATION)
-config.AllAssetUploadCategoriesIncludingMakeup = {}
+table.insert(Data.AllAssetUploadCategories, ValidationEnumsModule.UploadCategory.ANIMATION)
+Data.AllAssetUploadCategoriesIncludingMakeup = {}
 
-for _, allAssetUploadCategory in config.AllAssetUploadCategories do
-	table.insert(config.AllAssetUploadCategoriesIncludingMakeup, allAssetUploadCategory)
+for _, AllAssetUploadCategory in Data.AllAssetUploadCategories do
+	table.insert(Data.AllAssetUploadCategoriesIncludingMakeup, AllAssetUploadCategory)
 end
-table.insert(config.AllAssetUploadCategoriesIncludingMakeup, ValidationEnumsModule.UploadCategory.MAKEUP)
+table.insert(Data.AllAssetUploadCategoriesIncludingMakeup, ValidationEnumsModule.UploadCategory.MAKEUP)
 
 if GetFFlagUGCValidateMakeupCategoryParityModule() then
-	table.insert(config.AllAssetUploadCategories, ValidationEnumsModule.UploadCategory.MAKEUP)
+	table.insert(Data.AllAssetUploadCategories, ValidationEnumsModule.UploadCategory.MAKEUP)
 end
-config.AllBundleUploadCategories = {
+Data.AllBundleUploadCategories = {
 	ValidationEnumsModule.UploadCategory.FULL_BODY,
 	ValidationEnumsModule.UploadCategory.BOTH_SHOES
 }
-table.insert(config.AllBundleUploadCategories, ValidationEnumsModule.UploadCategory.ANIMATION_PACK)
-config.AllUploadCategories = {}
+table.insert(Data.AllBundleUploadCategories, ValidationEnumsModule.UploadCategory.ANIMATION_PACK)
+Data.AllUploadCategories = {}
 
-for _, value4 in ValidationEnumsModule.UploadCategory do
-	table.insert(config.AllUploadCategories, value4)
+for _, Value3 in ValidationEnumsModule.UploadCategory do
+	table.insert(Data.AllUploadCategories, Value3)
 end
-config.AssetUploadsWithFolderStructure = {
+Data.AssetUploadsWithFolderStructure = {
 	[Enum.AssetType.Torso] = true,
 	[Enum.AssetType.LeftArm] = true,
 	[Enum.AssetType.RightArm] = true,
 	[Enum.AssetType.LeftLeg] = true,
 	[Enum.AssetType.RightLeg] = true
 }
-config.SkinningTransferRequiredTypes = {
+Data.SkinningTransferRequiredTypes = {
 	[Enum.AssetType.EyebrowAccessory] = true,
 	[Enum.AssetType.EyelashAccessory] = true
 }
 
-return config
+return Data

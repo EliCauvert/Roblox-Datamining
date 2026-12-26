@@ -1,9 +1,12 @@
-﻿local ACCOUNTSETTINGSURLModule = require(script.Parent.Parent.ACCOUNT_SETTINGS_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local AccountSettingsUrlModule = require(script.Parent.Parent.ACCOUNT_SETTINGS_URL)
 
 return function(p1)
-	-- upvalues: ACCOUNTSETTINGSURLModule (copy)
+	-- upvalues: AccountSettingsUrlModule (copy)
 	return p1.roduxNetworking.POST({ Name = "UnblockUserById" }, function(Callback, p2)
-		-- upvalues: ACCOUNTSETTINGSURLModule (upval)
-		return Callback(ACCOUNTSETTINGSURLModule, { params = p2.currentUserId }):path("v1"):path("users"):id(p2.userId):path("unblock"):body({})
+		-- upvalues: AccountSettingsUrlModule (upval)
+		return Callback(AccountSettingsUrlModule, { params = p2.currentUserId }):path("v1"):path("users"):id(p2.userId):path("unblock"):body({})
 	end)
 end

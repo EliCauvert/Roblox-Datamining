@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local NormalizeFontFaceFunction = require(Parent2.Foundation).Utility.normalizeFontFace
@@ -16,7 +19,7 @@ local LerpModule = require(Parent2.UIBlox.Utility.lerp)
 local DivideTransparencyModule = require(Parent2.UIBlox.Utility.divideTransparency)
 local _UDim2 = UDim2.new(0, 0, 0, -88)
 local _UDim2_1 = UDim2.fromOffset(0, 0)
-local config = { frequency = 5 }
+local Config = { frequency = 5 }
 local FullscreenTitleBar = RoactModule.PureComponent:extend("FullscreenTitleBar")
 FullscreenTitleBar.validateProps = TModule.strictInterface({
 	title = TModule.string,
@@ -29,16 +32,16 @@ FullscreenTitleBar.validateProps = TModule.strictInterface({
 
 function FullscreenTitleBar.init(p1)
 	-- upvalues: RoactModule (copy), ControlStateModule (copy), _UDim2 (copy), _UDim2_1 (copy), OtterModule (copy)
-	local v1: number = if p1.props.isTriggered then 1 else 0
+	local A: number = if p1.props.isTriggered then 1 else 0
 	local Binding2
-	p1.progress, Binding2 = RoactModule.createBinding(v1)
+	p1.progress, Binding2 = RoactModule.createBinding(A)
 	p1.exitControlState, p1.setExitControlState = RoactModule.createBinding(ControlStateModule.Default)
 	p1.closeControlState, p1.setCloseControlState = RoactModule.createBinding(ControlStateModule.Default)
 	p1.titleBarPosition = p1.progress:map(function(p2)
 		-- upvalues: _UDim2 (upval), _UDim2_1 (upval)
 		return _UDim2:lerp(_UDim2_1, p2)
 	end)
-	p1.progressMotor = OtterModule.createSingleMotor(v1)
+	p1.progressMotor = OtterModule.createSingleMotor(A)
 	p1.progressMotor:onStep(Binding2)
 end
 
@@ -52,21 +55,25 @@ function FullscreenTitleBar.render(p1)
 		local TextEmphasis = Theme.TextEmphasis
 		local Header2 = _Font.Header2
 		local ScaledRelativeSize = Header2.RelativeSize * _Font.BaseSize
-		local MapResult = RoactModule.joinBindings({
+		local MapResult = p1.progress:map(function(p3)
+			-- upvalues: BackgroundUIDefault (copy), LerpModule (upval)
+			return LerpModule(1, BackgroundUIDefault.Transparency, p3)
+		end)
+		local MapResult1 = RoactModule.joinBindings({
 			progress = p1.progress,
 			controlState = p1.exitControlState
 		}):map(function(p3)
 			-- upvalues: Theme (copy), ControlStateModule (upval), LerpModule (upval), DivideTransparencyModule (upval)
 			return LerpModule(1, DivideTransparencyModule(Theme.ContextualPrimaryDefault.Transparency, if p3.controlState == ControlStateModule.Pressed then 2 else 1), p3.progress)
 		end)
-		local MapResult1 = RoactModule.joinBindings({
+		local MapResult2 = RoactModule.joinBindings({
 			progress = p1.progress,
 			controlState = p1.closeControlState
 		}):map(function(p3)
 			-- upvalues: Theme (copy), ControlStateModule (upval), LerpModule (upval), DivideTransparencyModule (upval)
 			return LerpModule(1, DivideTransparencyModule(Theme.ContextualPrimaryDefault.Transparency, if p3.controlState == ControlStateModule.Pressed then 2 else 1), p3.progress)
 		end)
-		local MapResult2 = p1.progress:map(function(p3)
+		local MapResult3 = p1.progress:map(function(p3)
 			-- upvalues: TextEmphasis (copy), LerpModule (upval)
 			return LerpModule(1, TextEmphasis.Transparency, p3)
 		end)
@@ -90,10 +97,7 @@ function FullscreenTitleBar.render(p1)
 					marginLeft = 20,
 					marginRight = 20,
 					BackgroundColor3 = BackgroundUIDefault.Color,
-					BackgroundTransparency = p1.progress:map(function(p3)
-						-- upvalues: BackgroundUIDefault (copy), LerpModule (upval)
-						return LerpModule(1, BackgroundUIDefault.Transparency, p3)
-					end),
+					BackgroundTransparency = MapResult,
 					contentPaddingLeft = UDim.new(0, 12),
 					renderLeft = function()
 						-- upvalues: GetIconSizeModule (upval), IconSizeModule (upval), RoactModule (upval)
@@ -111,7 +115,7 @@ function FullscreenTitleBar.render(p1)
 						})
 					end,
 					renderCenter = function()
-						-- upvalues: RoactModule (upval), NormalizeFontFaceFunction (upval), Header2 (copy), ScaledRelativeSize (copy), p1 (upval), TextEmphasis (copy), MapResult2 (copy)
+						-- upvalues: RoactModule (upval), NormalizeFontFaceFunction (upval), Header2 (copy), ScaledRelativeSize (copy), p1 (upval), TextEmphasis (copy), MapResult3 (copy)
 						return RoactModule.createElement("TextLabel", {
 							BackgroundTransparency = 1,
 							TextWrapped = false,
@@ -120,19 +124,19 @@ function FullscreenTitleBar.render(p1)
 							Text = p1.props.title,
 							TextColor3 = TextEmphasis.Color,
 							TextSize = ScaledRelativeSize,
-							TextTransparency = MapResult2,
+							TextTransparency = MapResult3,
 							TextTruncate = Enum.TextTruncate.AtEnd
 						})
 					end,
 					contentPaddingRight = UDim.new(0, 12),
 					renderRight = function()
-						-- upvalues: RoactModule (upval), IconButtonModule (upval), ImagesModule (upval), IconSizeModule (upval), MapResult (copy), p1 (upval), MapResult1 (copy)
+						-- upvalues: RoactModule (upval), IconButtonModule (upval), ImagesModule (upval), IconSizeModule (upval), MapResult1 (copy), p1 (upval), MapResult2 (copy)
 						return RoactModule.createFragment({
 							ExitButton = RoactModule.createElement(IconButtonModule, {
 								layoutOrder = 1,
 								icon = ImagesModule["icons/actions/previewShrink"],
 								iconSize = IconSizeModule.Medium,
-								iconTransparency = MapResult,
+								iconTransparency = MapResult1,
 								onActivated = p1.props.exitFullscreen,
 								onStateChanged = function(_, p3)
 									-- upvalues: p1 (upval)
@@ -143,7 +147,7 @@ function FullscreenTitleBar.render(p1)
 								layoutOrder = 2,
 								icon = ImagesModule["icons/navigation/close"],
 								iconSize = IconSizeModule.Medium,
-								iconTransparency = MapResult1,
+								iconTransparency = MapResult2,
 								onActivated = p1.props.closeRoblox,
 								onStateChanged = function(_, p3)
 									-- upvalues: p1 (upval)
@@ -182,9 +186,9 @@ function FullscreenTitleBar.didMount(p1)
 end
 
 function FullscreenTitleBar.didUpdate(p1, p2, _)
-	-- upvalues: OtterModule (copy), config (copy)
+	-- upvalues: OtterModule (copy), Config (copy)
 	if p2.isTriggered ~= p1.props.isTriggered then
-		p1.progressMotor:setGoal(OtterModule.spring(if p1.props.isTriggered then 1 else 0, config))
+		p1.progressMotor:setGoal(OtterModule.spring(if p1.props.isTriggered then 1 else 0, Config))
 	end
 end
 

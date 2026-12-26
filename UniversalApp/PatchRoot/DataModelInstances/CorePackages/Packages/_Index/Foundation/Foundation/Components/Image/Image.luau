@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local FoundationImagesModule = require(Parent.FoundationImages)
@@ -8,7 +11,7 @@ local UseOnLoadedModule = require(script.Parent.useOnLoaded)
 local Assets = FoundationCloudAssetsModule.Assets
 local InteractableModule = require(Foundation.Components.Interactable)
 local Images = FoundationImagesModule.Images
-local IconImagesDEPRECATED = FoundationImagesModule.IconImages_DEPRECATED
+local IconImagesDeprecated = FoundationImagesModule.IconImages_DEPRECATED
 local GetScaledSliceModule = require(script.Parent.ImageSet.getScaledSlice)
 local IsCloudAssetModule = require(script.Parent.CloudAsset.isCloudAsset)
 local IsFoundationImageModule = require(script.Parent.ImageSet.isFoundationImage)
@@ -19,43 +22,42 @@ local UseDefaultTagsModule = require(Foundation.Utility.useDefaultTags)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local WithGuiObjectPropsModule = require(Foundation.Utility.withGuiObjectProps)
 local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
-local config = {
+local Config = {
 	AutoLocalize = false,
 	AutoButtonColor = false,
 	BorderSizePixel = 0,
 	isDisabled = false
 }
 
-local function _(Vector)
-	return Vector.X / Vector.Y
+local function getAspectRatio(Size) --[[ Line: 71 | Recovered 2 calls inlined by the compiler ]]
+	return Size.X / Size.Y
 end
 
-local IsDEV = _G.__DEV__ == true
+local IsDev = _G.__DEV__ == true
 
-local _ = function(p1)
-	-- upvalues: IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy)
-	local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p1]
+local function getFoundationImageAsset(Image) --[[ Line: 77 | Recovered 5 calls inlined by the compiler ]]
+	-- upvalues: IconImagesDeprecated (copy), IsDev (copy), Images (copy)
+	local IconImagesDeprecatedEntry = IconImagesDeprecated[Image]
 	
-	return if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p1] else rawget(Images, p1)
+	return if IconImagesDeprecatedEntry then IconImagesDeprecatedEntry elseif IsDev then Images[Image] else rawget(Images, Image)
 end
 
-local _ = function(p1)
-	-- upvalues: IsFoundationImageModule (copy), IsCloudAssetModule (copy), IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy)
+local function shouldUseFoundationSlice(p1)
+	-- upvalues: IsFoundationImageModule (copy), IsCloudAssetModule (copy), IconImagesDeprecated (copy), IsDev (copy), Images (copy), getFoundationImageAsset (copy)
 	if not IsFoundationImageModule(p1) then
 		return false
 	end
 	local IsCloudAssetModule1 = IsCloudAssetModule(p1)
 	
 	if not IsCloudAssetModule1 then
-		local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p1]
-		IsCloudAssetModule1 = (if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p1] else rawget(Images, p1)) ~= nil
+		IsCloudAssetModule1 = getFoundationImageAsset(p1) ~= nil
 	end
 	return IsCloudAssetModule1
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), ReactIsModule (copy), IsCloudAssetModule (copy), IsFoundationImageModule (copy), Assets (copy), IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy), GetScaledSliceModule (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), UseOnLoadedModule (copy), WithGuiObjectPropsModule (copy), IndexBindableModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), ReactIsModule (copy), IsCloudAssetModule (copy), IsFoundationImageModule (copy), Assets (copy), IconImagesDeprecated (copy), IsDev (copy), Images (copy), GetScaledSliceModule (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), UseOnLoadedModule (copy), WithGuiObjectPropsModule (copy), IndexBindableModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy), getFoundationImageAsset (copy), getAspectRatio (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
 	local AspectRatio = WithDefaultsModuleResult.aspectRatio
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -75,24 +77,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 	end, { WithDefaultsModuleResult.Image, AspectRatio })
 	local UseMemoResult, UseMemoResult2, UseMemoResult3, UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), AspectRatio (copy), ReactIsModule (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), UseStateResult (copy)
+		-- upvalues: WithDefaultsModuleResult (copy), AspectRatio (copy), ReactIsModule (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDeprecated (upval), IsDev (upval), Images (upval), UseStateResult (copy), getFoundationImageAsset (upval), getAspectRatio (upval)
 		local Image = WithDefaultsModuleResult.Image
 		local Offset = if WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset else nil
 		local Size = if WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 		local MapResult = AspectRatio
 		
 		if ReactIsModule.isBinding(WithDefaultsModuleResult.Image) then
-			local function _(p2)
-				-- upvalues: WithDefaultsModuleResult (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval)
+			local function getImageBindingValue(p2)
+				-- upvalues: WithDefaultsModuleResult (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), getFoundationImageAsset (upval), getAspectRatio (upval)
 				return WithDefaultsModuleResult.Image:map(function(p3)
-					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), p2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
+					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), p2 (copy), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval), getFoundationImageAsset (upval), getAspectRatio (upval)
 					if not IsFoundationImageModule(p3) then
 						return if p2 == "Image" then p3 elseif p2 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif p2 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 					elseif not IsCloudAssetModule(p3) then
-						local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p3]
-						local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p3] else rawget(Images, p3)
+						local FoundationImageAsset = getFoundationImageAsset(p3)
 						
-						return if p2 == "AspectRatio" then AspectRatio elseif IconImagesDEPRECATEDEntry1 then IconImagesDEPRECATEDEntry1[p2] elseif p2 == "Image" then p3 else nil
+						return if p2 == "AspectRatio" then AspectRatio elseif FoundationImageAsset then FoundationImageAsset[p2] elseif p2 == "Image" then p3 else nil
 					else
 						local Asset = Assets[p3]
 						
@@ -101,7 +102,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						elseif p2 == "AspectRatio" then
 							local Size = Asset.size
 							
-							return Size.X / Size.Y
+							return getAspectRatio(Size)
 						else
 							return nil
 						end
@@ -110,25 +111,24 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			end
 			
 			if UseStateResult then
-				local v1 = "AspectRatio"
+				local Str = "AspectRatio"
 				MapResult = WithDefaultsModuleResult.Image:map(function(p2)
-					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v1 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
+					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), Str (copy), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 					if not IsFoundationImageModule(p2) then
-						return if v1 == "Image" then p2 elseif v1 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v1 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
+						return if Str == "Image" then p2 elseif Str == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif Str == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 					elseif not IsCloudAssetModule(p2) then
-						local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
-						local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
+						local FoundationImageAsset = getFoundationImageAsset(p2)
 						
-						return if v1 == "AspectRatio" then AspectRatio elseif IconImagesDEPRECATEDEntry1 then IconImagesDEPRECATEDEntry1[v1] elseif v1 == "Image" then p2 else nil
+						return if Str == "AspectRatio" then AspectRatio elseif FoundationImageAsset then FoundationImageAsset[Str] elseif Str == "Image" then p2 else nil
 					else
 						local Asset = Assets[p2]
 						
-						if v1 == "Image" then
+						if Str == "Image" then
 							return Asset.assetId
-						elseif v1 == "AspectRatio" then
+						elseif Str == "AspectRatio" then
 							local Size = Asset.size
 							
-							return Size.X / Size.Y
+							return getAspectRatio(Size)
 						else
 							return nil
 						end
@@ -137,73 +137,70 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			else
 				MapResult = AspectRatio
 			end
-			local v2 = "Image"
+			local Str1 = "Image"
 			Image = WithDefaultsModuleResult.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), Str1 (copy), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v2 == "Image" then p2 elseif v2 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v2 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
+					return if Str1 == "Image" then p2 elseif Str1 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif Str1 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
-					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
-					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
+					local FoundationImageAsset = getFoundationImageAsset(p2)
 					
-					return if v2 == "AspectRatio" then AspectRatio elseif IconImagesDEPRECATEDEntry1 then IconImagesDEPRECATEDEntry1[v2] elseif v2 == "Image" then p2 else nil
+					return if Str1 == "AspectRatio" then AspectRatio elseif FoundationImageAsset then FoundationImageAsset[Str1] elseif Str1 == "Image" then p2 else nil
 				else
 					local Asset = Assets[p2]
 					
-					if v2 == "Image" then
+					if Str1 == "Image" then
 						return Asset.assetId
-					elseif v2 == "AspectRatio" then
+					elseif Str1 == "AspectRatio" then
 						local Size = Asset.size
 						
-						return Size.X / Size.Y
+						return getAspectRatio(Size)
 					else
 						return nil
 					end
 				end
 			end)
-			local v3 = "ImageRectOffset"
+			local Str2 = "ImageRectOffset"
 			Offset = WithDefaultsModuleResult.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v3 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), Str2 (copy), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v3 == "Image" then p2 elseif v3 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v3 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
+					return if Str2 == "Image" then p2 elseif Str2 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif Str2 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
-					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
-					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
+					local FoundationImageAsset = getFoundationImageAsset(p2)
 					
-					return if v3 == "AspectRatio" then AspectRatio elseif IconImagesDEPRECATEDEntry1 then IconImagesDEPRECATEDEntry1[v3] elseif v3 == "Image" then p2 else nil
+					return if Str2 == "AspectRatio" then AspectRatio elseif FoundationImageAsset then FoundationImageAsset[Str2] elseif Str2 == "Image" then p2 else nil
 				else
 					local Asset = Assets[p2]
 					
-					if v3 == "Image" then
+					if Str2 == "Image" then
 						return Asset.assetId
-					elseif v3 == "AspectRatio" then
+					elseif Str2 == "AspectRatio" then
 						local Size = Asset.size
 						
-						return Size.X / Size.Y
+						return getAspectRatio(Size)
 					else
 						return nil
 					end
 				end
 			end)
-			local v4 = "ImageRectSize"
+			local Str3 = "ImageRectSize"
 			Size = WithDefaultsModuleResult.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v4 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), Str3 (copy), IconImagesDeprecated (upval), IsDev (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v4 == "Image" then p2 elseif v4 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v4 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
+					return if Str3 == "Image" then p2 elseif Str3 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif Str3 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
-					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
-					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
+					local FoundationImageAsset = getFoundationImageAsset(p2)
 					
-					return if v4 == "AspectRatio" then AspectRatio elseif IconImagesDEPRECATEDEntry1 then IconImagesDEPRECATEDEntry1[v4] elseif v4 == "Image" then p2 else nil
+					return if Str3 == "AspectRatio" then AspectRatio elseif FoundationImageAsset then FoundationImageAsset[Str3] elseif Str3 == "Image" then p2 else nil
 				else
 					local Asset = Assets[p2]
 					
-					if v4 == "Image" then
+					if Str3 == "Image" then
 						return Asset.assetId
-					elseif v4 == "AspectRatio" then
+					elseif Str3 == "AspectRatio" then
 						local Size = Asset.size
 						
-						return Size.X / Size.Y
+						return getAspectRatio(Size)
 					else
 						return nil
 					end
@@ -217,18 +214,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					local Asset = Assets[WithDefaultsModuleResult.Image]
 					Image = Asset.assetId
 					local Size1 = Asset.size
-					MapResult = Size1.X / Size1.Y
+					MapResult = getAspectRatio(Size1)
 					
 					return Image, Offset, Size, MapResult
 				end
 				local Image1 = WithDefaultsModuleResult.Image
-				local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[Image1]
-				local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[Image1] else rawget(Images, Image1)
+				local FoundationImageAsset = getFoundationImageAsset(Image1)
 				
-				if IconImagesDEPRECATEDEntry1 then
-					Image = IconImagesDEPRECATEDEntry1.Image
-					Offset = IconImagesDEPRECATEDEntry1.ImageRectOffset
-					Size = IconImagesDEPRECATEDEntry1.ImageRectSize
+				if FoundationImageAsset then
+					Image = FoundationImageAsset.Image
+					Offset = FoundationImageAsset.ImageRectOffset
+					Size = FoundationImageAsset.ImageRectSize
 				end
 			end
 			return Image, Offset, Size, MapResult
@@ -247,19 +243,22 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	if WithDefaultsModuleResult.slice then
 		if ReactIsModule.isBinding(WithDefaultsModuleResult.Image) then
 			local MapResult = WithDefaultsModuleResult.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), GetScaledSliceModule (upval), WithDefaultsModuleResult (copy)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), IconImagesDeprecated (upval), IsDev (upval), Images (upval), GetScaledSliceModule (upval), WithDefaultsModuleResult (copy), getFoundationImageAsset (upval)
 				local v1 = nil
 				if IsFoundationImageModule(p2) then
 					v1 = IsCloudAssetModule(p2)
 					
 					if not v1 then
-						local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
-						v1 = (if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)) ~= nil
+						v1 = getFoundationImageAsset(p2) ~= nil
 					end
 				else
 					v1 = false
 				end
-				return if v1 then GetScaledSliceModule(WithDefaultsModuleResult.slice.center, WithDefaultsModuleResult.slice.scale) else WithDefaultsModuleResult.slice
+				if v1 then
+					return GetScaledSliceModule(WithDefaultsModuleResult.slice.center, WithDefaultsModuleResult.slice.scale)
+				else
+					return WithDefaultsModuleResult.slice
+				end
 			end)
 			Center = MapResult:map(function(p2)
 				return p2.center
@@ -275,8 +274,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				v1 = IsCloudAssetModule(Image)
 				
 				if not v1 then
-					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[Image]
-					v1 = (if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[Image] else rawget(Images, Image)) ~= nil
+					v1 = getFoundationImageAsset(Image) ~= nil
 				end
 			else
 				v1 = false
@@ -301,9 +299,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Image = UseMemoResult,
 		ImageContent = ReactModule.useMemo(function()
 			-- upvalues: ReactIsModule (upval), WithDefaultsModuleResult (copy)
-			return if ReactIsModule.isBinding(WithDefaultsModuleResult.ImageContent) then WithDefaultsModuleResult.ImageContent:map(function(p2)
-				return if typeof(p2) == "string" then Content.fromUri(p2) else p2
-			end) elseif typeof(WithDefaultsModuleResult.ImageContent) == "string" then Content.fromUri(WithDefaultsModuleResult.ImageContent) else WithDefaultsModuleResult.ImageContent
+			if ReactIsModule.isBinding(WithDefaultsModuleResult.ImageContent) then
+				return WithDefaultsModuleResult.ImageContent:map(function(p2)
+					if typeof(p2) == "string" then
+						return Content.fromUri(p2)
+					else
+						return p2
+					end
+				end)
+			elseif typeof(WithDefaultsModuleResult.ImageContent) == "string" then
+				return Content.fromUri(WithDefaultsModuleResult.ImageContent)
+			else
+				return WithDefaultsModuleResult.ImageContent
+			end
 		end, { WithDefaultsModuleResult.ImageContent }),
 		ImageColor3 = if WithDefaultsModuleResult.imageStyle then IndexBindableModule(WithDefaultsModuleResult.imageStyle, "Color3") else nil,
 		ImageTransparency = if WithDefaultsModuleResult.imageStyle then IndexBindableModule(WithDefaultsModuleResult.imageStyle, "Transparency") else nil,

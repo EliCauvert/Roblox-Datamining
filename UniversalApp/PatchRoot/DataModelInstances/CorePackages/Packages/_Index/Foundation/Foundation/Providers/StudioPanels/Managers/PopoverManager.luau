@@ -1,52 +1,55 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Foundation = script:FindFirstAncestor("Foundation")
 local FlagsModule = require(Foundation.Utility.Flags)
 local StudioUriModule = require(Foundation.Utility.Plugin.StudioUri)
 local _ = require(script.Parent.Parent.Types)
 
-local function _(PluginGui, Function)
+local function bindToClose(PluginGui, Function) --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
 	if PluginGui:IsA("PluginGui") then
 		PluginGui:BindToClose(Function)
 	end
 end
 
-local _ = function(p1, p2, p3): boolean
-	local ParentPopoverId = p3.parentPopoverId
+local function isStrictDescendantOf(Active, p1, p2): boolean --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+	local ParentPopoverId = p2.parentPopoverId
 	while ParentPopoverId do
-		if ParentPopoverId == p2.id then
+		if ParentPopoverId == p1.id then
 			return true
 		end
-		local v1 = p1[ParentPopoverId]
+		local ActiveEntry = Active[ParentPopoverId]
 		
-		if not v1 then break end
-		ParentPopoverId = v1.parentPopoverId
+		if not ActiveEntry then break end
+		ParentPopoverId = ActiveEntry.parentPopoverId
 	end
 	return false
 end
 
-local PopoverManager = {}
-PopoverManager.__index = PopoverManager
+local Module = {}
+Module.__index = Module
 
-function PopoverManager.new(_plugin, _uriScope)
-	-- upvalues: PopoverManager (copy), StudioUriModule (copy), FlagsModule (copy)
-	local self = setmetatable({}, PopoverManager)
-	self._uriScope = _uriScope
-	self._plugin = _plugin
-	self._panels = _plugin:GetPluginComponent("Panels")
-	self._pluginUri = StudioUriModule.wrap(_plugin:GetUri())
-	self._active = {}
-	self._pool = {}
-	self._didPrewarm = false
+function Module.new(_plugin, _uriScope)
+	-- upvalues: Module (copy), StudioUriModule (copy), FlagsModule (copy)
+	local Meta = setmetatable({}, Module)
+	Meta._uriScope = _uriScope
+	Meta._plugin = _plugin
+	Meta._panels = _plugin:GetPluginComponent("Panels")
+	Meta._pluginUri = StudioUriModule.wrap(_plugin:GetUri())
+	Meta._active = {}
+	Meta._pool = {}
+	Meta._didPrewarm = false
 	
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
-		self._destroyed = false
+		Meta._destroyed = false
 	end
-	return self
+	return Meta
 end
 
-function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
+function Module:openAtAsync(Tbl, p3, p4, p5, Enabled, p6)
 	-- upvalues: FlagsModule (copy), StudioUriModule (copy)
-	local AcquirePanelAsyncResult = self:_acquirePanelAsync(p4, if p5 == nil then 0 else p5, p6, Enabled == true)
+	local AcquirePanelAsyncResult = self:_acquirePanelAsync(p3, if p4 == nil then 0 else p4, p5, Enabled == true)
 	AcquirePanelAsyncResult.panel.Enabled = false
 	self._panels:SetAttachmentAsync(AcquirePanelAsyncResult.uri, {
 		TargetWidgetUri = Tbl.targetWidgetUri,
@@ -54,12 +57,12 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 		SubjectAnchorPoint = Tbl.subjectAnchorPoint,
 		Offset = Tbl.offset
 	})
-	local v2: Vector2? = nil
+	local v1: Vector2? = nil
 	
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
-		local P11 = p7 or Vector2.new(0, 0)
-		v2 = Vector2.new(math.ceil((math.min(3000, P11.X))), (math.ceil((math.min(3000, P11.Y)))))
-		self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, v2)
+		local p7 = p6 or Vector2.new(0, 0)
+		v1 = Vector2.new(math.ceil((math.min(3000, p7.X))), (math.ceil((math.min(3000, p7.Y)))))
+		self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, v1)
 	else
 		self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, Vector2.new(0, 0))
 	end
@@ -72,7 +75,7 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
 		local Generation = AcquirePanelAsyncResult.generation
 		local Copy = table.clone(Tbl)
-		local Close: Vector2 = v2
+		local v2: Vector2 = v1
 		local Count = 0
 		local Count1 = 0
 		
@@ -80,18 +83,18 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 			container = AcquirePanelAsyncResult.panel,
 			popoverId = AcquirePanelAsyncResult.id,
 			setSizeAsync = function(Vector)
-				-- upvalues: AcquirePanelAsyncResult (copy), Generation (copy), Close (ref), Count1 (ref), self (copy)
+				-- upvalues: AcquirePanelAsyncResult (copy), Generation (copy), v2 (ref), Count1 (ref), self (copy)
 				if AcquirePanelAsyncResult.generation ~= Generation or not AcquirePanelAsyncResult.open then return end
 				local _Vector2 = Vector2.new(math.ceil((math.min(3000, Vector.X))), (math.ceil((math.min(3000, Vector.Y)))))
 				
-				if Close == _Vector2 then return end
-				Close = nil
+				if v2 == _Vector2 then return end
+				v2 = nil
 				Count1 += 1
 				local Count: number = Count1
 				self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, _Vector2)
 				
 				if Count1 == Count then
-					Close = _Vector2
+					v2 = _Vector2
 				end
 			end,
 			updateAsync = function(Tbl)
@@ -120,50 +123,36 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 		}
 	else
 		local Generation1 = AcquirePanelAsyncResult.generation
-		local Close = AcquirePanelAsyncResult.panel
-		Close = AcquirePanelAsyncResult.id
 		
-		Close = function(Vector)
-			-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy)
-			if AcquirePanelAsyncResult.generation == Generation1 and AcquirePanelAsyncResult.open then
-				self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, Vector2.new(math.ceil((math.min(3000, Vector.X))), (math.ceil((math.min(3000, Vector.Y))))))
-				
-				return
+		return {
+			container = AcquirePanelAsyncResult.panel,
+			popoverId = AcquirePanelAsyncResult.id,
+			setSizeAsync = function(Vector)
+				-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy)
+				if AcquirePanelAsyncResult.generation == Generation1 and AcquirePanelAsyncResult.open then
+					self._panels:SetSizeAsync(AcquirePanelAsyncResult.uri, Vector2.new(math.ceil((math.min(3000, Vector.X))), (math.ceil((math.min(3000, Vector.Y))))))
+				end
+			end,
+			updateAsync = function(p8)
+				-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy)
+				if AcquirePanelAsyncResult.generation == Generation1 and AcquirePanelAsyncResult.open and AcquirePanelAsyncResult.uri then
+					self._panels:SetAttachmentAsync(AcquirePanelAsyncResult.uri, {
+						TargetWidgetUri = p8.targetWidgetUri,
+						TargetAnchorPoint = p8.targetAnchorPoint,
+						SubjectAnchorPoint = p8.subjectAnchorPoint,
+						Offset = p8.offset
+					})
+				end
+			end,
+			close = function()
+				-- upvalues: self (copy), AcquirePanelAsyncResult (copy), Generation1 (copy)
+				self:_closePopover(AcquirePanelAsyncResult, true, Generation1)
 			end
-		end
-		
-		Close = function(p8)
-			-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy)
-			if AcquirePanelAsyncResult.generation == Generation1 and AcquirePanelAsyncResult.open and AcquirePanelAsyncResult.uri then
-				self._panels:SetAttachmentAsync(AcquirePanelAsyncResult.uri, {
-					TargetWidgetUri = p8.targetWidgetUri,
-					TargetAnchorPoint = p8.targetAnchorPoint,
-					SubjectAnchorPoint = p8.subjectAnchorPoint,
-					Offset = p8.offset
-				})
-				
-				return
-			end
-		end
-		
-		Close = function()
-			-- upvalues: self (copy), AcquirePanelAsyncResult (copy), Generation1 (copy)
-			self:_closePopover(AcquirePanelAsyncResult, true, Generation1)
-		end
-		
-		local Copy = {
-			container = Close,
-			popoverId = Close,
-			setSizeAsync = Close,
-			updateAsync = Close,
-			close = Close
 		}
-		
-		return Copy
 	end
 end
 
-function PopoverManager:_createPanelAsync(Id, Depth: number, Focusable)
+function Module:_createPanelAsync(Id, Depth: number, Focusable)
 	-- upvalues: FlagsModule (copy), StudioUriModule (copy)
 	local QWidgetPluginGui = self._plugin:CreateQWidgetPluginGui(Id, {
 		Tooltip = true,
@@ -180,20 +169,20 @@ function PopoverManager:_createPanelAsync(Id, Depth: number, Focusable)
 	return QWidgetPluginGui, StudioUriModule.join(self._pluginUri, { Category = "Panels", ItemId = Id })
 end
 
-function PopoverManager._makePopoverId(p4): string
+function Module._makePopoverId(p3): string
 	-- upvalues: HttpService (copy)
-	return `Popovers{if p4._uriScope then `/{p4._uriScope}` else ""}/{HttpService:GenerateGUID(false)}`
+	return `Popovers{if p3._uriScope then `/{p3._uriScope}` else ""}/{HttpService:GenerateGUID(false)}`
 end
 
-function PopoverManager:_createPopoverAsync(Id, Depth, IsFocusable)
-	-- upvalues: FlagsModule (copy)
+function Module:_createPopoverAsync(Id, Depth, IsFocusable)
+	-- upvalues: FlagsModule (copy), bindToClose (copy)
 	local PanelAsync, PanelAsync2 = self:_createPanelAsync(Id, Depth, IsFocusable)
 	
 	if FlagsModule.FoundationPopoverPluginPoolReclaim and self._destroyed then
 		PanelAsync:Destroy()
 		error("PopoverManager is destroyed")
 	end
-	local config = {
+	local Data = {
 		open = false,
 		generation = 0,
 		parentPopoverId = nil,
@@ -205,43 +194,42 @@ function PopoverManager:_createPopoverAsync(Id, Depth, IsFocusable)
 		isFocusable = IsFocusable
 	}
 	
-	local function Function()
-		-- upvalues: self (copy), config (copy)
-		self:_closePopover(config, false, config.generation)
+	local function v27()
+		-- upvalues: self (copy), Data (copy)
+		self:_closePopover(Data, false, Data.generation)
 	end
 	
-	if PanelAsync:IsA("PluginGui") then
-		PanelAsync:BindToClose(Function)
-	end
+	
+	bindToClose(PanelAsync, v27)
 	if PanelAsync:IsA("PluginGui") then
 		PanelAsync.InputBegan:Connect(function(Input)
-			-- upvalues: config (copy), self (copy)
-			if Input.UserInputType == Enum.UserInputType.MouseButton1 and config.open then
-				self:_closeChildPopovers(config)
+			-- upvalues: Data (copy), self (copy)
+			if Input.UserInputType == Enum.UserInputType.MouseButton1 and Data.open then
+				self:_closeChildPopovers(Data)
 			end
 		end)
 	end
-	return config
+	return Data
 end
 
-function PopoverManager:_createTrackedPopoverAsync(PopoverId, p5, p6)
+function Module:_createTrackedPopoverAsync(PopoverId, p4, p5)
 	local CurrentThread = coroutine.running()
 	local Flag = false
 	local Flag1 = false
-	local v2 = false
-	local v3 = nil
+	local v1 = false
+	local v2 = nil
 	task.spawn(function()
-		-- upvalues: v2 (ref), v3 (ref), self (copy), PopoverId (copy), p5 (copy), p6 (copy), Flag (ref), CurrentThread (copy), Flag1 (ref)
-		v2, v32 = pcall(self._createPopoverAsync, self, PopoverId, p5, p6)
+		-- upvalues: v1 (ref), v2 (ref), self (copy), PopoverId (copy), p4 (copy), p5 (copy), Flag (ref), CurrentThread (copy), Flag1 (ref)
+		v1, v32 = pcall(self._createPopoverAsync, self, PopoverId, p4, p5)
 		Flag = true
 		
-		if v2 then
-			local v4 = v3
-			v4.openingThread = CurrentThread
-			self._active[PopoverId] = v4
+		if v1 then
+			local v3 = v2
+			v3.openingThread = CurrentThread
+			self._active[PopoverId] = v3
 			
 			if coroutine.status(CurrentThread) == "dead" then
-				self:_closePopover(v4, true, v4.generation)
+				self:_closePopover(v3, true, v3.generation)
 			end
 		end
 		if Flag1 and coroutine.status(CurrentThread) == "suspended" then
@@ -253,16 +241,16 @@ function PopoverManager:_createTrackedPopoverAsync(PopoverId, p5, p6)
 		Flag1 = true
 		coroutine.yield()
 	end
-	if not v2 then
-		error(v3)
+	if not v1 then
+		error(v2)
 	end
 	self._active[PopoverId] = nil
-	v3.openingThread = nil
+	v2.openingThread = nil
 	
-	return v3
+	return v2
 end
 
-function PopoverManager:_activatePopover(Removed, OnClose, ParentPopoverId)
+function Module:_activatePopover(Removed, OnClose, ParentPopoverId)
 	-- upvalues: FlagsModule (copy)
 	Removed.generation += 1
 	Removed.onClose = OnClose
@@ -275,23 +263,23 @@ function PopoverManager:_activatePopover(Removed, OnClose, ParentPopoverId)
 	self._active[Removed.id] = Removed
 end
 
-function PopoverManager:_reclaimAbandonedPopovers()
+function Module:_reclaimAbandonedPopovers()
 	local List = {}
 	
-	for _, value in self._active do
-		local OpeningThread = value.openingThread
+	for _, Value in self._active do
+		local OpeningThread = Value.openingThread
 		
 		if OpeningThread and coroutine.status(OpeningThread) == "dead" then
-			table.insert(List, value)
+			table.insert(List, Value)
 		end
 	end
-	for _, value1 in List do
-		self:_closePopover(value1, true, value1.generation)
+	for _, Value in List do
+		self:_closePopover(Value, true, Value.generation)
 	end
 end
 
-function PopoverManager:_tryAcquireFromPool(OnClose, p5, ParentPopoverId, IsFocusable)
-	local PoolEntry = self._pool[p5]
+function Module:_tryAcquireFromPool(OnClose, p4, ParentPopoverId, IsFocusable)
+	local PoolEntry = self._pool[p4]
 	local Removed = nil
 	
 	if PoolEntry then
@@ -312,7 +300,7 @@ function PopoverManager:_tryAcquireFromPool(OnClose, p5, ParentPopoverId, IsFocu
 	end
 end
 
-function PopoverManager:_acquirePanelAsync(OnClose, Depth, ParentPopoverId, IsFocusable)
+function Module:_acquirePanelAsync(OnClose, Depth, ParentPopoverId, IsFocusable)
 	-- upvalues: FlagsModule (copy)
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
 		if self._destroyed then
@@ -333,11 +321,11 @@ function PopoverManager:_acquirePanelAsync(OnClose, Depth, ParentPopoverId, IsFo
 	end
 end
 
-function PopoverManager:prewarmPoolAsync(p6: number)
+function Module:prewarmPoolAsync(p5: number)
 	-- upvalues: FlagsModule (copy)
 	if FlagsModule.FoundationPopoverPluginPoolReclaim and self._destroyed then return end
 	if self._didPrewarm then return end
-	for i = 0, math.max(0, p6) do
+	for i = 0, math.max(0, p5) do
 		if self._pool[i] == nil then
 			self._pool[i] = {}
 		end
@@ -352,36 +340,25 @@ function PopoverManager:prewarmPoolAsync(p6: number)
 	self._didPrewarm = true
 end
 
-function PopoverManager:_closeChildPopovers(p7)
+function Module:_closeChildPopovers(p6)
+	-- upvalues: isStrictDescendantOf (copy)
 	local List = {}
 	
-	for _, value in self._active do
-		if value.open and value.id ~= p7.id then
+	for _, Value in self._active do
+		if Value.open and Value.id ~= p6.id then
 			local Active = self._active
-			local ParentPopoverId = value.parentPopoverId
-			local Flag = nil
-			while ParentPopoverId do
-				if ParentPopoverId == p7.id then
-					Flag = true
-				else
-					local ActiveEntry = Active[ParentPopoverId]
-					
-					if not ActiveEntry then break end
-					ParentPopoverId = ActiveEntry.parentPopoverId
-				end
-				if Flag then
-					table.insert(List, value)
-				end
+			local IsStrictDescendantOf: boolean = isStrictDescendantOf(Active, p6, Value)
+			if IsStrictDescendantOf then
+				table.insert(List, Value)
 			end
-			Flag = false
 		end
 	end
-	for _, value1 in List do
-		self:_closePopover(value1)
+	for _, Value in List do
+		self:_closePopover(Value)
 	end
 end
 
-function PopoverManager:_closePopover(AcquirePanelAsyncResult, p8, Generation)
+function Module:_closePopover(AcquirePanelAsyncResult, p7, Generation)
 	-- upvalues: FlagsModule (copy)
 	if Generation ~= nil and AcquirePanelAsyncResult.generation ~= Generation then return end
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
@@ -406,16 +383,15 @@ function PopoverManager:_closePopover(AcquirePanelAsyncResult, p8, Generation)
 		end
 		table.insert(self._pool[Depth], AcquirePanelAsyncResult)
 		
-		if not p8 and OnCloseFunction then
+		if not p7 and OnCloseFunction then
 			OnCloseFunction()
 		end
-		return
 	else
 		if not AcquirePanelAsyncResult.open then return end
 		AcquirePanelAsyncResult.open = false
 		AcquirePanelAsyncResult.panel.Enabled = false
 		
-		if not p8 and AcquirePanelAsyncResult.onClose then
+		if not p7 and AcquirePanelAsyncResult.onClose then
 			AcquirePanelAsyncResult.onClose()
 		end
 		self._active[AcquirePanelAsyncResult.id] = nil
@@ -428,18 +404,18 @@ function PopoverManager:_closePopover(AcquirePanelAsyncResult, p8, Generation)
 	end
 end
 
-function PopoverManager:closeAll()
+function Module:closeAll()
 	local List = {}
 	
-	for _, value in self._active do
-		table.insert(List, value)
+	for _, Value in self._active do
+		table.insert(List, Value)
 	end
-	for _, value1 in List do
-		self:_closePopover(value1)
+	for _, Value1 in List do
+		self:_closePopover(Value1)
 	end
 end
 
-function PopoverManager:destroy()
+function Module:destroy()
 	-- upvalues: FlagsModule (copy)
 	if FlagsModule.FoundationPopoverPluginPoolReclaim then
 		self._destroyed = true
@@ -447,14 +423,14 @@ function PopoverManager:destroy()
 	end
 	self:closeAll()
 	
-	for _, value in self._pool do
-		for _, value1 in value do
-			if value1.panel then
-				value1.panel:Destroy()
+	for _, Value in self._pool do
+		for _, Value1 in Value do
+			if Value1.panel then
+				Value1.panel:Destroy()
 			end
 		end
 	end
 	self._pool = {}
 end
 
-return PopoverManager
+return Module

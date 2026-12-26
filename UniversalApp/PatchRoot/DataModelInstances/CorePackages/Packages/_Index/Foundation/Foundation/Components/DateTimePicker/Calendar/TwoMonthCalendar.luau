@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeCalendarViewUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeCalendarViewUtilities)
 local DateTimeLayoutUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeLayoutUtilities)
@@ -22,8 +25,6 @@ return function(Frame)
 		-- upvalues: Frame (copy), UseStateResult2 (copy), DateTimeCalendarViewUtilitiesModule (upval)
 		if Frame.viewAnchorDate then
 			UseStateResult2(DateTimeCalendarViewUtilitiesModule.toViewDate(Frame.viewAnchorDate))
-			
-			return
 		end
 	end, { Frame.viewAnchorDate })
 	ReactModule.useEffect(function()

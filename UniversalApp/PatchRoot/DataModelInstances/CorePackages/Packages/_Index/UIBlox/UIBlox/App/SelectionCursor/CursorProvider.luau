@@ -1,4 +1,7 @@
-﻿local CoreGui = game:GetService("CoreGui")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
@@ -15,29 +18,29 @@ local function _(p1, p2, p3): string
 end
 
 local function v12(Text: string)
-	local Scale = 1e999
-	local v1 = 1e999
-	local v2 = 1e999
-	local v3 = 1e999
+	local Scale = math.huge
+	local A = math.huge
+	local B = math.huge
+	local C = math.huge
 	
-	for i, value in string.split(Text, " ") do
-		local Number: number? = tonumber(value)
+	for i, Value in string.split(Text, " ") do
+		local Number: number? = tonumber(Value)
 		
 		if Number ~= nil then
 			if i == 1 then
 				Scale = Number
 			elseif i == 2 then
-				v1 = Number
+				A = Number
 			elseif i == 3 then
-				v2 = Number
+				B = Number
 			elseif i == 4 then
-				v3 = Number
+				C = Number
 			end
 		end
 	end
-	assert(Scale ~= 1e999 and (v1 ~= 1e999 and (v2 ~= 1e999 and v3 ~= 1e999)), "Error! Not all parameters are decoded.")
+	assert(Scale ~= math.huge and (A ~= math.huge and (B ~= math.huge and C ~= math.huge)), "Error! Not all parameters are decoded.")
 	
-	return UDim.new(Scale, (math.max(0, v1 + v2))), v2, v3
+	return UDim.new(Scale, (math.max(0, A + B))), B, C
 end
 
 return function(p1)
@@ -52,9 +55,12 @@ return function(p1)
 	local function GetCursor(p2, p3: number, Thick: number)
 		-- upvalues: Tokens (copy), UseStateResult (copy), UseStateResult2 (copy), CryoModule (upval), UseRefCacheResult (copy)
 		warn("UIBlox's SelectionCursor is deprecated and should not be used anymore.")
-		local _UDim = if p2 ~= nil then p2 else UDim.new(0, 0)
-		local Thick1 = nil
+		local _UDim = UDim.new(0, 0)
 		
+		if p2 ~= nil then
+			_UDim = p2
+		end
+		local Thick1 = nil
 		if Thick == nil then
 			Thick1 = Tokens.Stroke.Thick
 		else
@@ -96,7 +102,8 @@ return function(p1)
 			})
 		end
 		for i1, _ in pairs(UseStateResult1) do
-			Elements[i1] = ReactModule.createElement(i1.rawValue(), {
+			local RawValueResult = i1.rawValue()
+			Elements[i1] = ReactModule.createElement(RawValueResult, {
 				ref = UseRefCacheResult[i1],
 				isVisible = UseRefCacheResult[i1] ~= nil and (UseStateResult3 ~= nil and UseRefCacheResult[i1].current == UseStateResult3)
 			})
@@ -111,25 +118,25 @@ return function(p1)
 		
 		local function setUpSelectionImageObjectConnection()
 			-- upvalues: IsDescendantOf (copy), GuiService (upval), UseStateResult2_2 (upval)
-			return if IsDescendantOf then GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: GuiService (upval), UseStateResult2_2 (upval)
-				if GuiService.SelectedCoreObject == nil then
-					UseStateResult2_2(nil)
-					
-					return
-				else
-					UseStateResult2_2(GuiService.SelectedCoreObject.SelectionImageObject)
-				end
-			end) else GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
-				-- upvalues: GuiService (upval), UseStateResult2_2 (upval)
-				if GuiService.SelectedObject == nil then
-					UseStateResult2_2(nil)
-					
-					return
-				else
-					UseStateResult2_2(GuiService.SelectedObject.SelectionImageObject)
-				end
-			end)
+			if IsDescendantOf then
+				return GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
+					-- upvalues: GuiService (upval), UseStateResult2_2 (upval)
+					if GuiService.SelectedCoreObject == nil then
+						UseStateResult2_2(nil)
+					else
+						UseStateResult2_2(GuiService.SelectedCoreObject.SelectionImageObject)
+					end
+				end)
+			else
+				return GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
+					-- upvalues: GuiService (upval), UseStateResult2_2 (upval)
+					if GuiService.SelectedObject == nil then
+						UseStateResult2_2(nil)
+					else
+						UseStateResult2_2(GuiService.SelectedObject.SelectionImageObject)
+					end
+				end)
+			end
 		end
 		
 		local SetUpSelectionImageObjectConnectionResult = setUpSelectionImageObjectConnection()

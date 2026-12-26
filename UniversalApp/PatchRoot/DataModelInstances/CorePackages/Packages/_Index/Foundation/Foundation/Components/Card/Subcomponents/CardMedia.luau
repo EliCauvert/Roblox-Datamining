@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local CardMediaPlacementModule = require(Foundation.Enums.CardMediaPlacement)
 local _ = require(Foundation.Enums.ControlState)
@@ -40,7 +43,7 @@ return function(p1)
 	
 	if CardMediaLayoutModule.isSidePlacement(p1.placement) then
 		Size = UDim2.new(0, p1.width, if p1.isFillHeight then 1 else 0, 0)
-		SizeConstraint = { MaxSize = Vector2.new(p1.width, 1e999) }
+		SizeConstraint = { MaxSize = Vector2.new(p1.width, math.huge) }
 		FlexItem = {
 			FlexMode = Enum.UIFlexMode.Shrink,
 			ItemLineAlignment = Enum.ItemLineAlignment.Stretch
@@ -65,18 +68,22 @@ return function(p1)
 		})
 	} else nil)
 	
-	return if p1.placement == CardMediaPlacementModule.Background then ReactModule.createElement(ViewModule, { ZIndex = 0, Size = UseMemoResult }, {
-		Reference = ReactModule.createElement(ViewModule, {
-			Size = UDim2.fromOffset(100, 0),
-			onAbsoluteSizeChanged = UseResult,
-			testId = `{p1.testId}--scale-reference`
-		}),
-		Image = Element,
-		StateLayer = if UseMemoResult1 then ReactModule.createElement(ViewModule, {
-			ZIndex = 2,
-			tag = p1.tag,
-			backgroundStyle = UseMemoResult1,
-			testId = `{p1.testId}--state-layer`
-		}) else nil
-	}) else Element
+	if p1.placement == CardMediaPlacementModule.Background then
+		return ReactModule.createElement(ViewModule, { ZIndex = 0, Size = UseMemoResult }, {
+			Reference = ReactModule.createElement(ViewModule, {
+				Size = UDim2.fromOffset(100, 0),
+				onAbsoluteSizeChanged = UseResult,
+				testId = `{p1.testId}--scale-reference`
+			}),
+			Image = Element,
+			StateLayer = if UseMemoResult1 then ReactModule.createElement(ViewModule, {
+				ZIndex = 2,
+				tag = p1.tag,
+				backgroundStyle = UseMemoResult1,
+				testId = `{p1.testId}--state-layer`
+			}) else nil
+		})
+	else
+		return Element
+	end
 end

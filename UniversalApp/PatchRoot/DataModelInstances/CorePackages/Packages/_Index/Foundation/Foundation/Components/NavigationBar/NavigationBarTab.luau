@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -22,6 +25,26 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Ref)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseNavigationBarVariantsModuleResult = UseNavigationBarVariantsModule(UseTokensModuleResult, Frame.orientation, not Frame.isCapsule, Frame.hasLabel)
 	local Item = Frame.item
+	local Element = if typeof(Item.icon) == "table" and Item.icon.type == "Avatar" then ReactModule.createElement(ViewModule, {
+		tag = {
+			["auto-xy radius-circle"] = true,
+			["stroke-thick stroke-system-contrast"] = Frame.isActive,
+			["stroke-standard stroke-emphasis"] = not Frame.isActive
+		},
+		testId = `{Frame.testId}--avatar-ring`
+	}, {
+		Avatar = ReactModule.createElement(AvatarIconModule, {
+			userId = Item.icon.userId,
+			size = AvatarIconSizeModule.Large,
+			testId = `{Frame.testId}--avatar`
+		})
+	}) elseif typeof(Item.icon) == "string" then ReactModule.createElement(IconModule, {
+		name = Item.icon,
+		variant = if Frame.isActive then BuilderIconsModule.IconVariant.Filled else BuilderIconsModule.IconVariant.Regular,
+		size = IconSizeModule.Large,
+		style = UseTokensModuleResult.Color.Content.Emphasis,
+		testId = `{Frame.testId}--icon`
+	}) else nil
 	
 	return ReactModule.createElement(ViewModule, {
 		LayoutOrder = Frame.LayoutOrder,
@@ -43,26 +66,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Ref)
 				LayoutOrder = 1,
 				tag = UseNavigationBarVariantsModuleResult.media.tag
 			}, {
-				Icon = if typeof(Item.icon) == "table" and Item.icon.type == "Avatar" then ReactModule.createElement(ViewModule, {
-					tag = {
-						["auto-xy radius-circle"] = true,
-						["stroke-thick stroke-system-contrast"] = Frame.isActive,
-						["stroke-standard stroke-emphasis"] = not Frame.isActive
-					},
-					testId = `{Frame.testId}--avatar-ring`
-				}, {
-					Avatar = ReactModule.createElement(AvatarIconModule, {
-						userId = Item.icon.userId,
-						size = AvatarIconSizeModule.Large,
-						testId = `{Frame.testId}--avatar`
-					})
-				}) elseif typeof(Item.icon) == "string" then ReactModule.createElement(IconModule, {
-					name = Item.icon,
-					variant = if Frame.isActive then BuilderIconsModule.IconVariant.Filled else BuilderIconsModule.IconVariant.Regular,
-					size = IconSizeModule.Large,
-					style = UseTokensModuleResult.Color.Content.Emphasis,
-					testId = `{Frame.testId}--icon`
-				}) else nil,
+				Icon = Element,
 				Status = if Item.indicator then ReactModule.createElement(StatusIndicatorModule, if Item.indicator.value == nil then {
 					ZIndex = 2,
 					variant = StatusIndicatorVariantModule.Emphasis,

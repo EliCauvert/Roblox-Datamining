@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.renderer.html.HtmlNodeRendererContext)
 local _ = require(CommonMark.renderer.html.HtmlWriter)
 local LinkedHashMapModule = require(CommonMark.internal.port.LinkedHashMap)
@@ -7,16 +10,15 @@ local _ = require(CommonMark.ext.gfm.tables.TableBlock)
 local _ = require(CommonMark.ext.gfm.tables.TableBody)
 local _ = require(CommonMark.ext.gfm.tables.TableCell)
 local _ = require(CommonMark.ext.gfm.tables.TableHead)
+local TableNodeRendererModule = require(CommonMark.ext.gfm.tables.internal.TableNodeRenderer)
 local _ = require(CommonMark.ext.gfm.tables.TableRow)
-local self = setmetatable({}, {
-	__index = require(CommonMark.ext.gfm.tables.internal.TableNodeRenderer)
-})
-self.__index = self
-local config = { LEFT = "left", CENTER = "center", RIGHT = "right" }
+local Meta = setmetatable({}, { __index = TableNodeRendererModule })
+Meta.__index = Meta
+local Config = { LEFT = "left", CENTER = "center", RIGHT = "right" }
 
-function self.new(_context)
-	-- upvalues: self (copy)
-	return (setmetatable({ _htmlWriter = _context:getWriter(), _context = _context }, self))
+function Meta.new(_context)
+	-- upvalues: Meta (copy)
+	return (setmetatable({ _htmlWriter = _context:getWriter(), _context = _context }, Meta))
 end
 
 local function getAttributes(p1, p2, p3)
@@ -25,20 +27,20 @@ local function getAttributes(p1, p2, p3)
 end
 
 local function getCellAttributes(p1, p2, Th)
-	-- upvalues: LinkedHashMapModule (copy), config (copy)
+	-- upvalues: LinkedHashMapModule (copy), Config (copy)
 	local Alignment = p2.alignment
 	
 	if Alignment == nil then
 		return p1._context:extendAttributes(p2, Th, LinkedHashMapModule.of())
 	else
 		local NewLinkedHashMap = LinkedHashMapModule.new()
-		NewLinkedHashMap:put("align", config[Alignment])
+		NewLinkedHashMap:put("align", Config[Alignment])
 		
 		return p1._context:extendAttributes(p2, Th, NewLinkedHashMap)
 	end
 end
 
-function self:renderBlock(p1)
+function Meta:renderBlock(p1)
 	-- upvalues: getAttributes (copy)
 	self._htmlWriter:line()
 	self._htmlWriter:tag("table", getAttributes(self, p1, "table"))
@@ -47,7 +49,7 @@ function self:renderBlock(p1)
 	self._htmlWriter:line()
 end
 
-function self:renderHead(p1)
+function Meta:renderHead(p1)
 	-- upvalues: getAttributes (copy)
 	self._htmlWriter:line()
 	self._htmlWriter:tag("thead", getAttributes(self, p1, "thead"))
@@ -56,7 +58,7 @@ function self:renderHead(p1)
 	self._htmlWriter:line()
 end
 
-function self:renderBody(p1)
+function Meta:renderBody(p1)
 	-- upvalues: getAttributes (copy)
 	self._htmlWriter:line()
 	self._htmlWriter:tag("tbody", getAttributes(self, p1, "tbody"))
@@ -65,7 +67,7 @@ function self:renderBody(p1)
 	self._htmlWriter:line()
 end
 
-function self:renderRow(p1)
+function Meta:renderRow(p1)
 	-- upvalues: getAttributes (copy)
 	self._htmlWriter:line()
 	self._htmlWriter:tag("tr", getAttributes(self, p1, "tr"))
@@ -74,7 +76,7 @@ function self:renderRow(p1)
 	self._htmlWriter:line()
 end
 
-function self:renderCell(p1)
+function Meta:renderCell(p1)
 	-- upvalues: getCellAttributes (copy)
 	local Th: string = if p1.header then "th" else "td"
 	self._htmlWriter:line()
@@ -84,7 +86,7 @@ function self:renderCell(p1)
 	self._htmlWriter:line()
 end
 
-function self:renderChildren(p1)
+function Meta:renderChildren(p1)
 	local FirstChild = p1:getFirstChild()
 	while FirstChild ~= nil do
 		local Next = FirstChild:getNext()
@@ -93,4 +95,4 @@ function self:renderChildren(p1)
 	end
 end
 
-return self
+return Meta

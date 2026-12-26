@@ -1,10 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 46.4ms ]]
+
+local Parent = script.Parent.Parent
+local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
 local Console = require(Parent.Shared).console
 local DescribeError = require(Parent.Shared).describeError
-local DEV = require(Parent.ReactGlobals).__DEV__
+local Dev = ReactGlobalsModule.__DEV__
 local _ = require(Parent.Shared)
 local _ = require(Parent.React)
 local _ = require(script.Parent.ReactInternalTypes)
@@ -15,11 +19,11 @@ local Placement = ReactFiberFlagsModule.Placement
 local Deletion = ReactFiberFlagsModule.Deletion
 local ReactSymbols = require(Parent.Shared).ReactSymbols
 local GetIteratorFnFunction = ReactSymbols.getIteratorFn
-local REACTELEMENTTYPE = ReactSymbols.REACT_ELEMENT_TYPE
-local REACTFRAGMENTTYPE = ReactSymbols.REACT_FRAGMENT_TYPE
-local REACTPORTALTYPE = ReactSymbols.REACT_PORTAL_TYPE
-local REACTLAZYTYPE = ReactSymbols.REACT_LAZY_TYPE
-local REACTBLOCKTYPE = ReactSymbols.REACT_BLOCK_TYPE
+local ReactElementType = ReactSymbols.REACT_ELEMENT_TYPE
+local ReactFragmentType = ReactSymbols.REACT_FRAGMENT_TYPE
+local ReactPortalType = ReactSymbols.REACT_PORTAL_TYPE
+local ReactLazyType = ReactSymbols.REACT_LAZY_TYPE
+local ReactBlockType = ReactSymbols.REACT_BLOCK_TYPE
 local ReactWorkTagsModule = require(script.Parent.ReactWorkTags)
 local _ = ReactWorkTagsModule.FunctionComponent
 local _ = ReactWorkTagsModule.ClassComponent
@@ -41,43 +45,42 @@ local CreateFiberFromFragmentFunction = ReactFiberNewModule.createFiberFromFragm
 local CreateFiberFromTextFunction = ReactFiberNewModule.createFiberFromText
 local CreateFiberFromPortalFunction = ReactFiberNewModule.createFiberFromPortal
 local IsCompatibleFamilyForHotReloadingFunction = require(script.Parent["ReactFiberHotReloading.new"]).isCompatibleFamilyForHotReloading
-local ReactChildFiberModule = {}
+local Module = {}
 local Flag: boolean? = nil
-local t = nil
+local T = nil
 local v1 = nil
 
-local function v36(_, _) end
+local function v37(_, _) end
 
-if DEV then
+if Dev then
 	Flag = false
-	t = {}
+	T = {}
 	v1 = {}
 	
-	v36 = function(p1, p2)
-		-- upvalues: InvariantFunction (copy), GetComponentNameFunction (copy), t (ref), Console (copy)
+	v37 = function(p1, p2)
+		-- upvalues: InvariantFunction (copy), GetComponentNameFunction (copy), T (ref), Console (copy)
 		if p1 == nil or type(p1) ~= "table" then return end
 		if not p1._store or p1._store.validated or p1.key ~= nil then return end
 		InvariantFunction(p1._store ~= nil and type(p1._store) == "table", "React Component in warnForMissingKey should have a _store. This error is likely caused by a bug in React. Please file an issue.")
 		p1._store.validated = true
 		local ComponentName = GetComponentNameFunction(p2.type) or "Component"
 		
-		if not t[ComponentName] then
-			t[ComponentName] = true
+		if not T[ComponentName] then
+			T[ComponentName] = true
 			Console.error("Each child in a list should have a unique \"key\" prop. See https://reactjs.org/link/warning-keys for more information.")
-			
-			return
 		end
 	end
 end
 local IsArrayFunction = Array.isArray
 
 function coerceRef(p1, _, p2)
-	-- upvalues: DEV (copy), GetComponentNameFunction (copy), Error1 (copy)
+	-- upvalues: Dev (copy), GetComponentNameFunction (copy), Error1 (copy)
 	local Ref = p2.ref
 	
 	if Ref ~= nil and type(Ref) == "string" then
 		if not p2._owner or not p2._self or p2._owner.stateNode == p2._self then
-			error(Error1.new(string.format("Component \"%s\" contains the string ref \"%s\". Support for string refs has been removed. We recommend using useRef() or createRef() instead. Learn more about using refs safely here: https://reactjs.org/link/strict-mode-string-ref", if DEV then GetComponentNameFunction(p1.type) or "Component" else "<enable __DEV__ mode for component names>", (tostring(Ref)))))
+			local ComponentName = if Dev then GetComponentNameFunction(p1.type) or "Component" else "<enable __DEV__ mode for component names>"
+			error(Error1.new(string.format("Component \"%s\" contains the string ref \"%s\". Support for string refs has been removed. We recommend using useRef() or createRef() instead. Learn more about using refs safely here: https://reactjs.org/link/strict-mode-string-ref", ComponentName, (tostring(Ref)))))
 		end
 		if not p2._owner then
 			error("Expected ref to be a function or an object returned by React.createRef(), or nil.")
@@ -86,9 +89,9 @@ function coerceRef(p1, _, p2)
 	return Ref
 end
 
-local function _(p1)
-	-- upvalues: DEV (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy)
-	if DEV then
+local function warnOnFunctionType(p1)
+	-- upvalues: Dev (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy)
+	if Dev then
 		local ComponentName = GetComponentNameFunction(p1.type) or "Component"
 		
 		if v1[ComponentName] then return end
@@ -104,40 +107,29 @@ function resolveLazyType(p1)
 	return if Success then Result else p1
 end
 
-local function ChildReconciler(p1)
-	-- upvalues: Deletion (copy), CreateWorkInProgressFunction (copy), ReactFeatureFlags (copy), Placement (copy), HostText (copy), CreateFiberFromTextFunction (copy), DEV (copy), IsCompatibleFamilyForHotReloadingFunction (copy), EnableBlocksAPI (copy), Block (copy), REACTLAZYTYPE (copy), REACTBLOCKTYPE (copy), CreateFiberFromElementFunction (copy), HostPortal (copy), CreateFiberFromPortalFunction (copy), Fragment (copy), CreateFiberFromFragmentFunction (copy), REACTELEMENTTYPE (copy), REACTPORTALTYPE (copy), EnableLazyElements (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy), REACTFRAGMENTTYPE (copy), v36 (ref), Flag (ref), IsArrayFunction (copy), GetIteratorFnFunction (copy)
-	local function _(p2, p3)
-		-- upvalues: p1 (copy), Deletion (upval)
-		if not p1 then return end
-		local Deletions = p2.deletions
+local function ChildReconciler(Enabled)
+	-- upvalues: Deletion (copy), CreateWorkInProgressFunction (copy), ReactFeatureFlags (copy), Placement (copy), HostText (copy), CreateFiberFromTextFunction (copy), Dev (copy), IsCompatibleFamilyForHotReloadingFunction (copy), EnableBlocksAPI (copy), Block (copy), ReactLazyType (copy), ReactBlockType (copy), CreateFiberFromElementFunction (copy), HostPortal (copy), CreateFiberFromPortalFunction (copy), Fragment (copy), CreateFiberFromFragmentFunction (copy), ReactElementType (copy), ReactPortalType (copy), EnableLazyElements (copy), GetComponentNameFunction (copy), v1 (ref), Console (copy), ReactFragmentType (copy), v37 (ref), Flag (ref), IsArrayFunction (copy), GetIteratorFnFunction (copy)
+	local function deleteChild(Return_, Sibling) --[[ Line: 357 | Recovered 13 calls inlined by the compiler ]]
+		-- upvalues: Enabled (copy), Deletion (upval)
+		if not Enabled then return end
+		local Deletions = Return_.deletions
 		
 		if Deletions == nil then
-			p2.deletions = { p3 }
-			p2.flags = bit32.bor(p2.flags, Deletion)
-			
-			return
+			Return_.deletions = { Sibling }
+			Return_.flags = bit32.bor(Return_.flags, Deletion)
 		else
-			table.insert(Deletions, p3)
+			table.insert(Deletions, Sibling)
 		end
 	end
 	
-	local _ = function(p2, Sibling)
-		-- upvalues: p1 (copy), Deletion (upval)
-		if not p1 then
+	local function deleteRemainingChildren(p1, Sibling)
+		-- upvalues: Enabled (copy), Deletion (upval), deleteChild (copy)
+		if not Enabled then
 			return nil
 		end
 		local Sibling1 = Sibling
 		while Sibling1 ~= nil do
-			if p1 then
-				local Deletions = p2.deletions
-				
-				if Deletions == nil then
-					p2.deletions = { Sibling1 }
-					p2.flags = bit32.bor(p2.flags, Deletion)
-				else
-					table.insert(Deletions, Sibling1)
-				end
-			end
+			deleteChild(p1, Sibling1)
 			Sibling1 = Sibling1.sibling
 		end
 		return nil
@@ -157,9 +149,9 @@ local function ChildReconciler(p1)
 		return Siblings
 	end
 	
-	local _ = function(p3, p4)
+	local function useFiber(p2, p3)
 		-- upvalues: CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval)
-		local WorkInProgress = CreateWorkInProgressFunction(p3, p4)
+		local WorkInProgress = CreateWorkInProgressFunction(p2, p3)
 		WorkInProgress.index = 1
 		
 		if not ReactFeatureFlags.enableWorkLoopTrims then
@@ -172,48 +164,48 @@ local function ChildReconciler(p1)
 		return WorkInProgress
 	end
 	
-	local _ = function(p3, p4, Index)
-		-- upvalues: p1 (copy), Placement (upval)
-		p3.index = Index
+	local function placeChild(Sibling, A, Index) --[[ Line: 430 | Recovered 6 calls inlined by the compiler ]]
+		-- upvalues: Enabled (copy), Placement (upval)
+		Sibling.index = Index
 		
-		if not p1 then
-			return p4
+		if not Enabled then
+			return A
 		end
-		local Alternate = p3.alternate
+		local Alternate = Sibling.alternate
 		
 		if Alternate == nil then
-			p3.flags = bit32.bor(p3.flags, Placement)
+			Sibling.flags = bit32.bor(Sibling.flags, Placement)
 			
-			return p4
+			return A
 		end
 		local Index1 = Alternate.index
 		
-		if Index1 < p4 then
-			p3.flags = bit32.bor(p3.flags, Placement)
+		if Index1 < A then
+			Sibling.flags = bit32.bor(Sibling.flags, Placement)
 			
-			return p4
+			return A
 		else
 			return Index1
 		end
 	end
 	
-	local _ = function(p3)
-		-- upvalues: p1 (copy), Placement (upval)
-		if p1 and p3.alternate == nil then
-			p3.flags = bit32.bor(p3.flags, Placement)
+	local function placeSingleChild(p2) --[[ Line: 458 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: Enabled (copy), Placement (upval)
+		if Enabled and p2.alternate == nil then
+			p2.flags = bit32.bor(p2.flags, Placement)
 		end
-		return p3
+		return p2
 	end
 	
-	local _ = function(Return_, p3, p4, p5)
+	local function updateTextNode(Return_, p2, p3, p4)
 		-- upvalues: HostText (upval), CreateFiberFromTextFunction (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval)
-		if p3 == nil or p3.tag ~= HostText then
-			local FiberFromText = CreateFiberFromTextFunction(p4, Return_.mode, p5)
+		if p2 == nil or p2.tag ~= HostText then
+			local FiberFromText = CreateFiberFromTextFunction(p3, Return_.mode, p4)
 			FiberFromText.return_ = Return_
 			
 			return FiberFromText
 		end
-		local WorkInProgress = CreateWorkInProgressFunction(p3, p4)
+		local WorkInProgress = CreateWorkInProgressFunction(p2, p3)
 		WorkInProgress.index = 1
 		
 		if ReactFeatureFlags.enableWorkLoopTrims then
@@ -228,11 +220,11 @@ local function ChildReconciler(p1)
 		return WorkInProgress
 	end
 	
-	local function updateElement(Return_, p3, p4, p5, Key)
-		-- upvalues: DEV (upval), IsCompatibleFamilyForHotReloadingFunction (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), EnableBlocksAPI (upval), Block (upval), REACTLAZYTYPE (upval), REACTBLOCKTYPE (upval), CreateFiberFromElementFunction (upval)
-		if p3 ~= nil then
-			if p3.elementType == p4.type or DEV and IsCompatibleFamilyForHotReloadingFunction(p3, p4) then
-				local WorkInProgress = CreateWorkInProgressFunction(p3, p4.props)
+	local function updateElement(Return_, p2, p3, p4, Key)
+		-- upvalues: Dev (upval), IsCompatibleFamilyForHotReloadingFunction (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), EnableBlocksAPI (upval), Block (upval), ReactLazyType (upval), ReactBlockType (upval), CreateFiberFromElementFunction (upval)
+		if p2 ~= nil then
+			if p2.elementType == p3.type or Dev and IsCompatibleFamilyForHotReloadingFunction(p2, p3) then
+				local WorkInProgress = CreateWorkInProgressFunction(p2, p3.props)
 				WorkInProgress.index = 1
 				
 				if ReactFeatureFlags.enableWorkLoopTrims then
@@ -243,29 +235,29 @@ local function ChildReconciler(p1)
 					WorkInProgress.sibling = nil
 				end
 				if ReactFeatureFlags.enableWorkLoopTrims then
-					local CoerceRefResult = coerceRef(Return_, p3, p4)
+					local CoerceRefResult = coerceRef(Return_, p2, p3)
 					
 					if CoerceRefResult ~= nil or WorkInProgress.ref ~= nil then
 						WorkInProgress.ref = CoerceRefResult
 					end
 				else
-					WorkInProgress.ref = coerceRef(Return_, p3, p4)
+					WorkInProgress.ref = coerceRef(Return_, p2, p3)
 				end
 				WorkInProgress.return_ = Return_
 				
-				if DEV then
-					WorkInProgress._debugSource = p4._source
-					WorkInProgress._debugOwner = p4._owner
+				if Dev then
+					WorkInProgress._debugSource = p3._source
+					WorkInProgress._debugOwner = p3._owner
 				end
 				return WorkInProgress
-			elseif EnableBlocksAPI and p3.tag == Block then
-				local Type1 = p4.type
+			elseif EnableBlocksAPI and p2.tag == Block then
+				local Type1 = p3.type
 				
-				if type(Type1) == "table" and Type1["$$typeof"] == REACTLAZYTYPE then
+				if type(Type1) == "table" and Type1["$$typeof"] == ReactLazyType then
 					Type1 = resolveLazyType(Type1)
 				end
-				if Type1["$$typeof"] == REACTBLOCKTYPE and Type1._render == p3.type._render then
-					local WorkInProgress = CreateWorkInProgressFunction(p3, p4.props)
+				if Type1["$$typeof"] == ReactBlockType and Type1._render == p2.type._render then
+					local WorkInProgress = CreateWorkInProgressFunction(p2, p3.props)
 					WorkInProgress.index = 1
 					
 					if ReactFeatureFlags.enableWorkLoopTrims then
@@ -278,30 +270,30 @@ local function ChildReconciler(p1)
 					WorkInProgress.return_ = Return_
 					WorkInProgress.type = Type1
 					
-					if DEV then
-						WorkInProgress._debugSource = p4._source
-						WorkInProgress._debugOwner = p4._owner
+					if Dev then
+						WorkInProgress._debugSource = p3._source
+						WorkInProgress._debugOwner = p3._owner
 					end
 					return WorkInProgress
 				end
 			end
 		end
-		local FiberFromElement = CreateFiberFromElementFunction(p4, Return_.mode, p5, Key)
-		FiberFromElement.ref = coerceRef(Return_, p3, p4)
+		local FiberFromElement = CreateFiberFromElementFunction(p3, Return_.mode, p4, Key)
+		FiberFromElement.ref = coerceRef(Return_, p2, p3)
 		FiberFromElement.return_ = Return_
 		
 		return FiberFromElement
 	end
 	
-	local function updatePortal(Return_, p3, p4, p5, Key)
+	local function updatePortal(Return_, p2, p3, p4, Key)
 		-- upvalues: HostPortal (upval), CreateFiberFromPortalFunction (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval)
-		if p3 == nil or p3.tag ~= HostPortal or p3.stateNode.containerInfo ~= p4.containerInfo or p3.stateNode.implementation ~= p4.implementation then
-			local FiberFromPortal = CreateFiberFromPortalFunction(p4, Return_.mode, p5, Key)
+		if p2 == nil or p2.tag ~= HostPortal or p2.stateNode.containerInfo ~= p3.containerInfo or p2.stateNode.implementation ~= p3.implementation then
+			local FiberFromPortal = CreateFiberFromPortalFunction(p3, Return_.mode, p4, Key)
 			FiberFromPortal.return_ = Return_
 			
 			return FiberFromPortal
 		end
-		local WorkInProgress = CreateWorkInProgressFunction(p3, p4.children or {})
+		local WorkInProgress = CreateWorkInProgressFunction(p2, p3.children or {})
 		WorkInProgress.index = 1
 		
 		if ReactFeatureFlags.enableWorkLoopTrims then
@@ -316,15 +308,15 @@ local function ChildReconciler(p1)
 		return WorkInProgress
 	end
 	
-	local _ = function(Return_, p3, p4, p5, p6)
+	local function updateFragment(Return_, p2, p3, p4, p5)
 		-- upvalues: Fragment (upval), CreateFiberFromFragmentFunction (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval)
-		if p3 == nil or p3.tag ~= Fragment then
-			local FiberFromFragment = CreateFiberFromFragmentFunction(p4, Return_.mode, p5, p6)
+		if p2 == nil or p2.tag ~= Fragment then
+			local FiberFromFragment = CreateFiberFromFragmentFunction(p3, Return_.mode, p4, p5)
 			FiberFromFragment.return_ = Return_
 			
 			return FiberFromFragment
 		end
-		local WorkInProgress = CreateWorkInProgressFunction(p3, p4)
+		local WorkInProgress = CreateWorkInProgressFunction(p2, p3)
 		WorkInProgress.index = 1
 		
 		if ReactFeatureFlags.enableWorkLoopTrims then
@@ -339,35 +331,35 @@ local function ChildReconciler(p1)
 		return WorkInProgress
 	end
 	
-	local _ = function(Key, p3)
-		if p3.key == nil then
+	local function assignStableKey(Key, p2) --[[ Line: 604 | Recovered 3 calls inlined by the compiler ]]
+		if p2.key == nil then
 			local ValueType = type(Key)
 			
 			if ValueType == "string" or ValueType == "number" then
-				p3.key = Key
+				p2.key = Key
 				
 				return
 			end
 			if ValueType == "table" then
-				p3.key = tostring(Key)
+				p2.key = tostring(Key)
 			end
 		end
 	end
 	
-	local _ = function(p3, p4)
-		local Key = p4.key
+	local function resolveStableKey(Key, p2) --[[ Line: 623 | Recovered 9 calls inlined by the compiler ]]
+		local Key1 = p2.key
 		
-		if Key == nil then
-			local ValueType = type(p3)
+		if Key1 == nil then
+			local ValueType = type(Key)
 			
-			return if ValueType == "string" or ValueType == "number" then p3 elseif ValueType == "table" then tostring(p3) else nil
+			return if ValueType == "string" or ValueType == "number" then Key elseif ValueType == "table" then tostring(Key) else nil
 		else
-			return Key
+			return Key1
 		end
 	end
 	
-	local function createChild(Return_, InitResult, p3, Key)
-		-- upvalues: ReactFeatureFlags (upval), REACTELEMENTTYPE (upval), CreateFiberFromElementFunction (upval), REACTPORTALTYPE (upval), CreateFiberFromPortalFunction (upval), REACTLAZYTYPE (upval), EnableLazyElements (upval), createChild (copy), CreateFiberFromFragmentFunction (upval), CreateFiberFromTextFunction (upval), DEV (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval)
+	local function createChild(Return_, InitResult, p2, Key)
+		-- upvalues: ReactFeatureFlags (upval), ReactElementType (upval), CreateFiberFromElementFunction (upval), ReactPortalType (upval), CreateFiberFromPortalFunction (upval), ReactLazyType (upval), EnableLazyElements (upval), createChild (copy), CreateFiberFromFragmentFunction (upval), CreateFiberFromTextFunction (upval), Dev (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval), assignStableKey (copy), resolveStableKey (copy)
 		if InitResult == nil then
 			return nil
 		end
@@ -377,86 +369,54 @@ local function ChildReconciler(p1)
 			local Typeof = InitResult["$$typeof"]
 			
 			if ReactFeatureFlags.fixStableKeyMutation then
-				if Typeof == REACTELEMENTTYPE then
-					local Key1 = InitResult.key
-					local Key2 = nil
-					
-					if Key1 == nil then
-						local ValueType1 = type(Key)
-						Key2 = if ValueType1 == "string" or ValueType1 == "number" then Key elseif ValueType1 == "table" then tostring(Key) else nil
-					else
-						Key2 = Key1
-					end
-					local FiberFromElement = CreateFiberFromElementFunction(InitResult, Return_.mode, p3, Key2)
+				if Typeof == ReactElementType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					local FiberFromElement = CreateFiberFromElementFunction(InitResult, Return_.mode, p2, ResolveStableKeyResult)
 					FiberFromElement.ref = coerceRef(Return_, nil, InitResult)
 					FiberFromElement.return_ = Return_
 					
 					return FiberFromElement
-				elseif Typeof == REACTPORTALTYPE then
-					local Key3 = InitResult.key
-					local Key4 = nil
-					
-					if Key3 == nil then
-						local ValueType2 = type(Key)
-						Key4 = if ValueType2 == "string" or ValueType2 == "number" then Key elseif ValueType2 == "table" then tostring(Key) else nil
-					else
-						Key4 = Key3
-					end
-					local FiberFromPortal = CreateFiberFromPortalFunction(InitResult, Return_.mode, p3, Key4)
+				elseif Typeof == ReactPortalType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					local FiberFromPortal = CreateFiberFromPortalFunction(InitResult, Return_.mode, p2, ResolveStableKeyResult)
 					FiberFromPortal.return_ = Return_
 					
 					return FiberFromPortal
-				elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
+				elseif Typeof == ReactLazyType and EnableLazyElements then
 					local Payload = InitResult._payload
 					local InitFunction = InitResult._init
-					local Key5 = InitResult.key
-					local Key6 = nil
-					
-					if Key5 == nil then
-						local ValueType3 = type(Key)
-						Key6 = if ValueType3 == "string" or ValueType3 == "number" then Key elseif ValueType3 == "table" then tostring(Key) else nil
-					else
-						Key6 = Key5
-					end
-					return createChild(Return_, InitFunction(Payload), p3, Key6)
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					return createChild(Return_, InitFunction(Payload), p2, ResolveStableKeyResult)
 				end
 			else
-				if InitResult.key == nil then
-					local ValueType4 = type(Key)
-					
-					if ValueType4 == "string" or ValueType4 == "number" then
-						InitResult.key = Key
-					elseif ValueType4 == "table" then
-						InitResult.key = tostring(Key)
-					end
-				end
-				if Typeof == REACTELEMENTTYPE then
-					local FiberFromElement = CreateFiberFromElementFunction(InitResult, Return_.mode, p3)
+				assignStableKey(Key, InitResult)
+				if Typeof == ReactElementType then
+					local FiberFromElement = CreateFiberFromElementFunction(InitResult, Return_.mode, p2)
 					FiberFromElement.ref = coerceRef(Return_, nil, InitResult)
 					FiberFromElement.return_ = Return_
 					
 					return FiberFromElement
-				elseif Typeof == REACTPORTALTYPE then
-					local FiberFromPortal = CreateFiberFromPortalFunction(InitResult, Return_.mode, p3)
+				elseif Typeof == ReactPortalType then
+					local FiberFromPortal = CreateFiberFromPortalFunction(InitResult, Return_.mode, p2)
 					FiberFromPortal.return_ = Return_
 					
 					return FiberFromPortal
-				elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
-					return createChild(Return_, InitResult._init(InitResult._payload), p3)
+				elseif Typeof == ReactLazyType and EnableLazyElements then
+					return createChild(Return_, InitResult._init(InitResult._payload), p2)
 				end
 			end
-			local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p3, nil)
+			local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p2, nil)
 			FiberFromFragment.return_ = Return_
 			
 			return FiberFromFragment
 		else
 			if ValueType == "string" or ValueType == "number" then
-				local FiberFromText = CreateFiberFromTextFunction(tostring(InitResult), Return_.mode, p3)
+				local FiberFromText = CreateFiberFromTextFunction(tostring(InitResult), Return_.mode, p2)
 				FiberFromText.return_ = Return_
 				
 				return FiberFromText
 			end
-			if DEV and ValueType == "function" and DEV then
+			if Dev and ValueType == "function" and Dev then
 				local ComponentName = GetComponentNameFunction(Return_.type) or "Component"
 				
 				if not v1[ComponentName] then
@@ -468,43 +428,35 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function updateSlot(Return_, p3, InitResult, p4, Key)
-		-- upvalues: ReactFeatureFlags (upval), REACTELEMENTTYPE (upval), REACTFRAGMENTTYPE (upval), Fragment (upval), CreateFiberFromFragmentFunction (upval), CreateWorkInProgressFunction (upval), updateElement (copy), REACTPORTALTYPE (upval), updatePortal (copy), REACTLAZYTYPE (upval), EnableLazyElements (upval), updateSlot (copy), HostText (upval), CreateFiberFromTextFunction (upval), DEV (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval)
+	local function updateSlot(Return_, p2, InitResult, p3, Key)
+		-- upvalues: ReactFeatureFlags (upval), ReactElementType (upval), ReactFragmentType (upval), Fragment (upval), CreateFiberFromFragmentFunction (upval), CreateWorkInProgressFunction (upval), updateElement (copy), ReactPortalType (upval), updatePortal (copy), ReactLazyType (upval), EnableLazyElements (upval), updateSlot (copy), HostText (upval), CreateFiberFromTextFunction (upval), Dev (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval), assignStableKey (copy), resolveStableKey (copy)
 		if InitResult == nil then
 			return nil
 		end
-		local Key1 = if p3 == nil then nil else p3.key
+		local Key1 = if p2 == nil then nil else p2.key
 		local ValueType = type(InitResult)
 		
 		if ValueType == "table" then
 			local Typeof = InitResult["$$typeof"]
 			
 			if ReactFeatureFlags.fixStableKeyMutation then
-				if Typeof == REACTELEMENTTYPE then
-					local Key2 = InitResult.key
-					local Key3 = nil
-					
-					if Key2 == nil then
-						local ValueType1 = type(Key)
-						Key3 = if ValueType1 == "string" or ValueType1 == "number" then Key elseif ValueType1 == "table" then tostring(Key) else nil
-					else
-						Key3 = Key2
-					end
-					if Key3 ~= Key1 then
+				if Typeof == ReactElementType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					if ResolveStableKeyResult ~= Key1 then
 						return nil
 					end
-					if InitResult.type ~= REACTFRAGMENTTYPE then
-						return (updateElement(Return_, p3, InitResult, p4, Key3))
+					if InitResult.type ~= ReactFragmentType then
+						return (updateElement(Return_, p2, InitResult, p3, ResolveStableKeyResult))
 					end
 					local Children = InitResult.props.children
 					
-					if p3 == nil or p3.tag ~= Fragment then
-						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p4, Key1)
+					if p2 == nil or p2.tag ~= Fragment then
+						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p3, Key1)
 						FiberFromFragment.return_ = Return_
 						
 						return FiberFromFragment
 					end
-					local WorkInProgress = CreateWorkInProgressFunction(p3, Children)
+					local WorkInProgress = CreateWorkInProgressFunction(p2, Children)
 					WorkInProgress.index = 1
 					
 					if ReactFeatureFlags.enableWorkLoopTrims then
@@ -517,57 +469,33 @@ local function ChildReconciler(p1)
 					WorkInProgress.return_ = Return_
 					
 					return WorkInProgress
-				elseif Typeof == REACTPORTALTYPE then
-					local Key4 = InitResult.key
-					local Key5 = nil
-					
-					if Key4 == nil then
-						local ValueType2 = type(Key)
-						Key5 = if ValueType2 == "string" or ValueType2 == "number" then Key elseif ValueType2 == "table" then tostring(Key) else nil
-					else
-						Key5 = Key4
-					end
-					return if Key5 == Key1 then updatePortal(Return_, p3, InitResult, p4, Key5) else nil
-				elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
+				elseif Typeof == ReactPortalType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					return if ResolveStableKeyResult == Key1 then updatePortal(Return_, p2, InitResult, p3, ResolveStableKeyResult) else nil
+				elseif Typeof == ReactLazyType and EnableLazyElements then
 					local Payload = InitResult._payload
 					local InitFunction = InitResult._init
-					local Key6 = InitResult.key
-					local Key7 = nil
-					
-					if Key6 == nil then
-						local ValueType3 = type(Key)
-						Key7 = if ValueType3 == "string" or ValueType3 == "number" then Key elseif ValueType3 == "table" then tostring(Key) else nil
-					else
-						Key7 = Key6
-					end
-					return updateSlot(Return_, p3, InitFunction(Payload), p4, Key7)
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					return updateSlot(Return_, p2, InitFunction(Payload), p3, ResolveStableKeyResult)
 				end
 			else
-				if InitResult.key == nil then
-					local ValueType4 = type(Key)
-					
-					if ValueType4 == "string" or ValueType4 == "number" then
-						InitResult.key = Key
-					elseif ValueType4 == "table" then
-						InitResult.key = tostring(Key)
-					end
-				end
-				if Typeof == REACTELEMENTTYPE then
+				assignStableKey(Key, InitResult)
+				if Typeof == ReactElementType then
 					if InitResult.key ~= Key1 then
 						return nil
 					end
-					if InitResult.type ~= REACTFRAGMENTTYPE then
-						return (updateElement(Return_, p3, InitResult, p4))
+					if InitResult.type ~= ReactFragmentType then
+						return (updateElement(Return_, p2, InitResult, p3))
 					end
 					local Children = InitResult.props.children
 					
-					if p3 == nil or p3.tag ~= Fragment then
-						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p4, Key1)
+					if p2 == nil or p2.tag ~= Fragment then
+						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p3, Key1)
 						FiberFromFragment.return_ = Return_
 						
 						return FiberFromFragment
 					end
-					local WorkInProgress = CreateWorkInProgressFunction(p3, Children)
+					local WorkInProgress = CreateWorkInProgressFunction(p2, Children)
 					WorkInProgress.index = 1
 					
 					if ReactFeatureFlags.enableWorkLoopTrims then
@@ -581,24 +509,24 @@ local function ChildReconciler(p1)
 					
 					return WorkInProgress
 				else
-					if Typeof == REACTPORTALTYPE then
-						return if InitResult.key == Key1 then updatePortal(Return_, p3, InitResult, p4) else nil
+					if Typeof == ReactPortalType then
+						return if InitResult.key == Key1 then updatePortal(Return_, p2, InitResult, p3) else nil
 					end
-					if Typeof == REACTLAZYTYPE and EnableLazyElements then
-						return updateSlot(Return_, p3, InitResult._init(InitResult._payload), p4)
+					if Typeof == ReactLazyType and EnableLazyElements then
+						return updateSlot(Return_, p2, InitResult._init(InitResult._payload), p3)
 					end
 				end
 			end
 			if Key1 ~= nil then
 				return nil
 			end
-			if p3 == nil or p3.tag ~= Fragment then
-				local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p4, nil)
+			if p2 == nil or p2.tag ~= Fragment then
+				local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p3, nil)
 				FiberFromFragment.return_ = Return_
 				
 				return FiberFromFragment
 			end
-			local WorkInProgress = CreateWorkInProgressFunction(p3, InitResult)
+			local WorkInProgress = CreateWorkInProgressFunction(p2, InitResult)
 			WorkInProgress.index = 1
 			
 			if ReactFeatureFlags.enableWorkLoopTrims then
@@ -617,13 +545,13 @@ local function ChildReconciler(p1)
 			end
 			local Text = tostring(InitResult)
 			
-			if p3 == nil or p3.tag ~= HostText then
-				local FiberFromText = CreateFiberFromTextFunction(Text, Return_.mode, p4)
+			if p2 == nil or p2.tag ~= HostText then
+				local FiberFromText = CreateFiberFromTextFunction(Text, Return_.mode, p3)
 				FiberFromText.return_ = Return_
 				
 				return FiberFromText
 			end
-			local WorkInProgress = CreateWorkInProgressFunction(p3, Text)
+			local WorkInProgress = CreateWorkInProgressFunction(p2, Text)
 			WorkInProgress.index = 1
 			
 			if ReactFeatureFlags.enableWorkLoopTrims then
@@ -637,7 +565,7 @@ local function ChildReconciler(p1)
 			
 			return WorkInProgress
 		else
-			if DEV and (ValueType == "function" and DEV) then
+			if Dev and (ValueType == "function" and Dev) then
 				local ComponentName = GetComponentNameFunction(Return_.type) or "Component"
 				
 				if not v1[ComponentName] then
@@ -649,8 +577,8 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function updateFromMap(p3, Return_, Count, InitResult, p4, Key)
-		-- upvalues: ReactFeatureFlags (upval), REACTELEMENTTYPE (upval), REACTFRAGMENTTYPE (upval), Fragment (upval), CreateFiberFromFragmentFunction (upval), CreateWorkInProgressFunction (upval), updateElement (copy), REACTPORTALTYPE (upval), updatePortal (copy), REACTLAZYTYPE (upval), EnableLazyElements (upval), updateFromMap (copy), HostText (upval), CreateFiberFromTextFunction (upval), DEV (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval)
+	local function updateFromMap(p2, Return_, Index, InitResult, p3, Key)
+		-- upvalues: ReactFeatureFlags (upval), ReactElementType (upval), ReactFragmentType (upval), Fragment (upval), CreateFiberFromFragmentFunction (upval), CreateWorkInProgressFunction (upval), updateElement (copy), ReactPortalType (upval), updatePortal (copy), ReactLazyType (upval), EnableLazyElements (upval), updateFromMap (copy), HostText (upval), CreateFiberFromTextFunction (upval), Dev (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval), assignStableKey (copy), resolveStableKey (copy)
 		if InitResult == nil then
 			return nil
 		end
@@ -660,25 +588,17 @@ local function ChildReconciler(p1)
 			local Typeof = InitResult["$$typeof"]
 			
 			if ReactFeatureFlags.fixStableKeyMutation then
-				if Typeof == REACTELEMENTTYPE then
-					local Key1 = InitResult.key
-					local Key2 = nil
+				if Typeof == ReactElementType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					local v2 = p2[if ResolveStableKeyResult == nil then Index else ResolveStableKeyResult]
 					
-					if Key1 == nil then
-						local ValueType1 = type(Key)
-						Key2 = if ValueType1 == "string" or ValueType1 == "number" then Key elseif ValueType1 == "table" then tostring(Key) else nil
-					else
-						Key2 = Key1
-					end
-					local v2 = p3[if Key2 == nil then Count else Key2]
-					
-					if InitResult.type ~= REACTFRAGMENTTYPE then
-						return (updateElement(Return_, v2, InitResult, p4, Key2))
+					if InitResult.type ~= ReactFragmentType then
+						return (updateElement(Return_, v2, InitResult, p3, ResolveStableKeyResult))
 					end
 					local Children = InitResult.props.children
 					
 					if v2 == nil or v2.tag ~= Fragment then
-						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p4, Key2)
+						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p3, ResolveStableKeyResult)
 						FiberFromFragment.return_ = Return_
 						
 						return FiberFromFragment
@@ -696,52 +616,28 @@ local function ChildReconciler(p1)
 					WorkInProgress.return_ = Return_
 					
 					return WorkInProgress
-				elseif Typeof == REACTPORTALTYPE then
-					local Key3 = InitResult.key
-					local Key4 = nil
-					
-					if Key3 == nil then
-						local ValueType2 = type(Key)
-						Key4 = if ValueType2 == "string" or ValueType2 == "number" then Key elseif ValueType2 == "table" then tostring(Key) else nil
-					else
-						Key4 = Key3
-					end
-					return (updatePortal(Return_, p3[if Key4 == nil then Count else Key4], InitResult, p4, Key4))
-				elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
+				elseif Typeof == ReactPortalType then
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					return (updatePortal(Return_, p2[if ResolveStableKeyResult == nil then Index else ResolveStableKeyResult], InitResult, p3, ResolveStableKeyResult))
+				elseif Typeof == ReactLazyType and EnableLazyElements then
 					local Payload = InitResult._payload
 					local InitFunction = InitResult._init
-					local Key5 = InitResult.key
-					local Key6 = nil
-					
-					if Key5 == nil then
-						local ValueType3 = type(Key)
-						Key6 = if ValueType3 == "string" or ValueType3 == "number" then Key elseif ValueType3 == "table" then tostring(Key) else nil
-					else
-						Key6 = Key5
-					end
-					return updateFromMap(p3, Return_, Count, InitFunction(Payload), p4, Key6)
+					local ResolveStableKeyResult = resolveStableKey(Key, InitResult)
+					return updateFromMap(p2, Return_, Index, InitFunction(Payload), p3, ResolveStableKeyResult)
 				end
 			else
-				if InitResult.key == nil then
-					local ValueType4 = type(Key)
+				assignStableKey(Key, InitResult)
+				if Typeof == ReactElementType then
+					local v3 = p2[if InitResult.key == nil then Index else InitResult.key]
 					
-					if ValueType4 == "string" or ValueType4 == "number" then
-						InitResult.key = Key
-					elseif ValueType4 == "table" then
-						InitResult.key = tostring(Key)
-					end
-				end
-				if Typeof == REACTELEMENTTYPE then
-					local v3 = p3[if InitResult.key == nil then Count else InitResult.key]
-					
-					if InitResult.type ~= REACTFRAGMENTTYPE then
-						return (updateElement(Return_, v3, InitResult, p4))
+					if InitResult.type ~= ReactFragmentType then
+						return (updateElement(Return_, v3, InitResult, p3))
 					end
 					local Children = InitResult.props.children
-					local Key7 = InitResult.key
+					local Key1 = InitResult.key
 					
 					if v3 == nil or v3.tag ~= Fragment then
-						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p4, Key7)
+						local FiberFromFragment = CreateFiberFromFragmentFunction(Children, Return_.mode, p3, Key1)
 						FiberFromFragment.return_ = Return_
 						
 						return FiberFromFragment
@@ -760,18 +656,18 @@ local function ChildReconciler(p1)
 					
 					return WorkInProgress
 				else
-					if Typeof == REACTPORTALTYPE then
-						return (updatePortal(Return_, p3[if InitResult.key == nil then Count else InitResult.key], InitResult, p4))
+					if Typeof == ReactPortalType then
+						return (updatePortal(Return_, p2[if InitResult.key == nil then Index else InitResult.key], InitResult, p3))
 					end
-					if Typeof == REACTLAZYTYPE and EnableLazyElements then
-						return updateFromMap(p3, Return_, Count, InitResult._init(InitResult._payload), p4)
+					if Typeof == ReactLazyType and EnableLazyElements then
+						return updateFromMap(p2, Return_, Index, InitResult._init(InitResult._payload), p3)
 					end
 				end
 			end
-			local v4 = p3[Count]
+			local v4 = p2[Index]
 			
 			if v4 == nil or v4.tag ~= Fragment then
-				local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p4, nil)
+				local FiberFromFragment = CreateFiberFromFragmentFunction(InitResult, Return_.mode, p3, nil)
 				FiberFromFragment.return_ = Return_
 				
 				return FiberFromFragment
@@ -790,11 +686,11 @@ local function ChildReconciler(p1)
 			
 			return WorkInProgress
 		elseif ValueType == "string" or ValueType == "number" then
-			local v5 = p3[Count] or nil
+			local v5 = p2[Index] or nil
 			local Text = tostring(InitResult)
 			
 			if v5 == nil or v5.tag ~= HostText then
-				local FiberFromText = CreateFiberFromTextFunction(Text, Return_.mode, p4)
+				local FiberFromText = CreateFiberFromTextFunction(Text, Return_.mode, p3)
 				FiberFromText.return_ = Return_
 				
 				return FiberFromText
@@ -813,7 +709,7 @@ local function ChildReconciler(p1)
 			
 			return WorkInProgress
 		else
-			if DEV and (ValueType == "function" and DEV) then
+			if Dev and (ValueType == "function" and Dev) then
 				local ComponentName = GetComponentNameFunction(Return_.type) or "Component"
 				
 				if not v1[ComponentName] then
@@ -825,72 +721,72 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function warnOnInvalidKey(InitResult, p5, p6)
-		-- upvalues: DEV (upval), REACTELEMENTTYPE (upval), REACTPORTALTYPE (upval), v36 (upval), Console (upval), REACTLAZYTYPE (upval), EnableLazyElements (upval), warnOnInvalidKey (copy)
-		if DEV then
+	local function warnOnInvalidKey(InitResult, p4, p5)
+		-- upvalues: Dev (upval), ReactElementType (upval), ReactPortalType (upval), v37 (upval), Console (upval), ReactLazyType (upval), EnableLazyElements (upval), warnOnInvalidKey (copy)
+		if Dev then
 			if InitResult == nil or type(InitResult) ~= "table" then
-				return p5
+				return p4
 			end
 			local Typeof = InitResult["$$typeof"]
 			
-			if Typeof == REACTELEMENTTYPE or Typeof == REACTPORTALTYPE then
-				v36(InitResult, p6)
+			if Typeof == ReactElementType or Typeof == ReactPortalType then
+				v37(InitResult, p5)
 				local Key = InitResult.key
 				
 				if type(Key) ~= "string" then
-					return p5
-				elseif p5 == nil then
-					p5 = { [Key] = true }
+					return p4
+				elseif p4 == nil then
+					p4 = { [Key] = true }
 					
-					return p5
-				elseif p5[Key] then
+					return p4
+				elseif p4[Key] then
 					Console.error("Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.", Key)
 					
-					return p5
+					return p4
 				else
-					p5[Key] = true
+					p4[Key] = true
 					
-					return p5
+					return p4
 				end
-			elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
-				warnOnInvalidKey(InitResult._init(InitResult._payload), p5, p6)
+			elseif Typeof == ReactLazyType and EnableLazyElements then
+				warnOnInvalidKey(InitResult._init(InitResult._payload), p4, p5)
 			end
 		end
-		return p5
+		return p4
 	end
 	
-	local function reconcileChildrenArray(Return, Sibling, Children, p5)
-		-- upvalues: DEV (upval), warnOnInvalidKey (copy), updateSlot (copy), p1 (copy), Deletion (upval), Placement (upval), createChild (copy), mapRemainingChildren (copy), updateFromMap (copy)
-		if DEV then
+	local function reconcileChildrenArray(Return, Sibling, Children, p4)
+		-- upvalues: Dev (upval), warnOnInvalidKey (copy), updateSlot (copy), Enabled (copy), Deletion (upval), Placement (upval), createChild (copy), mapRemainingChildren (copy), updateFromMap (copy), deleteChild (copy), placeChild (copy)
+		if Dev then
 			local v6 = nil
 			
-			for _, child in Children do
-				v6 = warnOnInvalidKey(child, v6, Return)
+			for _, Child in Children do
+				v6 = warnOnInvalidKey(Child, v6, Return)
 			end
 		end
 		local v7 = nil
 		local v8 = nil
 		local Sibling1 = Sibling
-		local v9 = 1
-		local Count = 1
+		local A = 1
+		local Index = 1
 		local CountChildren = #Children
 		local Sibling2 = nil
-		while Sibling1 ~= nil and Count <= CountChildren do
-			if Count < Sibling1.index then
+		while Sibling1 ~= nil and Index <= CountChildren do
+			if Index < Sibling1.index then
 				Sibling2 = Sibling1
 				Sibling1 = nil
 			else
 				Sibling2 = Sibling1.sibling
 			end
-			local Child = Children[Count]
-			local UpdateSlotResult = if Child == nil or type(Child) ~= "table" or Child["$$typeof"] == nil then updateSlot(Return, Sibling1, Child, p5) else updateSlot(Return, Sibling1, Child, p5, Count)
+			local Child1 = Children[Index]
+			local UpdateSlotResult = if Child1 == nil or type(Child1) ~= "table" or Child1["$$typeof"] == nil then updateSlot(Return, Sibling1, Child1, p4) else updateSlot(Return, Sibling1, Child1, p4, Index)
 			
 			if UpdateSlotResult == nil then
 				if Sibling1 ~= nil then break end
 				Sibling1 = Sibling2
 				break
 			end
-			if p1 and Sibling1 and UpdateSlotResult.alternate == nil and p1 then
+			if Enabled and Sibling1 and UpdateSlotResult.alternate == nil and Enabled then
 				local Deletions1 = Return.deletions
 				
 				if Deletions1 == nil then
@@ -900,28 +796,8 @@ local function ChildReconciler(p1)
 					table.insert(Deletions1, Sibling1)
 				end
 			end
-			local v10: number = v9
-			UpdateSlotResult.index = Count
-			
-			if p1 then
-				local Alternate = UpdateSlotResult.alternate
-				
-				if Alternate == nil then
-					UpdateSlotResult.flags = bit32.bor(UpdateSlotResult.flags, Placement)
-					v9 = v10
-				else
-					local Index = Alternate.index
-					
-					if Index < v10 then
-						UpdateSlotResult.flags = bit32.bor(UpdateSlotResult.flags, Placement)
-						v9 = v10
-					else
-						v9 = Index
-					end
-				end
-			else
-				v9 = v10
-			end
+			local B: number = A
+			A = placeChild(UpdateSlotResult, B, Index)
 			if v8 == nil then
 				v7 = UpdateSlotResult
 			else
@@ -929,100 +805,51 @@ local function ChildReconciler(p1)
 			end
 			v8 = UpdateSlotResult
 			Sibling1 = Sibling2
-			Count += 1
+			Index += 1
 		end
-		if CountChildren < Count then
-			if not p1 then
+		if CountChildren < Index then
+			if not Enabled then
 				return v7
 			end
 			local Sibling3 = Sibling1
 			while Sibling3 ~= nil do
-				if p1 then
-					local Deletions2 = Return.deletions
-					
-					if Deletions2 == nil then
-						Return.deletions = { Sibling3 }
-						Return.flags = bit32.bor(Return.flags, Deletion)
-					else
-						table.insert(Deletions2, Sibling3)
-					end
-				end
+				deleteChild(Return, Sibling3)
 				Sibling3 = Sibling3.sibling
 			end
 			return v7
 		elseif Sibling1 == nil then
-			while Count <= CountChildren do
-				local Child = Children[Count]
-				local Child1 = if Child == nil or type(Child) ~= "table" or Child["$$typeof"] == nil then createChild(Return, Child, p5) else createChild(Return, Child, p5, Count)
+			while Index <= CountChildren do
+				local Child3 = Children[Index]
+				local Child4 = if Child3 == nil or type(Child3) ~= "table" or Child3["$$typeof"] == nil then createChild(Return, Child3, p4) else createChild(Return, Child3, p4, Index)
 				
-				if Child1 == nil then
-					Count += 1
+				if Child4 == nil then
+					Index += 1
 					continue
 				else
-					local v11: number = v9
-					Child1.index = Count
-					
-					if p1 then
-						local Alternate = Child1.alternate
-						
-						if Alternate == nil then
-							Child1.flags = bit32.bor(Child1.flags, Placement)
-							v9 = v11
-						else
-							local Index = Alternate.index
-							
-							if Index < v11 then
-								Child1.flags = bit32.bor(Child1.flags, Placement)
-								v9 = v11
-							else
-								v9 = Index
-							end
-						end
-					else
-						v9 = v11
-					end
+					local D: number = A
+					A = placeChild(Child4, D, Index)
 					if v8 == nil then
-						v7 = Child1
+						v7 = Child4
 					else
-						v8.sibling = Child1
+						v8.sibling = Child4
 					end
-					v8 = Child1
-					Count += 1
+					v8 = Child4
+					Index += 1
 				end
 			end
 			return v7
 		else
 			local MapRemainingChildrenResult = mapRemainingChildren(Return, Sibling1)
-			while Count <= CountChildren do
-				local Child = Children[Count]
-				local UpdateFromMapResult = if Child == nil or type(Child) ~= "table" or Child["$$typeof"] == nil then updateFromMap(MapRemainingChildrenResult, Return, Count, Child, p5) else updateFromMap(MapRemainingChildrenResult, Return, Count, Child, p5, Count)
+			while Index <= CountChildren do
+				local Child2 = Children[Index]
+				local UpdateFromMapResult = if Child2 == nil or type(Child2) ~= "table" or Child2["$$typeof"] == nil then updateFromMap(MapRemainingChildrenResult, Return, Index, Child2, p4) else updateFromMap(MapRemainingChildrenResult, Return, Index, Child2, p4, Index)
 				
 				if UpdateFromMapResult ~= nil then
-					if p1 and UpdateFromMapResult.alternate ~= nil then
-						MapRemainingChildrenResult[if UpdateFromMapResult.key == nil then Count else UpdateFromMapResult.key] = nil
+					if Enabled and UpdateFromMapResult.alternate ~= nil then
+						MapRemainingChildrenResult[if UpdateFromMapResult.key == nil then Index else UpdateFromMapResult.key] = nil
 					end
-					local v12: number = v9
-					UpdateFromMapResult.index = Count
-					
-					if p1 then
-						local Alternate = UpdateFromMapResult.alternate
-						
-						if Alternate == nil then
-							UpdateFromMapResult.flags = bit32.bor(UpdateFromMapResult.flags, Placement)
-							v9 = v12
-						else
-							local Index = Alternate.index
-							
-							if Index < v12 then
-								UpdateFromMapResult.flags = bit32.bor(UpdateFromMapResult.flags, Placement)
-								v9 = v12
-							else
-								v9 = Index
-							end
-						end
-					else
-						v9 = v12
-					end
+					local C: number = A
+					A = placeChild(UpdateFromMapResult, C, Index)
 					if v8 == nil then
 						v7 = UpdateFromMapResult
 					else
@@ -1030,18 +857,18 @@ local function ChildReconciler(p1)
 					end
 					v8 = UpdateFromMapResult
 				end
-				Count += 1
+				Index += 1
 			end
-			if p1 then
-				for _, value in MapRemainingChildrenResult do
-					if p1 then
+			if Enabled then
+				for _, Value in MapRemainingChildrenResult do
+					if Enabled then
 						local Deletions = Return.deletions
 						
 						if Deletions == nil then
-							Return.deletions = { value }
+							Return.deletions = { Value }
 							Return.flags = bit32.bor(Return.flags, Deletion)
 						else
-							table.insert(Deletions, value)
+							table.insert(Deletions, Value)
 						end
 					end
 				end
@@ -1050,9 +877,9 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function reconcileChildrenIterator(Return, Sibling, Children, p6, Callback)
-		-- upvalues: DEV (upval), Flag (upval), Console (upval), warnOnInvalidKey (copy), updateSlot (copy), p1 (copy), Deletion (upval), Placement (upval), createChild (copy), mapRemainingChildren (copy), updateFromMap (copy)
-		if DEV then
+	local function reconcileChildrenIterator(Return, Sibling, Children, p5, Callback)
+		-- upvalues: Dev (upval), Flag (upval), Console (upval), warnOnInvalidKey (copy), updateSlot (copy), Enabled (copy), Deletion (upval), Placement (upval), createChild (copy), mapRemainingChildren (copy), updateFromMap (copy), deleteChild (copy), placeChild (copy)
+		if Dev then
 			if Children.entries == Callback then
 				if not Flag then
 					Console.error("Using Maps as children is not supported. Use an array of keyed ReactElements instead.")
@@ -1062,37 +889,37 @@ local function ChildReconciler(p1)
 			local CallbackResult1 = Callback(Children)
 			
 			if CallbackResult1 then
-				local v13 = nil
-				local v14 = CallbackResult1.next()
-				while not v14.done do
-					v14 = CallbackResult1.next()
-					v13 = warnOnInvalidKey(v14.value, v13, Return)
+				local v9 = nil
+				local v10 = CallbackResult1.next()
+				while not v10.done do
+					v10 = CallbackResult1.next()
+					v9 = warnOnInvalidKey(v10.value, v9, Return)
 				end
 			end
 		end
 		local CallbackResult = Callback(Children)
-		local v15 = nil
-		local v16 = nil
+		local v11 = nil
+		local v12 = nil
 		local Sibling1 = Sibling
-		local v17 = 1
-		local Count = 1
-		local v18 = CallbackResult.next()
+		local A = 1
+		local Index = 1
+		local v13 = CallbackResult.next()
 		local Sibling2 = nil
-		while Sibling1 ~= nil and not v18.done do
-			if Count < Sibling1.index then
+		while Sibling1 ~= nil and not v13.done do
+			if Index < Sibling1.index then
 				Sibling2 = Sibling1
 				Sibling1 = nil
 			else
 				Sibling2 = Sibling1.sibling
 			end
-			local UpdateSlotResult = updateSlot(Return, Sibling1, v18.value, p6, v18.key)
+			local UpdateSlotResult = updateSlot(Return, Sibling1, v13.value, p5, v13.key)
 			
 			if UpdateSlotResult == nil then
 				if Sibling1 ~= nil then break end
 				Sibling1 = Sibling2
 				break
 			end
-			if p1 and Sibling1 and UpdateSlotResult.alternate == nil and p1 then
+			if Enabled and Sibling1 and UpdateSlotResult.alternate == nil and Enabled then
 				local Deletions = Return.deletions
 				
 				if Deletions == nil then
@@ -1102,208 +929,121 @@ local function ChildReconciler(p1)
 					table.insert(Deletions, Sibling1)
 				end
 			end
-			local v19: number = v17
-			UpdateSlotResult.index = Count
-			
-			if p1 then
-				local Alternate = UpdateSlotResult.alternate
-				
-				if Alternate == nil then
-					UpdateSlotResult.flags = bit32.bor(UpdateSlotResult.flags, Placement)
-					v17 = v19
-				else
-					local Index = Alternate.index
-					
-					if Index < v19 then
-						UpdateSlotResult.flags = bit32.bor(UpdateSlotResult.flags, Placement)
-						v17 = v19
-					else
-						v17 = Index
-					end
-				end
+			local B: number = A
+			A = placeChild(UpdateSlotResult, B, Index)
+			if v12 == nil then
+				v11 = UpdateSlotResult
 			else
-				v17 = v19
+				v12.sibling = UpdateSlotResult
 			end
-			if v16 == nil then
-				v15 = UpdateSlotResult
-			else
-				v16.sibling = UpdateSlotResult
-			end
-			v16 = UpdateSlotResult
+			v12 = UpdateSlotResult
 			Sibling1 = Sibling2
-			Count += 1
-			v18 = CallbackResult.next()
+			Index += 1
+			v13 = CallbackResult.next()
 		end
-		if v18.done then
-			if not p1 then
-				return v15
+		if v13.done then
+			if not Enabled then
+				return v11
 			end
 			local Sibling3 = Sibling1
 			while Sibling3 ~= nil do
-				if p1 then
-					local Deletions = Return.deletions
-					
-					if Deletions == nil then
-						Return.deletions = { Sibling3 }
-						Return.flags = bit32.bor(Return.flags, Deletion)
-					else
-						table.insert(Deletions, Sibling3)
-					end
-				end
+				deleteChild(Return, Sibling3)
 				Sibling3 = Sibling3.sibling
 			end
-			return v15
+			return v11
 		elseif Sibling1 == nil then
-			while not v18.done do
-				local Child = createChild(Return, v18.value, p6, v18.key)
+			while not v13.done do
+				local Child = createChild(Return, v13.value, p5, v13.key)
 				
 				if Child == nil then
-					Count += 1
-					v18 = CallbackResult.next()
+					Index += 1
+					v13 = CallbackResult.next()
 					continue
 				else
-					local v20: number = v17
-					Child.index = Count
-					
-					if p1 then
-						local Alternate1 = Child.alternate
-						
-						if Alternate1 == nil then
-							Child.flags = bit32.bor(Child.flags, Placement)
-							v17 = v20
-						else
-							local Index = Alternate1.index
-							
-							if Index < v20 then
-								Child.flags = bit32.bor(Child.flags, Placement)
-								v17 = v20
-							else
-								v17 = Index
-							end
-						end
+					local C: number = A
+					A = placeChild(Child, C, Index)
+					if v12 == nil then
+						v11 = Child
 					else
-						v17 = v20
+						v12.sibling = Child
 					end
-					if v16 == nil then
-						v15 = Child
-					else
-						v16.sibling = Child
-					end
-					v16 = Child
-					Count += 1
-					v18 = CallbackResult.next()
+					v12 = Child
+					Index += 1
+					v13 = CallbackResult.next()
 				end
 			end
-			return v15
+			return v11
 		else
-			local v21 = nil
-			while not v18.done do
-				if not v21 then
-					v21 = mapRemainingChildren(Return, Sibling1)
+			local v14 = nil
+			while not v13.done do
+				if not v14 then
+					v14 = mapRemainingChildren(Return, Sibling1)
 				end
-				local UpdateFromMapResult = updateFromMap(v21, Return, Count, v18.value, p6, v18.key)
+				local UpdateFromMapResult = updateFromMap(v14, Return, Index, v13.value, p5, v13.key)
 				
 				if UpdateFromMapResult ~= nil then
-					if p1 and UpdateFromMapResult.alternate ~= nil then
+					if Enabled and UpdateFromMapResult.alternate ~= nil then
 						if UpdateFromMapResult.key == nil then
-							v21[Count] = nil
+							v14[Index] = nil
 						else
-							v21[UpdateFromMapResult.key] = nil
+							v14[UpdateFromMapResult.key] = nil
 						end
 					end
-					local v22: number = v17
-					UpdateFromMapResult.index = Count
-					
-					if p1 then
-						local Alternate = UpdateFromMapResult.alternate
-						
-						if Alternate == nil then
-							UpdateFromMapResult.flags = bit32.bor(UpdateFromMapResult.flags, Placement)
-							v17 = v22
-						else
-							local Index = Alternate.index
-							
-							if Index < v22 then
-								UpdateFromMapResult.flags = bit32.bor(UpdateFromMapResult.flags, Placement)
-								v17 = v22
-							else
-								v17 = Index
-							end
-						end
+					local D: number = A
+					A = placeChild(UpdateFromMapResult, D, Index)
+					if v12 == nil then
+						v11 = UpdateFromMapResult
 					else
-						v17 = v22
+						v12.sibling = UpdateFromMapResult
 					end
-					if v16 == nil then
-						v15 = UpdateFromMapResult
-					else
-						v16.sibling = UpdateFromMapResult
-					end
-					v16 = UpdateFromMapResult
+					v12 = UpdateFromMapResult
 				end
-				Count += 1
-				v18 = CallbackResult.next()
+				Index += 1
+				v13 = CallbackResult.next()
 			end
-			if p1 then
-				for _, value in v21 do
-					if p1 then
+			if Enabled then
+				for _, Value in v14 do
+					if Enabled then
 						local Deletions = Return.deletions
 						
 						if Deletions == nil then
-							Return.deletions = { value }
+							Return.deletions = { Value }
 							Return.flags = bit32.bor(Return.flags, Deletion)
 						else
-							table.insert(Deletions, value)
+							table.insert(Deletions, Value)
 						end
 					end
 				end
 			end
-			return v15
+			return v11
 		end
 	end
 	
-	local function reconcileSingleTextNode(Return_, Sibling, p7, p8)
-		-- upvalues: HostText (upval), p1 (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), CreateFiberFromTextFunction (upval)
+	local function reconcileSingleTextNode(Return_, Sibling, p6, p7)
+		-- upvalues: HostText (upval), Enabled (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), CreateFiberFromTextFunction (upval), deleteChild (copy)
 		if Sibling == nil or Sibling.tag ~= HostText then
-			if p1 then
+			if Enabled then
 				local Sibling3 = Sibling
 				while Sibling3 ~= nil do
-					if p1 then
-						local Deletions = Return_.deletions
-						
-						if Deletions == nil then
-							Return_.deletions = { Sibling3 }
-							Return_.flags = bit32.bor(Return_.flags, Deletion)
-						else
-							table.insert(Deletions, Sibling3)
-						end
-					end
+					deleteChild(Return_, Sibling3)
 					Sibling3 = Sibling3.sibling
 				end
 			end
-			local FiberFromText = CreateFiberFromTextFunction(p7, Return_.mode, p8)
+			local FiberFromText = CreateFiberFromTextFunction(p6, Return_.mode, p7)
 			FiberFromText.return_ = Return_
 			
 			return FiberFromText
 		else
 			local Sibling1 = Sibling.sibling
 			
-			if p1 then
+			if Enabled then
 				local Sibling2 = Sibling1
 				while Sibling2 ~= nil do
-					if p1 then
-						local Deletions = Return_.deletions
-						
-						if Deletions == nil then
-							Return_.deletions = { Sibling2 }
-							Return_.flags = bit32.bor(Return_.flags, Deletion)
-						else
-							table.insert(Deletions, Sibling2)
-						end
-					end
+					deleteChild(Return_, Sibling2)
 					Sibling2 = Sibling2.sibling
 				end
 			end
-			local WorkInProgress = CreateWorkInProgressFunction(Sibling, p7)
+			local WorkInProgress = CreateWorkInProgressFunction(Sibling, p6)
 			WorkInProgress.index = 1
 			
 			if ReactFeatureFlags.enableWorkLoopTrims then
@@ -1319,29 +1059,20 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function reconcileSingleElement(Return_, Sibling, Children, p9)
-		-- upvalues: Fragment (upval), REACTFRAGMENTTYPE (upval), p1 (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), DEV (upval), IsCompatibleFamilyForHotReloadingFunction (upval), CreateFiberFromFragmentFunction (upval), CreateFiberFromElementFunction (upval)
+	local function reconcileSingleElement(Return_, Sibling, Children, p8)
+		-- upvalues: Fragment (upval), ReactFragmentType (upval), Enabled (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), Dev (upval), IsCompatibleFamilyForHotReloadingFunction (upval), CreateFiberFromFragmentFunction (upval), CreateFiberFromElementFunction (upval), deleteChild (copy)
 		local Key = Children.key
 		local Sibling1 = Sibling
 		while Sibling1 ~= nil do
 			if Sibling1.key == Key then
 				if Sibling1.tag == Fragment then
-					if Children.type == REACTFRAGMENTTYPE then
+					if Children.type == ReactFragmentType then
 						local Sibling2 = Sibling1.sibling
 						
-						if p1 then
+						if Enabled then
 							local Sibling3 = Sibling2
 							while Sibling3 ~= nil do
-								if p1 then
-									local Deletions = Return_.deletions
-									
-									if Deletions == nil then
-										Return_.deletions = { Sibling3 }
-										Return_.flags = bit32.bor(Return_.flags, Deletion)
-									else
-										table.insert(Deletions, Sibling3)
-									end
-								end
+								deleteChild(Return_, Sibling3)
 								Sibling3 = Sibling3.sibling
 							end
 						end
@@ -1357,28 +1088,19 @@ local function ChildReconciler(p1)
 						end
 						WorkInProgress.return_ = Return_
 						
-						if DEV then
+						if Dev then
 							WorkInProgress._debugSource = Children._source
 							WorkInProgress._debugOwner = Children._owner
 						end
 						return WorkInProgress
 					end
-				elseif Sibling1.elementType == Children.type or DEV and IsCompatibleFamilyForHotReloadingFunction(Sibling1, Children) then
+				elseif Sibling1.elementType == Children.type or Dev and IsCompatibleFamilyForHotReloadingFunction(Sibling1, Children) then
 					local Sibling4 = Sibling1.sibling
 					
-					if p1 then
+					if Enabled then
 						local Sibling5 = Sibling4
 						while Sibling5 ~= nil do
-							if p1 then
-								local Deletions = Return_.deletions
-								
-								if Deletions == nil then
-									Return_.deletions = { Sibling5 }
-									Return_.flags = bit32.bor(Return_.flags, Deletion)
-								else
-									table.insert(Deletions, Sibling5)
-								end
-							end
+							deleteChild(Return_, Sibling5)
 							Sibling5 = Sibling5.sibling
 						end
 					end
@@ -1403,48 +1125,30 @@ local function ChildReconciler(p1)
 					end
 					WorkInProgress.return_ = Return_
 					
-					if DEV then
+					if Dev then
 						WorkInProgress._debugSource = Children._source
 						WorkInProgress._debugOwner = Children._owner
 					end
 					return WorkInProgress
 				end
-				if not p1 then break end
+				if not Enabled then break end
 				local Sibling6 = Sibling1
 				while Sibling6 ~= nil do
-					if p1 then
-						local Deletions = Return_.deletions
-						
-						if Deletions == nil then
-							Return_.deletions = { Sibling6 }
-							Return_.flags = bit32.bor(Return_.flags, Deletion)
-						else
-							table.insert(Deletions, Sibling6)
-						end
-					end
+					deleteChild(Return_, Sibling6)
 					Sibling6 = Sibling6.sibling
 				end
 				break
 			end
-			if p1 then
-				local Deletions = Return_.deletions
-				
-				if Deletions == nil then
-					Return_.deletions = { Sibling1 }
-					Return_.flags = bit32.bor(Return_.flags, Deletion)
-				else
-					table.insert(Deletions, Sibling1)
-				end
-			end
+			deleteChild(Return_, Sibling1)
 			Sibling1 = Sibling1.sibling
 		end
-		if Children.type == REACTFRAGMENTTYPE then
-			local FiberFromFragment = CreateFiberFromFragmentFunction(Children.props.children, Return_.mode, p9, Children.key)
+		if Children.type == ReactFragmentType then
+			local FiberFromFragment = CreateFiberFromFragmentFunction(Children.props.children, Return_.mode, p8, Children.key)
 			FiberFromFragment.return_ = Return_
 			
 			return FiberFromFragment
 		else
-			local FiberFromElement = CreateFiberFromElementFunction(Children, Return_.mode, p9)
+			local FiberFromElement = CreateFiberFromElementFunction(Children, Return_.mode, p8)
 			FiberFromElement.ref = coerceRef(Return_, Sibling, Children)
 			FiberFromElement.return_ = Return_
 			
@@ -1452,8 +1156,8 @@ local function ChildReconciler(p1)
 		end
 	end
 	
-	local function reconcileSinglePortal(Return_, Sibling, Children, p10)
-		-- upvalues: HostPortal (upval), p1 (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), CreateFiberFromPortalFunction (upval)
+	local function reconcileSinglePortal(Return_, Sibling, Children, p9)
+		-- upvalues: HostPortal (upval), Enabled (copy), Deletion (upval), CreateWorkInProgressFunction (upval), ReactFeatureFlags (upval), CreateFiberFromPortalFunction (upval), deleteChild (copy)
 		local Key = Children.key
 		local Sibling1 = Sibling
 		while Sibling1 ~= nil do
@@ -1461,19 +1165,10 @@ local function ChildReconciler(p1)
 				if Sibling1.tag == HostPortal and Sibling1.stateNode.containerInfo == Children.containerInfo and Sibling1.stateNode.implementation == Children.implementation then
 					local Sibling2 = Sibling1.sibling
 					
-					if p1 then
+					if Enabled then
 						local Sibling3 = Sibling2
 						while Sibling3 ~= nil do
-							if p1 then
-								local Deletions = Return_.deletions
-								
-								if Deletions == nil then
-									Return_.deletions = { Sibling3 }
-									Return_.flags = bit32.bor(Return_.flags, Deletion)
-								else
-									table.insert(Deletions, Sibling3)
-								end
-							end
+							deleteChild(Return_, Sibling3)
 							Sibling3 = Sibling3.sibling
 						end
 					end
@@ -1491,47 +1186,29 @@ local function ChildReconciler(p1)
 					
 					return WorkInProgress
 				else
-					if not p1 then break end
+					if not Enabled then break end
 					local Sibling4 = Sibling1
 					while Sibling4 ~= nil do
-						if p1 then
-							local Deletions = Return_.deletions
-							
-							if Deletions == nil then
-								Return_.deletions = { Sibling4 }
-								Return_.flags = bit32.bor(Return_.flags, Deletion)
-							else
-								table.insert(Deletions, Sibling4)
-							end
-						end
+						deleteChild(Return_, Sibling4)
 						Sibling4 = Sibling4.sibling
 					end
 					break
 				end
 			end
-			if p1 then
-				local Deletions = Return_.deletions
-				
-				if Deletions == nil then
-					Return_.deletions = { Sibling1 }
-					Return_.flags = bit32.bor(Return_.flags, Deletion)
-				else
-					table.insert(Deletions, Sibling1)
-				end
-			end
+			deleteChild(Return_, Sibling1)
 			Sibling1 = Sibling1.sibling
 		end
-		local FiberFromPortal = CreateFiberFromPortalFunction(Children, Return_.mode, p10)
+		local FiberFromPortal = CreateFiberFromPortalFunction(Children, Return_.mode, p9)
 		FiberFromPortal.return_ = Return_
 		
 		return FiberFromPortal
 	end
 	
-	local function reconcileChildFibers(Return, Sibling, InitResult, p11)
-		-- upvalues: REACTFRAGMENTTYPE (upval), IsArrayFunction (upval), REACTELEMENTTYPE (upval), reconcileSingleElement (copy), p1 (copy), Placement (upval), REACTPORTALTYPE (upval), reconcileSinglePortal (copy), REACTLAZYTYPE (upval), EnableLazyElements (upval), reconcileChildFibers (copy), reconcileChildrenArray (copy), reconcileSingleTextNode (copy), GetIteratorFnFunction (upval), reconcileChildrenIterator (copy), DEV (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval), Deletion (upval)
+	local function reconcileChildFibers(Return, Sibling, InitResult, p10)
+		-- upvalues: ReactFragmentType (upval), IsArrayFunction (upval), ReactElementType (upval), reconcileSingleElement (copy), Enabled (copy), Placement (upval), ReactPortalType (upval), reconcileSinglePortal (copy), ReactLazyType (upval), EnableLazyElements (upval), reconcileChildFibers (copy), reconcileChildrenArray (copy), reconcileSingleTextNode (copy), GetIteratorFnFunction (upval), reconcileChildrenIterator (copy), Dev (upval), GetComponentNameFunction (upval), v1 (upval), Console (upval), Deletion (upval), deleteChild (copy), placeSingleChild (copy)
 		local ValueType = type(InitResult)
 		
-		if InitResult ~= nil and (ValueType == "table" and (InitResult.type == REACTFRAGMENTTYPE and InitResult.key == nil)) then
+		if InitResult ~= nil and (ValueType == "table" and (InitResult.type == ReactFragmentType and InitResult.key == nil)) then
 			InitResult = InitResult.props.children
 			ValueType = type(InitResult)
 		end
@@ -1540,42 +1217,30 @@ local function ChildReconciler(p1)
 		if InitResult ~= nil and (ValueType == "table" and not IsArray) then
 			local Typeof = InitResult["$$typeof"]
 			
-			if Typeof == REACTELEMENTTYPE then
-				local ReconcileSingleElementResult = reconcileSingleElement(Return, Sibling, InitResult, p11)
-				
-				if p1 and ReconcileSingleElementResult.alternate == nil then
-					ReconcileSingleElementResult.flags = bit32.bor(ReconcileSingleElementResult.flags, Placement)
-				end
-				return ReconcileSingleElementResult
-			elseif Typeof == REACTPORTALTYPE then
-				local ReconcileSinglePortalResult = reconcileSinglePortal(Return, Sibling, InitResult, p11)
-				
-				if p1 and ReconcileSinglePortalResult.alternate == nil then
-					ReconcileSinglePortalResult.flags = bit32.bor(ReconcileSinglePortalResult.flags, Placement)
-				end
-				return ReconcileSinglePortalResult
-			elseif Typeof == REACTLAZYTYPE and EnableLazyElements then
-				return reconcileChildFibers(Return, Sibling, InitResult._init(InitResult._payload), p11)
+			if Typeof == ReactElementType then
+				local ReconcileSingleElementResult = reconcileSingleElement(Return, Sibling, InitResult, p10)
+				return placeSingleChild(ReconcileSingleElementResult)
+			elseif Typeof == ReactPortalType then
+				local ReconcileSinglePortalResult = reconcileSinglePortal(Return, Sibling, InitResult, p10)
+				return placeSingleChild(ReconcileSinglePortalResult)
+			elseif Typeof == ReactLazyType and EnableLazyElements then
+				return reconcileChildFibers(Return, Sibling, InitResult._init(InitResult._payload), p10)
 			end
 		else
 			if IsArray then
-				return (reconcileChildrenArray(Return, Sibling, InitResult, p11))
+				return (reconcileChildrenArray(Return, Sibling, InitResult, p10))
 			end
 			if ValueType == "string" or ValueType == "number" then
-				local ReconcileSingleTextNodeResult = reconcileSingleTextNode(Return, Sibling, tostring(InitResult), p11)
-				
-				if p1 and ReconcileSingleTextNodeResult.alternate == nil then
-					ReconcileSingleTextNodeResult.flags = bit32.bor(ReconcileSingleTextNodeResult.flags, Placement)
-				end
-				return ReconcileSingleTextNodeResult
+				local ReconcileSingleTextNodeResult = reconcileSingleTextNode(Return, Sibling, tostring(InitResult), p10)
+				return placeSingleChild(ReconcileSingleTextNodeResult)
 			end
 		end
 		local IteratorFn = GetIteratorFnFunction(InitResult)
 		
 		if IteratorFn then
-			return (reconcileChildrenIterator(Return, Sibling, InitResult, p11, IteratorFn))
+			return (reconcileChildrenIterator(Return, Sibling, InitResult, p10, IteratorFn))
 		end
-		if DEV and ValueType == "function" and DEV then
+		if Dev and ValueType == "function" and Dev then
 			local ComponentName = GetComponentNameFunction(Return.type) or "Component"
 			
 			if not v1[ComponentName] then
@@ -1583,21 +1248,12 @@ local function ChildReconciler(p1)
 				Console.error("Functions are not valid as a React child. This may happen if you return a Component instead of <Component /> from render. Or maybe you meant to call this function rather than return it.")
 			end
 		end
-		if not p1 then
+		if not Enabled then
 			return nil
 		end
 		local Sibling1 = Sibling
 		while Sibling1 ~= nil do
-			if p1 then
-				local Deletions = Return.deletions
-				
-				if Deletions == nil then
-					Return.deletions = { Sibling1 }
-					Return.flags = bit32.bor(Return.flags, Deletion)
-				else
-					table.insert(Deletions, Sibling1)
-				end
-			end
+			deleteChild(Return, Sibling1)
 			Sibling1 = Sibling1.sibling
 		end
 		return nil
@@ -1606,10 +1262,10 @@ local function ChildReconciler(p1)
 	return reconcileChildFibers
 end
 
-ReactChildFiberModule.reconcileChildFibers = ChildReconciler(true)
-ReactChildFiberModule.mountChildFibers = ChildReconciler(false)
+Module.reconcileChildFibers = ChildReconciler(true)
+Module.mountChildFibers = ChildReconciler(false)
 
-function ReactChildFiberModule:cloneChildFibers(Return_)
+function Module:cloneChildFibers(Return_)
 	-- upvalues: CreateWorkInProgressFunction (copy)
 	if Return_.child == nil then return end
 	local Child = Return_.child
@@ -1625,13 +1281,13 @@ function ReactChildFiberModule:cloneChildFibers(Return_)
 	WorkInProgress.sibling = nil
 end
 
-function ReactChildFiberModule.resetChildFibers(p11, p12)
+function Module.resetChildFibers(p10, p11)
 	-- upvalues: ResetWorkInProgressFunction (copy)
-	local Child = p11.child
+	local Child = p10.child
 	while Child ~= nil do
-		ResetWorkInProgressFunction(Child, p12)
+		ResetWorkInProgressFunction(Child, p11)
 		Child = Child.sibling
 	end
 end
 
-return ReactChildFiberModule
+return Module

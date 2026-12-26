@@ -1,4 +1,7 @@
-﻿local ColorsModule = require(script.Parent.Parent.Colors)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local ColorsModule = require(script.Parent.Parent.Colors)
 
 return {
 	BackgroundDefault = { Transparency = 0, Color = ColorsModule.Alabaster },

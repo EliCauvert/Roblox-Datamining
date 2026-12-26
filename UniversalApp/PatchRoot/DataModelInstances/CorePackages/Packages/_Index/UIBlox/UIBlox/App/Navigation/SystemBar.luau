@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -16,7 +19,7 @@ local InteractableListModule = require(Parent.Core.Control.InteractableList)
 local WithAnimationModule = require(Parent.Core.Animation.withAnimation)
 local MigrateBadgeVariantModule = require(Parent.Utility.migrateBadgeVariant)
 local PlacementModule = require(script.Parent.Enum.Placement)
-local config = { frequency = 3 }
+local Config = { frequency = 3 }
 local XOffset: number = GetIconSizeModule(IconSizeModule.Medium)
 local NewXOffset = XOffset + 8
 local NewXOffsetRatio = (NewXOffset - XOffset) / 2
@@ -70,14 +73,16 @@ function SystemBar.isPortrait(p1)
 end
 
 function SystemBar.renderItem(p1, p2, Hover, Selected, LayoutOrder)
-	-- upvalues: ControlStateModule (copy), PlacementModule (copy), RoactModule (copy), BadgeStatesModule (copy), TModule (copy), NewXOffsetRatio (copy), NewXOffsetRatio1 (copy), NewXOffsetRatioDelta (copy), NewNewXOffsetRatio (copy), WithAnimationModule (copy), WithStyleModule (copy), ImageSetComponentModule (copy), XOffset (copy), XOffset (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy), BadgeVariantModule (copy), config (copy)
+	-- upvalues: ControlStateModule (copy), PlacementModule (copy), RoactModule (copy), BadgeStatesModule (copy), TModule (copy), NewXOffsetRatio (copy), NewXOffsetRatio1 (copy), NewXOffsetRatioDelta (copy), NewNewXOffsetRatio (copy), WithAnimationModule (copy), WithStyleModule (copy), ImageSetComponentModule (copy), XOffset (copy), XOffset (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy), BadgeVariantModule (copy), Config (copy)
 	assert((if p2.iconOn == nil then p2.iconImageComponent ~= nil else p2.iconOff ~= nil or p2.iconImageComponent ~= nil) or p2.iconComponent ~= nil, "items must define either iconOn and iconOff or iconImageComponent or iconComponent")
 	local IsHoverMatch = Hover == ControlStateModule.Pressed
 	local IsHoverMatch1: boolean = IsHoverMatch or Hover == ControlStateModule.Hover
 	
 	if p2.iconComponent then
+		local Bottom = if p1:isPortrait() then PlacementModule.Bottom else PlacementModule.Left
+		
 		return RoactModule.createElement(p2.iconComponent, {
-			placement = if p1:isPortrait() then PlacementModule.Bottom else PlacementModule.Left,
+			placement = Bottom,
 			hovered = IsHoverMatch1,
 			selected = Selected,
 			pressed = IsHoverMatch,
@@ -122,11 +127,11 @@ function SystemBar.renderItem(p1, p2, Hover, Selected, LayoutOrder)
 				}) or nil
 			})
 		end)
-	end, config), { LayoutOrder = LayoutOrder }
+	end, Config), { LayoutOrder = LayoutOrder }
 end
 
 function SystemBar.renderPortrait(p1, p2, p3)
-	-- upvalues: WithAnimationModule (copy), RoactModule (copy), CryoModule (copy), NewXOffset (copy), config (copy)
+	-- upvalues: WithAnimationModule (copy), RoactModule (copy), CryoModule (copy), NewXOffset (copy), Config (copy)
 	return WithAnimationModule({
 		offset = if p1.props.hidden then 0 else -p1.props.experimentalTabSizePortraitY
 	}, function(p4)
@@ -150,11 +155,11 @@ function SystemBar.renderPortrait(p1, p2, p3)
 				}, {})
 			}, p3))
 		})
-	end, config)
+	end, Config)
 end
 
 function SystemBar.renderLandscape(p1, p2, FilterResult, p3)
-	-- upvalues: WithAnimationModule (copy), RoactModule (copy), CryoModule (copy), Offset (copy), Offset1 (copy), config (copy)
+	-- upvalues: WithAnimationModule (copy), RoactModule (copy), CryoModule (copy), Offset (copy), Offset1 (copy), Config (copy)
 	return WithAnimationModule({ offset = if p1.props.hidden then -64 else 0 }, function(p4)
 		-- upvalues: RoactModule (upval), CryoModule (upval), p2 (copy), p3 (copy), p1 (copy), Offset (upval), Offset1 (upval), FilterResult (copy)
 		return RoactModule.createElement("Frame", CryoModule.Dictionary.join(p2, {
@@ -175,7 +180,7 @@ function SystemBar.renderLandscape(p1, p2, FilterResult, p3)
 				SortOrder = p1.props.sortOrder
 			})
 		}, FilterResult))
-	end, config)
+	end, Config)
 end
 
 function SystemBar.renderBackground(p1, p2, MapResult)
@@ -183,19 +188,20 @@ function SystemBar.renderBackground(p1, p2, MapResult)
 	if p1:isPortrait() then
 		return p1:renderPortrait(p2, MapResult)
 	end
-	local FilterResult = CryoModule.List.filter(MapResult, function(_, p3)
+	local FilterResult = CryoModule.List.filter(MapResult, function(_, p3): boolean
+		-- upvalues: p1 (copy)
+		return not p1.props.itemList[p3].bottomAligned
+	end)
+	local FilterResult1 = CryoModule.List.filter(MapResult, function(_, p3)
 		-- upvalues: p1 (copy)
 		return p1.props.itemList[p3].bottomAligned
 	end)
-	local RenderLandscapeResult = p1:renderLandscape(p2, (CryoModule.List.filter(MapResult, function(_, p3): boolean
-		-- upvalues: p1 (copy)
-		return not p1.props.itemList[p3].bottomAligned
-	end)))
+	local RenderLandscapeResult = p1:renderLandscape(p2, FilterResult)
 	
-	if #FilterResult > 0 then
+	if #FilterResult1 > 0 then
 		RenderLandscapeResult = RoactModule.createFragment({
 			NavBar = RenderLandscapeResult,
-			BottomAlignedNavBar = p1:renderLandscape(p2, FilterResult, true)
+			BottomAlignedNavBar = p1:renderLandscape(p2, FilterResult1, true)
 		})
 	end
 	return RenderLandscapeResult
@@ -229,6 +235,10 @@ function SystemBar.renderList(p1, p2, Callback)
 	return WithStyleModule(function(p3)
 		-- upvalues: CryoModule (upval), p2 (copy), Callback (copy), RoactModule (upval), p1 (copy)
 		local Theme = p3.Theme
+		local MapResult = CryoModule.List.map(p2, function(_, p4)
+			-- upvalues: Callback (upval)
+			return Callback(p4)
+		end)
 		
 		return RoactModule.createElement("Frame", {
 			Position = p1.props.position or UDim2.new(0, 0, 0, 0),
@@ -253,10 +263,7 @@ function SystemBar.renderList(p1, p2, Callback)
 				BorderSizePixel = 0,
 				BackgroundColor3 = Theme.NavigationBar.Color,
 				BackgroundTransparency = if p1.props.roundCorners then 1 else Theme.NavigationBar.Transparency
-			}, (CryoModule.List.map(p2, function(_, p4)
-				-- upvalues: Callback (upval)
-				return Callback(p4)
-			end))),
+			}, MapResult),
 			SafeArea = p1:renderSafeArea()
 		}, {
 			UICorner = p1.props.roundCorners and RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0.15, 0) or nil }) or nil

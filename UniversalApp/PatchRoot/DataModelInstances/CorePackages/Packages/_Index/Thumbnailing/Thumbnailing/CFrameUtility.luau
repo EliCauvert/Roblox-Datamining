@@ -1,4 +1,7 @@
-﻿local CFrameUtilityModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local Module = {
 	CalculateTargetCFrame = function(CF): CFrame
 		local UpVector = if math.abs(CF.LookVector.Y) > 0.9 then CF.UpVector else CF.LookVector
 		
@@ -9,9 +12,9 @@
 	end
 }
 
-function CFrameUtilityModule.CalculateTargetCFrameWithExtents(CF, p1, p2)
-	-- upvalues: CFrameUtilityModule (copy)
-	return CFrameUtilityModule.AdjustTargetCFrameWithExtents(CFrameUtilityModule.CalculateTargetCFrame(CF), p1, p2)
+function Module.CalculateTargetCFrameWithExtents(CF, p1, p2)
+	-- upvalues: Module (copy)
+	return Module.AdjustTargetCFrameWithExtents(Module.CalculateTargetCFrame(CF), p1, p2)
 end
 
-return CFrameUtilityModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Array = require(Parent.Parent.LuauPolyfill).Array
 local IsObjectLikeFunction = require(Parent.jsutils.isObjectLike).isObjectLike
 
@@ -13,12 +16,12 @@ local function toJSONDeep(List)
 	if Array.isArray(List) then
 		return Array.map(List, toJSONDeep)
 	end
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
-		t[i] = toJSONDeep(value)
+	for i, Value in pairs(List) do
+		T[i] = toJSONDeep(Value)
 	end
-	return t
+	return T
 end
 
 return { toJSONDeep = toJSONDeep }

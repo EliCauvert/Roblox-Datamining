@@ -1,10 +1,13 @@
-﻿local UserInputService = require(script:FindFirstAncestor("Foundation").Utility.Wrappers).Services.UserInputService
-local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local UserInputService = require(script:FindFirstAncestor("Foundation").Utility.Wrappers).Services.UserInputService
+local T = {}
 
 return function(Key)
-	-- upvalues: t (copy), UserInputService (copy)
-	if t[Key] then
-		return t[Key]
+	-- upvalues: T (copy), UserInputService (copy)
+	if T[Key] then
+		return T[Key]
 	end
 	local ImageForKeyCode = UserInputService:GetImageForKeyCode(Key)
 	
@@ -15,13 +18,13 @@ return function(Key)
 			key = ImageForKeyCode
 		}
 	else
-		local config = {
+		local Data = {
 			keyVisualType = "String",
 			size = UDim2.fromScale(0.8, 0.8),
 			key = UserInputService:GetStringForKeyCode(Key) or ""
 		}
-		t[Key] = config
+		T[Key] = Data
 		
-		return config
+		return Data
 	end
 end

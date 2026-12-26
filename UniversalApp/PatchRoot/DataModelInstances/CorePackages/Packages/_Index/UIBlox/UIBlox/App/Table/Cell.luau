@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -52,18 +55,18 @@ function Cell.init(p1)
 		[ControlStateModule.Pressed] = "BackgroundOnPress"
 	}
 	
-	function p1.getBackgroundStyle(Prop, p2)
+	function p1.getBackgroundStyle(Property, p2)
 		-- upvalues: p1 (copy), ControlStateModule (upval)
-		local StateStyle = p1.stateStyleMap[Prop] or p1.stateStyleMap[ControlStateModule.Default]
-		local config = {
+		local StateStyle = p1.stateStyleMap[Property] or p1.stateStyleMap[ControlStateModule.Default]
+		local Properties = {
 			Color = p2.Theme[StateStyle].Color,
 			Transparency = p2.Theme[StateStyle].Transparency
 		}
 		
-		if Prop == ControlStateModule.Disabled then
-			config.Transparency = 1
+		if Property == ControlStateModule.Disabled then
+			Properties.Transparency = 1
 		end
-		return config
+		return Properties
 	end
 	
 	function p1.onStateChanged(p2, ControlState)
@@ -89,30 +92,38 @@ end
 
 function Cell.renderWithProviders(p1, p2, _)
 	-- upvalues: Cell (copy), RoactModule (copy), InteractableModule (copy), ControlStateModule (copy)
+	local AnchorPoint = p1.props.anchorPoint
+	local LayoutOrder = p1.props.layoutOrder
+	local Position = p1.props.position
 	local Size = p1.props.size or UDim2.fromScale(1, 1)
+	local Head = p1.props.head
 	local Tail = p1.props.tail
-	local Prop = p1.props[Cell.debugProps.controlState] or p1.state.controlState
-	local BackgroundStyle = p1.getBackgroundStyle(Prop, p2)
+	local Background = p1.props.background
+	local IsDisabled = p1.props.isDisabled
+	local OnActivated = if p1.props.onActivated then function(...)
+		-- upvalues: p1 (copy)
+		if p1.props.tail and p1.props.userInteractionEnabled and p1.props.onActivated then
+			p1.props.onActivated(...)
+		end
+	end else p1.props.onActivated
+	local OnTouchTapped = p1.props.onTouchTapped
+	local Property = p1.props[Cell.debugProps.controlState] or p1.state.controlState
+	local BackgroundStyle = p1.getBackgroundStyle(Property, p2)
 	
 	return RoactModule.createElement(InteractableModule, {
-		AnchorPoint = p1.props.anchorPoint,
-		LayoutOrder = p1.props.layoutOrder,
-		Position = p1.props.position,
+		AnchorPoint = AnchorPoint,
+		LayoutOrder = LayoutOrder,
+		Position = Position,
 		Size = Size,
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
 		AutoButtonColor = false,
 		Selectable = p1.props.selectable,
 		SelectionImageObject = p1.props.selectionCursor,
-		isDisabled = p1.props.isDisabled,
+		isDisabled = IsDisabled,
 		onStateChanged = p1.onStateChanged,
-		[RoactModule.Event.Activated] = if p1.props.onActivated then function(...)
-			-- upvalues: p1 (copy)
-			if p1.props.tail and p1.props.userInteractionEnabled and p1.props.onActivated then
-				p1.props.onActivated(...)
-			end
-		end else p1.props.onActivated,
-		[RoactModule.Event.TouchTap] = p1.props.onTouchTapped,
+		[RoactModule.Event.Activated] = OnActivated,
+		[RoactModule.Event.TouchTap] = OnTouchTapped,
 		[RoactModule.Change.AbsolutePosition] = p1.props[RoactModule.Change.AbsolutePosition],
 		[RoactModule.Ref] = p1.props.forwardRef
 	}, {
@@ -122,7 +133,7 @@ function Cell.renderWithProviders(p1, p2, _)
 			Size = Size,
 			AutomaticSize = Enum.AutomaticSize.Y
 		}, {
-			Background = p1.props.background or RoactModule.createElement("Frame", {
+			Background = Background or RoactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				Size = UDim2.fromScale(1, 1),
 				BackgroundColor3 = BackgroundStyle.Color,
@@ -152,7 +163,7 @@ function Cell.renderWithProviders(p1, p2, _)
 					AnchorPoint = Vector2.new(0, 0.5),
 					Position = UDim2.fromScale(0, 0.5),
 					AutomaticSize = Enum.AutomaticSize.XY
-				}, { Head = p1.props.head }),
+				}, { Head = Head }),
 				CellTail = Tail and RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
@@ -163,7 +174,7 @@ function Cell.renderWithProviders(p1, p2, _)
 				}, { Tail = Tail }) or nil
 			})
 		}),
-		DisabledMask = Prop == ControlStateModule.Disabled and RoactModule.createElement("Frame", {
+		DisabledMask = Property == ControlStateModule.Disabled and RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 0.5,
 			ZIndex = 100,
@@ -175,7 +186,9 @@ end
 
 return RoactModule.forwardRef(function(p1, ForwardRef)
 	-- upvalues: UseCursorByTypeModule (copy), CursorTypeModule (copy), CryoModule (copy), RoactModule (copy), Cell (copy)
-	return RoactModule.createElement(Cell, CryoModule.Dictionary.join(CryoModule.Dictionary.join({
+	local JoinResult = CryoModule.Dictionary.join({
 		selectionCursor = UseCursorByTypeModule(CursorTypeModule.RoundedRectNoInset)
-	}, p1), { forwardRef = ForwardRef }))
+	}, p1)
+	
+	return RoactModule.createElement(Cell, CryoModule.Dictionary.join(JoinResult, { forwardRef = ForwardRef }))
 end)

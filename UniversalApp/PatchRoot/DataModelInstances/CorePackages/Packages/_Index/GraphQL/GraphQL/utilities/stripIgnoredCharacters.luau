@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local Language = Parent.language
 local String = require(Parent.Parent.LuauPolyfill).String
 local SourceModule = require(Language.source)
@@ -19,13 +22,13 @@ local function stripIgnoredCharacters(p1): string
 	local Body = NewSource.body
 	local NewLexer = Lexer.new(NewSource)
 	local Text = ""
-	local v1 = false
+	local Enabled = false
 	while NewLexer:advance().kind ~= TokenKind.EOF do
 		local Token = NewLexer.token
 		local Kind = Token.kind
 		local Inverted = not IsPunctuatorTokenKindFunction(Token.kind)
 		
-		if v1 and (Inverted or Token.kind == TokenKind.SPREAD) then
+		if Enabled and (Inverted or Token.kind == TokenKind.SPREAD) then
 			Text ..= " "
 		end
 		local SliceResult = String.slice(Body, Token.start, Token._end)
@@ -35,7 +38,7 @@ local function stripIgnoredCharacters(p1): string
 		else
 			Text ..= SliceResult
 		end
-		v1 = Inverted
+		Enabled = Inverted
 	end
 	return Text
 end

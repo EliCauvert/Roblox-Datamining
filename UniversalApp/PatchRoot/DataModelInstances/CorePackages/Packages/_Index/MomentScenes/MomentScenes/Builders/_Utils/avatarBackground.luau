@@ -1,5 +1,8 @@
-﻿local LoadAssetModule = require(script.Parent.loadAsset)
-local _CFrame = CFrame.Angles(0, 3.141592653589793, 0)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local LoadAssetModule = require(script.Parent.loadAsset)
+local _CFrame = CFrame.Angles(0, math.pi, 0)
 
 local function findBackgroundFolder(Object)
 	local AvatarBackground = Object:FindFirstChild("AvatarBackground")
@@ -10,9 +13,9 @@ local function findBackgroundFolder(Object)
 	if Object:FindFirstChild("ImageId") ~= nil and Object:FindFirstChild("Color") ~= nil then
 		return Object
 	end
-	for _, child in Object:GetChildren() do
-		if child:FindFirstChild("ImageId") ~= nil and child:FindFirstChild("Color") ~= nil then
-			return child
+	for _, Child in Object:GetChildren() do
+		if Child:FindFirstChild("ImageId") ~= nil and Child:FindFirstChild("Color") ~= nil then
+			return Child
 		end
 	end
 	return nil
@@ -32,24 +35,20 @@ local function readBackgroundData(p1)
 	end
 end
 
-local function _(Object): boolean
+local function hasMeshes(Object): boolean --[[ Line: 77 | Recovered 1 call inlined by the compiler ]]
 	return Object:FindFirstChild("texture_mesh") ~= nil and Object:FindFirstChild("color_mesh") ~= nil
 end
 
-local function extractCycloramaModel(Object)
-	local AvatarCyclorama = Object:FindFirstChild("AvatarCyclorama")
+local function extractCycloramaModel(Model: Model)
+	-- upvalues: hasMeshes (copy)
+	local AvatarCyclorama = Model:FindFirstChild("AvatarCyclorama")
 	
-	if AvatarCyclorama ~= nil and AvatarCyclorama:IsA("Model") and (AvatarCyclorama:FindFirstChild("texture_mesh") ~= nil and AvatarCyclorama:FindFirstChild("color_mesh") ~= nil) then
-		return AvatarCyclorama
-	end
-	local Model = Object:FindFirstChildWhichIsA("Model")
-	
-	if Model ~= nil and (Model:FindFirstChild("texture_mesh") ~= nil and Model:FindFirstChild("color_mesh") ~= nil) then
-		return Model
-	elseif Object:IsA("Model") and (Object:FindFirstChild("texture_mesh") ~= nil and Object:FindFirstChild("color_mesh") ~= nil) then
-		return Object
+	if AvatarCyclorama == nil or not AvatarCyclorama:IsA("Model") or (AvatarCyclorama:FindFirstChild("texture_mesh") == nil or AvatarCyclorama:FindFirstChild("color_mesh") == nil) then
+		local Model1 = Model:FindFirstChildWhichIsA("Model")
+		
+		return if Model1 == nil or (Model1:FindFirstChild("texture_mesh") == nil or Model1:FindFirstChild("color_mesh") == nil) then if Model:IsA("Model") and hasMeshes(Model) then Model else nil else Model1
 	else
-		return nil
+		return AvatarCyclorama
 	end
 end
 

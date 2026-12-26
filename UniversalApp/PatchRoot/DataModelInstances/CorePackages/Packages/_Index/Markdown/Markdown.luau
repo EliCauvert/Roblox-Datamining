@@ -1,12 +1,15 @@
-﻿local _ = require(script.Components.MarkdownViewer)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local _ = require(script.Components.MarkdownViewer)
 local _ = require(script.Enums.NodeType)
 local _ = require(script.Types)
 
-local function _()
+local function profile()
 	return require(script.Parsers.RobloxMarkdown)
 end
 
-local MarkdownModule = {
+local Module = {
 	parse = nil,
 	safeParse = nil,
 	parseOptions = nil,
@@ -21,7 +24,7 @@ local MarkdownModule = {
 	end,
 	Flags = require(script.Flags)
 }
-require(script.lazyMembers)(MarkdownModule, {
+require(script.lazyMembers)(Module, {
 	parse = function()
 		return require(script.Parsers.RobloxMarkdown).parse
 	end,
@@ -39,4 +42,4 @@ require(script.lazyMembers)(MarkdownModule, {
 	end
 })
 
-return MarkdownModule
+return Module

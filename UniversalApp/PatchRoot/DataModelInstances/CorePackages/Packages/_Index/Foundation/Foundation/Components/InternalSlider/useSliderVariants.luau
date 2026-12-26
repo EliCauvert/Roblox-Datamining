@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local SliderVariantModule = require(Foundation.Enums.SliderVariant)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
@@ -84,5 +87,9 @@ return function(p1, p2, p3, p4)
 	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), FlagsModule (copy), ComposeStyleVariantModule (copy)
 	local Slider = VariantsContextModule.useVariants("Slider", variantsFactory, p1)
 	
-	return if FlagsModule.FoundationSliderCapture then ComposeStyleVariantModule(Slider.common, Slider.variants[p3], Slider.sizes[p2]) else ComposeStyleVariantModule(Slider.common, Slider.variants[p3], Slider.sizes[p2], Slider.orientation[p4])
+	if FlagsModule.FoundationSliderCapture then
+		return ComposeStyleVariantModule(Slider.common, Slider.variants[p3], Slider.sizes[p2])
+	else
+		return ComposeStyleVariantModule(Slider.common, Slider.variants[p3], Slider.sizes[p2], Slider.orientation[p4])
+	end
 end

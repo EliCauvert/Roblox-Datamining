@@ -1,16 +1,19 @@
-﻿local SHARELINKSURLModule = require(script.Parent.Parent.SHARELINKS_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local SharelinksUrlModule = require(script.Parent.Parent.SHARELINKS_URL)
 local _ = require(script.Parent.Parent.networkingShareLinkTypes)
 local TutilsModule = require(script:FindFirstAncestor("Packages").tutils)
 local HttpService = game:GetService("HttpService")
 
 return function(p1)
-	-- upvalues: TutilsModule (copy), SHARELINKSURLModule (copy), HttpService (copy)
+	-- upvalues: TutilsModule (copy), SharelinksUrlModule (copy), HttpService (copy)
 	local CreateLink = p1.roduxNetworking.POST({ Name = "create-link" }, function(Callback, p2)
-		-- upvalues: TutilsModule (upval), SHARELINKSURLModule (upval), HttpService (upval)
+		-- upvalues: TutilsModule (upval), SharelinksUrlModule (upval), HttpService (upval)
 		local DeepCopyResult = TutilsModule.deepCopy(p2)
 		DeepCopyResult.linkType = nil
 		
-		return Callback(SHARELINKSURLModule):path("v1"):path("create-link"):body({
+		return Callback(SharelinksUrlModule):path("v1"):path("create-link"):body({
 			linkType = p2.linkType,
 			data = if next(DeepCopyResult) == nil then nil else HttpService:JSONEncode(DeepCopyResult)
 		})

@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local GetFFlagUGCValidateVersionedContentIdsModule = require(Parent.flags.getFFlagUGCValidateVersionedContentIds)
 local _ = require(Parent.util.Types)
@@ -56,7 +59,6 @@ return {
 				if not HSRAssetId or HSRAssetId == "" then
 					if IsConsumerEnvMatch then
 						p1:fail(ErrorSourceStringsModule.Keys.HSRAssetIdRequired, { InstancePath = WrapLayer:GetFullName() })
-						continue
 					end
 					continue
 				end

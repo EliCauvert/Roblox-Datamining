@@ -1,10 +1,14 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 11.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
+local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
 local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
 local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
@@ -14,8 +18,9 @@ local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
 local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local DIALOGSIZES = require(Foundation.Components.Dialog.useDialogVariants).DIALOG_SIZES
+local DialogSizes = require(Foundation.Components.Dialog.useDialogVariants).DIALOG_SIZES
 local ConstantsModule = require(Foundation.Constants)
+local DialogSizeModule = require(Foundation.Enums.DialogSize)
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
@@ -29,31 +34,31 @@ local BackdropModule = require(Foundation.Components.Backdrop)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local ImageModule = require(Foundation.Components.Image)
 local ViewModule = require(Foundation.Components.View)
-local config = {
+local Data = {
 	testId = "--foundation-sheet",
-	size = require(Foundation.Enums.DialogSize).Medium
+	size = DialogSizeModule.Medium
 }
-local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
-local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
+local ShadowImage = ConstantsModule.SHADOW_IMAGE
+local ShadowSize = ConstantsModule.SHADOW_SIZE
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DIALOGSIZES (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), FlagsModule (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), ReactRobloxModule (copy), BackdropModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DialogSizes (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), FlagsModule (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), ShadowImage (copy), ShadowSize (copy), ReactRobloxModule (copy), BackdropModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local ReducedMotion = UsePreferencesModule().reducedMotion
-	local UseScaledValueModuleResult = UseScaledValueModule(DIALOGSIZES[WithDefaultsModuleResult.size])
+	local UseScaledValueModuleResult = UseScaledValueModule(DialogSizes[WithDefaultsModuleResult.size])
 	local UseScaledValueModuleResult1 = UseScaledValueModule(600)
 	local Size800 = UseTokensModuleResult.Size.Size_800
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseScaledValueModuleResult1)
-	local MapResult = if UseBindingResult then UseBindingResult:map(function(p2: number)
+	local MapResult = if UseBindingResult then UseBindingResult:map(function(A: number)
 		-- upvalues: WithDefaultsModuleResult (copy)
 		if WithDefaultsModuleResult.centerSheetHeight then
 			if WithDefaultsModuleResult.centerSheetHeight > 0 and WithDefaultsModuleResult.centerSheetHeight <= 1 then
-				return p2 * WithDefaultsModuleResult.centerSheetHeight
+				return A * WithDefaultsModuleResult.centerSheetHeight
 			elseif WithDefaultsModuleResult.centerSheetHeight > 1 then
-				return (math.min(WithDefaultsModuleResult.centerSheetHeight, p2))
+				return (math.min(WithDefaultsModuleResult.centerSheetHeight, A))
 			end
 		end
 		return nil
@@ -70,8 +75,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: FlagsModule (upval), UseRefResult (copy), UseStateResult2 (copy)
 		if not FlagsModule.FoundationCenterSheetOverlayShadow or not UseRefResult.current then
 			UseStateResult2(false)
-			
-			return
 		end
 	end)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(false)
@@ -101,8 +104,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseMemoResult (copy)
 		if Parent then
 			UseMemoResult.Parent = Parent
-			
-			return
 		else
 			UseMemoResult.Parent = nil
 		end
@@ -112,8 +113,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		if ReducedMotion then
 			UseAnimatedBindingResult2_1((OtterModule.instant(0)))
 			UseAnimatedBindingResult2((OtterModule.instant(0)))
-			
-			return
 		else
 			UseAnimatedBindingResult2_1(OtterModule.ease(0, {
 				easingStyle = UseTokensModuleResult.Ease.StandardOut,
@@ -129,8 +128,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			UseRefResult.current = true
 			UseAnimatedBindingResult2_1(OtterModule.instant(Size800))
 			UseAnimatedBindingResult2(OtterModule.instant(1))
-			
-			return
 		else
 			UseAnimatedBindingResult2_1(OtterModule.ease(Size800, {
 				easingStyle = UseTokensModuleResult.Ease.StandardIn,
@@ -145,6 +142,39 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseResult1 (copy)
 		return { close = UseResult1 }
 	end, {})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: DashModule (upval), UseBindingResult1 (copy), UseBindingResult2_1 (copy), MapResult (copy), UseBindingResult5 (copy), UseBindingResult2_4 (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), ChildrenHasFullBleedModuleResult (copy), UseBindingResult4 (copy), UseBindingResult2_3 (copy), UseResult1 (copy), SheetTypeModule (upval), WithDefaultsModuleResult (copy), UseRefResult1 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
+		return {
+			actionsHeight = 0,
+			sheetHeightAvailable = 0,
+			safeAreaPadding = 0,
+			bottomPadding = 0,
+			innerScrollingEnabled = true,
+			hasRadius = true,
+			setActionsHeight = DashModule.noop,
+			hasActionsDivider = UseBindingResult1,
+			setHasActionsDivider = UseBindingResult2_1,
+			sheetContentHeight = MapResult,
+			setSheetContentHeight = DashModule.noop,
+			setSheetHeightAvailable = DashModule.noop,
+			innerScrollY = UseBindingResult5,
+			setInnerScrollY = UseBindingResult2_4,
+			hasHeader = UseBindingResult3,
+			setHasHeader = UseBindingResult2_2,
+			hasFullBleed = ChildrenHasFullBleedModuleResult,
+			fullBleedHeight = UseBindingResult4,
+			setFullBleedHeight = UseBindingResult2_3,
+			closeSheet = UseResult1,
+			sheetType = SheetTypeModule.Center,
+			testId = WithDefaultsModuleResult.testId,
+			closeAffordanceRef = UseRefResult1,
+			contentStartRef = UseStateResult1,
+			setContentStartRef = UseStateResult2_1
+		}
+	end, {
+		WithDefaultsModuleResult.testId, UseResult1, UseStateResult1, UseRefResult1,
+		MapResult, ChildrenHasFullBleedModuleResult
+	})
 	local Element = ReactModule.createElement(ViewModule, {
 		ClipsDescendants = true,
 		ZIndex = 2,
@@ -153,7 +183,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end) else nil,
 		sizeConstraint = if WithDefaultsModuleResult.centerSheetHeight and UseBindingResult then {
 			MaxSize = UseBindingResult:map(function(Y): Vector2
-				return Vector2.new(1e999, Y)
+				return Vector2.new(math.huge, Y)
 			end)
 		} else nil,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
@@ -176,41 +206,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			Size = if WithDefaultsModuleResult.centerSheetHeight and MapResult then MapResult:map(function(YOffset)
 				return if YOffset then UDim2.new(1, 0, 0, YOffset) else nil
 			end) else nil
-		}, ReactModule.createElement(SheetContextModule.Provider, {
-			value = ReactModule.useMemo(function()
-				-- upvalues: DashModule (upval), UseBindingResult1 (copy), UseBindingResult2_1 (copy), MapResult (copy), UseBindingResult5 (copy), UseBindingResult2_4 (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), ChildrenHasFullBleedModuleResult (copy), UseBindingResult4 (copy), UseBindingResult2_3 (copy), UseResult1 (copy), SheetTypeModule (upval), WithDefaultsModuleResult (copy), UseRefResult1 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
-				return {
-					actionsHeight = 0,
-					sheetHeightAvailable = 0,
-					safeAreaPadding = 0,
-					bottomPadding = 0,
-					innerScrollingEnabled = true,
-					hasRadius = true,
-					setActionsHeight = DashModule.noop,
-					hasActionsDivider = UseBindingResult1,
-					setHasActionsDivider = UseBindingResult2_1,
-					sheetContentHeight = MapResult,
-					setSheetContentHeight = DashModule.noop,
-					setSheetHeightAvailable = DashModule.noop,
-					innerScrollY = UseBindingResult5,
-					setInnerScrollY = UseBindingResult2_4,
-					hasHeader = UseBindingResult3,
-					setHasHeader = UseBindingResult2_2,
-					hasFullBleed = ChildrenHasFullBleedModuleResult,
-					fullBleedHeight = UseBindingResult4,
-					setFullBleedHeight = UseBindingResult2_3,
-					closeSheet = UseResult1,
-					sheetType = SheetTypeModule.Center,
-					testId = WithDefaultsModuleResult.testId,
-					closeAffordanceRef = UseRefResult1,
-					contentStartRef = UseStateResult1,
-					setContentStartRef = UseStateResult2_1
-				}
-			end, {
-				WithDefaultsModuleResult.testId, UseResult1, UseStateResult1, UseRefResult1,
-				MapResult, ChildrenHasFullBleedModuleResult
-			})
-		}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
+		}, ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult1 }, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
 		CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
 			onActivated = UseResult1,
 			action = ActionAffordanceActionModule.Dismiss,
@@ -246,15 +242,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	}) else ReactModule.createElement(ImageModule, {
 		ZIndex = 1,
 		tag = "anchor-center-left",
-		Image = SHADOWIMAGE,
+		Image = ShadowImage,
 		Size = UseBindingResult6:map(function(p2): UDim2
-			-- upvalues: SHADOWSIZE (upval)
-			return UDim2.new(1, SHADOWSIZE * 2, 0, p2 + SHADOWSIZE * 2)
+			-- upvalues: ShadowSize (upval)
+			return UDim2.new(1, ShadowSize * 2, 0, p2 + ShadowSize * 2)
 		end),
-		Position = UDim2.new(0, -SHADOWSIZE, 0.5, 0),
+		Position = UDim2.new(0, -ShadowSize, 0.5, 0),
 		slice = {
 			scale = 2,
-			center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE + 1, SHADOWSIZE + 1)
+			center = Rect.new(ShadowSize, ShadowSize, ShadowSize + 1, ShadowSize + 1)
 		},
 		imageStyle = UseTokensModuleResult.Color.Extended.Black.Black_10
 	})

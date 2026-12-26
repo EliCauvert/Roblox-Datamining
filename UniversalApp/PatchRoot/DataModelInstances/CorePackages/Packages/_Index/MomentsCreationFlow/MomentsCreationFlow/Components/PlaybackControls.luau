@@ -1,4 +1,7 @@
-﻿local Parent = script:FindFirstAncestor("MomentsCreationFlow").Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script:FindFirstAncestor("MomentsCreationFlow").Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -25,6 +28,31 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(1, 0))
 	local UseRefResult = ReactModule.useRef(false)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UseRefResult (copy)
+		if p1.playbackController.playback.isPlaying then
+			UseRefResult.current = true
+		end
+		p1.playbackController.playback.pause()
+	end, { p1.playbackController.playback.isPlaying })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult (copy), p1 (copy)
+		if UseRefResult.current then
+			p1.playbackController.playback.play()
+		end
+		UseRefResult.current = false
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function(Scale)
+		-- upvalues: p1 (copy)
+		p1.playbackController.timeline.seek(Scale * p1.playbackController.timeline.duration)
+	end, {
+		p1.playbackController.timeline.duration,
+		p1.playbackController.timeline.seek
+	})
+	local UseResult3 = ReactModule.useCallback(function(Frame)
+		-- upvalues: UseBindingResult2 (copy)
+		UseBindingResult2(UDim2.new(0, Frame.AbsoluteSize.X, 1, 0))
+	end, {})
 	
 	return ReactModule.createElement(View, { tag = "auto-y size-full-0", LayoutOrder = p1.layoutOrder }, {
 		GradientBackdrop = ReactModule.createElement(GradientBackdrop, {
@@ -35,10 +63,7 @@ return function(p1)
 		Controls = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "auto-y col gap-xxsmall size-full-0",
-			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-				-- upvalues: UseBindingResult2 (copy)
-				UseBindingResult2(UDim2.new(0, Frame.AbsoluteSize.X, 1, 0))
-			end, {})
+			onAbsoluteSizeChanged = UseResult3
 		}, {
 			Padding = ReactModule.createElement("UIPadding", {
 				PaddingBottom = UDim.new(0, UseTokensResult.Padding.Medium),
@@ -51,27 +76,9 @@ return function(p1)
 				size = FoundationModule.Enums.InputSize.XSmall,
 				knobVisibility = FoundationModule.Enums.Visibility.None,
 				variant = FoundationModule.Enums.SliderVariant.Standard,
-				onValueChanged = ReactModule.useCallback(function(p2)
-					-- upvalues: p1 (copy)
-					p1.playbackController.timeline.seek(p2 * p1.playbackController.timeline.duration)
-				end, {
-					p1.playbackController.timeline.duration,
-					p1.playbackController.timeline.seek
-				}),
-				onDragStarted = ReactModule.useCallback(function()
-					-- upvalues: p1 (copy), UseRefResult (copy)
-					if p1.playbackController.playback.isPlaying then
-						UseRefResult.current = true
-					end
-					p1.playbackController.playback.pause()
-				end, { p1.playbackController.playback.isPlaying }),
-				onDragEnded = ReactModule.useCallback(function()
-					-- upvalues: UseRefResult (copy), p1 (copy)
-					if UseRefResult.current then
-						p1.playbackController.playback.play()
-					end
-					UseRefResult.current = false
-				end, {})
+				onValueChanged = UseResult2,
+				onDragStarted = UseResult,
+				onDragEnded = UseResult1
 			}),
 			ControlBar = ReactModule.createElement(View, { tag = "auto-y size-full-0", LayoutOrder = 2 }, {
 				LeftControlButtons = ReactModule.createElement(View, {

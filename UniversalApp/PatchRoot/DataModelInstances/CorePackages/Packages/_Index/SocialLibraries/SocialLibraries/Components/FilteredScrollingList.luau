@@ -1,4 +1,7 @@
-﻿local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
+
+local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
 local SortedListModule = require(script.Parent.SortedList)
 local CallbackInputBoxWithIconModule = require(script.Parent.CallbackInputBoxWithIcon)
 local FilteredScrollingList = Roact.Component:extend("FilteredScrollingList")
@@ -43,32 +46,32 @@ FilteredScrollingList.defaultProps = {
 	end
 }
 
-function FilteredScrollingList.shouldUpdate(p1, Props, State): boolean
+function FilteredScrollingList.shouldUpdate(p1, List, State): boolean
 	if State ~= p1.state then
 		return true
 	end
-	if Props == p1.props then
+	if List == p1.props then
 		return false
 	end
-	for i, prop in pairs(Props) do
+	for i, Value in pairs(List) do
 		if i == "extraProps" and not p1.props.extraProps then
 			return true
-		elseif p1.props[i] ~= prop then
+		elseif p1.props[i] ~= Value then
 			return true
 		end
 	end
-	for i1, prop1 in pairs(p1.props) do
-		if i1 ~= "extraProps" then
-			if Props[i1] ~= prop1 then
+	for i, Prop in pairs(p1.props) do
+		if i ~= "extraProps" then
+			if List[i] ~= Prop then
 				return true
 			end
 			continue
 		end
-		if not Props.extraProps then
+		if not List.extraProps then
 			return true
 		end
-		for i2, value in pairs(prop1) do
-			if Props.extraProps[i2] ~= value then
+		for i1, Value in pairs(Prop) do
+			if List.extraProps[i1] ~= Value then
 				return true
 			end
 		end
@@ -87,10 +90,10 @@ function FilteredScrollingList.render(p2)
 	local Entries = {}
 	local Count = 0
 	
-	for _, entry in pairs(p2.props.entries) do
-		if FilterPredicateFunction(FilterText, entry) then
+	for _, Entry in pairs(p2.props.entries) do
+		if FilterPredicateFunction(FilterText, Entry) then
 			Count += 1
-			table.insert(Entries, entry)
+			table.insert(Entries, Entry)
 		end
 	end
 	return Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
@@ -174,8 +177,6 @@ function FilteredScrollingList.render(p2)
 					
 					if p2.props.scrollTouchedBottomCallback then
 						p2.props.scrollTouchedBottomCallback()
-						
-						return
 					end
 				elseif ScrollFrame.CanvasPosition.Y + ScrollFrame.AbsoluteSize.Y < Offset then
 					p2.isTouchingBottom = false

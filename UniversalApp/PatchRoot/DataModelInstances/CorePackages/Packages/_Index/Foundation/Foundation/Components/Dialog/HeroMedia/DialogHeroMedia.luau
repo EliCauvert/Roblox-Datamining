@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local ImageModule = require(Foundation.Components.Image)
@@ -8,11 +11,11 @@ local _ = require(Foundation.Enums.DialogSize)
 local UseDialogModule = require(script.Parent.Parent.useDialog)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseDialogVariantsFunction = require(script.Parent.Parent.useDialogVariants).useDialogVariants
-local config = { height = UDim.new(1, 0) }
+local Config = { height = UDim.new(1, 0) }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseDialogModule (copy), UseDialogVariantsFunction (copy), ReactModule (copy), ViewModule (copy), ConstantsModule (copy), ImageModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseDialogModule (copy), UseDialogVariantsFunction (copy), ReactModule (copy), ViewModule (copy), ConstantsModule (copy), ImageModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseDialogModuleResult = UseDialogModule()
 	local UseDialogVariantsResult = UseDialogVariantsFunction()
 	ReactModule.useEffect(function()

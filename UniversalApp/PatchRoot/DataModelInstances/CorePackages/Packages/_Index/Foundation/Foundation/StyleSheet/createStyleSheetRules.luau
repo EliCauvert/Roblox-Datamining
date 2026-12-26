@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Parent = script.Parent
 local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local StyleRuleModule = require(Parent.StyleRule)
@@ -32,41 +35,41 @@ end
 
 local function updateRuleAttributes(Object, Attributes, p1, p2, p3)
 	-- upvalues: FlagsModule (copy), ScaleValueModule (copy)
-	local Attributes1 = Attributes or {}
-	local P5 = if FlagsModule.FoundationDisableTokenScaling then 1 else p2 or 1
-	for _, value in Attributes1 do
-		local v1 = if p3 then p3[value.name] else nil
-		local ScaleValueModuleResult = ScaleValueModule(if v1 == nil then value.value else v1, P5)
+	local p4 = if FlagsModule.FoundationDisableTokenScaling then 1 else p2 or 1
+	
+	for _, Value in Attributes or {} do
+		local v1 = if p3 then p3[Value.name] else nil
+		local ScaleValueModuleResult = ScaleValueModule(if v1 == nil then Value.value else v1, p4)
 		
-		if p1[value.name] ~= ScaleValueModuleResult then
-			Object:SetAttribute(value.name, ScaleValueModuleResult)
-			p1[value.name] = ScaleValueModuleResult
+		if p1[Value.name] ~= ScaleValueModuleResult then
+			Object:SetAttribute(Value.name, ScaleValueModuleResult)
+			p1[Value.name] = ScaleValueModuleResult
 		end
 	end
 end
 
-return function(p4, List, p5, p6, p7, p8)
+return function(p5, List, p6, p7, p8, p9)
 	-- upvalues: updateRuleAttributes (copy), insertRule (copy)
-	local t = {}
+	local T = {}
 	
 	for i, _ in List do
-		local v2 = p4[i]
+		local v2 = p5[i]
 		
 		if v2 ~= nil then
-			if p5 and p6 then
-				updateRuleAttributes(p5, v2.attributes, p6, p7, p8)
+			if p6 and p7 then
+				updateRuleAttributes(p6, v2.attributes, p7, p8, p9)
 			end
-			insertRule(t, v2, i)
+			insertRule(T, v2, i)
 			
 			if v2.children then
-				for _, child in v2.children do
-					if p5 and p6 then
-						updateRuleAttributes(p5, child.attributes, p6, p7, p8)
+				for _, Child in v2.children do
+					if p6 and p7 then
+						updateRuleAttributes(p6, Child.attributes, p7, p8, p9)
 					end
-					insertRule(t, child, child.tag)
+					insertRule(T, Child, Child.tag)
 				end
 			end
 		end
 	end
-	return t
+	return T
 end

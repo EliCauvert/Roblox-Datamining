@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
+
+local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.BundlesMetadata)
@@ -11,23 +14,23 @@ local LegacyValidationAdapterModule = require(Parent.util.LegacyValidationAdapte
 local HttpService = game:GetService("HttpService")
 
 local function hasExactStringValueNames(Folder, List): boolean
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
-		t[value] = true
+	for _, Value in List do
+		T[Value] = true
 	end
-	local t1 = {}
+	local T1 = {}
 	
 	for _, StringValue in Folder:GetChildren() do
 		if StringValue:IsA("StringValue") then
-			if not t[StringValue.Name] or t1[StringValue.Name] then
+			if not T[StringValue.Name] or T1[StringValue.Name] then
 				return false
 			end
-			t1[StringValue.Name] = true
+			T1[StringValue.Name] = true
 		end
 	end
-	for _, value1 in List do
-		if not t1[value1] then
+	for _, Value1 in List do
+		if not T1[Value1] then
 			return false
 		end
 	end
@@ -53,23 +56,23 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 			pieces = {}
 		})
 	end
-	local t = {}
+	local T = {}
 	
 	if ConstantsModule.ANIMATION_ASSET_INFO then
 		local List = {}
 		local List1 = {}
-		local t2 = {}
+		local T1 = {}
 		local Flag = nil
 		
-		for i, value in ConstantsModule.ANIMATION_ASSET_INFO do
+		for i, Value in ConstantsModule.ANIMATION_ASSET_INFO do
 			Flag = false
 			
 			for _, Folder in Model:GetChildren() do
-				local HasExactStringValueNames = Folder.Name == "R15Anim" and (Folder:IsA("Folder") and hasExactStringValueNames(Folder, value.stringValueNames))
+				local HasExactStringValueNames = Folder.Name == "R15Anim" and (Folder:IsA("Folder") and hasExactStringValueNames(Folder, Value.stringValueNames))
 				
-				if not t2[Folder] and HasExactStringValueNames then
-					t[i] = { Folder }
-					t2[Folder] = true
+				if not T1[Folder] and HasExactStringValueNames then
+					T[i] = { Folder }
+					T1[Folder] = true
 					Flag = true
 					break
 				end
@@ -78,9 +81,9 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 				table.insert(List1, i.Name)
 			end
 		end
-		for _, child in Model:GetChildren() do
-			if not t2[child] and child.Name ~= "R15Anim" then
-				table.insert(List, child.Name)
+		for _, Child in Model:GetChildren() do
+			if not T1[Child] and Child.Name ~= "R15Anim" then
+				table.insert(List, Child.Name)
 			end
 		end
 		if #List1 > 0 then
@@ -112,20 +115,20 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 			})
 		end
 	end
-	local t3 = {}
+	local T2 = {}
 	local Errors = {}
 	local Pieces = {}
 	
-	for i1, allowedAssetTypeSetting in p1[p2].allowedAssetTypeSettings do
-		local AssetTypeNameDoesnTMapToAnEnumItem = assert(Enum.AssetType[i1], "Asset type name doesn't map to an enum item")
+	for i, AllowedAssetTypeSetting in p1[p2].allowedAssetTypeSettings do
+		local AssetTypeNameDoesnTMapToAnEnumItem = assert(Enum.AssetType[i], "Asset type name doesn't map to an enum item")
 		
-		if allowedAssetTypeSetting.isEligibleForUpload then
-			local Entry = t[AssetTypeNameDoesnTMapToAnEnumItem]
+		if AllowedAssetTypeSetting.isEligibleForUpload then
+			local Entry = T[AssetTypeNameDoesnTMapToAnEnumItem]
 			local Entry1 = Entry and Entry[1]
-			t3[AssetTypeNameDoesnTMapToAnEnumItem] = {
+			T2[AssetTypeNameDoesnTMapToAnEnumItem] = {
 				assetType = AssetTypeNameDoesnTMapToAnEnumItem,
 				instance = Entry1,
-				settings = allowedAssetTypeSetting,
+				settings = AllowedAssetTypeSetting,
 				status = if Entry1 == nil then "finished" else "pending"
 			}
 			
@@ -138,9 +141,9 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 		end
 	end
 	if ConstantsModule.ANIMATION_ASSET_INFO then
-		for i2, _ in ConstantsModule.ANIMATION_ASSET_INFO do
-			if t3[i2] then
-				table.insert(Pieces, t3[i2])
+		for i, _ in ConstantsModule.ANIMATION_ASSET_INFO do
+			if T2[i] then
+				table.insert(Pieces, T2[i])
 			end
 		end
 	end
@@ -153,35 +156,35 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 		if p4.status == "finished" then return end
 		assert(p4.instance ~= nil, "Unfinished piece doesn't have an instance")
 		local Instances = { p4.instance }
-		local config = {
+		local Data = {
 			instances = Instances,
 			assetTypeEnum = p4.assetType,
 			allowEditableInstances = AllowEditableInstances,
 			bypassFlags = BypassFlags
 		}
 		local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(Instances, AllowEditableInstances)
-		local v1 = nil
+		local Enabled = nil
 		local Messages = nil
 		
 		if ProcessAllResult then
-			config.editableMeshes = ProcessAllResult2.editableMeshes
-			config.editableImages = ProcessAllResult2.editableImages
-			v1, Messages = LegacyValidationAdapterModule.studioRFUAssetValidation(config, Guid, true, nil)
-			DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+			Data.editableMeshes = ProcessAllResult2.editableMeshes
+			Data.editableImages = ProcessAllResult2.editableImages
+			Enabled, Messages = LegacyValidationAdapterModule.studioRFUAssetValidation(Data, Guid, true, nil)
+			DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 		else
 			Messages = ProcessAllResult2
-			v1 = false
+			Enabled = false
 		end
 		Tbl = table.clone(Tbl)
 		Tbl.errors = table.clone(Tbl.errors)
 		
-		if not v1 then
+		if not Enabled then
 			assert(Messages ~= nil, "Failure without errors")
 			
-			for _, message in Messages do
+			for _, Message in Messages do
 				table.insert(Tbl.errors, {
 					assetType = p4.assetType,
-					error = { type = "message", message = message }
+					error = { type = "message", message = Message }
 				})
 			end
 		end
@@ -190,18 +193,20 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 		Callback(Tbl)
 	end):andThen(function()
 		-- upvalues: Tbl (ref), AllowEditableInstances (copy), BypassFlags (copy), CreateEditableInstancesForContextModule (upval), LegacyValidationAdapterModule (upval), Guid (copy), DestroyEditableInstancesModule (upval), Callback (ref)
-		local FullBodyData = (function(List)
+		local function createFullBodyData(List)
 			local List1 = {}
 			
-			for _, value in List do
+			for _, Value in List do
 				table.insert(List1, {
-					assetTypeEnum = value.assetType,
-					allSelectedInstances = if value.instance then { value.instance } else {}
+					assetTypeEnum = Value.assetType,
+					allSelectedInstances = if Value.instance then { Value.instance } else {}
 				})
 			end
 			return List1
-		end)(Tbl.pieces)
-		local config = {
+		end
+		
+		local FullBodyData = createFullBodyData(Tbl.pieces)
+		local Data = {
 			isServer = false,
 			fullBodyData = FullBodyData,
 			allowEditableInstances = AllowEditableInstances,
@@ -209,33 +214,33 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 		}
 		local List = {}
 		
-		for _, value in FullBodyData do
-			for _, allSelectedInstance in value.allSelectedInstances do
-				table.insert(List, allSelectedInstance)
+		for _, Value in FullBodyData do
+			for _, AllSelectedInstance in Value.allSelectedInstances do
+				table.insert(List, AllSelectedInstance)
 			end
 		end
 		local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List, AllowEditableInstances)
-		local v2 = nil
+		local Enabled = nil
 		local Messages = nil
 		
 		if ProcessAllResult then
-			config.editableMeshes = ProcessAllResult2.editableMeshes
-			config.editableImages = ProcessAllResult2.editableImages
-			v2, Messages = LegacyValidationAdapterModule.studioRFUBundleValidation(FullBodyData, Enum.BundleType.Animations, config, Guid, true, nil)
-			DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+			Data.editableMeshes = ProcessAllResult2.editableMeshes
+			Data.editableImages = ProcessAllResult2.editableImages
+			Enabled, Messages = LegacyValidationAdapterModule.studioRFUBundleValidation(FullBodyData, Enum.BundleType.Animations, Data, Guid, true, nil)
+			DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
 		else
 			Messages = ProcessAllResult2
-			v2 = false
+			Enabled = false
 		end
-		if not v2 then
+		if not Enabled then
 			Tbl = table.clone(Tbl)
 			Tbl.errors = table.clone(Tbl.errors)
 			assert(Messages and #Messages > 0, "There should always be a reason for failure")
 			
-			for _, message in Messages do
+			for _, Message in Messages do
 				table.insert(Tbl.errors, {
 					assetType = nil,
-					error = { type = "message", message = message }
+					error = { type = "message", message = Message }
 				})
 			end
 		end

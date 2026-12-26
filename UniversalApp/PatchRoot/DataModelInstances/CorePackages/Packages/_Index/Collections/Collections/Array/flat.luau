@@ -1,11 +1,15 @@
-﻿local DEV = _G.__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Dev = _G.__DEV__
 local Parent = script.Parent
+local Parent1 = Parent.Parent.Parent
 local IsArrayModule = require(Parent.isArray)
-local _ = require(Parent.Parent.Parent.ES7Types)
+local _ = require(Parent1.ES7Types)
 
 local function flat(List, p1)
-	-- upvalues: DEV (copy), IsArrayModule (copy), flat (copy)
-	if DEV then
+	-- upvalues: Dev (copy), IsArrayModule (copy), flat (copy)
+	if Dev then
 		if typeof(List) ~= "table" then
 			error(string.format("Array.flat called on %s", (typeof(List))))
 		end
@@ -13,17 +17,16 @@ local function flat(List, p1)
 			error("depth is not a number or nil")
 		end
 	end
-	local P1 = p1 or 1
+	local p2 = p1 or 1
 	local List1 = {}
 	
-	for _, value in List do
-		if not IsArrayModule(value) then
-			table.insert(List1, value)
+	for _, Value in List do
+		if not IsArrayModule(Value) then
+			table.insert(List1, Value)
 			continue
 		end
-		local FlatResult = if P1 > 1 then flat(value, P1 - 1) else value
-		for _, value1 in FlatResult do
-			table.insert(List1, value1)
+		for _, Value1 in if p2 > 1 then flat(Value, p2 - 1) else Value do
+			table.insert(List1, Value1)
 		end
 	end
 	return List1

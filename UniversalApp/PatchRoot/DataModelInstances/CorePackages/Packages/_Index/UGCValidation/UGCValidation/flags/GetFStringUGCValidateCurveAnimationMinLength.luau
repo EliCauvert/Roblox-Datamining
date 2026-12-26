@@ -1,13 +1,16 @@
-﻿game:DefineFastString("UGCValidateCurveAnimationMinLength", "0")
-local GetFStringUGCValidateCurveAnimationMinLengthModule = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+
+game:DefineFastString("UGCValidateCurveAnimationMinLength", "0")
+local Module = {
 	asString = function()
 		return game:GetFastString("UGCValidateCurveAnimationMinLength")
 	end
 }
 
-function GetFStringUGCValidateCurveAnimationMinLengthModule.asNumber(): number
-	-- upvalues: GetFStringUGCValidateCurveAnimationMinLengthModule (copy)
-	return (tonumber(GetFStringUGCValidateCurveAnimationMinLengthModule.asString()))
+function Module.asNumber(): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString()))
 end
 
-return GetFStringUGCValidateCurveAnimationMinLengthModule
+return Module

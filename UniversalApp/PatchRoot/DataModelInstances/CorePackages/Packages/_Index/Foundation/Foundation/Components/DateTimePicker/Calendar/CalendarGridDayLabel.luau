@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local ControlStateModule = require(Foundation.Enums.ControlState)
@@ -7,32 +10,32 @@ local TextModule = require(Foundation.Components.Text)
 local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
-local function _(p1, Key)
-	local config = {
+local function buildDayTags(p1, Key)
+	local Map = {
 		["size-full text-title-small text-align-x-center text-align-y-center"] = true,
 		["radius-circle"] = not p1
 	}
 	
 	if p1 and Key and Key ~= "" then
-		config[Key] = true
+		Map[Key] = true
 	end
-	return config
+	return Map
 end
 
 return function(Frame)
 	-- upvalues: UseTokensModule (copy), ConstantsModule (copy), ReactModule (copy), ControlStateModule (copy), TextModule (copy), StateLayerModeModule (copy), ViewModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local EmphasisColor3 = if Frame.isSelected then UseTokensModuleResult.Inverse.Content.Emphasis.Color3 elseif Frame.isSelectable and Frame.emphasizeText then UseTokensModuleResult.Color.Content.Emphasis.Color3 else UseTokensModuleResult.Color.Content.Muted.Color3
-	local DISABLEDTRANSPARENCY = if Frame.isSelected or Frame.isSelectable and Frame.emphasizeText then 0 else ConstantsModule.DISABLED_TRANSPARENCY
+	local DisabledTransparency = if Frame.isSelected or Frame.isSelectable and Frame.emphasizeText then 0 else ConstantsModule.DISABLED_TRANSPARENCY
 	local NoIsSelected: boolean = Frame.highlight == true and not Frame.isSelected
 	local BandRadiusTag = Frame.bandRadiusTag
-	local Tag = {
+	local Map = {
 		["size-full text-title-small text-align-x-center text-align-y-center"] = true,
 		["radius-circle"] = not NoIsSelected
 	}
 	
 	if NoIsSelected and BandRadiusTag and BandRadiusTag ~= "" then
-		Tag[BandRadiusTag] = true
+		Map[BandRadiusTag] = true
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), ControlStateModule (upval)
@@ -60,12 +63,12 @@ return function(Frame)
 			stateLayer = {
 				mode = if Frame.isSelected then StateLayerModeModule.Inverse else StateLayerModeModule.Default
 			},
-			tag = Tag,
+			tag = Map,
 			testId = Frame.testId,
 			Text = if Frame.isSelectable then Frame.label else `<s>{Frame.label}</s>`,
 			textStyle = {
 				Color3 = EmphasisColor3,
-				Transparency = DISABLEDTRANSPARENCY
+				Transparency = DisabledTransparency
 			}
 		})
 	})

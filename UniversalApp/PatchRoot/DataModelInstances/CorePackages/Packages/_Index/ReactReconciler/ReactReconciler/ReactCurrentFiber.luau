@@ -1,18 +1,22 @@
-﻿local Parent = script.Parent.Parent
-local DEV = require(Parent.ReactGlobals).__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+
+local Parent = script.Parent.Parent
+local Dev = require(Parent.ReactGlobals).__DEV__
 local _ = require(script.Parent.ReactInternalTypes)
+local ReactSharedInternals = require(Parent.Shared).ReactSharedInternals
 local GetStackByFiberInDevAndProdFunction = require(script.Parent.ReactFiberComponentStack).getStackByFiberInDevAndProd
 local GetComponentNameFunction = require(Parent.Shared).getComponentName
-local ReactDebugCurrentFrame = require(Parent.Shared).ReactSharedInternals.ReactDebugCurrentFrame
-local ReactCurrentFiberModule = { current = nil, isRendering = false }
+local ReactDebugCurrentFrame = ReactSharedInternals.ReactDebugCurrentFrame
+local Module = { current = nil, isRendering = false }
 
-function ReactCurrentFiberModule.getCurrentFiberOwnerNameInDevOrNull()
-	-- upvalues: DEV (copy), ReactCurrentFiberModule (copy), GetComponentNameFunction (copy)
-	if DEV then
-		if ReactCurrentFiberModule.current == nil then
+function Module.getCurrentFiberOwnerNameInDevOrNull()
+	-- upvalues: Dev (copy), Module (copy), GetComponentNameFunction (copy)
+	if Dev then
+		if Module.current == nil then
 			return nil
 		end
-		local DebugOwner = ReactCurrentFiberModule.current._debugOwner
+		local DebugOwner = Module.current._debugOwner
 		
 		if DebugOwner then
 			return GetComponentNameFunction(DebugOwner.type)
@@ -22,38 +26,44 @@ function ReactCurrentFiberModule.getCurrentFiberOwnerNameInDevOrNull()
 end
 
 local function getCurrentFiberStackInDev()
-	-- upvalues: DEV (copy), ReactCurrentFiberModule (copy), GetStackByFiberInDevAndProdFunction (copy)
-	return if DEV then if ReactCurrentFiberModule.current == nil then "" else GetStackByFiberInDevAndProdFunction(ReactCurrentFiberModule.current) else ""
+	-- upvalues: Dev (copy), Module (copy), GetStackByFiberInDevAndProdFunction (copy)
+	if not Dev then
+		return ""
+	elseif Module.current == nil then
+		return ""
+	else
+		return GetStackByFiberInDevAndProdFunction(Module.current)
+	end
 end
 
-function ReactCurrentFiberModule.resetCurrentFiber()
-	-- upvalues: DEV (copy), ReactDebugCurrentFrame (copy), ReactCurrentFiberModule (copy)
-	if DEV then
+function Module.resetCurrentFiber()
+	-- upvalues: Dev (copy), ReactDebugCurrentFrame (copy), Module (copy)
+	if Dev then
 		ReactDebugCurrentFrame.getCurrentStack = nil
-		ReactCurrentFiberModule.current = nil
-		ReactCurrentFiberModule.isRendering = false
+		Module.current = nil
+		Module.isRendering = false
 	end
 end
 
-function ReactCurrentFiberModule.setCurrentFiber(Current)
-	-- upvalues: DEV (copy), ReactDebugCurrentFrame (copy), getCurrentFiberStackInDev (copy), ReactCurrentFiberModule (copy)
-	if DEV then
+function Module.setCurrentFiber(Current)
+	-- upvalues: Dev (copy), ReactDebugCurrentFrame (copy), getCurrentFiberStackInDev (copy), Module (copy)
+	if Dev then
 		ReactDebugCurrentFrame.getCurrentStack = getCurrentFiberStackInDev
-		ReactCurrentFiberModule.current = Current
-		ReactCurrentFiberModule.isRendering = false
+		Module.current = Current
+		Module.isRendering = false
 	end
 end
 
-function ReactCurrentFiberModule.setIsRendering(IsRendering)
-	-- upvalues: DEV (copy), ReactCurrentFiberModule (copy)
-	if DEV then
-		ReactCurrentFiberModule.isRendering = IsRendering
+function Module.setIsRendering(IsRendering)
+	-- upvalues: Dev (copy), Module (copy)
+	if Dev then
+		Module.isRendering = IsRendering
 	end
 end
 
-function ReactCurrentFiberModule.getIsRendering()
-	-- upvalues: DEV (copy), ReactCurrentFiberModule (copy)
-	return if DEV then ReactCurrentFiberModule.isRendering else false
+function Module.getIsRendering()
+	-- upvalues: Dev (copy), Module (copy)
+	return if Dev then Module.isRendering else false
 end
 
-return ReactCurrentFiberModule
+return Module

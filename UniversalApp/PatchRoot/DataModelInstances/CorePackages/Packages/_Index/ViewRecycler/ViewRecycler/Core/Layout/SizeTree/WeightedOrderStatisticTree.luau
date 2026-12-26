@@ -1,16 +1,19 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
-local WeightedOrderStatisticTreeModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.7ms ]]
 
-local function _(p1)
-	return if p1 == nil then 0 else p1.height
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+local Module = {}
+
+local function nodeHeight(Left) --[[ Line: 34 | Recovered 12 calls inlined by the compiler ]]
+	return if Left == nil then 0 else Left.height
 end
 
-local function nodeItemCount(p1)
-	return if p1 == nil then 0 else p1.subtreeItemCount
+local function nodeItemCount(Left) --[[ Line: 38 | Recovered 14 calls inlined by the compiler ]]
+	return if Left == nil then 0 else Left.subtreeItemCount
 end
 
-local function nodeMeasuredCount(p1)
-	return if p1 == nil then 0 else p1.subtreeMeasuredCount
+local function nodeMeasuredCount(Left) --[[ Line: 42 | Recovered 2 calls inlined by the compiler ]]
+	return if Left == nil then 0 else Left.subtreeMeasuredCount
 end
 
 local NodeFixedCount: ((any) -> any)? = nil
@@ -25,35 +28,35 @@ else
 		return if Left == nil then 0 else Left.subtreeMeasuredSum
 	end
 end
-local function nodeCount(p1)
-	return if p1 == nil then 0 else p1.subtreeNodeCount
+local function nodeCount(Left) --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
+	return if Left == nil then 0 else Left.subtreeNodeCount
 end
 
-local function nodeEffectiveSum(p1, p2)
+local function nodeEffectiveSum(Left, Scale) --[[ Line: 61 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: FFlagViewRecyclerReact084 (copy)
-	return if p1 == nil then 0 else (if FFlagViewRecyclerReact084 then p1.subtreeFixedSum else p1.subtreeMeasuredSum) + (p1.subtreeItemCount - (if FFlagViewRecyclerReact084 then p1.subtreeFixedCount else p1.subtreeMeasuredCount)) * p2
+	return if Left == nil then 0 else (if FFlagViewRecyclerReact084 then Left.subtreeFixedSum else Left.subtreeMeasuredSum) + (Left.subtreeItemCount - (if FFlagViewRecyclerReact084 then Left.subtreeFixedCount else Left.subtreeMeasuredCount)) * Scale
 end
 
 local UnitSize = if FFlagViewRecyclerReact084 then function(p1, p2)
 	return p1.measuredSize or (p1.estimatedSize or p2)
 end else nil
 
-local _ = function(p1, p2)
+local function ownEffectiveSum(p1, p2) --[[ Line: 81 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: FFlagViewRecyclerReact084 (copy)
 	return if p1.measuredSize == nil then p1.itemCount * (FFlagViewRecyclerReact084 and p1.estimatedSize or p2) else p1.measuredSize
 end
 
-local function refresh(Left)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref)
+local function refresh(Right)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref), nodeItemCount (copy), nodeMeasuredCount (copy), nodeCount (copy), nodeHeight (copy)
 	local ItemCount = nil
 	local MeasuredSize = nil
 	
 	if FFlagViewRecyclerReact084 then
-		ItemCount = Left.itemCount
-		MeasuredSize = Left.measuredSize
+		ItemCount = Right.itemCount
+		MeasuredSize = Right.measuredSize
 	end
-	assert((if FFlagViewRecyclerReact084 then ItemCount else Left.itemCount) >= 1, "WeightedOrderStatisticTree: node itemCount must be positive")
-	assert((if FFlagViewRecyclerReact084 then MeasuredSize else Left.measuredSize) == nil or (if FFlagViewRecyclerReact084 then ItemCount else Left.itemCount) == 1, "WeightedOrderStatisticTree: measured nodes must represent exactly one item")
+	assert((if FFlagViewRecyclerReact084 then ItemCount else Right.itemCount) >= 1, "WeightedOrderStatisticTree: node itemCount must be positive")
+	assert((if FFlagViewRecyclerReact084 then MeasuredSize else Right.measuredSize) == nil or (if FFlagViewRecyclerReact084 then ItemCount else Right.itemCount) == 1, "WeightedOrderStatisticTree: measured nodes must represent exactly one item")
 	local NewSubtreeItemCount = nil
 	local NewSubtreeMeasuredCount: number? = nil
 	local NewSubtreeFixedCount: number? = nil
@@ -72,7 +75,7 @@ local function refresh(Left)
 		Height1 = 0
 		
 		if MeasuredSize == nil then
-			local EstimatedSize = Left.estimatedSize
+			local EstimatedSize = Right.estimatedSize
 			
 			if EstimatedSize ~= nil then
 				NewSubtreeFixedCount = ItemCount
@@ -83,82 +86,82 @@ local function refresh(Left)
 			NewSubtreeFixedCount = 1
 			NewSubtreeFixedSum = MeasuredSize
 		end
-		local Left1 = Left.left
+		local Left = Right.left
 		
-		if Left1 ~= nil then
-			NewSubtreeItemCount += Left1.subtreeItemCount
-			NewSubtreeMeasuredCount += Left1.subtreeMeasuredCount
-			NewSubtreeFixedCount += Left1.subtreeFixedCount
-			NewSubtreeFixedSum += Left1.subtreeFixedSum
-			NewSubtreeNodeCount += Left1.subtreeNodeCount
-			Height = Left1.height
+		if Left ~= nil then
+			NewSubtreeItemCount += Left.subtreeItemCount
+			NewSubtreeMeasuredCount += Left.subtreeMeasuredCount
+			NewSubtreeFixedCount += Left.subtreeFixedCount
+			NewSubtreeFixedSum += Left.subtreeFixedSum
+			NewSubtreeNodeCount += Left.subtreeNodeCount
+			Height = Left.height
 		end
-		local Right = Left.right
+		local Right1 = Right.right
 		
-		if Right ~= nil then
-			NewSubtreeItemCount += Right.subtreeItemCount
-			NewSubtreeMeasuredCount += Right.subtreeMeasuredCount
-			NewSubtreeFixedCount += Right.subtreeFixedCount
-			NewSubtreeFixedSum += Right.subtreeFixedSum
-			NewSubtreeNodeCount += Right.subtreeNodeCount
-			Height1 = Right.height
+		if Right1 ~= nil then
+			NewSubtreeItemCount += Right1.subtreeItemCount
+			NewSubtreeMeasuredCount += Right1.subtreeMeasuredCount
+			NewSubtreeFixedCount += Right1.subtreeFixedCount
+			NewSubtreeFixedSum += Right1.subtreeFixedSum
+			NewSubtreeNodeCount += Right1.subtreeNodeCount
+			Height1 = Right1.height
 		end
 	end
 	local SubtreeItemCount = nil
 	if FFlagViewRecyclerReact084 then
 		SubtreeItemCount = NewSubtreeItemCount
 	else
-		local Left2 = Left.left
-		local NewItemCount = (if Left2 == nil then 0 else Left2.subtreeItemCount) + Left.itemCount
-		local Right = Left.right
-		SubtreeItemCount = NewItemCount + (if Right == nil then 0 else Right.subtreeItemCount)
+		local Left = Right.left
+		local NewNodeItemCountResult = nodeItemCount(Left) + Right.itemCount
+		local Right2 = Right.right
+		SubtreeItemCount = NewNodeItemCountResult + nodeItemCount(Right2)
 	end
-	Left.subtreeItemCount = SubtreeItemCount
+	Right.subtreeItemCount = SubtreeItemCount
 	local SubtreeMeasuredCount = nil
 	
 	if FFlagViewRecyclerReact084 then
 		SubtreeMeasuredCount = NewSubtreeMeasuredCount
 	else
-		local Left3 = Left.left
-		local v1 = (if Left3 == nil then 0 else Left3.subtreeMeasuredCount) + (if Left.measuredSize == nil then 0 else 1)
-		local Right = Left.right
-		SubtreeMeasuredCount = v1 + (if Right == nil then 0 else Right.subtreeMeasuredCount)
+		local Left = Right.left
+		local NewNodeMeasuredCountResult = nodeMeasuredCount(Left) + (if Right.measuredSize == nil then 0 else 1)
+		local Right3 = Right.right
+		SubtreeMeasuredCount = NewNodeMeasuredCountResult + nodeMeasuredCount(Right3)
 	end
-	Left.subtreeMeasuredCount = SubtreeMeasuredCount
+	Right.subtreeMeasuredCount = SubtreeMeasuredCount
 	
 	if FFlagViewRecyclerReact084 then
-		Left.subtreeFixedCount = NewSubtreeFixedCount
-		Left.subtreeFixedSum = NewSubtreeFixedSum
+		Right.subtreeFixedCount = NewSubtreeFixedCount
+		Right.subtreeFixedSum = NewSubtreeFixedSum
 	else
-		Left.subtreeMeasuredSum = Callback(Left.left) + (Left.measuredSize or 0) + Callback(Left.right)
+		Right.subtreeMeasuredSum = Callback(Right.left) + (Right.measuredSize or 0) + Callback(Right.right)
 	end
 	local SubtreeNodeCount = nil
 	if FFlagViewRecyclerReact084 then
 		SubtreeNodeCount = NewSubtreeNodeCount
 	else
-		local Left4 = Left.left
-		local v2 = (if Left4 == nil then 0 else Left4.subtreeNodeCount) + 1
-		local Right = Left.right
-		SubtreeNodeCount = v2 + (if Right == nil then 0 else Right.subtreeNodeCount)
+		local Left = Right.left
+		local NewNodeCountResult = nodeCount(Left) + 1
+		local Right4 = Right.right
+		SubtreeNodeCount = NewNodeCountResult + nodeCount(Right4)
 	end
-	Left.subtreeNodeCount = SubtreeNodeCount
-	local v3 = 1
+	Right.subtreeNodeCount = SubtreeNodeCount
+	local A = 1
 	local Height2 = nil
 	
 	if FFlagViewRecyclerReact084 then
 		Height2 = if Height1 < Height then Height else Height1
 	else
-		local Left5 = Left.left
-		local Right = Left.right
-		Height2 = math.max(if Left5 == nil then 0 else Left5.height, if Right == nil then 0 else Right.height)
+		local Left = Right.left
+		local Right5 = Right.right
+		Height2 = math.max(nodeHeight(Left), nodeHeight(Right5))
 	end
-	Left.height = v3 + Height2
+	Right.height = A + Height2
 end
 
 local NewNode = nil
 NewNode = if FFlagViewRecyclerReact084 then function(ItemCount, MeasuredSize, EstimatedSize)
 	-- upvalues: refresh (copy)
-	local config = {
+	local Data = {
 		subtreeMeasuredCount = 0,
 		subtreeFixedCount = 0,
 		subtreeFixedSum = 0,
@@ -171,12 +174,12 @@ NewNode = if FFlagViewRecyclerReact084 then function(ItemCount, MeasuredSize, Es
 		estimatedSize = EstimatedSize,
 		subtreeItemCount = ItemCount
 	}
-	refresh(config)
+	refresh(Data)
 	
-	return config
+	return Data
 end else function(ItemCount, MeasuredSize)
 	-- upvalues: refresh (copy)
-	local config = {
+	local Data = {
 		subtreeNodeCount = 1,
 		height = 1,
 		left = nil,
@@ -187,12 +190,12 @@ end else function(ItemCount, MeasuredSize)
 		subtreeMeasuredCount = if MeasuredSize == nil then 0 else 1,
 		subtreeMeasuredSum = MeasuredSize or 0
 	}
-	refresh(config)
+	refresh(Data)
 	
-	return config
+	return Data
 end
 
-local _ = function(Right)
+local function rotateRight(Right) --[[ Line: 211 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: refresh (copy)
 	local Left = Right.left
 	Right.left = Left.right
@@ -203,7 +206,7 @@ local _ = function(Right)
 	return Left
 end
 
-local _ = function(Left)
+local function rotateLeft(Left) --[[ Line: 220 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: refresh (copy)
 	local Right = Left.right
 	Left.right = Right.left
@@ -214,66 +217,43 @@ local _ = function(Left)
 	return Right
 end
 
-local function balance(Left)
-	-- upvalues: refresh (copy)
-	refresh(Left)
-	local Left1 = Left.left
-	local Right = Left.right
-	local v1 = (if Left1 == nil then 0 else Left1.height) - (if Right == nil then 0 else Right.height)
+local function balance(Right)
+	-- upvalues: refresh (copy), rotateLeft (copy), rotateRight (copy), nodeHeight (copy)
+	refresh(Right)
+	local Left = Right.left
+	local Right1 = Right.right
+	local NodeHeightResultDelta = nodeHeight(Left) - nodeHeight(Right1)
 	
-	if v1 > 1 then
-		local Left2 = Left.left
-		local Left3 = Left2.left
-		local Right1 = Left2.right
+	if NodeHeightResultDelta > 1 then
+		local Left1 = Right.left
+		local Left11 = Left1.left
+		local Right2 = Left1.right
 		
-		if (if Left3 == nil then 0 else Left3.height) < (if Right1 == nil then 0 else Right1.height) then
-			local Right2 = Left2.right
-			Left2.right = Right2.left
-			Right2.left = Left2
-			refresh(Left2)
-			refresh(Right2)
-			Left.left = Right2
+		if nodeHeight(Left11) < nodeHeight(Right2) then
+			Right.left = rotateLeft(Left1)
 		end
-		local Left4 = Left.left
-		Left.left = Left4.right
-		Left4.right = Left
-		refresh(Left)
-		refresh(Left4)
+		return rotateRight(Right)
+	elseif NodeHeightResultDelta < -1 then
+		local Right3 = Right.right
+		local Right4 = Right3.right
+		local Left2 = Right3.left
 		
-		return Left4
+		if nodeHeight(Right4) < nodeHeight(Left2) then
+			Right.right = rotateRight(Right3)
+		end
+		return rotateLeft(Right)
 	else
-		if v1 >= -1 then
-			return Left
-		end
-		local Right3 = Left.right
-		local Right1 = Right3.right
-		local Left5 = Right3.left
-		
-		if (if Right1 == nil then 0 else Right1.height) < (if Left5 == nil then 0 else Left5.height) then
-			local Left6 = Right3.left
-			Right3.left = Left6.right
-			Left6.right = Right3
-			refresh(Right3)
-			refresh(Left6)
-			Left.right = Left6
-		end
-		local Right4 = Left.right
-		Left.right = Right4.left
-		Right4.left = Left
-		refresh(Left)
-		refresh(Right4)
-		
-		return Right4
+		return Right
 	end
 end
 
 local function join(Left, Right, Right1)
-	-- upvalues: join (copy), balance (copy)
-	if (if Right1 == nil then 0 else Right1.height) + 1 < (if Left == nil then 0 else Left.height) then
+	-- upvalues: join (copy), balance (copy), nodeHeight (copy)
+	if nodeHeight(Right1) + 1 < nodeHeight(Left) then
 		Left.right = join(Left.right, Right, Right1)
 		
 		return (balance(Left))
-	elseif (if Left == nil then 0 else Left.height) + 1 < (if Right1 == nil then 0 else Right1.height) then
+	elseif nodeHeight(Left) + 1 < nodeHeight(Right1) then
 		Right1.left = join(Left, Right, Right1.left)
 		
 		return (balance(Right1))
@@ -302,24 +282,24 @@ local function popMinimum(Left)
 	end
 end
 
-local function popMaximum(Left)
+local function popMaximum(Right)
 	-- upvalues: refresh (copy), popMaximum (copy), balance (copy)
-	if Left.right == nil then
-		local Left1 = Left.left
-		Left.left = nil
-		Left.right = nil
-		refresh(Left)
+	if Right.right == nil then
+		local Left = Right.left
+		Right.left = nil
+		Right.right = nil
+		refresh(Right)
 		
-		return Left1, Left
+		return Left, Right
 	else
 		local PopMaximumResult2
-		Left.right, PopMaximumResult2 = popMaximum(Left.right)
+		Right.right, PopMaximumResult2 = popMaximum(Right.right)
 		
-		return balance(Left), PopMaximumResult2
+		return balance(Right), PopMaximumResult2
 	end
 end
 
-local function concatenate(Left, Left1)
+local function concatenate(Left, Left1) --[[ Line: 289 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: refresh (copy), popMinimum (copy), balance (copy), join (copy)
 	if Left == nil then
 		return Left1
@@ -346,27 +326,27 @@ local function concatenate(Left, Left1)
 end
 
 local function splitByItems(Left, NewItemCount)
-	-- upvalues: splitByItems (copy), balance (copy), refresh (copy), popMinimum (copy), join (copy), FFlagViewRecyclerReact084 (copy), NewNode (ref)
+	-- upvalues: splitByItems (copy), balance (copy), refresh (copy), popMinimum (copy), join (copy), FFlagViewRecyclerReact084 (copy), NewNode (ref), concatenate (copy), nodeItemCount (copy)
 	if Left == nil then
 		return nil, nil
 	end
 	local Left1 = Left.left
-	local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
-	local NewSubtreeItemCount = SubtreeItemCount + Left.itemCount
+	local NodeItemCountResult = nodeItemCount(Left1)
+	local NewNodeItemCountResult = NodeItemCountResult + Left.itemCount
 	
-	if NewItemCount < SubtreeItemCount then
+	if NewItemCount < NodeItemCountResult then
 		local SplitByItemsResult, SplitByItemsResult2 = splitByItems(Left.left, NewItemCount)
 		Left.left = SplitByItemsResult2
 		
 		return SplitByItemsResult, (balance(Left))
 	end
-	if NewSubtreeItemCount < NewItemCount then
+	if NewNodeItemCountResult < NewItemCount then
 		local SplitByItemsResult2_1
-		Left.right, SplitByItemsResult2_1 = splitByItems(Left.right, NewItemCount - NewSubtreeItemCount)
+		Left.right, SplitByItemsResult2_1 = splitByItems(Left.right, NewItemCount - NewNodeItemCountResult)
 		
 		return balance(Left), SplitByItemsResult2_1
 	end
-	if NewItemCount == SubtreeItemCount then
+	if NewItemCount == NodeItemCountResult then
 		local Left2 = Left.left
 		local Right = Left.right
 		Left.left = nil
@@ -395,202 +375,135 @@ local function splitByItems(Left, NewItemCount)
 			Right3 = PopMinimumResult2
 		end
 		return Left2, (join(Left, Right3, Right2))
-	elseif NewItemCount == NewSubtreeItemCount then
+	elseif NewItemCount == NewNodeItemCountResult then
 		local Left3 = Left.left
 		local Right = Left.right
 		Left.left = nil
 		Left.right = nil
 		refresh(Left)
-		local Left4 = nil
-		
-		if Left3 == nil then
-			Left4 = Left
-		elseif Left == nil then
-			Left4 = Left3
-		else
-			local Right4 = nil
-			local Left5 = nil
-			if Left.left == nil then
-				local Right5 = Left.right
-				Left.left = nil
-				Left.right = nil
-				refresh(Left)
-				Right4 = Right5
-				Left5 = Left
-			else
-				local PopMinimumResult2_1
-				Left.left, PopMinimumResult2_1 = popMinimum(Left.left)
-				Right4 = balance(Left)
-				Left5 = PopMinimumResult2_1
-			end
-			Left4 = join(Left3, Left5, Right4)
-		end
-		return Left4, Right
+		local ConcatenateResult = concatenate(Left3, Left)
+		return ConcatenateResult, Right
 	else
 		assert(Left.measuredSize == nil, "WeightedOrderStatisticTree: cannot split a measured node")
-		local NewItemCountDelta = NewItemCount - SubtreeItemCount
+		local NewItemCountDelta = NewItemCount - NodeItemCountResult
 		local ItemCountDelta = Left.itemCount - NewItemCountDelta
-		local v1 = nil
+		local ConcatenateResult = nil
 		
 		if FFlagViewRecyclerReact084 then
-			local Left6 = Left.left
+			local Left4 = Left.left
 			local Node = NewNode(NewItemCountDelta, nil, Left.estimatedSize)
-			
-			if Left6 == nil then
-				v1 = Node
-			elseif Node == nil then
-				v1 = Left6
-			else
-				local Right10 = nil
-				local Node3 = nil
-				if Node.left == nil then
-					local Right9 = Node.right
-					Node.left = nil
-					Node.right = nil
-					refresh(Node)
-					Right10 = Right9
-					Node3 = Node
-				else
-					local PopMinimumResult2_4
-					Node.left, PopMinimumResult2_4 = popMinimum(Node.left)
-					Right10 = balance(Node)
-					Node3 = PopMinimumResult2_4
-				end
-				v1 = join(Left6, Node3, Right10)
-			end
+			ConcatenateResult = concatenate(Left4, Node)
 		else
-			local Left7 = Left.left
-			local Node1 = NewNode(NewItemCountDelta, nil)
-			
-			if Left7 == nil then
-				v1 = Node1
-			elseif Node1 == nil then
-				v1 = Left7
-			else
-				local Right5 = nil
-				local v2 = nil
-				if Node1.left == nil then
-					local Right = Node1.right
-					Node1.left = nil
-					Node1.right = nil
-					refresh(Node1)
-					Right5 = Right
-					v2 = Node1
-				else
-					local PopMinimumResult2_2
-					Node1.left, PopMinimumResult2_2 = popMinimum(Node1.left)
-					Right5 = balance(Node1)
-					v2 = PopMinimumResult2_2
-				end
-				v1 = join(Left7, v2, Right5)
-			end
+			local Left5 = Left.left
+			local Node = NewNode(NewItemCountDelta, nil)
+			ConcatenateResult = concatenate(Left5, Node)
 		end
-		local Node2 = if FFlagViewRecyclerReact084 then NewNode(ItemCountDelta, nil, Left.estimatedSize) else NewNode(ItemCountDelta, nil)
+		local Node = if FFlagViewRecyclerReact084 then NewNode(ItemCountDelta, nil, Left.estimatedSize) else NewNode(ItemCountDelta, nil)
 		local Right = Left.right
 		
-		if Node2 == nil then
-			return v1, Right
+		if Node == nil then
+			return ConcatenateResult, Right
 		end
 		if Right == nil then
-			return v1, Node2
+			return ConcatenateResult, Node
 		end
-		local Right7 = nil
-		local Right8 = nil
+		local Right5 = nil
+		local Right6 = nil
 		if Right.left == nil then
-			local Right6 = Right.right
+			local Right4 = Right.right
 			Right.left = nil
 			Right.right = nil
 			refresh(Right)
-			Right7 = Right6
-			Right8 = Right
+			Right5 = Right4
+			Right6 = Right
 		else
-			local PopMinimumResult2_3
-			Right.left, PopMinimumResult2_3 = popMinimum(Right.left)
-			Right7 = balance(Right)
-			Right8 = PopMinimumResult2_3
+			local PopMinimumResult2_1
+			Right.left, PopMinimumResult2_1 = popMinimum(Right.left)
+			Right5 = balance(Right)
+			Right6 = PopMinimumResult2_1
 		end
-		return v1, (join(Node2, Right8, Right7))
+		return ConcatenateResult, (join(Node, Right6, Right5))
 	end
 end
 
 local InsertUnitAt = nil
-InsertUnitAt = if FFlagViewRecyclerReact084 then function(Left, p1: number, p2, p3)
-	-- upvalues: NewNode (ref), InsertUnitAt (ref), balance (copy)
-	if Left == nil then
-		return NewNode(1, p2, p3)
+InsertUnitAt = if FFlagViewRecyclerReact084 then function(p1, p2: number, p3, p4)
+	-- upvalues: NewNode (ref), InsertUnitAt (ref), balance (copy), nodeItemCount (copy)
+	if p1 == nil then
+		return NewNode(1, p3, p4)
 	end
-	local Left1 = Left.left
-	local v1 = (if Left1 == nil then 0 else Left1.subtreeItemCount) + 1
+	local Left = p1.left
+	local NewNodeItemCountResult = nodeItemCount(Left) + 1
 	
-	if p1 <= v1 then
-		Left.left = InsertUnitAt(Left.left, p1, p2, p3)
+	if p2 <= NewNodeItemCountResult then
+		p1.left = InsertUnitAt(p1.left, p2, p3, p4)
 	else
-		Left.right = InsertUnitAt(Left.right, p1 - v1, p2, p3)
+		p1.right = InsertUnitAt(p1.right, p2 - NewNodeItemCountResult, p3, p4)
 	end
-	return (balance(Left))
-end else function(Left, p1: number, p2)
-	-- upvalues: NewNode (ref), InsertUnitAt (ref), balance (copy)
-	if Left == nil then
-		return NewNode(1, p2)
+	return (balance(p1))
+end else function(p1, p2: number, p3)
+	-- upvalues: NewNode (ref), InsertUnitAt (ref), balance (copy), nodeItemCount (copy)
+	if p1 == nil then
+		return NewNode(1, p3)
 	end
-	local Left1 = Left.left
-	local v1 = (if Left1 == nil then 0 else Left1.subtreeItemCount) + 1
+	local Left = p1.left
+	local NewNodeItemCountResult = nodeItemCount(Left) + 1
 	
-	if p1 <= v1 then
-		Left.left = InsertUnitAt(Left.left, p1, p2)
+	if p2 <= NewNodeItemCountResult then
+		p1.left = InsertUnitAt(p1.left, p2, p3)
 	else
-		Left.right = InsertUnitAt(Left.right, p1 - v1, p2)
+		p1.right = InsertUnitAt(p1.right, p2 - NewNodeItemCountResult, p3)
 	end
-	return (balance(Left))
+	return (balance(p1))
 end
 
-local function findMin(Left)
+local function findMin(Left) --[[ Line: 379 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: findMin (copy)
 	return if Left.left == nil then Left else findMin(Left.left)
 end
 
-local function removeUnitAt(Left, p1: number)
-	-- upvalues: removeUnitAt (copy), findMin (copy), FFlagViewRecyclerReact084 (copy), balance (copy)
-	if Left == nil then
+local function removeUnitAt(Right, A: number)
+	-- upvalues: removeUnitAt (copy), findMin (copy), FFlagViewRecyclerReact084 (copy), balance (copy), nodeItemCount (copy)
+	if Right == nil then
 		return nil
 	end
-	local Left1 = Left.left
-	local v1 = (if Left1 == nil then 0 else Left1.subtreeItemCount) + 1
+	local Left = Right.left
+	local NewNodeItemCountResult = nodeItemCount(Left) + 1
 	
-	if p1 < v1 then
-		Left.left = removeUnitAt(Left.left, p1)
-	elseif v1 < p1 then
-		Left.right = removeUnitAt(Left.right, p1 - v1)
+	if A < NewNodeItemCountResult then
+		Right.left = removeUnitAt(Right.left, A)
+	elseif NewNodeItemCountResult < A then
+		Right.right = removeUnitAt(Right.right, A - NewNodeItemCountResult)
 	else
-		if Left.left == nil then
-			return Left.right
+		if Right.left == nil then
+			return Right.right
 		end
-		if Left.right == nil then
-			return Left.left
+		if Right.right == nil then
+			return Right.left
 		end
-		local Right = Left.right
-		local Right1 = if Right.left == nil then Right else findMin(Right.left)
-		Left.measuredSize = Right1.measuredSize
+		local Right1 = Right.right
+		local Min = findMin(Right1)
+		Right.measuredSize = Min.measuredSize
 		
 		if FFlagViewRecyclerReact084 then
-			Left.estimatedSize = Right1.estimatedSize
+			Right.estimatedSize = Min.estimatedSize
 		end
-		Left.itemCount = Right1.itemCount
-		Left.right = removeUnitAt(Left.right, 1)
+		Right.itemCount = Min.itemCount
+		Right.right = removeUnitAt(Right.right, 1)
 	end
-	return (balance(Left))
+	return (balance(Right))
 end
 
-local function updateUnitAt(Left, p1: number, MeasuredSize)
-	-- upvalues: updateUnitAt (copy), refresh (copy)
+local function updateUnitAt(Left, A: number, MeasuredSize)
+	-- upvalues: updateUnitAt (copy), refresh (copy), nodeItemCount (copy)
 	if Left == nil then return end
 	local Left1 = Left.left
-	local v1 = (if Left1 == nil then 0 else Left1.subtreeItemCount) + 1
+	local NewNodeItemCountResult = nodeItemCount(Left1) + 1
 	
-	if p1 < v1 then
-		updateUnitAt(Left.left, p1, MeasuredSize)
-	elseif v1 < p1 then
-		updateUnitAt(Left.right, p1 - v1, MeasuredSize)
+	if A < NewNodeItemCountResult then
+		updateUnitAt(Left.left, A, MeasuredSize)
+	elseif NewNodeItemCountResult < A then
+		updateUnitAt(Left.right, A - NewNodeItemCountResult, MeasuredSize)
 	else
 		Left.measuredSize = MeasuredSize
 	end
@@ -598,17 +511,17 @@ local function updateUnitAt(Left, p1: number, MeasuredSize)
 end
 
 local function updateAt(Left, p1, MeasuredSize)
-	-- upvalues: updateAt (copy), refresh (copy)
+	-- upvalues: updateAt (copy), refresh (copy), nodeItemCount (copy)
 	if Left == nil then
 		return nil
 	end
 	local Left1 = Left.left
-	local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
+	local NodeItemCountResult = nodeItemCount(Left1)
 	
-	if p1 <= SubtreeItemCount then
+	if p1 <= NodeItemCountResult then
 		Left.left = updateAt(Left.left, p1, MeasuredSize)
-	elseif SubtreeItemCount + Left.itemCount < p1 then
-		Left.right = updateAt(Left.right, p1 - SubtreeItemCount - Left.itemCount, MeasuredSize)
+	elseif NodeItemCountResult + Left.itemCount < p1 then
+		Left.right = updateAt(Left.right, p1 - NodeItemCountResult - Left.itemCount, MeasuredSize)
 	else
 		assert(Left.itemCount == 1, "WeightedOrderStatisticTree: in-place update requires a unit node")
 		Left.measuredSize = MeasuredSize
@@ -619,14 +532,19 @@ local function updateAt(Left, p1, MeasuredSize)
 end
 
 local function measuredAt(Left, p1)
-	-- upvalues: measuredAt (copy)
+	-- upvalues: measuredAt (copy), nodeItemCount (copy)
 	if Left == nil then
 		return nil
+	end
+	local Left1 = Left.left
+	local NodeItemCountResult = nodeItemCount(Left1)
+	
+	if p1 <= NodeItemCountResult then
+		return measuredAt(Left.left, p1)
+	elseif NodeItemCountResult + Left.itemCount < p1 then
+		return measuredAt(Left.right, p1 - NodeItemCountResult - Left.itemCount)
 	else
-		local Left1 = Left.left
-		local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
-		
-		return if p1 <= SubtreeItemCount then measuredAt(Left.left, p1) elseif SubtreeItemCount + Left.itemCount < p1 then measuredAt(Left.right, p1 - SubtreeItemCount - Left.itemCount) else Left.measuredSize
+		return Left.measuredSize
 	end
 end
 
@@ -635,97 +553,107 @@ local estimatedAt = nil
 
 if FFlagViewRecyclerReact084 then
 	unitSizeAt = function(Left, p1, p2)
-		-- upvalues: unitSizeAt (ref), UnitSize (ref)
+		-- upvalues: unitSizeAt (ref), UnitSize (ref), nodeItemCount (copy)
 		if Left == nil then
 			return p2
+		end
+		local Left1 = Left.left
+		local NodeItemCountResult = nodeItemCount(Left1)
+		
+		if p1 <= NodeItemCountResult then
+			return unitSizeAt(Left.left, p1, p2)
+		elseif NodeItemCountResult + Left.itemCount < p1 then
+			return unitSizeAt(Left.right, p1 - NodeItemCountResult - Left.itemCount, p2)
 		else
-			local Left1 = Left.left
-			local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
-			
-			return if p1 <= SubtreeItemCount then unitSizeAt(Left.left, p1, p2) elseif SubtreeItemCount + Left.itemCount < p1 then unitSizeAt(Left.right, p1 - SubtreeItemCount - Left.itemCount, p2) else UnitSize(Left, p2)
+			return UnitSize(Left, p2)
 		end
 	end
 	
 	estimatedAt = function(Left, p1)
-		-- upvalues: estimatedAt (ref)
+		-- upvalues: estimatedAt (ref), nodeItemCount (copy)
 		if Left == nil then
 			return nil
+		end
+		local Left1 = Left.left
+		local NodeItemCountResult = nodeItemCount(Left1)
+		
+		if p1 <= NodeItemCountResult then
+			return estimatedAt(Left.left, p1)
+		elseif NodeItemCountResult + Left.itemCount < p1 then
+			return estimatedAt(Left.right, p1 - NodeItemCountResult - Left.itemCount)
 		else
-			local Left1 = Left.left
-			local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
-			
-			return if p1 <= SubtreeItemCount then estimatedAt(Left.left, p1) elseif SubtreeItemCount + Left.itemCount < p1 then estimatedAt(Left.right, p1 - SubtreeItemCount - Left.itemCount) else Left.estimatedSize
+			return Left.estimatedSize
 		end
 	end
 	
 	estimatedAt, unitSizeAt = estimatedAt, unitSizeAt
 end
 local function prefixSumUpTo(Left, p1: number, p2)
-	-- upvalues: prefixSumUpTo (copy), FFlagViewRecyclerReact084 (copy)
+	-- upvalues: prefixSumUpTo (copy), FFlagViewRecyclerReact084 (copy), nodeItemCount (copy), nodeEffectiveSum (copy)
 	if Left == nil or p1 <= 0 then
 		return 0
 	end
 	local Left1 = Left.left
-	local SubtreeItemCount = if Left1 == nil then 0 else Left1.subtreeItemCount
+	local NodeItemCountResult = nodeItemCount(Left1)
 	
-	if p1 <= SubtreeItemCount then
+	if p1 <= NodeItemCountResult then
 		return prefixSumUpTo(Left.left, p1, p2)
 	else
-		local Smallest = math.min(Left.itemCount, p1 - SubtreeItemCount)
+		local Smallest = math.min(Left.itemCount, p1 - NodeItemCountResult)
 		local Left2 = Left.left
-		local v1 = (if Left2 == nil then 0 else (if FFlagViewRecyclerReact084 then Left2.subtreeFixedSum else Left2.subtreeMeasuredSum) + (Left2.subtreeItemCount - (if FFlagViewRecyclerReact084 then Left2.subtreeFixedCount else Left2.subtreeMeasuredCount)) * p2) + (if Left.measuredSize == nil then Smallest * (FFlagViewRecyclerReact084 and Left.estimatedSize or p2) else Left.measuredSize)
+		local NewNodeEffectiveSumResult = nodeEffectiveSum(Left2, p2) + (if Left.measuredSize == nil then Smallest * (FFlagViewRecyclerReact084 and Left.estimatedSize or p2) else Left.measuredSize)
 		
-		return if p1 <= SubtreeItemCount + Left.itemCount then v1 else v1 + prefixSumUpTo(Left.right, p1 - SubtreeItemCount - Left.itemCount, p2)
+		return if p1 <= NodeItemCountResult + Left.itemCount then NewNodeEffectiveSumResult else NewNodeEffectiveSumResult + prefixSumUpTo(Left.right, p1 - NodeItemCountResult - Left.itemCount, p2)
 	end
 end
 
 local function entryAtPrefixSum(Left, p1, p2)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), entryAtPrefixSum (copy)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), entryAtPrefixSum (copy), nodeEffectiveSum (copy), nodeItemCount (copy), ownEffectiveSum (copy)
 	if Left == nil then
 		return 0, 0, 0
 	end
 	local Left1 = Left.left
-	local NewSubtreeItemCount = if Left1 == nil then 0 else (if FFlagViewRecyclerReact084 then Left1.subtreeFixedSum else Left1.subtreeMeasuredSum) + (Left1.subtreeItemCount - (if FFlagViewRecyclerReact084 then Left1.subtreeFixedCount else Left1.subtreeMeasuredCount)) * p2
+	local NodeEffectiveSumResult = nodeEffectiveSum(Left1, p2)
 	
-	if p1 < NewSubtreeItemCount then
+	if p1 < NodeEffectiveSumResult then
 		return entryAtPrefixSum(Left.left, p1, p2)
 	end
 	local Left2 = Left.left
-	local SubtreeItemCount = if Left2 == nil then 0 else Left2.subtreeItemCount
-	local ScaledItemCount = if Left.measuredSize == nil then Left.itemCount * (FFlagViewRecyclerReact084 and Left.estimatedSize or p2) else Left.measuredSize
+	local NodeItemCountResult = nodeItemCount(Left2)
+	local OwnEffectiveSumResult = ownEffectiveSum(Left, p2)
 	
-	if p1 >= NewSubtreeItemCount + ScaledItemCount then
-		local EntryAtPrefixSumResult, EntryAtPrefixSumResult2, EntryAtPrefixSumResult3 = entryAtPrefixSum(Left.right, p1 - NewSubtreeItemCount - ScaledItemCount, p2)
+	if not (p1 < NodeEffectiveSumResult + OwnEffectiveSumResult) then
+		local EntryAtPrefixSumResult, EntryAtPrefixSumResult2, EntryAtPrefixSumResult3 = entryAtPrefixSum(Left.right, p1 - NodeEffectiveSumResult - OwnEffectiveSumResult, p2)
 		
 		if EntryAtPrefixSumResult == 0 then
 			return 0, 0, 0
 		else
-			return SubtreeItemCount + Left.itemCount + EntryAtPrefixSumResult, NewSubtreeItemCount + ScaledItemCount + EntryAtPrefixSumResult2, EntryAtPrefixSumResult3
+			return NodeItemCountResult + Left.itemCount + EntryAtPrefixSumResult, NodeEffectiveSumResult + OwnEffectiveSumResult + EntryAtPrefixSumResult2, EntryAtPrefixSumResult3
 		end
 	elseif Left.measuredSize ~= nil then
-		return SubtreeItemCount + 1, NewSubtreeItemCount, Left.measuredSize
+		return NodeItemCountResult + 1, NodeEffectiveSumResult, Left.measuredSize
 	else
 		local EstimatedSize = if FFlagViewRecyclerReact084 then Left.estimatedSize or p2 else nil
-		local Floored = math.floor((p1 - NewSubtreeItemCount) / (if FFlagViewRecyclerReact084 then EstimatedSize else p2))
-		local NewSubtreeItemCount1 = SubtreeItemCount + Floored + 1
-		local NewNewSubtreeItemCount = NewSubtreeItemCount + Floored * (if FFlagViewRecyclerReact084 then EstimatedSize else p2)
+		local FlooredNodeEffectiveSumResult = math.floor((p1 - NodeEffectiveSumResult) / (if FFlagViewRecyclerReact084 then EstimatedSize else p2))
+		local NewNodeItemCountResult = NodeItemCountResult + FlooredNodeEffectiveSumResult + 1
+		local NewNodeEffectiveSumResult = NodeEffectiveSumResult + FlooredNodeEffectiveSumResult * (if FFlagViewRecyclerReact084 then EstimatedSize else p2)
 		
 		if FFlagViewRecyclerReact084 then
-			return NewSubtreeItemCount1, NewNewSubtreeItemCount, EstimatedSize
+			return NewNodeItemCountResult, NewNodeEffectiveSumResult, EstimatedSize
 		else
-			return NewSubtreeItemCount1, NewNewSubtreeItemCount, p2
+			return NewNodeItemCountResult, NewNodeEffectiveSumResult, p2
 		end
 	end
 end
 
 local function fillRangeFromNode(Left, ItemCountDelta, p1, p2: number, p3: number, p4, p5)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), fillRangeFromNode (copy), UnitSize (ref)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), fillRangeFromNode (copy), UnitSize (ref), nodeItemCount (copy), nodeEffectiveSum (copy), ownEffectiveSum (copy)
 	if Left == nil then return end
 	local Left1 = Left.left
-	local NewItemCountDelta = ItemCountDelta + (if Left1 == nil then 0 else Left1.subtreeItemCount) + 1
+	local NewItemCountDelta = ItemCountDelta + nodeItemCount(Left1) + 1
 	local NewItemCountDeltaDelta = NewItemCountDelta + Left.itemCount - 1
 	local Left2 = Left.left
-	local v1 = p1 + (if Left2 == nil then 0 else (if FFlagViewRecyclerReact084 then Left2.subtreeFixedSum else Left2.subtreeMeasuredSum) + (Left2.subtreeItemCount - (if FFlagViewRecyclerReact084 then Left2.subtreeFixedCount else Left2.subtreeMeasuredCount)) * p4)
+	local NewNodeEffectiveSumResult = p1 + nodeEffectiveSum(Left2, p4)
 	
 	if p2 < NewItemCountDelta then
 		fillRangeFromNode(Left.left, ItemCountDelta, p1, p2, p3, p4, p5)
@@ -737,18 +665,18 @@ local function fillRangeFromNode(Left, ItemCountDelta, p1, p2: number, p3: numbe
 		local UnitSizeResult = if FFlagViewRecyclerReact084 then UnitSize(Left, p4) else Left.measuredSize or p4
 		for i = Largest, Smallest do
 			local NewI = i - p2 + 1
-			local v2 = p5[NewI]
+			local v1 = p5[NewI]
 			
-			if v2 == nil then
-				v2 = { startOffset = 0, length = 0 }
-				p5[NewI] = v2
+			if v1 == nil then
+				v1 = { startOffset = 0, length = 0 }
+				p5[NewI] = v1
 			end
-			v2.startOffset = v1 + (i - NewItemCountDelta) * UnitSizeResult
-			v2.length = UnitSizeResult
+			v1.startOffset = NewNodeEffectiveSumResult + (i - NewItemCountDelta) * UnitSizeResult
+			v1.length = UnitSizeResult
 		end
 	end
 	if NewItemCountDeltaDelta < p3 then
-		fillRangeFromNode(Left.right, NewItemCountDeltaDelta, v1 + (if Left.measuredSize == nil then Left.itemCount * (FFlagViewRecyclerReact084 and Left.estimatedSize or p4) else Left.measuredSize), p2, p3, p4, p5)
+		fillRangeFromNode(Left.right, NewItemCountDeltaDelta, NewNodeEffectiveSumResult + ownEffectiveSum(Left, p4), p2, p3, p4, p5)
 	end
 end
 
@@ -757,11 +685,11 @@ local function buildBalanced(p6, p7, p8)
 	if p8 < p7 then
 		return nil
 	else
-		local v3 = (p7 + p8) // 2
-		local v4 = p6[v3]
-		local Node = if FFlagViewRecyclerReact084 then NewNode(v4.itemCount, v4.measuredSize, v4.estimatedSize) else NewNode(v4.itemCount, v4.measuredSize)
-		Node.left = buildBalanced(p6, p7, v3 - 1)
-		Node.right = buildBalanced(p6, v3 + 1, p8)
+		local A = (p7 + p8) // 2
+		local v2 = p6[A]
+		local Node = if FFlagViewRecyclerReact084 then NewNode(v2.itemCount, v2.measuredSize, v2.estimatedSize) else NewNode(v2.itemCount, v2.measuredSize)
+		Node.left = buildBalanced(p6, p7, A - 1)
+		Node.right = buildBalanced(p6, A + 1, p8)
 		refresh(Node)
 		
 		return Node
@@ -779,37 +707,37 @@ local function appendToArray(Left, List, p6)
 	appendToArray(Left.right, List, p6)
 end
 
-WeightedOrderStatisticTreeModule.newNode = NewNode
-WeightedOrderStatisticTreeModule.refresh = refresh
-WeightedOrderStatisticTreeModule.balance = balance
-WeightedOrderStatisticTreeModule.join = join
-WeightedOrderStatisticTreeModule.popMinimum = popMinimum
-WeightedOrderStatisticTreeModule.popMaximum = popMaximum
-WeightedOrderStatisticTreeModule.concatenate = concatenate
-WeightedOrderStatisticTreeModule.splitByItems = splitByItems
-WeightedOrderStatisticTreeModule.insertUnitAt = InsertUnitAt
-WeightedOrderStatisticTreeModule.removeUnitAt = removeUnitAt
-WeightedOrderStatisticTreeModule.updateUnitAt = updateUnitAt
-WeightedOrderStatisticTreeModule.updateAt = updateAt
-WeightedOrderStatisticTreeModule.measuredAt = measuredAt
+Module.newNode = NewNode
+Module.refresh = refresh
+Module.balance = balance
+Module.join = join
+Module.popMinimum = popMinimum
+Module.popMaximum = popMaximum
+Module.concatenate = concatenate
+Module.splitByItems = splitByItems
+Module.insertUnitAt = InsertUnitAt
+Module.removeUnitAt = removeUnitAt
+Module.updateUnitAt = updateUnitAt
+Module.updateAt = updateAt
+Module.measuredAt = measuredAt
 
 if FFlagViewRecyclerReact084 then
-	WeightedOrderStatisticTreeModule.estimatedAt = estimatedAt
-	WeightedOrderStatisticTreeModule.unitSize = UnitSize
-	WeightedOrderStatisticTreeModule.unitSizeAt = unitSizeAt
+	Module.estimatedAt = estimatedAt
+	Module.unitSize = UnitSize
+	Module.unitSizeAt = unitSizeAt
 end
-WeightedOrderStatisticTreeModule.prefixSumUpTo = prefixSumUpTo
-WeightedOrderStatisticTreeModule.entryAtPrefixSum = entryAtPrefixSum
-WeightedOrderStatisticTreeModule.fillRangeFromNode = fillRangeFromNode
-WeightedOrderStatisticTreeModule.buildBalanced = buildBalanced
-WeightedOrderStatisticTreeModule.appendToArray = appendToArray
-WeightedOrderStatisticTreeModule.nodeItemCount = nodeItemCount
-WeightedOrderStatisticTreeModule.nodeMeasuredCount = nodeMeasuredCount
+Module.prefixSumUpTo = prefixSumUpTo
+Module.entryAtPrefixSum = entryAtPrefixSum
+Module.fillRangeFromNode = fillRangeFromNode
+Module.buildBalanced = buildBalanced
+Module.appendToArray = appendToArray
+Module.nodeItemCount = nodeItemCount
+Module.nodeMeasuredCount = nodeMeasuredCount
 
 if FFlagViewRecyclerReact084 then
-	WeightedOrderStatisticTreeModule.nodeFixedCount = NodeFixedCount
+	Module.nodeFixedCount = NodeFixedCount
 end
-WeightedOrderStatisticTreeModule.nodeCount = nodeCount
-WeightedOrderStatisticTreeModule.nodeEffectiveSum = nodeEffectiveSum
+Module.nodeCount = nodeCount
+Module.nodeEffectiveSum = nodeEffectiveSum
 
-return WeightedOrderStatisticTreeModule
+return Module

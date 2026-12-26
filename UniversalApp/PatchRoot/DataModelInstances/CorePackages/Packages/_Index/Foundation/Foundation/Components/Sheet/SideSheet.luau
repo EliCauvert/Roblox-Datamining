@@ -1,10 +1,14 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
+local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
 local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
 local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
@@ -36,28 +40,28 @@ local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local ImageModule = require(Foundation.Components.Image)
 local ViewModule = require(Foundation.Components.View)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
-local config = {
+local Map = {
 	[DialogSizeModule.Medium] = { TARGET_WIDTH = 0.4, MIN = 360, MAX = 440 },
 	[DialogSizeModule.Large] = { TARGET_WIDTH = 0.5, MIN = 440, MAX = 640 }
 }
-local config1 = {
+local Data = {
 	testId = "--foundation-sheet",
 	size = DialogSizeModule.Medium
 }
-local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
-local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
+local ShadowImage = ConstantsModule.SHADOW_IMAGE
+local ShadowSize = ConstantsModule.SHADOW_SIZE
 
 local function DrawerSideSheet(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseScreenSizeModule (copy), UseOverlayModule (copy), UseHardwareInsetsModule (copy), config (copy), ReactModule (copy), ChildrenHasFullBleedModule (copy), DashModule (copy), SheetTypeModule (copy), InternalDrawerModule (copy), InternalDrawerSideModule (copy), InternalDrawerBackdropModule (copy), InternalDrawerLayoutModule (copy), InternalDrawerShadowModule (copy), ViewModule (copy), SheetContextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseScreenSizeModule (copy), UseOverlayModule (copy), UseHardwareInsetsModule (copy), Map (copy), ReactModule (copy), ChildrenHasFullBleedModule (copy), DashModule (copy), SheetTypeModule (copy), InternalDrawerModule (copy), InternalDrawerSideModule (copy), InternalDrawerBackdropModule (copy), InternalDrawerLayoutModule (copy), InternalDrawerShadowModule (copy), ViewModule (copy), SheetContextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local UseScreenSizeModuleResult = UseScreenSizeModule()
 	local UseHardwareInsetsModuleResult = UseHardwareInsetsModule((UseOverlayModule()))
 	local IsDisplaySizeMatch = WithDefaultsModuleResult.displaySize == Enum.DisplaySize.Small
 	local Right = if IsDisplaySizeMatch then UseHardwareInsetsModuleResult.right else 0
-	local Entry = config[WithDefaultsModuleResult.size]
-	local ClampedValue = math.clamp(UseScreenSizeModuleResult.X * Entry.TARGET_WIDTH, Entry.MIN * UseTokensModuleResult.Config.UI.Scale, Entry.MAX * UseTokensModuleResult.Config.UI.Scale)
+	local Entry = Map[WithDefaultsModuleResult.size]
+	local ClampedX = math.clamp(UseScreenSizeModuleResult.X * Entry.TARGET_WIDTH, Entry.MIN * UseTokensModuleResult.Config.UI.Scale, Entry.MAX * UseTokensModuleResult.Config.UI.Scale)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(true)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
@@ -78,6 +82,37 @@ local function DrawerSideSheet(p1, Ref)
 	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(0)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: DashModule (upval), UseBindingResult (copy), UseBindingResult2 (copy), UseBindingResult4 (copy), UseBindingResult2_3 (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), ChildrenHasFullBleedModuleResult (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), UseResult (copy), IsDisplaySizeMatch (copy), SheetTypeModule (upval), WithDefaultsModuleResult (copy), UseRefResult (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
+		return {
+			actionsHeight = 0,
+			sheetHeightAvailable = 0,
+			safeAreaPadding = 0,
+			bottomPadding = 0,
+			innerScrollingEnabled = true,
+			setActionsHeight = DashModule.noop,
+			hasActionsDivider = UseBindingResult,
+			setHasActionsDivider = UseBindingResult2,
+			setSheetHeightAvailable = DashModule.noop,
+			innerScrollY = UseBindingResult4,
+			setInnerScrollY = UseBindingResult2_3,
+			hasHeader = UseBindingResult1,
+			setHasHeader = UseBindingResult2_1,
+			hasFullBleed = ChildrenHasFullBleedModuleResult,
+			fullBleedHeight = UseBindingResult3,
+			setFullBleedHeight = UseBindingResult2_2,
+			closeSheet = UseResult,
+			hasRadius = not IsDisplaySizeMatch,
+			sheetType = SheetTypeModule.Side,
+			testId = WithDefaultsModuleResult.testId,
+			closeAffordanceRef = UseRefResult,
+			contentStartRef = UseStateResult1,
+			setContentStartRef = UseStateResult2_1
+		}
+	end, {
+		WithDefaultsModuleResult.testId, UseResult, UseStateResult1, UseRefResult,
+		ChildrenHasFullBleedModuleResult, IsDisplaySizeMatch
+	})
 	
 	return ReactModule.createElement(InternalDrawerModule, {
 		backgroundColor = "bg-surface-100",
@@ -88,7 +123,7 @@ local function DrawerSideSheet(p1, Ref)
 		onCloseComplete = WithDefaultsModuleResult.onClose,
 		side = InternalDrawerSideModule.End,
 		backdrop = InternalDrawerBackdropModule.Dismissible,
-		width = ClampedValue,
+		width = ClampedX,
 		outerBleed = Right,
 		layout = if IsDisplaySizeMatch then InternalDrawerLayoutModule.FullBleed else InternalDrawerLayoutModule.Inset,
 		shadow = InternalDrawerShadowModule.Overlay300,
@@ -96,39 +131,7 @@ local function DrawerSideSheet(p1, Ref)
 		ref = Ref
 	}, {
 		Content = ReactModule.createElement(ViewModule, { tag = "size-full" }, {
-			Body = ReactModule.createElement(ViewModule, { tag = "col items-center size-full-full clip" }, ReactModule.createElement(SheetContextModule.Provider, {
-				value = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), UseBindingResult (copy), UseBindingResult2 (copy), UseBindingResult4 (copy), UseBindingResult2_3 (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), ChildrenHasFullBleedModuleResult (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), UseResult (copy), IsDisplaySizeMatch (copy), SheetTypeModule (upval), WithDefaultsModuleResult (copy), UseRefResult (copy), UseStateResult1 (copy), UseStateResult2_1 (copy)
-					return {
-						actionsHeight = 0,
-						sheetHeightAvailable = 0,
-						safeAreaPadding = 0,
-						bottomPadding = 0,
-						innerScrollingEnabled = true,
-						setActionsHeight = DashModule.noop,
-						hasActionsDivider = UseBindingResult,
-						setHasActionsDivider = UseBindingResult2,
-						setSheetHeightAvailable = DashModule.noop,
-						innerScrollY = UseBindingResult4,
-						setInnerScrollY = UseBindingResult2_3,
-						hasHeader = UseBindingResult1,
-						setHasHeader = UseBindingResult2_1,
-						hasFullBleed = ChildrenHasFullBleedModuleResult,
-						fullBleedHeight = UseBindingResult3,
-						setFullBleedHeight = UseBindingResult2_2,
-						closeSheet = UseResult,
-						hasRadius = not IsDisplaySizeMatch,
-						sheetType = SheetTypeModule.Side,
-						testId = WithDefaultsModuleResult.testId,
-						closeAffordanceRef = UseRefResult,
-						contentStartRef = UseStateResult1,
-						setContentStartRef = UseStateResult2_1
-					}
-				end, {
-					WithDefaultsModuleResult.testId, UseResult, UseStateResult1, UseRefResult,
-					ChildrenHasFullBleedModuleResult, IsDisplaySizeMatch
-				})
-			}, WithDefaultsModuleResult.children)),
+			Body = ReactModule.createElement(ViewModule, { tag = "col items-center size-full-full clip" }, ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult }, WithDefaultsModuleResult.children)),
 			CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
 				onActivated = UseResult,
 				action = ActionAffordanceActionModule.Dismiss,
@@ -158,15 +161,15 @@ local function DrawerSideSheet(p1, Ref)
 end
 
 local function SideSheet(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseHardwareInsetsModule (copy), UseScreenSizeModule (copy), config (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ReactRobloxModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), BackdropModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseHardwareInsetsModule (copy), UseScreenSizeModule (copy), Map (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ReactRobloxModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), ShadowImage (copy), ShadowSize (copy), BackdropModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local ReducedMotion = UsePreferencesModule().reducedMotion
 	local Right: number = UseHardwareInsetsModule(UseOverlayModuleResult).right
 	local IsDisplaySizeMatch = WithDefaultsModuleResult.displaySize == Enum.DisplaySize.Small
-	local ClampedValue = math.clamp(UseScreenSizeModule().X * config[WithDefaultsModuleResult.size].TARGET_WIDTH, config[WithDefaultsModuleResult.size].MIN * UseTokensModuleResult.Config.UI.Scale, config[WithDefaultsModuleResult.size].MAX * UseTokensModuleResult.Config.UI.Scale)
+	local ClampedX = math.clamp(UseScreenSizeModule().X * Map[WithDefaultsModuleResult.size].TARGET_WIDTH, Map[WithDefaultsModuleResult.size].MIN * UseTokensModuleResult.Config.UI.Scale, Map[WithDefaultsModuleResult.size].MAX * UseTokensModuleResult.Config.UI.Scale)
 	local Medium = UseTokensModuleResult.Padding.Medium
 	local UseRefResult = ReactModule.useRef(false)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction(1, function()
@@ -185,20 +188,18 @@ local function SideSheet(p1, Ref)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), OtterModule (upval), ClampedValue (copy), UseAnimatedBindingResult2 (copy), UseTokensModuleResult (copy)
+		-- upvalues: ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), OtterModule (upval), ClampedX (copy), UseAnimatedBindingResult2 (copy), UseTokensModuleResult (copy)
 		if ReducedMotion then
-			UseAnimatedBindingResult2_1((OtterModule.instant(ClampedValue)))
+			UseAnimatedBindingResult2_1((OtterModule.instant(ClampedX)))
 			UseAnimatedBindingResult2((OtterModule.instant(0)))
-			
-			return
 		else
-			UseAnimatedBindingResult2_1(OtterModule.ease(ClampedValue, {
+			UseAnimatedBindingResult2_1(OtterModule.ease(ClampedX, {
 				easingStyle = UseTokensModuleResult.Ease.StandardOut,
 				duration = UseTokensModuleResult.Time.Time_300
 			}))
 			UseAnimatedBindingResult2(OtterModule.ease(0, { duration = UseTokensModuleResult.Time.Time_100 }))
 		end
-	end, { ClampedValue, ReducedMotion })
+	end, { ClampedX, ReducedMotion })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), OtterModule (upval), Negated (copy), UseAnimatedBindingResult2 (copy), UseTokensModuleResult (copy)
 		if UseRefResult.current then return end
@@ -206,8 +207,6 @@ local function SideSheet(p1, Ref)
 			UseRefResult.current = true
 			UseAnimatedBindingResult2_1(OtterModule.instant(Negated))
 			UseAnimatedBindingResult2(OtterModule.instant(1))
-			
-			return
 		else
 			UseAnimatedBindingResult2_1(OtterModule.ease(Negated, {
 				easingStyle = UseTokensModuleResult.Ease.StandardIn,
@@ -221,7 +220,7 @@ local function SideSheet(p1, Ref)
 		-- upvalues: UseResult (copy)
 		return { close = UseResult }
 	end, {})
-	local _UDim2 = UDim2.new(0, ClampedValue + (if IsDisplaySizeMatch then Right else 0), 1, if IsDisplaySizeMatch then 0 else -Medium * 2)
+	local _UDim2 = UDim2.new(0, ClampedX + (if IsDisplaySizeMatch then Right else 0), 1, if IsDisplaySizeMatch then 0 else -Medium * 2)
 	local MapResult = UseAnimatedBindingResult1:map(function(p2): UDim2
 		-- upvalues: IsDisplaySizeMatch (copy), Medium (copy)
 		return UDim2.new(1, if IsDisplaySizeMatch then -p2 else -(p2 + Medium), 0, if IsDisplaySizeMatch then 0 else Medium)
@@ -308,15 +307,15 @@ local function SideSheet(p1, Ref)
 		}),
 		Shadow = ReactModule.createElement(ImageModule, {
 			ZIndex = 2,
-			Image = SHADOWIMAGE,
-			Size = _UDim2 + UDim2.fromOffset(SHADOWSIZE * 2, SHADOWSIZE * 2),
+			Image = ShadowImage,
+			Size = _UDim2 + UDim2.fromOffset(ShadowSize * 2, ShadowSize * 2),
 			Position = MapResult:map(function(p2): UDim2
-				-- upvalues: SHADOWSIZE (upval)
-				return p2 + UDim2.fromOffset(-SHADOWSIZE, -SHADOWSIZE)
+				-- upvalues: ShadowSize (upval)
+				return p2 + UDim2.fromOffset(-ShadowSize, -ShadowSize)
 			end),
 			slice = {
 				scale = 2,
-				center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE + 1, SHADOWSIZE + 1)
+				center = Rect.new(ShadowSize, ShadowSize, ShadowSize + 1, ShadowSize + 1)
 			},
 			imageStyle = UseTokensModuleResult.Color.Extended.Black.Black_10
 		}),

@@ -1,4 +1,7 @@
-﻿local RunService = game:GetService("RunService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent.Parent
 local RoactModule = require(Parent.Parent.Roact)
 local TModule = require(Parent.Parent.t)

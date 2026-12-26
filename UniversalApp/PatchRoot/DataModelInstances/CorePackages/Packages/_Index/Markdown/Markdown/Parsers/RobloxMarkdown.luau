@@ -1,6 +1,10 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
+local Parent = Markdown.Parent
 local _ = require(Markdown.Adapter)
-local CommonMarkModule = require(Markdown.Parent.CommonMark)
+local CommonMarkModule = require(Parent.CommonMark)
 local FlagsModule = require(Markdown.Flags)
 local FormattingTagsExtensionModule = require(Markdown.Parsers.FormattingTags.FormattingTagsExtension)
 local _ = require(Markdown.Types)
@@ -16,7 +20,7 @@ local Frozen1 = table.freeze({
 	"Code", "BackslashEscape", "Emphasis", "Link", "Image", "HardLineBreak"
 })
 local Frozen2 = table.freeze(FormattingTagsExtensionModule.create({ parseTags = true, maxNesting = 32 }))
-local List = {
+local Frozens = {
 	table.freeze(require(script.NoNestedQuote).extension()),
 	table.freeze(CommonMarkModule.Ext.Gfm.Strikethrough.StrikethroughExtension.builder():requireTwoTildes(false):build()),
 	table.freeze(require(script.Underline.UnderlineExtension).create()),
@@ -24,9 +28,9 @@ local List = {
 }
 
 if FlagsModule.FFlagMarkdownFormattingTags then
-	table.insert(List, Frozen2)
+	table.insert(Frozens, Frozen2)
 end
-local Frozen3 = table.freeze(List)
+local Frozen3 = table.freeze(Frozens)
 local ParserModule = CreateParserModule({
 	extensions = Frozen3,
 	parserOptions = {
@@ -38,7 +42,7 @@ local ParserModule = CreateParserModule({
 	}
 })
 local Frozen4 = table.freeze({ extensions = Frozen3 })
-local RobloxMarkdownModule = {
+local Module = {
 	parseOptions = ParserModule.parseOptions,
 	renderOptions = Frozen4,
 	formattingTagsExtension = Frozen2,
@@ -52,14 +56,14 @@ local RobloxMarkdownModule = {
 	end
 }
 
-function RobloxMarkdownModule.safeParse(p1, p2)
-	-- upvalues: RobloxMarkdownModule (copy)
-	return pcall(RobloxMarkdownModule.parse, p1, p2)
+function Module.safeParse(p1, p2)
+	-- upvalues: Module (copy)
+	return pcall(Module.parse, p1, p2)
 end
 
-function RobloxMarkdownModule.renderHtml(p1)
+function Module.renderHtml(p1)
 	-- upvalues: CommonMarkModule (copy), Frozen4 (copy)
 	return CommonMarkModule.renderHtml(p1, Frozen4)
 end
 
-return RobloxMarkdownModule
+return Module

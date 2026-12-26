@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 17.6ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
@@ -89,20 +92,20 @@ function GenericSlider.onMoveStep(p1, p2, p3)
 	local IsMagnitudeAbove = Position.Magnitude > 0.2
 	local Floored = 0
 	p1.totalMoveTime += p3
-	local v1 = nil
-	local v2 = nil
-	local v3 = nil
+	local A = nil
+	local B = nil
+	local C = nil
 	
 	if IsMagnitudeAbove then
-		v1 = if Position.x > 0 then 1 else -1
-		v2 = 0.2
-		v3 = 12
+		A = if Position.x > 0 then 1 else -1
+		B = 0.2
+		C = 12
 	else
-		v1 = (if p2[Enum.KeyCode.DPadLeft].UserInputState == Enum.UserInputState.Begin then -1 else 0) + (if p2[Enum.KeyCode.DPadRight].UserInputState == Enum.UserInputState.Begin then 1 else 0)
-		v2 = 0.5
-		v3 = 8
+		A = (if p2[Enum.KeyCode.DPadLeft].UserInputState == Enum.UserInputState.Begin then -1 else 0) + (if p2[Enum.KeyCode.DPadRight].UserInputState == Enum.UserInputState.Begin then 1 else 0)
+		B = 0.5
+		C = 8
 	end
-	if v1 == 0 then
+	if A == 0 then
 		p1.totalMoveTime = 0
 		p1.isFirstMove = true
 	elseif p1.isFirstMove then
@@ -110,30 +113,28 @@ function GenericSlider.onMoveStep(p1, p2, p3)
 		p1.totalMoveTime = 0
 		p1.unhandledTime = 0
 		Floored = 1
-	elseif v2 < p1.totalMoveTime then
-		local NewLargest = p3 - math.max(v2 - p1.totalMoveTime - p3, 0) + p1.unhandledTime
-		Floored = math.floor(v3 * NewLargest)
-		p1.unhandledTime = NewLargest - Floored / v3
+	elseif B < p1.totalMoveTime then
+		local NewLargest = p3 - math.max(B - p1.totalMoveTime - p3, 0) + p1.unhandledTime
+		Floored = math.floor(C * NewLargest)
+		p1.unhandledTime = NewLargest - Floored / C
 	else
 		Floored = 0
 		p1.unhandledTime = 0
 	end
 	if Floored > 0 then
-		p1:processGamepadInput(v1, Floored)
+		p1:processGamepadInput(A, Floored)
 	end
 end
 
 function GenericSlider.processGamepadInput(p1, p2, Floored)
 	if p1:hasTwoKnobs() then
 		p1:processTwoKnobGamepadInput(p2, Floored)
-		
-		return
 	else
 		p1:processOneKnobGamepadInput(p2, Floored)
 	end
 end
 
-function GenericSlider.processTwoKnobGamepadInput(p1, p2, p3)
+function GenericSlider.processTwoKnobGamepadInput(p1, p2, Scale)
 	local ScaledStepInterval = p1.props.stepInterval * p2
 	local LowerValue = p1.props.lowerValue
 	local UpperValue = p1.props.upperValue
@@ -158,10 +159,10 @@ function GenericSlider.processTwoKnobGamepadInput(p1, p2, p3)
 		p1:setState({ processingGamepad = true })
 	end
 	if p1.state.lowerKnobIsSelected then
-		local Largest = math.max(math.min(LowerValue + ScaledStepInterval * p3, p1.props.max), p1.props.min)
+		local Largest = math.max(math.min(LowerValue + ScaledStepInterval * Scale, p1.props.max), p1.props.min)
 		LowerValue = if UpperValue >= Largest then Largest else UpperValue
 	elseif p1.state.upperKnobIsSelected then
-		local Largest = math.max(math.min(UpperValue + ScaledStepInterval * p3, p1.props.max), p1.props.min)
+		local Largest = math.max(math.min(UpperValue + ScaledStepInterval * Scale, p1.props.max), p1.props.min)
 		UpperValue = if LowerValue <= Largest then Largest else LowerValue
 	end
 	if UpperValue ~= p1.props.upperValue or LowerValue ~= p1.props.lowerValue then
@@ -169,12 +170,12 @@ function GenericSlider.processTwoKnobGamepadInput(p1, p2, p3)
 	end
 end
 
-function GenericSlider.processOneKnobGamepadInput(p1, p2, p3)
-	local ScaledStepInterval = p1.props.stepInterval * p2
+function GenericSlider.processOneKnobGamepadInput(p1, Scale, Scale1)
+	local ScaledStepInterval = p1.props.stepInterval * Scale
 	local LowerValue = p1.props.lowerValue
 	
 	if p1.state.lowerKnobIsSelected then
-		LowerValue = math.max(math.min(LowerValue + ScaledStepInterval * p3, p1.props.max), p1.props.min)
+		LowerValue = math.max(math.min(LowerValue + ScaledStepInterval * Scale1, p1.props.max), p1.props.min)
 	end
 	if LowerValue ~= p1.props.lowerValue then
 		p1.props.onValueChanged(LowerValue)
@@ -183,28 +184,32 @@ end
 
 function GenericSlider.renderTrack(p1, Size, HasTwoKnobs, XScale)
 	-- upvalues: RoactModule (copy), ImageSetComponentModule (copy)
-	return if p1.props.customTrack then p1.props.customTrack else RoactModule.createElement(ImageSetComponentModule.Label, {
-		BackgroundTransparency = 1,
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		ImageColor3 = p1.props.trackColor,
-		ImageTransparency = p1.props.trackTransparency,
-		Image = p1.props.trackImage,
-		Size = UDim2.new(1, 0, 0, 4),
-		Position = UDim2.fromScale(0.5, 0.5),
-		ScaleType = Enum.ScaleType.Slice,
-		SliceCenter = p1.props.trackSliceCenter
-	}, {
-		TrackFill = RoactModule.createElement(ImageSetComponentModule.Label, {
+	if p1.props.customTrack then
+		return p1.props.customTrack
+	else
+		return RoactModule.createElement(ImageSetComponentModule.Label, {
 			BackgroundTransparency = 1,
-			ImageColor3 = p1.props.trackFillColor,
-			ImageTransparency = p1.props.trackFillTransparency,
-			Image = p1.props.trackFillImage,
-			Size = Size,
-			Position = HasTwoKnobs and UDim2.new(XScale, 0, 0, 0) or UDim2.new(0, 0, 0, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			ImageColor3 = p1.props.trackColor,
+			ImageTransparency = p1.props.trackTransparency,
+			Image = p1.props.trackImage,
+			Size = UDim2.new(1, 0, 0, 4),
+			Position = UDim2.fromScale(0.5, 0.5),
 			ScaleType = Enum.ScaleType.Slice,
-			SliceCenter = p1.props.trackFillSliceCenter
+			SliceCenter = p1.props.trackSliceCenter
+		}, {
+			TrackFill = RoactModule.createElement(ImageSetComponentModule.Label, {
+				BackgroundTransparency = 1,
+				ImageColor3 = p1.props.trackFillColor,
+				ImageTransparency = p1.props.trackFillTransparency,
+				Image = p1.props.trackFillImage,
+				Size = Size,
+				Position = HasTwoKnobs and UDim2.new(XScale, 0, 0, 0) or UDim2.new(0, 0, 0, 0),
+				ScaleType = Enum.ScaleType.Slice,
+				SliceCenter = p1.props.trackFillSliceCenter
+			})
 		})
-	})
+	end
 end
 
 function GenericSlider.wrapKnobWithBorder(p1, Element, Position)
@@ -254,8 +259,6 @@ function GenericSlider.renderUpperKnob(p1, Position, LowerKnobIsSelected, HasTwo
 			-- upvalues: p1 (copy)
 			if not p1.props.isDisabled then
 				p1:onInputBegan(Input, true)
-				
-				return
 			end
 		end,
 		inputBindings = {
@@ -279,7 +282,11 @@ function GenericSlider.renderUpperKnob(p1, Position, LowerKnobIsSelected, HasTwo
 		}
 	})
 	
-	return if p1.props.customKnobBorderSize and p1.props.customKnobBorderSize > 0 then p1:wrapKnobWithBorder(Element, Position) else Element
+	if p1.props.customKnobBorderSize and p1.props.customKnobBorderSize > 0 then
+		return p1:wrapKnobWithBorder(Element, Position)
+	else
+		return Element
+	end
 end
 
 function GenericSlider.renderLowerKnob(p1, Position, LowerKnobIsSelected, HasTwoKnobs, _)
@@ -329,13 +336,15 @@ function GenericSlider.renderLowerKnob(p1, Position, LowerKnobIsSelected, HasTwo
 			-- upvalues: p1 (copy)
 			if not p1.props.isDisabled then
 				p1:onInputBegan(Input, true)
-				
-				return
 			end
 		end
 	})
 	
-	return if p1.props.customKnobBorderSize and p1.props.customKnobBorderSize > 0 then p1:wrapKnobWithBorder(Element, Position) else Element
+	if p1.props.customKnobBorderSize and p1.props.customKnobBorderSize > 0 then
+		return p1:wrapKnobWithBorder(Element, Position)
+	else
+		return Element
+	end
 end
 
 function GenericSlider.renderKnobShadow(p1, ImageTransparency, Position)
@@ -377,8 +386,6 @@ function GenericSlider.render(p1)
 				-- upvalues: p1 (upval)
 				if not p1.props.isDisabled then
 					p1:onInputBegan(Input, false)
-					
-					return
 				end
 			end,
 			[RoactModule.Ref] = p1.rootRef,
@@ -411,8 +418,6 @@ function GenericSlider.didMount(p1)
 		if Current:IsDescendantOf(game) then
 			Connection:Disconnect()
 			p1.canUseUserInputService = Current:FindFirstAncestorWhichIsA("PluginGui") == nil
-			
-			return
 		end
 	end)
 	
@@ -457,8 +462,6 @@ function GenericSlider.onInputBegan(p1, Input, p2)
 	if UserInputType ~= Enum.UserInputType.Touch or p2 then
 		p1:processDrag(Input.Position.X)
 		p1:startListeningForDrag()
-		
-		return
 	end
 end
 
@@ -477,8 +480,6 @@ function GenericSlider.startListeningForDrag(p1)
 			if UserInputType ~= Enum.UserInputType.MouseMovement and UserInputType ~= Enum.UserInputType.Touch then return end
 			if Input.UserInputState == Enum.UserInputState.Change then
 				p1:processDrag(Input.Position.X)
-				
-				return
 			end
 		end
 		
@@ -554,8 +555,6 @@ end
 function GenericSlider.processDrag(p1, X)
 	if p1:hasTwoKnobs() then
 		p1:processTwoKnobDrag(X)
-		
-		return
 	else
 		p1:processOneKnobDrag(X)
 	end
@@ -639,8 +638,10 @@ end
 
 return RoactModule.forwardRef(function(p1, ImageButtonRef)
 	-- upvalues: UseCursorByTypeModule (copy), CursorTypeModule (copy), CryoModule (copy), RoactModule (copy), GenericSlider (copy)
-	return RoactModule.createElement(GenericSlider, CryoModule.Dictionary.join(CryoModule.Dictionary.join(p1, {
+	local JoinResult = CryoModule.Dictionary.join(p1, {
 		selectedCursor = UseCursorByTypeModule(CursorTypeModule.SelectedKnob),
 		unselectedCursor = UseCursorByTypeModule(CursorTypeModule.UnselectedKnob)
-	}), { imageButtonRef = ImageButtonRef }))
+	})
+	
+	return RoactModule.createElement(GenericSlider, CryoModule.Dictionary.join(JoinResult, { imageButtonRef = ImageButtonRef }))
 end)

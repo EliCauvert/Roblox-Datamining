@@ -1,4 +1,7 @@
-﻿local function _(Text: string, p1): string
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local function charAt(Text: string, p1): string
 	return Text:sub(p1, p1)
 end
 
@@ -10,7 +13,7 @@ return function(Frame): string
 	end
 	local Text: string = Frame.Text
 	local NewCursorPosition = CursorPosition + Frame.AbsoluteSize.X / (Frame.TextSize * Frame.LineHeight / 1.4)
-	local Smallest = math.min((string.find(Text, "\n", CursorPosition) or 1e999) - 1, string.find(Text, "[ \t\f\11]", CursorPosition) or 1e999, #Text)
+	local Smallest = math.min((string.find(Text, "\n", CursorPosition) or math.huge) - 1, string.find(Text, "[ \t\f\11]", CursorPosition) or math.huge, #Text)
 	local v1 = Text:sub(CursorPosition, CursorPosition):match("\n")
 	
 	if v1 then

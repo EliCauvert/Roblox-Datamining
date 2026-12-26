@@ -1,6 +1,10 @@
-﻿local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
+local ViewRecyclerModule = require(ViewRecyclerRoblox.Parent.ViewRecycler)
 local TransparentFrameModule = require(ViewRecyclerRoblox.RobloxAdapter.transparentFrame)
-local Axis = require(ViewRecyclerRoblox.Parent.ViewRecycler).Axis
+local Axis = ViewRecyclerModule.Axis
 
 return {
 	new = function()

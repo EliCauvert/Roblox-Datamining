@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -6,7 +9,7 @@ local _ = require(Parent.GraphQL)
 local _ = require(script.Parent["merge-typedefs_types"])
 local CompareNodes = require(Parent.Utils).compareNodes
 
-local function _(p1, p2): boolean
+local function alreadyExists(p1, p2): boolean
 	-- upvalues: Boolean (copy), Array (copy)
 	return not not Boolean.toJSBoolean(Array.find(p1, function(p3): boolean
 		-- upvalues: p2 (copy)

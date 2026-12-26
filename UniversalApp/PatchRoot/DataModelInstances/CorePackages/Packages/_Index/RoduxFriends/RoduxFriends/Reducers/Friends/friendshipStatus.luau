@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoduxModule = require(Parent1.Rodux)
 local LlamaModule = require(Parent1.llama)
@@ -8,54 +11,54 @@ local FriendshipDestroyedModule = require(Actions.FriendshipDestroyed)
 local FriendRequestCreatedModule = require(Actions.FriendRequestCreated)
 local FriendRequestDeclinedModule = require(Actions.FriendRequestDeclined)
 local _ = require(Parent.roduxFriendsTypes)
-local t = {}
+local T = {}
 
-local function _(p1)
-	return if p1 == "NotFriends" then Enum.FriendStatus.NotFriend elseif p1 == "Friends" then Enum.FriendStatus.Friend elseif p1 == "RequestSent" then Enum.FriendStatus.FriendRequestSent elseif p1 == "RequestReceived" then Enum.FriendStatus.FriendRequestReceived else Enum.FriendStatus.Unknown
+local function mapFriendshipStatusToEnum(Status) --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
+	return if Status == "NotFriends" then Enum.FriendStatus.NotFriend elseif Status == "Friends" then Enum.FriendStatus.Friend elseif Status == "RequestSent" then Enum.FriendStatus.FriendRequestSent elseif Status == "RequestReceived" then Enum.FriendStatus.FriendRequestReceived else Enum.FriendStatus.Unknown
 end
 
 local function difference(List, KeysResult)
-	local t = {}
+	local T = {}
 	
-	for _, value in pairs(List) do
-		t[value] = true
+	for _, Value in pairs(List) do
+		T[Value] = true
 	end
-	for _, value1 in pairs(KeysResult) do
-		t[value1] = nil
+	for _, Value1 in pairs(KeysResult) do
+		T[Value1] = nil
 	end
-	local t1 = {}
-	local Count = 0
+	local T1 = {}
+	local Index = 0
 	
-	for _, value2 in pairs(List) do
-		if t[value2] then
-			Count += 1
-			t1[Count] = value2
+	for _, Value2 in pairs(List) do
+		if T[Value2] then
+			Index += 1
+			T1[Index] = Value2
 		end
 	end
-	return t1
+	return T1
 end
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), t (copy), LlamaModule (copy), difference (copy), FriendshipDestroyedModule (copy), FriendshipCreatedModule (copy), FriendRequestCreatedModule (copy), FriendRequestDeclinedModule (copy)
+	-- upvalues: RoduxModule (copy), T (copy), LlamaModule (copy), difference (copy), FriendshipDestroyedModule (copy), FriendshipCreatedModule (copy), FriendRequestCreatedModule (copy), FriendRequestDeclinedModule (copy), mapFriendshipStatusToEnum (copy)
 	local FriendsNetworking = p1.friendsNetworking
 	
-	return RoduxModule.createReducer(t, {
+	return RoduxModule.createReducer(T, {
 		[FriendsNetworking.GetFriendshipStatus.Succeeded.name] = function(p2, p3)
-			-- upvalues: LlamaModule (upval)
-			local NotFriends = {}
+			-- upvalues: LlamaModule (upval), mapFriendshipStatusToEnum (upval)
+			local T = {}
 			
-			for _, entry in pairs(p3.responseBody.data) do
-				local Status = entry.status
-				NotFriends[tostring(entry.id)] = if Status == "NotFriends" then Enum.FriendStatus.NotFriend elseif Status == "Friends" then Enum.FriendStatus.Friend elseif Status == "RequestSent" then Enum.FriendStatus.FriendRequestSent elseif Status == "RequestReceived" then Enum.FriendStatus.FriendRequestReceived else Enum.FriendStatus.Unknown
+			for _, Entry in pairs(p3.responseBody.data) do
+				local Status = Entry.status
+				T[tostring(Entry.id)] = mapFriendshipStatusToEnum(Status)
 			end
-			return LlamaModule.Dictionary.join(p2, NotFriends)
+			return LlamaModule.Dictionary.join(p2, T)
 		end,
 		[FriendsNetworking.GetExtendedFriendshipStatus.Succeeded.name] = function(p4, p5)
-			-- upvalues: LlamaModule (upval)
+			-- upvalues: LlamaModule (upval), mapFriendshipStatusToEnum (upval)
 			local Status = p5.responseBody.status
 			
 			return LlamaModule.Dictionary.join(p4, {
-				[tostring(p5.ids[1])] = if Status == "NotFriends" then Enum.FriendStatus.NotFriend elseif Status == "Friends" then Enum.FriendStatus.Friend elseif Status == "RequestSent" then Enum.FriendStatus.FriendRequestSent elseif Status == "RequestReceived" then Enum.FriendStatus.FriendRequestReceived else Enum.FriendStatus.Unknown
+				[tostring(p5.ids[1])] = mapFriendshipStatusToEnum(Status)
 			})
 		end,
 		[FriendsNetworking.GetFriendsFromUserId.Succeeded.name] = function(JoinResult, p4)
@@ -69,11 +72,11 @@ return function(p1)
 			local DifferenceResult = difference(MapResult, KeysResult)
 			local DifferenceResult1 = difference(KeysResult, MapResult)
 			
-			for _, value in pairs(DifferenceResult) do
-				JoinResult = LlamaModule.Dictionary.join(JoinResult, { [value] = Enum.FriendStatus.Friend })
+			for _, Value in pairs(DifferenceResult) do
+				JoinResult = LlamaModule.Dictionary.join(JoinResult, { [Value] = Enum.FriendStatus.Friend })
 			end
-			for _, value1 in pairs(DifferenceResult1) do
-				JoinResult = LlamaModule.Dictionary.join(JoinResult, { [value1] = Enum.FriendStatus.Unknown })
+			for _, Value1 in pairs(DifferenceResult1) do
+				JoinResult = LlamaModule.Dictionary.join(JoinResult, { [Value1] = Enum.FriendStatus.Unknown })
 			end
 			return JoinResult
 		end,
@@ -91,26 +94,26 @@ return function(p1)
 			-- upvalues: LlamaModule (upval)
 			local NotFriends = {}
 			
-			for _, id in pairs(p6.ids) do
-				NotFriends[tostring(id)] = Enum.FriendStatus.NotFriend
+			for _, Id in pairs(p6.ids) do
+				NotFriends[tostring(Id)] = Enum.FriendStatus.NotFriend
 			end
 			return LlamaModule.Dictionary.join(p5, NotFriends)
 		end,
 		[FriendsNetworking.GetFriendRequests.Succeeded.name] = function(p7, p8)
 			-- upvalues: LlamaModule (upval)
-			local t = {}
+			local T = {}
 			
-			for _, entry in pairs(p8.responseBody.data) do
-				t[tostring(entry.id)] = Enum.FriendStatus.FriendRequestReceived
+			for _, Entry in pairs(p8.responseBody.data) do
+				T[tostring(Entry.id)] = Enum.FriendStatus.FriendRequestReceived
 			end
-			return LlamaModule.Dictionary.join(p7, t)
+			return LlamaModule.Dictionary.join(p7, T)
 		end,
 		[FriendsNetworking.DeclineAllFriendRequests.Succeeded.name] = function(FriendStatuses)
 			-- upvalues: LlamaModule (upval)
 			local NotFriends = {}
 			
-			for i, friendStatus in pairs(FriendStatuses) do
-				if friendStatus == Enum.FriendStatus.FriendRequestReceived then
+			for i, FriendStatus in pairs(FriendStatuses) do
+				if FriendStatus == Enum.FriendStatus.FriendRequestReceived then
 					NotFriends[tostring(i)] = Enum.FriendStatus.NotFriend
 				end
 			end
@@ -150,8 +153,8 @@ return function(p1)
 			-- upvalues: LlamaModule (upval)
 			local NotFriends = {}
 			
-			for _, id in pairs(p10.ids) do
-				NotFriends[tostring(id)] = Enum.FriendStatus.NotFriend
+			for _, Id in pairs(p10.ids) do
+				NotFriends[tostring(Id)] = Enum.FriendStatus.NotFriend
 			end
 			return LlamaModule.Dictionary.join(p9, NotFriends)
 		end

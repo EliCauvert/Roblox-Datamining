@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
@@ -8,18 +11,18 @@ Module.__index = Module
 
 function Module.new(_numCells: number)
 	-- upvalues: Module (copy), InvariantModule (copy)
-	local self = setmetatable({}, Module)
+	local Meta = setmetatable({}, Module)
 	InvariantModule(_numCells >= 0, "CellRenderMask must contain a non-negative number os cells")
-	self._numCells = _numCells
+	Meta._numCells = _numCells
 	
 	if _numCells == 0 then
-		self._regions = {}
+		Meta._regions = {}
 		
-		return self
+		return Meta
 	else
-		self._regions = { { first = 0, isSpacer = true, last = _numCells - 1 } }
+		Meta._regions = { { first = 0, isSpacer = true, last = _numCells - 1 } }
 		
-		return self
+		return Meta
 	end
 end
 
@@ -60,7 +63,8 @@ function Module:addCells(p1)
 			AssignResult.last = Region1.last
 		end
 	end
-	Array.splice(self._regions, Region2, Region2_1 - Region2 + 1, table.unpack((Array.concat(List, { AssignResult }, List1))))
+	local ConcatResult = Array.concat(List, { AssignResult }, List1)
+	Array.splice(self._regions, Region2, Region2_1 - Region2 + 1, table.unpack(ConcatResult))
 end
 
 function Module:equals(p1)
@@ -73,21 +77,21 @@ end
 
 function Module:_findRegion(First)
 	-- upvalues: InvariantModule (copy)
-	local v1 = 1
+	local A = 1
 	local CountRegions = #self._regions
-	local Floored = nil
+	local FlooredCountRegions = nil
 	local Region = nil
-	while v1 <= CountRegions do
-		Floored = math.floor((v1 + CountRegions) / 2)
-		Region = self._regions[Floored]
+	while A <= CountRegions do
+		FlooredCountRegions = math.floor((A + CountRegions) / 2)
+		Region = self._regions[FlooredCountRegions]
 		
 		if Region.first <= First and First <= Region.last then
-			return Region, Floored
+			return Region, FlooredCountRegions
 		end
 		if First < Region.first then
-			CountRegions = Floored - 1
+			CountRegions = FlooredCountRegions - 1
 		elseif Region.last < First then
-			v1 = Floored + 1
+			A = FlooredCountRegions + 1
 		end
 	end
 	InvariantModule(false, string.format("A region was not found containing cellIdx %s", (tostring(First))))

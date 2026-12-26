@@ -1,4 +1,8 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
+local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockStartModule = require(CommonMark.parser.block.BlockStart)
@@ -11,25 +15,23 @@ local ParsingModule = require(CommonMark.internal.util.Parsing)
 local ByteFunction = string.byte
 local CharFunction = string.char
 local SubFunction = string.sub
-local self = setmetatable({}, {
-	__index = require(CommonMark.parser.block.AbstractBlockParser)
-})
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(_block)
-	-- upvalues: self (copy)
+function Meta.new(_block)
+	-- upvalues: Meta (copy)
 	return (setmetatable({
 		_hadBlankLine = false,
 		_linesAfterBlank = 0,
 		_block = _block
-	}, self))
+	}, Meta))
 end
 
-function self:isContainer(): boolean
+function Meta:isContainer(): boolean
 	return true
 end
 
-function self:canContain(p1): boolean
+function Meta:canContain(p1): boolean
 	if p1.kind ~= "ListItem" then
 		return false
 	end
@@ -40,11 +42,11 @@ function self:canContain(p1): boolean
 	return true
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self:tryContinue(p1)
+function Meta:tryContinue(p1)
 	-- upvalues: BlockContinueModule (copy)
 	if p1:isBlank() then
 		self._hadBlankLine = true
@@ -74,7 +76,7 @@ function Module1.new(ListBlock, IndexAfterMarker)
 	}, Module1))
 end
 
-local function _(p1, p2: number): boolean
+local function isSpaceTabOrEnd(p1, p2: number): boolean --[[ Line: 132 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ByteFunction (copy)
 	if p2 < #p1 then
 		local ByteResult = ByteFunction(p1, p2 + 1)
@@ -86,7 +88,7 @@ local function _(p1, p2: number): boolean
 end
 
 local function parseOrderedList(p1, p2: number)
-	-- upvalues: ByteFunction (copy), SubFunction (copy), NodesModule (copy), CharFunction (copy), Module1 (copy)
+	-- upvalues: ByteFunction (copy), SubFunction (copy), NodesModule (copy), CharFunction (copy), Module1 (copy), isSpaceTabOrEnd (copy)
 	local Count = 0
 	local ByteResult = nil
 	
@@ -105,17 +107,11 @@ local function parseOrderedList(p1, p2: number)
 			end
 			if Count >= 1 then
 				local NewI = i + 1
-				local IsByteResultMatch = nil
-				
-				if NewI < #p1 then
-					local ByteResult1 = ByteFunction(p1, NewI + 1)
-					IsByteResultMatch = ByteResult1 == 32 or ByteResult1 == 9
-				else
-					IsByteResultMatch = true
-				end
-				if IsByteResultMatch then
+				local IsSpaceTabOrEnd: boolean = isSpaceTabOrEnd(p1, NewI)
+				if IsSpaceTabOrEnd then
+					local SubResult = SubFunction(p1, p2 + 1, i)
 					local OrderedListResult = NodesModule.OrderedList()
-					OrderedListResult.markerStartNumber = tonumber((SubFunction(p1, p2 + 1, i)))
+					OrderedListResult.markerStartNumber = tonumber(SubResult)
 					OrderedListResult.markerDelimiter = CharFunction(ByteResult)
 					
 					return Module1.new(OrderedListResult, i + 1)
@@ -128,22 +124,15 @@ local function parseOrderedList(p1, p2: number)
 end
 
 local function parseListMarker(p3, p4: number)
-	-- upvalues: ByteFunction (copy), NodesModule (copy), CharFunction (copy), Module1 (copy), parseOrderedList (copy)
+	-- upvalues: ByteFunction (copy), NodesModule (copy), CharFunction (copy), Module1 (copy), parseOrderedList (copy), isSpaceTabOrEnd (copy)
 	local ByteResult = ByteFunction(p3, p4 + 1)
 	
 	if ByteResult ~= 45 and ByteResult ~= 43 and ByteResult ~= 42 then
 		return parseOrderedList(p3, p4)
 	end
-	local v1 = p4 + 1
-	local IsByteResultMatch = nil
-	
-	if v1 < #p3 then
-		local ByteResult1 = ByteFunction(p3, v1 + 1)
-		IsByteResultMatch = ByteResult1 == 32 or ByteResult1 == 9
-	else
-		IsByteResultMatch = true
-	end
-	if IsByteResultMatch then
+	local A = p4 + 1
+	local IsSpaceTabOrEnd: boolean = isSpaceTabOrEnd(p3, A)
+	if IsSpaceTabOrEnd then
 		local BulletListResult = NodesModule.BulletList()
 		BulletListResult.marker = CharFunction(ByteResult)
 		
@@ -153,7 +142,7 @@ local function parseListMarker(p3, p4: number)
 	end
 end
 
-local function parseList(Content, NextNonSpaceIndex, NewColumn, p3)
+local function parseList(Content, NextNonSpaceIndex, NewColumn, Enabled)
 	-- upvalues: parseListMarker (copy), ByteFunction (copy), ParsingModule (copy), Module (copy)
 	local ParseListMarkerResult = parseListMarker(Content, NextNonSpaceIndex)
 	
@@ -179,7 +168,7 @@ local function parseList(Content, NextNonSpaceIndex, NewColumn, p3)
 			NewColumnsToNextTabStopResult += 1
 		end
 	end
-	if p3 then
+	if Enabled then
 		if ListBlock.kind == "OrderedList" and ListBlock.markerStartNumber ~= 1 then
 			return nil
 		end
@@ -193,8 +182,8 @@ local function parseList(Content, NextNonSpaceIndex, NewColumn, p3)
 	return Module.new(ListBlock, NewColumnsToNextTabStopResult)
 end
 
-local _ = function(p4, p5): boolean
-	return if p4.kind == "BulletList" and p5.kind == "BulletList" then p4.marker == p5.marker else p4.kind == "OrderedList" and p5.kind == "OrderedList" and p4.markerDelimiter == p5.markerDelimiter
+local function listsMatch(Block, ListBlock): boolean --[[ Line: 244 | Recovered 1 call inlined by the compiler ]]
+	return if Block.kind == "BulletList" and ListBlock.kind == "BulletList" then Block.marker == ListBlock.marker else Block.kind == "OrderedList" and ListBlock.kind == "OrderedList" and Block.markerDelimiter == ListBlock.markerDelimiter
 end
 
 local Module2 = {}
@@ -205,34 +194,39 @@ function Module2.new()
 	return (setmetatable({}, Module2))
 end
 
-function Module2:tryStart(p4, p5)
-	-- upvalues: ParsingModule (copy), BlockStartModule (copy), parseList (copy), ListItemParserModule (copy), self (copy)
-	local MatchedBlockParser = p5:getMatchedBlockParser()
+function Module2:tryStart(p3, p4)
+	-- upvalues: ParsingModule (copy), BlockStartModule (copy), parseList (copy), ListItemParserModule (copy), Meta (copy), listsMatch (copy)
+	local MatchedBlockParser = p4:getMatchedBlockParser()
+	local Indent = p3:getIndent()
 	
-	if ParsingModule.CODE_BLOCK_INDENT <= p4:getIndent() then
+	if ParsingModule.CODE_BLOCK_INDENT <= Indent then
 		return BlockStartModule.none()
 	end
-	local ParseListResult = parseList(p4:getLine():getContent(), p4:getNextNonSpaceIndex(), p4:getColumn() + p4:getIndent(), not p5:getParagraphLines():isEmpty())
+	local NextNonSpaceIndex = p3:getNextNonSpaceIndex()
+	local NewColumn = p3:getColumn() + p3:getIndent()
+	local Inverted = not p4:getParagraphLines():isEmpty()
+	local ParseListResult = parseList(p3:getLine():getContent(), NextNonSpaceIndex, NewColumn, Inverted)
 	
 	if ParseListResult == nil then
 		return BlockStartModule.none()
 	end
 	local ContentColumn = ParseListResult.contentColumn
-	local NewListItemParser = ListItemParserModule.new(p4:getIndent(), ContentColumn - p4:getColumn())
+	local NewListItemParser = ListItemParserModule.new(p3:getIndent(), ContentColumn - p3:getColumn())
 	
-	if getmetatable(MatchedBlockParser) == self then
+	if getmetatable(MatchedBlockParser) == Meta then
 		local Block = MatchedBlockParser:getBlock()
 		local ListBlock = ParseListResult.listBlock
 		
-		if if Block.kind == "BulletList" and ListBlock.kind == "BulletList" then Block.marker == ListBlock.marker else Block.kind == "OrderedList" and ListBlock.kind == "OrderedList" and Block.markerDelimiter == ListBlock.markerDelimiter then
+		if listsMatch(Block, ListBlock) then
 			return BlockStartModule.of(NewListItemParser):atColumn(ContentColumn)
 		end
 	end
+	local NewMeta = Meta.new(ParseListResult.listBlock)
 	ParseListResult.listBlock.tight = true
 	
-	return BlockStartModule.of(self.new(ParseListResult.listBlock), NewListItemParser):atColumn(ContentColumn)
+	return BlockStartModule.of(NewMeta, NewListItemParser):atColumn(ContentColumn)
 end
 
-self.Factory = Module2
+Meta.Factory = Module2
 
-return self
+return Meta

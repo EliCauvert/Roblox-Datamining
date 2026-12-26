@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script.Parent.Parent
 local Jsutils = Parent.jsutils
 local LuaUtils = Parent.luaUtils
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
@@ -52,12 +55,15 @@ Callback = function(p1, OfType, Callback1: (any, any, any) -> (), p2)
 		if IsListTypeFunction(OfType) then
 			local OfType1 = OfType.ofType
 			
-			return if IsIteratableObjectFunction(p1) then Array.from(p1, function(p3, p4)
-				-- upvalues: AddPathFunction (upval), p2 (copy), Callback (upval), OfType1 (copy), Callback1 (copy)
-				return Callback(p3, OfType1, Callback1, (AddPathFunction(p2, p4, nil)))
-			end) else { Callback(p1, OfType1, Callback1, p2) }
-		end
-		if IsInputObjectTypeFunction(OfType) then
+			if IsIteratableObjectFunction(p1) then
+				return Array.from(p1, function(p3, p4)
+					-- upvalues: AddPathFunction (upval), p2 (copy), Callback (upval), OfType1 (copy), Callback1 (copy)
+					return Callback(p3, OfType1, Callback1, (AddPathFunction(p2, p4, nil)))
+				end)
+			else
+				return { Callback(p1, OfType1, Callback1, p2) }
+			end
+		elseif IsInputObjectTypeFunction(OfType) then
 			if not IsObjectLikeFunction(p1) then
 				Callback1(PathToArrayFunction(p2), p1, GraphQLError.new("Expected type \"" .. OfType.name .. "\" to be an object."))
 				
@@ -66,22 +72,24 @@ Callback = function(p1, OfType, Callback1: (any, any, any) -> (), p2)
 			local DefaultValues = {}
 			local Fields = OfType:getFields()
 			
-			for _, value in ipairs(Fields:values()) do
-				local v1 = p1[value.name]
+			for _, Value in ipairs(Fields:values()) do
+				local v1 = p1[Value.name]
 				
 				if v1 ~= nil then
-					DefaultValues[value.name] = Callback(v1, value.type, Callback1, AddPathFunction(p2, value.name, OfType.name))
+					DefaultValues[Value.name] = Callback(v1, Value.type, Callback1, AddPathFunction(p2, Value.name, OfType.name))
 					continue
 				end
-				if value.defaultValue ~= nil then
-					DefaultValues[value.name] = value.defaultValue
-				elseif IsNonNullTypeFunction(value.type) then
-					Callback1(PathToArrayFunction(p2), p1, GraphQLError.new("Field \"" .. value.name .. "\" of required type \"" .. InspectFunction(value.type) .. "\" was not provided."))
+				if Value.defaultValue ~= nil then
+					DefaultValues[Value.name] = Value.defaultValue
+				elseif IsNonNullTypeFunction(Value.type) then
+					local InspectResult = InspectFunction(Value.type)
+					Callback1(PathToArrayFunction(p2), p1, GraphQLError.new("Field \"" .. Value.name .. "\" of required type \"" .. InspectResult .. "\" was not provided."))
 				end
 			end
-			for _, value1 in ipairs(Object.keys(p1)) do
-				if not Fields:get(value1) then
-					Callback1(PathToArrayFunction(p2), p1, GraphQLError.new(("Field \"%s\" is not defined by type \"%s\".%s"):format(value1, OfType.name, DidYouMeanFunction((SuggestionListFunction(value1, OfType:getFields():keys()))))))
+			for _, Value in ipairs(Object.keys(p1)) do
+				if not Fields:get(Value) then
+					local SuggestionListResult = SuggestionListFunction(Value, OfType:getFields():keys())
+					Callback1(PathToArrayFunction(p2), p1, GraphQLError.new(("Field \"%s\" is not defined by type \"%s\".%s"):format(Value, OfType.name, DidYouMeanFunction(SuggestionListResult))))
 				end
 			end
 			return DefaultValues
@@ -100,12 +108,8 @@ Callback = function(p1, OfType, Callback1: (any, any, any) -> (), p2)
 				return Result
 			elseif InstanceOfModule(Result, GraphQLError) then
 				Callback1(PathToArrayFunction(p2), p1, Result)
-				
-				return
 			else
 				Callback1(PathToArrayFunction(p2), p1, GraphQLError.new("Expected type \"" .. OfType.name .. "\". " .. Result.message, nil, nil, nil, nil, Result))
-				
-				return
 			end
 		end
 	elseif IsNotNillishFunction(p1) then

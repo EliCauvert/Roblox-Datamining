@@ -1,15 +1,18 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.5ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(Markdown.Types)
 local ConstantsModule = require(script.Parent.Parent.Constants)
-local LISTS = ConstantsModule.LISTS
-local STYLEDTEXT = ConstantsModule.STYLED_TEXT
-local DIVIDERS = ConstantsModule.DIVIDERS
+local Lists = ConstantsModule.LISTS
+local StyledText = ConstantsModule.STYLED_TEXT
+local Dividers = ConstantsModule.DIVIDERS
 local NodeTypeModule = require(Markdown.Enums.NodeType)
 local GetNodeTypeModule = require(script.Parent.Parent.getNodeType)
 local IsNodeBlockModule = require(script.Parent.Parent.isNodeBlock)
 local Flags = require(Markdown.Parent.MarkdownCore).Flags
 local InsertFunction = table.insert
-local config = {
+local Set = {
 	area = true,
 	base = true,
 	br = true,
@@ -24,8 +27,8 @@ local config = {
 	track = true,
 	wbr = true
 }
-local config1 = { Button = true }
-local t = {}
+local Flags1 = { Button = true }
+local T = {}
 
 local function createTextNode(TextNode, p1)
 	-- upvalues: GetNodeTypeModule (copy)
@@ -41,13 +44,13 @@ end
 local function createHorizontalRuleNode(p1, p2, p3)
 	-- upvalues: NodeTypeModule (copy), GetNodeTypeModule (copy)
 	local IsTypeMatch: boolean = p2.type == NodeTypeModule.Root or p2.type == NodeTypeModule.Block and p2.name ~= "TABLE_ROW"
-	local DIVIDER: string = if IsTypeMatch then "DIVIDER" else "BREAK"
+	local Divider: string = if IsTypeMatch then "DIVIDER" else "BREAK"
 	
 	return {
-		name = DIVIDER,
+		name = Divider,
 		children = {},
 		offset = p1.offset,
-		type = GetNodeTypeModule(DIVIDER, p3)
+		type = GetNodeTypeModule(Divider, p3)
 	}
 end
 
@@ -76,123 +79,108 @@ local function isWellFormedOpenTag(Text: string): boolean
 	return Match ~= nil
 end
 
-local function _(p1, p2, p3)
-	-- upvalues: config1 (copy), isWellFormedOpenTag (copy)
-	local CaptureEntry = p1.capture[1]
+local function mayCloseLaterInStream(Token, StartsLine, p1) --[[ Line: 104 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Flags1 (copy), isWellFormedOpenTag (copy)
+	local CaptureEntry = Token.capture[1]
 	
-	return not config1[CaptureEntry] and (if p3.inlineTags[CaptureEntry] == true then isWellFormedOpenTag(p1.text) else p2 and isWellFormedOpenTag(p1.text))
+	return not Flags1[CaptureEntry] and (if p1.inlineTags[CaptureEntry] == true then isWellFormedOpenTag(Token.text) else StartsLine and isWellFormedOpenTag(Token.text))
 end
 
 local function findUnpairedTags(List, p1)
-	-- upvalues: isLineStartAfter (copy), config (copy), InsertFunction (copy), config1 (copy), isWellFormedOpenTag (copy)
-	local t = {}
-	local t1 = {}
+	-- upvalues: isLineStartAfter (copy), Set (copy), InsertFunction (copy), Flags1 (copy), isWellFormedOpenTag (copy), mayCloseLaterInStream (copy)
+	local T = {}
+	local T1 = {}
 	local v1 = true
-	local IsTABLEROW = false
-	local v2 = 1
+	local IsTableRow = false
+	local A = 1
 	
-	local function _(p2)
-		-- upvalues: t1 (copy), t (copy)
-		for i = #t1, p2, -1 do
-			t[t1[i].token] = true
-			t1[i] = nil
+	local function closeOpenTagsFrom(p2) --[[ Line: 120 | Recovered 4 calls inlined by the compiler ]]
+		-- upvalues: T1 (copy), T (copy)
+		for i = #T1, p2, -1 do
+			T[T1[i].token] = true
+			T1[i] = nil
 		end
 	end
-	local v3 = nil
+	local v2 = nil
 	
 	for _, Token in List do
 		local StartsLine: boolean = v1
 		v1 = isLineStartAfter(Token, v1)
 		
 		if Token.isBlock then
-			if IsTABLEROW then
-				for i = #t1, v2, -1 do
-					t[t1[i].token] = true
-					t1[i] = nil
-				end
+			if IsTableRow then
+				closeOpenTagsFrom(A)
 			end
-			for i1, value in t1 do
-				if p1.inlineTags[value.tag] then
-					for i2 = #t1, i1, -1 do
-						t[t1[i2].token] = true
-						t1[i2] = nil
-					end
+			for i, Value in T1 do
+				if p1.inlineTags[Value.tag] then
+					closeOpenTagsFrom(i)
 					break
-				else
-					continue
 				end
 			end
-			IsTABLEROW = Token.name == "TABLE_ROW"
-			v2 = if IsTABLEROW then #t1 + 1 else 1
-		elseif IsTABLEROW and Token.name == "TABLE_DIVIDER" then
-			for i3 = #t1, v2, -1 do
-				t[t1[i3].token] = true
-				t1[i3] = nil
-			end
+			IsTableRow = Token.name == "TABLE_ROW"
+			A = if IsTableRow then #T1 + 1 else 1
+		elseif IsTableRow and Token.name == "TABLE_DIVIDER" then
+			closeOpenTagsFrom(A)
 		end
 		if Token.capture then
 			local CaptureEntry = Token.capture[1]
 			
-			if Token.name == "OPEN" and not config[CaptureEntry] then
-				InsertFunction(t1, {
+			if Token.name == "OPEN" and not Set[CaptureEntry] then
+				InsertFunction(T1, {
 					token = Token,
 					tag = CaptureEntry,
 					startsLine = StartsLine
 				})
 			elseif Token.name == "CLOSE" then
-				v3 = nil
+				v2 = nil
 				
-				for i4 = #t1, v2, -1 do
-					if t1[i4].tag ~= CaptureEntry then
+				for i = #T1, A, -1 do
+					if T1[i].tag ~= CaptureEntry then
 						continue
 					end
-					v3 = i4
+					v2 = i
 					break
 				end
-				if v3 then
-					for i5 = #t1, v3 + 1, -1 do
-						t[t1[i5].token] = true
-						t1[i5] = nil
-					end
-					t1[v3] = nil
+				if v2 then
+					closeOpenTagsFrom(v2 + 1)
+					T1[v2] = nil
 				else
-					t[Token] = true
+					T[Token] = true
 				end
 			end
 		end
 	end
-	for _, value1 in t1 do
+	for _, Value1 in T1 do
 		if p1.isStreaming then
-			local Token1 = value1.token
-			local StartsLine = value1.startsLine
-			local CaptureEntry = Token1.capture[1]
+			local Token = Value1.token
+			local StartsLine = Value1.startsLine
 			
-			if not config1[CaptureEntry] and (if p1.inlineTags[CaptureEntry] == true then isWellFormedOpenTag(Token1.text) else StartsLine and isWellFormedOpenTag(Token1.text)) then
+			if mayCloseLaterInStream(Token, StartsLine, p1) then
 				continue
 			end
 		end
-		t[value1.token] = true
+		T[Value1.token] = true
 	end
-	return t
+	return T
 end
 
-function t.buildTree(p3, p4)
-	-- upvalues: Flags (copy), findUnpairedTags (copy), NodeTypeModule (copy), GetNodeTypeModule (copy), InsertFunction (copy), t (copy), config1 (copy), STYLEDTEXT (copy), createTextNode (copy), LISTS (copy), IsNodeBlockModule (copy), DIVIDERS (copy), createHorizontalRuleNode (copy), config (copy)
+function T.buildTree(p3, p4)
+	-- upvalues: Flags (copy), findUnpairedTags (copy), NodeTypeModule (copy), GetNodeTypeModule (copy), InsertFunction (copy), T (copy), Flags1 (copy), StyledText (copy), createTextNode (copy), Lists (copy), IsNodeBlockModule (copy), Dividers (copy), createHorizontalRuleNode (copy), Set (copy)
 	local UnpairedTags = if Flags.FFlagMarkdownTagFallbacks then findUnpairedTags(p3, p4) else {}
-	local config2 = {
+	local RootInfo = {
 		name = "ROOT",
 		offset = 1,
 		children = {},
 		type = NodeTypeModule.Root
 	}
-	local list = { config2 }
-	local Count = 1
-	while Count <= #p3 do
-		local TextNode = p3[Count]
-		local Entry = list[#list]
+	local List = { RootInfo }
+	local Index = 1
+	while Index <= #p3 do
+		local TextNode = p3[Index]
+		local Item = List[#List]
 		
 		if TextNode.name == "CODE_BLOCK" and TextNode.capture then
-			InsertFunction(Entry.children, {
+			InsertFunction(Item.children, {
 				name = "CODE_BLOCK",
 				text = string.gsub(TextNode.capture[2], "^%s*(.-)%s*$", "%1"),
 				children = {},
@@ -201,7 +189,7 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule("CODE_BLOCK", p4)
 			})
 		elseif TextNode.name == "EMPHASIS_START" then
-			InsertFunction(list, {
+			InsertFunction(List, {
 				name = "STYLED_TEXT",
 				attributes = { style = TextNode.text },
 				children = {},
@@ -209,27 +197,27 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule("STYLED_TEXT", p4)
 			})
 		elseif TextNode.name == "EMPHASIS_END" then
-			t.closeNode(list, function(p5): boolean
+			T.closeNode(List, function(p5): boolean
 				return p5.name == "STYLED_TEXT"
 			end)
-		elseif Flags.FFlagMarkdownTagFallbacks and UnpairedTags[TextNode] and TextNode.name == "OPEN" and TextNode.capture and config1[TextNode.capture[1]] then
+		elseif Flags.FFlagMarkdownTagFallbacks and UnpairedTags[TextNode] and TextNode.name == "OPEN" and TextNode.capture and Flags1[TextNode.capture[1]] then
 			local CaptureEntry = TextNode.capture[2]
-			InsertFunction(Entry.children, {
+			InsertFunction(Item.children, {
 				name = "TAG",
 				text = TextNode.capture[1],
-				attributes = if CaptureEntry then t.parseXmlAttributes(CaptureEntry) else {},
+				attributes = if CaptureEntry then T.parseXmlAttributes(CaptureEntry) else {},
 				children = {},
 				offset = TextNode.offset,
 				type = NodeTypeModule.Block
 			})
-		elseif STYLEDTEXT[TextNode.name] or Flags.FFlagMarkdownTagFallbacks and UnpairedTags[TextNode] then
-			InsertFunction(Entry.children, (createTextNode(TextNode, p4)))
-		elseif LISTS[TextNode.name] and TextNode.capture then
-			t.closeNode(list, function(p5)
+		elseif StyledText[TextNode.name] or Flags.FFlagMarkdownTagFallbacks and UnpairedTags[TextNode] then
+			InsertFunction(Item.children, (createTextNode(TextNode, p4)))
+		elseif Lists[TextNode.name] and TextNode.capture then
+			T.closeNode(List, function(p5)
 				-- upvalues: IsNodeBlockModule (upval)
 				return IsNodeBlockModule(p5)
 			end)
-			InsertFunction(list, {
+			InsertFunction(List, {
 				name = "LIST_ITEM",
 				children = {},
 				attributes = {
@@ -240,17 +228,17 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule("LIST_ITEM", p4)
 			})
 		elseif TextNode.name == "HEADING" and not TextNode.isBlock then
-			if not t.closeNode(list, function(p5): boolean
+			if not T.closeNode(List, function(p5): boolean
 				return p5.name == "HEADING"
 			end) then
-				InsertFunction(Entry.children, (createTextNode(TextNode, p4)))
+				InsertFunction(Item.children, (createTextNode(TextNode, p4)))
 			end
 		elseif TextNode.isBlock then
-			t.closeNode(list, function(p5)
+			T.closeNode(List, function(p5)
 				-- upvalues: IsNodeBlockModule (upval)
 				return IsNodeBlockModule(p5)
 			end)
-			local Children = if DIVIDERS[TextNode.name] then list[#list].children else list
+			local Children = if Dividers[TextNode.name] then List[#List].children else List
 			local Attributes = {}
 			local Children1 = {}
 			
@@ -265,7 +253,7 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule(TextNode.name, p4)
 			})
 		elseif TextNode.name == "ESCAPE" and TextNode.capture then
-			InsertFunction(Entry.children, {
+			InsertFunction(Item.children, {
 				name = "TEXT",
 				text = TextNode.capture[1],
 				offset = TextNode.offset,
@@ -273,7 +261,7 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule("TEXT", p4)
 			})
 		elseif TextNode.name == "LINK_START" and TextNode.capture then
-			InsertFunction(list, {
+			InsertFunction(List, {
 				name = "LINK",
 				text = TextNode.capture[1],
 				attributes = { url = TextNode.capture[2], title = TextNode.capture[3] },
@@ -282,11 +270,11 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule("LINK", p4)
 			})
 		elseif TextNode.name == "LINK_END" then
-			t.closeNode(list, function(p5): boolean
+			T.closeNode(List, function(p5): boolean
 				return p5.name == "LINK"
 			end)
 		elseif TextNode.name == "IMAGE" and TextNode.capture then
-			InsertFunction(Entry.children, {
+			InsertFunction(Item.children, {
 				name = TextNode.name,
 				text = TextNode.capture[1],
 				attributes = { url = TextNode.capture[2], title = TextNode.capture[3] },
@@ -299,19 +287,19 @@ function t.buildTree(p3, p4)
 			local CaptureEntry1 = TextNode.capture[2]
 			
 			if TextNode.capture and CaptureEntry == "br" then
-				InsertFunction(Entry.children, {
+				InsertFunction(Item.children, {
 					name = "BREAK",
 					children = {},
 					offset = TextNode.offset,
 					type = GetNodeTypeModule("BREAK", p4)
 				})
 			elseif Flags.FFlagMarkdownTagFallbacks and CaptureEntry == "hr" then
-				InsertFunction(Entry.children, (createHorizontalRuleNode(TextNode, Entry, p4)))
+				InsertFunction(Item.children, (createHorizontalRuleNode(TextNode, Item, p4)))
 			else
-				InsertFunction(Entry.children, {
+				InsertFunction(Item.children, {
 					name = "TAG",
 					text = CaptureEntry,
-					attributes = if CaptureEntry1 then t.parseXmlAttributes(CaptureEntry1) else {},
+					attributes = if CaptureEntry1 then T.parseXmlAttributes(CaptureEntry1) else {},
 					children = {},
 					offset = TextNode.offset,
 					type = if p4.inlineTags[CaptureEntry] then NodeTypeModule.InlineSpan else NodeTypeModule.Block
@@ -322,28 +310,28 @@ function t.buildTree(p3, p4)
 			local CaptureEntry2 = TextNode.capture[2]
 			
 			if TextNode.capture and CaptureEntry == "br" then
-				InsertFunction(Entry.children, {
+				InsertFunction(Item.children, {
 					name = "BREAK",
 					children = {},
 					offset = TextNode.offset,
 					type = GetNodeTypeModule("BREAK", p4)
 				})
 			elseif Flags.FFlagMarkdownTagFallbacks and CaptureEntry == "hr" then
-				InsertFunction(Entry.children, (createHorizontalRuleNode(TextNode, Entry, p4)))
-			elseif Flags.FFlagMarkdownTagFallbacks and config[CaptureEntry] then
-				InsertFunction(Entry.children, {
+				InsertFunction(Item.children, (createHorizontalRuleNode(TextNode, Item, p4)))
+			elseif Flags.FFlagMarkdownTagFallbacks and Set[CaptureEntry] then
+				InsertFunction(Item.children, {
 					name = "TAG",
 					text = CaptureEntry,
-					attributes = if CaptureEntry2 then t.parseXmlAttributes(CaptureEntry2) else {},
+					attributes = if CaptureEntry2 then T.parseXmlAttributes(CaptureEntry2) else {},
 					children = {},
 					offset = TextNode.offset,
 					type = if p4.inlineTags[CaptureEntry] then NodeTypeModule.InlineSpan else NodeTypeModule.Block
 				})
 			else
-				InsertFunction(list, {
+				InsertFunction(List, {
 					name = "TAG",
 					text = CaptureEntry,
-					attributes = if CaptureEntry2 then t.parseXmlAttributes(CaptureEntry2) else {},
+					attributes = if CaptureEntry2 then T.parseXmlAttributes(CaptureEntry2) else {},
 					children = {},
 					offset = TextNode.offset,
 					type = if p4.inlineTags[CaptureEntry] then NodeTypeModule.InlineSpan else NodeTypeModule.Block
@@ -352,15 +340,15 @@ function t.buildTree(p3, p4)
 		elseif Flags.FFlagMarkdownTagFallbacks and TextNode.name == "CLOSE" and TextNode.capture then
 			local CaptureEntry = TextNode.capture[1]
 			
-			if not t.closeNode(list, function(TextNode): boolean
+			if not T.closeNode(List, function(TextNode): boolean
 				-- upvalues: CaptureEntry (copy)
 				return TextNode.name == "TAG" and TextNode.text == CaptureEntry
 			end) then
-				InsertFunction(Entry.children, (createTextNode(TextNode, p4)))
+				InsertFunction(Item.children, (createTextNode(TextNode, p4)))
 			end
 		elseif TextNode.name == "CLOSE" and TextNode.capture then
 			local CaptureEntry3 = TextNode.capture[1]
-			assert(t.closeNode(list, function(TextNode1): boolean
+			assert(T.closeNode(List, function(TextNode1): boolean
 				-- upvalues: CaptureEntry3 (copy), TextNode (copy)
 				if TextNode1.name == "TAG" then
 					assert(TextNode1.text == CaptureEntry3, `Found <{TextNode1.text}> at {TextNode1.offset} when trying to close </{CaptureEntry3}> at {TextNode.offset}`)
@@ -370,45 +358,45 @@ function t.buildTree(p3, p4)
 					return false
 				end
 			end), `No open tag exists trying to close </{CaptureEntry3}> at {TextNode.offset}`)
-		elseif Entry.name == "HEADING" then
+		elseif Item.name == "HEADING" then
 			local FoundAt: number? = string.find(TextNode.text, "\n", 1, true)
 			
 			if not FoundAt then
-				InsertFunction(Entry.children, {
+				InsertFunction(Item.children, {
 					name = TextNode.name,
 					text = TextNode.text,
 					children = {},
 					offset = TextNode.offset,
 					type = GetNodeTypeModule(TextNode.name, p4)
 				})
-				Count += 1
+				Index += 1
 				continue
 			else
 				local Segment = string.sub(TextNode.text, 1, FoundAt - 1)
 				local Segment1 = string.sub(TextNode.text, FoundAt + 1)
 				
 				if string.find(Segment1, "%S") == nil then
-					InsertFunction(Entry.children, {
+					InsertFunction(Item.children, {
 						name = TextNode.name,
 						text = TextNode.text,
 						children = {},
 						offset = TextNode.offset,
 						type = GetNodeTypeModule(TextNode.name, p4)
 					})
-					Count += 1
+					Index += 1
 					continue
 				else
-					InsertFunction(Entry.children, {
+					InsertFunction(Item.children, {
 						name = TextNode.name,
 						text = Segment,
 						children = {},
 						offset = TextNode.offset,
 						type = GetNodeTypeModule(TextNode.name, p4)
 					})
-					t.closeNode(list, function(p5): boolean
+					T.closeNode(List, function(p5): boolean
 						return p5.name == "HEADING"
 					end)
-					InsertFunction(list, {
+					InsertFunction(List, {
 						name = "PARAGRAPH",
 						children = {
 							{
@@ -425,7 +413,7 @@ function t.buildTree(p3, p4)
 				end
 			end
 		else
-			InsertFunction(Entry.children, {
+			InsertFunction(Item.children, {
 				name = TextNode.name,
 				text = TextNode.text,
 				children = {},
@@ -433,61 +421,61 @@ function t.buildTree(p3, p4)
 				type = GetNodeTypeModule(TextNode.name, p4)
 			})
 		end
-		Count += 1
+		Index += 1
 	end
-	t.closeNode(list, function(p5)
+	T.closeNode(List, function(p5)
 		-- upvalues: IsNodeBlockModule (upval)
 		return IsNodeBlockModule(p5)
 	end)
-	t.closeNode(list, function(p5): boolean
+	T.closeNode(List, function(p5): boolean
 		return p5.name == "ROOT"
 	end)
 	
-	return config2
+	return RootInfo
 end
 
-function t.closeNode(List, p5)
-	-- upvalues: t (copy), InsertFunction (copy)
-	local LastNodeIndex: number = t.findLastNodeIndex(List, p5)
+function T.closeNode(List, p5)
+	-- upvalues: T (copy), InsertFunction (copy)
+	local LastNodeIndex: number = T.findLastNodeIndex(List, p5)
 	
 	if not LastNodeIndex then
 		return nil
 	end
-	local Entry = List[LastNodeIndex]
+	local Item = List[LastNodeIndex]
 	
 	for i = LastNodeIndex + 1, #List do
-		InsertFunction(Entry.children, List[i])
+		InsertFunction(Item.children, List[i])
 	end
 	for _ = LastNodeIndex + 1, #List do
 		table.remove(List)
 	end
-	local Entry1 = List[LastNodeIndex - 1]
+	local Item1 = List[LastNodeIndex - 1]
 	
-	if Entry1 then
+	if Item1 then
 		table.remove(List)
-		InsertFunction(Entry1.children, Entry)
+		InsertFunction(Item1.children, Item)
 	end
-	return Entry
+	return Item
 end
 
-function t.findLastNodeIndex(p6, Callback): number?
+function T.findLastNodeIndex(p6, Callback): number?
 	for i = #p6, 1, -1 do
-		local v4 = p6[i]
+		local v3 = p6[i]
 		
-		if if typeof(Callback) == "string" then v4.name == Callback else Callback(v4) then
+		if if typeof(Callback) == "string" then v3.name == Callback else Callback(v3) then
 			return i
 		end
 	end
 	return nil
 end
 
-function t.parseXmlAttributes(CaptureEntry: string)
-	local t = {}
+function T.parseXmlAttributes(CaptureEntry: string)
+	local T = {}
 	
-	for i, value in CaptureEntry:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]+)\"%s*") do
-		t[i] = value
+	for i, Value in CaptureEntry:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]+)\"%s*") do
+		T[i] = Value
 	end
-	return t
+	return T
 end
 
-return t.buildTree
+return T.buildTree

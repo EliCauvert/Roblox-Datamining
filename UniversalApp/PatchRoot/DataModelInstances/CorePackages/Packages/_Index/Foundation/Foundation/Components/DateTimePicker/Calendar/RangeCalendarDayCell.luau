@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local CalendarGridDayLabelModule = require(script.Parent.CalendarGridDayLabel)
 local DateTimeCalendarDayAppearanceUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeCalendarDayAppearanceUtilities)
@@ -11,16 +14,23 @@ return function(Frame)
 	local UseTokensModuleResult = UseTokensModule()
 	local _DateTime = DateTime.fromLocalTime(Frame.year, Frame.month, Frame.day)
 	local SelectedDates = Frame.selectedDates or {}
-	local List = {}
+	local LocalTimes = {}
 	
-	for _, selectedDate in SelectedDates do
-		table.insert(List, DateTimeUtilitiesModule.toLocalTime(selectedDate))
+	for _, SelectedDate in SelectedDates do
+		table.insert(LocalTimes, DateTimeUtilitiesModule.toLocalTime(SelectedDate))
 	end
 	local ResolveHighlightDatesResult = DateTimeCalendarDayAppearanceUtilitiesModule.resolveHighlightDates(SelectedDates, Frame.hoveredDate)
 	local IsDaySelectable = DateTimeCalendarDayAppearanceUtilitiesModule.isDaySelectable(_DateTime, Frame.selectableDateRange)
-	local IsDaySelected = DateTimeCalendarDayAppearanceUtilitiesModule.isDaySelected(_DateTime, List, true)
+	local IsDaySelected = DateTimeCalendarDayAppearanceUtilitiesModule.isDaySelected(_DateTime, LocalTimes, true)
 	local IsDayHighlighted = DateTimeCalendarDayAppearanceUtilitiesModule.isDayHighlighted(_DateTime, ResolveHighlightDatesResult, true)
 	local RangeBand, RangeBand2, RangeBand3 = DateTimeCalendarDayAppearanceUtilitiesModule.getRangeBand(_DateTime, ResolveHighlightDatesResult, true, IsDaySelected)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: Frame (copy), _DateTime (copy)
+		return if Frame.onHoverEnter == nil then nil else function()
+			-- upvalues: Frame (upval), _DateTime (upval)
+			Frame.onHoverEnter(_DateTime)
+		end
+	end, { Frame.onHoverEnter, _DateTime })
 	local NoIsDaySelected: boolean = IsDayHighlighted and not IsDaySelected
 	local IsNotRangeBandMatch: boolean = RangeBand3 ~= nil and RangeBand3 ~= ""
 	
@@ -47,13 +57,7 @@ return function(Frame)
 				-- upvalues: Frame (copy), _DateTime (copy)
 				Frame.onDayActivated(_DateTime)
 			end,
-			onHoverEnter = ReactModule.useMemo(function()
-				-- upvalues: Frame (copy), _DateTime (copy)
-				return if Frame.onHoverEnter == nil then nil else function()
-					-- upvalues: Frame (upval), _DateTime (upval)
-					Frame.onHoverEnter(_DateTime)
-				end
-			end, { Frame.onHoverEnter, _DateTime }),
+			onHoverEnter = UseMemoResult,
 			testId = `{Frame.testId}--day-{Frame.year}-{Frame.month}-{Frame.day}`
 		})
 	})

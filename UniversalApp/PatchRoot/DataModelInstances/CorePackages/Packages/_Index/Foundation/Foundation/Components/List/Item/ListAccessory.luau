@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local Uiblox = require(Parent.BuilderIcons).Migration.uiblox
@@ -23,16 +26,9 @@ return ReactModule.memo(function(Frame)
 		-- upvalues: Frame (copy)
 		return if type(Frame.config) == "string" then { iconName = Frame.config } else Frame.config
 	end, { Frame.config })
-	local UseListAccessoryVariantsModuleResult = UseListAccessoryVariantsModule(UseTokensModuleResult, Frame.size, if UseMemoResult.type == AccessoryTypeModule.Avatar then AccessoryTypeModule.Avatar elseif type(Frame.config) == "string" or IsBuilderOrMigratedIconFunction(UseMemoResult.iconName) then AccessoryTypeModule.Icon else AccessoryTypeModule.Media)
-	
-	return ReactModule.createElement(ViewModule, {
-		tag = "align-x-center align-y-center",
-		Size = UseListAccessoryVariantsModuleResult.container.Size,
-		stateLayer = { affordance = StateLayerAffordanceModule.None },
-		isDisabled = Frame.isDisabled,
-		LayoutOrder = Frame.LayoutOrder,
-		testId = Frame.testId
-	}, if UseMemoResult.type == AccessoryTypeModule.Avatar then ReactModule.createElement(AvatarModule, {
+	local Avatar = if UseMemoResult.type == AccessoryTypeModule.Avatar then AccessoryTypeModule.Avatar elseif type(Frame.config) == "string" or IsBuilderOrMigratedIconFunction(UseMemoResult.iconName) then AccessoryTypeModule.Icon else AccessoryTypeModule.Media
+	local UseListAccessoryVariantsModuleResult = UseListAccessoryVariantsModule(UseTokensModuleResult, Frame.size, Avatar)
+	local Element = if UseMemoResult.type == AccessoryTypeModule.Avatar then ReactModule.createElement(AvatarModule, {
 		userId = UseMemoResult.userId,
 		backplateStyle = UseTokensModuleResult.Color.Shift.Shift_200,
 		size = Frame.size
@@ -44,5 +40,14 @@ return ReactModule.memo(function(Frame)
 		Image = UseMemoResult.iconName,
 		Size = UseListAccessoryVariantsModuleResult.accessory.Size,
 		cornerRadius = UseListAccessoryVariantsModuleResult.accessory.cornerRadius
-	}))
+	})
+	
+	return ReactModule.createElement(ViewModule, {
+		tag = "align-x-center align-y-center",
+		Size = UseListAccessoryVariantsModuleResult.container.Size,
+		stateLayer = { affordance = StateLayerAffordanceModule.None },
+		isDisabled = Frame.isDisabled,
+		LayoutOrder = Frame.LayoutOrder,
+		testId = Frame.testId
+	}, Element)
 end)

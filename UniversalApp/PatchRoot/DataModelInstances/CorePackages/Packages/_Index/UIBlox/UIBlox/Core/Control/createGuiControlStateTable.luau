@@ -1,7 +1,11 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent
+local Parent1 = Parent.Parent.Parent
 local ControlStateModule = require(Parent.Enum.ControlState)
 local ControlStateEventModule = require(Parent.Enum.ControlStateEvent)
-local StateTableModule = require(Parent.Parent.Parent.StateTable.StateTable)
+local StateTableModule = require(Parent1.StateTable.StateTable)
 
 return function(p1)
 	-- upvalues: StateTableModule (copy), ControlStateModule (copy), ControlStateEventModule (copy)

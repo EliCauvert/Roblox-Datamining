@@ -1,7 +1,11 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
-local Icon = require(Parent.BuilderIcons).Icon
+local Icon = BuilderIconsModule.Icon
 local _ = require(script.Parent.Parent.Utilities.DateTimeCalendarViewUtilities)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 local ButtonVariantModule = require(Foundation.Enums.ButtonVariant)

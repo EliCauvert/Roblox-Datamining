@@ -1,15 +1,18 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.Types)
 local AssertEqualModule = require(Parent.assertEqual)
 
 return function(List, Callback)
 	-- upvalues: AssertEqualModule (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in List do
-		local CallbackResult = Callback(value, i)
+	for i, Value in List do
+		local CallbackResult = Callback(Value, i)
 		AssertEqualModule(CallbackResult == nil, false, "Returned nil from a Dash.map handler")
-		t[i] = CallbackResult
+		T[i] = CallbackResult
 	end
-	return t
+	return T
 end

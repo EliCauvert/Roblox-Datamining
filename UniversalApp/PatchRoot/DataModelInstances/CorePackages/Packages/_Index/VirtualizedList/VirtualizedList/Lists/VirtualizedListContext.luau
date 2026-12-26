@@ -1,21 +1,24 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Object = require(Parent.LuauPolyfill).Object
 local v1 = require(Parent.SafeFlags).createGetFFlag("MemoizeVirtualizedListContext")()
 local ReactModule = require(Parent.React)
 local UseMemoFunction = ReactModule.useMemo
 local UseContextFunction = ReactModule.useContext
 local Context = ReactModule.createContext(nil)
-local VirtualizedListContextModule = { VirtualizedListContext = Context }
+local Module = { VirtualizedListContext = Context }
 
 if _G.__DEV__ then
 	Context.displayName = "VirtualizedListContext"
 end
-function VirtualizedListContextModule.VirtualizedListContextResetter(p1)
+function Module.VirtualizedListContextResetter(p1)
 	-- upvalues: ReactModule (copy), Context (copy)
 	return ReactModule.createElement(Context.Provider, { value = nil }, p1.children)
 end
 
-function VirtualizedListContextModule.VirtualizedListContextProvider(p1)
+function Module.VirtualizedListContextProvider(p1)
 	-- upvalues: UseMemoFunction (copy), ReactModule (copy), Context (copy)
 	local Value = p1.value
 	
@@ -46,7 +49,7 @@ function VirtualizedListContextModule.VirtualizedListContextProvider(p1)
 	}, p1.children)
 end
 
-function VirtualizedListContextModule.VirtualizedListCellContextProvider(p1)
+function Module.VirtualizedListCellContextProvider(p1)
 	-- upvalues: UseContextFunction (copy), Context (copy), v1 (copy), UseMemoFunction (copy), Object (copy), ReactModule (copy)
 	local CellKey = p1.cellKey
 	local Children = p1.children
@@ -61,4 +64,4 @@ function VirtualizedListContextModule.VirtualizedListCellContextProvider(p1)
 	}, Children)
 end
 
-return VirtualizedListContextModule
+return Module

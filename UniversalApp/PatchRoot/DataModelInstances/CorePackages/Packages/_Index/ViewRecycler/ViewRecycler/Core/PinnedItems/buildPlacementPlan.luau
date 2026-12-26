@@ -1,4 +1,7 @@
-﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local _ = require(ViewRecycler.Core.Virtualizer.ItemSequence)
 local _ = require(ViewRecycler.Core.Layout)
 local PlacementTypesModule = require(ViewRecycler.Core.Placement.PlacementTypes)
@@ -38,21 +41,21 @@ return function(p1)
 			mainAxisEndLimit = StartOffsetDelta
 		}
 	end
-	for _, value in { p1.pinnedStartItem, p1.pinnedEndItem } do
-		if value ~= nil then
+	for _, Value in { p1.pinnedStartItem, p1.pinnedEndItem } do
+		if Value ~= nil then
 			table.insert(AdditionalItems, {
-				key = value.key,
+				key = Value.key,
 				identity = {
 					kind = PlacementTypesModule.IdentityKind.Pinned,
-					position = value.position,
-					revision = value.revision
+					position = Value.position,
+					revision = Value.revision
 				}
 			})
-			Placements[value.key] = {
+			Placements[Value.key] = {
 				viewportRelative = true,
 				zIndex = 2,
-				mainAxisOffset = if value.position == PlacementTypesModule.PinnedPosition.Start then 0 else math.max(0, p1.viewportLength - value.length),
-				mainAxisLength = value.length
+				mainAxisOffset = if Value.position == PlacementTypesModule.PinnedPosition.Start then 0 else math.max(0, p1.viewportLength - Value.length),
+				mainAxisLength = Value.length
 			}
 		end
 	end

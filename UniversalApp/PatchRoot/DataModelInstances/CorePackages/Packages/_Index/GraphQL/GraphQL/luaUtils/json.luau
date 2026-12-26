@@ -1,35 +1,38 @@
-﻿local JsonModule = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Module = {}
 
 local function kind_of(List): string
 	if type(List) ~= "table" then
 		return (type(List))
 	end
-	local Count = 1
+	local Index = 1
 	
 	for _ in pairs(List) do
-		if List[Count] == nil then
+		if List[Index] == nil then
 			return "table"
 		end
-		Count += 1
+		Index += 1
 	end
-	return if Count == 1 then "table" else "array"
+	return if Index == 1 then "table" else "array"
 end
 
 local function escape_str(Text: string): string
-	local list = {
+	local List = {
 		"\\", "\"", "/", "b", "f", "n", "r", "t"
 	}
 	
-	for i, value in ipairs({
+	for i, Value in ipairs({
 		"\\", "\"", "/", "\b", "\f", "\n", "\r", "\t"
 	}) do
-		Text = Text:gsub(value, "\\" .. list[i])
+		Text = Text:gsub(Value, "\\" .. List[i])
 	end
 	return Text
 end
 
-function JsonModule.stringify(List, p1): string
-	-- upvalues: kind_of (copy), JsonModule (copy), escape_str (copy)
+function Module.stringify(List, p1): string
+	-- upvalues: kind_of (copy), Module (copy), escape_str (copy)
 	local StringifyResults = {}
 	local Kind_ofResult = kind_of(List)
 	
@@ -39,11 +42,11 @@ function JsonModule.stringify(List, p1): string
 		end
 		StringifyResults[#StringifyResults + 1] = "["
 		
-		for i, value in ipairs(List) do
+		for i, Value in ipairs(List) do
 			if i > 1 then
 				StringifyResults[#StringifyResults + 1] = ", "
 			end
-			StringifyResults[#StringifyResults + 1] = JsonModule.stringify(value)
+			StringifyResults[#StringifyResults + 1] = Module.stringify(Value)
 		end
 		StringifyResults[#StringifyResults + 1] = "]"
 	elseif Kind_ofResult == "table" then
@@ -52,13 +55,13 @@ function JsonModule.stringify(List, p1): string
 		end
 		StringifyResults[#StringifyResults + 1] = "{"
 		
-		for i1, value1 in pairs(List) do
+		for i1, Value in pairs(List) do
 			if #StringifyResults > 1 then
 				StringifyResults[#StringifyResults + 1] = ", "
 			end
-			StringifyResults[#StringifyResults + 1] = JsonModule.stringify(i1, true)
+			StringifyResults[#StringifyResults + 1] = Module.stringify(i1, true)
 			StringifyResults[#StringifyResults + 1] = ":"
-			StringifyResults[#StringifyResults + 1] = JsonModule.stringify(value1)
+			StringifyResults[#StringifyResults + 1] = Module.stringify(Value)
 		end
 		StringifyResults[#StringifyResults + 1] = "}"
 	else
@@ -79,4 +82,4 @@ function JsonModule.stringify(List, p1): string
 	return table.concat(StringifyResults)
 end
 
-return JsonModule
+return Module

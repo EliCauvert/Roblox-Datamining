@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BaseTileModule = require(Foundation.Components.Tile.BaseTile)
 local BaseTileMediaClippingModule = require(Foundation.Enums.BaseTileMediaClipping)
@@ -13,14 +16,14 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Config = {
 	testId = "--foundation-tile-icon",
 	Size = UDim2.fromScale(1, 0)
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), BaseTileModule (copy), TileAspectRatioModule (copy), BaseTileMediaClippingModule (copy), TileIconMediaModule (copy), TextModule (copy), ViewModule (copy), MetadataModule (copy), MetadataSizeModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), BaseTileModule (copy), TileAspectRatioModule (copy), BaseTileMediaClippingModule (copy), TileIconMediaModule (copy), TextModule (copy), ViewModule (copy), MetadataModule (copy), MetadataSizeModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Default)
 	
@@ -50,7 +53,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		onActivated = WithDefaultsModuleResult.onActivated,
 		onStateChanged = if WithDefaultsModuleResult.onActivated then UseBindingResult2 else nil,
 		Size = WithDefaultsModuleResult.Size,
-		maxSize = Vector2.new(UseTokensModuleResult.Size.Size_2400, 1e999),
+		maxSize = Vector2.new(UseTokensModuleResult.Size.Size_2400, math.huge),
 		AnchorPoint = WithDefaultsModuleResult.AnchorPoint,
 		LayoutOrder = WithDefaultsModuleResult.LayoutOrder,
 		Position = WithDefaultsModuleResult.Position,

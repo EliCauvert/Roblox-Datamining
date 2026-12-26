@@ -1,9 +1,12 @@
-﻿local GAMESURLModule = require(script.Parent.Parent.GAMES_URL)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local GamesUrlModule = require(script.Parent.Parent.GAMES_URL)
 
 return function(p1)
-	-- upvalues: GAMESURLModule (copy)
+	-- upvalues: GamesUrlModule (copy)
 	return p1.roduxNetworking.GET({ Name = "GetExperiencesDetails" }, function(Callback, p2)
-		-- upvalues: GAMESURLModule (upval)
-		return Callback(GAMESURLModule):path("v1"):path("games"):expandedQueryArgsWithIds("universeIds", p2)
+		-- upvalues: GamesUrlModule (upval)
+		return Callback(GamesUrlModule):path("v1"):path("games"):expandedQueryArgsWithIds("universeIds", p2)
 	end)
 end

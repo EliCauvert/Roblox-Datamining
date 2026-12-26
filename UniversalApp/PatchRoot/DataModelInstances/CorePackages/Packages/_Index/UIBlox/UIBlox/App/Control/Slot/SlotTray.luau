@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Core = Parent1.Core
@@ -12,14 +15,15 @@ local TileSlotModule = require(script.Parent.TileSlot)
 local UseStyleModule = require(Core.Style.useStyle)
 local CursorKindModule = require(Parent.SelectionImage.CursorKind)
 local UseSelectionCursorModule = require(Parent.SelectionImage.useSelectionCursor)
-local config = { dampingRatio = 1, frequency = 10 }
+local Config = { dampingRatio = 1, frequency = 10 }
 local StrictInterfaceResult = TModule.strictInterface({
-	slots = TModule.array((TModule.strictInterface({
-		displayText = TModule.optional(TModule.string),
-		thumbnail = TModule.optional(TModule.string),
-		isDisabled = TModule.optional(TModule.boolean),
-		isLoading = TModule.optional(TModule.boolean)
-	}))),
+	displayText = TModule.optional(TModule.string),
+	thumbnail = TModule.optional(TModule.string),
+	isDisabled = TModule.optional(TModule.boolean),
+	isLoading = TModule.optional(TModule.boolean)
+})
+local StrictInterfaceResult1 = TModule.strictInterface({
+	slots = TModule.array(StrictInterfaceResult),
 	defaultSelectedSlotIndex = TModule.optional(TModule.integer),
 	onChange = TModule.callback,
 	width = TModule.optional(TModule.integer),
@@ -36,20 +40,20 @@ local StrictInterfaceResult = TModule.strictInterface({
 	isRoactGamepadEnabled = TModule.optional(TModule.boolean)
 })
 
-local function useScrollingFrameMotor(ScrollingFrameRef, p1)
+local function useScrollingFrameMotor(UseRefResult, A)
 	-- upvalues: ReactModule (copy), OtterModule (copy)
-	local UseRefResult = ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(nil)
 	
-	if UseRefResult.current == nil then
-		UseRefResult.current = OtterModule.createSingleMotor(p1 or 0)
+	if UseRefResult1.current == nil then
+		UseRefResult1.current = OtterModule.createSingleMotor(A or 0)
 	end
-	local Current = UseRefResult.current
+	local Current = UseRefResult1.current
 	ReactModule.useEffect(function()
-		-- upvalues: Current (copy), ScrollingFrameRef (copy)
+		-- upvalues: Current (copy), UseRefResult (copy)
 		Current:onStep(function(X)
-			-- upvalues: ScrollingFrameRef (upval)
-			if ScrollingFrameRef.current ~= nil then
-				ScrollingFrameRef.current.CanvasPosition = Vector2.new(X, 0)
+			-- upvalues: UseRefResult (upval)
+			if UseRefResult.current ~= nil then
+				UseRefResult.current.CanvasPosition = Vector2.new(X, 0)
 			end
 		end)
 		
@@ -63,17 +67,21 @@ local function useScrollingFrameMotor(ScrollingFrameRef, p1)
 end
 
 return function(Gui)
-	-- upvalues: ReactModule (copy), RoactGamepadModule (copy), useScrollingFrameMotor (copy), OtterModule (copy), config (copy), UseStyleModule (copy), UseSelectionCursorModule (copy), CursorKindModule (copy), StrictInterfaceResult (copy), CryoModule (copy), Focusable (copy), TileSlotModule (copy)
+	-- upvalues: ReactModule (copy), RoactGamepadModule (copy), useScrollingFrameMotor (copy), OtterModule (copy), Config (copy), UseStyleModule (copy), UseSelectionCursorModule (copy), CursorKindModule (copy), StrictInterfaceResult1 (copy), CryoModule (copy), Focusable (copy), TileSlotModule (copy)
 	local NoIsRoactGamepadEnabled = Gui.isRoactGamepadEnabled == nil or Gui.isRoactGamepadEnabled
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefCacheResult = if NoIsRoactGamepadEnabled then RoactGamepadModule.useRefCache() else UseRefResult.current
-	local ScrollingFrameRef = if Gui.scrollingFrameRef then Gui.scrollingFrameRef else ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(nil)
+	
+	if Gui.scrollingFrameRef then
+		UseRefResult1 = Gui.scrollingFrameRef
+	end
 	local Width = Gui.width or 360
-	local UseScrollingFrameMotorResult = useScrollingFrameMotor(ScrollingFrameRef, 0)
+	local UseScrollingFrameMotorResult = useScrollingFrameMotor(UseRefResult1, 0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Gui.defaultSelectedSlotIndex or 1)
 	ReactModule.useEffect(function()
-		-- upvalues: ScrollingFrameRef (ref), UseStateResult (copy), UseRefCacheResult (copy), Width (copy), UseScrollingFrameMotorResult (copy), OtterModule (upval), config (upval)
-		local Current = ScrollingFrameRef.current
+		-- upvalues: UseRefResult1 (ref), UseStateResult (copy), UseRefCacheResult (copy), Width (copy), UseScrollingFrameMotorResult (copy), OtterModule (upval), Config (upval)
+		local Current = UseRefResult1.current
 		
 		if UseStateResult == 0 or not Current then return end
 		local Current1 = UseRefCacheResult[UseStateResult] and UseRefCacheResult[UseStateResult].current
@@ -87,18 +95,18 @@ return function(Gui)
 		local NewX1 = X + XDelta
 		
 		if X < NewX then
-			UseScrollingFrameMotorResult:setGoal(OtterModule.spring(NewX, config))
+			UseScrollingFrameMotorResult:setGoal(OtterModule.spring(NewX, Config))
 			
 			return
 		end
 		if NewX1 < X then
-			UseScrollingFrameMotorResult:setGoal(OtterModule.spring(NewX1, config))
+			UseScrollingFrameMotorResult:setGoal(OtterModule.spring(NewX1, Config))
 		end
 	end, {
 		UseStateResult,
 		Width,
 		UseRefCacheResult,
-		ScrollingFrameRef,
+		UseRefResult1,
 		UseScrollingFrameMotorResult
 	})
 	local UseResult = ReactModule.useCallback(function(p1)
@@ -109,7 +117,7 @@ return function(Gui)
 	local XOffset = #Gui.slots * 48 + (#Gui.slots - 1) * 12 + 48
 	local UseStyleModuleResult = UseStyleModule()
 	local UseSelectionCursorModuleResult = UseSelectionCursorModule(CursorKindModule.RoundedSlot)
-	assert(StrictInterfaceResult(Gui))
+	assert(StrictInterfaceResult1(Gui))
 	local Theme = UseStyleModuleResult.Theme
 	local MapResult = CryoModule.List.map(Gui.slots, function(p1, Index: number)
 		-- upvalues: NoIsRoactGamepadEnabled (copy), UseRefCacheResult (copy), ReactModule (upval), Focusable (upval), Gui (copy), UseResult (copy), UseSelectionCursorModuleResult (copy), TileSlotModule (upval), UseStateResult (copy)
@@ -162,7 +170,7 @@ return function(Gui)
 		ClipsDescendants = true,
 		ElasticBehavior = Enum.ElasticBehavior.Always,
 		ScrollingDirection = Enum.ScrollingDirection.X,
-		ref = ScrollingFrameRef,
+		ref = UseRefResult1,
 		[ReactModule.Event.InputBegan] = Gui.onInputBegan,
 		[ReactModule.Event.InputEnded] = Gui.onInputEnded,
 		onFocusChanged = if NoIsRoactGamepadEnabled then Gui.onFocusChanged else nil,

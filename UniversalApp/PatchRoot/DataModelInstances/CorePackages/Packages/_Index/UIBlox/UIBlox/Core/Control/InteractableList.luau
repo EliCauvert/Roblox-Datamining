@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -58,16 +61,16 @@ InteractableList.defaultProps = {
 
 function InteractableList.init(p2)
 	-- upvalues: SelectionModeModule (copy), CryoModule (copy)
-	local config = { interactable = {}, selection = {} }
+	local Config = { interactable = {}, selection = {} }
 	
 	if p2.props.selectionMode == SelectionModeModule.Single then
 		local NextEntry = next(p2.props.itemList)
 		
 		if NextEntry ~= nil then
-			config.selection = { NextEntry }
+			Config.selection = { NextEntry }
 		end
 	end
-	p2:setState(config)
+	p2:setState(Config)
 	
 	function p2.setInteractableState(p3, p4)
 		-- upvalues: p2 (copy), CryoModule (upval)

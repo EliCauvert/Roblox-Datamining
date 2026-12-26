@@ -1,14 +1,17 @@
-﻿return function(List, Callback)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return function(List, Callback)
 	local ValueType = type(List)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
 	local ValueType1 = type(Callback)
 	assert(ValueType1 == "function", "expected a function for second argument, got " .. ValueType1)
-	local t = {}
+	local T = {}
 	
-	for i, value in pairs(List) do
-		if Callback(value, i) then
-			t[i] = value
+	for i, Value in pairs(List) do
+		if Callback(Value, i) then
+			T[i] = Value
 		end
 	end
-	return t
+	return T
 end

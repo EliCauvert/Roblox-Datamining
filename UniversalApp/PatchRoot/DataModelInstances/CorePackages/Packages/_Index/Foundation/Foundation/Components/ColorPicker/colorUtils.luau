@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("Foundation").Components.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local _ = require(script:FindFirstAncestor("Foundation").Components.Types)
 
 return {
 	calculateSVFromPosition = function(Vector, Vector1, Vector2)
@@ -32,6 +35,10 @@ return {
 		return typeof(p1) ~= "Color3" and (p1.S == nil or p1.V == nil)
 	end,
 	toColor3 = function(p1)
-		return if typeof(p1) == "Color3" then p1 else Color3.fromHSV(p1.H / 360, (p1.S or 100) / 100, (p1.V or 100) / 100)
+		if typeof(p1) == "Color3" then
+			return p1
+		else
+			return Color3.fromHSV(p1.H / 360, (p1.S or 100) / 100, (p1.V or 100) / 100)
+		end
 	end
 }

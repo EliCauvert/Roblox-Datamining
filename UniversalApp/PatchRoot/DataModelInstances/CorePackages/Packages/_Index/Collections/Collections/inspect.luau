@@ -1,7 +1,11 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
+local Parent1 = Parent.Parent
 local IsArrayModule = require(Parent.Array.isArray)
-local _ = require(Parent.Parent.ES7Types)
+local _ = require(Parent1.ES7Types)
 local Callback = nil
 local Callback1 = nil
 local Callback3 = nil
@@ -10,18 +14,18 @@ local Callback4 = nil
 
 local function inspect(p1, p2)
 	-- upvalues: Callback (ref)
-	local P1 = p2 or { depth = 2 }
-	local Depth = P1.depth or 2
-	P1.depth = if Depth >= 0 then Depth else 2
+	local p3 = p2 or { depth = 2 }
+	local Depth = p3.depth or 2
+	p3.depth = if Depth >= 0 then Depth else 2
 	
-	return Callback(p1, {}, P1)
+	return Callback(p1, {}, p3)
 end
 
-local function _(Value: number, p1): boolean
+local function isIndexKey(Value: number, p1): boolean
 	return type(Value) == "number" and (Value <= p1 and Value >= 1) and math.floor(Value) == Value
 end
 
-local _ = function(p1): number
+local function getTableLength(p1): number --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
 	local Count = 1
 	local RawValue = rawget(p1, Count)
 	while RawValue ~= nil do
@@ -38,31 +42,25 @@ local function sortKeysForPrinting(A, B): boolean
 	return if ValueType == ValueType1 and (ValueType == "number" or ValueType == "string") then A < B else ValueType < ValueType1
 end
 
-local _ = function(p2)
+local function rawpairs(p2)
 	return next, p2, nil
 end
 
 local function getFragmentedKeys(p2)
-	-- upvalues: sortKeysForPrinting (copy)
+	-- upvalues: sortKeysForPrinting (copy), getTableLength (copy)
 	local List = {}
-	local Count = 0
-	local Count1 = 1
-	local RawValue = rawget(p2, Count1)
-	while RawValue ~= nil do
-		Count1 += 1
-		RawValue = rawget(p2, Count1)
-	end
-	local CountDelta = Count1 - 1
+	local Index = 0
+	local TableLength: number = getTableLength(p2)
 	
 	for i, _ in next, p2 do
-		if type(i) ~= "number" or (i > CountDelta or (i < 1 or math.floor(i) ~= i)) then
-			Count += 1
-			List[Count] = i
+		if not (type(i) == "number" and (i <= TableLength and (i >= 1 and math.floor(i) == i))) then
+			Index += 1
+			List[Index] = i
 		end
 	end
 	table.sort(List, sortKeysForPrinting)
 	
-	return List, Count, CountDelta
+	return List, Index, TableLength
 end
 
 Callback = function(JSON, p3, p4)
@@ -73,18 +71,21 @@ Callback = function(JSON, p3, p4)
 		return HttpService:JSONEncode(JSON)
 	end
 	if ValueType == "number" then
-		return if JSON == JSON then if JSON == 1e999 then "Infinity" elseif JSON == -1e999 then "-Infinity" else tostring(JSON) else "NaN"
+		return if JSON == JSON then if JSON == math.huge then "Infinity" elseif JSON == -math.huge then "-Infinity" else tostring(JSON) else "NaN"
 	end
-	if ValueType ~= "function" then
-		return if ValueType == "table" then Callback1(JSON, p3, p4) else tostring(JSON)
+	if ValueType == "function" then
+		local Text = "[function"
+		local DebugInfo = debug.info(JSON, "n")
+		
+		if DebugInfo ~= nil and DebugInfo ~= "" then
+			Text ..= " " .. DebugInfo
+		end
+		return Text .. "]"
+	elseif ValueType == "table" then
+		return Callback1(JSON, p3, p4)
+	else
+		return (tostring(JSON))
 	end
-	local Text = "[function"
-	local DebugInfo = debug.info(JSON, "n")
-	
-	if DebugInfo ~= nil and DebugInfo ~= "" then
-		Text ..= " " .. DebugInfo
-	end
-	return Text .. "]"
 end
 
 Callback1 = function(Value, List, p3)
@@ -99,7 +100,11 @@ Callback1 = function(Value, List, p3)
 		local JSON = Value:toJSON(Value)
 		
 		if JSON ~= Value then
-			return if typeof(JSON) == "string" then JSON else Callback(JSON, List1, p3)
+			if typeof(JSON) == "string" then
+				return JSON
+			else
+				return Callback(JSON, List1, p3)
+			end
 		end
 	elseif IsArrayModule(Value) then
 		return Callback3(Value, List1, p3)
@@ -132,8 +137,8 @@ Callback2 = function(p3, p4, p5): string
 	for i = 1, FragmentedKeys3 do
 		table.insert(List, (Callback(p3[i], p4, p5)))
 	end
-	for i1 = 1, FragmentedKeys2 do
-		local FragmentedKey = FragmentedKeys[i1]
+	for i = 1, FragmentedKeys2 do
+		local FragmentedKey = FragmentedKeys[i]
 		table.insert(List, FragmentedKey .. ": " .. Callback(p3[FragmentedKey], p4, p5))
 	end
 	return Text .. "{ " .. table.concat(List, ", ") .. " }"

@@ -1,8 +1,11 @@
-﻿local DEV = _G.__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Dev = _G.__DEV__
 
 return function(Index, Index1): boolean
-	-- upvalues: DEV (copy)
-	if DEV then
+	-- upvalues: Dev (copy)
+	if Dev then
 		assert(typeof(Index1) == "table", "Received a non-table as the second argument for instanceof")
 	end
 	if typeof(Index) ~= "table" then
@@ -16,7 +19,7 @@ return function(Index, Index1): boolean
 	if Success and Result then
 		return true
 	end
-	local config = { [Index] = true }
+	local Map = { [Index] = true }
 	while Index and typeof(Index) == "table" do
 		Index = getmetatable(Index)
 		
@@ -28,10 +31,10 @@ return function(Index, Index1): boolean
 			end
 		end
 		if typeof(Index) ~= "table" then continue end
-		if config[Index] then
+		if Map[Index] then
 			return false
 		end
-		config[Index] = true
+		Map[Index] = true
 	end
 	return false
 end

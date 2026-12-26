@@ -1,4 +1,7 @@
-﻿local Tokens = script.tokens
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Tokens = script.tokens
 local _ = require(Tokens.Schema.Types.ComponentType)
 local _ = require(Tokens.Schema.Types.GlobalType)
 local _ = require(Tokens.Schema.Types.SemanticType)

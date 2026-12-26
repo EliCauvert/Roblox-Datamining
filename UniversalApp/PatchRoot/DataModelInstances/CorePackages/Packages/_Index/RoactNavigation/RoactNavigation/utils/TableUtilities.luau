@@ -1,13 +1,26 @@
-﻿local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
 
-local function _(p1): string
-	return if type(p1) == "string" then string.format("%s", p1) else string.format("[%s]", (tostring(p1)))
+local T = {}
+
+local function makeKeyString(p1): string
+	if type(p1) == "string" then
+		return string.format("%s", p1)
+	else
+		return string.format("[%s]", (tostring(p1)))
+	end
 end
 
 local function makeValueString(Key): string
 	local ValueType = type(Key)
 	
-	return if ValueType == "string" then string.format("%q", Key) elseif ValueType == "function" or ValueType == "table" then string.format("<%s>", (tostring(Key))) else string.format("%s", (tostring(Key)))
+	if ValueType == "string" then
+		return string.format("%q", Key)
+	elseif ValueType == "function" or ValueType == "table" then
+		return string.format("<%s>", (tostring(Key)))
+	else
+		return string.format("%s", (tostring(Key)))
+	end
 end
 
 local function printKeypair(p1, p2, Repeated, p3)
@@ -15,9 +28,9 @@ local function printKeypair(p1, p2, Repeated, p3)
 	print(string.format("%s%s = %s,%s", Repeated, if type(p1) == "string" then string.format("%s", p1) else string.format("[%s]", (tostring(p1))), makeValueString(p2), if p3 then string.format(" -- %s", p3) else ""))
 end
 
-local TableUtilitiesModule = {
+local Module = {
 	ShallowEqual = function(List, List1, p1): boolean
-		-- upvalues: t (copy)
+		-- upvalues: T (copy)
 		if not List or not List1 then
 			return false
 		end
@@ -25,15 +38,15 @@ local TableUtilitiesModule = {
 			return true
 		end
 		if not p1 then
-			p1 = t
+			p1 = T
 		end
-		for i, value in List do
-			if List1[i] ~= value and not p1[i] then
+		for i, Value in List do
+			if List1[i] ~= Value and not p1[i] then
 				return false
 			end
 		end
-		for i1, value1 in List1 do
-			if List[i1] ~= value1 and not p1[i1] then
+		for i1, Value1 in List1 do
+			if List[i1] ~= Value1 and not p1[i1] then
 				return false
 			end
 		end
@@ -42,75 +55,77 @@ local TableUtilitiesModule = {
 }
 
 local function formatDeepEqualMessage(Text: string, p2)
-	return if p2 == 0 then Text:gsub("{1}", "first"):gsub("{2}", "second") else Text
+	if p2 == 0 then
+		return Text:gsub("{1}", "first"):gsub("{2}", "second")
+	else
+		return Text
+	end
 end
 
-function TableUtilitiesModule.DeepEqual(List, List1, p2)
-	-- upvalues: formatDeepEqualMessage (copy), TableUtilitiesModule (copy)
-	local P13 = p2 or 0
+function Module.DeepEqual(List, List1, p2)
+	-- upvalues: formatDeepEqualMessage (copy), Module (copy)
+	local p3 = p2 or 0
 	
 	if List == List1 then
 		return true
 	end
 	if typeof(List) ~= typeof(List1) then
-		return false, formatDeepEqualMessage(("{1} is of type %s, but {2} is of type %s"):format(typeof(List), (typeof(List1))), P13)
+		return false, formatDeepEqualMessage(("{1} is of type %s, but {2} is of type %s"):format(typeof(List), (typeof(List1))), p3)
 	end
 	if typeof(List) ~= "table" then
-		return false, formatDeepEqualMessage("{1} ~= {2}", P13)
+		return false, formatDeepEqualMessage("{1} ~= {2}", p3)
 	end
-	local t = {}
+	local T = {}
 	local DeepEqualResult2 = nil
 	
-	for i, value in List do
-		t[i] = true
+	for i, Value in List do
+		T[i] = true
 		local DeepEqualResult
-		DeepEqualResult, DeepEqualResult2 = TableUtilitiesModule.DeepEqual(value, List1[i], P13 + 1)
+		DeepEqualResult, DeepEqualResult2 = Module.DeepEqual(Value, List1[i], p3 + 1)
 		
 		if not DeepEqualResult then
-			return false, formatDeepEqualMessage(DeepEqualResult2:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))), P13)
+			return false, formatDeepEqualMessage(DeepEqualResult2:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))), p3)
 		end
 	end
 	local DeepEqualResult2_1 = nil
-	for i1, value1 in List1 do
-		local Entry = t[i1]
-		
-		if not Entry then
+	for i, Value1 in List1 do
+		if not T[i] then
 			local DeepEqualResult1
-			DeepEqualResult1, DeepEqualResult2_1 = TableUtilitiesModule.DeepEqual(List[i1], value1, P13 + 1)
-			Entry = DeepEqualResult1
-		end
-		if not Entry then
-			return false, formatDeepEqualMessage(DeepEqualResult2_1:gsub("{1}", ("{1}[%s]"):format((tostring(i1)))):gsub("{2}", ("{2}[%s]"):format((tostring(i1)))), P13)
+			DeepEqualResult1, DeepEqualResult2_1 = Module.DeepEqual(List[i], Value1, p3 + 1)
+			
+			if not DeepEqualResult1 then
+				return false, formatDeepEqualMessage(DeepEqualResult2_1:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))), p3)
+			end
 		end
 	end
 	return true
 end
 
-function TableUtilitiesModule.EqualKey(p3, p4, p5): boolean
-	return p3 and p4 and p5 and p5 ~= "" and p3[p5] and p4[p5] and p3[p5] == p4[p5] or false
+function Module.EqualKey(p4, p5, p6): boolean
+	return p4 and p5 and p6 and p6 ~= "" and p4[p6] and p5[p6] and p4[p6] == p5[p6] or false
 end
 
-function TableUtilitiesModule.TableDifference(List, p3)
-	local t = {}
+function Module.TableDifference(List, p4)
+	local T = {}
 	
-	for i, value in List do
-		if p3[i] ~= List[i] then
-			t[i] = value
+	for i, Value in List do
+		if p4[i] ~= List[i] then
+			T[i] = Value
 		end
 	end
-	return t
+	return T
 end
 
-local _ = function(p4)
-	local t = {}
+local function membershipTable(p5) --[[ Line: 155 | Recovered 2 calls inlined by the compiler ]]
+	local T = {}
 	
-	for i = 1, #p4 do
-		t[p4[i]] = true
+	for i = 1, #p5 do
+		T[p5[i]] = true
 	end
-	return t
+	return T
 end
 
-local _ = function(List)
+local function listOfKeys(List) --[[ Line: 166 | Recovered 1 call inlined by the compiler ]]
 	local List1 = {}
 	
 	for i, _ in List do
@@ -119,28 +134,13 @@ local _ = function(List)
 	return List1
 end
 
-function TableUtilitiesModule.ListDifference(p5, p6)
-	-- upvalues: TableUtilitiesModule (copy)
-	local TableDifferenceFunction = TableUtilitiesModule.TableDifference
-	local t = {}
-	
-	for i = 1, #p5 do
-		t[p5[i]] = true
-	end
-	local t1 = {}
-	
-	for i1 = 1, #p6 do
-		t1[p6[i1]] = true
-	end
-	local List = {}
-	
-	for i2, _ in TableDifferenceFunction(t, t1) do
-		table.insert(List, i2)
-	end
-	return List
+function Module.ListDifference(p6, p7)
+	-- upvalues: Module (copy), listOfKeys (copy), membershipTable (copy)
+	local TableDifferenceFunction = Module.TableDifference
+	return listOfKeys(TableDifferenceFunction(membershipTable(p6), membershipTable(p7)))
 end
 
-function TableUtilitiesModule.CheckListConsistency(List): boolean
+function Module.CheckListConsistency(List): boolean
 	local Flag = false
 	local Flag1 = false
 	local Flag2 = true
@@ -166,43 +166,43 @@ function TableUtilitiesModule.CheckListConsistency(List): boolean
 	return not Flag or Flag2
 end
 
-function TableUtilitiesModule.RecursiveToString(List, p7): string
-	-- upvalues: TableUtilitiesModule (copy)
-	local P25 = p7 or ""
+function Module.RecursiveToString(List, p6): string
+	-- upvalues: Module (copy)
+	local p7 = p6 or ""
 	
 	if type(List) ~= "table" then
 		return (tostring(List))
 	end
 	local Text = ""
 	
-	if not TableUtilitiesModule.CheckListConsistency(List) then
+	if not Module.CheckListConsistency(List) then
 		Text ..= "-- WARNING: this table fails the list consistency test\n"
 	end
 	local Text1 = Text .. "{\n"
 	
-	for i, value in List do
+	for i, Value in List do
 		if type(i) == "string" then
-			Text1 ..= "  " .. P25 .. tostring(i) .. " = " .. TableUtilitiesModule.RecursiveToString(value, "  " .. P25) .. ";\n"
+			Text1 ..= "  " .. p7 .. tostring(i) .. " = " .. Module.RecursiveToString(Value, "  " .. p7) .. ";\n"
 		end
 		if type(i) == "number" then
-			Text1 ..= "  " .. P25 .. TableUtilitiesModule.RecursiveToString(value, "  " .. P25) .. ",\n"
+			Text1 ..= "  " .. p7 .. Module.RecursiveToString(Value, "  " .. p7) .. ",\n"
 		end
 	end
-	return Text1 .. P25 .. "}"
+	return Text1 .. p7 .. "}"
 end
 
-function TableUtilitiesModule.Print(p8, p9)
+function Module.Print(p8, p9)
 	-- upvalues: makeValueString (copy), printKeypair (copy)
 	local Text = p9 or "  "
 	
 	if type(p8) ~= "table" then
 		error("TableUtilities.Print must be passed a table", 2)
 	end
-	local t = {}
+	local T = {}
 	
 	local function recurse(Key, p10, Count: number)
-		-- upvalues: t (copy), Text (ref), makeValueString (upval), printKeypair (upval), recurse (copy)
-		t[Key] = true
+		-- upvalues: T (copy), Text (ref), makeValueString (upval), printKeypair (upval), recurse (copy)
+		T[Key] = true
 		local Repeated = string.rep(Text, Count)
 		local Repeated1 = string.rep(Text, Count + 1)
 		
@@ -211,15 +211,15 @@ function TableUtilitiesModule.Print(p8, p9)
 		else
 			print(string.format("%s%s {", Repeated, makeValueString(Key)))
 		end
-		for i, value in Key do
-			if type(value) ~= "table" then
-				print(string.format("%s%s = %s,%s", Repeated1, if type(i) == "string" then string.format("%s", i) else string.format("[%s]", (tostring(i))), makeValueString(value), ""))
+		for i, Value in Key do
+			if type(Value) ~= "table" then
+				print(string.format("%s%s = %s,%s", Repeated1, if type(i) == "string" then string.format("%s", i) else string.format("[%s]", (tostring(i))), makeValueString(Value), ""))
 				continue
 			end
-			if t[value] then
-				printKeypair(i, value, Repeated1, "Possible cycle")
+			if T[Value] then
+				printKeypair(i, Value, Repeated1, "Possible cycle")
 			else
-				recurse(value, i, Count + 1)
+				recurse(Value, i, Count + 1)
 			end
 		end
 		print(string.format("%s}%s", Repeated, if Count > 0 then "," else ""))
@@ -228,7 +228,7 @@ function TableUtilitiesModule.Print(p8, p9)
 	recurse(p8, nil, 0)
 end
 
-function TableUtilitiesModule.FieldCount(List): number
+function Module.FieldCount(List): number
 	local Count = 0
 	
 	for _ in List do
@@ -237,4 +237,4 @@ function TableUtilitiesModule.FieldCount(List): number
 	return Count
 end
 
-return TableUtilitiesModule
+return Module

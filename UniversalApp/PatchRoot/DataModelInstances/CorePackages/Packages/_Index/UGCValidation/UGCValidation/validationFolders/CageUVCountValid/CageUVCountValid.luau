@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -16,16 +19,16 @@ return {
 	expectedFailures = {},
 	run = function(p1, p2)
 		-- upvalues: ConstantsModule (copy), UGCValidationService (copy), GetFIntUniqueUVToleranceModule (copy), ErrorSourceStringsModule (copy)
-		for PartName, value in p2.outerCagesData do
-			local WRAPTARGETCAGEMESHUVCOUNT = ConstantsModule.WRAP_TARGET_CAGE_MESH_UV_COUNTS[PartName]
+		for PartName, Value in p2.outerCagesData do
+			local WrapTargetCageMeshUvCount = ConstantsModule.WRAP_TARGET_CAGE_MESH_UV_COUNTS[PartName]
 			
-			if WRAPTARGETCAGEMESHUVCOUNT then
-				local EditableMeshUniqueUVCount = UGCValidationService:CalculateEditableMeshUniqueUVCount(value.editable)
+			if WrapTargetCageMeshUvCount then
+				local EditableMeshUniqueUVCount = UGCValidationService:CalculateEditableMeshUniqueUVCount(Value.editable)
 				
-				if GetFIntUniqueUVToleranceModule() < math.abs(EditableMeshUniqueUVCount - WRAPTARGETCAGEMESHUVCOUNT) then
+				if GetFIntUniqueUVToleranceModule() < math.abs(EditableMeshUniqueUVCount - WrapTargetCageMeshUvCount) then
 					p1:fail(ErrorSourceStringsModule.Keys.CageUV_IncorrectUVCount, {
 						partName = PartName,
-						requiredUVCount = tostring(WRAPTARGETCAGEMESHUVCOUNT),
+						requiredUVCount = tostring(WrapTargetCageMeshUvCount),
 						actualUVCount = tostring(EditableMeshUniqueUVCount)
 					})
 				end

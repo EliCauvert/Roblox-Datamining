@@ -1,17 +1,20 @@
-﻿local FaceExpressionAttributesModule = require(script.Parent.faceExpressionAttributes)
-local PREFIX = FaceExpressionAttributesModule.PREFIX
-local PROPERTIES = FaceExpressionAttributesModule.PROPERTIES
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local FaceExpressionAttributesModule = require(script.Parent.faceExpressionAttributes)
+local Prefix = FaceExpressionAttributesModule.PREFIX
+local Properties = FaceExpressionAttributesModule.PROPERTIES
 
 local function restoreFaceControls(FaceControls)
-	-- upvalues: PROPERTIES (copy), PREFIX (copy)
-	for _, pROPERTy in PROPERTIES do
-		local Attribute: number = FaceControls:GetAttribute(PREFIX .. pROPERTy)
+	-- upvalues: Properties (copy), Prefix (copy)
+	for _, Property in Properties do
+		local Attribute: number = FaceControls:GetAttribute(Prefix .. Property)
 		
-		if typeof(Attribute) == "number" and Attribute == Attribute and math.abs(Attribute) ~= 1e999 then
-			local ClampedValue = math.clamp(Attribute, 0, 1)
+		if typeof(Attribute) == "number" and Attribute == Attribute and math.abs(Attribute) ~= math.huge then
+			local ClampedAttribute = math.clamp(Attribute, 0, 1)
 			pcall(function()
-				-- upvalues: FaceControls (copy), pROPERTy (copy), ClampedValue (copy)
-				FaceControls[pROPERTy] = ClampedValue
+				-- upvalues: FaceControls (copy), Property (copy), ClampedAttribute (copy)
+				FaceControls[Property] = ClampedAttribute
 			end)
 		end
 	end

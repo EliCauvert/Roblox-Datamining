@@ -1,7 +1,10 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent
 local _ = require(Parent.Types)
 local TransitionPresetModule = require(Parent.Enums.TransitionPreset)
-local TimingConfigsModule = {
+local Module = {
 	presets = {
 		[TransitionPresetModule.Default] = {
 			duration = 0.3,
@@ -17,9 +20,9 @@ local TimingConfigsModule = {
 	}
 }
 
-function TimingConfigsModule.getDefaultTransition()
-	-- upvalues: TimingConfigsModule (copy), TransitionPresetModule (copy)
-	local Preset = TimingConfigsModule.presets[TransitionPresetModule.Default]
+function Module.getDefaultTransition()
+	-- upvalues: Module (copy), TransitionPresetModule (copy)
+	local Preset = Module.presets[TransitionPresetModule.Default]
 	
 	return {
 		duration = Preset.duration,
@@ -28,9 +31,9 @@ function TimingConfigsModule.getDefaultTransition()
 	}
 end
 
-function TimingConfigsModule.createDefaultTransitionState()
-	-- upvalues: TimingConfigsModule (copy)
-	return { default = TimingConfigsModule.getDefaultTransition() }
+function Module.createDefaultTransitionState()
+	-- upvalues: Module (copy)
+	return { default = Module.getDefaultTransition() }
 end
 
-return TimingConfigsModule
+return Module

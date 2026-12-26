@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -70,7 +73,7 @@ local function countItems(DefaultProps, p1)
 	return p1.columns
 end
 
-local function _(Callback, p2, p3, p4)
+local function resolveCellProp(Callback, p2, p3, p4)
 	if Callback then
 		local CallbackResult = Callback(p2, p3)
 		
@@ -92,33 +95,32 @@ end
 
 local function addPaddingCells(FilterDisplayedCellsResult, p2)
 	-- upvalues: Array (copy), Object (copy)
-	local t = {}
+	local T = {}
 	
-	local function _(p3)
-		-- upvalues: p2 (copy), t (copy)
-		local Floored = math.floor(p3 / p2.columns)
+	local function shouldSkip(Count) --[[ Line: 135 | Recovered 1 call inlined by the compiler ]]
+		-- upvalues: p2 (copy), T (copy)
+		local FlooredCount = math.floor(Count / p2.columns)
 		
-		return t[string.format("%d,%d", p3 - Floored * p2.columns, Floored)]
+		return T[string.format("%d,%d", Count - FlooredCount * p2.columns, FlooredCount)]
 	end
 	
 	local function setSkip(Count, Colspan, Rowspan: number)
-		-- upvalues: p2 (copy), t (copy)
-		local Floored = math.floor(Count / p2.columns)
-		local CountDelta = Count - Floored * p2.columns
+		-- upvalues: p2 (copy), T (copy)
+		local FlooredCount = math.floor(Count / p2.columns)
+		local CountDelta = Count - FlooredCount * p2.columns
 		
 		for i = CountDelta, CountDelta + Colspan - 1 do
-			for i1 = Floored, Floored + Rowspan - 1 do
-				t[string.format("%d,%d", i, i1)] = true
+			for i1 = FlooredCount, FlooredCount + Rowspan - 1 do
+				T[string.format("%d,%d", i, i1)] = true
 			end
 		end
 	end
 	
 	return Array.reduce(FilterDisplayedCellsResult, function(List, p3)
-		-- upvalues: p2 (copy), t (copy), setSkip (copy), Object (upval)
+		-- upvalues: p2 (copy), T (copy), setSkip (copy), Object (upval), shouldSkip (copy)
 		while true do
 			local CountList = #List
-			local Floored = math.floor(CountList / p2.columns)
-			if not t[string.format("%d,%d", CountList - Floored * p2.columns, Floored)] then break end
+			if not shouldSkip(CountList) then break end
 			table.insert(List, { order = #List + 1 })
 		end
 		if p3.colspan > 1 or p3.rowspan > 1 then
@@ -130,7 +132,7 @@ local function addPaddingCells(FilterDisplayedCellsResult, p2)
 	end, {})
 end
 
-local _ = function(p3, p4: number): string
+local function formatCellKey(p3, p4: number): string
 	return string.format("ResponsiveRowCell%0" .. math.floor(math.log10(p4) + 1) .. "d", p3)
 end
 
@@ -159,12 +161,8 @@ function ResponsiveRow.renderChildren(p3, p4)
 	-- upvalues: countItems (copy), Array (copy), addPaddingCells (copy), UIBloxConfigModule (copy), RoactModule (copy), ResponsiveCellModule (copy)
 	local FilterDisplayedCellsResult = {}
 	local ItemCache = {}
-	local Ceiled = 1
+	local CeiledColumns = 1
 	local ReduceResultRatio = 1
-	local Breakpoint = nil
-	local CellRowspan = nil
-	local Breakpoint1 = nil
-	local CellColspan = nil
 	
 	for i = 1, countItems(p3.props, p4) do
 		local Item = p3.props.getItem(p3.props.data, i, p4)
@@ -183,84 +181,102 @@ function ResponsiveRow.renderChildren(p3, p4)
 		if KeyExtractorResult then
 			ItemCache[KeyExtractorResult] = Item1
 		end
-		local t = {}
+		local T = {}
 		local GetCellColspanFunction = p3.props.getCellColspan
+		local Flag = false
 		local Default = nil
-		repeat
-			if GetCellColspanFunction then
-				CellColspan = GetCellColspanFunction(Item, p4)
+		
+		if GetCellColspanFunction then
+			local CellColspan = GetCellColspanFunction(Item, p4)
+			
+			if CellColspan == nil then
+				Flag = true
+			elseif type(CellColspan) == table then
+				local Breakpoint = p4.breakpoint or "default"
 				
-				if CellColspan ~= nil then
-					if type(CellColspan) ~= table then
-						Default = CellColspan
-						break
-					end
-					Breakpoint = p4.breakpoint or "default"
-					
-					if CellColspan[Breakpoint] ~= nil then
-						Default = CellColspan[Breakpoint]
-						break
-					end
-					if CellColspan.default ~= nil then
+				if CellColspan[Breakpoint] == nil then
+					if CellColspan.default == nil then
+						Flag = true
+					else
 						Default = CellColspan.default
-						break
 					end
+				else
+					Default = CellColspan[Breakpoint]
 				end
+			else
+				Default = CellColspan
 			end
+		else
+			Flag = true
+		end
+		if Flag then
 			Default = 1
-		until true
-		t.colspan = Default
+		end
+		T.colspan = Default
 		local GetCellRowspanFunction = p3.props.getCellRowspan
+		local Flag1 = false
 		local Default1 = nil
-		repeat
-			if GetCellRowspanFunction then
-				CellRowspan = GetCellRowspanFunction(Item, p4)
+		
+		if GetCellRowspanFunction then
+			local CellRowspan = GetCellRowspanFunction(Item, p4)
+			
+			if CellRowspan == nil then
+				Flag1 = true
+			elseif type(CellRowspan) == table then
+				local Breakpoint = p4.breakpoint or "default"
 				
-				if CellRowspan ~= nil then
-					if type(CellRowspan) ~= table then
-						Default1 = CellRowspan
-						break
-					end
-					Breakpoint1 = p4.breakpoint or "default"
-					
-					if CellRowspan[Breakpoint1] ~= nil then
-						Default1 = CellRowspan[Breakpoint1]
-						break
-					end
-					if CellRowspan.default ~= nil then
+				if CellRowspan[Breakpoint] == nil then
+					if CellRowspan.default == nil then
+						Flag1 = true
+					else
 						Default1 = CellRowspan.default
-						break
 					end
+				else
+					Default1 = CellRowspan[Breakpoint]
 				end
+			else
+				Default1 = CellRowspan
 			end
+		else
+			Flag1 = true
+		end
+		if Flag1 then
 			Default1 = 1
-		until true
-		t.rowspan = Default1
+		end
+		T.rowspan = Default1
 		local GetCellOrderFunction = p3.props.getCellOrder
+		local Flag2 = false
 		local Default2 = nil
 		
 		if GetCellOrderFunction then
 			local CellOrder = GetCellOrderFunction(Item, p4)
 			
-			if CellOrder ~= nil then
-				if type(CellOrder) ~= table then
-					Default2 = CellOrder
-					t.order = Default2
-					t.cell = Item1
-					table.insert(FilterDisplayedCellsResult, t)
-					continue
-				else
-					local Breakpoint2 = p4.breakpoint or "default"
-					
-					if CellOrder[Breakpoint2] ~= nil then
-						Default2 = CellOrder[Breakpoint2]
-					elseif CellOrder.default ~= nil then
+			if CellOrder == nil then
+				Flag2 = true
+			elseif type(CellOrder) == table then
+				local Breakpoint = p4.breakpoint or "default"
+				
+				if CellOrder[Breakpoint] == nil then
+					if CellOrder.default == nil then
+						Flag2 = true
+					else
 						Default2 = CellOrder.default
 					end
+				else
+					Default2 = CellOrder[Breakpoint]
 				end
+			else
+				Default2 = CellOrder
 			end
+		else
+			Flag2 = true
 		end
-		Default2 = i
+		if Flag2 then
+			Default2 = i
+		end
+		T.order = Default2
+		T.cell = Item1
+		table.insert(FilterDisplayedCellsResult, T)
 	end
 	p3.itemCache = ItemCache
 	
@@ -269,7 +285,7 @@ function ResponsiveRow.renderChildren(p3, p4)
 			return p5.order - p6.order
 		end)
 		FilterDisplayedCellsResult = addPaddingCells(FilterDisplayedCellsResult, p4)
-		Ceiled = math.ceil(#FilterDisplayedCellsResult / p4.columns)
+		CeiledColumns = math.ceil(#FilterDisplayedCellsResult / p4.columns)
 		
 		if p3.props.displayLines then
 			FilterDisplayedCellsResult = filterDisplayedCells(FilterDisplayedCellsResult, p4, p3.props.displayLines)
@@ -280,8 +296,8 @@ function ResponsiveRow.renderChildren(p3, p4)
 		end, 0) / p4.columns
 	end
 	if UIBloxConfigModule.setZIndexOnGridCells then
-		for i1 = 1, #FilterDisplayedCellsResult do
-			FilterDisplayedCellsResult[i1].zIndex = #FilterDisplayedCellsResult + 2 - i1
+		for i = 1, #FilterDisplayedCellsResult do
+			FilterDisplayedCellsResult[i].zIndex = #FilterDisplayedCellsResult + 2 - i
 		end
 	end
 	return Array.map(FilterDisplayedCellsResult, function(p5, p6)
@@ -293,7 +309,7 @@ function ResponsiveRow.renderChildren(p3, p4)
 			order = p5.order,
 			zIndex = p5.zIndex
 		}, { ResponsiveItem = p5.cell })
-	end), ReduceResultRatio, Ceiled
+	end), ReduceResultRatio, CeiledColumns
 end
 
 function ResponsiveRow.render(p5)

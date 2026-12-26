@@ -1,7 +1,10 @@
-﻿local ConsoleModule = require(script.Parent.console)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local ConsoleModule = require(script.Parent.console)
 local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
-local UninitializedStateModule = {}
-setmetatable(UninitializedStateModule, {
+local Module = {}
+setmetatable(Module, {
 	__metatable = "UninitializedState",
 	__index = function(_, _)
 		-- upvalues: ReactGlobalsModule (copy), ConsoleModule (copy)
@@ -22,4 +25,4 @@ setmetatable(UninitializedStateModule, {
 	end
 })
 
-return UninitializedStateModule
+return Module

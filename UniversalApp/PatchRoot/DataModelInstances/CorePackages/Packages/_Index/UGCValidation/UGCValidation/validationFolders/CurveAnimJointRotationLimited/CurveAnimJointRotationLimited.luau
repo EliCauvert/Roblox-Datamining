@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -18,7 +21,7 @@ local function validateCurveAnimClip(p1, p2)
 	local FullName = p2.animation and p2.animation:GetFullName()
 	local AnimLength: number = p2.animLength
 	local Tracks = p2.tracks
-	local Amount = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
+	local A = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
 	local AsNumberResults = {}
 	local Total = nil
 	local Text = nil
@@ -26,8 +29,8 @@ local function validateCurveAnimClip(p1, p2)
 	local Degrees1 = nil
 	local AsNumberResult = nil
 	
-	for i, track in Tracks do
-		if track.rot then
+	for i, Track in Tracks do
+		if Track.rot then
 			Text = tostring(i)
 			
 			if not AsNumberResults[Text] then
@@ -36,14 +39,14 @@ local function validateCurveAnimClip(p1, p2)
 			AsNumberResult = AsNumberResults[Text]
 			Total = 0
 			while Total <= AnimLength do
-				local _, Angle = track.rot:GetRotationAtTime(Total):ToAxisAngle()
+				local _, Angle = Track.rot:GetRotationAtTime(Total):ToAxisAngle()
 				Degrees = math.deg((math.abs(Angle)))
 				
-				if AsNumberResult >= Degrees then
-					Total += Amount
+				if not (AsNumberResult < Degrees) then
+					Total += A
 					continue
 				end
-				local config = {
+				local Data = {
 					time = string.format("%.2f", Total),
 					bodyPart = Text,
 					rotation = string.format("%.2f", Degrees),
@@ -51,17 +54,17 @@ local function validateCurveAnimClip(p1, p2)
 				}
 				
 				if FullName then
-					config.animationName = FullName
+					Data.animationName = FullName
 				end
-				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_JointRotationExceeded, config, p2.animation)
+				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_JointRotationExceeded, Data, p2.animation)
 				break
 			end
 			if AnimLength >= 0 then
-				local _, Angle1 = track.rot:GetRotationAtTime(AnimLength):ToAxisAngle()
+				local _, Angle1 = Track.rot:GetRotationAtTime(AnimLength):ToAxisAngle()
 				Degrees1 = math.deg((math.abs(Angle1)))
 				
 				if AsNumberResult < Degrees1 then
-					local config = {
+					local Data = {
 						time = string.format("%.2f", AnimLength),
 						bodyPart = Text,
 						rotation = string.format("%.2f", Degrees1),
@@ -69,9 +72,9 @@ local function validateCurveAnimClip(p1, p2)
 					}
 					
 					if FullName then
-						config.animationName = FullName
+						Data.animationName = FullName
 					end
-					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_JointRotationExceeded, config, p2.animation)
+					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_JointRotationExceeded, Data, p2.animation)
 					break
 				end
 			end
@@ -86,8 +89,8 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p3, p4)
 		-- upvalues: validateCurveAnimClip (copy)
-		for _, curveAnimComputedFrame in p4.curveAnimComputedFrames do
-			validateCurveAnimClip(p3, curveAnimComputedFrame)
+		for _, CurveAnimComputedFrame in p4.curveAnimComputedFrames do
+			validateCurveAnimClip(p3, CurveAnimComputedFrame)
 		end
 	end
 }

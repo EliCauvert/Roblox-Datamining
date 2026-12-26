@@ -1,11 +1,14 @@
-﻿local ReactUtils = script:FindFirstAncestor("ReactUtils")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+
+local ReactUtils = script:FindFirstAncestor("ReactUtils")
 local ReactModule = require(ReactUtils.Parent.React)
-local LUAUANALYZEERRORModule = require(ReactUtils.LUAU_ANALYZE_ERROR)
+local LuauAnalyzeErrorModule = require(ReactUtils.LUAU_ANALYZE_ERROR)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), LUAUANALYZEERRORModule (copy)
+	-- upvalues: ReactModule (copy), LuauAnalyzeErrorModule (copy)
 	local UseRefResult = ReactModule.useRef(p1 or {})
-	assert(UseRefResult.current ~= nil, LUAUANALYZEERRORModule)
+	assert(UseRefResult.current ~= nil, LuauAnalyzeErrorModule)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(#UseRefResult.current)
 	
 	return {

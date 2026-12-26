@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 15.4ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local DashModule = require(Foundation.Parent.Dash)
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(script.Parent.Types)
@@ -14,11 +17,12 @@ local function kebabToPascal(Name: string)
 	end))
 end
 
-local function _(Label, p1): UDim
+local function getTextPadding(Label, p1): UDim --[[ Line: 41 | Recovered 2 calls inlined by the compiler ]]
 	return (UDim.new(0, (Label.TextSize / p1 * (Label.LineHeight * p1) - Label.TextSize) / 2))
 end
 
 local function DefaultSizeRules(Label, NominalScale)
+	-- upvalues: getTextPadding (copy)
 	return {
 		{
 			tag = "text-size-defaults",
@@ -39,7 +43,7 @@ local function DefaultSizeRules(Label, NominalScale)
 					attributes = {
 						{
 							name = "TextPaddingBodyLarge",
-							value = UDim.new(0, (Label.TextSize / NominalScale * (Label.LineHeight * NominalScale) - Label.TextSize) / 2)
+							value = getTextPadding(Label, NominalScale)
 						}
 					}
 				}
@@ -53,27 +57,27 @@ local function ListLayoutSpacingRules(Gaps, Gutters)
 	-- upvalues: kebabToPascal (copy), DashModule (copy)
 	local List = {}
 	
-	for _, gap in Gaps do
-		local KebabToPascalResult = kebabToPascal(gap.name)
+	for _, Gap in Gaps do
+		local KebabToPascalResult = kebabToPascal(Gap.name)
 		table.insert(List, {
 			pseudo = "UIListLayout",
-			tag = `gap-{gap.name}`,
+			tag = `gap-{Gap.name}`,
 			properties = { Padding = `$Gap{KebabToPascalResult}` },
-			attributes = { { name = `Gap{KebabToPascalResult}`, value = gap.size } }
+			attributes = { { name = `Gap{KebabToPascalResult}`, value = Gap.size } }
 		})
 	end
 	local List1 = {}
 	
-	for _, gutter in Gutters do
-		local KebabToPascalResult = kebabToPascal(gutter.name)
+	for _, Gutter in Gutters do
+		local KebabToPascalResult = kebabToPascal(Gutter.name)
 		table.insert(List1, {
 			pseudo = "UIListLayout",
-			tag = `gutter-{gutter.name}`,
+			tag = `gutter-{Gutter.name}`,
 			properties = { Padding = `$Gutter{KebabToPascalResult}` },
 			attributes = {
 				{
 					name = `Gutter{KebabToPascalResult}`,
-					value = gutter.size
+					value = Gutter.size
 				}
 			}
 		})
@@ -81,7 +85,7 @@ local function ListLayoutSpacingRules(Gaps, Gutters)
 	return DashModule.joinArrays(List, List1)
 end
 
-local _ = function(p1)
+local function CornerRules(p1)
 	-- upvalues: CornerRulesModule (copy), kebabToPascal (copy)
 	return CornerRulesModule(p1, function(p2)
 		-- upvalues: kebabToPascal (upval)
@@ -94,7 +98,7 @@ local _ = function(p1)
 	end)
 end
 
-local _ = function(p1)
+local function ShadowRules(p1)
 	-- upvalues: ShadowRulesModule (copy)
 	return ShadowRulesModule(p1)
 end
@@ -103,30 +107,30 @@ local function SizeRules(List)
 	-- upvalues: kebabToPascal (copy)
 	local List1 = {}
 	
-	for _, value in List do
-		local KebabToPascalResult = kebabToPascal(value.name)
+	for _, Value in List do
+		local KebabToPascalResult = kebabToPascal(Value.name)
 		table.insert(List1, {
-			tag = `size-{value.name}`,
+			tag = `size-{Value.name}`,
 			properties = { Size = `$Size{KebabToPascalResult}` },
 			attributes = {
 				{
 					name = `Size{KebabToPascalResult}`,
-					value = UDim2.new(value.size, value.size)
+					value = UDim2.new(Value.size, Value.size)
 				}
 			}
 		})
 		
-		for _, value1 in List do
-			local KebabToPascalResult1 = kebabToPascal(value1.name)
+		for _, Value1 in List do
+			local KebabToPascalResult1 = kebabToPascal(Value1.name)
 			table.insert(List1, {
-				tag = `size-{value.name}-{value1.name}`,
+				tag = `size-{Value.name}-{Value1.name}`,
 				properties = {
 					Size = `$Size{KebabToPascalResult}_{KebabToPascalResult1}`
 				},
 				attributes = {
 					{
 						name = `Size{KebabToPascalResult}_{KebabToPascalResult1}`,
-						value = UDim2.new(value.size, value1.size)
+						value = UDim2.new(Value.size, Value1.size)
 					}
 				}
 			})
@@ -136,7 +140,7 @@ local function SizeRules(List)
 end
 
 local function TypographyRules(Typography, NominalScale)
-	-- upvalues: kebabToPascal (copy)
+	-- upvalues: kebabToPascal (copy), getTextPadding (copy)
 	local List = {}
 	
 	for i, Label in Typography do
@@ -167,7 +171,7 @@ local function TypographyRules(Typography, NominalScale)
 					attributes = {
 						{
 							name = `TextPadding{KebabToPascalResult}`,
-							value = UDim.new(0, (Label.TextSize / NominalScale * (Label.LineHeight * NominalScale) - Label.TextSize) / 2)
+							value = getTextPadding(Label, NominalScale)
 						}
 					}
 				}
@@ -180,7 +184,7 @@ end
 local function PaddingRules(List, List1)
 	-- upvalues: kebabToPascal (copy)
 	local List2 = {}
-	local config = {
+	local Config = {
 		x = { "PaddingLeft", "PaddingRight" },
 		y = { "PaddingTop", "PaddingBottom" },
 		top = { "PaddingTop" },
@@ -189,11 +193,11 @@ local function PaddingRules(List, List1)
 		right = { "PaddingRight" }
 	}
 	
-	for _, value in List do
-		local KebabToPascalResult = kebabToPascal(value.name)
+	for _, Value in List do
+		local KebabToPascalResult = kebabToPascal(Value.name)
 		table.insert(List2, {
 			pseudo = "UIPadding",
-			tag = `padding-{value.name}`,
+			tag = `padding-{Value.name}`,
 			properties = {
 				PaddingTop = `$Padding{KebabToPascalResult}`,
 				PaddingBottom = `$Padding{KebabToPascalResult}`,
@@ -203,16 +207,16 @@ local function PaddingRules(List, List1)
 			attributes = {
 				{
 					name = `Padding{KebabToPascalResult}`,
-					value = value.size
+					value = Value.size
 				}
 			}
 		})
 	end
-	for _, value1 in List1 do
-		local KebabToPascalResult = kebabToPascal(value1.name)
+	for _, Value1 in List1 do
+		local KebabToPascalResult = kebabToPascal(Value1.name)
 		table.insert(List2, {
 			pseudo = "UIPadding",
-			tag = `margin-{value1.name}`,
+			tag = `margin-{Value1.name}`,
 			properties = {
 				PaddingTop = `$Margin{KebabToPascalResult}`,
 				PaddingBottom = `$Margin{KebabToPascalResult}`,
@@ -222,46 +226,46 @@ local function PaddingRules(List, List1)
 			attributes = {
 				{
 					name = `Margin{KebabToPascalResult}`,
-					value = value1.size
+					value = Value1.size
 				}
 			}
 		})
 	end
-	for i, value2 in config do
-		for _, value3 in List do
-			local KebabToPascalResult = kebabToPascal(value3.name)
+	for i, Value2 in Config do
+		for _, Value3 in List do
+			local KebabToPascalResult = kebabToPascal(Value3.name)
 			local Properties = {}
 			
-			for _, value4 in value2 do
-				Properties[value4] = `$Padding{KebabToPascalResult}`
+			for _, Value4 in Value2 do
+				Properties[Value4] = `$Padding{KebabToPascalResult}`
 			end
 			table.insert(List2, {
 				pseudo = "UIPadding",
-				tag = `padding-{i}-{value3.name}`,
+				tag = `padding-{i}-{Value3.name}`,
 				properties = Properties,
 				attributes = {
 					{
 						name = `Padding{KebabToPascalResult}`,
-						value = value3.size
+						value = Value3.size
 					}
 				}
 			})
 		end
-		for _, value5 in List1 do
-			local KebabToPascalResult = kebabToPascal(value5.name)
+		for _, Value5 in List1 do
+			local KebabToPascalResult = kebabToPascal(Value5.name)
 			local Properties = {}
 			
-			for _, value6 in value2 do
-				Properties[value6] = `$Margin{KebabToPascalResult}`
+			for _, Value6 in Value2 do
+				Properties[Value6] = `$Margin{KebabToPascalResult}`
 			end
 			table.insert(List2, {
 				pseudo = "UIPadding",
-				tag = `margin-{i}-{value5.name}`,
+				tag = `margin-{i}-{Value5.name}`,
 				properties = Properties,
 				attributes = {
 					{
 						name = `Margin{KebabToPascalResult}`,
-						value = value5.size
+						value = Value5.size
 					}
 				}
 			})
@@ -270,7 +274,7 @@ local function PaddingRules(List, List1)
 	return List2
 end
 
-local config = {
+local Config = {
 	Content = { "content" },
 	Stroke = { "stroke" },
 	Shift = { "bg" },
@@ -334,12 +338,12 @@ local function DefaultColorRules(p1)
 end
 
 local function BackgroundRules(Colors, Variants)
-	-- upvalues: config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
+	-- upvalues: Config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
 	local List = {}
 	
-	for i, color in Colors do
-		if table.find(config[i], "bg") then
-			for i1, value in color do
+	for i, Color in Colors do
+		if table.find(Config[i], "bg") then
+			for i1, Value in Color do
 				local KenAttributePascalNameModule = TokenAttributePascalNameModule(i, i1)
 				table.insert(List, {
 					tag = `bg-{i1}`,
@@ -350,21 +354,21 @@ local function BackgroundRules(Colors, Variants)
 					attributes = {
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Color3`,
-							value = value.Color3
+							value = Value.Color3
 						},
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Transparency`,
-							value = value.Transparency
+							value = Value.Transparency
 						}
 					}
 				})
 			end
 		end
 	end
-	for i2, variant in Variants do
-		local KebabToPascalResult = kebabToPascal(i2)
+	for i1, Variant in Variants do
+		local KebabToPascalResult = kebabToPascal(i1)
 		table.insert(List, {
-			tag = `bg-{i2}`,
+			tag = `bg-{i1}`,
 			properties = {
 				BackgroundColor3 = `$Color{KebabToPascalResult}BackgroundColor3`,
 				BackgroundTransparency = `$Color{KebabToPascalResult}BackgroundTransparency`
@@ -372,11 +376,11 @@ local function BackgroundRules(Colors, Variants)
 			attributes = {
 				{
 					name = `Color{KebabToPascalResult}BackgroundColor3`,
-					value = variant.Background.Color3
+					value = Variant.Background.Color3
 				},
 				{
 					name = `Color{KebabToPascalResult}BackgroundTransparency`,
-					value = variant.Background.Transparency
+					value = Variant.Background.Transparency
 				}
 			}
 		})
@@ -388,17 +392,17 @@ local function StrokeSizeRules(Strokes)
 	-- upvalues: kebabToPascal (copy)
 	local List = {}
 	
-	for _, stroke in Strokes do
-		if stroke.name ~= "none" then
-			local KebabToPascalResult = kebabToPascal(stroke.name)
+	for _, Stroke in Strokes do
+		if Stroke.name ~= "none" then
+			local KebabToPascalResult = kebabToPascal(Stroke.name)
 			table.insert(List, {
 				pseudo = "UIStroke",
-				tag = `stroke-{stroke.name}`,
+				tag = `stroke-{Stroke.name}`,
 				properties = { Thickness = `$StrokeThickness{KebabToPascalResult}` },
 				attributes = {
 					{
 						name = `StrokeThickness{KebabToPascalResult}`,
-						value = stroke.size
+						value = Stroke.size
 					}
 				}
 			})
@@ -408,12 +412,12 @@ local function StrokeSizeRules(Strokes)
 end
 
 local function StrokeRules(Colors, Variants)
-	-- upvalues: config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
+	-- upvalues: Config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
 	local List = {}
 	
-	for i, color in Colors do
-		if table.find(config[i], "stroke") then
-			for i1, value in color do
+	for i, Color in Colors do
+		if table.find(Config[i], "stroke") then
+			for i1, Value in Color do
 				local KenAttributePascalNameModule = TokenAttributePascalNameModule(i, i1)
 				table.insert(List, {
 					pseudo = "UIStroke",
@@ -425,22 +429,22 @@ local function StrokeRules(Colors, Variants)
 					attributes = {
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Color3`,
-							value = value.Color3
+							value = Value.Color3
 						},
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Transparency`,
-							value = value.Transparency
+							value = Value.Transparency
 						}
 					}
 				})
 			end
 		end
 	end
-	for i2, variant in Variants do
-		local KebabToPascalResult = kebabToPascal(i2)
+	for i1, Variant in Variants do
+		local KebabToPascalResult = kebabToPascal(i1)
 		table.insert(List, {
 			pseudo = "UIStroke",
-			tag = `stroke-{i2}`,
+			tag = `stroke-{i1}`,
 			properties = {
 				Color = `$Color{KebabToPascalResult}BorderColor3`,
 				Transparency = `$Color{KebabToPascalResult}BorderTransparency`
@@ -448,23 +452,23 @@ local function StrokeRules(Colors, Variants)
 			attributes = {
 				{
 					name = `Color{KebabToPascalResult}BorderColor3`,
-					value = variant.Border.Color3
+					value = Variant.Border.Color3
 				},
 				{
 					name = `Color{KebabToPascalResult}BorderTransparency`,
-					value = variant.Border.Transparency
+					value = Variant.Border.Transparency
 				}
 			}
 		})
 	end
-	for i3, BorderStrokePosition in {
+	for i2, BorderStrokePosition in {
 		center = Enum.BorderStrokePosition.Center,
 		inner = Enum.BorderStrokePosition.Inner,
 		outer = Enum.BorderStrokePosition.Outer
 	} do
 		table.insert(List, {
 			pseudo = "UIStroke",
-			tag = `stroke-position-{i3}`,
+			tag = `stroke-position-{i2}`,
 			properties = { BorderStrokePosition = BorderStrokePosition }
 		})
 	end
@@ -472,12 +476,12 @@ local function StrokeRules(Colors, Variants)
 end
 
 local function ContentRules(Colors, Variants)
-	-- upvalues: config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
+	-- upvalues: Config (copy), TokenAttributePascalNameModule (copy), kebabToPascal (copy)
 	local List = {}
 	
-	for i, color in Colors do
-		if table.find(config[i], "content") then
-			for i1, value in color do
+	for i, Color in Colors do
+		if table.find(Config[i], "content") then
+			for i1, Value in Color do
 				local KenAttributePascalNameModule = TokenAttributePascalNameModule(i, i1)
 				table.insert(List, {
 					tag = `content-{i1}`,
@@ -490,21 +494,21 @@ local function ContentRules(Colors, Variants)
 					attributes = {
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Color3`,
-							value = value.Color3
+							value = Value.Color3
 						},
 						{
 							name = `Color{i}{KenAttributePascalNameModule}Transparency`,
-							value = value.Transparency
+							value = Value.Transparency
 						}
 					}
 				})
 			end
 		end
 	end
-	for i2, variant in Variants do
-		local KebabToPascalResult = kebabToPascal(i2)
+	for i1, Variant in Variants do
+		local KebabToPascalResult = kebabToPascal(i1)
 		table.insert(List, {
-			tag = `content-{i2}`,
+			tag = `content-{i1}`,
 			properties = {
 				ImageColor3 = `$Color{KebabToPascalResult}ForegroundColor3`,
 				ImageTransparency = `$Color{KebabToPascalResult}ForegroundTransparency`,
@@ -514,11 +518,11 @@ local function ContentRules(Colors, Variants)
 			attributes = {
 				{
 					name = `Color{KebabToPascalResult}ForegroundColor3`,
-					value = variant.Foreground.Color3
+					value = Variant.Foreground.Color3
 				},
 				{
 					name = `Color{KebabToPascalResult}ForegroundTransparency`,
-					value = variant.Foreground.Transparency
+					value = Variant.Foreground.Transparency
 				}
 			}
 		})
@@ -530,7 +534,7 @@ local function DeprecatedColorRules(Colors)
 	-- upvalues: TokenAttributePascalNameModule (copy)
 	local List = {}
 	
-	for Text, value in Colors.System do
+	for Text, Value in Colors.System do
 		local Segment = Text:sub(8)
 		local System = TokenAttributePascalNameModule("System", Text)
 		table.insert(List, {
@@ -540,10 +544,10 @@ local function DeprecatedColorRules(Colors)
 				BackgroundTransparency = `$ColorSystem{System}Transparency`
 			},
 			attributes = {
-				{ name = `ColorSystem{System}Color3`, value = value.Color3 },
+				{ name = `ColorSystem{System}Color3`, value = Value.Color3 },
 				{
 					name = `ColorSystem{System}Transparency`,
-					value = value.Transparency
+					value = Value.Transparency
 				}
 			},
 			deprecatedFor = `bg-{Text}`
@@ -559,10 +563,10 @@ local function DeprecatedColorRules(Colors)
 					TextTransparency = `$ColorSystem{System}Transparency`
 				},
 				attributes = {
-					{ name = `ColorSystem{System}Color3`, value = value.Color3 },
+					{ name = `ColorSystem{System}Color3`, value = Value.Color3 },
 					{
 						name = `ColorSystem{System}Transparency`,
-						value = value.Transparency
+						value = Value.Transparency
 					}
 				},
 				deprecatedFor = `content-{Text}`
@@ -575,10 +579,10 @@ local function DeprecatedColorRules(Colors)
 					Transparency = `$ColorSystem{System}Transparency`
 				},
 				attributes = {
-					{ name = `ColorSystem{System}Color3`, value = value.Color3 },
+					{ name = `ColorSystem{System}Color3`, value = Value.Color3 },
 					{
 						name = `ColorSystem{System}Transparency`,
-						value = value.Transparency
+						value = Value.Transparency
 					}
 				},
 				deprecatedFor = `stroke-{Text}`
@@ -603,7 +607,7 @@ end
 
 local function ListLayoutRules()
 	-- upvalues: DashModule (copy)
-	local list = {
+	local List = {
 		{
 			tag = "row",
 			pseudo = "UIListLayout",
@@ -621,7 +625,7 @@ local function ListLayoutRules()
 			}
 		}
 	}
-	local list1 = {
+	local List1 = {
 		{
 			tag = "align-x-left",
 			pseudo = "UIListLayout",
@@ -653,7 +657,7 @@ local function ListLayoutRules()
 			properties = { VerticalAlignment = Enum.VerticalAlignment.Bottom }
 		}
 	}
-	local list2 = {
+	local List2 = {
 		{
 			tag = "wrap",
 			pseudo = "UIListLayout",
@@ -665,7 +669,7 @@ local function ListLayoutRules()
 			properties = { Wraps = false }
 		}
 	}
-	local List = {}
+	local List3 = {}
 	
 	for i, HorizontalFlex in {
 		none = Enum.UIFlexAlignment.None,
@@ -674,7 +678,7 @@ local function ListLayoutRules()
 		between = Enum.UIFlexAlignment.SpaceBetween,
 		evenly = Enum.UIFlexAlignment.SpaceEvenly
 	} do
-		table.insert(List, {
+		table.insert(List3, {
 			pseudo = "UIListLayout",
 			tag = `flex-{i}`,
 			properties = {
@@ -682,18 +686,18 @@ local function ListLayoutRules()
 				VerticalFlex = HorizontalFlex
 			}
 		})
-		table.insert(List, {
+		table.insert(List3, {
 			pseudo = "UIListLayout",
 			tag = `flex-x-{i}`,
 			properties = { HorizontalFlex = HorizontalFlex }
 		})
-		table.insert(List, {
+		table.insert(List3, {
 			pseudo = "UIListLayout",
 			tag = `flex-y-{i}`,
 			properties = { VerticalFlex = HorizontalFlex }
 		})
 	end
-	local List1 = {}
+	local List4 = {}
 	
 	for i1, ItemLineAlignment in {
 		auto = Enum.ItemLineAlignment.Automatic,
@@ -702,18 +706,18 @@ local function ListLayoutRules()
 		["end"] = Enum.ItemLineAlignment.End,
 		stretch = Enum.ItemLineAlignment.Stretch
 	} do
-		table.insert(List1, {
+		table.insert(List4, {
 			pseudo = "UIListLayout",
 			tag = `items-{i1}`,
 			properties = { ItemLineAlignment = ItemLineAlignment }
 		})
 	end
-	return DashModule.joinArrays(list, list1, list2, List, List1)
+	return DashModule.joinArrays(List, List1, List2, List3, List4)
 end
 
 local function FlexItemRules()
 	-- upvalues: DashModule (copy)
-	local list = {
+	local List = {
 		{
 			tag = "grow",
 			pseudo = "UIFlexItem",
@@ -735,8 +739,8 @@ local function FlexItemRules()
 			properties = { FlexMode = Enum.UIFlexMode.None }
 		}
 	}
-	local List = {}
 	local List1 = {}
+	local List2 = {}
 	
 	for GrowRatio in {
 		1,
@@ -745,12 +749,12 @@ local function FlexItemRules()
 		4,
 		5
 	} do
-		table.insert(List, {
+		table.insert(List1, {
 			pseudo = "UIFlexItem",
 			tag = `grow-{GrowRatio}`,
 			properties = { FlexMode = Enum.UIFlexMode.Custom, GrowRatio = GrowRatio }
 		})
-		table.insert(List1, {
+		table.insert(List2, {
 			pseudo = "UIFlexItem",
 			tag = `shrink-{GrowRatio}`,
 			properties = {
@@ -759,7 +763,7 @@ local function FlexItemRules()
 			}
 		})
 	end
-	local List2 = {}
+	local List3 = {}
 	
 	for i, ItemLineAlignment in {
 		auto = Enum.ItemLineAlignment.Automatic,
@@ -768,13 +772,13 @@ local function FlexItemRules()
 		["end"] = Enum.ItemLineAlignment.End,
 		stretch = Enum.ItemLineAlignment.Stretch
 	} do
-		table.insert(List2, {
+		table.insert(List3, {
 			pseudo = "UIFlexItem",
 			tag = `self-{i}`,
 			properties = { ItemLineAlignment = ItemLineAlignment }
 		})
 	end
-	return DashModule.joinArrays(list, List, List1, List2)
+	return DashModule.joinArrays(List, List1, List2, List3)
 end
 
 local function TextRules()
@@ -838,13 +842,13 @@ end
 
 local function PositionRules()
 	local List = {}
-	local config = { top = 0, center = 0.5, bottom = 1 }
+	local Config = { top = 0, center = 0.5, bottom = 1 }
 	
-	for i, value in { left = 0, center = 0.5, right = 1 } do
-		for i1, value1 in config do
+	for i, Value in { left = 0, center = 0.5, right = 1 } do
+		for i1, Value1 in Config do
 			table.insert(List, {
 				tag = `position-{i1}-{i}`,
-				properties = { Position = UDim2.fromScale(value, value1) }
+				properties = { Position = UDim2.fromScale(Value, Value1) }
 			})
 		end
 	end
@@ -853,13 +857,13 @@ end
 
 local function AnchorPointRules()
 	local List = {}
-	local config = { top = 0, center = 0.5, bottom = 1 }
+	local Config = { top = 0, center = 0.5, bottom = 1 }
 	
-	for i, value in { left = 0, center = 0.5, right = 1 } do
-		for i1, value1 in config do
+	for i, Value in { left = 0, center = 0.5, right = 1 } do
+		for i1, Value1 in Config do
 			table.insert(List, {
 				tag = `anchor-{i1}-{i}`,
-				properties = { AnchorPoint = Vector2.new(value, value1) }
+				properties = { AnchorPoint = Vector2.new(Value, Value1) }
 			})
 		end
 	end
@@ -876,16 +880,16 @@ local function ClipsDescendantRules()
 	}
 end
 
-local _ = function(p1, p2: number): number
-	local v1 = 10 ^ p2
+local function roundDecimals(Scale, A: number): number
+	local B = 10 ^ A
 	
-	return math.round(p1 * v1) / v1
+	return math.round(Scale * B) / B
 end
 
 local function AspectRatioRules()
 	local List = {}
 	
-	for _, value in {
+	for _, Value in {
 		{ 1, 1 },
 		{ 5, 4 },
 		{ 4, 3 },
@@ -895,18 +899,18 @@ local function AspectRatioRules()
 	} do
 		table.insert(List, {
 			pseudo = "UIAspectRatioConstraint",
-			tag = `aspect-{value[1]}-{value[2]}`,
+			tag = `aspect-{Value[1]}-{Value[2]}`,
 			properties = {
-				AspectRatio = math.round(value[1] / value[2] * 1000) / 1000
+				AspectRatio = math.round(Value[1] / Value[2] * 1000) / 1000
 			}
 		})
 		
-		if value[1] ~= value[2] then
+		if Value[1] ~= Value[2] then
 			table.insert(List, {
 				pseudo = "UIAspectRatioConstraint",
-				tag = `aspect-{value[2]}-{value[1]}`,
+				tag = `aspect-{Value[2]}-{Value[1]}`,
 				properties = {
-					AspectRatio = math.round(value[2] / value[1] * 1000) / 1000
+					AspectRatio = math.round(Value[2] / Value[1] * 1000) / 1000
 				}
 			})
 		end

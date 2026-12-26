@@ -1,8 +1,12 @@
-﻿local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
 local SoundService = game:GetService("SoundService")
 local CryoModule = require(ReactSceneUnderstanding.Parent.Cryo)
+local ReactModule = require(ReactSceneUnderstanding.Parent.React)
 local UseTimedLoopModule = require(ReactSceneUnderstanding.useTimedLoop)
-local UseStateFunction = require(ReactSceneUnderstanding.Parent.React).useState
+local UseStateFunction = ReactModule.useState
 
 local function getAllAudioSources()
 	-- upvalues: SoundService (copy), CryoModule (copy)
@@ -11,9 +15,13 @@ local function getAllAudioSources()
 		return SoundService:GetAudioInstances()
 	end)
 	
-	return if Success then CryoModule.List.filter(Result, function(Object)
-		return Object:IsA("Sound") or Object:IsA("AudioPlayer")
-	end) else {}
+	if Success then
+		return CryoModule.List.filter(Result, function(Object)
+			return Object:IsA("Sound") or Object:IsA("AudioPlayer")
+		end)
+	else
+		return {}
+	end
 end
 
 return function()

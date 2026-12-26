@@ -1,4 +1,7 @@
-﻿local LumberyakModule = require(script.Parent.Parent.Lumberyak)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local LumberyakModule = require(script.Parent.Parent.Lumberyak)
 local Logger = LumberyakModule.Logger
 local UibloxSink = {
 	maxLevel = Logger.Levels.Info,
@@ -6,27 +9,23 @@ local UibloxSink = {
 		-- upvalues: Logger (copy)
 		if p2.level == Logger.Levels.Error or p2.level == Logger.Levels.Warning then
 			warn(p1)
-			
-			return
 		else
 			print(p1)
 		end
 	end
 }
 
-local function _(p1)
+local function v3(Str) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: LumberyakModule (copy), UibloxSink (copy)
-	local NewResult = LumberyakModule.Logger.new(nil, p1)
+	local NewResult = LumberyakModule.Logger.new(nil, Str)
 	NewResult:setContext({ prefix = "[{loggerName} - {level}] - " })
 	NewResult:addSink(UibloxSink)
 	
 	return NewResult
 end
 
-local UIBlox = LumberyakModule.Logger.new(nil, "UIBlox")
-UIBlox:setContext({ prefix = "[{loggerName} - {level}] - " })
-UIBlox:addSink(UibloxSink)
-local LoggerModule = {
+local UIBlox = v3("UIBlox")
+local Module = {
 	uibloxSink = UibloxSink,
 	setLogLevel = function(p1, MaxLevel)
 		p1.uibloxSink.maxLevel = MaxLevel
@@ -37,6 +36,6 @@ local LoggerModule = {
 		p1:setLogLevel(Logger.Levels.Trace)
 	end
 }
-setmetatable(LoggerModule, { __index = UIBlox })
+setmetatable(Module, { __index = UIBlox })
 
-return LoggerModule
+return Module

@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 18.7ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -48,47 +51,47 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v19 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 5 then
 				local VarInt
-				VarInt, v19 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.has_verified_badge = VarInt ~= 0
 			else
 				local _
-				_, v19 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.type = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v19 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.target_id = buffer.tostring(Buffer4)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v19 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v19 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -97,24 +100,24 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.name ~= nil then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.type ~= nil then
-		t.type = self.type
+		T.type = self.type
 	end
 	if self.target_id ~= nil then
-		t.targetId = self.target_id
+		T.targetId = self.target_id
 	end
 	if self.has_verified_badge ~= nil then
-		t.hasVerifiedBadge = self.has_verified_badge
+		T.hasVerifiedBadge = self.has_verified_badge
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -149,8 +152,8 @@ Module.descriptor = {
 	name = "CollectibleItemCreator",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CollectibleItemCreator"
 }
-local config = { CollectibleItemCreator = Module }
-TypeRegistryModule.default:register(config.CollectibleItemCreator)
+local Data = { CollectibleItemCreator = Module }
+TypeRegistryModule.default:register(Data.CollectibleItemCreator)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -189,37 +192,37 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v43 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v43 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v43 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v43 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v43 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.detail_page_link = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v43 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v43 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -228,18 +231,18 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.name ~= nil then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.detail_page_link ~= nil then
-		t.detailPageLink = self.detail_page_link
+		T.detailPageLink = self.detail_page_link
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -265,8 +268,8 @@ Module1.descriptor = {
 	name = "CollectibleItemExperience",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CollectibleItemExperience"
 }
-config.CollectibleItemExperience = Module1
-TypeRegistryModule.default:register(config.CollectibleItemExperience)
+Data.CollectibleItemExperience = Module1
+TypeRegistryModule.default:register(Data.CollectibleItemExperience)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -345,9 +348,9 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult11, WriteTagResult2_10, if self.has_resellers then 1 else 0)
 	end
 	if self.universe_ids ~= nil and #self.universe_ids > 0 then
-		for _, universeId in self.universe_ids do
+		for _, UniverseId in self.universe_ids do
 			local WriteTagResult12, WriteTagResult2_11 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult12, WriteTagResult2_11, universeId)
+			Buf, Count = ProtoModule.writeString(WriteTagResult12, WriteTagResult2_11, UniverseId)
 		end
 	end
 	if self.sale_location_type ~= nil then
@@ -371,8 +374,8 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult17, WriteTagResult2_16, self.lowest_available_resale_item_instance_id)
 	end
 	if self.experiences ~= nil and #self.experiences > 0 then
-		for _, experience in self.experiences do
-			local EncodeResult = experience:encode()
+		for _, Experience in self.experiences do
+			local EncodeResult = Experience:encode()
 			local WriteTagResult18, WriteTagResult2_17 = ProtoModule.writeTag(Buf, Count, 18, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult18, WriteTagResult2_17, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -384,89 +387,89 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), config (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), Data (copy)
 	local NewModule = Module2.new()
-	local v3 = 0
-	while v3 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v97 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 6 then
-				NewModule.price, v97 = ProtoModule.readVarIntI64(Buf, v3)
+				NewModule.price, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 7 then
-				NewModule.lowest_price, v97 = ProtoModule.readVarIntI64(Buf, v3)
+				NewModule.lowest_price, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 8 then
-				NewModule.units_available_for_consumption, v97 = ProtoModule.readVarIntI64(Buf, v3)
+				NewModule.units_available_for_consumption, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 10 then
-				NewModule.asset_stock, v97 = ProtoModule.readVarIntI64(Buf, v3)
+				NewModule.asset_stock, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 11 then
 				local VarInt
-				VarInt, v97 = ProtoModule.readVarInt(Buf, v3)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.has_resellers = VarInt ~= 0
 			elseif Tag == 14 then
-				NewModule.quantity_limit_per_user, v97 = ProtoModule.readVarIntI32(Buf, v3)
+				NewModule.quantity_limit_per_user, A = ProtoModule.readVarIntI32(Buf, A)
 			elseif Tag == 15 then
-				NewModule.resale_restriction, v97 = ProtoModule.readVarIntI32(Buf, v3)
+				NewModule.resale_restriction, A = ProtoModule.readVarIntI32(Buf, A)
 			else
 				local _
-				_, v97 = ProtoModule.readVarInt(Buf, v3)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer2
-				Buffer2, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer2)
 			elseif Tag == 2 then
 				local Buffer3
-				Buffer3, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.collectible_product_id = buffer.tostring(Buffer3)
 			elseif Tag == 3 then
 				local Buffer4
-				Buffer4, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer4)
 			elseif Tag == 4 then
 				local Buffer5
-				Buffer5, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer5, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer5)
 			elseif Tag == 5 then
 				local Buffer7
-				Buffer7, v97 = ProtoModule.readBuffer(Buf, v3)
-				NewModule.creator = config.CollectibleItemCreator.decode(Buffer7)
+				Buffer7, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.creator = Data.CollectibleItemCreator.decode(Buffer7)
 			elseif Tag == 9 then
 				local Buffer1
-				Buffer1, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.offsale_deadline = buffer.tostring(Buffer1)
 			elseif Tag == 12 then
 				local Buffer6
-				Buffer6, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer6, A = ProtoModule.readBuffer(Buf, A)
 				table.insert(NewModule.universe_ids, buffer.tostring(Buffer6))
 			elseif Tag == 13 then
 				local Buffer8
-				Buffer8, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer8, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.sale_location_type = buffer.tostring(Buffer8)
 			elseif Tag == 16 then
 				local Buffer9
-				Buffer9, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer9, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.lowest_available_resale_product_id = buffer.tostring(Buffer9)
 			elseif Tag == 17 then
 				local Buffer10
-				Buffer10, v97 = ProtoModule.readBuffer(Buf, v3)
+				Buffer10, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.lowest_available_resale_item_instance_id = buffer.tostring(Buffer10)
 			elseif Tag == 18 then
 				local Buffer11
-				Buffer11, v97 = ProtoModule.readBuffer(Buf, v3)
-				table.insert(NewModule.experiences, config.CollectibleItemExperience.decode(Buffer11))
+				Buffer11, A = ProtoModule.readBuffer(Buf, A)
+				table.insert(NewModule.experiences, Data.CollectibleItemExperience.decode(Buffer11))
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-				v3 = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v97 = ProtoModule.readFixed32(Buf, v3)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v97 = ProtoModule.readFixed64(Buf, v3)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -475,77 +478,77 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.collectible_product_id ~= nil then
-		t.collectibleProductId = self.collectible_product_id
+		T.collectibleProductId = self.collectible_product_id
 	end
 	if self.name ~= nil then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.description ~= nil then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.creator ~= nil then
-		t.creator = self.creator:jsonEncode()
+		T.creator = self.creator:jsonEncode()
 	end
 	if self.price ~= nil then
-		t.price = self.price
+		T.price = self.price
 	end
 	if self.lowest_price ~= nil then
-		t.lowestPrice = self.lowest_price
+		T.lowestPrice = self.lowest_price
 	end
 	if self.units_available_for_consumption ~= nil then
-		t.unitsAvailableForConsumption = self.units_available_for_consumption
+		T.unitsAvailableForConsumption = self.units_available_for_consumption
 	end
 	if self.offsale_deadline ~= nil then
-		t.offsaleDeadline = self.offsale_deadline
+		T.offsaleDeadline = self.offsale_deadline
 	end
 	if self.asset_stock ~= nil then
-		t.assetStock = self.asset_stock
+		T.assetStock = self.asset_stock
 	end
 	if self.has_resellers ~= nil then
-		t.hasResellers = self.has_resellers
+		T.hasResellers = self.has_resellers
 	end
 	if self.universe_ids ~= nil and #self.universe_ids > 0 then
 		local UniverseIds = {}
 		
-		for _, universeId in self.universe_ids do
-			table.insert(UniverseIds, universeId)
+		for _, UniverseId in self.universe_ids do
+			table.insert(UniverseIds, UniverseId)
 		end
-		t.universeIds = UniverseIds
+		T.universeIds = UniverseIds
 	end
 	if self.sale_location_type ~= nil then
-		t.saleLocationType = self.sale_location_type
+		T.saleLocationType = self.sale_location_type
 	end
 	if self.quantity_limit_per_user ~= nil then
-		t.quantityLimitPerUser = self.quantity_limit_per_user
+		T.quantityLimitPerUser = self.quantity_limit_per_user
 	end
 	if self.resale_restriction ~= nil then
-		t.resaleRestriction = self.resale_restriction
+		T.resaleRestriction = self.resale_restriction
 	end
 	if self.lowest_available_resale_product_id ~= nil then
-		t.lowestAvailableResaleProductId = self.lowest_available_resale_product_id
+		T.lowestAvailableResaleProductId = self.lowest_available_resale_product_id
 	end
 	if self.lowest_available_resale_item_instance_id ~= nil then
-		t.lowestAvailableResaleItemInstanceId = self.lowest_available_resale_item_instance_id
+		T.lowestAvailableResaleItemInstanceId = self.lowest_available_resale_item_instance_id
 	end
 	if self.experiences ~= nil and #self.experiences > 0 then
 		local Experiences = {}
 		
-		for _, experience in self.experiences do
-			table.insert(Experiences, experience:jsonEncode())
+		for _, Experience in self.experiences do
+			table.insert(Experiences, Experience:jsonEncode())
 		end
-		t.experiences = Experiences
+		T.experiences = Experiences
 	end
-	return t
+	return T
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), config (copy)
+	-- upvalues: Module2 (copy), Data (copy)
 	local NewModule = Module2.new()
 	
 	if self.id ~= nil then
@@ -564,7 +567,7 @@ function Module2:jsonDecode()
 		NewModule.description = self.description
 	end
 	if self.creator ~= nil then
-		NewModule.creator = config.CollectibleItemCreator.jsonDecode(self.creator)
+		NewModule.creator = Data.CollectibleItemCreator.jsonDecode(self.creator)
 	end
 	if self.price ~= nil then
 		NewModule.price = self.price
@@ -602,16 +605,16 @@ function Module2:jsonDecode()
 	if self.universe_ids ~= nil then
 		local Universe_ids = {}
 		
-		for _, universeId in self.universe_ids do
-			table.insert(Universe_ids, universeId)
+		for _, UniverseId in self.universe_ids do
+			table.insert(Universe_ids, UniverseId)
 		end
 		NewModule.universe_ids = Universe_ids
 	end
 	if self.universeIds ~= nil then
 		local Universe_ids = {}
 		
-		for _, universeId1 in self.universeIds do
-			table.insert(Universe_ids, universeId1)
+		for _, UniverseId1 in self.universeIds do
+			table.insert(Universe_ids, UniverseId1)
 		end
 		NewModule.universe_ids = Universe_ids
 	end
@@ -648,8 +651,8 @@ function Module2:jsonDecode()
 	if self.experiences ~= nil then
 		local Experiences = {}
 		
-		for _, experience in self.experiences do
-			table.insert(Experiences, config.CollectibleItemExperience.jsonDecode(experience))
+		for _, Experience in self.experiences do
+			table.insert(Experiences, Data.CollectibleItemExperience.jsonDecode(Experience))
 		end
 		NewModule.experiences = Experiences
 	end
@@ -660,11 +663,11 @@ Module2.descriptor = {
 	name = "CollectibleItemData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CollectibleItemData"
 }
-config.CollectibleItemData = Module2
-TypeRegistryModule.default:register(config.CollectibleItemData)
+Data.CollectibleItemData = Module2
+TypeRegistryModule.default:register(Data.CollectibleItemData)
 
 return {
-	CollectibleItemCreator = config.CollectibleItemCreator,
-	CollectibleItemExperience = config.CollectibleItemExperience,
-	CollectibleItemData = config.CollectibleItemData
+	CollectibleItemCreator = Data.CollectibleItemCreator,
+	CollectibleItemExperience = Data.CollectibleItemExperience,
+	CollectibleItemData = Data.CollectibleItemData
 }

@@ -1,9 +1,12 @@
-﻿return {
-	transformTriangleToWorld = function(p1, p2, p3, p4, p5)
-		local v1 = p4 * (p1 * p5)
-		local v2 = p4 * (p2 * p5)
-		local v3 = p4 * (p3 * p5)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+return {
+	transformTriangleToWorld = function(Scale, Scale1, Scale2, Scale3, Scale4)
+		local ScaledScale = Scale3 * (Scale * Scale4)
+		local ScaledScale1 = Scale3 * (Scale1 * Scale4)
+		local ScaledScale2 = Scale3 * (Scale2 * Scale4)
 		
-		return v1, v2, v3, (v2 - v1):Cross(v3 - v1).Unit
+		return ScaledScale, ScaledScale1, ScaledScale2, (ScaledScale1 - ScaledScale):Cross(ScaledScale2 - ScaledScale).Unit
 	end
 }

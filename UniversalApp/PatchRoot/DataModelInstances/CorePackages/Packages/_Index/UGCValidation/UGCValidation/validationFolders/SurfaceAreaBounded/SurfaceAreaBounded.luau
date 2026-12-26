@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -17,8 +20,8 @@ return {
 	expectedFailures = {},
 	run = function(p1, p2)
 		-- upvalues: UGCValidationService (copy), GetFIntMaxTotalSurfaceAreaModule (copy), ErrorSourceStringsModule (copy)
-		for MeshName, value in p2.renderMeshesData do
-			local EditableMeshTotalSurfaceArea = UGCValidationService:CalculateEditableMeshTotalSurfaceArea(value.editable, value.scale)
+		for MeshName, Value in p2.renderMeshesData do
+			local EditableMeshTotalSurfaceArea = UGCValidationService:CalculateEditableMeshTotalSurfaceArea(Value.editable, Value.scale)
 			
 			if GetFIntMaxTotalSurfaceAreaModule() < EditableMeshTotalSurfaceArea then
 				p1:fail(ErrorSourceStringsModule.Keys.MeshGeometry_SurfaceAreaExceeded, {

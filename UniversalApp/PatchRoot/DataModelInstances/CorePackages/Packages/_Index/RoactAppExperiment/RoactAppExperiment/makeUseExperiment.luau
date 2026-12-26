@@ -1,26 +1,29 @@
-﻿local RoactAppExperiment = script:FindFirstAncestor("RoactAppExperiment")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
+
+local RoactAppExperiment = script:FindFirstAncestor("RoactAppExperiment")
 local ReactModule = require(RoactAppExperiment.Parent.React)
 local UsePreviousModule = require(script.Parent.usePrevious)
 local UseIXPServiceModule = require(RoactAppExperiment.useIXPService)
 
-local function _(List): string
+local function getLayerNamesKey(List): string
 	local Text = ""
 	
-	for i, value in ipairs(List) do
+	for i, Value in ipairs(List) do
 		if i > 1 then
 			Text ..= ","
 		end
-		Text ..= value
+		Text ..= Value
 	end
 	return Text
 end
 
 return function(p1, p2, p3, p4, p5)
 	-- upvalues: UseIXPServiceModule (copy), ReactModule (copy), UsePreviousModule (copy)
-	return function(List, Callback, p6: boolean)
+	return function(List, Callback, Enabled: boolean)
 		-- upvalues: UseIXPServiceModule (upval), p3 (copy), p2 (copy), ReactModule (upval), p1 (copy), UsePreviousModule (upval), p5 (copy), p4 (copy)
-		if p6 == nil then
-			p6 = true
+		if Enabled == nil then
+			Enabled = true
 		end
 		local UseIXPServiceModuleResult = UseIXPServiceModule()
 		assert(type(List) == "table", "useExperiment expects layerNames to be a list of layers")
@@ -28,16 +31,16 @@ return function(p1, p2, p3, p4, p5)
 		
 		local function getNewLayerToVariables()
 			-- upvalues: List (copy), UseIXPServiceModuleResult (copy), p3 (upval)
-			local t = {}
+			local T = {}
 			
-			for _, value in ipairs(List) do
-				t[value] = UseIXPServiceModuleResult[p3](UseIXPServiceModuleResult, value)
+			for _, Value in ipairs(List) do
+				T[Value] = UseIXPServiceModuleResult[p3](UseIXPServiceModuleResult, Value)
 				
-				if t[value] and not next(t[value]) then
-					t[value] = nil
+				if T[Value] and not next(T[Value]) then
+					T[Value] = nil
 				end
 			end
-			return t
+			return T
 		end
 		
 		local function getLoadingStatus()
@@ -49,24 +52,24 @@ return function(p1, p2, p3, p4, p5)
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(getLoadingStatus)
 		local Text = ""
 		
-		for i, value in ipairs(List) do
+		for i, Value in ipairs(List) do
 			if i > 1 then
 				Text ..= ","
 			end
-			Text ..= value
+			Text ..= Value
 		end
 		ReactModule.useEffect(function()
 			-- upvalues: UseIXPServiceModuleResult (copy), p2 (upval), getNewLayerToVariables (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (upval)
 			if UseIXPServiceModuleResult == nil then
 				return function() end
 			else
-				local function _()
+				local function updateStateLayerData()
 					-- upvalues: UseIXPServiceModuleResult (upval), p2 (upval), getNewLayerToVariables (upval), UseStateResult2 (upval), UseStateResult2_1 (upval)
 					local v1 = UseIXPServiceModuleResult[p2](UseIXPServiceModuleResult)
 					local NewLayerToVariables = getNewLayerToVariables()
-					UseStateResult2(function(p7)
+					UseStateResult2(function(p6)
 						-- upvalues: NewLayerToVariables (copy)
-						return if not next(NewLayerToVariables) == not next(p7) then p7 else NewLayerToVariables
+						return if not next(NewLayerToVariables) == not next(p6) then p6 else NewLayerToVariables
 					end)
 					UseStateResult2_1(v1)
 				end
@@ -75,17 +78,17 @@ return function(p1, p2, p3, p4, p5)
 					-- upvalues: UseIXPServiceModuleResult (upval), p2 (upval), getNewLayerToVariables (upval), UseStateResult2 (upval), UseStateResult2_1 (upval)
 					local v1 = UseIXPServiceModuleResult[p2](UseIXPServiceModuleResult)
 					local NewLayerToVariables = getNewLayerToVariables()
-					UseStateResult2(function(p7)
+					UseStateResult2(function(p6)
 						-- upvalues: NewLayerToVariables (copy)
-						return if not next(NewLayerToVariables) == not next(p7) then p7 else NewLayerToVariables
+						return if not next(NewLayerToVariables) == not next(p6) then p6 else NewLayerToVariables
 					end)
 					UseStateResult2_1(v1)
 				end)
 				local v1 = UseIXPServiceModuleResult[p2](UseIXPServiceModuleResult)
 				local NewLayerToVariables = getNewLayerToVariables()
-				UseStateResult2(function(p7)
+				UseStateResult2(function(p6)
 					-- upvalues: NewLayerToVariables (copy)
-					return if not next(NewLayerToVariables) == not next(p7) then p7 else NewLayerToVariables
+					return if not next(NewLayerToVariables) == not next(p6) then p6 else NewLayerToVariables
 				end)
 				UseStateResult2_1(v1)
 				
@@ -99,18 +102,18 @@ return function(p1, p2, p3, p4, p5)
 		end, { UseIXPServiceModuleResult, Text })
 		local UsePreviousModuleResult = UsePreviousModule(UseStateResult1) or Enum.IXPLoadingStatus.None
 		ReactModule.useEffect(function()
-			-- upvalues: p6 (ref), UseIXPServiceModuleResult (copy), UseStateResult1 (copy), UsePreviousModuleResult (copy), List (copy), p5 (upval), p4 (upval)
-			if p6 and UseIXPServiceModuleResult ~= nil and UseStateResult1 == Enum.IXPLoadingStatus.Initialized and UsePreviousModuleResult ~= Enum.IXPLoadingStatus.Initialized then
-				for _, value in ipairs(List) do
-					if UseIXPServiceModuleResult[p5](UseIXPServiceModuleResult, value) == Enum.IXPLoadingStatus.Initialized then
-						UseIXPServiceModuleResult[p4](UseIXPServiceModuleResult, value)
+			-- upvalues: Enabled (ref), UseIXPServiceModuleResult (copy), UseStateResult1 (copy), UsePreviousModuleResult (copy), List (copy), p5 (upval), p4 (upval)
+			if Enabled and UseIXPServiceModuleResult ~= nil and UseStateResult1 == Enum.IXPLoadingStatus.Initialized and UsePreviousModuleResult ~= Enum.IXPLoadingStatus.Initialized then
+				for _, Value in ipairs(List) do
+					if UseIXPServiceModuleResult[p5](UseIXPServiceModuleResult, Value) == Enum.IXPLoadingStatus.Initialized then
+						UseIXPServiceModuleResult[p4](UseIXPServiceModuleResult, Value)
 					end
 				end
 			end
 		end, {
 			UseIXPServiceModuleResult,
 			Text,
-			p6,
+			Enabled,
 			UseStateResult1,
 			UsePreviousModuleResult
 		})

@@ -1,5 +1,8 @@
-﻿local CreateBrickColorsFromIdsModule = require(script.Parent.createBrickColorsFromIds)
-local config = {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local CreateBrickColorsFromIdsModule = require(script.Parent.createBrickColorsFromIds)
+local Config = {
 	MAIN = {
 		141, 301, 107, 26, 1012, 303, 1011, 304, 28, 1018, 302, 305, 306, 307, 308,
 		1021, 309, 310, 1019, 135, 102, 23, 1010, 312, 313, 37, 1022, 1020, 1027, 311,
@@ -17,6 +20,6 @@ local config = {
 }
 
 return {
-	MAIN = CreateBrickColorsFromIdsModule(config.MAIN),
-	BOTTOM = CreateBrickColorsFromIdsModule(config.BOTTOM)
+	MAIN = CreateBrickColorsFromIdsModule(Config.MAIN),
+	BOTTOM = CreateBrickColorsFromIdsModule(Config.BOTTOM)
 }

@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local Object = require(Parent.LuauPolyfill).Object
 local EnableSchedulerTracing = require(Parent.Shared).ReactFeatureFlags.enableSchedulerTracing
 local SubscriberRef = require(script.Parent.Tracing).__subscriberRef
 local T = if EnableSchedulerTracing then {} else {}
-local TracingSubscriptionsModule = {
+local Module = {
 	unstable_subscribe = function(Key)
 		-- upvalues: EnableSchedulerTracing (copy), T (ref), Object (copy), SubscriberRef (copy)
 		if EnableSchedulerTracing then
@@ -141,4 +144,4 @@ function onWorkCanceled(p9, p10)
 	end
 end
 
-return TracingSubscriptionsModule
+return Module

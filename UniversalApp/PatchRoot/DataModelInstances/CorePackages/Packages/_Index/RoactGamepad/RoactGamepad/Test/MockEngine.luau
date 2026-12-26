@@ -1,8 +1,11 @@
-﻿local CryoModule = require(script.Parent.Parent.Parent.Cryo)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
+
+local CryoModule = require(script.Parent.Parent.Parent.Cryo)
 local CreateSignalModule = require(script.Parent.Parent.createSignal)
-local MockEngineModule = {}
-MockEngineModule.__index = MockEngineModule
-local config = {
+local Module = {}
+Module.__index = Module
+local Set = {
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
 	[Enum.UserInputType.Gamepad3] = true,
@@ -13,7 +16,7 @@ local config = {
 	[Enum.UserInputType.Gamepad8] = true,
 	[Enum.UserInputType.Keyboard] = true
 }
-local list = {
+local List = {
 	Enum.KeyCode.Thumbstick2, Enum.KeyCode.DPadDown, Enum.KeyCode.DPadUp,
 	Enum.KeyCode.ButtonL3, Enum.KeyCode.ButtonL2, Enum.KeyCode.DPadRight,
 	Enum.KeyCode.ButtonR1, Enum.KeyCode.ButtonSelect, Enum.KeyCode.ButtonStart,
@@ -21,7 +24,7 @@ local list = {
 	Enum.KeyCode.ButtonR3, Enum.KeyCode.ButtonX, Enum.KeyCode.Thumbstick1,
 	Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonL1
 }
-local config1 = {
+local Map = {
 	[Enum.KeyCode.DPadUp] = "NextSelectionUp",
 	[Enum.KeyCode.Up] = "NextSelectionUp",
 	[Enum.KeyCode.DPadDown] = "NextSelectionDown",
@@ -32,7 +35,7 @@ local config1 = {
 	[Enum.KeyCode.Right] = "NextSelectionRight"
 }
 
-local function _(KeyCode)
+local function defaultInputObject(KeyCode)
 	return {
 		KeyCode = KeyCode,
 		Delta = Vector3.new(),
@@ -42,13 +45,13 @@ local function _(KeyCode)
 	}
 end
 
-local _ = function(Disconnect)
+local function wrapDisconnector(Disconnect)
 	return { Disconnect = Disconnect }
 end
 
-function MockEngineModule.new()
-	-- upvalues: CreateSignalModule (copy), MockEngineModule (copy), CryoModule (copy)
-	local self = setmetatable({
+function Module.new()
+	-- upvalues: CreateSignalModule (copy), Module (copy), CryoModule (copy)
+	local Meta = setmetatable({
 		__mockSelected = nil,
 		__interface = nil,
 		__connectedGamepads = {},
@@ -58,69 +61,69 @@ function MockEngineModule.new()
 		__renderStepped = CreateSignalModule(),
 		__gamepadConnected = CreateSignalModule(),
 		__gamepadDisconnected = CreateSignalModule()
-	}, MockEngineModule)
-	local config = {
+	}, Module)
+	local Methods = {
 		getSelection = function()
-			-- upvalues: self (copy)
-			return self.__mockSelected
+			-- upvalues: Meta (copy)
+			return Meta.__mockSelected
 		end,
 		setSelection = function(p1)
-			-- upvalues: self (copy)
-			self.__mockSelected = p1
-			self.__selectionChangedSignal:fire()
+			-- upvalues: Meta (copy)
+			Meta.__mockSelected = p1
+			Meta.__selectionChangedSignal:fire()
 		end,
 		getGamepadConnected = function(p1)
-			-- upvalues: self (copy)
-			return self.__connectedGamepads[p1] or false
+			-- upvalues: Meta (copy)
+			return Meta.__connectedGamepads[p1] or false
 		end,
 		getGamepadState = function(p1)
-			-- upvalues: self (copy)
-			if self.__gamepadStates[p1] == nil then
-				self:__initializeGamepadState(p1)
+			-- upvalues: Meta (copy)
+			if Meta.__gamepadStates[p1] == nil then
+				Meta:__initializeGamepadState(p1)
 			end
-			return self.__gamepadStates[p1]
+			return Meta.__gamepadStates[p1]
 		end,
 		getNavigationGamepads = function(_)
-			-- upvalues: CryoModule (upval), self (copy)
-			return CryoModule.Dictionary.keys(self.__connectedGamepads)
+			-- upvalues: CryoModule (upval), Meta (copy)
+			return CryoModule.Dictionary.keys(Meta.__connectedGamepads)
 		end,
 		subscribeToSelectionChanged = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__selectionChangedSignal:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__selectionChangedSignal:subscribe(p1) }
 		end,
 		subscribeToInputBegan = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__inputSignal:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__inputSignal:subscribe(p1) }
 		end,
 		subscribeToInputChanged = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__inputSignal:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__inputSignal:subscribe(p1) }
 		end,
 		subscribeToInputEnded = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__inputSignal:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__inputSignal:subscribe(p1) }
 		end,
 		subscribeToRenderStepped = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__renderStepped:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__renderStepped:subscribe(p1) }
 		end,
 		subscribeToGamepadConnected = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__gamepadConnected:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__gamepadConnected:subscribe(p1) }
 		end,
 		subscribeToGamepadDisconnected = function(p1)
-			-- upvalues: self (copy)
-			return { Disconnect = self.__gamepadDisconnected:subscribe(p1) }
+			-- upvalues: Meta (copy)
+			return { Disconnect = Meta.__gamepadDisconnected:subscribe(p1) }
 		end
 	}
-	self.__interface = config
+	Meta.__interface = Methods
 	
-	return self, config
+	return Meta, Methods
 end
 
-function MockEngineModule:__initializeGamepadState(p1)
-	-- upvalues: CryoModule (copy), list (copy)
-	self.__gamepadStates[p1] = CryoModule.List.map(list, function(KeyCode)
+function Module:__initializeGamepadState(p1)
+	-- upvalues: CryoModule (copy), List (copy)
+	self.__gamepadStates[p1] = CryoModule.List.map(List, function(KeyCode)
 		return {
 			KeyCode = KeyCode,
 			Delta = Vector3.new(),
@@ -131,22 +134,22 @@ function MockEngineModule:__initializeGamepadState(p1)
 	end)
 end
 
-function MockEngineModule:simulateSelectionChanged(p1)
+function Module:simulateSelectionChanged(p1)
 	self.__mockSelected = p1
 	self.__selectionChangedSignal:fire()
 end
 
-function MockEngineModule:simulateInput(p1)
-	-- upvalues: CryoModule (copy), config (copy), config1 (copy)
+function Module:simulateInput(p1)
+	-- upvalues: CryoModule (copy), Set (copy), Map (copy)
 	local JoinResult = CryoModule.Dictionary.join({
 		Delta = Vector3.new(),
 		Position = Vector3.new(),
 		UserInputType = Enum.UserInputType.Gamepad1
 	}, p1)
 	assert(typeof(JoinResult.KeyCode) == "EnumItem" and JoinResult.KeyCode.EnumType == Enum.KeyCode, "Invalid inputObject.KeyCode: expected a member of Enum.KeyCode")
-	assert(config[JoinResult.UserInputType], "Invalid inputObject.UserInputType")
+	assert(Set[JoinResult.UserInputType], "Invalid inputObject.UserInputType")
 	local KeyCode = JoinResult.KeyCode
-	local Entry = config1[KeyCode]
+	local Entry = Map[KeyCode]
 	
 	if Entry ~= nil and self.__interface.getSelection() ~= nil then
 		self.__interface.setSelection(self.__interface.getSelection()[Entry])
@@ -166,31 +169,31 @@ function MockEngineModule:simulateInput(p1)
 		if Where == nil then
 			error(("Invalid InputObject: KeyCode %s is not possible on %s"):format(tostring(KeyCode), (tostring(UserInputType))), 2)
 		end
-		for i, value in pairs(JoinResult) do
-			GamepadState[Where][i] = value
+		for i, Value in pairs(JoinResult) do
+			GamepadState[Where][i] = Value
 		end
 	end
 	self.__inputSignal:fire(JoinResult)
 end
 
-function MockEngineModule:renderStep(p2: number)
+function Module:renderStep(p2: number)
 	if p2 == nil then
-		p2 = 0.03333333333333333
+		p2 = 1 / 30
 	end
 	self.__renderStepped:fire(p2)
 end
 
-function MockEngineModule:connectGamepad(UserInputType)
+function Module:connectGamepad(UserInputType)
 	assert(typeof(UserInputType) == "EnumItem" and UserInputType.EnumType == Enum.UserInputType, "Invalid argument #1: expected a member of Enum.UserInputType")
 	self.__connectedGamepads[UserInputType] = true
 	self:__initializeGamepadState(UserInputType)
 	self.__gamepadConnected:fire(UserInputType)
 end
 
-function MockEngineModule:disconnectGamepad(p2)
+function Module:disconnectGamepad(p2)
 	assert(typeof(p2) == "EnumItem" and p2.EnumType == Enum.UserInputType, "Invalid argument #1: expected a member of Enum.UserInputType")
 	self.__connectedGamepads[p2] = nil
 	self.__gamepadDisconnected:fire(p2)
 end
 
-return MockEngineModule
+return Module

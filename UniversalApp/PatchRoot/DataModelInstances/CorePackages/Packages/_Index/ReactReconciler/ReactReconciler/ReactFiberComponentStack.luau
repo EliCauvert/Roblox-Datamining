@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local _ = require(Parent.LuauPolyfill)
 local _ = require(script.Parent.ReactInternalTypes)
@@ -30,7 +33,23 @@ local function describeFiber(Return)
 	end
 	local DebugSource = if ReactGlobalsModule.__DEV__ then Return._debugSource else nil
 	
-	return if Return.tag == HostComponent then DescribeBuiltInComponentFrameFunction(Return.type, DebugSource, Type) elseif Return.tag == LazyComponent then DescribeBuiltInComponentFrameFunction("Lazy", DebugSource, Type) elseif Return.tag == SuspenseComponent then DescribeBuiltInComponentFrameFunction("Suspense", DebugSource, Type) elseif Return.tag == SuspenseListComponent then DescribeBuiltInComponentFrameFunction("SuspenseList", DebugSource, Type) elseif Return.tag == FunctionComponent or Return.tag == IndeterminateComponent or Return.tag == SimpleMemoComponent then DescribeFunctionComponentFrameFunction(Return.type, DebugSource, Type) elseif Return.tag == ForwardRef then DescribeFunctionComponentFrameFunction(Return.type.render, DebugSource, Type) elseif Return.tag == ClassComponent then DescribeClassComponentFrameFunction(Return.type, DebugSource, Type) else ""
+	if Return.tag == HostComponent then
+		return DescribeBuiltInComponentFrameFunction(Return.type, DebugSource, Type)
+	elseif Return.tag == LazyComponent then
+		return DescribeBuiltInComponentFrameFunction("Lazy", DebugSource, Type)
+	elseif Return.tag == SuspenseComponent then
+		return DescribeBuiltInComponentFrameFunction("Suspense", DebugSource, Type)
+	elseif Return.tag == SuspenseListComponent then
+		return DescribeBuiltInComponentFrameFunction("SuspenseList", DebugSource, Type)
+	elseif Return.tag == FunctionComponent or Return.tag == IndeterminateComponent or Return.tag == SimpleMemoComponent then
+		return DescribeFunctionComponentFrameFunction(Return.type, DebugSource, Type)
+	elseif Return.tag == ForwardRef then
+		return DescribeFunctionComponentFrameFunction(Return.type.render, DebugSource, Type)
+	elseif Return.tag == ClassComponent then
+		return DescribeClassComponentFrameFunction(Return.type, DebugSource, Type)
+	else
+		return ""
+	end
 end
 
 return {

@@ -1,4 +1,7 @@
-﻿local CurveAnimationHierarchyUtilsModule = require(script.Parent.Parent.util.CurveAnimationHierarchyUtils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+
+local CurveAnimationHierarchyUtilsModule = require(script.Parent.Parent.util.CurveAnimationHierarchyUtils)
 
 local function hasFloatCurveKeys(Position): boolean
 	for _, FloatCurve in Position:GetChildren() do
@@ -9,7 +12,7 @@ local function hasFloatCurveKeys(Position): boolean
 	return false
 end
 
-local function _(Object)
+local function rotationCurveHasKeys(Object)
 	-- upvalues: hasFloatCurveKeys (copy)
 	return if Object:IsA("EulerRotationCurve") then hasFloatCurveKeys(Object) elseif Object:IsA("RotationCurve") then Object:GetNumberOfKeys() > 0 else false
 end
@@ -18,25 +21,22 @@ local function folderHasTracks(Object)
 	-- upvalues: hasFloatCurveKeys (copy)
 	local Position = Object:FindFirstChild("Position")
 	local Rotation = Object:FindFirstChild("Rotation")
-	local Flag = nil
-	repeat
-		if Position ~= nil and Position:IsA("Vector3Curve") then
-			Flag = hasFloatCurveKeys(Position)
-			
-			if Flag then break end
-		end
-		Flag = false
+	local HasFloatCurveKeys = if Position == nil or not Position:IsA("Vector3Curve") then nil else hasFloatCurveKeys(Position)
+	
+	if not HasFloatCurveKeys then
+		HasFloatCurveKeys = false
 		
-		if Rotation == nil then break end
-		if Rotation:IsA("EulerRotationCurve") then
-			return (hasFloatCurveKeys(Rotation))
+		if Rotation ~= nil then
+			if Rotation:IsA("EulerRotationCurve") then
+				return (hasFloatCurveKeys(Rotation))
+			end
+			if Rotation:IsA("RotationCurve") then
+				return Rotation:GetNumberOfKeys() > 0
+			end
+			HasFloatCurveKeys = false
 		end
-		if Rotation:IsA("RotationCurve") then
-			return Rotation:GetNumberOfKeys() > 0
-		end
-		Flag = false
-	until true
-	return Flag
+	end
+	return HasFloatCurveKeys
 end
 
 local function subtreeHasTracks(Folder): boolean
@@ -52,7 +52,7 @@ local function subtreeHasTracks(Folder): boolean
 	return false
 end
 
-local _ = function(Object)
+local function getFolderRoot(Object)
 	for _, Folder in Object:GetChildren() do
 		if Folder:IsA("Folder") then
 			return Folder
@@ -64,17 +64,16 @@ end
 local function getAnimLength(Object)
 	local Time = 0
 	
-	for _, descendant in Object:GetDescendants() do
-		if not descendant:IsA("FloatCurve") then
-			if descendant:IsA("RotationCurve") then
-				local NumberOfKeys: number = descendant:GetNumberOfKeys()
+	for _, Descendant in Object:GetDescendants() do
+		if not Descendant:IsA("FloatCurve") then
+			if Descendant:IsA("RotationCurve") then
+				local NumberOfKeys: number = Descendant:GetNumberOfKeys()
 				
 				if NumberOfKeys > 0 then
-					local KeyAtIndex = descendant:GetKeyAtIndex(NumberOfKeys)
+					local KeyAtIndex = Descendant:GetKeyAtIndex(NumberOfKeys)
 					
 					if Time < KeyAtIndex.Time then
 						Time = KeyAtIndex.Time
-						continue
 					end
 					continue
 				end
@@ -82,9 +81,9 @@ local function getAnimLength(Object)
 			end
 			continue
 		end
-		for _, key in descendant:GetKeys() do
-			if Time < key.Time then
-				Time = key.Time
+		for _, Key in Descendant:GetKeys() do
+			if Time < Key.Time then
+				Time = Key.Time
 			end
 		end
 	end
@@ -101,14 +100,22 @@ local function samplePosition(Object, Time)
 		
 		return (Vector3.new(if X and X:IsA("FloatCurve") then X:GetValueAtTime(Time) else 0, if Y and Y:IsA("FloatCurve") then Y:GetValueAtTime(Time) else 0, if Z and Z:IsA("FloatCurve") then Z:GetValueAtTime(Time) else 0))
 	else
-		return vector.create(0, 0, 0)
+		return Vector3.new(0, 0, 0)
 	end
 end
 
 local function sampleRotation(Object, p1)
 	local Rotation = Object:FindFirstChild("Rotation")
 	
-	return if Rotation then if Rotation:IsA("EulerRotationCurve") then Rotation:GetRotationAtTime(p1) elseif Rotation:IsA("RotationCurve") then Rotation:GetRotationAtTime(p1) else CFrame.new() else CFrame.new()
+	if not Rotation then
+		return CFrame.new()
+	elseif Rotation:IsA("EulerRotationCurve") then
+		return Rotation:GetRotationAtTime(p1)
+	elseif Rotation:IsA("RotationCurve") then
+		return Rotation:GetRotationAtTime(p1)
+	else
+		return CFrame.new()
+	end
 end
 
 local function buildPoseAtTime(Folder, Smallest, p1)
@@ -116,27 +123,28 @@ local function buildPoseAtTime(Folder, Smallest, p1)
 	local Pose = Instance.new("Pose")
 	Pose.Name = Folder.Name
 	Pose.Weight = 1
-	Pose.CFrame = sampleRotation(Folder, Smallest) + samplePosition(Folder, Smallest)
-	local t = {}
+	local SamplePositionResult = samplePosition(Folder, Smallest)
+	Pose.CFrame = sampleRotation(Folder, Smallest) + SamplePositionResult
+	local T = {}
 	
 	for _, Folder1 in Folder:GetChildren() do
 		if Folder1:IsA("Folder") and not p1[Folder1.Name] and (CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(Folder1.Name) or Folder1.Name == CurveAnimationHierarchyUtilsModule.humanoidRootPartName or subtreeHasTracks(Folder1)) then
 			p1[Folder1.Name] = true
 			buildPoseAtTime(Folder1, Smallest, p1).Parent = Pose
-			t[Folder1.Name] = true
+			T[Folder1.Name] = true
 		end
 	end
-	for _, value in CurveAnimationHierarchyUtilsModule.calculateAcceptableChildBodyPartFolders(Folder.Name) do
-		local Name = value.Name
+	for _, Value in CurveAnimationHierarchyUtilsModule.calculateAcceptableChildBodyPartFolders(Folder.Name) do
+		local Name = Value.Name
 		
-		if Name and not t[Name] and not p1[Name] then
+		if Name and not T[Name] and not p1[Name] then
 			p1[Name] = true
 			local Pose1 = Instance.new("Pose")
 			Pose1.Name = Name
 			Pose1.CFrame = CFrame.new()
 			Pose1.Weight = 1
 			Pose1.Parent = Pose
-			t[Name] = true
+			T[Name] = true
 		end
 	end
 	return Pose
@@ -144,7 +152,7 @@ end
 
 return function(Object, p2)
 	-- upvalues: getAnimLength (copy), buildPoseAtTime (copy)
-	local P14 = p2 or 0.041666666666666664
+	local p3 = p2 or 1 / 24
 	local v1 = nil
 	
 	for _, Folder in Object:GetChildren() do
@@ -168,13 +176,13 @@ return function(Object, p2)
 	local EmoteAnimation = Instance.new("KeyframeSequence")
 	EmoteAnimation.Name = "EmoteAnimation"
 	local Total = 0
-	while Total <= AnimLength + P14 * 0.5 do
+	while Total <= AnimLength + p3 * 0.5 do
 		local Smallest = math.min(Total, AnimLength)
 		local Keyframe = Instance.new("Keyframe")
 		Keyframe.Time = Smallest
 		buildPoseAtTime(v1, Smallest, { [v1.Name] = true }).Parent = Keyframe
 		Keyframe.Parent = EmoteAnimation
-		Total += P14
+		Total += p3
 	end
 	return EmoteAnimation
 end

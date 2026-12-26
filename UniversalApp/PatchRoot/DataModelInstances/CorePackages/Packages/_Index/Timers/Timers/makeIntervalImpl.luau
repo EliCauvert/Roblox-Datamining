@@ -1,25 +1,28 @@
-﻿local Proxy = newproxy(false)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Proxy = newproxy(false)
 
 return function(Callback)
 	-- upvalues: Proxy (copy)
 	return {
-		setInterval = function(Callback1, p1: number, ...)
+		setInterval = function(Callback1, A: number, ...)
 			-- upvalues: Proxy (upval), Callback (copy)
-			local list = { ... }
-			local config = { [Proxy] = 1 }
+			local List = { ... }
+			local Map = { [Proxy] = 1 }
 			
-			if p1 == nil then
-				p1 = 0
+			if A == nil then
+				A = 0
 			end
-			local v1 = p1 / 1000
+			local B = A / 1000
 			local _ = nil
 			
 			local function v5()
-				-- upvalues: Callback (upval), v1 (copy), config (copy), Proxy (upval), Callback1 (copy), list (copy), v5 (ref)
-				Callback(v1, function()
-					-- upvalues: config (upval), Proxy (upval), Callback1 (upval), list (upval), v5 (upval)
-					if config[Proxy] == 1 then
-						Callback1(unpack(list))
+				-- upvalues: Callback (upval), B (copy), Map (copy), Proxy (upval), Callback1 (copy), List (copy), v5 (ref)
+				Callback(B, function()
+					-- upvalues: Map (upval), Proxy (upval), Callback1 (upval), List (upval), v5 (upval)
+					if Map[Proxy] == 1 then
+						Callback1(unpack(List))
 						v5()
 					end
 				end)
@@ -27,7 +30,7 @@ return function(Callback)
 			
 			v5()
 			
-			return config
+			return Map
 		end,
 		clearInterval = function(p1)
 			-- upvalues: Proxy (upval)

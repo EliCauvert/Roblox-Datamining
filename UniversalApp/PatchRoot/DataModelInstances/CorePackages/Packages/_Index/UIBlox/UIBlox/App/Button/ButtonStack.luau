@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -70,8 +73,10 @@ function ButtonStack.render(p1)
 			IsForcedFillDirectionMatch = p1.props.forcedFillDirection == Enum.FillDirection.Vertical
 			ForcedFillDirection = p1.props.forcedFillDirection
 		else
-			for _, button in ipairs(Buttons) do
-				if FrameWidthDelta - 2 * p1.props.minHorizontalButtonPadding < GetTextSizeModule(button.props.text or "", ScaledRelativeSize, _Font.Body.Font, Vector2.new(p1.state.frameWidth, p1.props.buttonHeight), if button.props.buttonTextOverride then button.props.buttonTextOverride.RichText else false).X then
+			for _, Button in ipairs(Buttons) do
+				local X = GetTextSizeModule(Button.props.text or "", ScaledRelativeSize, _Font.Body.Font, Vector2.new(p1.state.frameWidth, p1.props.buttonHeight), if Button.props.buttonTextOverride then Button.props.buttonTextOverride.RichText else false).X
+				
+				if FrameWidthDelta - 2 * p1.props.minHorizontalButtonPadding < X then
 					IsForcedFillDirectionMatch = true
 					break
 				end
@@ -81,16 +86,16 @@ function ButtonStack.render(p1)
 		local _UDim2: UDim2 = IsForcedFillDirectionMatch and UDim2.new(1, 0, 0, p1.props.buttonHeight) or UDim2.new(0, FrameWidthDelta, 0, p1.props.buttonHeight)
 		local Elements = {}
 		
-		for i, button1 in ipairs(Buttons) do
+		for i, Button1 in ipairs(Buttons) do
 			local JoinResult = CryoModule.Dictionary.join({
 				key = tostring(i),
 				layoutOrder = IsForcedFillDirectionMatch and #Buttons - i or i,
 				size = _UDim2,
-				buttonType = button1.buttonType or ButtonTypeModule.Secondary,
+				buttonType = Button1.buttonType or ButtonTypeModule.Secondary,
 				isRoactGamepadEnabled = IsRoactGamepadEnabled
-			}, button1.props)
+			}, Button1.props)
 			
-			if button1.isDefaultChild then
+			if Button1.isDefaultChild then
 				v1 = i
 			end
 			if not p1.props.disableGamepadRefs and IsRoactGamepadEnabled then
@@ -98,7 +103,7 @@ function ButtonStack.render(p1)
 					[RoactModule.Ref] = p1.buttonRefs[i],
 					NextSelectionUp = IsForcedFillDirectionMatch and i > 1 and p1.buttonRefs[i - 1] or nil,
 					NextSelectionDown = IsForcedFillDirectionMatch and i < #Buttons and p1.buttonRefs[i + 1] or nil,
-					NextSelectionLeft = if IsForcedFillDirectionMatch or i <= 1 then nil else p1.buttonRefs[i - 1] or nil,
+					NextSelectionLeft = if IsForcedFillDirectionMatch or not (i > 1) then nil else p1.buttonRefs[i - 1] or nil,
 					NextSelectionRight = if IsForcedFillDirectionMatch or i >= #Buttons then nil else p1.buttonRefs[i + 1] or nil
 				})
 			end

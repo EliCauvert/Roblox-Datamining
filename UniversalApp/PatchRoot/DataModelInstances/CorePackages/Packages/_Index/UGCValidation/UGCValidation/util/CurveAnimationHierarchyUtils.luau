@@ -1,6 +1,9 @@
-﻿local AssetCalculatorModule = require(script.Parent.Parent.util.AssetCalculator)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local AssetCalculatorModule = require(script.Parent.Parent.util.AssetCalculator)
 local BodyPartsToParents = nil
-local CurveAnimationHierarchyUtils = {
+local Module = {
 	getBodyPartToParentMap = function()
 		-- upvalues: BodyPartsToParents (ref), AssetCalculatorModule (copy)
 		if not BodyPartsToParents then
@@ -18,29 +21,29 @@ local CurveAnimationHierarchyUtils = {
 	end
 }
 
-function CurveAnimationHierarchyUtils.isBodyPartFolderNameValid(Name): boolean
-	-- upvalues: CurveAnimationHierarchyUtils (copy)
-	return CurveAnimationHierarchyUtils.getBodyPartToParentMap()[Name] ~= nil or Name == CurveAnimationHierarchyUtils.humanoidRootPartName
+function Module.isBodyPartFolderNameValid(Name): boolean
+	-- upvalues: Module (copy)
+	return Module.getBodyPartToParentMap()[Name] ~= nil or Name == Module.humanoidRootPartName
 end
 
-function CurveAnimationHierarchyUtils.getBodyPartFolderRoot(Object)
-	-- upvalues: CurveAnimationHierarchyUtils (copy)
+function Module.getBodyPartFolderRoot(Object)
+	-- upvalues: Module (copy)
 	for _, Folder in Object:GetChildren() do
-		if Folder:IsA("Folder") and CurveAnimationHierarchyUtils.isBodyPartFolderNameValid(Folder.Name) then
+		if Folder:IsA("Folder") and Module.isBodyPartFolderNameValid(Folder.Name) then
 			return Folder
 		end
 	end
 	return nil
 end
 
-function CurveAnimationHierarchyUtils.areChildrenAcceptable(Object, List): boolean
+function Module.areChildrenAcceptable(Object, List): boolean
 	if not Object then
 		return true
 	end
 	local function findAndRemoveMatching(p1): boolean
 		-- upvalues: List (copy)
-		for i, value in List do
-			if value.ClassName == p1.ClassName and value.Name == p1.Name then
+		for i, Value in List do
+			if Value.ClassName == p1.ClassName and Value.Name == p1.Name then
 				table.remove(List, i)
 				
 				return true
@@ -49,27 +52,27 @@ function CurveAnimationHierarchyUtils.areChildrenAcceptable(Object, List): boole
 		return false
 	end
 	
-	for _, child in Object:GetChildren() do
-		if not findAndRemoveMatching(child) then
+	for _, Child in Object:GetChildren() do
+		if not findAndRemoveMatching(Child) then
 			return false
 		end
 	end
 	return true
 end
 
-function CurveAnimationHierarchyUtils.calculateAcceptableChildBodyPartFolders(p2)
-	-- upvalues: CurveAnimationHierarchyUtils (copy)
+function Module.calculateAcceptableChildBodyPartFolders(p2)
+	-- upvalues: Module (copy)
 	local List = {}
 	
-	for Name, value in CurveAnimationHierarchyUtils.getBodyPartToParentMap() do
-		if value == p2 then
+	for Name, Value in Module.getBodyPartToParentMap() do
+		if Value == p2 then
 			table.insert(List, { ClassName = "Folder", Name = Name })
 		end
 	end
 	return List
 end
 
-function CurveAnimationHierarchyUtils.calculateAcceptableCurveChildrenArray()
+function Module.calculateAcceptableCurveChildrenArray()
 	return {
 		{ ClassName = "FloatCurve", Name = "X" },
 		{ ClassName = "FloatCurve", Name = "Y" },
@@ -77,8 +80,14 @@ function CurveAnimationHierarchyUtils.calculateAcceptableCurveChildrenArray()
 	}
 end
 
-function CurveAnimationHierarchyUtils.containsGrandChildren(Object): boolean
-	return if Object then #Object:GetChildren() < #Object:GetDescendants() else false
+function Module.containsGrandChildren(Object): boolean
+	if Object then
+		local Count = #Object:GetDescendants()
+		
+		return #Object:GetChildren() < Count
+	else
+		return false
+	end
 end
 
-return CurveAnimationHierarchyUtils
+return Module

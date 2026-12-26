@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -14,8 +17,8 @@ return {
 		local List1 = { ViewportRectGetterFunction }
 		
 		if List then
-			for _, value in List do
-				table.insert(List1, value)
+			for _, Value in List do
+				table.insert(List1, Value)
 			end
 		end
 		return SignalsReactModule.useSignalBinding((ReactModule.useMemo(function()
@@ -35,8 +38,8 @@ return {
 		local List1 = { ViewportRectGetterFunction }
 		
 		if List then
-			for _, value in List do
-				table.insert(List1, value)
+			for _, Value in List do
+				table.insert(List1, Value)
 			end
 		end
 		return SignalsReactModule.useSignalState((ReactModule.useMemo(function()

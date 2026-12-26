@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local DragIntentModule = require(Foundation.Enums.DragIntent)
 local _ = require(Foundation.Enums.InternalDrawerSide)
 local GestureInputModule = require(script.Parent.gestureInput)
@@ -46,8 +49,6 @@ return {
 		end
 		if MoveResult2 then
 			GestureInputModule.setProgressIfChanged(Gesture, Current.setDrag, SwipeMathModule.progress(SwipeMathModule.distanceAlong(SwipeMathModule.openSign(Current.side), Gesture.startX, MoveResult3), Current.travel))
-			
-			return
 		end
 	end,
 	onInputEnded = function(p1, p2): boolean
@@ -82,8 +83,6 @@ return {
 		
 		if Gesture.intent == DragIntentModule.Claim then
 			Current.onDragCancel()
-			
-			return
 		else
 			Current.onPressEnd()
 		end

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -18,10 +21,10 @@ return {
 		-- upvalues: GetFIntUGCValidateMaxTotalMarkerCurvesModule (copy), ErrorSourceStringsModule (copy)
 		local FIntUGCValidateMaxTotalMarkerCurvesModule = GetFIntUGCValidateMaxTotalMarkerCurvesModule()
 		
-		for _, curveAnimation in p2.curveAnimations do
+		for _, CurveAnimation in p2.curveAnimations do
 			local Count = 0
 			
-			for _, MarkerCurve in curveAnimation:GetDescendants() do
+			for _, MarkerCurve in CurveAnimation:GetDescendants() do
 				if MarkerCurve:IsA("MarkerCurve") then
 					Count += 1
 					

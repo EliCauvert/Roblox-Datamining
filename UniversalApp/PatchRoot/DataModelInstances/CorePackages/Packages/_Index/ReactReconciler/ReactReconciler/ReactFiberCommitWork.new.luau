@@ -1,4 +1,7 @@
-﻿local function unimplemented(Text)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 42.4ms ]]
+
+local function unimplemented(Text)
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
@@ -9,7 +12,7 @@ end
 
 local Count = 0
 
-local function _(p1): boolean
+local function isCallable(p1): boolean
 	if typeof(p1) == "function" then
 		return true
 	end
@@ -31,8 +34,8 @@ local Console = require(Parent.Shared).console
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Error1 = LuauPolyfillModule.Error
 local Set = LuauPolyfillModule.Set
-local DEV = ReactGlobalsModule.__DEV__
-local YOLO = ReactGlobalsModule.__YOLO__
+local Dev = ReactGlobalsModule.__DEV__
+local Yolo = ReactGlobalsModule.__YOLO__
 local ReactFiberHostConfigModule = require(script.Parent.ReactFiberHostConfig)
 local _ = require(script.Parent.ReactInternalTypes)
 local _ = require(script.Parent["ReactFiberSuspenseComponent.new"])
@@ -129,7 +132,7 @@ local function resolveRetryWakeable(p1, Promise)
 	ReactFiberWorkLoopNewModule.resolveRetryWakeable(p1, Promise)
 end
 
-local _ = function()
+local function markCommitTimeOfFallback() --[[ Line: 206 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: ReactFiberWorkLoopNewModule (ref)
 	if not ReactFiberWorkLoopNewModule then
 		ReactFiberWorkLoopNewModule = require(script.Parent["ReactFiberWorkLoop.new"])
@@ -162,13 +165,13 @@ local function v74()
 	return DidWarnAboutReassigningProps
 end
 
-local Callback5 = nil
-local getHostSibling = nil
-local Callback2 = nil
-local Callback6 = nil
 local Callback4 = nil
-local Callback1 = nil
+local getHostSibling = nil
+local Callback6 = nil
+local Callback5 = nil
 local Callback3 = nil
+local Callback1 = nil
+local Callback2 = nil
 local Callback = nil
 local commitNestedUnmounts = nil
 local commitUnmount = nil
@@ -189,8 +192,6 @@ local function callComponentWillUnmountWithTimer(p1, p2)
 		
 		if not Success then
 			error(Result)
-			
-			return
 		end
 	else
 		p2:componentWillUnmount()
@@ -206,7 +207,7 @@ function safelyCallComponentWillUnmount(p1, p2, p3)
 	end
 end
 
-local _ = function(p1, p2)
+local function safelyDetachRef(p1, p2) --[[ Line: 306 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: DescribeError (copy), captureCommitPhaseError (ref)
 	local Ref = p1.ref
 	
@@ -216,8 +217,6 @@ local _ = function(p1, p2)
 			
 			if not Success then
 				captureCommitPhaseError(p1, p2, Result)
-				
-				return
 			end
 		else
 			Ref.current = nil
@@ -225,9 +224,9 @@ local _ = function(p1, p2)
 	end
 end
 
-local function safelyCallDestroy(p1, p2, p3)
+local function safelyCallDestroy(p1, p2, Destroy) --[[ Line: 322 | Recovered 3 calls inlined by the compiler ]]
 	-- upvalues: DescribeError (copy), captureCommitPhaseError (ref)
-	local Success, Result = xpcall(p3, DescribeError)
+	local Success, Result = xpcall(Destroy, DescribeError)
 	
 	if not Success then
 		captureCommitPhaseError(p1, p2, Result)
@@ -235,7 +234,7 @@ local function safelyCallDestroy(p1, p2, p3)
 end
 
 local function commitBeforeMutationLifeCycles(p1, p2)
-	-- upvalues: FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), ClassComponent (copy), Snapshot (copy), DEV (copy), v74 (copy), Console (copy), GetComponentNameFunction (copy), ResolveDefaultPropsFunction (copy), HostRoot (copy), SupportsMutation (copy), ClearContainerFunction (copy), HostComponent (copy), HostText (copy), HostPortal (copy), IncompleteClassComponent (copy), InvariantFunction (copy)
+	-- upvalues: FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), ClassComponent (copy), Snapshot (copy), Dev (copy), v74 (copy), Console (copy), GetComponentNameFunction (copy), ResolveDefaultPropsFunction (copy), HostRoot (copy), SupportsMutation (copy), ClearContainerFunction (copy), HostComponent (copy), HostText (copy), HostPortal (copy), IncompleteClassComponent (copy), InvariantFunction (copy)
 	if p2.tag == FunctionComponent or p2.tag == ForwardRef or p2.tag == SimpleMemoComponent or p2.tag == Block then return end
 	if p2.tag == ClassComponent then
 		if bit32.band(p2.flags, Snapshot) ~= 0 and p1 ~= nil then
@@ -243,7 +242,7 @@ local function commitBeforeMutationLifeCycles(p1, p2)
 			local MemoizedState = p1.memoizedState
 			local StateNode = p2.stateNode
 			
-			if DEV and p2.type == p2.elementType and not v74 then
+			if Dev and p2.type == p2.elementType and not v74 then
 				if StateNode.props ~= p2.memoizedProps then
 					Console.error("Expected %s props to match memoized props before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", GetComponentNameFunction(p2.type) or "instance")
 				end
@@ -253,22 +252,17 @@ local function commitBeforeMutationLifeCycles(p1, p2)
 			end
 			StateNode.__reactInternalSnapshotBeforeUpdate = StateNode:getSnapshotBeforeUpdate(p2.elementType == p2.type and MemoizedProps or ResolveDefaultPropsFunction(p2.type, MemoizedProps), MemoizedState)
 		end
-		return
 	elseif p2.tag == HostRoot then
 		if SupportsMutation and bit32.band(p2.flags, Snapshot) ~= 0 then
 			ClearContainerFunction(p2.stateNode.containerInfo)
 		end
-		return
 	elseif p2.tag ~= HostComponent and p2.tag ~= HostText and p2.tag ~= HostPortal and p2.tag ~= IncompleteClassComponent then
 		InvariantFunction(false, "This unit of work tag should not have side-effects. This error is likely caused by a bug in React. Please file an issue.")
-		
-		return
-	else
 	end
 end
 
 local function commitHookEffectListUnmount(Mask: number, Child, Return)
-	-- upvalues: ReactFeatureFlags (copy), DescribeError (copy), captureCommitPhaseError (ref)
+	-- upvalues: ReactFeatureFlags (copy), DescribeError (copy), captureCommitPhaseError (ref), safelyCallDestroy (copy)
 	local UpdateQueue = Child.updateQueue
 	local LastEffect = if UpdateQueue ~= nil then UpdateQueue.lastEffect else nil
 	
@@ -286,16 +280,8 @@ local function commitHookEffectListUnmount(Mask: number, Child, Return)
 				else
 					Next1.destroy = nil
 				end
-				local NoDestroy = Destroy == nil
-				local Result = nil
-				
-				if not NoDestroy then
-					local Success
-					Success, Result = xpcall(Destroy, DescribeError)
-					NoDestroy = Success
-				end
-				if not NoDestroy then
-					captureCommitPhaseError(Child, Return, Result)
+				if Destroy ~= nil then
+					safelyCallDestroy(Child, Return, Destroy)
 				end
 			end
 			Next1 = Next1.next
@@ -304,7 +290,7 @@ local function commitHookEffectListUnmount(Mask: number, Child, Return)
 end
 
 local function commitHookEffectListMount(Mask: number, p1)
-	-- upvalues: ReactFeatureFlags (copy), DEV (copy), Console (copy)
+	-- upvalues: ReactFeatureFlags (copy), Dev (copy), Console (copy)
 	local UpdateQueue = p1.updateQueue
 	local LastEffect = if UpdateQueue == nil then nil else UpdateQueue.lastEffect
 	
@@ -324,7 +310,7 @@ local function commitHookEffectListMount(Mask: number, p1)
 				else
 					Next1.destroy = CreateFunction()
 				end
-				if DEV then
+				if Dev then
 					local Destroy = Next1.destroy
 					
 					if Destroy ~= nil and typeof(Destroy) ~= "function" then
@@ -357,7 +343,7 @@ function commitProfilerPassiveEffect(p1, p2)
 end
 
 local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError, SchedulePassiveEffectCallback)
-	-- upvalues: captureCommitPhaseError (ref), schedulePassiveEffectCallback (ref), Profiler (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), v1 (ref), ReactFeatureFlags (copy), LayoutMask (copy), NoFlags (copy), DEV (copy), Current (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), recursivelyCommitLayoutEffects (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ResetCurrentFiberFunction (copy), DescribeError (copy), Update (copy), Callback7 (copy), ReactCurrentFiberModule (copy), Count (ref), YOLO (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), commitHookEffectListMount (copy), Layout (copy), HasEffect (copy), RecordLayoutEffectDurationFunction (copy), PassiveMask (copy), ClassComponent (copy), Callback3 (ref), HostRoot (copy), Callback4 (ref), HostComponent (copy), Callback1 (ref), SuspenseComponent (copy), FundamentalComponent (copy), HostPortal (copy), HostText (copy), IncompleteClassComponent (copy), LegacyHiddenComponent (copy), OffscreenComponent (copy), ScopeComponent (copy), SuspenseListComponent (copy), InvariantFunction (copy), Ref (copy)
+	-- upvalues: captureCommitPhaseError (ref), schedulePassiveEffectCallback (ref), Profiler (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), v1 (ref), ReactFeatureFlags (copy), LayoutMask (copy), NoFlags (copy), Dev (copy), Current (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), recursivelyCommitLayoutEffects (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ResetCurrentFiberFunction (copy), DescribeError (copy), Update (copy), Callback7 (copy), ReactCurrentFiberModule (copy), Count (ref), Yolo (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), commitHookEffectListMount (copy), Layout (copy), HasEffect (copy), RecordLayoutEffectDurationFunction (copy), PassiveMask (copy), ClassComponent (copy), Callback2 (ref), HostRoot (copy), Callback3 (ref), HostComponent (copy), Callback1 (ref), SuspenseComponent (copy), FundamentalComponent (copy), HostPortal (copy), HostText (copy), IncompleteClassComponent (copy), LegacyHiddenComponent (copy), OffscreenComponent (copy), ScopeComponent (copy), SuspenseListComponent (copy), InvariantFunction (copy), Ref (copy)
 	if CaptureCommitPhaseError ~= nil then
 		captureCommitPhaseError = CaptureCommitPhaseError
 	end
@@ -378,7 +364,7 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 			local Child1 = if bit32.band(Child.subtreeFlags, LayoutMask) == NoFlags then nil else Child.child
 			while Child1 ~= nil do
 				if bit32.band(bit32.bor(Child1.flags, Child1.subtreeFlags), LayoutMask) ~= NoFlags or Child1.tag == Profiler then
-					if DEV then
+					if Dev then
 						SetCurrentFiberFunction(Child1)
 						InvokeGuardedCallbackFunction(nil, recursivelyCommitLayoutEffects, nil, Child1, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 						
@@ -404,7 +390,7 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 			local Child2 = Child.child
 			while Child2 ~= nil do
 				if bit32.band(Child.subtreeFlags, LayoutMask) ~= NoFlags then
-					if DEV then
+					if Dev then
 						SetCurrentFiberFunction(Child2)
 						InvokeGuardedCallbackFunction(nil, recursivelyCommitLayoutEffects, nil, Child2, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 						
@@ -428,7 +414,7 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 			end
 		end
 		if bit32.band(Flags, (bit32.bor(Update, Callback7))) ~= NoFlags and EnableProfilerTimer then
-			if DEV then
+			if Dev then
 				SetCurrentFiberFunction(Child)
 				InvokeGuardedCallbackFunction(nil, commitLayoutEffectsForProfiler, nil, Child, p1)
 				
@@ -454,15 +440,13 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 				StateNode.effectDuration += Child.stateNode.effectDuration
 			end
 			v1 = v2
-			
-			return
 		end
 	else
 		if ReactFeatureFlags.enableCommitTraversalTrims then
 			local Child3 = if bit32.band(Child.subtreeFlags, LayoutMask) == NoFlags then nil else Child.child
 			while Child3 ~= nil do
 				if bit32.band(bit32.bor(Child3.flags, Child3.subtreeFlags), LayoutMask) ~= NoFlags or Child3.tag == Profiler then
-					if DEV then
+					if Dev then
 						local Current1 = ReactCurrentFiberModule.current
 						SetCurrentFiberFunction(Child3)
 						
@@ -484,17 +468,17 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 						end
 					else
 						local v3 = nil
-						local v4 = nil
+						local Enabled = nil
 						
-						if YOLO or Count >= 20 then
-							v4 = true
-							recursivelyCommitLayoutEffects(Child3, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
-						else
+						if not Yolo and Count < 20 then
 							Count += 1
-							v4, v143 = xpcall(recursivelyCommitLayoutEffects, DescribeError, Child3, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
+							Enabled, v140 = xpcall(recursivelyCommitLayoutEffects, DescribeError, Child3, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 							Count -= 1
+						else
+							Enabled = true
+							recursivelyCommitLayoutEffects(Child3, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 						end
-						if not v4 then
+						if not Enabled then
 							captureCommitPhaseError(Child3, Child, v3)
 						end
 					end
@@ -505,7 +489,7 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 			local Child4 = Child.child
 			while Child4 ~= nil do
 				if bit32.band(Child.subtreeFlags, LayoutMask) ~= NoFlags then
-					if DEV then
+					if Dev then
 						local Current2 = ReactCurrentFiberModule.current
 						SetCurrentFiberFunction(Child4)
 						
@@ -526,19 +510,19 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 							SetCurrentFiberFunction(Current2)
 						end
 					else
-						local v5 = nil
-						local v6 = nil
+						local v4 = nil
+						local Enabled1 = nil
 						
-						if YOLO or Count >= 20 then
-							v6 = true
-							recursivelyCommitLayoutEffects(Child4, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
-						else
+						if not Yolo and Count < 20 then
 							Count += 1
-							v6, v146 = xpcall(recursivelyCommitLayoutEffects, DescribeError, Child4, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
+							Enabled1, v143 = xpcall(recursivelyCommitLayoutEffects, DescribeError, Child4, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 							Count -= 1
+						else
+							Enabled1 = true
+							recursivelyCommitLayoutEffects(Child4, p1, captureCommitPhaseError, schedulePassiveEffectCallback)
 						end
-						if not v6 then
-							captureCommitPhaseError(Child4, Child, v5)
+						if not Enabled1 then
+							captureCommitPhaseError(Child4, Child, v4)
 						end
 					end
 				end
@@ -565,9 +549,9 @@ local function recursivelyCommitLayoutEffects(Child, p1, CaptureCommitPhaseError
 					schedulePassiveEffectCallback()
 				end
 			elseif Tag == ClassComponent then
-				Callback3(Child)
+				Callback2(Child)
 			elseif Tag == HostRoot then
-				Callback4(Child)
+				Callback3(Child)
 			elseif Tag == HostComponent then
 				Callback1(Child)
 			elseif Tag == SuspenseComponent then
@@ -591,28 +575,31 @@ function commitLayoutEffectsForProfiler(p2, p3)
 		local OnRenderFunction: (any, any, any, any, any, any, any) -> () = p2.memoizedProps.onRender
 		local EffectDuration = p2.stateNode.effectDuration
 		local CommitTime = GetCommitTimeFunction()
-		local Flag = nil
 		
 		if bit32.band(Flags, Update) ~= NoFlags then
-			repeat
-				if typeof(OnRenderFunction) == "function" then
-					Flag = true
-					break
-				end
+			local Flag = nil
+			if typeof(OnRenderFunction) == "function" then
+				Flag = true
+			else
+				local Flag1 = false
+				
 				if typeof(OnRenderFunction) == "table" then
 					local Meta = getmetatable(OnRenderFunction)
 					
 					if Meta and rawget(Meta, "__call") then
 						Flag = true
-						break
-					end
-					if OnRenderFunction._isMockFunction then
+					elseif OnRenderFunction._isMockFunction then
 						Flag = true
-						break
+					else
+						Flag1 = true
 					end
+				else
+					Flag1 = true
 				end
-				Flag = false
-			until true
+				if Flag1 then
+					Flag = false
+				end
+			end
 			if Flag then
 				if EnableSchedulerTracing then
 					OnRenderFunction(p2.memoizedProps.id, if Alternate == nil then "mount" else "update", p2.actualDuration, p2.treeBaseDuration, p2.actualStartTime, CommitTime, p3.memoizedInteractions)
@@ -621,28 +608,31 @@ function commitLayoutEffectsForProfiler(p2, p3)
 				end
 			end
 		end
-		local Flag1 = nil
 		if EnableProfilerCommitHooks and bit32.band(Flags, Callback7) ~= NoFlags then
-			repeat
-				if typeof(OnCommitFunction) == "function" then
-					Flag1 = true
-					break
-				end
+			local Flag = nil
+			if typeof(OnCommitFunction) == "function" then
+				Flag = true
+			else
+				local Flag2 = false
+				
 				if typeof(OnCommitFunction) == "table" then
 					local Meta = getmetatable(OnCommitFunction)
 					
 					if Meta and rawget(Meta, "__call") then
-						Flag1 = true
-						break
+						Flag = true
+					elseif OnCommitFunction._isMockFunction then
+						Flag = true
+					else
+						Flag2 = true
 					end
-					if OnCommitFunction._isMockFunction then
-						Flag1 = true
-						break
-					end
+				else
+					Flag2 = true
 				end
-				Flag1 = false
-			until true
-			if Flag1 then
+				if Flag2 then
+					Flag = false
+				end
+			end
+			if Flag then
 				if EnableSchedulerTracing then
 					OnCommitFunction(p2.memoizedProps.id, if Alternate == nil then "mount" else "update", EffectDuration, CommitTime, p3.memoizedInteractions)
 					
@@ -654,14 +644,14 @@ function commitLayoutEffectsForProfiler(p2, p3)
 	end
 end
 
-Callback3 = function(p2)
-	-- upvalues: Update (copy), DEV (copy), v74 (copy), Console (copy), GetComponentNameFunction (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), DescribeError (copy), RecordLayoutEffectDurationFunction (copy), ResolveDefaultPropsFunction (copy), CommitUpdateQueueFunction (copy)
+Callback2 = function(p2)
+	-- upvalues: Update (copy), Dev (copy), v74 (copy), Console (copy), GetComponentNameFunction (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), DescribeError (copy), RecordLayoutEffectDurationFunction (copy), ResolveDefaultPropsFunction (copy), CommitUpdateQueueFunction (copy)
 	local StateNode = p2.stateNode
 	local Alternate = p2.alternate
 	
 	if bit32.band(p2.flags, Update) ~= 0 then
 		if Alternate == nil then
-			if DEV and p2.type == p2.elementType and not v74 then
+			if Dev and p2.type == p2.elementType and not v74 then
 				if StateNode.props ~= p2.memoizedProps then
 					Console.error("Expected %s props to match memoized props before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", GetComponentNameFunction(p2.type) or "instance")
 				end
@@ -687,7 +677,7 @@ Callback3 = function(p2)
 			local MemoizedProps = p2.elementType == p2.type and Alternate.memoizedProps or ResolveDefaultPropsFunction(p2.type, Alternate.memoizedProps)
 			local MemoizedState = Alternate.memoizedState
 			
-			if DEV and p2.type == p2.elementType and not v74 then
+			if Dev and p2.type == p2.elementType and not v74 then
 				if StateNode.props ~= p2.memoizedProps then
 					Console.error("Expected %s props to match memoized props before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", GetComponentNameFunction(p2.type) or "instance")
 				end
@@ -714,7 +704,7 @@ Callback3 = function(p2)
 	local UpdateQueue = p2.updateQueue
 	
 	if UpdateQueue ~= nil then
-		if DEV and p2.type == p2.elementType and not v74 then
+		if Dev and p2.type == p2.elementType and not v74 then
 			if StateNode.props ~= p2.memoizedProps then
 				Console.error("Expected %s props to match memoized props before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", GetComponentNameFunction(p2.type) or "instance")
 			end
@@ -726,7 +716,7 @@ Callback3 = function(p2)
 	end
 end
 
-Callback4 = function(p2)
+Callback3 = function(p2)
 	-- upvalues: HostComponent (copy), GetPublicInstanceFunction (copy), ClassComponent (copy), CommitUpdateQueueFunction (copy)
 	local UpdateQueue = p2.updateQueue
 	
@@ -793,7 +783,7 @@ local function hideOrUnhideAllChildren(Child, HasMemoizedState)
 end
 
 function commitAttachRef(p2)
-	-- upvalues: HostComponent (copy), GetPublicInstanceFunction (copy), DEV (copy), Console (copy), GetComponentNameFunction (copy)
+	-- upvalues: HostComponent (copy), GetPublicInstanceFunction (copy), Dev (copy), Console (copy), GetComponentNameFunction (copy)
 	local RefFunction: (any) -> () = p2.ref
 	
 	if RefFunction ~= nil then
@@ -805,7 +795,7 @@ function commitAttachRef(p2)
 			
 			return
 		end
-		if DEV and typeof(RefFunction) ~= "table" then
+		if Dev and typeof(RefFunction) ~= "table" then
 			Console.error("Unexpected ref object provided for %s. Use either a ref-setter function or React.createRef().", GetComponentNameFunction(p2.type) or "instance")
 			
 			return
@@ -828,7 +818,7 @@ function commitDetachRef(p2)
 end
 
 commitUnmount = function(p2, Child, p3, p4)
-	-- upvalues: OnCommitUnmountFunction (copy), FunctionComponent (copy), ForwardRef (copy), MemoComponent (copy), SimpleMemoComponent (copy), Block (copy), Layout (copy), NoFlags1 (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), DescribeError (copy), captureCommitPhaseError (ref), RecordLayoutEffectDurationFunction (copy), ClassComponent (copy), HostComponent (copy), HostPortal (copy), SupportsMutation (copy), Callback (ref), SupportsPersistence (copy), unimplemented (copy)
+	-- upvalues: OnCommitUnmountFunction (copy), FunctionComponent (copy), ForwardRef (copy), MemoComponent (copy), SimpleMemoComponent (copy), Block (copy), Layout (copy), NoFlags1 (copy), EnableProfilerTimer (copy), EnableProfilerCommitHooks (copy), ProfileMode (copy), StartLayoutEffectTimerFunction (copy), DescribeError (copy), captureCommitPhaseError (ref), RecordLayoutEffectDurationFunction (copy), ClassComponent (copy), HostComponent (copy), HostPortal (copy), SupportsMutation (copy), Callback (ref), SupportsPersistence (copy), unimplemented (copy), safelyDetachRef (copy), safelyCallDestroy (copy)
 	OnCommitUnmountFunction(Child)
 	
 	if Child.tag == FunctionComponent or Child.tag == ForwardRef or Child.tag == MemoComponent or Child.tag == SimpleMemoComponent or Child.tag == Block then
@@ -844,18 +834,10 @@ commitUnmount = function(p2, Child, p3, p4)
 					if Next1.destroy ~= nil and bit32.band(Next1.tag, Layout) ~= NoFlags1 then
 						if EnableProfilerTimer and EnableProfilerCommitHooks and bit32.band(Child.mode, ProfileMode) ~= 0 then
 							StartLayoutEffectTimerFunction()
-							local Success1, Result1 = xpcall(Next1.destroy, DescribeError)
-							
-							if not Success1 then
-								captureCommitPhaseError(Child, p3, Result1)
-							end
+							safelyCallDestroy(Child, p3, Next1.destroy)
 							RecordLayoutEffectDurationFunction(Child)
 						else
-							local Success, Result = xpcall(Next1.destroy, DescribeError)
-							
-							if not Success then
-								captureCommitPhaseError(Child, p3, Result)
-							end
+							safelyCallDestroy(Child, p3, Next1.destroy)
 						end
 					end
 					Next1 = Next1.next
@@ -864,19 +846,7 @@ commitUnmount = function(p2, Child, p3, p4)
 		end
 		return
 	elseif Child.tag == ClassComponent then
-		local Ref = Child.ref
-		
-		if Ref ~= nil then
-			if typeof(Ref) == "function" then
-				local Success2, Result2 = xpcall(Ref, DescribeError)
-				
-				if not Success2 then
-					captureCommitPhaseError(Child, p3, Result2)
-				end
-			else
-				Ref.current = nil
-			end
-		end
+		safelyDetachRef(Child, p3)
 		local StateNode = Child.stateNode
 		
 		if typeof(StateNode.componentWillUnmount) == "function" then
@@ -888,10 +858,10 @@ commitUnmount = function(p2, Child, p3, p4)
 		
 		if Ref ~= nil then
 			if typeof(Ref) == "function" then
-				local Success3, Result3 = xpcall(Ref, DescribeError)
+				local Success, Result = xpcall(Ref, DescribeError)
 				
-				if not Success3 then
-					captureCommitPhaseError(Child, p3, Result3)
+				if not Success then
+					captureCommitPhaseError(Child, p3, Result)
 					
 					return
 				end
@@ -900,7 +870,9 @@ commitUnmount = function(p2, Child, p3, p4)
 			end
 		end
 		return
-	elseif Child.tag ~= HostPortal then return end
+	elseif Child.tag ~= HostPortal then
+		return
+	end
 	if SupportsMutation then
 		Callback(p2, Child, p3, p4)
 		
@@ -932,25 +904,25 @@ commitNestedUnmounts = function(p2, Child, p3, p4)
 	end
 end
 
-local _ = function(p5)
+local function detachFiberMutation(Alternate) --[[ Line: 1489 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: EnableNewTreeCleanupPath (copy)
-	local Alternate = p5.alternate
+	local Alternate1 = Alternate.alternate
 	
-	if Alternate ~= nil then
-		Alternate.return_ = nil
+	if Alternate1 ~= nil then
+		Alternate1.return_ = nil
 		
 		if not EnableNewTreeCleanupPath then
-			p5.alternate = nil
+			Alternate.alternate = nil
 		end
 	end
-	p5.return_ = nil
+	Alternate.return_ = nil
 end
 
 local function getHostParentFiber(p5)
-	-- upvalues: Callback5 (ref), Error1 (copy)
+	-- upvalues: Callback4 (ref), Error1 (copy)
 	local Return = p5.return_
 	while Return ~= nil do
-		if Callback5(Return) then
+		if Callback4(Return) then
 			return Return
 		end
 		Return = Return.return_
@@ -958,19 +930,19 @@ local function getHostParentFiber(p5)
 	error(Error1.new("Expected to find a host parent. This error is likely caused by a bug in React. Please file an issue."))
 end
 
-Callback5 = function(Return): boolean
+Callback4 = function(Return): boolean
 	-- upvalues: HostComponent (copy), HostRoot (copy), HostPortal (copy)
 	return Return.tag == HostComponent or (Return.tag == HostRoot or Return.tag == HostPortal)
 end
 
 getHostSibling = function(Child)
-	-- upvalues: Callback5 (ref), HostComponent (copy), HostText (copy), DehydratedFragment (copy), Placement (copy), HostPortal (copy)
+	-- upvalues: Callback4 (ref), HostComponent (copy), HostText (copy), DehydratedFragment (copy), Placement (copy), HostPortal (copy)
 	local Child1 = Child
 	local Flag = nil
 	while true do
 		Flag = false
 		while Child1.sibling == nil do
-			if Child1.return_ == nil or Callback5(Child1.return_) then
+			if Child1.return_ == nil or Callback4(Child1.return_) then
 				return nil
 			end
 			Child1 = Child1.return_
@@ -997,7 +969,7 @@ getHostSibling = function(Child)
 end
 
 local function commitPlacement(p6)
-	-- upvalues: SupportsMutation (copy), getHostParentFiber (copy), HostComponent (copy), HostRoot (copy), HostPortal (copy), InvariantFunction (copy), ContentReset (copy), ResetTextContentFunction (copy), IsNotSupportsChildOrdering (copy), getHostSibling (ref), Callback6 (ref), Callback2 (ref)
+	-- upvalues: SupportsMutation (copy), getHostParentFiber (copy), HostComponent (copy), HostRoot (copy), HostPortal (copy), InvariantFunction (copy), ContentReset (copy), ResetTextContentFunction (copy), IsNotSupportsChildOrdering (copy), getHostSibling (ref), Callback5 (ref), Callback6 (ref)
 	if not SupportsMutation then return end
 	local HostParentFiber = getHostParentFiber(p6)
 	local ContainerInfo = nil
@@ -1023,16 +995,14 @@ local function commitPlacement(p6)
 	local HostSibling = if IsNotSupportsChildOrdering then nil else getHostSibling(p6)
 	
 	if Flag then
-		Callback6(p6, HostSibling, ContainerInfo)
-		
-		return
+		Callback5(p6, HostSibling, ContainerInfo)
 	else
-		Callback2(p6, HostSibling, ContainerInfo)
+		Callback6(p6, HostSibling, ContainerInfo)
 	end
 end
 
-Callback6 = function(Child, p6, ContainerInfo)
-	-- upvalues: HostComponent (copy), HostText (copy), InsertInContainerBeforeFunction (copy), AppendChildToContainerFunction (copy), HostPortal (copy), Callback6 (ref)
+Callback5 = function(Child, p6, ContainerInfo)
+	-- upvalues: HostComponent (copy), HostText (copy), InsertInContainerBeforeFunction (copy), AppendChildToContainerFunction (copy), HostPortal (copy), Callback5 (ref)
 	local Tag = Child.tag
 	
 	if Tag == HostComponent or Tag == HostText then
@@ -1040,30 +1010,26 @@ Callback6 = function(Child, p6, ContainerInfo)
 		
 		if p6 then
 			InsertInContainerBeforeFunction(ContainerInfo, StateNode, p6)
-			
-			return
 		else
 			AppendChildToContainerFunction(ContainerInfo, StateNode)
-			
-			return
 		end
 	else
 		if Tag == HostPortal then return end
 		local Child1 = Child.child
 		
 		if Child1 ~= nil then
-			Callback6(Child1, p6, ContainerInfo)
+			Callback5(Child1, p6, ContainerInfo)
 			local Sibling = Child1.sibling
 			while Sibling ~= nil do
-				Callback6(Sibling, p6, ContainerInfo)
+				Callback5(Sibling, p6, ContainerInfo)
 				Sibling = Sibling.sibling
 			end
 		end
 	end
 end
 
-Callback2 = function(Child, p7, ContainerInfo)
-	-- upvalues: HostComponent (copy), HostText (copy), InsertBeforeFunction (copy), AppendChildFunction (copy), HostPortal (copy), Callback2 (ref)
+Callback6 = function(Child, p7, ContainerInfo)
+	-- upvalues: HostComponent (copy), HostText (copy), InsertBeforeFunction (copy), AppendChildFunction (copy), HostPortal (copy), Callback6 (ref)
 	local Tag = Child.tag
 	
 	if Tag == HostComponent or Tag == HostText then
@@ -1071,22 +1037,18 @@ Callback2 = function(Child, p7, ContainerInfo)
 		
 		if p7 then
 			InsertBeforeFunction(ContainerInfo, StateNode, p7)
-			
-			return
 		else
 			AppendChildFunction(ContainerInfo, StateNode)
-			
-			return
 		end
 	else
 		if Tag == HostPortal then return end
 		local Child1 = Child.child
 		
 		if Child1 ~= nil then
-			Callback2(Child1, p7, ContainerInfo)
+			Callback6(Child1, p7, ContainerInfo)
 			local Sibling = Child1.sibling
 			while Sibling ~= nil do
-				Callback2(Sibling, p7, ContainerInfo)
+				Callback6(Sibling, p7, ContainerInfo)
 				Sibling = Sibling.sibling
 			end
 		end
@@ -1099,10 +1061,10 @@ Callback = function(p8, Child, p9, p10)
 	local Flag = false
 	local ContainerInfo = nil
 	local Flag1: boolean? = nil
+	local StateNode = nil
 	while true do
 		if not Flag then
 			local Return = Child1.return_
-			local StateNode = nil
 			while true do
 				if Return == nil then
 					error(Error1.new("Expected to find a host parent. This error is likely caused by a bug in React. Please file an issue."))
@@ -1143,6 +1105,7 @@ Callback = function(p8, Child, p9, p10)
 				Flag1 = true
 				Child1.child.return_ = Child1
 				Child1 = Child1.child
+				continue
 			end
 		else
 			commitUnmount(p8, Child1, p9, p10)
@@ -1150,6 +1113,7 @@ Callback = function(p8, Child, p9, p10)
 			if Child1.child ~= nil then
 				Child1.child.return_ = Child1
 				Child1 = Child1.child
+				continue
 			end
 		end
 		if Child1 == Child then return end
@@ -1167,31 +1131,12 @@ Callback = function(p8, Child, p9, p10)
 end
 
 local function commitDeletion(p11, Child, p12, p13)
-	-- upvalues: Callback (ref), EnableNewTreeCleanupPath (copy)
+	-- upvalues: Callback (ref), EnableNewTreeCleanupPath (copy), detachFiberMutation (copy)
 	Callback(p11, Child, p12, p13)
 	local Alternate = if EnableNewTreeCleanupPath then nil else Child.alternate
-	local Alternate1 = Child.alternate
-	
-	if Alternate1 ~= nil then
-		Alternate1.return_ = nil
-		
-		if not EnableNewTreeCleanupPath then
-			Child.alternate = nil
-		end
-	end
-	Child.return_ = nil
-	
+	detachFiberMutation(Child)
 	if not EnableNewTreeCleanupPath and Alternate ~= nil then
-		local Alternate2 = Alternate.alternate
-		
-		if Alternate2 ~= nil then
-			Alternate2.return_ = nil
-			
-			if not EnableNewTreeCleanupPath then
-				Alternate.alternate = nil
-			end
-		end
-		Alternate.return_ = nil
+		detachFiberMutation(Alternate)
 	end
 end
 
@@ -1213,20 +1158,17 @@ local function commitWork(p11, Child)
 					CommitUpdateFunction(StateNode, UpdateQueue, Type, MemoizedProps1, MemoizedProps, Child)
 				end
 			end
-			return
 		elseif Child.tag == HostText then
 			InvariantFunction(Child.stateNode ~= nil, "This should have a text node initialized. This error is likely caused by a bug in React. Please file an issue.")
 			local StateNode = Child.stateNode
 			local MemoizedProps = Child.memoizedProps
-			local v7 = nil
+			local v5 = nil
 			
 			if p11 ~= nil then
 				local _ = p11.memoizedProps
-				v7 = MemoizedProps
+				v5 = MemoizedProps
 			end
-			CommitTextUpdateFunction(StateNode, v7, MemoizedProps)
-			
-			return
+			CommitTextUpdateFunction(StateNode, v5, MemoizedProps)
 		else
 			if Child.tag ~= HostRoot then
 				if Child.tag == Profiler then return end
@@ -1257,7 +1199,6 @@ local function commitWork(p11, Child)
 					unimplemented("commitWork: HostRoot: commitHydratedContainer")
 				end
 			end
-			return
 		end
 	elseif EnableProfilerTimer and EnableProfilerCommitHooks and bit32.band(Child.mode, ProfileMode) ~= 0 then
 		local Success, Result = xpcall(function()
@@ -1269,8 +1210,6 @@ local function commitWork(p11, Child)
 		
 		if not Success then
 			error(Result)
-			
-			return
 		end
 	else
 		commitHookEffectListUnmount(bit32.bor(Layout, HasEffect), Child, Child.return_)
@@ -1278,15 +1217,11 @@ local function commitWork(p11, Child)
 end
 
 function commitSuspenseComponent(p11)
-	-- upvalues: ReactFiberWorkLoopNewModule (ref), SupportsMutation (copy), hideOrUnhideAllChildren (copy), EnableSuspenseCallback (copy), DEV (copy), Console (copy)
+	-- upvalues: ReactFiberWorkLoopNewModule (ref), SupportsMutation (copy), hideOrUnhideAllChildren (copy), EnableSuspenseCallback (copy), Dev (copy), Console (copy), markCommitTimeOfFallback (copy)
 	local MemoizedState = p11.memoizedState
 	
 	if MemoizedState ~= nil then
-		if not ReactFiberWorkLoopNewModule then
-			ReactFiberWorkLoopNewModule = require(script.Parent["ReactFiberWorkLoop.new"])
-		end
-		ReactFiberWorkLoopNewModule.markCommitTimeOfFallback()
-		
+		markCommitTimeOfFallback()
 		if SupportsMutation then
 			hideOrUnhideAllChildren(p11.child, true)
 		end
@@ -1299,10 +1234,8 @@ function commitSuspenseComponent(p11)
 			
 			if UpdateQueue ~= nil then
 				SuspenseCallbackFunction(table.clone(UpdateQueue))
-				
-				return
 			end
-		elseif DEV and SuspenseCallbackFunction ~= nil then
+		elseif Dev and SuspenseCallbackFunction ~= nil then
 			Console.error("Unexpected type for suspenseCallback: %s", (tostring(SuspenseCallbackFunction)))
 		end
 	end
@@ -1353,22 +1286,22 @@ function attachSuspenseRetryListeners(p11)
 			StateNode = p11.stateNode
 		end
 		for Promise, _ in UpdateQueue do
-			local function v238()
+			local function v228()
 				-- upvalues: resolveRetryWakeable (upval), p11 (copy), Promise (copy)
 				return resolveRetryWakeable(p11, Promise)
 			end
 			
 			if not StateNode:has(Promise) then
 				if EnableSchedulerTracing and Promise.__reactDoNotTraceInteractions ~= true then
-					v238 = UnstableWrapFunction(v238)
+					v228 = UnstableWrapFunction(v228)
 				end
 				StateNode:add(Promise)
 				Promise:andThen(function()
-					-- upvalues: v238 (ref)
-					return v238()
+					-- upvalues: v228 (ref)
+					return v228()
 				end, function()
-					-- upvalues: v238 (ref)
-					return v238()
+					-- upvalues: v228 (ref)
+					return v228()
 				end)
 			end
 		end
@@ -1392,8 +1325,6 @@ function commitResetTextContent(p12)
 	-- upvalues: SupportsMutation (copy), ResetTextContentFunction (copy)
 	if SupportsMutation then
 		ResetTextContentFunction(p12.stateNode)
-		
-		return
 	end
 end
 
@@ -1404,8 +1335,6 @@ local function commitPassiveUnmount(p12)
 			StartPassiveEffectTimerFunction()
 			commitHookEffectListUnmount(bit32.bor(Passive, HasEffect), p12, p12.return_)
 			RecordPassiveEffectDurationFunction(p12)
-			
-			return
 		else
 			commitHookEffectListUnmount(bit32.bor(Passive, HasEffect), p12, p12.return_)
 		end
@@ -1419,8 +1348,6 @@ local function commitPassiveUnmountInsideDeletedTree(p12, p13)
 			StartPassiveEffectTimerFunction()
 			commitHookEffectListUnmount(Passive, p12, p13)
 			RecordPassiveEffectDurationFunction(p12)
-			
-			return
 		else
 			commitHookEffectListUnmount(Passive, p12, p13)
 		end
@@ -1441,8 +1368,6 @@ local function commitPassiveMount(p12, p13)
 		
 		if not Success then
 			error(Result)
-			
-			return
 		end
 	elseif p13.tag == Profiler then
 		commitProfilerPassiveEffect(p12, p13)
@@ -1450,15 +1375,14 @@ local function commitPassiveMount(p12, p13)
 end
 
 function invokeLayoutEffectMountInDEV(p12)
-	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListMount (copy), Layout (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref), ClassComponent (copy)
-	if DEV and EnableDoubleInvokingEffects then
+	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListMount (copy), Layout (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref), ClassComponent (copy)
+	if Dev and EnableDoubleInvokingEffects then
 		if p12.tag == FunctionComponent or p12.tag == ForwardRef or p12.tag == SimpleMemoComponent or p12.tag == Block then
 			InvokeGuardedCallbackFunction(nil, commitHookEffectListMount, nil, bit32.bor(Layout, HasEffect), p12)
 			
 			if HasCaughtErrorFunction() then
 				captureCommitPhaseError(p12, p12.return_, (ClearCaughtErrorFunction()))
 			end
-			return
 		end
 	elseif p12.tag == ClassComponent then
 		local StateNode = p12.stateNode
@@ -1467,13 +1391,12 @@ function invokeLayoutEffectMountInDEV(p12)
 		if HasCaughtErrorFunction() then
 			captureCommitPhaseError(p12, p12.return_, (ClearCaughtErrorFunction()))
 		end
-		return
 	end
 end
 
 function invokePassiveEffectMountInDEV(p12)
-	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListMount (copy), Passive (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref)
-	if not DEV or not EnableDoubleInvokingEffects or p12.tag ~= FunctionComponent and p12.tag ~= ForwardRef and p12.tag ~= SimpleMemoComponent and p12.tag ~= Block then return end
+	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListMount (copy), Passive (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref)
+	if not Dev or not EnableDoubleInvokingEffects or p12.tag ~= FunctionComponent and p12.tag ~= ForwardRef and p12.tag ~= SimpleMemoComponent and p12.tag ~= Block then return end
 	InvokeGuardedCallbackFunction(nil, commitHookEffectListMount, nil, bit32.bor(Passive, HasEffect), p12)
 	
 	if HasCaughtErrorFunction() then
@@ -1482,15 +1405,14 @@ function invokePassiveEffectMountInDEV(p12)
 end
 
 function invokeLayoutEffectUnmountInDEV(p12)
-	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListUnmount (copy), Layout (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref), ClassComponent (copy)
-	if DEV and EnableDoubleInvokingEffects then
+	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListUnmount (copy), Layout (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref), ClassComponent (copy)
+	if Dev and EnableDoubleInvokingEffects then
 		if p12.tag == FunctionComponent or p12.tag == ForwardRef or p12.tag == SimpleMemoComponent or p12.tag == Block then
 			InvokeGuardedCallbackFunction(nil, commitHookEffectListUnmount, nil, bit32.bor(Layout, HasEffect), p12, p12.return_)
 			
 			if HasCaughtErrorFunction() then
 				captureCommitPhaseError(p12, p12.return_, (ClearCaughtErrorFunction()))
 			end
-			return
 		end
 	elseif p12.tag == ClassComponent then
 		local StateNode = p12.stateNode
@@ -1498,13 +1420,12 @@ function invokeLayoutEffectUnmountInDEV(p12)
 		if typeof(StateNode.componentWillUnmount) == "function" then
 			safelyCallComponentWillUnmount(p12, StateNode, p12.return_)
 		end
-		return
 	end
 end
 
 function invokePassiveEffectUnmountInDEV(p12)
-	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListUnmount (copy), Passive (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref)
-	if not DEV or not EnableDoubleInvokingEffects or p12.tag ~= FunctionComponent and p12.tag ~= ForwardRef and p12.tag ~= SimpleMemoComponent and p12.tag ~= Block then return end
+	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), FunctionComponent (copy), ForwardRef (copy), SimpleMemoComponent (copy), Block (copy), InvokeGuardedCallbackFunction (copy), commitHookEffectListUnmount (copy), Passive (copy), HasEffect (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), captureCommitPhaseError (ref)
+	if not Dev or not EnableDoubleInvokingEffects or p12.tag ~= FunctionComponent and p12.tag ~= ForwardRef and p12.tag ~= SimpleMemoComponent and p12.tag ~= Block then return end
 	InvokeGuardedCallbackFunction(nil, commitHookEffectListUnmount, nil, bit32.bor(Passive, HasEffect), p12, p12.return_)
 	
 	if HasCaughtErrorFunction() then

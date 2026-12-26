@@ -1,9 +1,12 @@
-﻿local EventPropagationEventModule = {}
-EventPropagationEventModule.__index = EventPropagationEventModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
 
-function EventPropagationEventModule.new(TargetInstance, CurrentInstance, EventName, Phase, p1, Tbl)
-	-- upvalues: EventPropagationEventModule (copy)
-	local config = {
+local Module = {}
+Module.__index = Module
+
+function Module.new(TargetInstance, CurrentInstance, EventName, Phase, p1, Tbl)
+	-- upvalues: Module (copy)
+	local Data = {
 		cancelled = false,
 		phase = Phase,
 		currentInstance = CurrentInstance,
@@ -12,13 +15,13 @@ function EventPropagationEventModule.new(TargetInstance, CurrentInstance, EventN
 		synthetic = p1 or false,
 		eventData = if type(Tbl) == "table" and not table.isfrozen(Tbl) then table.freeze(Tbl) else Tbl
 	}
-	setmetatable(config, EventPropagationEventModule)
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function EventPropagationEventModule:cancel()
+function Module:cancel()
 	self.cancelled = true
 end
 
-return EventPropagationEventModule
+return Module

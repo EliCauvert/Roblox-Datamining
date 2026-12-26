@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Array = require(Parent1.LuauPolyfill).Array
 local ReactModule = require(Parent1.React)
@@ -7,30 +10,30 @@ local NavigationEventsModule = require(Parent.views.NavigationEvents)
 local EventsModule = require(Parent.Events)
 local InvariantModule = require(script.Parent.invariant)
 local PageNavigationEventModule = require(script.Parent.PageNavigationEvent)
-local TrackNavigationEventsModule = {}
-TrackNavigationEventsModule.__index = TrackNavigationEventsModule
+local Module = {}
+Module.__index = Module
 
-function TrackNavigationEventsModule.new()
-	-- upvalues: TrackNavigationEventsModule (copy)
-	local config = { navigationEvents = {} }
-	setmetatable(config, TrackNavigationEventsModule)
+function Module.new()
+	-- upvalues: Module (copy)
+	local Config = { navigationEvents = {} }
+	setmetatable(Config, Module)
 	
-	return config
+	return Config
 end
 
-function TrackNavigationEventsModule:getNavigationEvents()
+function Module:getNavigationEvents()
 	return self.navigationEvents
 end
 
-function TrackNavigationEventsModule:printNavigationEvents()
+function Module:printNavigationEvents()
 	print("Total Events: ", #self.navigationEvents)
 	
-	for _, navigationEvent in self.navigationEvents do
-		print(navigationEvent)
+	for _, NavigationEvent in self.navigationEvents do
+		print(NavigationEvent)
 	end
 end
 
-function TrackNavigationEventsModule.waitForNumberEventsMaxWaitTime(p1, p2, p3)
+function Module.waitForNumberEventsMaxWaitTime(p1, p2, p3)
 	-- upvalues: ReactRobloxModule (copy)
 	local NewElapsed = 0
 	while #p1.navigationEvents < p2 and NewElapsed <= p3 do
@@ -41,32 +44,32 @@ function TrackNavigationEventsModule.waitForNumberEventsMaxWaitTime(p1, p2, p3)
 	end
 end
 
-function TrackNavigationEventsModule:resetNavigationEvents()
+function Module:resetNavigationEvents()
 	self.navigationEvents = {}
 end
 
-local config = {
+local Data = {
 	onWillFocus = EventsModule.WillFocus,
 	onDidFocus = EventsModule.DidFocus,
 	onWillBlur = EventsModule.WillBlur,
 	onDidBlur = EventsModule.DidBlur
 }
 
-function TrackNavigationEventsModule.createNavigationAdapter(p4, p5)
-	-- upvalues: config (copy), PageNavigationEventModule (copy), ReactModule (copy), NavigationEventsModule (copy)
-	local t = {}
+function Module.createNavigationAdapter(p4, p5)
+	-- upvalues: Data (copy), PageNavigationEventModule (copy), ReactModule (copy), NavigationEventsModule (copy)
+	local T = {}
 	
-	for i, value in config do
-		t[i] = function()
-			-- upvalues: PageNavigationEventModule (upval), p5 (copy), value (copy), p4 (copy)
-			PageNavigationEventModule.new(p5, value)
-			table.insert(p4.navigationEvents, PageNavigationEventModule.new(p5, value))
+	for i, Entry in Data do
+		T[i] = function()
+			-- upvalues: PageNavigationEventModule (upval), p5 (copy), Entry (copy), p4 (copy)
+			PageNavigationEventModule.new(p5, Entry)
+			table.insert(p4.navigationEvents, PageNavigationEventModule.new(p5, Entry))
 		end
 	end
-	return ReactModule.createElement(NavigationEventsModule, t)
+	return ReactModule.createElement(NavigationEventsModule, T)
 end
 
-function TrackNavigationEventsModule:equalTo(p6)
+function Module:equalTo(p6)
 	-- upvalues: InvariantModule (copy)
 	InvariantModule(type(p6) == "table", "should be a list")
 	local CountNavigationEvents = #self.navigationEvents
@@ -82,22 +85,22 @@ function TrackNavigationEventsModule:equalTo(p6)
 	return true
 end
 
-function TrackNavigationEventsModule:expect(p7)
+function Module:expect(p7)
 	-- upvalues: Array (copy)
 	local EqualToResult, EqualToResult2 = self:equalTo(p7)
 	
 	if not EqualToResult then
-		local v1 = "{}"
-		local v2 = "{}"
+		local Str = "{}"
+		local Str1 = "{}"
 		
 		if #self.navigationEvents > 0 then
-			v1 = ("{\n  %s,\n}"):format(table.concat(Array.map(self.navigationEvents, tostring), ",\n  "))
+			Str = ("{\n  %s,\n}"):format(table.concat(Array.map(self.navigationEvents, tostring), ",\n  "))
 		end
 		if #p7 > 0 then
-			v2 = ("{\n  %s,\n}"):format(table.concat(Array.map(p7, tostring), ",\n  "))
+			Str1 = ("{\n  %s,\n}"):format(table.concat(Array.map(p7, tostring), ",\n  "))
 		end
-		error(("%s\nGot events: %s\n\nExpected events: %s"):format(EqualToResult2, v1, v2))
+		error(("%s\nGot events: %s\n\nExpected events: %s"):format(EqualToResult2, Str, Str1))
 	end
 end
 
-return TrackNavigationEventsModule
+return Module

@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local InspectFunction = require(Parent.LuauPolyfill).util.inspect
 local _ = require(Parent.Shared)
-local REACTLAZYTYPE = require(Parent.Shared).ReactSymbols.REACT_LAZY_TYPE
+local ReactLazyType = require(Parent.Shared).ReactSymbols.REACT_LAZY_TYPE
 
 function lazyInitializer(p1)
 	-- upvalues: ReactGlobalsModule (copy), Console (copy), InspectFunction (copy)
@@ -39,9 +42,9 @@ end
 
 return {
 	lazy = function(_result)
-		-- upvalues: REACTLAZYTYPE (copy), ReactGlobalsModule (copy), Console (copy)
-		local config = {
-			["$$typeof"] = REACTLAZYTYPE,
+		-- upvalues: ReactLazyType (copy), ReactGlobalsModule (copy), Console (copy)
+		local Map = {
+			["$$typeof"] = ReactLazyType,
 			_payload = { _status = -1, _result = _result },
 			_init = lazyInitializer
 		}
@@ -49,12 +52,14 @@ return {
 		if ReactGlobalsModule.__DEV__ then
 			local v1 = nil
 			local v2 = nil
-			setmetatable(config, {
+			setmetatable(Map, {
 				__index = function(_, p1)
 					-- upvalues: v1 (ref), v2 (ref)
 					if p1 == "defaultProps" then
 						return v1
-					elseif p1 ~= "propTypes" then return end
+					elseif p1 ~= "propTypes" then
+						return
+					end
 					return v2
 				end,
 				__newindex = function(p1, p2, p3)
@@ -78,6 +83,6 @@ return {
 				end
 			})
 		end
-		return config
+		return Map
 	end
 }

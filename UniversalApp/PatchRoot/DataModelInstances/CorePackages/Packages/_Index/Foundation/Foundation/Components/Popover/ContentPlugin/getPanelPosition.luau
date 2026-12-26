@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local _ = require(Foundation.Providers.StudioPanels.Types)
@@ -50,11 +53,11 @@ return function(Position, Position1, p1, p2, p3)
 		ZeroVector = Vector2.new(1, X1)
 		SubjectAnchorPoint = Vector2.new(0, X1)
 	end
-	local P3 = p2 or 0
+	local p4 = p2 or 0
 	
-	if P3 > 0 then
-		local ScaledP = P3 * 2
-		local ScaledP1 = P3 * 2
+	if p4 > 0 then
+		local ScaledP = p4 * 2
+		local ScaledP1 = p4 * 2
 		local NewScaledP = nil
 		local NewScaledP1 = nil
 		
@@ -65,7 +68,7 @@ return function(Position, Position1, p1, p2, p3)
 			NewScaledP = ScaledP + Y
 			NewScaledP1 = ScaledP1 + X2
 		end
-		NewVector += Vector2.new(SubjectAnchorPoint.X * NewScaledP - P3, SubjectAnchorPoint.Y * NewScaledP1 - P3)
+		NewVector += Vector2.new(SubjectAnchorPoint.X * NewScaledP - p4, SubjectAnchorPoint.Y * NewScaledP1 - p4)
 	end
 	if p1 then
 		NewVector = p1

@@ -1,4 +1,7 @@
-﻿local UserInputService = game:GetService("UserInputService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
+
+local UserInputService = game:GetService("UserInputService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local Roact = DependenciesModule.Roact
@@ -7,15 +10,16 @@ local Otter = DependenciesModule.Otter
 local T = DependenciesModule.t
 local Cryo = DependenciesModule.Cryo
 local WithStyleFunction = UIBlox.Style.withStyle
+local GetIconSizeFunction = UIBlox.App.ImageSet.getIconSize
 local ExternalEventConnectionModule = require(script.Parent.ExternalEventConnection)
 local SpinnerModule = require(script.Parent.Spinner)
-local IconSize = UIBlox.App.ImageSet.getIconSize(UIBlox.App.ImageSet.Enum.IconSize.Medium)
-local config = { dampingRatio = 1, frequency = 3.5 }
+local IconSize = GetIconSizeFunction(UIBlox.App.ImageSet.Enum.IconSize.Medium)
+local Config = { dampingRatio = 1, frequency = 3.5 }
 
-local function _(p1, p2, p3: number)
-	local Smallest = math.min(1, (math.max(0, p3)))
+local function lerp(Scale, Scale1, A: number) --[[ Line: 37 | Recovered 3 calls inlined by the compiler ]]
+	local Smallest = math.min(1, (math.max(0, A)))
 	
-	return p1 * (1 - Smallest) + p2 * Smallest
+	return Scale * (1 - Smallest) + Scale1 * Smallest
 end
 
 local RefreshScrollingFrameNew = Roact.PureComponent:extend("RefreshScrollingFrameNew")
@@ -37,7 +41,7 @@ RefreshScrollingFrameNew.validateProps = T.interface({
 })
 
 function RefreshScrollingFrameNew.init(p1)
-	-- upvalues: RefreshScrollingFrameNew (copy), Roact (copy), Otter (copy), config (copy), UserGameSettings (copy)
+	-- upvalues: RefreshScrollingFrameNew (copy), Roact (copy), Otter (copy), Config (copy), UserGameSettings (copy), lerp (copy)
 	p1.state = { isRefreshing = false }
 	p1.startHeight = 0
 	p1.isUserInteracting = false
@@ -48,21 +52,21 @@ function RefreshScrollingFrameNew.init(p1)
 	p1.spinnerRef = Roact.createRef()
 	
 	function p1.updateSpinner(YOffset)
-		-- upvalues: p1 (copy)
+		-- upvalues: p1 (copy), lerp (upval)
 		if p1.spinnerFrameRef.current then
 			p1.spinnerFrameRef.current.Size = UDim2.new(1, 0, 0, YOffset)
 			local YOffsetRatio = YOffset / p1.props.refreshThreshold
 			
 			if p1.props.usesBuilderIcon then
-				local Smallest = math.min(1, (math.max(0, YOffsetRatio)))
-				p1.spinnerRef.current.TextTransparency = 1 * (1 - Smallest) + 0 * Smallest
+				local Current = p1.spinnerRef.current
+				Current.TextTransparency = lerp(1, 0, YOffsetRatio)
 			else
-				local Smallest = math.min(1, (math.max(0, YOffsetRatio)))
-				p1.spinnerRef.current.ImageTransparency = 1 * (1 - Smallest) + 0 * Smallest
+				local Current = p1.spinnerRef.current
+				Current.ImageTransparency = lerp(1, 0, YOffsetRatio)
 			end
 			if not p1.state.isRefreshing then
-				local Smallest = math.min(1, (math.max(0, YOffsetRatio)))
-				p1.spinnerRef.current.Rotation = -240 * (1 - Smallest) + 0 * Smallest
+				local Current = p1.spinnerRef.current
+				Current.Rotation = lerp(-240, 0, YOffsetRatio)
 			end
 		end
 	end
@@ -71,8 +75,8 @@ function RefreshScrollingFrameNew.init(p1)
 	p1.motor:onStep(p1.updateSpinner)
 	
 	function p1.resetSpinner()
-		-- upvalues: p1 (copy), Otter (upval), config (upval)
-		p1.motor:setGoal(Otter.spring(0, config))
+		-- upvalues: p1 (copy), Otter (upval), Config (upval)
+		p1.motor:setGoal(Otter.spring(0, Config))
 	end
 	
 	function p1.scrollBack()
@@ -88,7 +92,7 @@ function RefreshScrollingFrameNew.init(p1)
 	end
 	
 	function p1.dispatchRefresh()
-		-- upvalues: p1 (copy), Otter (upval), config (upval)
+		-- upvalues: p1 (copy), Otter (upval), Config (upval)
 		local RefreshFunction = p1.props.refresh
 		local RefreshThreshold = p1.props.refreshThreshold
 		local IsRefreshing = p1.state.isRefreshing
@@ -96,7 +100,7 @@ function RefreshScrollingFrameNew.init(p1)
 		if RefreshFunction == nil then return end
 		if not IsRefreshing then
 			p1:setState({ isRefreshing = true })
-			p1.motor:setGoal(Otter.spring(RefreshThreshold, config))
+			p1.motor:setGoal(Otter.spring(RefreshThreshold, Config))
 			
 			local function onRefreshComplete()
 				-- upvalues: p1 (upval)
@@ -182,11 +186,11 @@ end
 
 function RefreshScrollingFrameNew.render(p1)
 	-- upvalues: Roact (copy), WithStyleFunction (copy), Cryo (copy), SpinnerModule (copy), IconSize (copy), ExternalEventConnectionModule (copy), UserInputService (copy)
-	local Prop = p1.props[Roact.Children]
+	local Property = p1.props[Roact.Children]
 	local IsRefreshing = p1.state.isRefreshing
 	
 	return WithStyleFunction(function(_)
-		-- upvalues: Roact (upval), p1 (copy), Cryo (upval), SpinnerModule (upval), IconSize (upval), IsRefreshing (copy), Prop (copy), ExternalEventConnectionModule (upval), UserInputService (upval)
+		-- upvalues: Roact (upval), p1 (copy), Cryo (upval), SpinnerModule (upval), IconSize (upval), IsRefreshing (copy), Property (copy), ExternalEventConnectionModule (upval), UserInputService (upval)
 		return Roact.createElement(p1.props.ScrollingElement, Cryo.Dictionary.join({
 			[Roact.Change.CanvasPosition] = p1.onCanvasPositionChanged,
 			[Roact.Change.CanvasSize] = p1.onCanvasSizeChanged,
@@ -217,7 +221,7 @@ function RefreshScrollingFrameNew.render(p1)
 				LayoutOrder = 2,
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Size = UDim2.new(1, 0, 1, 0)
-			}, Prop),
+			}, Property),
 			inputBegan = Roact.createElement(ExternalEventConnectionModule, {
 				event = UserInputService.InputBegan,
 				callback = p1.onInputBegan

@@ -1,4 +1,7 @@
-﻿local CreateSignalFunction = require(script.Parent.Parent.Signal).createSignal
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local CreateSignalFunction = require(script.Parent.Parent.Signal).createSignal
 local AnimationStepSignalModule = require(script.Parent.AnimationStepSignal)
 local _ = require(script.Parent.types)
 local Module = {}
@@ -8,7 +11,7 @@ local function createSingleMotor(Value)
 	-- upvalues: CreateSignalFunction (copy), Module (copy)
 	local Signal, Signal2 = CreateSignalFunction()
 	local Signal1, Signal2_1 = CreateSignalFunction()
-	local config = {
+	local Metatable = {
 		__goal = nil,
 		__running = false,
 		__state = { complete = true, value = Value },
@@ -17,9 +20,9 @@ local function createSingleMotor(Value)
 		__onStep = Signal1,
 		__fireOnStep = Signal2_1
 	}
-	setmetatable(config, Module)
+	setmetatable(Metatable, Module)
 	
-	return config
+	return Metatable
 end
 
 function Module.start(p1)

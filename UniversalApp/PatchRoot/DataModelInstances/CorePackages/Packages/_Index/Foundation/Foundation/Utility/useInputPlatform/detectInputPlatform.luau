@@ -1,8 +1,11 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local UserInputService = require(Foundation.Utility.Wrappers.Services).UserInputService
 local InputPlatformModule = require(Foundation.Enums.InputPlatform)
 
-local function _(): boolean
+local function hasConnectedGamepad(): boolean
 	-- upvalues: UserInputService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
@@ -12,7 +15,7 @@ local function _(): boolean
 	return Success and (typeof(Result) == "table" and #Result > 0)
 end
 
-local list = {
+local List = {
 	Enum.KeyCode.ButtonStart,
 	Enum.KeyCode.ButtonSelect,
 	Enum.KeyCode.ButtonA,
@@ -36,11 +39,11 @@ local function getPlatformFromImage(KeyCode)
 	end
 end
 
-local _ = function()
-	-- upvalues: list (copy), getPlatformFromImage (copy)
+local function getPlatformFromGamepadAssets()
+	-- upvalues: List (copy), getPlatformFromImage (copy)
 	local PlatformFromImage = nil
-	for _, value in list do
-		PlatformFromImage = getPlatformFromImage(value)
+	for _, Value in List do
+		PlatformFromImage = getPlatformFromImage(Value)
 		
 		if PlatformFromImage ~= nil then
 			return PlatformFromImage
@@ -49,7 +52,7 @@ local _ = function()
 	return nil
 end
 
-local _ = function(): boolean
+local function isPlaystation(): boolean
 	-- upvalues: UserInputService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
@@ -60,7 +63,7 @@ local _ = function(): boolean
 end
 
 return function()
-	-- upvalues: UserInputService (copy), InputPlatformModule (copy), list (copy), getPlatformFromImage (copy)
+	-- upvalues: UserInputService (copy), InputPlatformModule (copy), List (copy), getPlatformFromImage (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
 		return UserInputService:GetConnectedGamepads()
@@ -75,8 +78,8 @@ return function()
 	local v1 = nil
 	local PlatformFromImage = nil
 	
-	for _, value in list do
-		PlatformFromImage = getPlatformFromImage(value)
+	for _, Value in List do
+		PlatformFromImage = getPlatformFromImage(Value)
 		
 		if PlatformFromImage ~= nil then
 			v1 = PlatformFromImage

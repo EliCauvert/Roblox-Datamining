@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -20,10 +23,10 @@ local HostRoot = ReactWorkTagsModule.HostRoot
 local MemoComponent = ReactWorkTagsModule.MemoComponent
 local SimpleMemoComponent = ReactWorkTagsModule.SimpleMemoComponent
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local REACTFORWARDREFTYPE = ReactSymbols.REACT_FORWARD_REF_TYPE
-local REACTMEMOTYPE = ReactSymbols.REACT_MEMO_TYPE
-local REACTLAZYTYPE = ReactSymbols.REACT_LAZY_TYPE
-local DEV = ReactGlobalsModule.__DEV__
+local ReactForwardRefType = ReactSymbols.REACT_FORWARD_REF_TYPE
+local ReactMemoType = ReactSymbols.REACT_MEMO_TYPE
+local ReactLazyType = ReactSymbols.REACT_LAZY_TYPE
+local Dev = ReactGlobalsModule.__DEV__
 local Callback1 = nil
 local NewResult = nil
 local Callback4 = nil
@@ -32,8 +35,8 @@ local Callback = nil
 local Callback2 = nil
 
 local function scheduleRefresh(p1, p2)
-	-- upvalues: DEV (copy), Callback1 (ref), Callback2 (ref)
-	if DEV then
+	-- upvalues: Dev (copy), Callback1 (ref), Callback2 (ref)
+	if Dev then
 		if Callback1 == nil then return end
 		local StaleFamilies = p2.staleFamilies
 		local UpdatedFamilies = p2.updatedFamilies
@@ -48,8 +51,8 @@ local function scheduleRefresh(p1, p2)
 end
 
 Callback2 = function(Child, UpdatedFamilies, StaleFamilies)
-	-- upvalues: DEV (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ClassComponent (copy), ForwardRef (copy), Callback1 (ref), Error1 (copy), NewResult (ref), SyncLane (copy), NoTimestamp (copy), Callback2 (ref)
-	if DEV then
+	-- upvalues: Dev (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ClassComponent (copy), ForwardRef (copy), Callback1 (ref), Error1 (copy), NewResult (ref), SyncLane (copy), NoTimestamp (copy), Callback2 (ref)
+	if Dev then
 		local Alternate = Child.alternate
 		local Child1 = Child.child
 		local Sibling = Child.sibling
@@ -101,16 +104,16 @@ Callback2 = function(Child, UpdatedFamilies, StaleFamilies)
 	end
 end
 
-local ReactFiberHotReloadingModule = {
+local Module = {
 	setRefreshHandler = function(Value)
-		-- upvalues: DEV (copy), Callback1 (ref)
-		if DEV then
+		-- upvalues: Dev (copy), Callback1 (ref)
+		if Dev then
 			Callback1 = Value
 		end
 	end,
 	resolveFunctionForHotReloading = function(p1)
-		-- upvalues: DEV (copy), Callback1 (ref)
-		if not DEV then
+		-- upvalues: Dev (copy), Callback1 (ref)
+		if not Dev then
 			return p1
 		elseif Callback1 == nil then
 			return p1
@@ -121,8 +124,8 @@ local ReactFiberHotReloadingModule = {
 		end
 	end,
 	resolveClassForHotReloading = function(p1)
-		-- upvalues: DEV (copy), Callback1 (ref)
-		if not DEV then
+		-- upvalues: Dev (copy), Callback1 (ref)
+		if not Dev then
 			return p1
 		elseif Callback1 == nil then
 			return p1
@@ -133,8 +136,8 @@ local ReactFiberHotReloadingModule = {
 		end
 	end,
 	resolveForwardRefForHotReloading = function(p1)
-		-- upvalues: DEV (copy), Callback1 (ref), REACTFORWARDREFTYPE (copy)
-		if not DEV then
+		-- upvalues: Dev (copy), Callback1 (ref), ReactForwardRefType (copy)
+		if not Dev then
 			return p1
 		end
 		if Callback1 == nil then
@@ -149,7 +152,7 @@ local ReactFiberHotReloadingModule = {
 			local Render = p1.render
 			local Render1 = nil
 			
-			if DEV then
+			if Dev then
 				if Callback1 == nil then
 					Render1 = Render
 				else
@@ -160,23 +163,23 @@ local ReactFiberHotReloadingModule = {
 				Render1 = Render
 			end
 			if p1.render ~= Render1 then
-				local config = {
-					["$$typeof"] = REACTFORWARDREFTYPE,
+				local Map = {
+					["$$typeof"] = ReactForwardRefType,
 					render = Render1,
 					displayName = nil
 				}
 				
 				if p1.displayName ~= nil then
-					config.displayName = p1.displayName
+					Map.displayName = p1.displayName
 				end
-				return config
+				return Map
 			end
 		end
 		return p1
 	end,
 	isCompatibleFamilyForHotReloading = function(p1, p2): boolean
-		-- upvalues: DEV (copy), Callback1 (ref), ClassComponent (copy), FunctionComponent (copy), REACTLAZYTYPE (copy), ForwardRef (copy), REACTFORWARDREFTYPE (copy), MemoComponent (copy), SimpleMemoComponent (copy), REACTMEMOTYPE (copy)
-		if not DEV then
+		-- upvalues: Dev (copy), Callback1 (ref), ClassComponent (copy), FunctionComponent (copy), ReactLazyType (copy), ForwardRef (copy), ReactForwardRefType (copy), MemoComponent (copy), SimpleMemoComponent (copy), ReactMemoType (copy)
+		if not Dev then
 			return false
 		end
 		if Callback1 == nil then
@@ -195,22 +198,22 @@ local ReactFiberHotReloadingModule = {
 		elseif Tag == FunctionComponent then
 			if typeof(Type) == "function" then
 				Flag = true
-			elseif Typeof == REACTLAZYTYPE then
+			elseif Typeof == ReactLazyType then
 				Flag = true
 			end
 		elseif Tag == ForwardRef then
-			if Typeof == REACTFORWARDREFTYPE then
+			if Typeof == ReactForwardRefType then
 				Flag = true
-			elseif Typeof == REACTLAZYTYPE then
+			elseif Typeof == ReactLazyType then
 				Flag = true
 			end
 		else
 			if Tag ~= MemoComponent and Tag ~= SimpleMemoComponent then
 				return false
 			end
-			if Typeof == REACTMEMOTYPE then
+			if Typeof == ReactMemoType then
 				Flag = true
-			elseif Typeof == REACTLAZYTYPE then
+			elseif Typeof == ReactLazyType then
 				Flag = true
 			end
 		end
@@ -224,8 +227,8 @@ local ReactFiberHotReloadingModule = {
 		return false
 	end,
 	markFailedErrorBoundaryForHotReloading = function(p1)
-		-- upvalues: DEV (copy), Callback1 (ref), NewResult (ref), Set (copy)
-		if DEV then
+		-- upvalues: Dev (copy), Callback1 (ref), NewResult (ref), Set (copy)
+		if Dev then
 			if Callback1 == nil then return end
 			if NewResult == nil then
 				NewResult = Set.new()
@@ -235,8 +238,8 @@ local ReactFiberHotReloadingModule = {
 	end,
 	scheduleRefresh = scheduleRefresh,
 	scheduleRoot = function(p1, p2)
-		-- upvalues: DEV (copy)
-		if DEV then
+		-- upvalues: Dev (copy)
+		if Dev then
 			if p1.context ~= require(script.Parent["ReactFiberContext.new"]).emptyContextObject then return end
 			local ReactFiberWorkLoopNewModule = require(script.Parent["ReactFiberWorkLoop.new"])
 			local FlushSyncFunction: (any) -> () = ReactFiberWorkLoopNewModule.flushSync
@@ -248,8 +251,8 @@ local ReactFiberHotReloadingModule = {
 		end
 	end,
 	findHostInstancesForRefresh = function(p1, p2)
-		-- upvalues: DEV (copy), Set (copy), Array (copy), Callback (ref), Error1 (copy)
-		if not DEV then
+		-- upvalues: Dev (copy), Set (copy), Array (copy), Callback (ref), Error1 (copy)
+		if not Dev then
 			error(Error1.new("Did not expect findHostInstancesForRefresh to be called in production."))
 			
 			return
@@ -264,8 +267,8 @@ local ReactFiberHotReloadingModule = {
 }
 
 Callback = function(Child, NewResult, NewResult1)
-	-- upvalues: DEV (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ClassComponent (copy), ForwardRef (copy), Callback3 (ref), Callback (ref)
-	if DEV then
+	-- upvalues: Dev (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ClassComponent (copy), ForwardRef (copy), Callback3 (ref), Callback (ref)
+	if Dev then
 		local Child1 = Child.child
 		local Sibling = Child.sibling
 		local Tag = Child.tag
@@ -284,8 +287,8 @@ Callback = function(Child, NewResult, NewResult1)
 end
 
 Callback3 = function(Child, p1)
-	-- upvalues: DEV (copy), Callback4 (ref), HostComponent (copy), HostPortal (copy), HostRoot (copy), Error1 (copy)
-	if DEV then
+	-- upvalues: Dev (copy), Callback4 (ref), HostComponent (copy), HostPortal (copy), HostRoot (copy), Error1 (copy)
+	if Dev then
 		if Callback4(Child, p1) then return end
 		local Return = Child
 		while true do
@@ -308,9 +311,9 @@ Callback3 = function(Child, p1)
 end
 
 Callback4 = function(Child, p2): boolean
-	-- upvalues: DEV (copy), HostComponent (copy)
+	-- upvalues: Dev (copy), HostComponent (copy)
 	repeat
-		if not DEV then break end
+		if not Dev then break end
 		local Child1 = Child
 		local Flag = false
 		while true do
@@ -339,4 +342,4 @@ Callback4 = function(Child, p2): boolean
 	return false
 end
 
-return ReactFiberHotReloadingModule
+return Module

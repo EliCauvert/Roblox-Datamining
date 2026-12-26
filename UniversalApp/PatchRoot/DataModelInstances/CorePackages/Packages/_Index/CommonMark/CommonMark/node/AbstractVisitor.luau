@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.node.BlockQuote)
 local _ = require(CommonMark.node.BulletList)
 local _ = require(CommonMark.node.Code)
@@ -23,102 +26,102 @@ local _ = require(CommonMark.node.SoftLineBreak)
 local _ = require(CommonMark.node.StrongEmphasis)
 local _ = require(CommonMark.node.Text)
 local _ = require(CommonMark.node.ThematicBreak)
-local AbstractVisitorModule = {}
-AbstractVisitorModule.__index = AbstractVisitorModule
+local Module = {}
+Module.__index = Module
 
-function AbstractVisitorModule.visitBlockQuote(p1, p2)
+function Module.visitBlockQuote(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitBulletList(p1, p2)
+function Module.visitBulletList(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitCode(p1, p2)
+function Module.visitCode(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitDocument(p1, p2)
+function Module.visitDocument(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitEmphasis(p1, p2)
+function Module.visitEmphasis(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitFencedCodeBlock(p1, p2)
+function Module.visitFencedCodeBlock(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitHardLineBreak(p1, p2)
+function Module.visitHardLineBreak(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitHeading(p1, p2)
+function Module.visitHeading(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitThematicBreak(p1, p2)
+function Module.visitThematicBreak(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitHtmlInline(p1, p2)
+function Module.visitHtmlInline(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitHtmlBlock(p1, p2)
+function Module.visitHtmlBlock(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitImage(p1, p2)
+function Module.visitImage(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitIndentedCodeBlock(p1, p2)
+function Module.visitIndentedCodeBlock(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitLink(p1, p2)
+function Module.visitLink(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitListItem(p1, p2)
+function Module.visitListItem(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitOrderedList(p1, p2)
+function Module.visitOrderedList(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitParagraph(p1, p2)
+function Module.visitParagraph(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitSoftLineBreak(p1, p2)
+function Module.visitSoftLineBreak(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitStrongEmphasis(p1, p2)
+function Module.visitStrongEmphasis(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitText(p1, p2)
+function Module.visitText(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitLinkReferenceDefinition(p1, p2)
+function Module.visitLinkReferenceDefinition(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitCustomBlock(p1, p2)
+function Module.visitCustomBlock(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitCustomNode(p1, p2)
+function Module.visitCustomNode(p1, p2)
 	p1:visitChildren(p2)
 end
 
-function AbstractVisitorModule.visitChildren(p1, p2)
+function Module.visitChildren(p1, p2)
 	local FirstChild = p2:getFirstChild()
 	while FirstChild ~= nil do
 		local Next = FirstChild:getNext()
@@ -127,4 +130,4 @@ function AbstractVisitorModule.visitChildren(p1, p2)
 	end
 end
 
-return AbstractVisitorModule
+return Module

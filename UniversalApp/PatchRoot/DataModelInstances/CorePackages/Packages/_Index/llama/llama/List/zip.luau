@@ -1,5 +1,8 @@
-﻿return function(...)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+
+return function(...)
+	local T = {}
 	local Selected = select("#", ...)
 	local Count = #select(1, ...)
 	
@@ -11,11 +14,11 @@
 		end
 	end
 	for i1 = 1, Count do
-		t[i1] = {}
+		T[i1] = {}
 		
-		for i2 = 1, Selected do
-			t[i1][i2] = select(i2, ...)[i1]
+		for i = 1, Selected do
+			T[i1][i] = select(i, ...)[i1]
 		end
 	end
-	return t
+	return T
 end

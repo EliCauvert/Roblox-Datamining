@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local SetModule = require(Parent.Parent.Set)
 local _ = require(Parent1.ES7Types)

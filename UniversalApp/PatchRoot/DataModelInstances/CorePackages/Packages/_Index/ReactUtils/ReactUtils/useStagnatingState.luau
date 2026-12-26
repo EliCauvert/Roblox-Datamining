@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("ReactUtils").Parent.React)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ReactModule = require(script:FindFirstAncestor("ReactUtils").Parent.React)
 
 local function shallowEqual(Current, Current1): boolean
 	if Current == Current1 then
@@ -38,8 +41,7 @@ return function(Value, Current)
 		UseRefResult1.current += 1
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState({ tick = UseRefResult1.current, value = Value })
-	
-	return if UseStateResult.tick == UseRefResult1.current then UseStateResult.value else Value, (ReactModule.useCallback(function(Callback)
+	local UseResult = ReactModule.useCallback(function(Callback)
 		-- upvalues: UseStateResult2 (copy), UseRefResult1 (copy), Value (copy)
 		if typeof(Callback) == "function" then
 			UseStateResult2(function(p1)
@@ -49,10 +51,10 @@ return function(Value, Current)
 					value = Callback(if p1.tick == UseRefResult1.current then p1.value else Value)
 				}
 			end)
-			
-			return
 		else
 			UseStateResult2({ tick = UseRefResult1.current, value = Callback })
 		end
-	end, { Value }))
+	end, { Value })
+	
+	return if UseStateResult.tick == UseRefResult1.current then UseStateResult.value else Value, UseResult
 end

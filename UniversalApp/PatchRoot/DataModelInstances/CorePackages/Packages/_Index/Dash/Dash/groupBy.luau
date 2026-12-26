@@ -1,20 +1,23 @@
-﻿local _ = require(script.Parent.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
+
+local _ = require(script.Parent.Types)
 local InsertFunction = table.insert
 
 return function(List, Callback)
 	-- upvalues: InsertFunction (copy)
-	local t = {}
+	local T = {}
 	
-	for i, value in List do
-		local CallbackResult = if typeof(Callback) == "function" then Callback(value, i) else value[Callback]
+	for i, Value in List do
+		local CallbackResult = if typeof(Callback) == "function" then Callback(Value, i) else Value[Callback]
 		
 		if CallbackResult ~= nil then
-			if t[CallbackResult] == nil then
-				t[CallbackResult] = { value }
+			if T[CallbackResult] == nil then
+				T[CallbackResult] = { Value }
 			else
-				InsertFunction(t[CallbackResult], value)
+				InsertFunction(T[CallbackResult], Value)
 			end
 		end
 	end
-	return t
+	return T
 end

@@ -1,13 +1,16 @@
-﻿local RegExModule = require(script.Parent.RegEx)
-local t = {}
-local config = {
-	__index = t,
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local RegExModule = require(script.Parent.RegEx)
+local T = {}
+local Metatable = {
+	__index = T,
 	__tostring = function(p1): string
 		return (tostring(p1._innerRegEx))
 	end
 }
 
-function t.exec(p1, Input)
+function T.exec(p1, Input)
 	local MatchResult = p1._innerRegEx:match(Input)
 	
 	if not MatchResult then
@@ -15,33 +18,33 @@ function t.exec(p1, Input)
 	end
 	local SpanResult = MatchResult:span()
 	local GrouparrResult = MatchResult:grouparr()
-	local list = { GrouparrResult[0] }
+	local List = { GrouparrResult[0] }
 	
 	for i = 1, GrouparrResult.n do
-		list[i + 1] = GrouparrResult[i]
+		List[i + 1] = GrouparrResult[i]
 	end
-	list.n = GrouparrResult.n + 1
-	list.index = SpanResult
-	list.input = Input
+	List.n = GrouparrResult.n + 1
+	List.index = SpanResult
+	List.input = Input
 	
-	return list
+	return List
 end
 
-function t.test(p2, Input): boolean
+function T.test(p2, Input): boolean
 	return p2:exec(Input) ~= nil
 end
 
-return (setmetatable(t, {
+return (setmetatable(T, {
 	__call = function(_, Source, p2)
-		-- upvalues: RegExModule (copy), config (copy)
-		local P7 = p2 or ""
+		-- upvalues: RegExModule (copy), Metatable (copy)
+		local p3 = p2 or ""
 		
 		return (setmetatable({
 			source = Source,
-			ignoreCase = P7:find("i") ~= nil,
-			global = P7:find("g") ~= nil,
-			multiline = P7:find("m") ~= nil,
-			_innerRegEx = RegExModule.new(Source, P7)
-		}, config))
+			ignoreCase = p3:find("i") ~= nil,
+			global = p3:find("g") ~= nil,
+			multiline = p3:find("m") ~= nil,
+			_innerRegEx = RegExModule.new(Source, p3)
+		}, Metatable))
 	end
 }))

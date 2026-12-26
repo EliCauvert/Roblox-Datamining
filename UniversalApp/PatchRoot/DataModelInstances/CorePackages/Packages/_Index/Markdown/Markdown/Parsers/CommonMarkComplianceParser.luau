@@ -1,4 +1,7 @@
-﻿local Markdown = script:FindFirstAncestor("Markdown")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Markdown = script:FindFirstAncestor("Markdown")
 local DashModule = require(Markdown.Parent.Dash)
 local BuildTreeModule = require(script.BuildTree)
 local PostProcessTreeModule = require(script.PostProcessTree)
@@ -7,13 +10,13 @@ local _ = require(Markdown.Types)
 local UnindentTagsModule = require(script.Parent.UnindentTags)
 local IndexTreeModule = require(script.Parent.IndexTree)
 local DefaultParserOptionsModule = require(script.Parent.DefaultParserOptions)
-local CommonMarkComplianceParserModule = {}
+local Module = {}
 
-function CommonMarkComplianceParserModule.safeParse(p1, p2)
-	-- upvalues: CommonMarkComplianceParserModule (copy)
+function Module.safeParse(p1, p2)
+	-- upvalues: Module (copy)
 	local Success, Result = xpcall(function()
-		-- upvalues: CommonMarkComplianceParserModule (upval), p1 (copy), p2 (copy)
-		return CommonMarkComplianceParserModule.parse(p1, p2)
+		-- upvalues: Module (upval), p1 (copy), p2 (copy)
+		return Module.parse(p1, p2)
 	end, function(Err): string
 		return `{Err}\n{debug.traceback()}`
 	end)
@@ -21,7 +24,7 @@ function CommonMarkComplianceParserModule.safeParse(p1, p2)
 	return Success, Result
 end
 
-function CommonMarkComplianceParserModule.parse(p1, p2)
+function Module.parse(p1, p2)
 	-- upvalues: DashModule (copy), DefaultParserOptionsModule (copy), UnindentTagsModule (copy), TokenizeModule (copy), BuildTreeModule (copy), PostProcessTreeModule (copy), IndexTreeModule (copy)
 	local JoinDeepResult = DashModule.joinDeep(DefaultParserOptionsModule, p2 or {})
 	local TreeModule = BuildTreeModule(TokenizeModule(UnindentTagsModule(p1), JoinDeepResult), JoinDeepResult)
@@ -30,4 +33,4 @@ function CommonMarkComplianceParserModule.parse(p1, p2)
 	return IndexTreeModule(TreeModule)
 end
 
-return CommonMarkComplianceParserModule
+return Module

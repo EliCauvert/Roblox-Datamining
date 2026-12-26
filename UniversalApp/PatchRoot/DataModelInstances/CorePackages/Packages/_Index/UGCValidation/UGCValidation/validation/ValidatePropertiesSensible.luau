@@ -1,4 +1,7 @@
-﻿local UGCValidationService = game:GetService("UGCValidationService")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local Util = Parent.util
@@ -6,22 +9,20 @@ local FailureReasonsAccumulatorModule = require(Util.FailureReasonsAccumulator)
 local _ = require(Util.Types)
 local GetFIntUGCValidateMaxHSRDataLenModule = require(Parent.flags.getFIntUGCValidateMaxHSRDataLen)
 local GetEngineFeatureEngineUGCValidatePropertiesSensibleModule = require(Parent.flags.getEngineFeatureEngineUGCValidatePropertiesSensible)
-local Config = nil
+local Data = nil
 
-local function _()
-	-- upvalues: Config (ref), GetFIntUGCValidateMaxHSRDataLenModule (copy)
-	if not Config then
-		Config = {
+local function createPropertyLengthRestrictions() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Data (ref), GetFIntUGCValidateMaxHSRDataLenModule (copy)
+	if not Data then
+		Data = {
 			HiddenSurfaceRemovalAsset = { HSRData = GetFIntUGCValidateMaxHSRDataLenModule() }
 		}
-		
-		return
 	end
 end
 
 local function validateIndividual(Object)
-	-- upvalues: UGCValidationService (copy), Config (ref)
-	local ValidatePropertiesSensibleResult, ValidatePropertiesSensibleResult2 = UGCValidationService:ValidatePropertiesSensible(Object, Config[Object.ClassName])
+	-- upvalues: UGCValidationService (copy), Data (ref)
+	local ValidatePropertiesSensibleResult, ValidatePropertiesSensibleResult2 = UGCValidationService:ValidatePropertiesSensible(Object, Data[Object.ClassName])
 	
 	if ValidatePropertiesSensibleResult then
 		return true
@@ -34,27 +35,22 @@ end
 
 return {
 	resetPropertyLengthRestrictions = function()
-		-- upvalues: Config (ref)
-		Config = nil
+		-- upvalues: Data (ref)
+		Data = nil
 	end,
 	validate = function(Object, p1)
-		-- upvalues: GetEngineFeatureEngineUGCValidatePropertiesSensibleModule (copy), Config (ref), GetFIntUGCValidateMaxHSRDataLenModule (copy), FailureReasonsAccumulatorModule (copy), validateIndividual (copy), AnalyticsModule (copy)
+		-- upvalues: GetEngineFeatureEngineUGCValidatePropertiesSensibleModule (copy), Data (ref), GetFIntUGCValidateMaxHSRDataLenModule (copy), FailureReasonsAccumulatorModule (copy), validateIndividual (copy), AnalyticsModule (copy), createPropertyLengthRestrictions (copy)
 		if not GetEngineFeatureEngineUGCValidatePropertiesSensibleModule() then
 			return true
 		end
 		local CurrentTime = tick()
-		
-		if not Config then
-			Config = {
-				HiddenSurfaceRemovalAsset = { HSRData = GetFIntUGCValidateMaxHSRDataLenModule() }
-			}
-		end
+		createPropertyLengthRestrictions()
 		local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 		local Descendants = Object:GetDescendants()
 		table.insert(Descendants, Object)
 		
-		for _, descendant in Descendants do
-			NewFailureReasonsAccumulator:updateReasons(validateIndividual(descendant))
+		for _, Descendant in Descendants do
+			NewFailureReasonsAccumulator:updateReasons(validateIndividual(Descendant))
 		end
 		if not NewFailureReasonsAccumulator:getFinalResults() then
 			AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validatePropertiesSensible_IncorrectPropertiesFound, nil, p1)

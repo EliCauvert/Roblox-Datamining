@@ -1,4 +1,7 @@
-﻿local SignalsSchedulerResetStateAfterErrors = require(script.Parent.Parent.SignalsFlags).SignalsSchedulerResetStateAfterErrors
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local SignalsSchedulerResetStateAfterErrors = require(script.Parent.Parent.SignalsFlags).SignalsSchedulerResetStateAfterErrors
 local Flag = false
 local Tbl = {}
 
@@ -8,32 +11,32 @@ local OnBatch = noop
 local OnContinuations = noop
 local HasNextEntry = false
 
-local function _()
+local function runWork() --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: Tbl (copy)
-	local Count = 1
-	while Count <= #Tbl do
-		Tbl[Count]()
-		Count += 1
+	local Index = 1
+	while Index <= #Tbl do
+		Tbl[Index]()
+		Index += 1
 	end
 end
 
 local function runContinuations()
 	-- upvalues: Tbl (copy)
 	local v1 = nil
-	local Count = 1
-	while Count <= #Tbl do
-		local Success, Result = xpcall(Tbl[Count], debug.traceback)
+	local Index = 1
+	while Index <= #Tbl do
+		local Success, Result = xpcall(Tbl[Index], debug.traceback)
 		
 		if not Success and v1 == nil then
 			v1 = Result
 		end
-		Count += 1
+		Index += 1
 	end
 	return v1 == nil, v1
 end
 
 local function batch(Callback: () -> ())
-	-- upvalues: Flag (ref), SignalsSchedulerResetStateAfterErrors (copy), HasNextEntry (ref), Tbl (copy), OnBatch (ref), runContinuations (copy), OnContinuations (ref)
+	-- upvalues: Flag (ref), SignalsSchedulerResetStateAfterErrors (copy), HasNextEntry (ref), Tbl (copy), OnBatch (ref), runContinuations (copy), OnContinuations (ref), runWork (copy)
 	if Flag then
 		Callback()
 	else
@@ -41,18 +44,18 @@ local function batch(Callback: () -> ())
 		
 		if SignalsSchedulerResetStateAfterErrors then
 			local Success, Result = xpcall(Callback, debug.traceback)
-			local v2 = true
+			local Enabled = true
+			local v2 = nil
+			
+			if HasNextEntry and #Tbl > 0 then
+				Enabled, v19 = xpcall(OnBatch, debug.traceback)
+			end
+			local RunContinuationsResult, RunContinuationsResult2 = runContinuations()
+			local Enabled1 = true
 			local v3 = nil
 			
 			if HasNextEntry and #Tbl > 0 then
-				v2, v19 = xpcall(OnBatch, debug.traceback)
-			end
-			local RunContinuationsResult, RunContinuationsResult2 = runContinuations()
-			local v4 = true
-			local v5 = nil
-			
-			if HasNextEntry and #Tbl > 0 then
-				v4, v23 = xpcall(OnContinuations, debug.traceback, #Tbl)
+				Enabled1, v23 = xpcall(OnContinuations, debug.traceback, #Tbl)
 			end
 			table.clear(Tbl)
 			Flag = false
@@ -60,16 +63,14 @@ local function batch(Callback: () -> ())
 			if not Success then
 				error(Result, 0)
 			end
-			if not v2 then
-				error(v3, 0)
+			if not Enabled then
+				error(v2, 0)
 			end
 			if not RunContinuationsResult then
 				error(RunContinuationsResult2, 0)
 			end
-			if not v4 then
-				error(v5, 0)
-				
-				return
+			if not Enabled1 then
+				error(v3, 0)
 			end
 		else
 			Callback()
@@ -83,24 +84,18 @@ local function batch(Callback: () -> ())
 					error(Result1, 0)
 				end
 			end
-			local Count = 1
-			while Count <= #Tbl do
-				Tbl[Count]()
-				Count += 1
-			end
-			local v6 = true
-			local v7 = nil
+			runWork()
+			local Enabled2 = true
+			local v4 = nil
 			
 			if HasNextEntry and #Tbl > 0 then
-				v6, v28 = xpcall(OnContinuations, debug.traceback, #Tbl)
+				Enabled2, v27 = xpcall(OnContinuations, debug.traceback, #Tbl)
 			end
 			table.clear(Tbl)
 			Flag = false
 			
-			if not v6 then
-				error(v7, 0)
-				
-				return
+			if not Enabled2 then
+				error(v4, 0)
 			end
 		end
 	end

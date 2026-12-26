@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Set = LuauPolyfillModule.Set
@@ -25,7 +28,7 @@ local ConcurrentRoot = ReactRootTagsModule.ConcurrentRoot
 
 local function FiberRootNode(ContainerInfo, Tag, Hydrate)
 	-- upvalues: NoTimeout (copy), NoLanePriority (copy), CreateLaneMapFunction (copy), NoLanes (copy), NoTimestamp (copy), SupportsHydration (copy), EnableSchedulerTracing (copy), UnstableGetThreadIDFunction (copy), Set (copy), Map (copy), EnableSuspenseCallback (copy), ReactGlobalsModule (copy), BlockingRoot (copy), ConcurrentRoot (copy), LegacyRoot (copy)
-	local config = {
+	local Data = {
 		pendingChildren = nil,
 		current = nil,
 		pingCache = nil,
@@ -51,32 +54,32 @@ local function FiberRootNode(ContainerInfo, Tag, Hydrate)
 	}
 	
 	if SupportsHydration then
-		config.mutableSourceEagerHydrationData = nil
+		Data.mutableSourceEagerHydrationData = nil
 	end
 	if EnableSchedulerTracing then
-		config.interactionThreadID = UnstableGetThreadIDFunction()
-		config.memoizedInteractions = Set.new()
-		config.pendingInteractionMap = Map.new()
+		Data.interactionThreadID = UnstableGetThreadIDFunction()
+		Data.memoizedInteractions = Set.new()
+		Data.pendingInteractionMap = Map.new()
 	end
 	if EnableSuspenseCallback then
-		config.hydrationCallbacks = nil
+		Data.hydrationCallbacks = nil
 	end
 	if ReactGlobalsModule.__DEV__ then
 		if Tag == BlockingRoot then
-			config._debugRootType = "createBlockingRoot()"
+			Data._debugRootType = "createBlockingRoot()"
 			
-			return config
+			return Data
 		end
 		if Tag == ConcurrentRoot then
-			config._debugRootType = "createRoot()"
+			Data._debugRootType = "createRoot()"
 			
-			return config
+			return Data
 		end
 		if Tag == LegacyRoot then
-			config._debugRootType = "createLegacyRoot()"
+			Data._debugRootType = "createLegacyRoot()"
 		end
 	end
-	return config
+	return Data
 end
 
 return {

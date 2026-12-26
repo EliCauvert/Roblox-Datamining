@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
+local Set = LuauPolyfillModule.Set
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
 local Trie = require(Parent.wry.trie).Trie
@@ -11,8 +15,9 @@ local ContextModule = require(script.context)
 local BindContext = ContextModule.bindContext
 local NoContext = ContextModule.noContext
 local SetTimeout = ContextModule.setTimeout
+local Dep = require(script.dep).dep
 
-local function _()
+local function makeDefaultMakeCacheKeyFunction()
 	-- upvalues: Trie (copy)
 	local NewTrie = Trie.new(true)
 	
@@ -24,20 +29,20 @@ end
 
 local NewTrie = Trie.new(true)
 local _ = require(script.initTypes)
-local NewResult = LuauPolyfillModule.Set.new()
+local NewSet = Set.new()
 
 return {
 	bindContext = BindContext,
 	noContext = NoContext,
 	setTimeout = SetTimeout,
-	dep = require(script.dep).dep,
+	dep = Dep,
 	defaultMakeCacheKey = function(_, ...)
 		-- upvalues: NewTrie (copy)
 		return NewTrie:lookupArray({ ... })
 	end,
 	KeyTrie = Trie,
 	wrap = function(Callback1, p1, p2)
-		-- upvalues: Cache (copy), Boolean (copy), Trie (copy), Entry (copy), Array (copy), NewResult (copy), ParentEntrySlot (copy), Object (copy)
+		-- upvalues: Cache (copy), Boolean (copy), Trie (copy), Entry (copy), Array (copy), NewSet (copy), ParentEntrySlot (copy), Object (copy)
 		local v1 = p1
 		
 		if v1 == nil then
@@ -47,36 +52,36 @@ return {
 			return p3:dispose()
 		end)
 		local KeyArgsFunction = v1.keyArgs
-		repeat
-			repeat
-				if Boolean.toJSBoolean(v1.makeCacheKey) then
-					local MakeCacheKeyFunction = v1.makeCacheKey
-					
-					if MakeCacheKeyFunction then break end
-				end
-				local NewTrie = Trie.new(true)
-				
-				local function MakeCacheKeyFunction(_, ...)
-					-- upvalues: NewTrie (copy)
-					return NewTrie:lookupArray({ ... })
-				end
-			until true
-			if p2 == nil then break end
+		local MakeCacheKey = if Boolean.toJSBoolean(v1.makeCacheKey) then v1.makeCacheKey else nil
+		
+		if not MakeCacheKey then
+			local NewTrie = Trie.new(true)
+			
+			MakeCacheKey = function(_, ...)
+				-- upvalues: NewTrie (copy)
+				return NewTrie:lookupArray({ ... })
+			end
+		end
+		if p2 ~= nil then
 			local Callback = Callback1
 			
 			Callback1 = function(...)
 				-- upvalues: Callback (copy), p2 (copy)
 				return Callback(p2, ...)
 			end
-		until true
-		local self = setmetatable({}, {
+		end
+		local Meta = setmetatable({}, {
 			__call = function(_, p3, ...)
-				-- upvalues: p2 (copy), MakeCacheKeyFunction (copy), KeyArgsFunction (copy), Callback1 (ref), NewCache (copy), Entry (upval), v1 (ref), Array (upval), NewResult (upval), ParentEntrySlot (upval)
+				-- upvalues: p2 (copy), MakeCacheKey (copy), KeyArgsFunction (copy), Callback1 (ref), NewCache (copy), Entry (upval), v1 (ref), Array (upval), NewSet (upval), ParentEntrySlot (upval)
 				local List = nil
 				List = if p2 == nil then { p3, ... } else { ... }
-				local CacheKey = MakeCacheKeyFunction(nil, table.unpack((function()
+				local CacheKey = MakeCacheKey(nil, table.unpack((function()
 					-- upvalues: KeyArgsFunction (upval), List (ref)
-					return if KeyArgsFunction then KeyArgsFunction(nil, table.unpack(List)) else List
+					if KeyArgsFunction then
+						return KeyArgsFunction(nil, table.unpack(List))
+					else
+						return List
+					end
 				end)()))
 				
 				if CacheKey == nil then
@@ -96,13 +101,13 @@ return {
 				end
 				local RecomputeResult = GetResult:recompute((Array.slice(List)))
 				NewCache:set(CacheKey, GetResult)
-				NewResult:add(NewCache)
+				NewSet:add(NewCache)
 				
 				if not ParentEntrySlot:hasValue() then
-					NewResult:forEach(function(p4)
+					NewSet:forEach(function(p4)
 						return p4:clean()
 					end)
-					NewResult:clear()
+					NewSet:clear()
 				end
 				return RecomputeResult
 			end,
@@ -118,14 +123,14 @@ return {
 			end
 		})
 		
-		local function _(Callback)
+		local function asMethod(Callback)
 			return function(_, ...)
 				-- upvalues: Callback (copy)
 				return Callback(...)
 			end
 		end
 		
-		local function dirtyKey(p3)
+		local function dirtyKey(p3) --[[ Line: 219 | Recovered 1 call inlined by the compiler ]]
 			-- upvalues: NewCache (copy), Boolean (upval)
 			local GetResult = NewCache:get(p3)
 			
@@ -134,23 +139,19 @@ return {
 			end
 		end
 		
-		function self:dirtyKey(...)
+		function Meta:dirtyKey(...)
 			-- upvalues: dirtyKey (copy)
 			return dirtyKey(...)
 		end
 		
-		local function v24(...)
-			-- upvalues: MakeCacheKeyFunction (copy), NewCache (copy), Boolean (upval)
-			local GetResult = NewCache:get((MakeCacheKeyFunction(nil, ...)))
-			
-			if Boolean.toJSBoolean(GetResult) then
-				GetResult:setDirty()
-			end
+		local function v27(...)
+			-- upvalues: MakeCacheKey (copy), NewCache (copy), Boolean (upval), dirtyKey (copy)
+			dirtyKey(MakeCacheKey(nil, ...))
 		end
 		
-		function self:dirty(...)
-			-- upvalues: v24 (copy)
-			return v24(...)
+		function Meta:dirty(...)
+			-- upvalues: v27 (copy)
+			return v27(...)
 		end
 		
 		local function peekKey(p3)
@@ -161,19 +162,19 @@ return {
 			return GetResult:peek()
 		end
 		
-		function self:peekKey(...)
+		function Meta:peekKey(...)
 			-- upvalues: peekKey (copy)
 			return peekKey(...)
 		end
 		
-		local function v26(...)
-			-- upvalues: peekKey (copy), MakeCacheKeyFunction (copy)
-			return peekKey(MakeCacheKeyFunction(nil, ...))
+		local function v29(...)
+			-- upvalues: peekKey (copy), MakeCacheKey (copy)
+			return peekKey(MakeCacheKey(nil, ...))
 		end
 		
-		function self:peek(...)
-			-- upvalues: v26 (copy)
-			return v26(...)
+		function Meta:peek(...)
+			-- upvalues: v29 (copy)
+			return v29(...)
 		end
 		
 		local function forgetKey(p3)
@@ -181,36 +182,36 @@ return {
 			return NewCache:delete(p3)
 		end
 		
-		function self:forgetKey(...)
+		function Meta:forgetKey(...)
 			-- upvalues: forgetKey (copy)
 			return forgetKey(...)
 		end
 		
-		local function v28(...)
-			-- upvalues: forgetKey (copy), MakeCacheKeyFunction (copy)
-			return forgetKey(MakeCacheKeyFunction(nil, ...))
+		local function v31(...)
+			-- upvalues: forgetKey (copy), MakeCacheKey (copy)
+			return forgetKey(MakeCacheKey(nil, ...))
 		end
 		
-		function self:forget(...)
-			-- upvalues: v28 (copy)
-			return v28(...)
+		function Meta:forget(...)
+			-- upvalues: v31 (copy)
+			return v31(...)
 		end
 		
-		self.makeCacheKey = MakeCacheKeyFunction
+		Meta.makeCacheKey = MakeCacheKey
 		
 		if Boolean.toJSBoolean(KeyArgsFunction) then
-			local function v29(...)
-				-- upvalues: MakeCacheKeyFunction (copy), KeyArgsFunction (copy)
-				return MakeCacheKeyFunction(nil, table.unpack(KeyArgsFunction(...)))
+			local function v32(...)
+				-- upvalues: MakeCacheKey (copy), KeyArgsFunction (copy)
+				return MakeCacheKey(nil, table.unpack(KeyArgsFunction(...)))
 			end
 			
-			function self:getKey(...)
-				-- upvalues: v29 (copy)
-				return v29(...)
+			function Meta:getKey(...)
+				-- upvalues: v32 (copy)
+				return v32(...)
 			end
 		else
-			self.getKey = MakeCacheKeyFunction
+			Meta.getKey = MakeCacheKey
 		end
-		return Object.freeze(self)
+		return Object.freeze(Meta)
 	end
 }

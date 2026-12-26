@@ -1,28 +1,31 @@
-﻿local SourceSpanModule = require(script:FindFirstAncestor("CommonMark").node.SourceSpan)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local SourceSpanModule = require(script:FindFirstAncestor("CommonMark").node.SourceSpan)
 local SubFunction = string.sub
-local SourceLineModule = {}
-SourceLineModule.__index = SourceLineModule
+local Module = {}
+Module.__index = Module
 
-local function _(_content, _sourceSpan)
-	-- upvalues: SourceLineModule (copy)
-	return (setmetatable({ _content = _content, _sourceSpan = _sourceSpan }, SourceLineModule))
+local function new(_content, _sourceSpan) --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Module (copy)
+	return (setmetatable({ _content = _content, _sourceSpan = _sourceSpan }, Module))
 end
 
-function SourceLineModule.of(_content, _sourceSpan)
-	-- upvalues: SourceLineModule (copy)
-	return (setmetatable({ _content = _content, _sourceSpan = _sourceSpan }, SourceLineModule))
+function Module.of(Content, OfResult)
+	-- upvalues: Module (copy), new (copy)
+	return new(Content, OfResult)
 end
 
-function SourceLineModule.getContent(p1)
+function Module.getContent(p1)
 	return p1._content
 end
 
-function SourceLineModule.getSourceSpan(p1)
+function Module.getSourceSpan(p1)
 	return p1._sourceSpan
 end
 
-function SourceLineModule.substring(p1, p2: number, p3: number)
-	-- upvalues: SubFunction (copy), SourceSpanModule (copy), SourceLineModule (copy)
+function Module.substring(p1, p2: number, p3: number)
+	-- upvalues: SubFunction (copy), SourceSpanModule (copy), Module (copy)
 	local Content = p1._content
 	
 	if p2 < 0 or p3 < p2 or #Content < p3 then
@@ -33,13 +36,15 @@ function SourceLineModule.substring(p1, p2: number, p3: number)
 	local SourceSpan = p6._sourceSpan
 	
 	if SourceSpan ~= nil then
-		local v1 = p8 - p7
+		local A = p8 - p7
 		
-		if v1 ~= 0 then
-			OfResult = SourceSpanModule.of(SourceSpan:getLineIndex(), SourceSpan:getColumnIndex() + p7, SourceSpan:getInputIndex() + p7, v1)
+		if A ~= 0 then
+			local NewColumnIndex = SourceSpan:getColumnIndex() + p7
+			local NewInputIndex = SourceSpan:getInputIndex() + p7
+			OfResult = SourceSpanModule.of(SourceSpan:getLineIndex(), NewColumnIndex, NewInputIndex, A)
 		end
 	end
-	return SourceLineModule.of(SubResult, OfResult)
+	return Module.of(SubResult, OfResult)
 end
 
-return SourceLineModule
+return Module

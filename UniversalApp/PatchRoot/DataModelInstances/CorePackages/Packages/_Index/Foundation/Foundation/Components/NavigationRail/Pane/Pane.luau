@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -41,11 +44,11 @@ return ReactModule.memo(function(p1)
 	local HasText = false
 	
 	if Pane.activeItemId ~= nil then
-		for _, group in Pane.groups do
-			for _, item in group.items do
-				if item.id == Pane.activeItemId then
-					Id = group.id
-					HasText = group.text ~= nil
+		for _, Group in Pane.groups do
+			for _, Item in Group.items do
+				if Item.id == Pane.activeItemId then
+					Id = Group.id
+					HasText = Group.text ~= nil
 					break
 				end
 			end
@@ -63,23 +66,23 @@ return ReactModule.memo(function(p1)
 	end, { Id, HasText, Pane.activeItemId })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		return p1.openProgress:map(function(p2: number): number
-			return 1 - p2
+		return p1.openProgress:map(function(A: number): number
+			return 1 - A
 		end)
 	end, { p1.openProgress })
 	local Elements = {}
 	
-	for LayoutOrder, group1 in Pane.groups do
-		Elements[tostring(group1.id)] = ReactModule.createElement(PaneGroupModule, {
-			activeItemId = if group1.id == Id then Pane.activeItemId else nil,
-			group = group1,
+	for LayoutOrder, Group in Pane.groups do
+		Elements[tostring(Group.id)] = ReactModule.createElement(PaneGroupModule, {
+			activeItemId = if Group.id == Id then Pane.activeItemId else nil,
+			group = Group,
 			hasPaneAction = Pane.onActivated ~= nil,
-			isExpanded = Pane.expandedGroups[group1.id] == true,
+			isExpanded = Pane.expandedGroups[Group.id] == true,
 			LayoutOrder = LayoutOrder,
 			onItemActivated = UseResult,
 			onToggled = UseResult1,
 			railTestId = p1.railTestId,
-			testId = `{p1.testId}--group-{group1.id}`
+			testId = `{p1.testId}--group-{Group.id}`
 		})
 	end
 	return ReactModule.createElement(ViewModule, {

@@ -1,15 +1,18 @@
-﻿--!native
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+--!native
 
 local ByteValues = {}
-local t = {}
+local T = {}
 
 for i = 1, 64 do
 	local IDelta = i - 1
 	local ByteValue = string.byte("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", i)
 	ByteValues[IDelta] = ByteValue
-	t[ByteValue] = IDelta
+	T[ByteValue] = IDelta
 end
-t[61] = 0
+T[61] = 0
 
 local function buildStringFromCodes(p1): string
 	local List = {}
@@ -24,17 +27,17 @@ return {
 	encode = function(Text: string)
 		-- upvalues: ByteValues (copy), buildStringFromCodes (copy)
 		local CountText = #Text
-		local ScaledCeiled = math.ceil(CountText / 3) * 4
+		local ScaledCeiledCountText = math.ceil(CountText / 3) * 4
 		local CountTextRemainder = CountText % 3
 		
 		if CountTextRemainder == 0 then
 			Text ..= "\0"
 		end
-		local Buffer = table.create(ScaledCeiled, 0)
-		local v1 = 0
-		local ScaledCeiledRatio = ScaledCeiled / 4
-		local v2: number = if CountTextRemainder == 0 then 1 else 2
-		for i = v1, ScaledCeiledRatio - v2 do
+		local Buffer = table.create(ScaledCeiledCountText, 0)
+		local A = 0
+		local ScaledCeiledCountTextRatio = ScaledCeiledCountText / 4
+		local B: number = if CountTextRemainder == 0 then 1 else 2
+		for i = A, ScaledCeiledCountTextRatio - B do
 			local NewI = i * 4 + 1
 			local Shifted = bit32.rshift(string.unpack(">J", Text, i * 3 + 1), 8)
 			Buffer[NewI] = ByteValues[bit32.rshift(Shifted, 18)]
@@ -44,40 +47,40 @@ return {
 		end
 		if CountTextRemainder == 1 then
 			local ByteValue = string.byte(Text, CountText)
-			Buffer[ScaledCeiled - 3] = ByteValues[bit32.rshift(ByteValue, 2)]
-			Buffer[ScaledCeiled - 2] = ByteValues[bit32.band(bit32.lshift(ByteValue, 4), 63)]
-			Buffer[ScaledCeiled - 1] = 61
-			Buffer[ScaledCeiled] = 61
+			Buffer[ScaledCeiledCountText - 3] = ByteValues[bit32.rshift(ByteValue, 2)]
+			Buffer[ScaledCeiledCountText - 2] = ByteValues[bit32.band(bit32.lshift(ByteValue, 4), 63)]
+			Buffer[ScaledCeiledCountText - 1] = 61
+			Buffer[ScaledCeiledCountText] = 61
 		elseif CountTextRemainder == 2 then
 			local Unpacked: number = string.unpack(">H", Text, CountText - 1)
-			Buffer[ScaledCeiled - 3] = ByteValues[bit32.rshift(Unpacked, 10)]
-			Buffer[ScaledCeiled - 2] = ByteValues[bit32.band(bit32.rshift(Unpacked, 4), 63)]
-			Buffer[ScaledCeiled - 1] = ByteValues[bit32.band(bit32.lshift(Unpacked, 2), 63)]
-			Buffer[ScaledCeiled] = 61
+			Buffer[ScaledCeiledCountText - 3] = ByteValues[bit32.rshift(Unpacked, 10)]
+			Buffer[ScaledCeiledCountText - 2] = ByteValues[bit32.band(bit32.rshift(Unpacked, 4), 63)]
+			Buffer[ScaledCeiledCountText - 1] = ByteValues[bit32.band(bit32.lshift(Unpacked, 2), 63)]
+			Buffer[ScaledCeiledCountText] = 61
 		end
 		return buildStringFromCodes(Buffer)
 	end,
 	decode = function(Text: string)
-		-- upvalues: t (copy), buildStringFromCodes (copy)
+		-- upvalues: T (copy), buildStringFromCodes (copy)
 		local CountText = #Text
-		local ScaledCeiled = math.ceil(CountText / 4) * 3
-		local v3: number = if string.byte(Text, CountText - 1) == 61 then 2 elseif string.byte(Text, CountText) == 61 then 1 else 0
-		local Buffer = table.create(ScaledCeiled - v3, 0)
+		local ScaledCeiledCountText = math.ceil(CountText / 4) * 3
+		local A: number = if string.byte(Text, CountText - 1) == 61 then 2 elseif string.byte(Text, CountText) == 61 then 1 else 0
+		local Buffer = table.create(ScaledCeiledCountText - A, 0)
 		
-		for i = 0, ScaledCeiled / 3 - 1 do
+		for i = 0, ScaledCeiledCountText / 3 - 1 do
 			local Index = i * 4 + 1
 			local NewI = i * 3 + 1
 			local ByteValue, ByteValue2, ByteValue3, ByteValue4 = string.byte(Text, Index, Index + 3)
-			local Bits = bit32.bor(bit32.lshift(t[ByteValue], 18), bit32.lshift(t[ByteValue2], 12), bit32.lshift(t[ByteValue3], 6), t[ByteValue4])
+			local Bits = bit32.bor(bit32.lshift(T[ByteValue], 18), bit32.lshift(T[ByteValue2], 12), bit32.lshift(T[ByteValue3], 6), T[ByteValue4])
 			Buffer[NewI] = bit32.rshift(Bits, 16)
 			Buffer[NewI + 1] = bit32.band(bit32.rshift(Bits, 8), 255)
 			Buffer[NewI + 2] = bit32.band(Bits, 255)
 		end
-		if v3 >= 1 then
-			Buffer[ScaledCeiled] = nil
+		if A >= 1 then
+			Buffer[ScaledCeiledCountText] = nil
 			
-			if v3 >= 2 then
-				Buffer[ScaledCeiled - 1] = nil
+			if A >= 2 then
+				Buffer[ScaledCeiledCountText - 1] = nil
 			end
 		end
 		return buildStringFromCodes(Buffer)

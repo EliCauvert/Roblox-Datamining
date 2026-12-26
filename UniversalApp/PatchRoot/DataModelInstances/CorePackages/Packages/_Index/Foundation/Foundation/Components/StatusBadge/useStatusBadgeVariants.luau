@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local StatusBadgeShapeModule = require(Foundation.Enums.StatusBadgeShape)
 local StatusBadgeSizeModule = require(Foundation.Enums.StatusBadgeSize)
 local StatusBadgeVariantModule = require(Foundation.Enums.StatusBadgeVariant)

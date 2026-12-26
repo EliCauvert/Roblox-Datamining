@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Enums.DialogSize)
 local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
@@ -15,8 +18,6 @@ return function(p1)
 		-- upvalues: UseOverlayModuleResult (copy), UseDialogModuleResult (copy), GetResponsiveSizeModule (upval), p1 (copy), UseTokensModuleResult (copy)
 		if UseOverlayModuleResult then
 			UseDialogModuleResult.setResponsiveSize(GetResponsiveSizeModule(UseOverlayModuleResult.AbsoluteSize.X, p1, UseTokensModuleResult))
-			
-			return
 		end
 	end, {
 		UseOverlayModuleResult,

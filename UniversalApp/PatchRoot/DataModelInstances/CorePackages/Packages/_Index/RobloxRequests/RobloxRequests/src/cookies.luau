@@ -1,41 +1,44 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent.Parent
 local Lib = Parent.lib
 local JsonModule = require(Parent.src.json)
 local UrlModule = require(Lib.url)
 
-local function _(p1): number
+local function maybe_number(p1): number
 	return tonumber(p1) or p1
 end
 
 local function trim(p1)
-	local P1 = p1 or ""
-	while P1:sub(1, 1) == " " do
-		P1 = P1:sub(2)
+	local p2 = p1 or ""
+	while p2:sub(1, 1) == " " do
+		p2 = p2:sub(2)
 	end
-	while P1:sub(-1, -1) == " " do
-		P1 = P1:sub(1, -2)
+	while p2:sub(-1, -1) == " " do
+		p2 = p2:sub(1, -2)
 	end
-	return P1
+	return p2
 end
 
-local Module = {}
-Module.__index = Module
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.new(Name, Value, p2)
-	-- upvalues: Module (copy)
-	local self = setmetatable({}, Module)
-	local P4 = p2 or {}
-	self.name = Name
-	self.value = Value
-	self.domain = P4.domain or ""
-	self.path = P4.path or ""
+function Module1.new(Name, Value, p3)
+	-- upvalues: Module1 (copy)
+	local Meta = setmetatable({}, Module1)
+	local p4 = p3 or {}
+	Meta.name = Name
+	Meta.value = Value
+	Meta.domain = p4.domain or ""
+	Meta.path = p4.path or ""
 	
-	return self
+	return Meta
 end
 
-function Module:fromSet()
-	-- upvalues: trim (copy), Module (copy)
-	local t = {}
+function Module1:fromSet()
+	-- upvalues: trim (copy), Module1 (copy)
+	local T = {}
 	local v1 = self:split(";")
 	local v2 = v1[1]:split("=")
 	local TrimResult = trim(v2[1])
@@ -43,17 +46,17 @@ function Module:fromSet()
 	
 	for i = 2, #v1 do
 		local v3 = v1[i]:split("=")
-		t[trim(v3[1]):lower()] = trim(v3[2])
+		T[trim(v3[1]):lower()] = trim(v3[2])
 	end
-	return Module.new(TrimResult, TrimResult1, t)
+	return Module1.new(TrimResult, TrimResult1, T)
 end
 
-function Module:matches(p2): boolean
+function Module1:matches(p3): boolean
 	-- upvalues: UrlModule (copy)
 	if not self.domain then
 		return true
 	end
-	local ParseResult = UrlModule.parse(p2)
+	local ParseResult = UrlModule.parse(p3)
 	
 	if self.domain:sub(1, 1) == "." then
 		if ParseResult.host:sub(-#self.domain, -1) ~= self.domain and ParseResult.host ~= self.domain:sub(2) then
@@ -65,50 +68,50 @@ function Module:matches(p2): boolean
 	return not self.path or not ParseResult.path:sub(1, #self.path) ~= self.path
 end
 
-local CookiesModule = {}
-CookiesModule.__index = CookiesModule
+local Module = {}
+Module.__index = Module
 
-function CookiesModule.new()
-	-- upvalues: CookiesModule (copy)
-	local self = setmetatable({}, CookiesModule)
-	self.__cookiejar = true
-	self.cookies = {}
+function Module.new()
+	-- upvalues: Module (copy)
+	local Meta = setmetatable({}, Module)
+	Meta.__cookiejar = true
+	Meta.cookies = {}
+	
+	return Meta
+end
+
+function Module:insert(Name, p3, p4)
+	-- upvalues: Module1 (copy)
+	self.cookies[Name] = Module1.new(Name, p3, p4)
 	
 	return self
 end
 
-function CookiesModule:insert(Name, p2, p3)
-	-- upvalues: Module (copy)
-	self.cookies[Name] = Module.new(Name, p2, p3)
-	
-	return self
-end
-
-function CookiesModule:SetCookie(p2)
-	-- upvalues: Module (copy)
-	local FromSetResult = Module.fromSet(p2)
+function Module:SetCookie(p3)
+	-- upvalues: Module1 (copy)
+	local FromSetResult = Module1.fromSet(p3)
 	self.cookies[FromSetResult.name] = FromSetResult
 end
 
-function CookiesModule:delete(p2)
-	self.cookies[p2] = nil
+function Module:delete(p3)
+	self.cookies[p3] = nil
 end
 
-function CookiesModule.string(p2, _): string
+function Module.string(p3, _): string
 	local Text = ""
 	
-	for _, cooky in pairs(p2.cookies) do
+	for _, Cooky in pairs(p3.cookies) do
 		if Text then
 			Text ..= "; "
 		end
-		Text ..= ("%s=%s"):format(cooky.name, cooky.value)
+		Text ..= ("%s=%s"):format(Cooky.name, Cooky.value)
 	end
 	return Text
 end
 
-function CookiesModule:__tostring()
+function Module:__tostring()
 	-- upvalues: JsonModule (copy)
 	return JsonModule.enc(self.domains)
 end
 
-return CookiesModule
+return Module

@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local ReactModule = require(Parent2.React)
@@ -13,7 +16,7 @@ local UseStyleModule = require(Parent1.Core.Style.useStyle)
 local UIBloxConfigModule = require(Parent1.UIBloxConfig)
 local OpenTypeSupportModule = require(Parent1.Utility.OpenTypeSupport)
 
-local function _(p1)
+local function getStyleDefaults(p1)
 	return {
 		iconLabelSpacing = p1.Size.Size_50,
 		iconSize = p1.Size.Size_400,
@@ -23,7 +26,7 @@ local function _(p1)
 	}
 end
 
-local _ = function(p1)
+local function getDisplayNameStyleDefaults(p1)
 	return {
 		iconLabelSpacing = p1.Size.Size_50,
 		iconSize = p1.Size.Size_400,
@@ -32,7 +35,7 @@ local _ = function(p1)
 	}
 end
 
-local _ = function(p1)
+local function getUserNameStyleDefaults(p1)
 	return {
 		iconLabelSpacing = p1.Size.Size_50,
 		iconSize = p1.Size.Size_300,
@@ -44,6 +47,7 @@ end
 
 local function NameItem(p1)
 	-- upvalues: CryoModule (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), Label (copy), Skeleton (copy), UIBloxConfigModule (copy)
+	local LayoutOrder = p1.layoutOrder
 	local IsReversed = p1.isReversed
 	local ItemProps = p1.itemProps
 	local Icon = ItemProps.icon
@@ -60,6 +64,27 @@ local function NameItem(p1)
 	local Icon1 = not IsLoading and Icon
 	local OnActivated1 = not IsLoading and OnActivated
 	local Largest = if IsLoading then if Icon then math.max(IconSize, LabelTypography.FontSize) else LabelTypography.FontSize else nil
+	local TextLabel = if Icon1 then if UseTextAsIcon then ReactModule.createElement("TextLabel", {
+		BackgroundTransparency = 1,
+		Selectable = false,
+		LayoutOrder = if IsReversed then 2 else 1,
+		Size = UDim2.fromOffset(IconSize, IconSize),
+		Text = Icon,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		FontFace = NormalizeFontFaceFunction(LabelTypography.Font),
+		TextSize = IconSize,
+		TextColor3 = IconColorStyle.Color3,
+		TextTransparency = if IconColorStyle.Transparency then IconColorStyle.Transparency else 0
+	}) else ReactModule.createElement(Label, {
+		BackgroundTransparency = 1,
+		Selectable = false,
+		LayoutOrder = if IsReversed then 2 else 1,
+		Size = UDim2.fromOffset(IconSize, IconSize),
+		Image = Icon,
+		ImageColor3 = IconColorStyle.Color3,
+		ImageTransparency = if IconColorStyle.Transparency then IconColorStyle.Transparency else 0
+	}) else nil
 	
 	return ReactModule.createElement(if OnActivated1 then "TextButton" else "Frame", {
 		Text = if OnActivated1 then "" else nil,
@@ -67,7 +92,7 @@ local function NameItem(p1)
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
-		LayoutOrder = p1.layoutOrder,
+		LayoutOrder = LayoutOrder,
 		Selectable = if OnActivated1 then true else false,
 		[ReactModule.Event.Activated] = if OnActivated1 then OnActivated else nil
 	}, {
@@ -79,27 +104,7 @@ local function NameItem(p1)
 			Padding = UDim.new(0, IconLabelSpacing)
 		}),
 		Shimmer = if IsLoading then ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, Largest) }) else nil,
-		Icon = if Icon1 then if UseTextAsIcon then ReactModule.createElement("TextLabel", {
-			BackgroundTransparency = 1,
-			Selectable = false,
-			LayoutOrder = if IsReversed then 2 else 1,
-			Size = UDim2.fromOffset(IconSize, IconSize),
-			Text = Icon,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextYAlignment = Enum.TextYAlignment.Center,
-			FontFace = NormalizeFontFaceFunction(LabelTypography.Font),
-			TextSize = IconSize,
-			TextColor3 = IconColorStyle.Color3,
-			TextTransparency = if IconColorStyle.Transparency then IconColorStyle.Transparency else 0
-		}) else ReactModule.createElement(Label, {
-			BackgroundTransparency = 1,
-			Selectable = false,
-			LayoutOrder = if IsReversed then 2 else 1,
-			Size = UDim2.fromOffset(IconSize, IconSize),
-			Image = Icon,
-			ImageColor3 = IconColorStyle.Color3,
-			ImageTransparency = if IconColorStyle.Transparency then IconColorStyle.Transparency else 0
-		}) else nil,
+		Icon = TextLabel,
 		Label = if IsLoading then nil else ReactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			Selectable = false,
@@ -126,8 +131,8 @@ return function(p1)
 	local VendorNameItem = p1.vendorNameItem
 	local AliasItem = p1.aliasItem
 	local CreateElementFunction = ReactModule.createElement
-	local v1 = "Frame"
-	local config = {
+	local Str = "Frame"
+	local Properties = {
 		BackgroundTransparency = 1,
 		Selectable = false,
 		Position = p1.position,
@@ -136,7 +141,7 @@ return function(p1)
 		AutomaticSize = p1.automaticSize or Enum.AutomaticSize.Y,
 		LayoutOrder = p1.layoutOrder
 	}
-	local config1 = {
+	local Data = {
 		ListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -163,7 +168,7 @@ return function(p1)
 	else
 		Element = nil
 	end
-	config1.DisplayName = Element
+	Data.DisplayName = Element
 	local Element1 = nil
 	
 	if UserNameItem then
@@ -183,7 +188,7 @@ return function(p1)
 	else
 		Element1 = nil
 	end
-	config1.UserName = Element1
+	Data.UserName = Element1
 	local Element2 = nil
 	
 	if VendorNameItem then
@@ -202,7 +207,7 @@ return function(p1)
 	else
 		Element2 = nil
 	end
-	config1.VendorName = Element2
+	Data.VendorName = Element2
 	local Element3 = nil
 	
 	if AliasItem then
@@ -221,7 +226,7 @@ return function(p1)
 	else
 		Element3 = nil
 	end
-	config1.Alias = Element3
+	Data.Alias = Element3
 	
-	return CreateElementFunction(v1, config, config1)
+	return CreateElementFunction(Str, Properties, Data)
 end

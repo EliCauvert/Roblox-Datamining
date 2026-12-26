@@ -1,8 +1,13 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local BreakpointModule = require(Foundation.Enums.Breakpoint)
+local BreakpointConfigModule = require(Foundation.Utility.Responsive.BreakpointConfig)
 local _ = require(Foundation.Components.Types)
 local UseAbsoluteSizeModule = require(Foundation.Utility.useAbsoluteSize)
-local Width = require(Foundation.Utility.Responsive.BreakpointConfig).widths[require(Foundation.Enums.Breakpoint).XSmall]
+local Width = BreakpointConfigModule.widths[BreakpointModule.XSmall]
 
 return function(p1)
 	-- upvalues: UseAbsoluteSizeModule (copy), ReactModule (copy), Width (copy)
@@ -24,6 +29,6 @@ return function(p1)
 			UseStateResult2_1(Frame.AbsoluteSize.X)
 		end, {}),
 		measureInlineLink = if IsXBelow then nil else UseResult,
-		stackedLinkConstraint = if IsXBelow and UseStateResult1 > 0 then { MaxSize = Vector2.new(UseStateResult1, 1e999) } else nil
+		stackedLinkConstraint = if IsXBelow and UseStateResult1 > 0 then { MaxSize = Vector2.new(UseStateResult1, math.huge) } else nil
 	}
 end

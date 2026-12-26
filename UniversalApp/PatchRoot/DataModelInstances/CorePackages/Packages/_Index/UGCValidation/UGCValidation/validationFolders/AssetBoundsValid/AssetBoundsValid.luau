@@ -1,39 +1,39 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local BoundsCalculatorModule = require(Parent.util.BoundsCalculator)
 
-local function _(Object)
+local function getScaleTypeFromInstance(Child) --[[ Line: 25 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: ConstantsModule (copy)
-	local AvatarPartScaleType = Object:FindFirstChild("AvatarPartScaleType")
+	local AvatarPartScaleType = Child:FindFirstChild("AvatarPartScaleType")
 	
 	return if AvatarPartScaleType and ConstantsModule.AvatarPartScaleTypes[AvatarPartScaleType.Value] then AvatarPartScaleType.Value else nil
 end
 
-local function getConsistentScaleType(Object, AssetType, p1)
-	-- upvalues: ConstantsModule (copy), ErrorSourceStringsModule (copy)
-	local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetType]
+local function getConsistentScaleType(RootInstance, AssetType, p1)
+	-- upvalues: ConstantsModule (copy), ErrorSourceStringsModule (copy), getScaleTypeFromInstance (copy)
+	local AssetType1 = ConstantsModule.ASSET_TYPE_INFO[AssetType]
 	local v1 = nil
 	
 	if Enum.AssetType.DynamicHead == AssetType then
-		local AvatarPartScaleType = Object:FindFirstChild("AvatarPartScaleType")
-		
-		return if AvatarPartScaleType and ConstantsModule.AvatarPartScaleTypes[AvatarPartScaleType.Value] then AvatarPartScaleType.Value else nil
+		return getScaleTypeFromInstance(RootInstance)
 	end
-	for subPart in pairs(ASSETTYPE.subParts) do
-		local Child = Object:FindFirstChild(subPart)
+	for SubPart in pairs(AssetType1.subParts) do
+		local Child = RootInstance:FindFirstChild(SubPart)
 		
 		if Child then
-			local AvatarPartScaleType = Child:FindFirstChild("AvatarPartScaleType")
-			local Value = if AvatarPartScaleType and ConstantsModule.AvatarPartScaleTypes[AvatarPartScaleType.Value] then AvatarPartScaleType.Value else nil
+			local ScaleTypeFromInstance = getScaleTypeFromInstance(Child)
 			
-			if Value then
+			if ScaleTypeFromInstance then
 				if v1 == nil then
-					v1 = Value
-				elseif v1 ~= Value then
-					p1:fail(ErrorSourceStringsModule.Keys.AssetBounds_InconsistentScaleType, nil, Object)
+					v1 = ScaleTypeFromInstance
+				elseif v1 ~= ScaleTypeFromInstance then
+					p1:fail(ErrorSourceStringsModule.Keys.AssetBounds_InconsistentScaleType, nil, RootInstance)
 					
 					return nil
 				end
@@ -96,20 +96,20 @@ local function getFullBodyConsistentScaleType(List, p6, RootInstance)
 	-- upvalues: ConstantsModule (copy), ErrorSourceStringsModule (copy)
 	local v2 = nil
 	
-	for _, value in List do
-		local AvatarPartScaleType = value:FindFirstChild("AvatarPartScaleType")
+	for _, Value in List do
+		local AvatarPartScaleType = Value:FindFirstChild("AvatarPartScaleType")
 		
 		if AvatarPartScaleType then
 			if not ConstantsModule.AvatarPartScaleTypes[AvatarPartScaleType.Value] then
-				p6:fail(ErrorSourceStringsModule.Keys.ScaleTypeInvalid, { ParentName = value.Name }, value)
+				p6:fail(ErrorSourceStringsModule.Keys.ScaleTypeInvalid, { ParentName = Value.Name }, Value)
 				
 				return nil
 			end
-			local Value = AvatarPartScaleType.Value
+			local Value1 = AvatarPartScaleType.Value
 			
 			if v2 == nil then
-				v2 = Value
-			elseif v2 ~= Value then
+				v2 = Value1
+			elseif v2 ~= Value1 then
 				p6:fail(ErrorSourceStringsModule.Keys.AssetBounds_InconsistentScaleType, nil, RootInstance)
 				
 				return nil
@@ -141,16 +141,16 @@ return {
 			local ConsistentScaleType = getConsistentScaleType(RootInstance, AssetType, p7)
 			
 			if not ConsistentScaleType then return end
-			local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetType]
+			local AssetType1 = ConstantsModule.ASSET_TYPE_INFO[AssetType]
 			
-			if not ASSETTYPE or not ASSETTYPE.bounds or not ASSETTYPE.bounds[ConsistentScaleType] then return end
+			if not AssetType1 or not AssetType1.bounds or not AssetType1.bounds[ConsistentScaleType] then return end
 			if not RenderMeshesData then return end
 			local AssetBoundsFromData, _, AssetBoundsFromData3 = BoundsCalculatorModule.calculateAssetBoundsFromData(RootInstance, AssetType, RenderMeshesData)
 			
 			if AssetBoundsFromData then
 				local Name = AssetType.Name
-				validateMinBounds(ASSETTYPE.bounds[ConsistentScaleType].minSize, Name, AssetBoundsFromData3, p7, RootInstance)
-				validateMaxBounds(ASSETTYPE.bounds[ConsistentScaleType].maxSize, Name, AssetBoundsFromData3, p7, RootInstance)
+				validateMinBounds(AssetType1.bounds[ConsistentScaleType].minSize, Name, AssetBoundsFromData3, p7, RootInstance)
+				validateMaxBounds(AssetType1.bounds[ConsistentScaleType].maxSize, Name, AssetBoundsFromData3, p7, RootInstance)
 				
 				return
 			else
@@ -158,23 +158,23 @@ return {
 				
 				return
 			end
-		elseif not RenderMeshesData then return end
+		elseif not RenderMeshesData then
+			return
+		end
 		local AllBodyPartsFromRootInstance = createAllBodyPartsFromRootInstance(RootInstance)
 		
 		if not next(AllBodyPartsFromRootInstance) then return end
 		local FullBodyConsistentScaleType = getFullBodyConsistentScaleType(AllBodyPartsFromRootInstance, p7, RootInstance)
 		
 		if not FullBodyConsistentScaleType then return end
-		local FULLBODYBOUND = ConstantsModule.FULL_BODY_BOUNDS[FullBodyConsistentScaleType]
+		local FullBodyBound = ConstantsModule.FULL_BODY_BOUNDS[FullBodyConsistentScaleType]
 		
-		if not FULLBODYBOUND then return end
+		if not FullBodyBound then return end
 		local FullBodyBoundsFromData, _, FullBodyBoundsFromData3 = BoundsCalculatorModule.calculateFullBodyBoundsFromData(AllBodyPartsFromRootInstance, RenderMeshesData)
 		
 		if FullBodyBoundsFromData then
-			validateMinBounds(FULLBODYBOUND.minSize, "Full body", FullBodyBoundsFromData3, p7, RootInstance)
-			validateMaxBounds(FULLBODYBOUND.maxSize, "Full body", FullBodyBoundsFromData3, p7, RootInstance)
-			
-			return
+			validateMinBounds(FullBodyBound.minSize, "Full body", FullBodyBoundsFromData3, p7, RootInstance)
+			validateMaxBounds(FullBodyBound.maxSize, "Full body", FullBodyBoundsFromData3, p7, RootInstance)
 		else
 			p7:fetchError("Failed to calculate full body bounds")
 		end

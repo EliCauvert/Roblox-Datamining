@@ -1,4 +1,7 @@
-﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local _ = require(RecycledInlineLayout.Types)
 local _ = require(RecycledInlineLayout.Layout.flatten)
 
@@ -6,10 +9,10 @@ local function sameSpans(Spans, Spans1): boolean
 	if #Spans ~= #Spans1 then
 		return false
 	end
-	for i, span in Spans do
-		local Span = Spans1[i]
+	for i, Span in Spans do
+		local Span1 = Spans1[i]
 		
-		if span.key ~= Span.key or span.definition ~= Span.definition then
+		if Span.key ~= Span1.key or Span.definition ~= Span1.definition then
 			return false
 		end
 	end
@@ -21,8 +24,8 @@ local function leafNeedsRelayout(p1, p2): boolean
 	if p1.key ~= p2.key or p1.definition ~= p2.definition or not sameSpans(p1.spans, p2.spans) then
 		return true
 	end
-	for i, prop in p2.definition.props do
-		if prop.layout ~= "none" and not prop.equals(p1.props[i], p2.props[i]) then
+	for i, Prop in p2.definition.props do
+		if Prop.layout ~= "none" and not Prop.equals(p1.props[i], p2.props[i]) then
 			return true
 		end
 	end
@@ -34,12 +37,12 @@ local function needsRelayout(p3, List): boolean
 	if #p3 ~= #List then
 		return true
 	end
-	for i, value in List do
+	for i, Value in List do
 		local v1 = p3[i]
 		
-		if value.type ~= v1.type then
+		if Value.type ~= v1.type then
 			return true
-		elseif value.type == "Leaf" and leafNeedsRelayout(v1, value) then
+		elseif Value.type == "Leaf" and leafNeedsRelayout(v1, Value) then
 			return true
 		end
 	end
@@ -47,12 +50,12 @@ local function needsRelayout(p3, List): boolean
 end
 
 local function propsMatch(Props, Props1, Props2): boolean
-	for i, prop in Props do
-		if prop.delivery == "callback" then
-			if Props1[i] == nil ~= (Props2[i] == nil) then
+	for i, Prop in Props do
+		if Prop.delivery == "callback" then
+			if (Props1[i] == nil) ~= (Props2[i] == nil) then
 				return false
 			end
-		elseif not prop.equals(Props1[i], Props2[i]) then
+		elseif not Prop.equals(Props1[i], Props2[i]) then
 			return false
 		end
 	end
@@ -66,17 +69,17 @@ return {
 		if needsRelayout(p4, List) then
 			return false
 		end
-		for i, value in List do
-			if value.type == "Leaf" then
+		for i, Value in List do
+			if Value.type == "Leaf" then
 				local v2 = p4[i]
 				
-				if not propsMatch(value.definition.props, v2.props, value.props) then
+				if not propsMatch(Value.definition.props, v2.props, Value.props) then
 					return false
 				end
-				for i1, span in value.spans do
-					local Span = v2.spans[i1]
+				for i1, Span in Value.spans do
+					local Span1 = v2.spans[i1]
 					
-					if Span.props ~= span.props and not propsMatch(span.definition.props, Span.props, span.props) then
+					if Span1.props ~= Span.props and not propsMatch(Span.definition.props, Span1.props, Span.props) then
 						return false
 					end
 				end
@@ -85,41 +88,41 @@ return {
 		return true
 	end,
 	rebind = function(p5, List)
-		local t = {}
-		local t1 = {}
+		local T = {}
+		local T1 = {}
 		
-		for _, value in List do
-			if value.type == "Leaf" then
-				t[value.key] = value
+		for _, Value in List do
+			if Value.type == "Leaf" then
+				T[Value.key] = Value
 				
-				for _, span in value.spans do
-					t1[span.key] = span
+				for _, Span in Value.spans do
+					T1[Span.key] = Span
 				end
 			end
 		end
 		local Buffer = table.create(#p5.fragments)
 		
-		for i, fragment in p5.fragments do
-			local Entry = t[fragment.leafKey]
-			assert(Entry ~= nil, `Reconcile.rebind: no Leaf for Fragment {fragment.key}; a merged layout can't be rebound`)
+		for i, Fragment in p5.fragments do
+			local Entry = T[Fragment.leafKey]
+			assert(Entry ~= nil, `Reconcile.rebind: no Leaf for Fragment {Fragment.key}; a merged layout can't be rebound`)
 			local Copy = table.clone(Entry.props)
 			
-			for i1, prop in Entry.definition.props do
-				if prop.layout == "split" then
-					Copy[i1] = fragment.props[i1]
+			for i1, Prop in Entry.definition.props do
+				if Prop.layout == "split" then
+					Copy[i1] = Fragment.props[i1]
 				end
 			end
-			local Copy1 = table.clone(fragment)
+			local Copy1 = table.clone(Fragment)
 			Copy1.props = Copy
 			Copy1.spans = Entry.spans
 			Buffer[i] = Copy1
 		end
 		local Buffer1 = table.create(#p5.decorations)
 		
-		for i2, decoration in p5.decorations do
-			local Copy = table.clone(decoration)
-			Copy.span = t1[decoration.span.key]
-			Buffer1[i2] = Copy
+		for i, Decoration in p5.decorations do
+			local Copy = table.clone(Decoration)
+			Copy.span = T1[Decoration.span.key]
+			Buffer1[i] = Copy
 		end
 		return {
 			fragments = Buffer,

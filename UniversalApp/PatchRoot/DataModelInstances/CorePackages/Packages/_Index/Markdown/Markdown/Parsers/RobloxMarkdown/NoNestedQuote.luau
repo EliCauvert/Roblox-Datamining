@@ -1,6 +1,9 @@
-﻿local NewResult = require(script:FindFirstAncestor("Markdown").Parent.CommonMark).Internal.BlockQuoteParser.Factory.new()
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
 
-local function _(p1): boolean
+local NewResult = require(script:FindFirstAncestor("Markdown").Parent.CommonMark).Internal.BlockQuoteParser.Factory.new()
+
+local function isInsideBlockQuote(p1): boolean
 	while p1 ~= nil do
 		if p1.kind == "BlockQuote" then
 			return true
@@ -36,6 +39,9 @@ function Module:tryStart(p2, p3)
 			end
 		end
 		Flag = false
+		if not Flag then
+			return TryStartResult
+		end
 	end
 	return nil
 end

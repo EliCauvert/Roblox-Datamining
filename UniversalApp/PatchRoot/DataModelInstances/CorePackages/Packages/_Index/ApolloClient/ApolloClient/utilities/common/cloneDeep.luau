@@ -1,34 +1,37 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Map = LuauPolyfillModule.Map
 local ObjectModule = require(Parent.luaUtils.Object)
 local InstanceofFunction = LuauPolyfillModule.instanceof
-local NULL = require(script.Parent.Parent.globals.null).NULL
+local Null = require(script.Parent.Parent.globals.null).NULL
 local Callback = nil
-local CloneDeepModule = {
+local Module = {
 	cloneDeep = function(p1)
 		-- upvalues: Callback (ref)
 		return Callback(p1)
 	end
 }
-local list = {
+local List = {
 	LuauPolyfillModule.Error,
 	LuauPolyfillModule.Map,
 	LuauPolyfillModule.WeakMap,
 	LuauPolyfillModule.Set
 }
 
-Callback = function(NULL1, p1)
-	-- upvalues: Array (copy), Map (copy), Callback (ref), NULL (copy), list (copy), InstanceofFunction (copy), ObjectModule (copy)
-	if Array.isArray(NULL1) then
+Callback = function(Null1, p1)
+	-- upvalues: Array (copy), Map (copy), Callback (ref), Null (copy), List (copy), InstanceofFunction (copy), ObjectModule (copy)
+	if Array.isArray(Null1) then
 		p1 = p1 or Map.new(nil)
 		
-		if p1:has(NULL1) then
-			return p1:get(NULL1)
+		if p1:has(Null1) then
+			return p1:get(Null1)
 		else
-			local SliceResult = Array.slice(NULL1, 1)
-			p1:set(NULL1, SliceResult)
+			local SliceResult = Array.slice(Null1, 1)
+			p1:set(Null1, SliceResult)
 			Array.forEach(SliceResult, function(p2, Key)
 				-- upvalues: SliceResult (copy), Callback (upval), p1 (ref)
 				SliceResult[Key] = Callback(p2, p1)
@@ -36,22 +39,22 @@ Callback = function(NULL1, p1)
 			
 			return SliceResult
 		end
-	elseif typeof(NULL1) ~= "table" or NULL1 == NULL or not Array.every(list, function(p2): boolean
-		-- upvalues: InstanceofFunction (upval), NULL1 (copy)
-		return not InstanceofFunction(NULL1, p2)
+	elseif typeof(Null1) ~= "table" or Null1 == Null or not Array.every(List, function(p2): boolean
+		-- upvalues: InstanceofFunction (upval), Null1 (copy)
+		return not InstanceofFunction(Null1, p2)
 	end) then
-		return NULL1
+		return Null1
 	else
-		p1 = p1 or Map.new(nil)
+		local p2 = p1 or Map.new(nil)
 		
-		if p1:has(NULL1) then
-			return p1:get(NULL1)
+		if p2:has(Null1) then
+			return p2:get(Null1)
 		else
-			local NewObject = ObjectModule.create(ObjectModule.getPrototypeOf(NULL1))
-			p1:set(NULL1, NewObject)
-			Array.forEach(ObjectModule.keys(NULL1), function(Key)
-				-- upvalues: NewObject (copy), Callback (upval), NULL1 (copy), p1 (ref)
-				NewObject[Key] = Callback(NULL1[Key], p1)
+			local NewObject = ObjectModule.create(ObjectModule.getPrototypeOf(Null1))
+			p2:set(Null1, NewObject)
+			Array.forEach(ObjectModule.keys(Null1), function(Key)
+				-- upvalues: NewObject (copy), Callback (upval), Null1 (copy), p2 (ref)
+				NewObject[Key] = Callback(Null1[Key], p2)
 			end)
 			
 			return NewObject
@@ -59,4 +62,4 @@ Callback = function(NULL1, p1)
 	end
 end
 
-return CloneDeepModule
+return Module

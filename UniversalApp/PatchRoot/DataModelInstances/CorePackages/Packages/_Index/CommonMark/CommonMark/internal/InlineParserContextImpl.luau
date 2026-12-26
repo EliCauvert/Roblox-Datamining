@@ -1,15 +1,18 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.internal.Definitions)
 local _ = require(CommonMark.parser.delimiter.DelimiterProcessor)
 local _ = require(CommonMark.parser.beta.InlineContentParserFactory)
 local _ = require(CommonMark.parser.InlineParserContext)
 local _ = require(CommonMark.parser.beta.LinkProcessor)
 local _ = require(CommonMark.node.LinkReferenceDefinition)
-local InlineParserContextImplModule = {}
-InlineParserContextImplModule.__index = InlineParserContextImplModule
+local Module = {}
+Module.__index = Module
 
-function InlineParserContextImplModule.new(_inlineContentParserFactories, _delimiterProcessors, _linkProcessors, _linkMarkers, _maxInlineNesting, _definitions, _enabledInlineTypes)
-	-- upvalues: InlineParserContextImplModule (copy)
+function Module.new(_inlineContentParserFactories, _delimiterProcessors, _linkProcessors, _linkMarkers, _maxInlineNesting, _definitions, _enabledInlineTypes)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_inlineContentParserFactories = _inlineContentParserFactories,
 		_delimiterProcessors = _delimiterProcessors,
@@ -18,39 +21,39 @@ function InlineParserContextImplModule.new(_inlineContentParserFactories, _delim
 		_maxInlineNesting = _maxInlineNesting,
 		_definitions = _definitions,
 		_enabledInlineTypes = _enabledInlineTypes
-	}, InlineParserContextImplModule))
+	}, Module))
 end
 
-function InlineParserContextImplModule:getCustomInlineContentParserFactories()
+function Module:getCustomInlineContentParserFactories()
 	return self._inlineContentParserFactories
 end
 
-function InlineParserContextImplModule:getCustomDelimiterProcessors()
+function Module:getCustomDelimiterProcessors()
 	return self._delimiterProcessors
 end
 
-function InlineParserContextImplModule:getCustomLinkProcessors()
+function Module:getCustomLinkProcessors()
 	return self._linkProcessors
 end
 
-function InlineParserContextImplModule:getCustomLinkMarkers()
+function Module:getCustomLinkMarkers()
 	return self._linkMarkers
 end
 
-function InlineParserContextImplModule:getMaxInlineNesting()
+function Module:getMaxInlineNesting()
 	return self._maxInlineNesting
 end
 
-function InlineParserContextImplModule:getEnabledInlineTypes()
+function Module:getEnabledInlineTypes()
 	return self._enabledInlineTypes
 end
 
-function InlineParserContextImplModule:getLinkReferenceDefinition(p1)
+function Module:getLinkReferenceDefinition(p1)
 	return self._definitions:getDefinition("LinkReferenceDefinition", p1)
 end
 
-function InlineParserContextImplModule:getDefinition(p1, p2)
+function Module:getDefinition(p1, p2)
 	return self._definitions:getDefinition(p1, p2)
 end
 
-return InlineParserContextImplModule
+return Module

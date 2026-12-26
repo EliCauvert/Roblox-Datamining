@@ -1,21 +1,24 @@
-﻿local _ = require(script:FindFirstAncestor("Foundation").Components.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local _ = require(script:FindFirstAncestor("Foundation").Components.Types)
 
 return function(p1, p2)
-	local v1 = 1 - (p2.Transparency or 0)
-	local v2 = 1 - (p1.Transparency or 0)
+	local A = 1 - (p2.Transparency or 0)
+	local B = 1 - (p1.Transparency or 0)
 	
-	if v1 == 1 or v2 == 0 or p1.Color3 == nil then
+	if A == 1 or B == 0 or p1.Color3 == nil then
 		return p2
-	elseif v1 == 0 then
+	elseif A == 0 then
 		return p1
 	else
-		local v3 = 1 - v1
-		local v4 = v1 + v2 * v3
-		local v5 = v4 > 0 and 1 / v4 or 0
+		local C = 1 - A
+		local D = A + B * C
+		local v1 = D > 0 and 1 / D or 0
 		
 		return {
-			Color3 = Color3.new((p2.Color3.R * v1 + p1.Color3.R * (v2 * v3)) * v5, (p2.Color3.G * v1 + p1.Color3.G * (v2 * v3)) * v5, (p2.Color3.B * v1 + p1.Color3.B * (v2 * v3)) * v5),
-			Transparency = 1 - v4
+			Color3 = Color3.new((p2.Color3.R * A + p1.Color3.R * (B * C)) * v1, (p2.Color3.G * A + p1.Color3.G * (B * C)) * v1, (p2.Color3.B * A + p1.Color3.B * (B * C)) * v1),
+			Transparency = 1 - D
 		}
 	end
 end

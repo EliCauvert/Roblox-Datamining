@@ -1,4 +1,7 @@
-﻿local GetFStringUGCValidateMaxJointRotationModule = require(script.Parent.GetFStringUGCValidateMaxJointRotation)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+
+local GetFStringUGCValidateMaxJointRotationModule = require(script.Parent.GetFStringUGCValidateMaxJointRotation)
 
 local function getFallbackValue()
 	-- upvalues: GetFStringUGCValidateMaxJointRotationModule (copy)
@@ -19,7 +22,7 @@ game:DefineFastString("UGCValidateMaxJointRotationLeftFoot", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightUpperLeg", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightLowerLeg", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightFoot", "")
-local config = {
+local Methods = {
 	Head = function()
 		return game:GetFastString("UGCValidateMaxJointRotationHead")
 	end,
@@ -63,24 +66,27 @@ local config = {
 		return game:GetFastString("UGCValidateMaxJointRotationRightFoot")
 	end
 }
-local GetFStringUGCValidateMaxJointRotationPerPartModule = {
+local Module = {
 	asString = function(p1)
-		-- upvalues: config (copy), getFallbackValue (copy)
-		local Entry = config[p1]
+		-- upvalues: Methods (copy), getFallbackValue (copy)
+		local Method = Methods[p1]
 		
-		if Entry then
-			local EntryResult = Entry()
-			
-			return if #EntryResult == 0 then getFallbackValue() else EntryResult
-		else
+		if not Method then
 			return getFallbackValue()
+		end
+		local MethodResult = Method()
+		
+		if #MethodResult == 0 then
+			return getFallbackValue()
+		else
+			return MethodResult
 		end
 	end
 }
 
-function GetFStringUGCValidateMaxJointRotationPerPartModule.asNumber(p1): number
-	-- upvalues: GetFStringUGCValidateMaxJointRotationPerPartModule (copy)
-	return (tonumber(GetFStringUGCValidateMaxJointRotationPerPartModule.asString(p1)))
+function Module.asNumber(p1): number
+	-- upvalues: Module (copy)
+	return (tonumber(Module.asString(p1)))
 end
 
-return GetFStringUGCValidateMaxJointRotationPerPartModule
+return Module

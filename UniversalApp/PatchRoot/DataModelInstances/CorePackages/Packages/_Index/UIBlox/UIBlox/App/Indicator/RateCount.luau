@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -20,7 +23,7 @@ local IconsActionsVoteVoteDownOff = ImagesModule["icons/actions/vote/voteDownOff
 local IconsActionsVoteVoteDownOn = ImagesModule["icons/actions/vote/voteDownOn"]
 local IconsActionsVoteVoteUpOff = ImagesModule["icons/actions/vote/voteUpOff"]
 local IconsActionsVoteVoteUpOn = ImagesModule["icons/actions/vote/voteUpOn"]
-local config = {
+local Data = {
 	containerSpacingTop = 12,
 	containerSpacingTrailing = 12,
 	containerSpacingBottom = 12,
@@ -93,7 +96,7 @@ function RateCount.init(p1)
 end
 
 function RateCount.render(p1)
-	-- upvalues: VoteStatesModule (copy), WithStyleModule (copy), CryoModule (copy), config (copy), GetIconSizeModule (copy), RoactModule (copy), Label (copy), IconsStatusGamesRatingLarge (copy), GenericTextLabelModule (copy), IconButtonModule (copy), IconsActionsVoteVoteDownOn (copy), IconsActionsVoteVoteDownOff (copy), IconsActionsVoteVoteUpOn (copy), IconsActionsVoteVoteUpOff (copy)
+	-- upvalues: VoteStatesModule (copy), WithStyleModule (copy), CryoModule (copy), Data (copy), GetIconSizeModule (copy), RoactModule (copy), Label (copy), IconsStatusGamesRatingLarge (copy), GenericTextLabelModule (copy), IconButtonModule (copy), IconsActionsVoteVoteDownOn (copy), IconsActionsVoteVoteDownOff (copy), IconsActionsVoteVoteUpOn (copy), IconsActionsVoteVoteUpOff (copy)
 	local Position = p1.props.position
 	local LayoutOrder = p1.props.layoutOrder
 	local AnchorPoint = p1.props.anchorPoint
@@ -108,14 +111,21 @@ function RateCount.render(p1)
 	local IsVoteStateMatch1 = VoteState == VoteStatesModule.votedUp
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: CryoModule (upval), config (upval), p1 (copy), GetIconSizeModule (upval), RoactModule (upval), _UDim2 (ref), Position (copy), AnchorPoint (copy), LayoutOrder (copy), Label (upval), IconsStatusGamesRatingLarge (upval), GenericTextLabelModule (upval), RateText (copy), RateLabel (copy), IconButtonModule (upval), IsVoteStateMatch (copy), IconsActionsVoteVoteDownOn (upval), IconsActionsVoteVoteDownOff (upval), IsVoteStateMatch1 (copy), IconsActionsVoteVoteUpOn (upval), IconsActionsVoteVoteUpOff (upval)
-		local JoinResult = CryoModule.Dictionary.join(config, p1.props.styleProps or {})
+		-- upvalues: CryoModule (upval), Data (upval), p1 (copy), GetIconSizeModule (upval), RoactModule (upval), _UDim2 (ref), Position (copy), AnchorPoint (copy), LayoutOrder (copy), Label (upval), IconsStatusGamesRatingLarge (upval), GenericTextLabelModule (upval), RateText (copy), RateLabel (copy), IconButtonModule (upval), IsVoteStateMatch (copy), IconsActionsVoteVoteDownOn (upval), IconsActionsVoteVoteDownOff (upval), IsVoteStateMatch1 (copy), IconsActionsVoteVoteUpOn (upval), IconsActionsVoteVoteUpOff (upval)
+		local JoinResult = CryoModule.Dictionary.join(Data, p1.props.styleProps or {})
+		local ContainerSpacingLeading = JoinResult.containerSpacingLeading
+		local ContainerSpacingTrailing = JoinResult.containerSpacingTrailing
+		local ContainerBorderRadius = JoinResult.containerBorderRadius
 		local ContainerBackgroundColor = JoinResult.containerBackgroundColor or p2.Theme.BackgroundContrast
 		local ContainerGap = JoinResult.containerGap
 		local StatWidgetIconSize = JoinResult.statWidgetIconSize
 		local StatWidgetIconContentColor = JoinResult.statWidgetIconContentColor or p2.Theme.IconEmphasis
+		local StatWidgetDataGap = JoinResult.statWidgetDataGap
+		local StatWidgetDataContentColor = JoinResult.statWidgetDataContentColor or p2.Theme.TextEmphasis
+		local StatWidgetDataLabelContentColor = JoinResult.statWidgetDataLabelContentColor or p2.Theme.TextEmphasis
 		local ButtonSize: number = JoinResult.buttonSize
 		local ButtonIconSizeEnum = JoinResult.buttonIconSizeEnum
+		local Negated = -(StatWidgetIconSize + math.max(GetIconSizeModule(ButtonIconSizeEnum, p2), ButtonSize) * 2 + JoinResult.statWidgetContainerGap + ContainerGap + JoinResult.buttonGroupGap)
 		
 		return RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
@@ -126,9 +136,7 @@ function RateCount.render(p1)
 			BackgroundTransparency = ContainerBackgroundColor.Transparency,
 			LayoutOrder = LayoutOrder
 		}, {
-			RoundCorner = RoactModule.createElement("UICorner", {
-				CornerRadius = UDim.new(0, JoinResult.containerBorderRadius)
-			}),
+			RoundCorner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, ContainerBorderRadius) }),
 			ListLayout = RoactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
 				HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -137,8 +145,8 @@ function RateCount.render(p1)
 				Padding = UDim.new(0, ContainerGap)
 			}),
 			Padding = RoactModule.createElement("UIPadding", {
-				PaddingLeft = UDim.new(0, JoinResult.containerSpacingLeading),
-				PaddingRight = UDim.new(0, JoinResult.containerSpacingTrailing)
+				PaddingLeft = UDim.new(0, ContainerSpacingLeading),
+				PaddingRight = UDim.new(0, ContainerSpacingTrailing)
 			}),
 			Icon = RoactModule.createElement(Label, {
 				LayoutOrder = 1,
@@ -151,20 +159,20 @@ function RateCount.render(p1)
 			TextSection = RoactModule.createElement("Frame", {
 				LayoutOrder = 2,
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, -(StatWidgetIconSize + math.max(GetIconSizeModule(ButtonIconSizeEnum, p2), ButtonSize) * 2 + JoinResult.statWidgetContainerGap + ContainerGap + JoinResult.buttonGroupGap), 0, 0),
+				Size = UDim2.new(1, Negated, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y
 			}, {
 				ListLayout = RoactModule.createElement("UIListLayout", {
 					SortOrder = Enum.SortOrder.LayoutOrder,
 					FillDirection = Enum.FillDirection.Vertical,
-					Padding = UDim.new(0, JoinResult.statWidgetDataGap)
+					Padding = UDim.new(0, StatWidgetDataGap)
 				}),
 				RateText = RoactModule.createElement(GenericTextLabelModule, {
 					LayoutOrder = 1,
 					BackgroundTransparency = 1,
 					AutomaticSize = Enum.AutomaticSize.XY,
 					Text = RateText,
-					colorStyle = JoinResult.statWidgetDataContentColor or p2.Theme.TextEmphasis,
+					colorStyle = StatWidgetDataContentColor,
 					fontStyle = p2.Font.Title
 				}),
 				RateLabel = RoactModule.createElement(GenericTextLabelModule, {
@@ -172,7 +180,7 @@ function RateCount.render(p1)
 					BackgroundTransparency = 1,
 					AutomaticSize = Enum.AutomaticSize.XY,
 					Text = RateLabel,
-					colorStyle = JoinResult.statWidgetDataLabelContentColor or p2.Theme.TextEmphasis,
+					colorStyle = StatWidgetDataLabelContentColor,
 					fontStyle = p2.Font.CaptionHeader
 				})
 			}),

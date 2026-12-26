@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Number = LuauPolyfillModule.Number
@@ -14,7 +17,7 @@ local IsPrimaryRenderer = require(script.Parent.ReactFiberHostConfig).isPrimaryR
 local CreateCursorFunction = ReactFiberStackNewModule.createCursor
 local PushFunction = ReactFiberStackNewModule.push
 local PopFunction = ReactFiberStackNewModule.pop
-local MAXSIGNED31BITINT = require(script.Parent.MaxInts).MAX_SIGNED_31_BIT_INT
+local MaxSigned31BitInt = require(script.Parent.MaxInts).MAX_SIGNED_31_BIT_INT
 local ReactWorkTagsModule = require(script.Parent.ReactWorkTags)
 local ContextProvider = ReactWorkTagsModule.ContextProvider
 local ClassComponent = ReactWorkTagsModule.ClassComponent
@@ -33,7 +36,7 @@ local v1 = nil
 local v2 = nil
 local Context = nil
 local Flag = false
-local ReactFiberNewContextModule = {
+local Module = {
 	resetContextDependencies = function()
 		-- upvalues: v1 (ref), v2 (ref), Context (ref), ReactGlobalsModule (copy), Flag (ref)
 		v1 = nil
@@ -69,8 +72,6 @@ local ReactFiberNewContextModule = {
 					Console.error("Detected multiple renderers concurrently rendering the same context provider. This is currently unsupported.")
 				end
 				Context._currentRenderer = T
-				
-				return
 			end
 		else
 			PushFunction(Cursor, Context._currentValue2, p1)
@@ -92,15 +93,13 @@ local ReactFiberNewContextModule = {
 		
 		if IsPrimaryRenderer then
 			Context._currentValue = Current
-			
-			return
 		else
 			Context._currentValue2 = Current
 		end
 	end,
 	calculateChangedBits = function(p1, p2, p3): number
-		-- upvalues: ObjectIsFunction (copy), MAXSIGNED31BITINT (copy)
-		return if ObjectIsFunction(p3, p2) then 0 else math.floor(if typeof(p1._calculateChangedBits) == "function" then p1._calculateChangedBits(p3, p2) else MAXSIGNED31BITINT)
+		-- upvalues: ObjectIsFunction (copy), MaxSigned31BitInt (copy)
+		return if ObjectIsFunction(p3, p2) then 0 else math.floor(if typeof(p1._calculateChangedBits) == "function" then p1._calculateChangedBits(p3, p2) else MaxSigned31BitInt)
 	end,
 	scheduleWorkOnParentPath = function(Return, Mask)
 		-- upvalues: IsSubsetOfLanesFunction (copy), MergeLanesFunction (copy)
@@ -123,8 +122,8 @@ local ReactFiberNewContextModule = {
 	end
 }
 
-function ReactFiberNewContextModule.propagateContextChange(Return_, Context, Mask: number, Mask1: number)
-	-- upvalues: ClassComponent (copy), CreateUpdateFunction (copy), NoTimestamp (copy), PickArbitraryLaneFunction (copy), ForceUpdate (copy), ReactFiberNewContextModule (copy), ContextProvider (copy)
+function Module.propagateContextChange(Return_, Context, Mask: number, Mask1: number)
+	-- upvalues: ClassComponent (copy), CreateUpdateFunction (copy), NoTimestamp (copy), PickArbitraryLaneFunction (copy), ForceUpdate (copy), Module (copy), ContextProvider (copy)
 	local Child = Return_.child
 	local Dependencies = nil
 	local Sibling = nil
@@ -169,7 +168,7 @@ function ReactFiberNewContextModule.propagateContextChange(Return_, Context, Mas
 				if Alternate ~= nil then
 					Alternate.lanes = bit32.bor(Alternate.lanes, Mask1)
 				end
-				ReactFiberNewContextModule.scheduleWorkOnParentPath(Child.return_, Mask1)
+				Module.scheduleWorkOnParentPath(Child.return_, Mask1)
 				Dependencies.lanes = bit32.bor(Dependencies.lanes, Mask1)
 				break
 			end
@@ -198,7 +197,7 @@ function ReactFiberNewContextModule.propagateContextChange(Return_, Context, Mas
 	end
 end
 
-function ReactFiberNewContextModule.prepareToReadContext(p1, p2, Callback: () -> ())
+function Module.prepareToReadContext(p1, p2, Callback: () -> ())
 	-- upvalues: v1 (ref), v2 (ref), Context (ref), IncludesSomeLaneFunction (copy)
 	v1 = p1
 	v2 = nil
@@ -213,49 +212,49 @@ function ReactFiberNewContextModule.prepareToReadContext(p1, p2, Callback: () ->
 	end
 end
 
-function ReactFiberNewContextModule.readContext(Context1, Enabled)
+function Module.readContext(Context1, Enabled)
 	-- upvalues: ReactGlobalsModule (copy), Flag (ref), Console (copy), Context (ref), Number (copy), EnableAllocationTrims (copy), v2 (ref), v1 (ref), Error1 (copy), NoLanes (copy), IsPrimaryRenderer (copy)
 	if ReactGlobalsModule.__DEV__ and Flag then
 		Console.error("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().")
 	end
 	if Context ~= Context1 and Enabled ~= false and Enabled ~= 0 then
-		local MAXSAFEINTEGER = nil
+		local MaxSafeInteger = nil
 		if typeof(Enabled) == "number" and Enabled ~= Number.MAX_SAFE_INTEGER then
-			MAXSAFEINTEGER = Enabled
+			MaxSafeInteger = Enabled
 		else
 			Context = Context1
-			MAXSAFEINTEGER = Number.MAX_SAFE_INTEGER
+			MaxSafeInteger = Number.MAX_SAFE_INTEGER
 		end
-		local Config = if EnableAllocationTrims then { context = Context1, observedBits = MAXSAFEINTEGER } else {
+		local Data = if EnableAllocationTrims then { context = Context1, observedBits = MaxSafeInteger } else {
 			next = nil,
 			context = Context1,
-			observedBits = MAXSAFEINTEGER
+			observedBits = MaxSafeInteger
 		}
 		
 		if v2 == nil then
 			if v1 == nil then
 				error(Error1.new("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo()."))
 			end
-			v2 = Config
+			v2 = Data
 			
 			if EnableAllocationTrims then
 				local Dependencies = v1.dependencies
 				
 				if Dependencies == nil then
-					v1.dependencies = { lanes = NoLanes, firstContext = Config }
+					v1.dependencies = { lanes = NoLanes, firstContext = Data }
 				else
 					Dependencies.lanes = NoLanes
-					Dependencies.firstContext = Config
+					Dependencies.firstContext = Data
 				end
 			else
-				v1.dependencies = { responders = nil, lanes = NoLanes, firstContext = Config }
+				v1.dependencies = { responders = nil, lanes = NoLanes, firstContext = Data }
 			end
 		else
-			v2.next = Config
-			v2 = Config
+			v2.next = Data
+			v2 = Data
 		end
 	end
 	return if IsPrimaryRenderer then Context1._currentValue else Context1._currentValue2
 end
 
-return ReactFiberNewContextModule
+return Module

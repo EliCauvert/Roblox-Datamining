@@ -1,4 +1,7 @@
-﻿local function createExtended()
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 14.8ms ]]
+
+local function createExtended()
 	return {
 		Black = {
 			Black_0 = { Transparency = 1, Color3 = Color3.fromRGB(0, 0, 0) },
@@ -245,7 +248,7 @@
 end
 
 return {
-	Tokens = function(p1: number)
+	Tokens = function(Scale: number)
 		return {
 			Ease = {
 				ExpressiveIn = { 0.25, 0, 0.5, -1 },
@@ -256,108 +259,108 @@ return {
 			},
 			Gap = {
 				None = 0,
-				Large = 16 * p1,
-				Medium = 12 * p1,
-				Small = 8 * p1,
-				XLarge = 20 * p1,
-				XSmall = 4 * p1,
-				XXLarge = 24 * p1,
-				XXSmall = 2 * p1
+				Large = 16 * Scale,
+				Medium = 12 * Scale,
+				Small = 8 * Scale,
+				XLarge = 20 * Scale,
+				XSmall = 4 * Scale,
+				XXLarge = 24 * Scale,
+				XXSmall = 2 * Scale
 			},
 			Gutter = {
 				None = 0,
-				Large = 16 * p1,
-				Medium = 12 * p1,
-				Small = 8 * p1,
-				XLarge = 20 * p1,
-				XXLarge = 24 * p1
+				Large = 16 * Scale,
+				Medium = 12 * Scale,
+				Small = 8 * Scale,
+				XLarge = 20 * Scale,
+				XXLarge = 24 * Scale
 			},
 			IconSize = {
-				Large = 24 * p1,
-				Medium = 20 * p1,
-				Small = 16 * p1,
-				XLarge = 28 * p1,
-				XSmall = 12 * p1,
-				XXLarge = 32 * p1
+				Large = 24 * Scale,
+				Medium = 20 * Scale,
+				Small = 16 * Scale,
+				XLarge = 28 * Scale,
+				XSmall = 12 * Scale,
+				XXLarge = 32 * Scale
 			},
 			InputSize = {
-				Large = 48 * p1,
-				Medium = 40 * p1,
-				Small = 32 * p1,
-				XSmall = 24 * p1
+				Large = 48 * Scale,
+				Medium = 40 * Scale,
+				Small = 32 * Scale,
+				XSmall = 24 * Scale
 			},
 			LetterSpacing = { Default = 0, Loose = 0.01, Tight = -0.01 },
 			Margin = {
 				None = 0,
-				Large = 48 * p1,
-				Medium = 24 * p1,
-				Small = 20 * p1
+				Large = 48 * Scale,
+				Medium = 24 * Scale,
+				Small = 20 * Scale
 			},
 			Padding = {
 				None = 0,
-				Large = 16 * p1,
-				Medium = 12 * p1,
-				Small = 8 * p1,
-				XLarge = 20 * p1,
-				XSmall = 4 * p1,
-				XXLarge = 24 * p1,
-				XXSmall = 2 * p1
+				Large = 16 * Scale,
+				Medium = 12 * Scale,
+				Small = 8 * Scale,
+				XLarge = 20 * Scale,
+				XSmall = 4 * Scale,
+				XXLarge = 24 * Scale,
+				XXSmall = 2 * Scale
 			},
-			Platform = { Base = 4, Rem = 8 * p1, Scale = 1 * p1 },
+			Platform = { Base = 4, Rem = 8 * Scale, Scale = 1 * Scale },
 			Radius = {
 				None = 0,
-				Circle = 9999 * p1,
-				Large = 16 * p1,
-				Medium = 8 * p1,
-				Small = 4 * p1,
-				XSmall = 2 * p1
+				Circle = 9999 * Scale,
+				Large = 16 * Scale,
+				Medium = 8 * Scale,
+				Small = 4 * Scale,
+				XSmall = 2 * Scale
 			},
 			Size = {
 				Size_0 = 0,
-				Size_50 = 2 * p1,
-				Size_100 = 4 * p1,
-				Size_150 = 6 * p1,
-				Size_200 = 8 * p1,
-				Size_250 = 10 * p1,
-				Size_300 = 12 * p1,
-				Size_350 = 14 * p1,
-				Size_400 = 16 * p1,
-				Size_450 = 18 * p1,
-				Size_500 = 20 * p1,
-				Size_550 = 22 * p1,
-				Size_600 = 24 * p1,
-				Size_700 = 28 * p1,
-				Size_800 = 32 * p1,
-				Size_850 = 34 * p1,
-				Size_900 = 36 * p1,
-				Size_1000 = 40 * p1,
-				Size_1100 = 44 * p1,
-				Size_1200 = 48 * p1,
-				Size_1300 = 52 * p1,
-				Size_1400 = 56 * p1,
-				Size_1500 = 60 * p1,
-				Size_1600 = 64 * p1,
-				Size_1700 = 68 * p1,
-				Size_1800 = 72 * p1,
-				Size_1900 = 76 * p1,
-				Size_2000 = 80 * p1,
-				Size_2100 = 84 * p1,
-				Size_2200 = 88 * p1,
-				Size_2300 = 92 * p1,
-				Size_2400 = 96 * p1,
-				Size_2500 = 100 * p1,
-				Size_2600 = 104 * p1,
-				Size_2700 = 108 * p1,
-				Size_2800 = 112 * p1,
-				Size_2900 = 116 * p1,
-				Size_3000 = 120 * p1
+				Size_50 = 2 * Scale,
+				Size_100 = 4 * Scale,
+				Size_150 = 6 * Scale,
+				Size_200 = 8 * Scale,
+				Size_250 = 10 * Scale,
+				Size_300 = 12 * Scale,
+				Size_350 = 14 * Scale,
+				Size_400 = 16 * Scale,
+				Size_450 = 18 * Scale,
+				Size_500 = 20 * Scale,
+				Size_550 = 22 * Scale,
+				Size_600 = 24 * Scale,
+				Size_700 = 28 * Scale,
+				Size_800 = 32 * Scale,
+				Size_850 = 34 * Scale,
+				Size_900 = 36 * Scale,
+				Size_1000 = 40 * Scale,
+				Size_1100 = 44 * Scale,
+				Size_1200 = 48 * Scale,
+				Size_1300 = 52 * Scale,
+				Size_1400 = 56 * Scale,
+				Size_1500 = 60 * Scale,
+				Size_1600 = 64 * Scale,
+				Size_1700 = 68 * Scale,
+				Size_1800 = 72 * Scale,
+				Size_1900 = 76 * Scale,
+				Size_2000 = 80 * Scale,
+				Size_2100 = 84 * Scale,
+				Size_2200 = 88 * Scale,
+				Size_2300 = 92 * Scale,
+				Size_2400 = 96 * Scale,
+				Size_2500 = 100 * Scale,
+				Size_2600 = 104 * Scale,
+				Size_2700 = 108 * Scale,
+				Size_2800 = 112 * Scale,
+				Size_2900 = 116 * Scale,
+				Size_3000 = 120 * Scale
 			},
 			Stroke = {
 				None = 0,
-				Standard = 1 * p1,
-				Thick = 1.5 * p1,
-				Thicker = 3 * p1,
-				Thin = 0.5 * p1
+				Standard = 1 * Scale,
+				Thick = 1.5 * Scale,
+				Thicker = 3 * Scale,
+				Thin = 0.5 * Scale
 			},
 			Time = {
 				Time_50 = 0.05,
@@ -373,47 +376,47 @@ return {
 				Time_1000 = 1
 			},
 			ToggleSize = {
-				Large = 28 * p1,
-				Medium = 24 * p1,
-				Small = 20 * p1,
-				XSmall = 16 * p1
+				Large = 28 * Scale,
+				Medium = 24 * Scale,
+				Small = 20 * Scale,
+				XSmall = 16 * Scale
 			}
 		}
 	end,
-	Typography = function(p1: number)
+	Typography = function(Scale: number)
 		return {
 			FontSize = {
-				FontSize_200 = 10 * p1,
-				FontSize_250 = 13 * p1,
-				FontSize_300 = 15 * p1,
-				FontSize_350 = 18 * p1,
-				FontSize_400 = 20 * p1,
-				FontSize_500 = 25 * p1,
-				FontSize_600 = 30 * p1,
-				FontSize_700 = 35 * p1,
-				FontSize_800 = 40 * p1,
-				FontSize_900 = 45 * p1,
-				FontSize_1000 = 50 * p1,
-				FontSize_1100 = 55 * p1,
-				FontSize_1200 = 60 * p1,
-				FontSize_1300 = 66 * p1,
-				FontSize_1400 = 71 * p1,
-				FontSize_1500 = 76 * p1,
-				FontSize_1600 = 81 * p1,
-				FontSize_1700 = 86 * p1,
-				FontSize_1800 = 91 * p1,
-				FontSize_1900 = 96 * p1,
-				FontSize_2000 = 101 * p1,
-				FontSize_2100 = 106 * p1,
-				FontSize_2200 = 111 * p1,
-				FontSize_2300 = 116 * p1,
-				FontSize_2400 = 121 * p1,
-				FontSize_2500 = 126 * p1,
-				FontSize_2600 = 131 * p1,
-				FontSize_2700 = 136 * p1,
-				FontSize_2800 = 141 * p1,
-				FontSize_2900 = 146 * p1,
-				FontSize_3000 = 151 * p1
+				FontSize_200 = 10 * Scale,
+				FontSize_250 = 13 * Scale,
+				FontSize_300 = 15 * Scale,
+				FontSize_350 = 18 * Scale,
+				FontSize_400 = 20 * Scale,
+				FontSize_500 = 25 * Scale,
+				FontSize_600 = 30 * Scale,
+				FontSize_700 = 35 * Scale,
+				FontSize_800 = 40 * Scale,
+				FontSize_900 = 45 * Scale,
+				FontSize_1000 = 50 * Scale,
+				FontSize_1100 = 55 * Scale,
+				FontSize_1200 = 60 * Scale,
+				FontSize_1300 = 66 * Scale,
+				FontSize_1400 = 71 * Scale,
+				FontSize_1500 = 76 * Scale,
+				FontSize_1600 = 81 * Scale,
+				FontSize_1700 = 86 * Scale,
+				FontSize_1800 = 91 * Scale,
+				FontSize_1900 = 96 * Scale,
+				FontSize_2000 = 101 * Scale,
+				FontSize_2100 = 106 * Scale,
+				FontSize_2200 = 111 * Scale,
+				FontSize_2300 = 116 * Scale,
+				FontSize_2400 = 121 * Scale,
+				FontSize_2500 = 126 * Scale,
+				FontSize_2600 = 131 * Scale,
+				FontSize_2700 = 136 * Scale,
+				FontSize_2800 = 141 * Scale,
+				FontSize_2900 = 146 * Scale,
+				FontSize_3000 = 151 * Scale
 			},
 			FontWeight = {
 				FontWeight_300 = "Light",
@@ -434,109 +437,109 @@ return {
 					LetterSpacing = 0,
 					LineHeight = 1.1,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal),
-					FontSize = 20 * p1
+					FontSize = 20 * Scale
 				},
 				BodyMedium = {
 					LetterSpacing = 0,
 					LineHeight = 1.111,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal),
-					FontSize = 18 * p1
+					FontSize = 18 * Scale
 				},
 				BodySmall = {
 					LetterSpacing = 0,
 					LineHeight = 1.2,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal),
-					FontSize = 15 * p1
+					FontSize = 15 * Scale
 				},
 				CaptionLarge = {
 					LetterSpacing = 0,
 					LineHeight = 1.111,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 18 * p1
+					FontSize = 18 * Scale
 				},
 				CaptionMedium = {
 					LetterSpacing = 0,
 					LineHeight = 1.2,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 15 * p1
+					FontSize = 15 * Scale
 				},
 				CaptionSmall = {
 					LetterSpacing = 0,
 					LineHeight = 1.077,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 13 * p1
+					FontSize = 13 * Scale
 				},
 				DisplayLarge = {
 					LetterSpacing = -0.01,
 					LineHeight = 0.951,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 101 * p1
+					FontSize = 101 * Scale
 				},
 				DisplayMedium = {
 					LetterSpacing = -0.01,
 					LineHeight = 0.958,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 71 * p1
+					FontSize = 71 * Scale
 				},
 				DisplaySmall = {
 					LetterSpacing = -0.01,
 					LineHeight = 0.96,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 50 * p1
+					FontSize = 50 * Scale
 				},
 				HeadingLarge = {
 					LetterSpacing = -0.01,
 					LineHeight = 0.971,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 35 * p1
+					FontSize = 35 * Scale
 				},
 				HeadingMedium = {
 					LetterSpacing = -0.01,
 					LineHeight = 1.067,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 30 * p1
+					FontSize = 30 * Scale
 				},
 				HeadingSmall = {
 					LetterSpacing = -0.01,
 					LineHeight = 0.96,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 25 * p1
+					FontSize = 25 * Scale
 				},
 				LabelLarge = {
 					LetterSpacing = 0,
 					LineHeight = 0.8,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 20 * p1
+					FontSize = 20 * Scale
 				},
 				LabelMedium = {
 					LetterSpacing = 0,
 					LineHeight = 0.778,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 18 * p1
+					FontSize = 18 * Scale
 				},
 				LabelSmall = {
 					LetterSpacing = 0,
 					LineHeight = 0.8,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
-					FontSize = 15 * p1
+					FontSize = 15 * Scale
 				},
 				TitleLarge = {
 					LetterSpacing = 0,
 					LineHeight = 1.1,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 20 * p1
+					FontSize = 20 * Scale
 				},
 				TitleMedium = {
 					LetterSpacing = 0,
 					LineHeight = 1.111,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 18 * p1
+					FontSize = 18 * Scale
 				},
 				TitleSmall = {
 					LetterSpacing = 0,
 					LineHeight = 1.2,
 					Font = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal),
-					FontSize = 15 * p1
+					FontSize = 15 * Scale
 				}
 			}
 		}

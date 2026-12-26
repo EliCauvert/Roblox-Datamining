@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -19,8 +22,6 @@ function Controllable.init(p1)
 		-- upvalues: p1 (copy)
 		if IsDisabled then
 			p1.stateTable.events.Disable()
-			
-			return
 		else
 			p1.stateTable.events.Enable()
 		end
@@ -96,27 +97,33 @@ function Controllable.render(p1)
 	if Selectable == nil then
 		Selectable = true
 	end
-	return RoactModule.createElement(ControlComponent.component, CryoModule.Dictionary.join(p1.props, ControlComponent.props or {}, {
+	local JoinResult = CryoModule.Dictionary.join(p1.props, ControlComponent.props or {}, {
 		Selectable = Selectable,
 		Active = not p1.props.isDisabled,
 		[RoactModule.Event.MouseEnter] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), p1 (copy), ControlComponent (copy), RoactModule (upval)
-			if UserInteractionEnabled then
-				p1.stateTable.events.StartHover()
-				
-				return if ControlComponent.props[RoactModule.Event.MouseEnter] == nil then nil else ControlComponent.props[RoactModule.Event.MouseEnter](...)
-			else
+			if not UserInteractionEnabled then
 				return nil
+			end
+			p1.stateTable.events.StartHover()
+			
+			if ControlComponent.props[RoactModule.Event.MouseEnter] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.MouseEnter](...)
 			end
 		end,
 		[RoactModule.Event.MouseLeave] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), p1 (copy), ControlComponent (copy), RoactModule (upval)
-			if UserInteractionEnabled then
-				p1.stateTable.events.EndHover()
-				
-				return if ControlComponent.props[RoactModule.Event.MouseLeave] == nil then nil else ControlComponent.props[RoactModule.Event.MouseLeave](...)
-			else
+			if not UserInteractionEnabled then
 				return nil
+			end
+			p1.stateTable.events.EndHover()
+			
+			if ControlComponent.props[RoactModule.Event.MouseLeave] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.MouseLeave](...)
 			end
 		end,
 		[RoactModule.Event.InputBegan] = function(...)
@@ -129,7 +136,11 @@ function Controllable.render(p1)
 			if Selected.UserInputType == Enum.UserInputType.MouseButton1 or Selected.UserInputType == Enum.UserInputType.Touch or Selected.KeyCode == Enum.KeyCode.ButtonA then
 				p1.stateTable.events.OnPressed()
 			end
-			return if ControlComponent.props[RoactModule.Event.InputBegan] == nil then nil else ControlComponent.props[RoactModule.Event.InputBegan](...)
+			if ControlComponent.props[RoactModule.Event.InputBegan] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.InputBegan](...)
+			end
 		end,
 		[RoactModule.Event.InputEnded] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), p1 (copy), ControlComponent (copy), RoactModule (upval)
@@ -143,31 +154,47 @@ function Controllable.render(p1)
 			elseif Selected.UserInputType == Enum.UserInputType.Touch or Selected.KeyCode == Enum.KeyCode.ButtonA or Selected.UserInputType == Enum.UserInputType.MouseMovement then
 				p1.stateTable.events.OnReleased()
 			end
-			return if ControlComponent.props[RoactModule.Event.InputEnded] == nil then nil else ControlComponent.props[RoactModule.Event.InputEnded](...)
+			if ControlComponent.props[RoactModule.Event.InputEnded] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.InputEnded](...)
+			end
 		end,
 		[RoactModule.Event.SelectionGained] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), p1 (copy), ControlComponent (copy), RoactModule (upval)
-			if UserInteractionEnabled then
-				p1.stateTable.events.OnSelectionGained()
-				
-				return if ControlComponent.props[RoactModule.Event.SelectionGained] == nil then nil else ControlComponent.props[RoactModule.Event.SelectionGained](...)
-			else
+			if not UserInteractionEnabled then
 				return nil
+			end
+			p1.stateTable.events.OnSelectionGained()
+			
+			if ControlComponent.props[RoactModule.Event.SelectionGained] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.SelectionGained](...)
 			end
 		end,
 		[RoactModule.Event.SelectionLost] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), p1 (copy), ControlComponent (copy), RoactModule (upval)
-			if UserInteractionEnabled then
-				p1.stateTable.events.OnSelectionLost()
-				
-				return if ControlComponent.props[RoactModule.Event.SelectionLost] == nil then nil else ControlComponent.props[RoactModule.Event.SelectionLost](...)
-			else
+			if not UserInteractionEnabled then
 				return nil
+			end
+			p1.stateTable.events.OnSelectionLost()
+			
+			if ControlComponent.props[RoactModule.Event.SelectionLost] == nil then
+				return nil
+			else
+				return ControlComponent.props[RoactModule.Event.SelectionLost](...)
 			end
 		end,
 		[RoactModule.Event.Activated] = function(...)
 			-- upvalues: UserInteractionEnabled (copy), ControlComponent (copy), RoactModule (upval), p1 (copy), ControlStateModule (upval)
-			return if UserInteractionEnabled and (ControlComponent.props[RoactModule.Event.Activated] and p1.state.currentState ~= ControlStateModule.Disabled and p1.isMounted) then ControlComponent.props[RoactModule.Event.Activated](...) else nil
+			if not UserInteractionEnabled then
+				return nil
+			elseif ControlComponent.props[RoactModule.Event.Activated] and p1.state.currentState ~= ControlStateModule.Disabled and p1.isMounted then
+				return ControlComponent.props[RoactModule.Event.Activated](...)
+			else
+				return nil
+			end
 		end,
 		[RoactModule.Ref] = ControlComponent.props.forwardedRef,
 		forwardedRef = CryoModule.None,
@@ -176,7 +203,9 @@ function Controllable.render(p1)
 		onStateChanged = CryoModule.None,
 		[RoactModule.Children] = CryoModule.None,
 		controlComponent = CryoModule.None
-	}), ControlComponent.children)
+	})
+	
+	return RoactModule.createElement(ControlComponent.component, JoinResult, ControlComponent.children)
 end
 
 function Controllable.didMount(p1)

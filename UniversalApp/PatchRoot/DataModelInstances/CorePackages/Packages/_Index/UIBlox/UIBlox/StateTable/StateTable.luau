@@ -1,73 +1,71 @@
-﻿local CryoModule = require(script.Parent.Parent.Parent.Cryo)
-local StateTableModule = {}
-StateTableModule.__index = StateTableModule
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
 
-local function _(p1, p2)
-	local ValueType = typeof(p1)
-	assert(ValueType == "string" or ValueType == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", p2, tostring(p1), ValueType))
+local CryoModule = require(script.Parent.Parent.Parent.Cryo)
+local Module = {}
+Module.__index = Module
+
+local function validateStateTableItem(CurrentState, Str) --[[ Line: 9 | Recovered 5 calls inlined by the compiler ]]
+	local ValueType = typeof(CurrentState)
+	assert(ValueType == "string" or ValueType == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", Str, tostring(CurrentState), ValueType))
 end
 
-function StateTableModule.new(Name, CurrentState, p1, List)
-	-- upvalues: StateTableModule (copy)
+function Module.new(Name, CurrentState, p1, List)
+	-- upvalues: Module (copy), validateStateTableItem (copy)
 	assert(typeof(Name) == "string", "name must be a string")
 	assert(#Name > 0, "name must not be an empty string")
-	local ValueType = typeof(CurrentState)
-	assert(ValueType == "string" or ValueType == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", "initialState", tostring(CurrentState), ValueType))
+	validateStateTableItem(CurrentState, "initialState")
 	assert(p1 == nil or typeof(p1) == "table", "initialContext must be a table or nil")
 	assert(typeof(List) == "table", "transitionTable must be a table")
 	assert(typeof(List[CurrentState]) == "table", "initialState must be present in transitionTable")
-	local t = {}
-	setmetatable(t, StateTableModule)
-	t.name = Name
-	t.currentState = CurrentState
-	t.currentContext = p1 or {}
-	t.transitionTable = {}
-	t.events = {}
+	local T = {}
+	setmetatable(T, Module)
+	T.name = Name
+	T.currentState = CurrentState
+	T.currentContext = p1 or {}
+	T.transitionTable = {}
+	T.events = {}
 	
-	for i1, value1 in pairs(List) do
-		local ValueType1 = typeof(i1)
-		assert(ValueType1 == "string" or ValueType1 == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", "state", tostring(i1), ValueType1))
-		assert(typeof(value1) == "table", string.format("state '%s' must map to a table", (tostring(i1))))
-		local t1 = {}
+	for i1, Value1 in pairs(List) do
+		validateStateTableItem(i1, "state")
+		assert(typeof(Value1) == "table", string.format("state '%s' must map to a table", (tostring(i1))))
+		local T1 = {}
 		
-		for i, value in pairs(value1) do
-			local ValueType2 = typeof(i)
-			assert(ValueType2 == "string" or ValueType2 == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", "event", tostring(i), ValueType2))
-			assert(typeof(value) == "table", string.format("event '%s' must map to a table", (tostring(i))))
-			local NextState = value.nextState
-			local Action = value.action
+		for i, Value in pairs(Value1) do
+			validateStateTableItem(i, "event")
+			assert(typeof(Value) == "table", string.format("event '%s' must map to a table", (tostring(i))))
+			local NextState = Value.nextState
+			local Action = Value.action
 			
 			if NextState ~= nil then
-				local ValueType3 = typeof(NextState)
-				assert(ValueType3 == "string" or ValueType3 == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", "nextState", tostring(NextState), ValueType3))
+				validateStateTableItem(NextState, "nextState")
 				assert(List[NextState] ~= nil, string.format("nextState '%s' does not exist in transitionTable", (tostring(NextState))))
 			end
 			assert(Action == nil or typeof(Action) == "function", "action must be a function")
-			t1[i] = value
+			T1[i] = Value
 			
-			if t.events[i] == nil then
-				t.events[i] = function(p2)
-					-- upvalues: t (copy), i (copy)
-					return t:handleEvent(i, p2)
+			if T.events[i] == nil then
+				T.events[i] = function(p2)
+					-- upvalues: T (copy), i (copy)
+					return T:handleEvent(i, p2)
 				end
 			end
 		end
-		t.transitionTable[i1] = t1
+		T.transitionTable[i1] = T1
 	end
-	setmetatable(t.events, {
+	setmetatable(T.events, {
 		__index = function(_, p2)
-			-- upvalues: t (copy)
-			error(string.format("'%s' is not a valid event in StateTable '%s'", tostring(p2), t.name), 2)
+			-- upvalues: T (copy)
+			error(string.format("'%s' is not a valid event in StateTable '%s'", tostring(p2), T.name), 2)
 		end
 	})
 	
-	return t
+	return T
 end
 
-function StateTableModule:handleEvent(p2, p3)
-	-- upvalues: CryoModule (copy)
-	local ValueType = typeof(p2)
-	assert(ValueType == "string" or ValueType == "userdata", string.format("%s '%s' must be a string or userdata but is a %s", "event", tostring(p2), ValueType))
+function Module:handleEvent(p2, p3)
+	-- upvalues: CryoModule (copy), validateStateTableItem (copy)
+	validateStateTableItem(p2, "event")
 	assert(p3 == nil or typeof(p3) == "table", "args must be nil or valid table")
 	local CurrentState = self.currentState
 	local Transition = self.transitionTable[CurrentState]
@@ -80,7 +78,8 @@ function StateTableModule:handleEvent(p2, p3)
 		local CurrentContext = self.currentContext
 		
 		if ActionFunction ~= nil then
-			CurrentContext = CryoModule.Dictionary.join(self.currentContext, ActionFunction(CurrentState, NextState, p3, self.currentContext) or {})
+			local ActionResult = ActionFunction(CurrentState, NextState, p3, self.currentContext) or {}
+			CurrentContext = CryoModule.Dictionary.join(self.currentContext, ActionResult)
 			self.currentContext = CurrentContext
 		end
 		self.currentState = NextState
@@ -91,9 +90,9 @@ function StateTableModule:handleEvent(p2, p3)
 	end
 end
 
-function StateTableModule:onStateChange(StateChangeHandler)
+function Module:onStateChange(StateChangeHandler)
 	assert(StateChangeHandler == nil or typeof(StateChangeHandler) == "function", "stateChangeHandler must be nil or a function")
 	self.stateChangeHandler = StateChangeHandler
 end
 
-return StateTableModule
+return Module

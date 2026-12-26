@@ -1,3 +1,6 @@
-﻿return function(p1: number): number
-	return p1 < 540 and p1 or 540
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(A: number): number
+	return A < 540 and A or 540
 end

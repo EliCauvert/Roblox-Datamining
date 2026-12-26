@@ -1,4 +1,7 @@
-﻿local Kind = require(script.Parent.kinds).Kind
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
+
+local Kind = require(script.Parent.kinds).Kind
 local Callback = nil
 local Callback1 = nil
 local Callback3 = nil

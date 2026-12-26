@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
@@ -13,10 +16,10 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), WrapFunction (copy), GetFragmentQueryDocument (copy)
-	local self = setmetatable({}, Module)
-	self.getFragmentDoc = WrapFunction(GetFragmentQueryDocument)
+	local Meta = setmetatable({}, Module)
+	Meta.getFragmentDoc = WrapFunction(GetFragmentQueryDocument)
 	
-	return self
+	return Meta
 end
 
 function Module:read(_)

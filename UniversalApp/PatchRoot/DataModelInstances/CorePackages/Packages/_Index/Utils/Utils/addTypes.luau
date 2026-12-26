@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
@@ -16,22 +19,22 @@ return {
 		local Config = p1:toConfig()
 		local NewMap = Map.new()
 		
-		for _, _type in Config.types do
-			NewMap:set(_type.name, _type)
+		for _, Type in Config.types do
+			NewMap:set(Type.name, Type)
 		end
-		local t = {}
+		local T = {}
 		
-		for _, directive in Config.directives do
-			t[tostring(directive.name)] = directive
+		for _, Directive in Config.directives do
+			T[tostring(Directive.name)] = Directive
 		end
-		for _, value in List do
-			if Boolean.toJSBoolean(IsNamedTypeFunction(value)) then
-				NewMap:set(value.name, value)
-			elseif Boolean.toJSBoolean(IsDirectiveFunction(value)) then
-				t[value.name] = value
+		for _, Value in List do
+			if Boolean.toJSBoolean(IsNamedTypeFunction(Value)) then
+				NewMap:set(Value.name, Value)
+			elseif Boolean.toJSBoolean(IsDirectiveFunction(Value)) then
+				T[Value.name] = Value
 			end
 		end
-		local RewireTypesResult = RewireTypesFunction(NewMap, (Object.values(t)))
+		local RewireTypesResult = RewireTypesFunction(NewMap, (Object.values(T)))
 		local TypeMap = RewireTypesResult.typeMap
 		
 		return GraphQLSchema.new(Object.assign({}, Config, {

@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 22.7ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local AutolinkInlineParserModule = require(CommonMark.internal.inline.AutolinkInlineParser)
 local BackslashInlineParserModule = require(CommonMark.internal.inline.BackslashInlineParser)
 local BackticksInlineParserModule = require(CommonMark.internal.inline.BackticksInlineParser)
@@ -29,75 +32,71 @@ local StaggeredDelimiterProcessorModule = require(CommonMark.internal.StaggeredD
 local _ = string.byte
 local GsubFunction = string.gsub
 local SubFunction = string.sub
-local END = ScannerModule.END
-local InlineParserImplModule = {}
-InlineParserImplModule.__index = InlineParserImplModule
+local End = ScannerModule.END
+local Module = {}
+Module.__index = Module
 local Frozen = table.freeze({
 	"Code", "HtmlInline", "Autolink", "Entity", "BackslashEscape", "Emphasis",
 	"Link", "Image", "HardLineBreak"
 })
 local Tbl = {}
 
-for _, value in ipairs(Frozen) do
-	Tbl[value] = true
+for _, Value in ipairs(Frozen) do
+	Tbl[Value] = true
 end
 table.freeze(Tbl)
 
-function InlineParserImplModule.getDefaultInlineTypes()
+function Module.getDefaultInlineTypes()
 	-- upvalues: Frozen (copy)
 	return Frozen
 end
 
-function InlineParserImplModule.checkEnabledInlineTypes(List)
+function Module.checkEnabledInlineTypes(List)
 	-- upvalues: Tbl (copy), Frozen (copy)
-	for _, value in ipairs(List) do
-		if not Tbl[value] then
-			error(`Can't enable inline type {value}, possible options are: [{table.concat(Frozen, ", ")}]`)
+	for _, Value in ipairs(List) do
+		if not Tbl[Value] then
+			error(`Can't enable inline type {Value}, possible options are: [{table.concat(Frozen, ", ")}]`)
 		end
 	end
 end
 
 local function calculateEnabledInlineTypes(_context)
-	-- upvalues: Tbl (copy), InlineParserImplModule (copy)
+	-- upvalues: Tbl (copy), Module (copy)
 	local GetEnabledInlineTypesFunction = _context.getEnabledInlineTypes
 	local EnabledInlineTypes = if GetEnabledInlineTypesFunction == nil then nil else GetEnabledInlineTypesFunction(_context)
 	
 	if EnabledInlineTypes == nil then
 		return Tbl
 	end
-	InlineParserImplModule.checkEnabledInlineTypes(EnabledInlineTypes)
-	local t = {}
+	Module.checkEnabledInlineTypes(EnabledInlineTypes)
+	local T = {}
 	
-	for _, enabledInlineType in ipairs(EnabledInlineTypes) do
-		t[enabledInlineType] = true
+	for _, EnabledInlineType in ipairs(EnabledInlineTypes) do
+		T[EnabledInlineType] = true
 	end
-	return t
+	return T
 end
 
-local function _(Key: number, p1, p2)
-	p2[Key] = p1
+local function addDelimiterProcessorForChar(OpeningCharacter: number, p1, NewResults) --[[ Line: 206 | Recovered 3 calls inlined by the compiler ]]
+	local NewResult = NewResults[OpeningCharacter]
+	NewResults[OpeningCharacter] = p1
 	
-	if p2[Key] ~= nil then
-		error(`Delimiter processor conflict with delimiter char '{string.char(Key)}'`)
+	if NewResult ~= nil then
+		error(`Delimiter processor conflict with delimiter char '{string.char(OpeningCharacter)}'`)
 	end
 end
 
 local function addDelimiterProcessors(List, NewResults)
-	-- upvalues: StaggeredDelimiterProcessorModule (copy)
-	for _, value in ipairs(List) do
-		local OpeningCharacter: number = value:getOpeningCharacter()
-		local ClosingCharacter: number = value:getClosingCharacter()
+	-- upvalues: StaggeredDelimiterProcessorModule (copy), addDelimiterProcessorForChar (copy)
+	for _, Value in ipairs(List) do
+		local OpeningCharacter: number = Value:getOpeningCharacter()
+		local ClosingCharacter: number = Value:getClosingCharacter()
 		
 		if OpeningCharacter == ClosingCharacter then
 			local NewResult = NewResults[OpeningCharacter]
 			
 			if NewResult == nil or NewResult:getOpeningCharacter() ~= NewResult:getClosingCharacter() then
-				NewResults[OpeningCharacter] = value
-				
-				if NewResults[OpeningCharacter] ~= nil then
-					error(`Delimiter processor conflict with delimiter char '{string.char(OpeningCharacter)}'`)
-					continue
-				end
+				addDelimiterProcessorForChar(OpeningCharacter, Value, NewResults)
 			else
 				local NewResult1 = nil
 				if getmetatable(NewResult) == StaggeredDelimiterProcessorModule then
@@ -106,61 +105,52 @@ local function addDelimiterProcessors(List, NewResults)
 					NewResult1 = StaggeredDelimiterProcessorModule.new(OpeningCharacter)
 					NewResult1:add(NewResult)
 				end
-				NewResult1:add(value)
+				NewResult1:add(Value)
 				NewResults[OpeningCharacter] = NewResult1
-				continue
 			end
 		else
-			NewResults[OpeningCharacter] = value
-			
-			if NewResults[OpeningCharacter] ~= nil then
-				error(`Delimiter processor conflict with delimiter char '{string.char(OpeningCharacter)}'`)
-			end
-			NewResults[ClosingCharacter] = value
-			
-			if NewResults[ClosingCharacter] ~= nil then
-				error(`Delimiter processor conflict with delimiter char '{string.char(ClosingCharacter)}'`)
-			end
+			addDelimiterProcessorForChar(OpeningCharacter, Value, NewResults)
+			addDelimiterProcessorForChar(ClosingCharacter, Value, NewResults)
 		end
 	end
 end
 
 local function calculateDelimiterProcessors(CustomDelimiterProcessors, _enabledInlineTypes)
 	-- upvalues: addDelimiterProcessors (copy), EmphasisDelimiterProcessorModule (copy)
-	local t = {}
+	local T = {}
 	
 	if _enabledInlineTypes.Emphasis then
 		addDelimiterProcessors({
 			EmphasisDelimiterProcessorModule.new(42),
 			EmphasisDelimiterProcessorModule.new(95)
-		}, t)
+		}, T)
 	end
-	addDelimiterProcessors(CustomDelimiterProcessors, t)
+	addDelimiterProcessors(CustomDelimiterProcessors, T)
 	
-	return t
+	return T
 end
 
-local _ = function(List, p1)
-	local t = {}
+local function calculateLinkMarkers(CustomLinkMarkers, _enabledInlineTypes) --[[ Line: 268 | Recovered 1 call inlined by the compiler ]]
+	local T = {}
 	
-	for i in pairs(List) do
-		t[i] = true
+	for CustomLinkMarker in pairs(CustomLinkMarkers) do
+		T[CustomLinkMarker] = true
 	end
-	if p1.Image then
-		t[33] = true
+	if _enabledInlineTypes.Image then
+		T[33] = true
 	end
-	return t
+	return T
 end
 
 local function calculateSpecialCharacters(Tbl, DelimiterProcessors, InlineContentParserFactories, BracketsEnabled)
 	local Copy = table.clone(Tbl)
 	
-	for delimiterProcessor in pairs(DelimiterProcessors) do
-		Copy[delimiterProcessor] = true
+	for DelimiterProcessor in pairs(DelimiterProcessors) do
+		Copy[DelimiterProcessor] = true
 	end
-	for _, inlineContentParserFactory in ipairs(InlineContentParserFactories) do
-		for triggerCharacter in pairs(inlineContentParserFactory:getTriggerCharacters()) do
-			Copy[triggerCharacter] = true
+	for _, InlineContentParserFactory in ipairs(InlineContentParserFactories) do
+		for TriggerCharacter in pairs(InlineContentParserFactory:getTriggerCharacters()) do
+			Copy[TriggerCharacter] = true
 		end
 	end
 	if BracketsEnabled then
@@ -173,39 +163,31 @@ local function calculateSpecialCharacters(Tbl, DelimiterProcessors, InlineConten
 	return Copy
 end
 
-function InlineParserImplModule.new(_context)
-	-- upvalues: InlineParserImplModule (copy), calculateEnabledInlineTypes (copy), calculateDelimiterProcessors (copy), IntegerModule (copy), calculateSpecialCharacters (copy)
-	local self = setmetatable({
+function Module.new(_context)
+	-- upvalues: Module (copy), calculateEnabledInlineTypes (copy), calculateDelimiterProcessors (copy), IntegerModule (copy), calculateSpecialCharacters (copy), calculateLinkMarkers (copy)
+	local Meta = setmetatable({
 		_nestingDepths = {},
 		_delimiterIndexes = {},
 		_disallowWalked = {}
-	}, InlineParserImplModule)
-	self._context = _context
+	}, Module)
+	Meta._context = _context
 	local EnabledInlineTypes = calculateEnabledInlineTypes(_context)
-	self._enabledInlineTypes = EnabledInlineTypes
+	Meta._enabledInlineTypes = EnabledInlineTypes
 	local CustomLinkProcessors = _context:getCustomLinkProcessors()
 	local CustomLinkMarkers = _context:getCustomLinkMarkers()
-	self._bracketsEnabled = EnabledInlineTypes.Link == true or (EnabledInlineTypes.Image == true or (#CustomLinkProcessors > 0 or next(CustomLinkMarkers) ~= nil))
-	self._inlineContentParserFactories = self:calculateInlineContentParserFactories(_context:getCustomInlineContentParserFactories())
-	self._delimiterProcessors = calculateDelimiterProcessors(_context:getCustomDelimiterProcessors(), EnabledInlineTypes)
-	self._linkProcessors = self:calculateLinkProcessors(CustomLinkProcessors)
-	local _linkMarkers = {}
+	Meta._bracketsEnabled = EnabledInlineTypes.Link == true or (EnabledInlineTypes.Image == true or (#CustomLinkProcessors > 0 or next(CustomLinkMarkers) ~= nil))
+	Meta._inlineContentParserFactories = Meta:calculateInlineContentParserFactories(_context:getCustomInlineContentParserFactories())
+	Meta._delimiterProcessors = calculateDelimiterProcessors(_context:getCustomDelimiterProcessors(), EnabledInlineTypes)
+	Meta._linkProcessors = Meta:calculateLinkProcessors(CustomLinkProcessors)
+	Meta._linkMarkers = calculateLinkMarkers(CustomLinkMarkers, EnabledInlineTypes)
+	Meta._maxInlineNesting = _context:getMaxInlineNesting()
+	Meta._limitInlineNesting = Meta._maxInlineNesting ~= IntegerModule.MAX_VALUE
+	Meta._specialCharacters = calculateSpecialCharacters(Meta._linkMarkers, Meta._delimiterProcessors, Meta._inlineContentParserFactories, Meta._bracketsEnabled)
 	
-	for customLinkMarker in pairs(CustomLinkMarkers) do
-		_linkMarkers[customLinkMarker] = true
-	end
-	if EnabledInlineTypes.Image then
-		_linkMarkers[33] = true
-	end
-	self._linkMarkers = _linkMarkers
-	self._maxInlineNesting = _context:getMaxInlineNesting()
-	self._limitInlineNesting = self._maxInlineNesting ~= IntegerModule.MAX_VALUE
-	self._specialCharacters = calculateSpecialCharacters(self._linkMarkers, self._delimiterProcessors, self._inlineContentParserFactories, self._bracketsEnabled)
-	
-	return self
+	return Meta
 end
 
-function InlineParserImplModule:calculateInlineContentParserFactories(Tbl)
+function Module:calculateInlineContentParserFactories(Tbl)
 	-- upvalues: BackslashInlineParserModule (copy), BackticksInlineParserModule (copy), EntityInlineParserModule (copy), AutolinkInlineParserModule (copy), HtmlInlineParserModule (copy)
 	local Copy = table.clone(Tbl)
 	local EnabledInlineTypes = self._enabledInlineTypes
@@ -228,7 +210,7 @@ function InlineParserImplModule:calculateInlineContentParserFactories(Tbl)
 	return Copy
 end
 
-function InlineParserImplModule:calculateLinkProcessors(Tbl)
+function Module:calculateLinkProcessors(Tbl)
 	-- upvalues: CoreLinkProcessorModule (copy)
 	local Copy = table.clone(Tbl)
 	local EnabledInlineTypes = self._enabledInlineTypes
@@ -239,46 +221,46 @@ function InlineParserImplModule:calculateLinkProcessors(Tbl)
 	return Copy
 end
 
-function InlineParserImplModule.createInlineContentParsers(p2)
-	local t = {}
+function Module.createInlineContentParsers(p1)
+	local T = {}
 	
-	for _, inlineContentParserFactory in ipairs(p2._inlineContentParserFactories) do
-		local CreateResult = inlineContentParserFactory:create()
+	for _, InlineContentParserFactory in ipairs(p1._inlineContentParserFactories) do
+		local CreateResult = InlineContentParserFactory:create()
 		
-		for triggerCharacter in pairs(inlineContentParserFactory:getTriggerCharacters()) do
-			local List = t[triggerCharacter]
+		for TriggerCharacter in pairs(InlineContentParserFactory:getTriggerCharacters()) do
+			local List = T[TriggerCharacter]
 			
 			if List == nil then
 				List = {}
-				t[triggerCharacter] = List
+				T[TriggerCharacter] = List
 			end
 			table.insert(List, CreateResult)
 		end
 	end
-	return t
+	return T
 end
 
-function InlineParserImplModule:scanner()
+function Module:scanner()
 	return self._scanner
 end
 
-function InlineParserImplModule:parse(p3, p4)
-	self:reset(p3)
+function Module:parse(p2, p3)
+	self:reset(p2)
 	while true do
 		local ParseInlineResult = self:parseInline()
 		if ParseInlineResult == nil then break end
-		for _, value in ipairs(ParseInlineResult) do
-			p4:appendChild(value)
+		for _, Value in ipairs(ParseInlineResult) do
+			p3:appendChild(Value)
 		end
 	end
 	self:processDelimiters(nil)
-	self:mergeChildTextNodes(p4)
+	self:mergeChildTextNodes(p3)
 end
 
-function InlineParserImplModule:reset(p5)
+function Module:reset(p4)
 	-- upvalues: ScannerModule (copy)
-	self._scanner = ScannerModule.of(p5)
-	self._includeSourceSpans = #p5:getSourceSpans() > 0
+	self._scanner = ScannerModule.of(p4)
+	self._includeSourceSpans = #p4:getSourceSpans() > 0
 	self._trailingSpaces = 0
 	self._lastDelimiter = nil
 	self._lastBracket = nil
@@ -289,16 +271,16 @@ function InlineParserImplModule:reset(p5)
 	self._inlineParsers = self:createInlineContentParsers()
 end
 
-function InlineParserImplModule:text(p5)
+function Module:text(p4)
 	-- upvalues: NodesModule (copy)
-	local TextResult = NodesModule.Text(p5:getContent())
-	TextResult:setSourceSpans(p5:getSourceSpans())
+	local TextResult = NodesModule.Text(p4:getContent())
+	TextResult:setSourceSpans(p4:getSourceSpans())
 	
 	return TextResult
 end
 
-function InlineParserImplModule:parseInline()
-	-- upvalues: END (copy)
+function Module:parseInline()
+	-- upvalues: End (copy)
 	local Scanner = self._scanner
 	local PeekResult = Scanner:peek()
 	
@@ -311,7 +293,7 @@ function InlineParserImplModule:parseInline()
 	if PeekResult == 10 then
 		return { self:parseLineBreak() }
 	end
-	if PeekResult == END then
+	if PeekResult == End then
 		return nil
 	end
 	if self._linkMarkers[PeekResult] then
@@ -332,12 +314,11 @@ function InlineParserImplModule:parseInline()
 		local PositionResult = Scanner:position()
 		local TryParseResult = nil
 		
-		for _, value in ipairs(InlineParser) do
-			TryParseResult = value:tryParse(self)
+		for _, Value in ipairs(InlineParser) do
+			TryParseResult = Value:tryParse(self)
 			
 			if TryParseResult == nil then
 				Scanner:setPosition(PositionResult)
-				continue
 			else
 				local Node = TryParseResult:getNode()
 				Scanner:setPosition(TryParseResult:getPosition())
@@ -361,7 +342,7 @@ function InlineParserImplModule:parseInline()
 	return { self:parseText() }
 end
 
-function InlineParserImplModule:parseDelimiters(DelimiterProcessor, PeekResult)
+function Module:parseDelimiters(DelimiterProcessor, PeekResult)
 	-- upvalues: DelimiterModule (copy)
 	local ScanDelimitersResult = self:scanDelimiters(DelimiterProcessor, PeekResult)
 	
@@ -380,7 +361,7 @@ function InlineParserImplModule:parseDelimiters(DelimiterProcessor, PeekResult)
 	return Characters
 end
 
-function InlineParserImplModule:parseOpenBracket()
+function Module:parseOpenBracket()
 	-- upvalues: BracketModule (copy)
 	local Scanner = self._scanner
 	local PositionResult = Scanner:position()
@@ -392,7 +373,7 @@ function InlineParserImplModule:parseOpenBracket()
 	return TextResult
 end
 
-function InlineParserImplModule:parseLinkMarker()
+function Module:parseLinkMarker()
 	-- upvalues: BracketModule (copy)
 	local Scanner = self._scanner
 	local PositionResult = Scanner:position()
@@ -411,7 +392,7 @@ function InlineParserImplModule:parseLinkMarker()
 	end
 end
 
-function InlineParserImplModule:parseCloseBracket()
+function Module:parseCloseBracket()
 	local Scanner = self._scanner
 	local PositionResult = Scanner:position()
 	Scanner:next()
@@ -438,7 +419,7 @@ function InlineParserImplModule:parseCloseBracket()
 	end
 end
 
-function InlineParserImplModule:parseLinkOrImage(LastBracket, PositionResult)
+function Module:parseLinkOrImage(LastBracket, PositionResult)
 	-- upvalues: LinkResultModule (copy)
 	local Scanner = self._scanner
 	local ParseLinkInfoResult = self:parseLinkInfo(LastBracket, PositionResult)
@@ -451,8 +432,8 @@ function InlineParserImplModule:parseLinkOrImage(LastBracket, PositionResult)
 	local Position = nil
 	local IsIncludeMarker = nil
 	
-	for _, linkProcessor in ipairs(self._linkProcessors) do
-		local ProcessResult = linkProcessor:process(ParseLinkInfoResult, Scanner, self._context)
+	for _, LinkProcessor in ipairs(self._linkProcessors) do
+		local ProcessResult = LinkProcessor:process(ParseLinkInfoResult, Scanner, self._context)
 		
 		if ProcessResult == nil then
 			Scanner:setPosition(PositionResult1)
@@ -477,19 +458,19 @@ function InlineParserImplModule:parseLinkOrImage(LastBracket, PositionResult)
 	return nil
 end
 
-local Module = {}
-Module.__index = Module
-
-function Module.new(Destination, Title)
-	-- upvalues: Module (copy)
-	return (setmetatable({ destination = Destination, title = Title }, Module))
-end
-
 local Module1 = {}
 Module1.__index = Module1
 
-function Module1.new(MarkerNode, BracketNode, Scanner, ContentPosition, TextEnd, _label, _destination, _title, PositionResult)
+function Module1.new(Destination, Title)
 	-- upvalues: Module1 (copy)
+	return (setmetatable({ destination = Destination, title = Title }, Module1))
+end
+
+local Module2 = {}
+Module2.__index = Module2
+
+function Module2.new(MarkerNode, BracketNode, Scanner, ContentPosition, TextEnd, _label, _destination, _title, PositionResult)
+	-- upvalues: Module2 (copy)
 	return (setmetatable({
 		_text = nil,
 		_marker = MarkerNode,
@@ -501,18 +482,18 @@ function Module1.new(MarkerNode, BracketNode, Scanner, ContentPosition, TextEnd,
 		_destination = _destination,
 		_title = _title,
 		_afterTextBracket = PositionResult
-	}, Module1))
+	}, Module2))
 end
 
-function Module1:marker()
+function Module2:marker()
 	return self._marker
 end
 
-function Module1:openingBracket()
+function Module2:openingBracket()
 	return self._openingBracket
 end
 
-function Module1:text()
+function Module2:text()
 	local Text = self._text
 	
 	if Text == nil then
@@ -525,46 +506,46 @@ function Module1:text()
 	end
 end
 
-function Module1:label()
+function Module2:label()
 	return self._label
 end
 
-function Module1:destination()
+function Module2:destination()
 	return self._destination
 end
 
-function Module1:title()
+function Module2:title()
 	return self._title
 end
 
-function Module1:afterTextBracket()
+function Module2:afterTextBracket()
 	return self._afterTextBracket
 end
 
-local function parseLinkDestination(p5)
+local function parseLinkDestination(p4)
 	-- upvalues: LinkScannerModule (copy), SubFunction (copy), EscapingModule (copy)
-	local PeekResult = p5:peek()
-	local PositionResult = p5:position()
+	local PeekResult = p4:peek()
+	local PositionResult = p4:position()
 	
-	if not LinkScannerModule.scanLinkDestination(p5) then
+	if not LinkScannerModule.scanLinkDestination(p4) then
 		return nil
 	end
 	local SubResult = nil
 	if PeekResult == 60 then
-		local Content = p5:getSource(PositionResult, p5:position()):getContent()
+		local Content = p4:getSource(PositionResult, p4:position()):getContent()
 		SubResult = SubFunction(Content, 2, #Content - 1)
 	else
-		SubResult = p5:getSource(PositionResult, p5:position()):getContent()
+		SubResult = p4:getSource(PositionResult, p4:position()):getContent()
 	end
 	return EscapingModule.unescapeString(SubResult)
 end
 
-local function parseLinkTitle(p5)
+local function parseLinkTitle(p4)
 	-- upvalues: LinkScannerModule (copy), SubFunction (copy), EscapingModule (copy)
-	local PositionResult = p5:position()
+	local PositionResult = p4:position()
 	
-	if LinkScannerModule.scanLinkTitle(p5) then
-		local Content = p5:getSource(PositionResult, p5:position()):getContent()
+	if LinkScannerModule.scanLinkTitle(p4) then
+		local Content = p4:getSource(PositionResult, p4:position()):getContent()
 		
 		return EscapingModule.unescapeString((SubFunction(Content, 2, #Content - 1)))
 	else
@@ -573,7 +554,7 @@ local function parseLinkTitle(p5)
 end
 
 local function parseInlineDestinationTitle(Scanner)
-	-- upvalues: parseLinkDestination (copy), parseLinkTitle (copy), Module (copy)
+	-- upvalues: parseLinkDestination (copy), parseLinkTitle (copy), Module1 (copy)
 	if not Scanner:nextChar(40) then
 		return nil
 	end
@@ -589,70 +570,76 @@ local function parseInlineDestinationTitle(Scanner)
 		Title = parseLinkTitle(Scanner)
 		Scanner:whitespace()
 	end
-	return if Scanner:nextChar(41) then Module.new(ParseLinkDestinationResult, Title) else nil
+	if Scanner:nextChar(41) then
+		return Module1.new(ParseLinkDestinationResult, Title)
+	else
+		return nil
+	end
 end
 
-function InlineParserImplModule:parseLinkInfo(p5, TextEnd)
-	-- upvalues: parseInlineDestinationTitle (copy), Module1 (copy), InlineParserImplModule (copy)
+function Module:parseLinkInfo(p4, TextEnd)
+	-- upvalues: parseInlineDestinationTitle (copy), Module2 (copy), Module (copy)
 	local Scanner = self._scanner
 	local PositionResult = Scanner:position()
 	local ParseInlineDestinationTitleResult = parseInlineDestinationTitle(Scanner)
 	
 	if ParseInlineDestinationTitleResult ~= nil then
-		return Module1.new(p5.markerNode, p5.bracketNode, Scanner, p5.contentPosition, TextEnd, nil, ParseInlineDestinationTitleResult.destination, ParseInlineDestinationTitleResult.title, PositionResult)
+		return Module2.new(p4.markerNode, p4.bracketNode, Scanner, p4.contentPosition, TextEnd, nil, ParseInlineDestinationTitleResult.destination, ParseInlineDestinationTitleResult.title, PositionResult)
 	end
 	Scanner:setPosition(PositionResult)
-	local ParseLinkLabelResult = InlineParserImplModule.parseLinkLabel(Scanner)
+	local ParseLinkLabelResult = Module.parseLinkLabel(Scanner)
 	
 	if ParseLinkLabelResult == nil then
 		Scanner:setPosition(PositionResult)
 	end
-	local NoParseLinkLabelResult: boolean = ParseLinkLabelResult == nil or ParseLinkLabelResult == ""
-	
-	return if p5.bracketAfter and NoParseLinkLabelResult and p5.markerNode == nil then nil else Module1.new(p5.markerNode, p5.bracketNode, Scanner, p5.contentPosition, TextEnd, ParseLinkLabelResult, nil, nil, PositionResult)
+	if p4.bracketAfter and (ParseLinkLabelResult == nil or ParseLinkLabelResult == "") and p4.markerNode == nil then
+		return nil
+	else
+		return Module2.new(p4.markerNode, p4.bracketNode, Scanner, p4.contentPosition, TextEnd, ParseLinkLabelResult, nil, nil, PositionResult)
+	end
 end
 
-function InlineParserImplModule:wrapBracket(p5, Node, IsIncludeMarker)
+function Module:wrapBracket(p4, Node, IsIncludeMarker)
 	local Scanner = self._scanner
 	
-	if self._limitInlineNesting and self._maxInlineNesting <= p5.contentNestingDepth then
+	if self._limitInlineNesting and self._maxInlineNesting <= p4.contentNestingDepth then
 		return nil
 	end
-	local Next1 = p5.bracketNode:getNext()
+	local Next1 = p4.bracketNode:getNext()
 	while Next1 ~= nil do
 		local Next2 = Next1:getNext()
 		Node:appendChild(Next1)
 		Next1 = Next2
 	end
 	if self._includeSourceSpans then
-		Node:setSourceSpans(Scanner:getSource(if IsIncludeMarker and p5.markerPosition ~= nil then p5.markerPosition else p5.bracketPosition, Scanner:position()):getSourceSpans())
+		Node:setSourceSpans(Scanner:getSource(if IsIncludeMarker and p4.markerPosition ~= nil then p4.markerPosition else p4.bracketPosition, Scanner:position()):getSourceSpans())
 	end
-	self:processDelimiters(p5.previousDelimiter)
+	self:processDelimiters(p4.previousDelimiter)
 	self:mergeChildTextNodes(Node)
 	
-	if IsIncludeMarker and p5.markerNode ~= nil then
-		p5.markerNode:unlink()
+	if IsIncludeMarker and p4.markerNode ~= nil then
+		p4.markerNode:unlink()
 	end
-	p5.bracketNode:unlink()
+	p4.bracketNode:unlink()
 	self:removeLastBracket()
-	self:recordNestingDepth(Node, p5.contentNestingDepth + 1)
+	self:recordNestingDepth(Node, p4.contentNestingDepth + 1)
 	
-	if p5.markerNode == nil then
+	if p4.markerNode == nil then
 		self:disallowPreviousLinks()
 	end
 	return Node
 end
 
-function InlineParserImplModule:replaceBracket(p6, Node, IsIncludeMarker)
+function Module:replaceBracket(p5, Node, IsIncludeMarker)
 	local Scanner = self._scanner
-	while self._lastDelimiter ~= nil and self._lastDelimiter ~= p6.previousDelimiter do
+	while self._lastDelimiter ~= nil and self._lastDelimiter ~= p5.previousDelimiter do
 		self:removeDelimiterKeepNode(self._lastDelimiter)
 	end
 	if self._includeSourceSpans then
-		Node:setSourceSpans(Scanner:getSource(if IsIncludeMarker and p6.markerPosition ~= nil then p6.markerPosition else p6.bracketPosition, Scanner:position()):getSourceSpans())
+		Node:setSourceSpans(Scanner:getSource(if IsIncludeMarker and p5.markerPosition ~= nil then p5.markerPosition else p5.bracketPosition, Scanner:position()):getSourceSpans())
 	end
 	self:removeLastBracket()
-	local MarkerNode = if IsIncludeMarker and p6.markerNode ~= nil then p6.markerNode else p6.bracketNode
+	local MarkerNode = if IsIncludeMarker and p5.markerNode ~= nil then p5.markerNode else p5.bracketNode
 	while MarkerNode ~= nil do
 		local Next1 = MarkerNode:getNext()
 		MarkerNode:unlink()
@@ -660,20 +647,20 @@ function InlineParserImplModule:replaceBracket(p6, Node, IsIncludeMarker)
 	end
 	self:recordNestingDepth(Node, self:nestingDepthOfSiblings(Node:getFirstChild(), nil) + 1)
 	
-	if p6.markerNode == nil or not IsIncludeMarker then
+	if p5.markerNode == nil or not IsIncludeMarker then
 		self:disallowPreviousLinks()
 	end
 	return Node
 end
 
-function InlineParserImplModule:addBracket(_lastBracket)
+function Module:addBracket(_lastBracket)
 	if self._lastBracket ~= nil then
 		self._lastBracket.bracketAfter = true
 	end
 	self._lastBracket = _lastBracket
 end
 
-function InlineParserImplModule:removeLastBracket()
+function Module:removeLastBracket()
 	local LastBracket = self._lastBracket
 	self._lastBracket = LastBracket.previous
 	
@@ -682,7 +669,7 @@ function InlineParserImplModule:removeLastBracket()
 	end
 end
 
-function InlineParserImplModule:disallowPreviousLinks()
+function Module:disallowPreviousLinks()
 	local LastBracket = self._lastBracket
 	while LastBracket ~= nil and not self._disallowWalked[LastBracket] do
 		self._disallowWalked[LastBracket] = true
@@ -694,14 +681,14 @@ function InlineParserImplModule:disallowPreviousLinks()
 	end
 end
 
-local _ = function(p7)
+local function codePointCount(p6)
 	-- upvalues: GsubFunction (copy)
-	local _, v1 = GsubFunction(p7, "[^\128-\191]", "")
+	local _, v1 = GsubFunction(p6, "[^\128-\191]", "")
 	
 	return v1
 end
 
-function InlineParserImplModule:parseLinkLabel()
+function Module:parseLinkLabel()
 	-- upvalues: LinkScannerModule (copy), GsubFunction (copy)
 	if not self:nextChar(91) then
 		return nil
@@ -715,25 +702,29 @@ function InlineParserImplModule:parseLinkLabel()
 	
 	if self:nextChar(93) then
 		local Content = self:getSource(PositionResult, PositionResult1):getContent()
-		local _, v1 = GsubFunction(Content, "[^\128-\191]", "")
+		local _, A = GsubFunction(Content, "[^\128-\191]", "")
 		
-		return if v1 > 999 then nil else Content
+		return if A > 999 then nil else Content
 	else
 		return nil
 	end
 end
 
-function InlineParserImplModule:parseLineBreak()
+function Module:parseLineBreak()
 	-- upvalues: NodesModule (copy)
 	self._scanner:next()
 	local IsHardLineBreak: boolean = self._trailingSpaces >= 2 and self._enabledInlineTypes.HardLineBreak == true
 	self._trailingSpaces = 0
 	
-	return if IsHardLineBreak then NodesModule.HardLineBreak() else NodesModule.SoftLineBreak()
+	if IsHardLineBreak then
+		return NodesModule.HardLineBreak()
+	else
+		return NodesModule.SoftLineBreak()
+	end
 end
 
-function InlineParserImplModule:parseText()
-	-- upvalues: END (copy), CharactersModule (copy), SubFunction (copy), NodesModule (copy)
+function Module:parseText()
+	-- upvalues: End (copy), CharactersModule (copy), SubFunction (copy), NodesModule (copy)
 	local Scanner = self._scanner
 	local SpecialCharacters = self._specialCharacters
 	local PositionResult = Scanner:position()
@@ -741,7 +732,7 @@ function InlineParserImplModule:parseText()
 	local PeekResult = nil
 	while true do
 		PeekResult = Scanner:peek()
-		if PeekResult == END or SpecialCharacters[PeekResult] then break end
+		if PeekResult == End or SpecialCharacters[PeekResult] then break end
 		Scanner:next()
 	end
 	local Source = Scanner:getSource(PositionResult, Scanner:position())
@@ -751,7 +742,7 @@ function InlineParserImplModule:parseText()
 		local NewSkipBackwardsResult = CharactersModule.skipBackwards(32, Content, #Content - 1, 0) + 1
 		self._trailingSpaces = #Content - NewSkipBackwardsResult
 		Content = SubFunction(Content, 1, NewSkipBackwardsResult)
-	elseif PeekResult == END then
+	elseif PeekResult == End then
 		Content = SubFunction(Content, 1, CharactersModule.skipSpaceTabBackwards(Content, #Content - 1, 0) + 1)
 	end
 	local TextResult = NodesModule.Text(Content)
@@ -760,30 +751,30 @@ function InlineParserImplModule:parseText()
 	return TextResult
 end
 
-local config = {
-	new = function(p7: number, p8): number
-		return p7 * 6 + p8
+local Methods = {
+	new = function(Scale: number, p6): number
+		return Scale * 6 + p6
 	end
 }
-local Module2 = {}
-Module2.__index = Module2
+local Module3 = {}
+Module3.__index = Module3
 
-function Module2.new(Characters, CanOpen, CanClose)
-	-- upvalues: Module2 (copy)
+function Module3.new(Characters, CanOpen, CanClose)
+	-- upvalues: Module3 (copy)
 	return (setmetatable({
 		characters = Characters,
 		canOpen = CanOpen,
 		canClose = CanClose
-	}, Module2))
+	}, Module3))
 end
 
-function InlineParserImplModule:scanDelimiters(p7, ClosingCharacter)
-	-- upvalues: END (copy), CharactersModule (copy), Module2 (copy)
+function Module:scanDelimiters(p6, ClosingCharacter)
+	-- upvalues: End (copy), CharactersModule (copy), Module3 (copy)
 	local Scanner = self._scanner
 	local PeekPreviousCodePointResult = Scanner:peekPreviousCodePoint()
 	local PositionResult = Scanner:position()
 	
-	if Scanner:matchMultiple(ClosingCharacter) < p7:getMinLength() then
+	if Scanner:matchMultiple(ClosingCharacter) < p6:getMinLength() then
 		Scanner:setPosition(PositionResult)
 		
 		return nil
@@ -796,10 +787,10 @@ function InlineParserImplModule:scanDelimiters(p7, ClosingCharacter)
 		PositionResult1 = Scanner:position()
 	end
 	local PeekCodePointResult = Scanner:peekCodePoint()
-	local IsPeekPreviousCodePointResultMatch = PeekPreviousCodePointResult == END or CharactersModule.isPunctuationCodePoint(PeekPreviousCodePointResult)
-	local IsPeekPreviousCodePointResultMatch1 = PeekPreviousCodePointResult == END or CharactersModule.isWhitespaceCodePoint(PeekPreviousCodePointResult)
-	local IsPeekCodePointResultMatch = PeekCodePointResult == END or CharactersModule.isPunctuationCodePoint(PeekCodePointResult)
-	local IsPeekCodePointResultMatch1 = PeekCodePointResult == END or CharactersModule.isWhitespaceCodePoint(PeekCodePointResult)
+	local IsPeekPreviousCodePointResultMatch = PeekPreviousCodePointResult == End or CharactersModule.isPunctuationCodePoint(PeekPreviousCodePointResult)
+	local IsPeekPreviousCodePointResultMatch1 = PeekPreviousCodePointResult == End or CharactersModule.isWhitespaceCodePoint(PeekPreviousCodePointResult)
+	local IsPeekCodePointResultMatch = PeekCodePointResult == End or CharactersModule.isPunctuationCodePoint(PeekCodePointResult)
+	local IsPeekCodePointResultMatch1 = PeekCodePointResult == End or CharactersModule.isWhitespaceCodePoint(PeekCodePointResult)
 	local NoIsPeekCodePointResultMatch = not IsPeekCodePointResultMatch1 and (not IsPeekCodePointResultMatch or (IsPeekPreviousCodePointResultMatch1 or IsPeekPreviousCodePointResultMatch))
 	local NoIsPeekPreviousCodePointResultMatch = not IsPeekPreviousCodePointResultMatch1 and (not IsPeekPreviousCodePointResultMatch or (IsPeekCodePointResultMatch1 or IsPeekCodePointResultMatch))
 	local NoNoIsPeekPreviousCodePointResultMatch = nil
@@ -809,21 +800,21 @@ function InlineParserImplModule:scanDelimiters(p7, ClosingCharacter)
 		NoNoIsPeekPreviousCodePointResultMatch = NoIsPeekCodePointResultMatch and (not NoIsPeekPreviousCodePointResultMatch or IsPeekPreviousCodePointResultMatch)
 		NoNoIsPeekCodePointResultMatch = NoIsPeekPreviousCodePointResultMatch and (not NoIsPeekCodePointResultMatch or IsPeekCodePointResultMatch)
 	else
-		NoNoIsPeekPreviousCodePointResultMatch = NoIsPeekCodePointResultMatch and ClosingCharacter == p7:getOpeningCharacter()
-		NoNoIsPeekCodePointResultMatch = NoIsPeekPreviousCodePointResultMatch and ClosingCharacter == p7:getClosingCharacter()
+		NoNoIsPeekPreviousCodePointResultMatch = NoIsPeekCodePointResultMatch and ClosingCharacter == p6:getOpeningCharacter()
+		NoNoIsPeekCodePointResultMatch = NoIsPeekPreviousCodePointResultMatch and ClosingCharacter == p6:getClosingCharacter()
 	end
-	return Module2.new(Characters, NoNoIsPeekPreviousCodePointResultMatch, NoNoIsPeekCodePointResultMatch)
+	return Module3.new(Characters, NoNoIsPeekPreviousCodePointResultMatch, NoNoIsPeekCodePointResultMatch)
 end
 
-function InlineParserImplModule:processDelimiters(Previous)
-	-- upvalues: config (copy)
+function Module:processDelimiters(Previous)
+	-- upvalues: Methods (copy)
 	local Previouses = {}
 	local LastDelimiter = self._lastDelimiter
+	local Largest = nil
 	local Next1 = nil
 	local Flag = nil
-	local ContentNestingDepth = nil
 	local Previous2 = nil
-	local Largest = nil
+	local ContentNestingDepth = nil
 	while LastDelimiter ~= nil and LastDelimiter.previous ~= Previous do
 		LastDelimiter = LastDelimiter.previous
 	end
@@ -834,8 +825,8 @@ function InlineParserImplModule:processDelimiters(Previous)
 			LastDelimiter = LastDelimiter.next
 			continue
 		end
-		local NewConfig = config.new(LastDelimiter.delimiterChar, LastDelimiter:originalLength() % 3 + (if LastDelimiter:canOpen() then 3 else 0))
-		local Previous1 = Previouses[NewConfig]
+		local NewMethods = Methods.new(LastDelimiter.delimiterChar, LastDelimiter:originalLength() % 3 + (if LastDelimiter:canOpen() then 3 else 0))
+		local Previous1 = Previouses[NewMethods]
 		local DelimiterIndex = if Previous1 == nil or DelimiterProcessor._rejectsByMultipleOf3Rule ~= true then nil else self._delimiterIndexes[Previous1]
 		local OpeningCharacter = DelimiterProcessor:getOpeningCharacter()
 		local ProcessResult = 0
@@ -887,7 +878,7 @@ function InlineParserImplModule:processDelimiters(Previous)
 			LastDelimiter = Next2
 			continue
 		else
-			Previouses[NewConfig] = LastDelimiter.previous
+			Previouses[NewMethods] = LastDelimiter.previous
 			
 			if not LastDelimiter:canOpen() then
 				self:removeDelimiterKeepNode(LastDelimiter)
@@ -900,7 +891,7 @@ function InlineParserImplModule:processDelimiters(Previous)
 	end
 end
 
-function InlineParserImplModule:recordNestingDepth(Next1, ContentNestingDepth)
+function Module:recordNestingDepth(Next1, ContentNestingDepth)
 	if not self._limitInlineNesting then return end
 	self._nestingDepths[Next1] = ContentNestingDepth
 	
@@ -909,21 +900,21 @@ function InlineParserImplModule:recordNestingDepth(Next1, ContentNestingDepth)
 	end
 end
 
-function InlineParserImplModule:nestingDepthOfSiblings(Next1, Closer): number
-	local v1 = 0
+function Module:nestingDepthOfSiblings(Next1, Closer): number
+	local A = 0
 	local Next2 = Next1
 	while Next2 ~= nil and Next2 ~= Closer do
 		local NestingDepth = self._nestingDepths[Next2]
 		
-		if NestingDepth ~= nil and v1 < NestingDepth then
-			v1 = NestingDepth
+		if NestingDepth ~= nil and A < NestingDepth then
+			A = NestingDepth
 		end
 		Next2 = Next2:getNext()
 	end
-	return v1
+	return A
 end
 
-function InlineParserImplModule:removeDelimitersBetween(Previous, LastDelimiter)
+function Module:removeDelimitersBetween(Previous, LastDelimiter)
 	local Previous1 = LastDelimiter.previous
 	while Previous1 ~= nil and Previous1 ~= Previous do
 		local Previous2 = Previous1.previous
@@ -932,38 +923,36 @@ function InlineParserImplModule:removeDelimitersBetween(Previous, LastDelimiter)
 	end
 end
 
-function InlineParserImplModule:removeDelimiterAndNodes(LastDelimiter)
+function Module:removeDelimiterAndNodes(LastDelimiter)
 	self:removeDelimiter(LastDelimiter)
 end
 
-function InlineParserImplModule:removeDelimiterKeepNode(LastDelimiter)
+function Module:removeDelimiterKeepNode(LastDelimiter)
 	self:removeDelimiter(LastDelimiter)
 end
 
-function InlineParserImplModule:removeDelimiter(p8)
-	if p8.previous ~= nil then
-		p8.previous.next = p8.next
+function Module:removeDelimiter(p7)
+	if p7.previous ~= nil then
+		p7.previous.next = p7.next
 	end
-	if p8.next == nil then
-		self._lastDelimiter = p8.previous
-		
-		return
+	if p7.next == nil then
+		self._lastDelimiter = p7.previous
 	else
-		p8.next.previous = p8.previous
+		p7.next.previous = p7.previous
 	end
 end
 
-function InlineParserImplModule:mergeChildTextNodes(p8)
-	if p8:getFirstChild() == nil then return end
-	local List = { p8 }
+function Module:mergeChildTextNodes(p7)
+	if p7:getFirstChild() == nil then return end
+	local List = { p7 }
 	while #List > 0 do
 		self:mergeTextNodesInclusive(table.remove(List), List)
 	end
 end
 
-function InlineParserImplModule:mergeTextNodesInclusive(Removed, List)
+function Module:mergeTextNodesInclusive(Removed, List)
+	local v1 = nil
 	local v2 = nil
-	local v3 = nil
 	local Total = 0
 	local FirstChild = Removed:getFirstChild()
 	local LastChild = Removed:getLastChild()
@@ -971,15 +960,15 @@ function InlineParserImplModule:mergeTextNodesInclusive(Removed, List)
 		if FirstChild.kind == "Text" then
 			local FirstChild1 = FirstChild
 			
-			if v2 == nil then
-				v2 = FirstChild1
+			if v1 == nil then
+				v1 = FirstChild1
 			end
 			Total += #FirstChild1.literal
-			v3 = FirstChild1
+			v2 = FirstChild1
 		else
-			self:mergeIfNeeded(v2, v3, Total)
+			self:mergeIfNeeded(v1, v2, Total)
+			v1 = nil
 			v2 = nil
-			v3 = nil
 			Total = 0
 			
 			if FirstChild:getFirstChild() ~= nil then
@@ -989,40 +978,40 @@ function InlineParserImplModule:mergeTextNodesInclusive(Removed, List)
 		if FirstChild == LastChild then break end
 		FirstChild = FirstChild:getNext()
 	end
-	self:mergeIfNeeded(v2, v3, Total)
+	self:mergeIfNeeded(v1, v2, Total)
 end
 
-function InlineParserImplModule:mergeIfNeeded(p9, p10, _)
+function Module:mergeIfNeeded(p8, p9, _)
 	-- upvalues: SourceSpansModule (copy)
-	if p9 ~= nil and p10 ~= nil and p9 ~= p10 then
-		local List = { p9.literal }
-		local Count = 1
-		local v4 = nil
+	if p8 ~= nil and p9 ~= nil and p8 ~= p9 then
+		local Literals = { p8.literal }
+		local Index = 1
+		local v3 = nil
 		
 		if self._includeSourceSpans then
 			local NewSourceSpans = SourceSpansModule.new()
-			NewSourceSpans:addAll(p9:getSourceSpans())
-			v4 = NewSourceSpans
+			NewSourceSpans:addAll(p8:getSourceSpans())
+			v3 = NewSourceSpans
 		end
-		local Next1 = p9:getNext()
-		local Next2 = p10:getNext()
+		local Next1 = p8:getNext()
+		local Next2 = p9:getNext()
 		while Next1 ~= Next2 do
 			local Next3 = Next1
-			Count += 1
-			List[Count] = Next3.literal
+			Index += 1
+			Literals[Index] = Next3.literal
 			
-			if v4 ~= nil then
-				v4:addAll(Next3:getSourceSpans())
+			if v3 ~= nil then
+				v3:addAll(Next3:getSourceSpans())
 			end
 			Next1 = Next3:getNext()
 			Next3:unlink()
 		end
-		p9.literal = table.concat(List)
+		p8.literal = table.concat(Literals)
 		
-		if v4 ~= nil then
-			p9:setSourceSpans(v4:getSourceSpans())
+		if v3 ~= nil then
+			p8:setSourceSpans(v3:getSourceSpans())
 		end
 	end
 end
 
-return InlineParserImplModule
+return Module

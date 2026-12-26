@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
 local UuidFunction = require(Parent.utilities.common.makeUniqueId).uuid
-local t = {}
+local Module = {}
 local Parent1 = nil
 local Slot = {}
 local Count = 1
@@ -15,8 +18,8 @@ local function makeSlotClass()
 	
 	function Module.new()
 		-- upvalues: Module (copy), Array (upval), Count (upval), UuidFunction (upval)
-		local self = setmetatable({}, Module)
-		self.id = Array.join({
+		local Meta = setmetatable({}, Module)
+		Meta.id = Array.join({
 			"slot",
 			Count,
 			DateTime.now().UnixTimestampMillis,
@@ -24,21 +27,21 @@ local function makeSlotClass()
 		}, ":")
 		Count += 1
 		
-		return self
+		return Meta
 	end
 	
 	function Module:hasValue(): boolean
 		-- upvalues: Parent1 (upval), Slot (upval)
-		local Parent1 = Parent1
-		while Parent1 do
-			if not Parent1.slots[self.id] then
-				Parent1 = Parent1.parent
+		local Parent11 = Parent1
+		while Parent11 do
+			if not Parent11.slots[self.id] then
+				Parent11 = Parent11.parent
 				continue
 			end
-			local Slot1 = Parent1.slots[self.id]
+			local Slot1 = Parent11.slots[self.id]
 			
 			if Slot1 == Slot then break end
-			if Parent1 ~= Parent1 then
+			if Parent11 ~= Parent1 then
 				Parent1.slots[self.id] = Slot1
 			end
 			return true
@@ -56,13 +59,13 @@ local function makeSlotClass()
 	
 	function Module:withValue(p1, Callback, p2, p3)
 		-- upvalues: Parent1 (upval)
-		local Parent1 = Parent1
-		Parent1 = { parent = Parent1, slots = { [self.id] = p1 } }
+		local Parent11 = Parent1
+		Parent1 = { parent = Parent11, slots = { [self.id] = p1 } }
 		local Success, Result, Result3 = pcall(function()
 			-- upvalues: Callback (copy), p3 (copy), p2 (copy)
 			return Callback(p3, table.unpack(p2 or {})), true
 		end)
-		Parent1 = Parent1
+		Parent1 = Parent11
 		
 		if Result3 then
 			return Result
@@ -75,12 +78,12 @@ local function makeSlotClass()
 	
 	function Module.bind(p1)
 		-- upvalues: Parent1 (upval)
-		local Parent1 = Parent1
+		local Parent11 = Parent1
 		
 		return function(p2, ...)
-			-- upvalues: Parent1 (upval), Parent1 (copy), p1 (copy)
+			-- upvalues: Parent1 (upval), Parent11 (copy), p1 (copy)
 			local Parent2 = Parent1
-			Parent1 = Parent1
+			Parent1 = Parent11
 			local Success, Result = pcall(p1, p2, table.unpack({ ... }))
 			Parent1 = Parent2
 			
@@ -96,14 +99,14 @@ local function makeSlotClass()
 		if not Parent1 then
 			return Callback(p2, table.unpack(p1 or {}))
 		end
-		local Parent1 = Parent1
+		local Parent11 = Parent1
 		local Success, Result, Result3 = pcall(function()
 			-- upvalues: Parent1 (upval), Callback (copy), p2 (copy), p1 (copy)
 			Parent1 = nil
 			
 			return Callback(p2, table.unpack(p1 or {})), true
 		end)
-		Parent1 = Parent1
+		Parent1 = Parent11
 		
 		if Result3 then
 			return Result
@@ -116,19 +119,16 @@ local function makeSlotClass()
 	
 	return Module
 end
-local WryContextSlot = nil
-repeat
-	if Boolean.toJSBoolean(Array["@wry/context:Slot"]) then
-		WryContextSlot = Array["@wry/context:Slot"]
-		
-		if WryContextSlot then break end
-	end
+
+local WryContextSlot = if Boolean.toJSBoolean(Array["@wry/context:Slot"]) then Array["@wry/context:Slot"] else nil
+
+if not WryContextSlot then
 	WryContextSlot = makeSlotClass()
 	pcall(function()
 		-- upvalues: Array (copy), WryContextSlot (copy)
 		Array["@wry/context:Slot"] = WryContextSlot
 	end)
-until true
-t.Slot = WryContextSlot
+end
+Module.Slot = WryContextSlot
 
-return t
+return Module

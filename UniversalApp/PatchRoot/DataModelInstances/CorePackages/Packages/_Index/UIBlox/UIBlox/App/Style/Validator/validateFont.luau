@@ -1,8 +1,10 @@
-﻿local Parent = script.Parent.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent.Parent.Parent.Parent
 local TModule = require(Parent.Parent.t)
 local ValidateFontInfoModule = require(Parent.Core.Style.Validator.validateFontInfo)
-
-return TModule.union(TModule.strictInterface({
+local StrictInterfaceResult = TModule.strictInterface({
 	BaseSize = TModule.numberMinExclusive(0),
 	Title = ValidateFontInfoModule,
 	Header1 = ValidateFontInfoModule,
@@ -13,7 +15,8 @@ return TModule.union(TModule.strictInterface({
 	CaptionSubHeader = ValidateFontInfoModule,
 	CaptionBody = ValidateFontInfoModule,
 	Footer = ValidateFontInfoModule
-}), (TModule.strictInterface({
+})
+local StrictInterfaceResult1 = TModule.strictInterface({
 	BaseSize = TModule.numberMinExclusive(0),
 	Title = ValidateFontInfoModule,
 	Header1 = ValidateFontInfoModule,
@@ -31,4 +34,6 @@ return TModule.union(TModule.strictInterface({
 	CaptionLarge = ValidateFontInfoModule,
 	BodySmall = ValidateFontInfoModule,
 	CaptionSmall = ValidateFontInfoModule
-})))
+})
+
+return TModule.union(StrictInterfaceResult, StrictInterfaceResult1)

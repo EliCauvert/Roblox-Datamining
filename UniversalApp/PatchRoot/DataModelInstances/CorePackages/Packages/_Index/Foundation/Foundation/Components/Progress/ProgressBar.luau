@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(script.Parent.constants)
 local TextModule = require(Foundation.Components.Text)
@@ -21,19 +24,27 @@ local function getFillSizeFromProgress(p1): UDim2
 	return UDim2.fromScale(p1 or 0, 1)
 end
 
-local function getIndeterminateShimmerTransparency(p1, ReducedMotion, EmphasisTransparency): NumberSequence
-	return if ReducedMotion then NumberSequence.new(p1) else NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(0.2, 1),
-		NumberSequenceKeypoint.new(0.5, EmphasisTransparency),
-		NumberSequenceKeypoint.new(0.8, 1),
-		NumberSequenceKeypoint.new(1, 1)
-	})
+local function getIndeterminateShimmerTransparency(Keypoints, ReducedMotion, EmphasisTransparency): NumberSequence
+	if ReducedMotion then
+		return NumberSequence.new(Keypoints)
+	else
+		return NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.2, 1),
+			NumberSequenceKeypoint.new(0.5, EmphasisTransparency),
+			NumberSequenceKeypoint.new(0.8, 1),
+			NumberSequenceKeypoint.new(1, 1)
+		})
+	end
 end
 
-local function getIndeterminateShimmerOffset(p1, ReducedMotion): Vector2
+local function getIndeterminateShimmerOffset(Scale, ReducedMotion): Vector2
 	-- upvalues: ConstantsModule (copy)
-	return if ReducedMotion then Vector2.new(0, 0) else Vector2.new(p1 * ConstantsModule.INDETERMINATE_SHIMMER_SPEED % 360 / 360 * 2 - 1, 0)
+	if ReducedMotion then
+		return Vector2.new(0, 0)
+	else
+		return Vector2.new(Scale * ConstantsModule.INDETERMINATE_SHIMMER_SPEED % 360 / 360 * 2 - 1, 0)
+	end
 end
 
 local function ProgressBarIndeterminateGradient(p1)
@@ -52,7 +63,7 @@ local function ProgressBarIndeterminateGradient(p1)
 	})
 end
 
-local config = {
+local Data = {
 	showLabel = false,
 	minValueLabel = "0",
 	maxValueLabel = "100",
@@ -61,8 +72,8 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseProgressVariantsModule (copy), ProgressSizeModule (copy), UseProgressBindingModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), MapBindableModule (copy), getFillSizeFromProgress (copy), ProgressBarIndeterminateGradient (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseProgressVariantsModule (copy), ProgressSizeModule (copy), UseProgressBindingModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), MapBindableModule (copy), getFillSizeFromProgress (copy), ProgressBarIndeterminateGradient (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePreferencesModuleResult = UsePreferencesModule()
 	local UseProgressVariantsModuleResult = UseProgressVariantsModule(UseTokensModuleResult, if WithDefaultsModuleResult.size == ProgressSizeModule.Small then ProgressSizeModule.Small else ProgressSizeModule.Medium)

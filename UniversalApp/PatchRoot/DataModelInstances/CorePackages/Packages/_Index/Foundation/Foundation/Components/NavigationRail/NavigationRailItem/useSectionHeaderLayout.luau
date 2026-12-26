@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
@@ -16,17 +19,21 @@ return function(p1, p2, p3, XOffset, p4, Enabled)
 			else
 				local NewSize = if v1 then UseTokensModuleResult.Size.Size_200 * 2 + UseTokensModuleResult.Stroke.Standard else UseTokensModuleResult.Stroke.Standard
 				
-				return p1:map(function(p5): UDim2
+				return p1:map(function(Scale): UDim2
 					-- upvalues: NewSize (copy)
-					return UDim2.new(1, 0, 0, NewSize * p5)
+					return UDim2.new(1, 0, 0, NewSize * Scale)
 				end)
 			end
 		end, { p1, v1, p2, UseTokensModuleResult }),
 		incomingTransparency = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy)
-			return if p1 == nil then nil else p1:map(function(p5: number): number
-				return 1 - p5
-			end)
+			if p1 == nil then
+				return nil
+			else
+				return p1:map(function(A: number): number
+					return 1 - A
+				end)
+			end
 		end, { p1 }),
 		sectionPadding = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), Enabled (copy), UseTokensModuleResult (copy)
@@ -52,11 +59,15 @@ return function(p1, p2, p3, XOffset, p4, Enabled)
 			else
 				local Size1000 = UseTokensModuleResult.Size.Size_1000
 				
-				return p1:map(function(p5: number): UDim2
+				return p1:map(function(A: number): UDim2
 					-- upvalues: Size1000 (copy), p3 (upval), XOffset (upval)
-					local ScaledSize = Size1000 * (1 - p5)
+					local ScaledSize = Size1000 * (1 - A)
 					
-					return if p3 and XOffset ~= nil then UDim2.fromOffset(XOffset, ScaledSize) else UDim2.new(1, 0, 0, ScaledSize)
+					if p3 and XOffset ~= nil then
+						return UDim2.fromOffset(XOffset, ScaledSize)
+					else
+						return UDim2.new(1, 0, 0, ScaledSize)
+					end
 				end)
 			end
 		end, {

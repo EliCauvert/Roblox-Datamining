@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
+
+local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local NormalizeFontFaceFunction = require(Parent2.Foundation).Utility.normalizeFontFace
@@ -48,8 +51,8 @@ EmptyState.defaultProps = {
 	iconSize = UDim2.fromOffset(GetIconSizeModule(IconSizeModule.XLarge), GetIconSizeModule(IconSizeModule.XLarge))
 }
 
-local function _(p1)
-	return if p1 == "" then nil else p1
+local function getCorrectedIconValue(ButtonIcon) --[[ Line: 76 | Recovered 1 call inlined by the compiler ]]
+	return if ButtonIcon == "" then nil else ButtonIcon
 end
 
 function EmptyState.init(p1)
@@ -65,12 +68,12 @@ function EmptyState.init(p1)
 end
 
 function EmptyState.render(p1)
-	-- upvalues: WithStyleModule (copy), RoactModule (copy), RoactGamepadModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), GetFontFromFontStyleModule (copy), GenericTextLabelModule (copy), GetPageMarginModule (copy), ButtonModule (copy)
+	-- upvalues: WithStyleModule (copy), RoactModule (copy), RoactGamepadModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), GetFontFromFontStyleModule (copy), GenericTextLabelModule (copy), GetPageMarginModule (copy), ButtonModule (copy), getCorrectedIconValue (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: RoactModule (upval), RoactGamepadModule (upval), p1 (copy), ImageSetComponentModule (upval), NormalizeFontFaceFunction (upval), GetFontFromFontStyleModule (upval), GenericTextLabelModule (upval), GetPageMarginModule (upval), ButtonModule (upval)
+		-- upvalues: RoactModule (upval), RoactGamepadModule (upval), p1 (copy), ImageSetComponentModule (upval), NormalizeFontFaceFunction (upval), GetFontFromFontStyleModule (upval), GenericTextLabelModule (upval), GetPageMarginModule (upval), ButtonModule (upval), getCorrectedIconValue (upval)
 		local CreateElementFunction1 = RoactModule.createElement
 		local Frame = RoactGamepadModule.Focusable.Frame
-		local config = {
+		local Map = {
 			[RoactModule.Change.AbsoluteSize] = p1.onAbsoluteSizeChange,
 			Size = p1.props.size,
 			Position = p1.props.position,
@@ -83,16 +86,16 @@ function EmptyState.render(p1)
 			NextSelectionRight = p1.props.NextSelectionRight,
 			defaultChild = p1.buttonRef
 		}
-		local t = {}
+		local T = {}
 		local CreateElementFunction = RoactModule.createElement
-		local v1 = "Frame"
-		local config1 = {
+		local Str = "Frame"
+		local Properties = {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, 187),
 			Position = UDim2.fromScale(0.5, 0.5),
 			AnchorPoint = Vector2.new(0.5, 0.5)
 		}
-		local config2 = {
+		local Data = {
 			UIListLayout = RoactModule.createElement("UIListLayout", {
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
 				SortOrder = Enum.SortOrder.LayoutOrder
@@ -176,16 +179,16 @@ function EmptyState.render(p1)
 					position = UDim2.fromScale(0.5, 0.5),
 					anchorPoint = Vector2.new(0.5, 0.5),
 					onActivated = p1.props.onActivated,
-					icon = if ButtonIcon == "" then nil else ButtonIcon,
+					icon = getCorrectedIconValue(ButtonIcon),
 					text = p1.props.buttonText,
 					[RoactModule.Ref] = p1.buttonRef
 				})
 			})
 		end
-		config2.buttonFrame = OnActivated
-		t.Content = CreateElementFunction(v1, config1, config2)
+		Data.buttonFrame = OnActivated
+		T.Content = CreateElementFunction(Str, Properties, Data)
 		
-		return CreateElementFunction1(Frame, config, t)
+		return CreateElementFunction1(Frame, Map, T)
 	end)
 end
 

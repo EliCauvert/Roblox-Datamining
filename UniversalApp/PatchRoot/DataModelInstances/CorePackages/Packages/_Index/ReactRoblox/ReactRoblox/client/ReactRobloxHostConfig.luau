@@ -1,4 +1,7 @@
-﻿local function _(Text)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
+
+local function unimplemented(Text) --[[ Line: 13 | Recovered 11 calls inlined by the compiler ]]
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("UNIMPLEMENTED ERROR: " .. tostring(Text))
@@ -26,65 +29,56 @@ local UpdatePropertiesFunction = ReactRobloxComponentModule.updateProperties
 local CleanupHostComponentFunction = ReactRobloxComponentModule.cleanupHostComponent
 local EnableCreateEventHandleAPI = require(Parent.Shared).ReactFeatureFlags.enableCreateEventHandleAPI
 
-local _ = function(Object)
+local function recursivelyUncacheFiberNode(Object) --[[ Line: 206 | Recovered 1 call inlined by the compiler ]]
 	-- upvalues: UncacheFiberNodeFunction (copy)
 	if typeof(Object) ~= "Instance" then return end
 	UncacheFiberNodeFunction(Object)
 	
-	for _, descendant in Object:GetDescendants() do
-		UncacheFiberNodeFunction(descendant)
+	for _, Descendant in Object:GetDescendants() do
+		UncacheFiberNodeFunction(Descendant)
 	end
 end
 
-local ReactRobloxHostConfig = {}
-Object.assign(ReactRobloxHostConfig, require(Parent.Shared).ReactFiberHostConfig.WithNoPersistence)
+local Module = {}
+Object.assign(Module, require(Parent.Shared).ReactFiberHostConfig.WithNoPersistence)
 
-function ReactRobloxHostConfig.getRootHostContext(p1)
+function Module.getRootHostContext(p1)
 	return p1.ClassName
 end
 
-function ReactRobloxHostConfig.getChildHostContext(p1, _, _)
+function Module.getChildHostContext(p1, _, _)
 	return p1
 end
 
-function ReactRobloxHostConfig.getPublicInstance(p1)
+function Module.getPublicInstance(p1)
 	return p1
 end
 
-function ReactRobloxHostConfig:prepareForCommit()
-	-- upvalues: EnableCreateEventHandleAPI (copy)
+function Module:prepareForCommit()
+	-- upvalues: EnableCreateEventHandleAPI (copy), unimplemented (copy)
 	if EnableCreateEventHandleAPI then
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("UNIMPLEMENTED ERROR: " .. tostring("enableCreateEventHandleAPI"))
-		error("FIXME (roblox): enableCreateEventHandleAPI is unimplemented", 2)
+		unimplemented("enableCreateEventHandleAPI")
 	end
 	return nil
 end
 
-function ReactRobloxHostConfig.beforeActiveInstanceBlur()
-	-- upvalues: EnableCreateEventHandleAPI (copy)
+function Module.beforeActiveInstanceBlur()
+	-- upvalues: EnableCreateEventHandleAPI (copy), unimplemented (copy)
 	if EnableCreateEventHandleAPI then
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("UNIMPLEMENTED ERROR: " .. tostring("enableCreateEventHandleAPI"))
-		error("FIXME (roblox): enableCreateEventHandleAPI is unimplemented", 2)
+		unimplemented("enableCreateEventHandleAPI")
 	end
 end
 
-function ReactRobloxHostConfig.afterActiveInstanceBlur()
-	-- upvalues: EnableCreateEventHandleAPI (copy)
+function Module.afterActiveInstanceBlur()
+	-- upvalues: EnableCreateEventHandleAPI (copy), unimplemented (copy)
 	if EnableCreateEventHandleAPI then
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("UNIMPLEMENTED ERROR: " .. tostring("enableCreateEventHandleAPI"))
-		error("FIXME (roblox): enableCreateEventHandleAPI is unimplemented", 2)
+		unimplemented("enableCreateEventHandleAPI")
 	end
 end
 
-function ReactRobloxHostConfig:resetAfterCommit() end
+function Module:resetAfterCommit() end
 
-function ReactRobloxHostConfig.createInstance(p1, p2, _, _, p3)
+function Module.createInstance(p1, p2, _, _, p3)
 	-- upvalues: PrecacheFiberNodeFunction (copy), UpdateFiberPropsFunction (copy)
 	local NewInstance = Instance.new(p1)
 	
@@ -107,51 +101,47 @@ function ReactRobloxHostConfig.createInstance(p1, p2, _, _, p3)
 	return NewInstance
 end
 
-function ReactRobloxHostConfig.appendInitialChild(Parent, p4)
+function Module.appendInitialChild(Parent, p4)
 	p4.Parent = Parent
 end
 
-function ReactRobloxHostConfig.finalizeInitialChildren(p4, p5, p6, p7, _): boolean
+function Module.finalizeInitialChildren(p4, p5, p6, p7, _): boolean
 	-- upvalues: SetInitialPropertiesFunction (copy)
 	SetInitialPropertiesFunction(p4, p5, p6, p7)
 	
 	return false
 end
 
-function ReactRobloxHostConfig.prepareUpdate(p4, p5, p6, p7, p8, _)
+function Module.prepareUpdate(p4, p5, p6, p7, p8, _)
 	-- upvalues: DiffPropertiesFunction (copy)
 	return DiffPropertiesFunction(p4, p5, p6, p7, p8)
 end
 
-function ReactRobloxHostConfig:shouldSetTextContent(_): boolean
+function Module:shouldSetTextContent(_): boolean
 	return false
 end
 
-function ReactRobloxHostConfig:createTextInstance(_, _, _)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("createTextInstance"))
-	error("FIXME (roblox): createTextInstance is unimplemented", 2)
+function Module:createTextInstance(_, _, _)
+	-- upvalues: unimplemented (copy)
+	unimplemented("createTextInstance")
 	
 	return nil
 end
 
-ReactRobloxHostConfig.isPrimaryRenderer = true
-ReactRobloxHostConfig.warnsIfNotActing = true
-ReactRobloxHostConfig.scheduleTimeout = SetTimeout
-ReactRobloxHostConfig.cancelTimeout = ClearTimeout
-ReactRobloxHostConfig.noTimeout = -1
-ReactRobloxHostConfig.supportsMutation = true
-ReactRobloxHostConfig.supportsChildOrdering = false
+Module.isPrimaryRenderer = true
+Module.warnsIfNotActing = true
+Module.scheduleTimeout = SetTimeout
+Module.cancelTimeout = ClearTimeout
+Module.noTimeout = -1
+Module.supportsMutation = true
+Module.supportsChildOrdering = false
 
-function ReactRobloxHostConfig:commitMount(_, _, _)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("commitMount"))
-	error("FIXME (roblox): commitMount is unimplemented", 2)
+function Module:commitMount(_, _, _)
+	-- upvalues: unimplemented (copy)
+	unimplemented("commitMount")
 end
 
-function ReactRobloxHostConfig.commitUpdate(p4, p5, _, p6, p7, _)
+function Module.commitUpdate(p4, p5, _, p6, p7, _)
 	-- upvalues: UpdateFiberPropsFunction (copy), UpdatePropertiesFunction (copy)
 	UpdateFiberPropsFunction(p4, p7)
 	UpdatePropertiesFunction(p4, p5, p6)
@@ -169,7 +159,7 @@ local function checkTags(Object)
 	end
 end
 
-function ReactRobloxHostConfig.appendChild(Parent, p4)
+function Module.appendChild(Parent, p4)
 	-- upvalues: ReactGlobalsModule (copy), checkTags (copy)
 	p4.Parent = Parent
 	
@@ -178,12 +168,12 @@ function ReactRobloxHostConfig.appendChild(Parent, p4)
 	end
 end
 
-function ReactRobloxHostConfig.appendChildToContainer(Parent, p4)
-	-- upvalues: ReactRobloxHostConfig (copy)
-	ReactRobloxHostConfig.appendChild(Parent, p4)
+function Module.appendChildToContainer(Parent, p4)
+	-- upvalues: Module (copy)
+	Module.appendChild(Parent, p4)
 end
 
-function ReactRobloxHostConfig.insertBefore(Parent, p4, _)
+function Module.insertBefore(Parent, p4, _)
 	-- upvalues: ReactGlobalsModule (copy), checkTags (copy)
 	p4.Parent = Parent
 	
@@ -192,79 +182,61 @@ function ReactRobloxHostConfig.insertBefore(Parent, p4, _)
 	end
 end
 
-function ReactRobloxHostConfig.insertInContainerBefore(Parent, p4, p5)
-	-- upvalues: ReactRobloxHostConfig (copy)
-	ReactRobloxHostConfig.insertBefore(Parent, p4, p5)
+function Module.insertInContainerBefore(Parent, p4, p5)
+	-- upvalues: Module (copy)
+	Module.insertBefore(Parent, p4, p5)
 end
 
-function ReactRobloxHostConfig:removeChild(Object)
-	-- upvalues: UncacheFiberNodeFunction (copy), CleanupHostComponentFunction (copy)
-	if typeof(Object) == "Instance" then
-		UncacheFiberNodeFunction(Object)
-		
-		for _, descendant in Object:GetDescendants() do
-			UncacheFiberNodeFunction(descendant)
-		end
-	end
+function Module:removeChild(Object)
+	-- upvalues: UncacheFiberNodeFunction (copy), CleanupHostComponentFunction (copy), recursivelyUncacheFiberNode (copy)
+	recursivelyUncacheFiberNode(Object)
 	CleanupHostComponentFunction(Object)
 	Object.Parent = nil
 	Object:Destroy()
 end
 
-function ReactRobloxHostConfig.removeChildFromContainer(p4, p5)
-	-- upvalues: ReactRobloxHostConfig (copy)
-	ReactRobloxHostConfig.removeChild(p4, p5)
+function Module.removeChildFromContainer(p4, p5)
+	-- upvalues: Module (copy)
+	Module.removeChild(p4, p5)
 end
 
-function ReactRobloxHostConfig:clearSuspenseBoundary(_)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("clearSuspenseBoundary"))
-	error("FIXME (roblox): clearSuspenseBoundary is unimplemented", 2)
+function Module:clearSuspenseBoundary(_)
+	-- upvalues: unimplemented (copy)
+	unimplemented("clearSuspenseBoundary")
 end
 
-function ReactRobloxHostConfig:clearSuspenseBoundaryFromContainer(_)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("clearSuspenseBoundaryFromContainer"))
-	error("FIXME (roblox): clearSuspenseBoundaryFromContainer is unimplemented", 2)
+function Module:clearSuspenseBoundaryFromContainer(_)
+	-- upvalues: unimplemented (copy)
+	unimplemented("clearSuspenseBoundaryFromContainer")
 end
 
-function ReactRobloxHostConfig:hideInstance()
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("hideInstance"))
-	error("FIXME (roblox): hideInstance is unimplemented", 2)
+function Module:hideInstance()
+	-- upvalues: unimplemented (copy)
+	unimplemented("hideInstance")
 end
 
-function ReactRobloxHostConfig:hideTextInstance()
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("hideTextInstance"))
-	error("FIXME (roblox): hideTextInstance is unimplemented", 2)
+function Module:hideTextInstance()
+	-- upvalues: unimplemented (copy)
+	unimplemented("hideTextInstance")
 end
 
-function ReactRobloxHostConfig:unhideInstance(_)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("unhideInstance"))
-	error("FIXME (roblox): unhideInstance is unimplemented", 2)
+function Module:unhideInstance(_)
+	-- upvalues: unimplemented (copy)
+	unimplemented("unhideInstance")
 end
 
-function ReactRobloxHostConfig:unhideTextInstance(_)
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	print("UNIMPLEMENTED ERROR: " .. tostring("unhideTextInstance"))
-	error("FIXME (roblox): unhideTextInstance is unimplemented", 2)
+function Module:unhideTextInstance(_)
+	-- upvalues: unimplemented (copy)
+	unimplemented("unhideTextInstance")
 end
 
-function ReactRobloxHostConfig.clearContainer(Object)
-	-- upvalues: ReactRobloxHostConfig (copy)
-	for _, child in Object:GetChildren() do
-		ReactRobloxHostConfig.removeChild(Object, child)
+function Module.clearContainer(Object)
+	-- upvalues: Module (copy)
+	for _, Child in Object:GetChildren() do
+		Module.removeChild(Object, Child)
 	end
 end
 
-function ReactRobloxHostConfig:preparePortalMount() end
+function Module:preparePortalMount() end
 
-return ReactRobloxHostConfig
+return Module

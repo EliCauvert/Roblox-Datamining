@@ -1,4 +1,7 @@
-﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+
+local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local Roact = DependenciesModule.Roact
 local Llama = DependenciesModule.llama
 local UIBlox = DependenciesModule.UIBlox
@@ -9,14 +12,14 @@ local Images = UIBlox.App.ImageSet.Images
 local IconSize = UIBlox.App.Constant.IconSize
 local _ = require(script.Parent.StyleTypes)
 local ConstantsModule = require(script.Parent.Constants)
-local config = {
+local Data = {
 	maxNumberOfLines = ConstantsModule.LINES_MAX,
 	lineWidth = ConstantsModule.TILE_SIZE
 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), Style (copy), Roact (copy), IconSize (copy), ImageSetLabel (copy), Images (copy), StyledTextLabel (copy)
-	local JoinResult = Llama.Dictionary.join(config, p1)
+	-- upvalues: Llama (copy), Data (copy), Style (copy), Roact (copy), IconSize (copy), ImageSetLabel (copy), Images (copy), StyledTextLabel (copy)
+	local JoinResult = Llama.Dictionary.join(Data, p1)
 	local Icon = JoinResult.icon
 	local Label = JoinResult.label
 	

@@ -1,16 +1,19 @@
-﻿local _ = require(script.Parent.Types)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+
+local _ = require(script.Parent.Types)
 
 return function(Callback1, Callback)
-	local t = {}
+	local T = {}
 	
 	return function(...)
-		-- upvalues: Callback (copy), t (copy), Callback1 (copy)
+		-- upvalues: Callback (copy), T (copy), Callback1 (copy)
 		local List = { ... }
 		local CallbackResult = if Callback then Callback(...) else table.concat(List, "|")
 		
-		if t[CallbackResult] == nil then
-			t[CallbackResult] = Callback1(...)
+		if T[CallbackResult] == nil then
+			T[CallbackResult] = Callback1(...)
 		end
-		return t[CallbackResult]
+		return T[CallbackResult]
 	end
 end

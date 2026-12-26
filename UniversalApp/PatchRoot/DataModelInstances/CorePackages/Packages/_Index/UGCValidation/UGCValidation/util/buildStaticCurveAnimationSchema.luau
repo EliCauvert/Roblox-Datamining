@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local Parent = script.Parent.Parent
 local AssetCalculatorModule = require(Parent.util.AssetCalculator)
 local R15plusUtilsModule = require(Parent.util.R15plusUtils)
 local Names = {
@@ -16,7 +19,7 @@ local Names = {
 	"LeftEyeClosed", "RightCheekRaiser", "RightEyeUpperLidRaiser",
 	"RightEyeClosed", "TongueDown", "TongueOut", "TongueUp"
 }
-local config = {
+local Config = {
 	Head = { "Spine", "Chest" },
 	LeftUpperArm = { "Spine", "Chest", "LeftClavicle" },
 	RightUpperArm = { "Spine", "Chest", "RightClavicle" }
@@ -52,8 +55,8 @@ local function buildFaceControlsSchema()
 	-- upvalues: Names (copy)
 	local _children = {}
 	
-	for _, name in Names do
-		table.insert(_children, { ClassName = "FloatCurve", _optional = true, Name = name })
+	for _, Name in Names do
+		table.insert(_children, { ClassName = "FloatCurve", _optional = true, Name = Name })
 	end
 	return {
 		ClassName = "Folder",
@@ -74,13 +77,13 @@ local function convertBoneSchemaToChildren(AvatarBoneSchema, p1)
 			table.insert(List1, (buildRotationCurveSchema()))
 			
 			if Bone._children then
-				for _, value in convertBoneSchemaToChildren(Bone._children, p1) do
-					table.insert(List1, value)
+				for _, Value in convertBoneSchemaToChildren(Bone._children, p1) do
+					table.insert(List1, Value)
 				end
 			end
 			if p1 and p1[Name] then
-				for _, value1 in p1[Name] do
-					table.insert(List1, value1)
+				for _, Value1 in p1[Name] do
+					table.insert(List1, Value1)
 				end
 			end
 			table.insert(List, {
@@ -97,45 +100,45 @@ end
 local _ = nil
 
 local function v10(Name, List)
-	-- upvalues: buildPositionCurveSchema (copy), buildRotationCurveSchema (copy), AssetCalculatorModule (copy), v10 (ref), R15plusUtilsModule (copy), config (copy), convertBoneSchemaToChildren (copy), buildFaceControlsSchema (copy)
+	-- upvalues: buildPositionCurveSchema (copy), buildRotationCurveSchema (copy), AssetCalculatorModule (copy), v10 (ref), R15plusUtilsModule (copy), Config (copy), convertBoneSchemaToChildren (copy), buildFaceControlsSchema (copy)
 	local List1 = {}
 	table.insert(List1, (buildPositionCurveSchema()))
 	table.insert(List1, (buildRotationCurveSchema()))
 	local BodyPartsToParents = AssetCalculatorModule.getBodyPartsToParents()
-	local t = {}
+	local T = {}
 	
-	for _, value in List do
+	for _, Value in List do
 		local List2 = {}
 		
-		for i, bodyPartsToParent in BodyPartsToParents do
-			if bodyPartsToParent == value then
+		for i, BodyPartsToParent in BodyPartsToParents do
+			if BodyPartsToParent == Value then
 				table.insert(List2, i)
 			end
 		end
-		t[value] = v10(value, List2)
+		T[Value] = v10(Value, List2)
 	end
-	for _, value1 in List do
-		table.insert(List1, t[value1])
+	for _, Value in List do
+		table.insert(List1, T[Value])
 	end
 	local AvatarBoneSchema = R15plusUtilsModule.getAvatarBoneSchema(Name)
 	
 	if next(AvatarBoneSchema) ~= nil then
-		local t1 = {}
+		local T1 = {}
 		
 		if Name == "UpperTorso" then
-			for i1, value2 in config do
-				if t[i1] then
-					for _, value3 in value2 do
-						if not t1[value3] then
-							t1[value3] = {}
+			for i, Value1 in Config do
+				if T[i] then
+					for _, Value2 in Value1 do
+						if not T1[Value2] then
+							T1[Value2] = {}
 						end
-						table.insert(t1[value3], t[i1])
+						table.insert(T1[Value2], T[i])
 					end
 				end
 			end
 		end
-		for _, value4 in convertBoneSchemaToChildren(AvatarBoneSchema, t1) do
-			table.insert(List1, value4)
+		for _, Value3 in convertBoneSchemaToChildren(AvatarBoneSchema, T1) do
+			table.insert(List1, Value3)
 		end
 	end
 	if Name == "Head" then
@@ -149,12 +152,12 @@ local function v10(Name, List)
 	}
 end
 
-return ((function()
+local function buildSchema()
 	-- upvalues: AssetCalculatorModule (copy), v10 (ref)
 	local List = {}
 	
-	for i, value in AssetCalculatorModule.getBodyPartsToParents() do
-		if value == "LowerTorso" then
+	for i, Value in AssetCalculatorModule.getBodyPartsToParents() do
+		if Value == "LowerTorso" then
 			table.insert(List, i)
 		end
 	end
@@ -170,4 +173,6 @@ return ((function()
 			}
 		}
 	}
-end)())
+end
+
+return (buildSchema())

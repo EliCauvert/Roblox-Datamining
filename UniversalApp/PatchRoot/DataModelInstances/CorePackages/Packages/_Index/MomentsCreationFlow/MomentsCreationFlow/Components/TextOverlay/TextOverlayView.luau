@@ -1,4 +1,7 @@
-﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -16,6 +19,18 @@ return function(p1)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseContextResult = ReactModule.useContext(CreationFlowContextModule)
+	local UseCallbackResult = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		if p1.onTextOverlayDiscard then
+			p1.onTextOverlayDiscard()
+		end
+	end, { p1.onTextOverlayDiscard })
+	local UseCallbackResult1 = UseCallbackFunction(function()
+		-- upvalues: p1 (copy)
+		if p1.onTextOverlaySave then
+			p1.onTextOverlaySave()
+		end
+	end, { p1.onTextOverlaySave })
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center auto-y align-y-bottom anchor-bottom-center col gap-large position-bottom-center size-full-0",
@@ -36,12 +51,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralCtaBack),
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					if p1.onTextOverlayDiscard then
-						p1.onTextOverlayDiscard()
-					end
-				end, { p1.onTextOverlayDiscard }),
+				onActivated = UseCallbackResult,
 				size = FoundationModule.Enums.InputSize.Medium
 			}),
 			DoneButton = ReactModule.createElement(Button, {
@@ -49,12 +59,7 @@ return function(p1)
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralCtaDone),
 				variant = FoundationModule.Enums.ButtonVariant.Text,
-				onActivated = UseCallbackFunction(function()
-					-- upvalues: p1 (copy)
-					if p1.onTextOverlaySave then
-						p1.onTextOverlaySave()
-					end
-				end, { p1.onTextOverlaySave }),
+				onActivated = UseCallbackResult1,
 				size = FoundationModule.Enums.InputSize.Medium
 			})
 		})

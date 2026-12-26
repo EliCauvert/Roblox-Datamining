@@ -1,7 +1,10 @@
-﻿local TModule = require(script.Parent.Parent.Parent.Parent.t)
-local config = { minimumItemsPerRow = 2, minimumItemWidth = 160 }
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
 
-local function _(p1, p2, p3)
+local TModule = require(script.Parent.Parent.Parent.Parent.t)
+local Config = { minimumItemsPerRow = 2, minimumItemWidth = 160 }
+
+local function getItemMetrics(p1, p2, p3) --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
 	local Largest = math.max(p3.minimumItemsPerRow, (math.floor((p1 + p2) / (p3.minimumItemWidth + p2))))
 	
 	return {
@@ -15,29 +18,25 @@ local StrictInterfaceResult = TModule.strictInterface({
 	minimumItemWidth = TModule.numberMin(0)
 })
 local TupleResult = TModule.tuple(TModule.numberMin(0), TModule.number)
-local GridMetricsModule = {
+local Module = {
 	makeCustomMetricsGetter = function(p1)
-		-- upvalues: StrictInterfaceResult (copy), TupleResult (copy)
+		-- upvalues: StrictInterfaceResult (copy), TupleResult (copy), getItemMetrics (copy)
 		assert(StrictInterfaceResult(p1))
 		
 		return function(p2, p3)
-			-- upvalues: TupleResult (upval), p1 (copy)
+			-- upvalues: TupleResult (upval), p1 (copy), getItemMetrics (upval)
 			assert(TupleResult(p2, p3))
-			local Largest = math.max(p1.minimumItemsPerRow, (math.floor((p2 + p3) / (p1.minimumItemWidth + p3))))
 			
-			return {
-				itemsPerRow = Largest,
-				itemWidth = math.floor((p2 - (Largest - 1) * p3) / Largest)
-			}
+			return getItemMetrics(p2, p3, p1)
 		end
 	end
 }
-GridMetricsModule.getLargeMetrics = GridMetricsModule.makeCustomMetricsGetter({ minimumItemsPerRow = 1, minimumItemWidth = 332 })
-GridMetricsModule.getMediumMetrics = GridMetricsModule.makeCustomMetricsGetter(config)
+Module.getLargeMetrics = Module.makeCustomMetricsGetter({ minimumItemsPerRow = 1, minimumItemWidth = 332 })
+Module.getMediumMetrics = Module.makeCustomMetricsGetter(Config)
 
-function GridMetricsModule.getSmallMetrics(p1, p2)
-	-- upvalues: GridMetricsModule (copy)
-	local NewItemsPerRow = GridMetricsModule.getMediumMetrics(p1, p2).itemsPerRow + 1
+function Module.getSmallMetrics(p1, p2)
+	-- upvalues: Module (copy)
+	local NewItemsPerRow = Module.getMediumMetrics(p1, p2).itemsPerRow + 1
 	
 	return {
 		itemsPerRow = NewItemsPerRow,
@@ -45,11 +44,11 @@ function GridMetricsModule.getSmallMetrics(p1, p2)
 	}
 end
 
-function GridMetricsModule.getMetricsForFixedColumns(p1, p2, ItemsPerRow: number)
+function Module.getMetricsForFixedColumns(p1, Scale, ItemsPerRow: number)
 	return {
 		itemsPerRow = ItemsPerRow,
-		itemWidth = math.floor((p1 - (ItemsPerRow - 1) * p2) / ItemsPerRow)
+		itemWidth = math.floor((p1 - (ItemsPerRow - 1) * Scale) / ItemsPerRow)
 	}
 end
 
-return GridMetricsModule
+return Module

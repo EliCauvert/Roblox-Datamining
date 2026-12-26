@@ -1,8 +1,12 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.Types)
+local ClassModule = require(Parent.class)
 local FormatModule = require(Parent.format)
 local JoinModule = require(Parent.join)
-local Error1 = require(Parent.class)("Error", function(Name, p1, p2)
+local Error1 = ClassModule("Error", function(Name, p1, p2)
 	return {
 		name = Name,
 		message = p1 or "An error occurred",

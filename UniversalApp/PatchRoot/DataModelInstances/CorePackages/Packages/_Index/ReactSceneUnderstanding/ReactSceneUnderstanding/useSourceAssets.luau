@@ -1,4 +1,7 @@
-﻿local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local ReactSceneUnderstanding = script:FindFirstAncestor("ReactSceneUnderstanding")
 local ReactModule = require(ReactSceneUnderstanding.Parent.React)
 local SceneUnderstandingModule = require(ReactSceneUnderstanding.Parent.SceneUnderstanding)
 local SceneAnalysisContextModule = require(ReactSceneUnderstanding.SceneAnalysisContext)
@@ -19,8 +22,8 @@ return function(p1)
 		if #List ~= #List1 then
 			return true
 		end
-		for _, value in List1 do
-			if not table.find(List, value) then
+		for _, Value in List1 do
+			if not table.find(List, Value) then
 				return true
 			end
 		end

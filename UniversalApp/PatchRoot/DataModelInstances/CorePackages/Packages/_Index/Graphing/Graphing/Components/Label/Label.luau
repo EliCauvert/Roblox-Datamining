@@ -1,4 +1,7 @@
-﻿local Graphing = script:FindFirstAncestor("Graphing")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+
+local Graphing = script:FindFirstAncestor("Graphing")
 local ReactModule = require(Graphing.Parent.React)
 local StyleUtilModule = require(Graphing.Util.StyleUtil)
 local _ = require(Graphing.Types)
@@ -43,20 +46,24 @@ function Label(Label1)
 		return UDim2.new(PlotToViewResult.X, Offset.X, PlotToViewResult.Y, Offset.Y)
 	end, { Label1.Position, Label1.Offset })
 	
-	return if UseViewportVisibilityFunction(function(p1)
+	if UseViewportVisibilityFunction(function(p1)
 		-- upvalues: Label1 (copy)
 		return p1.isPointInViewport(Label1.Position)
-	end, { Label1.Position }) then ReactModule.createElement("TextLabel", {
-		BackgroundTransparency = 1,
-		AnchorPoint = UseMemoResult,
-		Position = UseViewportBindingResult,
-		Text = Label1.Text,
-		TextXAlignment = TextXAlignment,
-		TextYAlignment = TextYAlignment,
-		TextColor3 = Label1.Color3 or StyleUtilModule.GRID_LABEL_COLOR3,
-		TextSize = Label1.FontSize or StyleUtilModule.GRID_LABEL_FONT_SIZE,
-		ZIndex = Label1.ZIndex
-	}, Label1.children) else nil
+	end, { Label1.Position }) then
+		return ReactModule.createElement("TextLabel", {
+			BackgroundTransparency = 1,
+			AnchorPoint = UseMemoResult,
+			Position = UseViewportBindingResult,
+			Text = Label1.Text,
+			TextXAlignment = TextXAlignment,
+			TextYAlignment = TextYAlignment,
+			TextColor3 = Label1.Color3 or StyleUtilModule.GRID_LABEL_COLOR3,
+			TextSize = Label1.FontSize or StyleUtilModule.GRID_LABEL_FONT_SIZE,
+			ZIndex = Label1.ZIndex
+		}, Label1.children)
+	else
+		return nil
+	end
 end
 
 return Label

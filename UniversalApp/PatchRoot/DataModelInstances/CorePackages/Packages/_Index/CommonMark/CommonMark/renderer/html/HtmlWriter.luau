@@ -1,37 +1,40 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local EscapingModule = require(CommonMark.internal.util.Escaping)
 local _ = require(CommonMark.internal.port.LinkedHashMap)
 local ByteFunction = string.byte
-local HtmlWriterModule = {}
-HtmlWriterModule.__index = HtmlWriterModule
+local Module = {}
+Module.__index = Module
 
-function HtmlWriterModule.new(_buffer)
-	-- upvalues: HtmlWriterModule (copy)
-	return (setmetatable({ _lastChar = 0, _buffer = _buffer, _n = #_buffer }, HtmlWriterModule))
+function Module.new(_buffer)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _lastChar = 0, _buffer = _buffer, _n = #_buffer }, Module))
 end
 
-function HtmlWriterModule:raw(p1)
+function Module:raw(p1)
 	self:append(p1)
 end
 
-function HtmlWriterModule:text(p1)
+function Module:text(p1)
 	-- upvalues: EscapingModule (copy)
 	self:append(EscapingModule.escapeHtml(p1))
 end
 
-function HtmlWriterModule:tag(p1, p2, p3)
+function Module:tag(p1, p2, p3)
 	-- upvalues: EscapingModule (copy)
 	self:append("<")
 	self:append(p1)
 	
 	if p2 ~= nil and not p2:isEmpty() then
-		for i, value in p2:entrySet() do
+		for i, Value in p2:entrySet() do
 			self:append(" ")
 			self:append(EscapingModule.escapeHtml(i))
 			
-			if value ~= nil then
+			if Value ~= nil then
 				self:append("=\"")
-				self:append(EscapingModule.escapeHtml(value))
+				self:append(EscapingModule.escapeHtml(Value))
 				self:append("\"")
 			end
 		end
@@ -42,13 +45,13 @@ function HtmlWriterModule:tag(p1, p2, p3)
 	self:append(">")
 end
 
-function HtmlWriterModule:line()
+function Module:line()
 	if self._lastChar ~= 0 and self._lastChar ~= 10 then
 		self:append("\n")
 	end
 end
 
-function HtmlWriterModule:append(EscapeHtmlResult)
+function Module:append(EscapeHtmlResult)
 	-- upvalues: ByteFunction (copy)
 	self._n += 1
 	self._buffer[self._n] = EscapeHtmlResult
@@ -59,4 +62,4 @@ function HtmlWriterModule:append(EscapeHtmlResult)
 	end
 end
 
-return HtmlWriterModule
+return Module

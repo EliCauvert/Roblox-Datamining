@@ -1,4 +1,7 @@
-﻿return {
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return {
 	img_set_1x_1 = "rbxassetid://97275364504146",
 	img_set_1x_10 = "rbxassetid://115337924345553",
 	img_set_1x_11 = "rbxassetid://75626826688129",

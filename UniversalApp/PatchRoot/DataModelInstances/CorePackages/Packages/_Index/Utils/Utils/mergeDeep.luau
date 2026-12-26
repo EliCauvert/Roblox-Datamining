@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+
+local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -8,34 +11,34 @@ local Callback = nil
 
 local function mergeDeep(Entry, p1)
 	-- upvalues: Boolean (copy), Callback (ref), IsSymbolFunction (copy), Array (copy), Object (copy), mergeDeep (copy)
-	local P0 = p1 ~= nil and p1
+	local p2 = p1 ~= nil and p1
 	local Entry1 = if Boolean.toJSBoolean(Entry[1]) then Entry[1] else {}
-	local t = {}
+	local T = {}
 	
-	for _, value in Entry do
+	for _, Value in Entry do
 		local ToJSBooleanFunction = Boolean.toJSBoolean
 		local CallbackResult = Callback(Entry1)
 		
-		if ToJSBooleanFunction(if Boolean.toJSBoolean(CallbackResult) then Callback(value) else CallbackResult) then
-			for i in value do
+		if ToJSBooleanFunction(if Boolean.toJSBoolean(CallbackResult) then Callback(Value) else CallbackResult) then
+			for i in Value do
 				if not IsSymbolFunction(i) then
-					if not Boolean.toJSBoolean(Callback(value[tostring(i)])) then
-						Object.assign(t, { [tostring(i)] = value[tostring(i)] })
-					elseif Array.indexOf(Object.keys(t), (tostring(i))) == -1 then
-						Object.assign(t, { [tostring(i)] = value[tostring(i)] })
+					if not Boolean.toJSBoolean(Callback(Value[tostring(i)])) then
+						Object.assign(T, { [tostring(i)] = Value[tostring(i)] })
+					elseif Array.indexOf(Object.keys(T), (tostring(i))) == -1 then
+						Object.assign(T, { [tostring(i)] = Value[tostring(i)] })
 					else
-						t[i] = mergeDeep({ t[i], value[i] }, P0)
+						T[i] = mergeDeep({ T[i], Value[i] }, p2)
 					end
 				end
 			end
 		end
 	end
-	return t
+	return T
 end
 
-Callback = function(p2): boolean
+Callback = function(p3): boolean
 	-- upvalues: Boolean (copy), Array (copy)
-	return Boolean.toJSBoolean(p2) and (typeof(p2) == "table" and not (Array.isArray(p2) and #p2 > 0))
+	return Boolean.toJSBoolean(p3) and (typeof(p3) == "table" and not (Array.isArray(p3) and #p3 > 0))
 end
 
 return { mergeDeep = mergeDeep }

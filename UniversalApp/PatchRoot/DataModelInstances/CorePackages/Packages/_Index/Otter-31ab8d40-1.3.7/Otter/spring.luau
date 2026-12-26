@@ -1,4 +1,7 @@
-﻿local AssignFunction = require(script.Parent.Parent.Collections).Object.assign
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
+
+local AssignFunction = require(script.Parent.Parent.Collections).Object.assign
 local _ = require(script.Parent.types)
 local AbsFunction = math.abs
 local ExpFunction = math.exp
@@ -6,14 +9,14 @@ local SinFunction = math.sin
 local CosFunction = math.cos
 local SqrtFunction = math.sqrt
 
-local function _(p1, p2, p3)
+local function translateParameters(p1, p2, p3)
 	-- upvalues: SqrtFunction (copy)
-	return p1 / (SqrtFunction(p3 * p2) * 2), SqrtFunction(p2 / p3) / 2 / 3.141592653589793
+	return p1 / (SqrtFunction(p3 * p2) * 2), SqrtFunction(p2 / p3) / 2 / math.pi
 end
 
 return function(p1, p2)
 	-- upvalues: AssignFunction (copy), SqrtFunction (copy), ExpFunction (copy), CosFunction (copy), SinFunction (copy), AbsFunction (copy)
-	local config = {
+	local Config = {
 		dampingRatio = 1,
 		frequency = 1,
 		restingVelocityLimit = 0.001,
@@ -21,41 +24,42 @@ return function(p1, p2)
 	}
 	
 	if p2 ~= nil then
-		AssignFunction(config, p2)
+		AssignFunction(Config, p2)
 	end
-	local RestingVelocityLimit: number = config.restingVelocityLimit
-	local RestingPositionLimit: number = config.restingPositionLimit
-	local Damping = config.damping
-	local Stiffness = config.stiffness
-	local Mass = config.mass
+	local RestingVelocityLimit: number = Config.restingVelocityLimit
+	local RestingPositionLimit: number = Config.restingPositionLimit
+	local Damping = Config.damping
+	local Stiffness = Config.stiffness
+	local Mass = Config.mass
 	local Frequency = nil
 	local DampingRatio = nil
 	
 	if typeof(Damping) == "number" and typeof(Stiffness) == "number" and typeof(Mass) == "number" then
 		DampingRatio = Damping / (SqrtFunction(Mass * Stiffness) * 2)
-		Frequency = SqrtFunction(Stiffness / Mass) / 2 / 3.141592653589793
+		Frequency = SqrtFunction(Stiffness / Mass) / 2 / math.pi
 	else
-		DampingRatio = config.dampingRatio
-		Frequency = config.frequency
+		DampingRatio = Config.dampingRatio
+		Frequency = Config.frequency
 	end
-	local ScaledFrequency = Frequency * 2 * 3.141592653589793
+	local DampingRatio1 = DampingRatio
+	local ScaledFrequency = Frequency * 2 * math.pi
 	assert(RestingVelocityLimit >= 0, "Expected restingVelocityLimit >= 0")
 	assert(RestingPositionLimit >= 0, "Expected restingPositionLimit >= 0")
 	
 	return {
 		step = function(p3, p4)
-			-- upvalues: p1 (copy), DampingRatio (copy), ScaledFrequency (copy), ExpFunction (upval), SqrtFunction (upval), CosFunction (upval), SinFunction (upval), p1 (copy), AbsFunction (upval), RestingVelocityLimit (copy), RestingPositionLimit (copy)
+			-- upvalues: p1 (copy), DampingRatio1 (copy), ScaledFrequency (copy), ExpFunction (upval), SqrtFunction (upval), CosFunction (upval), SinFunction (upval), p1 (copy), AbsFunction (upval), RestingVelocityLimit (copy), RestingPositionLimit (copy)
 			local Velocity = p3.velocity or 0
 			local ValueDelta = p3.value - p1
-			local ExpResult = ExpFunction(-p4 * DampingRatio * ScaledFrequency)
+			local ExpResult = ExpFunction(-p4 * DampingRatio1 * ScaledFrequency)
 			local ScaledVelocity = nil
 			local NewVelocity = nil
 			
-			if DampingRatio == 1 then
+			if DampingRatio1 == 1 then
 				NewVelocity = (Velocity * p4 + ValueDelta * (ScaledFrequency * p4 + 1)) * ExpResult + p1
 				ScaledVelocity = (Velocity - ScaledFrequency * p4 * (ValueDelta * ScaledFrequency + Velocity)) * ExpResult
-			elseif DampingRatio < 1 then
-				local SqrtResult: number = SqrtFunction(1 - DampingRatio * DampingRatio)
+			elseif DampingRatio1 < 1 then
+				local SqrtResult: number = SqrtFunction(1 - DampingRatio1 * DampingRatio1)
 				local CosResult = CosFunction(ScaledFrequency * SqrtResult * p4)
 				local SinResult = SinFunction(ScaledFrequency * SqrtResult * p4)
 				local SinResultRatio = nil
@@ -73,12 +77,12 @@ return function(p1, p2)
 					local ScaledScaledFrequency = ScaledFrequency * SqrtResult
 					SinResultRatio1 = p4 + (p4 * p4 * (ScaledScaledFrequency * ScaledScaledFrequency) * (ScaledScaledFrequency * ScaledScaledFrequency) / 20 - ScaledScaledFrequency * ScaledScaledFrequency) * (p4 * p4 * p4) / 6
 				end
-				NewVelocity = (ValueDelta * (CosResult + DampingRatio * SinResultRatio) + Velocity * SinResultRatio1) * ExpResult + p1
-				ScaledVelocity = (Velocity * (CosResult - SinResultRatio * DampingRatio) - ValueDelta * (SinResultRatio * ScaledFrequency)) * ExpResult
+				NewVelocity = (ValueDelta * (CosResult + DampingRatio1 * SinResultRatio) + Velocity * SinResultRatio1) * ExpResult + p1
+				ScaledVelocity = (Velocity * (CosResult - SinResultRatio * DampingRatio1) - ValueDelta * (SinResultRatio * ScaledFrequency)) * ExpResult
 			else
-				local SqrtResult1: number = SqrtFunction(DampingRatio * DampingRatio - 1)
-				local ScaledDampingRatio = -ScaledFrequency * (DampingRatio - SqrtResult1)
-				local ScaledDampingRatio1 = -ScaledFrequency * (DampingRatio + SqrtResult1)
+				local SqrtResult1: number = SqrtFunction(DampingRatio1 * DampingRatio1 - 1)
+				local ScaledDampingRatio = -ScaledFrequency * (DampingRatio1 - SqrtResult1)
+				local ScaledDampingRatio1 = -ScaledFrequency * (DampingRatio1 + SqrtResult1)
 				local VelocityRatio = (Velocity - ScaledDampingRatio * ValueDelta) / (2 * ScaledFrequency * SqrtResult1)
 				local ScaledValueDelta = (ValueDelta - VelocityRatio) * ExpFunction(ScaledDampingRatio * p4)
 				local ScaledVelocityRatio = VelocityRatio * ExpFunction(ScaledDampingRatio1 * p4)

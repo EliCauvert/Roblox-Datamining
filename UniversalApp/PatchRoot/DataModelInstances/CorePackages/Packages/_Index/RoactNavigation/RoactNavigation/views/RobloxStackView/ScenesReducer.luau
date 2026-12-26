@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
@@ -7,20 +10,26 @@ local InvariantModule = require(Parent.utils.invariant)
 
 local function compareScenes(A, B): boolean
 	if A.index == B.index then
-		local v1 = #A.key - #B.key
+		local C = #A.key - #B.key
 		
-		return if v1 == 0 then A.key < B.key else v1 < 0
+		return if C == 0 then A.key < B.key else C < 0
 	else
 		return A.index < B.index
 	end
 end
 
-local function _(p1, p2)
+local function routesAreShallowEqual(p1, p2)
 	-- upvalues: TableUtilitiesModule (copy)
-	return if p1 and p2 then p1.key == p2.key and TableUtilitiesModule.ShallowEqual(p1, p2) else p1 == p2
+	if not p1 or not p2 then
+		return p1 == p2
+	elseif p1.key == p2.key then
+		return TableUtilitiesModule.ShallowEqual(p1, p2)
+	else
+		return false
+	end
 end
 
-local _ = function(p1, p2)
+local function scenesAreShallowEqual(p1, p2)
 	-- upvalues: TableUtilitiesModule (copy)
 	local Flag = false
 	
@@ -50,52 +59,52 @@ end
 
 return function(List, p1, p2, p3)
 	-- upvalues: Array (copy), InvariantModule (copy), TableUtilitiesModule (copy), compareScenes (copy), Object (copy)
-	for _, value in List do
-		local Route = value.route
+	for _, Value in List do
+		local Route = Value.route
 		
 		if p3 and p3[Route.key] then
-			value.descriptor = p3[Route.key]
+			Value.descriptor = p3[Route.key]
 		end
 	end
 	if p2 == p1 then
 		return List
 	end
-	local t = {}
-	local t1 = {}
-	local t2 = {}
+	local T = {}
+	local T1 = {}
+	local T2 = {}
 	
-	for _, value1 in List do
-		local Key = value1.key
+	for _, Value in List do
+		local Key = Value.key
 		
-		if value1.isStale then
-			t2[Key] = value1
+		if Value.isStale then
+			T2[Key] = Value
 		end
-		t[Key] = value1
+		T[Key] = Value
 	end
-	local t3 = {}
+	local T3 = {}
 	local Routes = p1.routes
 	
 	if p1.index < #Routes then
 		print("Warning: StackRouter provided invalid state. Index should always be the top route")
 		Routes = Array.slice(Routes, 1, p1.index)
 	end
-	for Index, route in Routes do
-		local Text = "scene_" .. route.key
-		local config = {
+	for Index, Route in Routes do
+		local Text = "scene_" .. Route.key
+		local Data = {
 			isActive = false,
 			isStale = false,
 			index = Index,
 			key = Text,
-			route = route,
-			descriptor = if p3 then p3[route.key] else nil
+			route = Route,
+			descriptor = if p3 then p3[Route.key] else nil
 		}
-		InvariantModule(not t3[Text], "navigation.state.routes[%d].key '%s' conflicts with another route!", Index, Text)
-		t3[Text] = true
+		InvariantModule(not T3[Text], "navigation.state.routes[%d].key '%s' conflicts with another route!", Index, Text)
+		T3[Text] = true
 		
-		if t2[Text] then
-			t2[Text] = nil
+		if T2[Text] then
+			T2[Text] = nil
 		end
-		t1[Text] = config
+		T1[Text] = Data
 	end
 	if p2 then
 		local Routes1 = p2.routes
@@ -105,27 +114,27 @@ return function(List, p1, p2, p3)
 			Routes1 = Array.slice(Routes1, 1, p2.index)
 		end
 		local v1 = nil
-		for Index1, route1 in Routes1 do
-			local Text = "scene_" .. route1.key
+		for Index1, Route1 in Routes1 do
+			local Text = "scene_" .. Route1.key
 			
-			if not t1[Text] then
+			if not T1[Text] then
 				v1 = nil
 				
-				for _, value2 in List do
-					if value2.route.key == route1.key then
-						v1 = value2
+				for _, Value in List do
+					if Value.route.key == Route1.key then
+						v1 = Value
 						break
 					end
 				end
-				local Descriptor = if v1 then v1.descriptor else p3[route1.key]
+				local Descriptor = if v1 then v1.descriptor else p3[Route1.key]
 				
 				if Descriptor then
-					t2[Text] = {
+					T2[Text] = {
 						isActive = false,
 						isStale = true,
 						index = Index1,
 						key = Text,
-						route = route1,
+						route = Route1,
 						descriptor = Descriptor
 					}
 				end
@@ -134,59 +143,45 @@ return function(List, p1, p2, p3)
 	end
 	local List1 = {}
 	
-	local function _(p4)
-		-- upvalues: t (copy), TableUtilitiesModule (upval), List1 (copy)
-		local Entry = t[p4.key] or nil
+	local function mergeScene(p4) --[[ Line: 155 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: T (copy), TableUtilitiesModule (upval), List1 (copy)
+		local Entry = T[p4.key] or nil
 		
 		if Entry and (Entry.key == p4.key and (Entry.index == p4.index and (Entry.isStale == p4.isStale and (Entry.isActive == p4.isActive and (if Entry and p4 then Entry.key == p4.key and TableUtilitiesModule.ShallowEqual(Entry, p4) else Entry == p4))))) then
 			table.insert(List1, Entry)
-			
-			return
 		else
 			table.insert(List1, p4)
 		end
 	end
 	
-	for _, value3 in t2 do
-		local Entry = t[value3.key] or nil
-		
-		if Entry and (Entry.key == value3.key and (Entry.index == value3.index and (Entry.isStale == value3.isStale and (Entry.isActive == value3.isActive and (if Entry and value3 then Entry.key == value3.key and TableUtilitiesModule.ShallowEqual(Entry, value3) else Entry == value3))))) then
-			table.insert(List1, Entry)
-		else
-			table.insert(List1, value3)
-		end
+	for _, Value in T2 do
+		mergeScene(Value)
 	end
-	for _, value5 in t1 do
-		local Entry = t[value5.key] or nil
-		
-		if Entry and (Entry.key == value5.key and (Entry.index == value5.index and (Entry.isStale == value5.isStale and (Entry.isActive == value5.isActive and (if Entry and value5 then Entry.key == value5.key and TableUtilitiesModule.ShallowEqual(Entry, value5) else Entry == value5))))) then
-			table.insert(List1, Entry)
-		else
-			table.insert(List1, value5)
-		end
+	for _, Value2 in T1 do
+		mergeScene(Value2)
 	end
 	table.sort(List1, compareScenes)
-	local v2 = 0
+	local A = 0
 	
-	for i, value4 in List1 do
-		local IsIndexMatch: boolean = not value4.isStale and value4.index == p1.index
+	for i, Value1 in List1 do
+		local IsIndexMatch: boolean = not Value1.isStale and Value1.index == p1.index
 		
-		if IsIndexMatch ~= value4.isActive then
-			List1[i] = Object.assign(table.clone(value4), { isActive = IsIndexMatch })
+		if IsIndexMatch ~= Value1.isActive then
+			List1[i] = Object.assign(table.clone(Value1), { isActive = IsIndexMatch })
 		end
 		if IsIndexMatch then
-			v2 += 1
+			A += 1
 		end
 	end
-	InvariantModule(v2 == 1, "There should only be one active scene, not %d", v2)
+	InvariantModule(A == 1, "There should only be one active scene, not %d", A)
 	
 	if #List1 ~= #List then
 		return List1
 	end
-	for i1, value6 in List1 do
-		local Entry = List[i1]
+	for i, Value3 in List1 do
+		local Item = List[i]
 		
-		if Entry.key ~= value6.key or (Entry.index ~= value6.index or (Entry.isStale ~= value6.isStale or (Entry.isActive ~= value6.isActive or not (if Entry and value6 then Entry.key == value6.key and TableUtilitiesModule.ShallowEqual(Entry, value6) else Entry == value6)))) then
+		if Item.key ~= Value3.key or (Item.index ~= Value3.index or (Item.isStale ~= Value3.isStale or (Item.isActive ~= Value3.isActive or not (if Item and Value3 then Item.key == Value3.key and TableUtilitiesModule.ShallowEqual(Item, Value3) else Item == Value3)))) then
 			return List1
 		end
 	end

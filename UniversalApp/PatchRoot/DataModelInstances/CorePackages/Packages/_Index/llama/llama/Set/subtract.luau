@@ -1,11 +1,14 @@
-﻿return function(List, ...)
-	local t = {}
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
+
+return function(List, ...)
+	local T = {}
 	
 	for i, _ in pairs(List) do
-		t[i] = true
+		T[i] = true
 	end
 	for i1 = 1, select("#", ...) do
-		t[select(i1, ...)] = nil
+		T[select(i1, ...)] = nil
 	end
-	return t
+	return T
 end

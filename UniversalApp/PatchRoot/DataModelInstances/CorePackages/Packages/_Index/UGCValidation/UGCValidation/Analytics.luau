@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
+
+local Parent = script.Parent
 local _ = require(Parent.util.Types)
 local RunService = game:GetService("RunService")
 local UGCValidationService = game:GetService("UGCValidationService")
@@ -11,17 +14,17 @@ local GetEngineFeatureEngineUGCValidatePropertiesSensibleModule = require(Parent
 local GetFFlagUGCValidationEyebrowEyelashSupportModule = require(Parent.flags.getFFlagUGCValidationEyebrowEyelashSupport)
 
 local function joinTables(...)
-	local t = {}
+	local T = {}
 	
 	for i = 1, select("#", ...) do
-		for i1, value in select(i, ...) do
-			t[i1] = value
+		for i1, Value in select(i, ...) do
+			T[i1] = Value
 		end
 	end
-	return t
+	return T
 end
 
-local config = {
+local Config = {
 	ErrorType = {
 		resetPhysicsData_FailedToLoadMesh = "resetPhysicsData_FailedToLoadMesh",
 		validateAccurateBoundingBox = "validateAccurateBoundingBox",
@@ -99,60 +102,60 @@ local config = {
 		validateDeformedLayeredClothingInRenderBounds_ClothingOutOfBounds = "validateDeformedLayeredClothingInRenderBounds_ClothingOutOfBounds"
 	}
 }
-config.ErrorType.validateMeshSizeProperty_FailedToLoadMesh = "validateMeshSizeProperty_FailedToLoadMesh"
-config.ErrorType.validateMeshSizeProperty_Mismatch = "validateMeshSizeProperty_Mismatch"
-config.ErrorType.validateBodyPartVertsSkinnedToR15_FailedToFetchSkinning = "validateBodyPartVertsSkinnedToR15_FailedToFetchSkinning"
-config.ErrorType.validateBodyPartVertsSkinnedToR15_BodyIsSkinnedToFakeJoints = "validateBodyPartVertsSkinnedToR15_BodyIsSkinnedToFakeJoints"
-config.ErrorType.validateSkinningTransfer_FailedToExecute = "validateSkinningTransfer_FailedToExecute"
-config.ErrorType.validateSkinningTransfer_BodyPartsWithSpecialJoints = "validateSkinningTransfer_BodyPartsWithSpecialJoints"
-config.ErrorType.validateSkinningTransfer_SkinningTransferOverride = "validateSkinningTransfer_SkinningTransferOverride"
-config.ErrorType.validateSkinningTransfer_Weights = "validateSkinningTransfer_Weights"
+Config.ErrorType.validateMeshSizeProperty_FailedToLoadMesh = "validateMeshSizeProperty_FailedToLoadMesh"
+Config.ErrorType.validateMeshSizeProperty_Mismatch = "validateMeshSizeProperty_Mismatch"
+Config.ErrorType.validateBodyPartVertsSkinnedToR15_FailedToFetchSkinning = "validateBodyPartVertsSkinnedToR15_FailedToFetchSkinning"
+Config.ErrorType.validateBodyPartVertsSkinnedToR15_BodyIsSkinnedToFakeJoints = "validateBodyPartVertsSkinnedToR15_BodyIsSkinnedToFakeJoints"
+Config.ErrorType.validateSkinningTransfer_FailedToExecute = "validateSkinningTransfer_FailedToExecute"
+Config.ErrorType.validateSkinningTransfer_BodyPartsWithSpecialJoints = "validateSkinningTransfer_BodyPartsWithSpecialJoints"
+Config.ErrorType.validateSkinningTransfer_SkinningTransferOverride = "validateSkinningTransfer_SkinningTransferOverride"
+Config.ErrorType.validateSkinningTransfer_Weights = "validateSkinningTransfer_Weights"
 
 if GetFFlagUGCValidationEyebrowEyelashSupportModule() then
-	config.ErrorType.validateSkinningTransfer_RequiredAssetTypes = "validateSkinningTransfer_RequiredAssetTypes"
+	Config.ErrorType.validateSkinningTransfer_RequiredAssetTypes = "validateSkinningTransfer_RequiredAssetTypes"
 end
 if GetEngineFeatureEngineUGCValidatePropertiesSensibleModule() then
-	config.ErrorType.validatePropertiesSensible_IncorrectPropertiesFound = "validatePropertiesSensible_IncorrectPropertiesFound"
+	Config.ErrorType.validatePropertiesSensible_IncorrectPropertiesFound = "validatePropertiesSensible_IncorrectPropertiesFound"
 end
-config.ErrorType.validateHSR_FileDataInvalid = "validateHSR_FileDataInvalid"
-config.ErrorType.validataHSR_HSRMeshIdsMismatch = "validataHSR_HSRMeshIdsMismatch"
+Config.ErrorType.validateHSR_FileDataInvalid = "validateHSR_FileDataInvalid"
+Config.ErrorType.validataHSR_HSRMeshIdsMismatch = "validataHSR_HSRMeshIdsMismatch"
 
 if GetEngineFeatureEngineUGCValidateFACSJointTransformsWithinBoundsModule() then
-	config.ErrorType.validateFACSJointTransformsWithinBounds_Error = "validateFACSJointTransformsWithinBounds_Error"
-	config.ErrorType.validateFACSJointTransformsWithinBounds_OOB = "validateFACSJointTransformsWithinBounds_OOB"
+	Config.ErrorType.validateFACSJointTransformsWithinBounds_Error = "validateFACSJointTransformsWithinBounds_Error"
+	Config.ErrorType.validateFACSJointTransformsWithinBounds_OOB = "validateFACSJointTransformsWithinBounds_OOB"
 end
-setmetatable(config.ErrorType, {
+setmetatable(Config.ErrorType, {
 	__index = function(_, p1): string
 		return `UNREGISTERED_{p1}`
 	end
 })
-config.metadata = {}
+Config.metadata = {}
 
-function config.setMetadata(List)
-	-- upvalues: config (copy)
+function Config.setMetadata(List)
+	-- upvalues: Config (copy)
 	local Metadata = {}
 	
-	for i, value in List do
-		Metadata[i] = tostring(value)
+	for i, Value in List do
+		Metadata[i] = tostring(Value)
 	end
-	config.metadata = Metadata
+	Config.metadata = Metadata
 end
 
-function config.shouldReportIECTelemetry(p1)
+function Config.shouldReportIECTelemetry(p1)
 	-- upvalues: GetEngineFeatureEngineUGCValidationIECTelemetryModule (copy), RunService (copy)
 	return if GetEngineFeatureEngineUGCValidationIECTelemetryModule() and p1 then not RunService:IsStudio() and p1.allowEditableInstances and p1.isServer else false
 end
 
-function config.reportCounter(Success, ValidationType, p1)
-	-- upvalues: config (copy), UGCValidationService (copy)
-	if config.shouldReportIECTelemetry(p1) then
+function Config.reportCounter(Success, ValidationType, p1)
+	-- upvalues: Config (copy), UGCValidationService (copy)
+	if Config.shouldReportIECTelemetry(p1) then
 		UGCValidationService:ReportUGCValidationCounter(Success, ValidationType)
 	end
 end
 
-function config.reportFailure(ErrorType, p1, p2)
-	-- upvalues: RunService (copy), joinTables (copy), config (copy), RbxAnalyticsService (copy), StudioService (copy), UGCValidationService (copy)
-	RbxAnalyticsService:SendEventDeferred(if RunService:IsStudio() then "studio" else "rcc", "ugcValidation", "failure", (joinTables(config.metadata, p1 or {}, {
+function Config.reportFailure(ErrorType, p1, p2)
+	-- upvalues: RunService (copy), joinTables (copy), Config (copy), RbxAnalyticsService (copy), StudioService (copy), UGCValidationService (copy)
+	RbxAnalyticsService:SendEventDeferred(if RunService:IsStudio() then "studio" else "rcc", "ugcValidation", "failure", (joinTables(Config.metadata, p1 or {}, {
 		errorType = ErrorType,
 		studioSid = RbxAnalyticsService:GetSessionId(),
 		clientId = RbxAnalyticsService:GetClientId(),
@@ -160,14 +163,14 @@ function config.reportFailure(ErrorType, p1, p2)
 		userId = if StudioService then StudioService:GetUserId() else 0
 	})))
 	
-	if config.shouldReportIECTelemetry(p2) then
+	if Config.shouldReportIECTelemetry(p2) then
 		UGCValidationService:ReportUGCValidationFailureTelemetry(ErrorType)
 	end
 end
 
-function config.reportThumbnailing(Time, p1)
-	-- upvalues: RunService (copy), joinTables (copy), config (copy), RbxAnalyticsService (copy), StudioService (copy)
-	RbxAnalyticsService:SendEventDeferred(if RunService:IsStudio() then "studio" else "rcc", "ugcValidation", "thumbnailing", (joinTables(config.metadata, p1 or {}, {
+function Config.reportThumbnailing(Time, p1)
+	-- upvalues: RunService (copy), joinTables (copy), Config (copy), RbxAnalyticsService (copy), StudioService (copy)
+	RbxAnalyticsService:SendEventDeferred(if RunService:IsStudio() then "studio" else "rcc", "ugcValidation", "thumbnailing", (joinTables(Config.metadata, p1 or {}, {
 		time = Time,
 		studioSid = RbxAnalyticsService:GetSessionId(),
 		clientId = RbxAnalyticsService:GetClientId(),
@@ -176,7 +179,7 @@ function config.reportThumbnailing(Time, p1)
 	})))
 end
 
-function config.recordScriptTime(Key, p1, p2)
+function Config.recordScriptTime(Key, p1, p2)
 	-- upvalues: GetEngineFeatureEngineUGCValidationReportScriptTimeModule (copy)
 	if not GetEngineFeatureEngineUGCValidationReportScriptTimeModule() then return end
 	if not p2.scriptTimes then
@@ -190,14 +193,14 @@ function config.recordScriptTime(Key, p1, p2)
 	ScriptTimes[Key] += tick() - p1
 end
 
-function config.reportScriptTimes(p1)
-	-- upvalues: GetEngineFeatureEngineUGCValidationReportScriptTimeModule (copy), RunService (copy), config (copy), UGCValidationService (copy)
+function Config.reportScriptTimes(p1)
+	-- upvalues: GetEngineFeatureEngineUGCValidationReportScriptTimeModule (copy), RunService (copy), Config (copy), UGCValidationService (copy)
 	if not GetEngineFeatureEngineUGCValidationReportScriptTimeModule() then return end
 	if p1.isServer and not RunService:IsStudio() and p1.scriptTimes then
-		assert(config.metadata, "Metadata is never nil")
-		local Entrypoint = config.metadata.entrypoint
+		assert(Config.metadata, "Metadata is never nil")
+		local Entrypoint = Config.metadata.entrypoint
 		UGCValidationService:ReportUGCValidationTelemetry(if p1.assetTypeEnum then p1.assetTypeEnum.Name elseif Entrypoint and type(Entrypoint) == "string" and #Entrypoint > 0 then Entrypoint else "FullBody", p1.scriptTimes)
 	end
 end
 
-return config
+return Config

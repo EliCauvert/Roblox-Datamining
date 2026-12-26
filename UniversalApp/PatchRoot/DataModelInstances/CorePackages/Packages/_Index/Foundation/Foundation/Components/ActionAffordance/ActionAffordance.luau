@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local IconModule = require(Foundation.Components.Icon)
@@ -16,7 +19,7 @@ local ConstantsModule = require(Foundation.Constants)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local UseActionAffordanceVariantsModule = require(script.Parent.useActionAffordanceVariants)
-local config = {
+local Data = {
 	isDisabled = false,
 	isCircular = false,
 	testId = "--foundation-action-affordance",
@@ -24,14 +27,14 @@ local config = {
 	variant = ActionAffordanceVariantModule.OverMedia,
 	action = ActionAffordanceActionModule.Dismiss
 }
-local config1 = {
+local Map = {
 	[ActionAffordanceActionModule.Dismiss] = Icon.X,
 	[ActionAffordanceActionModule.Overflow] = Icon.ThreeDotsHorizontal
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseActionAffordanceVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), IconModule (copy), config1 (copy), IconVariant (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseActionAffordanceVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), IconModule (copy), Map (copy), IconVariant (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseActionAffordanceVariantsModuleResult = UseActionAffordanceVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, UsePresentationContextFunction().colorNamespace, WithDefaultsModuleResult.isCircular)
 	local _UDim = UDim.new(0, UseActionAffordanceVariantsModuleResult.container.radius)
@@ -63,7 +66,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		ref = Ref
 	}), {
 		Icon = ReactModule.createElement(IconModule, {
-			name = config1[WithDefaultsModuleResult.action],
+			name = Map[WithDefaultsModuleResult.action],
 			variant = IconVariant.Regular,
 			size = UseActionAffordanceVariantsModuleResult.content.iconSize,
 			style = UseActionAffordanceVariantsModuleResult.content.style,

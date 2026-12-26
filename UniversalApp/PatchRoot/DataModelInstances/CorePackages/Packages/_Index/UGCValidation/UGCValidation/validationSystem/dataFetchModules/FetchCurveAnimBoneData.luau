@@ -1,4 +1,7 @@
-﻿local CurveAnimBoneHierarchyUtilsModule = require(script.Parent.Parent.Parent.util.CurveAnimBoneHierarchyUtils)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+
+local CurveAnimBoneHierarchyUtilsModule = require(script.Parent.Parent.Parent.util.CurveAnimBoneHierarchyUtils)
 
 return {
 	getData = function(List)
@@ -11,8 +14,8 @@ return {
 		end
 		local Flag = false
 		
-		for _, value in List do
-			for _, Folder in value:GetDescendants() do
+		for _, Value in List do
+			for _, Folder in Value:GetDescendants() do
 				if Folder:IsA("Folder") and CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder.Name) then
 					Flag = true
 					break

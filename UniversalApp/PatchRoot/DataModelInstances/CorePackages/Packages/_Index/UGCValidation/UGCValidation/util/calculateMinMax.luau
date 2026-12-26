@@ -1,4 +1,7 @@
-﻿local function _(Vector, Vector1, Callback)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local function compare(Vector, Vector1, Callback)
 	return if Vector and Vector1 then Vector3.new(Callback(Vector.X, Vector1.X), Callback(Vector.Y, Vector1.Y), Callback(Vector.Z, Vector1.Z)) else Vector or Vector1
 end
 

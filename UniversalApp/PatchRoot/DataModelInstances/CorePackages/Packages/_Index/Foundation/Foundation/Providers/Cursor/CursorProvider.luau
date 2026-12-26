@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local CoreGui = require(Foundation.Utility.Wrappers).Services.CoreGui
 local GuiService = require(Foundation.Utility.Wrappers).Services.GuiService
@@ -32,7 +35,11 @@ return function(p1)
 				local MapCursorToKeyResult = KeyUtilitiesModule.mapCursorToKey(p2, UseTokensModuleResult)
 				UseStateResult2(function(p3)
 					-- upvalues: MapCursorToKeyResult (copy), DashModule (upval)
-					return if p3[MapCursorToKeyResult] == nil then DashModule.union(p3, { [MapCursorToKeyResult] = true }) else p3
+					if p3[MapCursorToKeyResult] == nil then
+						return DashModule.union(p3, { [MapCursorToKeyResult] = true })
+					else
+						return p3
+					end
 				end)
 				
 				return UseRefCacheResult[MapCursorToKeyResult]
@@ -82,25 +89,25 @@ return function(p1)
 		
 		local function setUpSelectionImageObjectConnection()
 			-- upvalues: IsDescendantOf (copy), GuiService (upval), UseStateResult2_1 (upval)
-			return if IsDescendantOf then GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: GuiService (upval), UseStateResult2_1 (upval)
-				if GuiService.SelectedCoreObject == nil then
-					UseStateResult2_1(nil)
-					
-					return
-				else
-					UseStateResult2_1(GuiService.SelectedCoreObject.SelectionImageObject)
-				end
-			end) else GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
-				-- upvalues: GuiService (upval), UseStateResult2_1 (upval)
-				if GuiService.SelectedObject == nil then
-					UseStateResult2_1(nil)
-					
-					return
-				else
-					UseStateResult2_1(GuiService.SelectedObject.SelectionImageObject)
-				end
-			end)
+			if IsDescendantOf then
+				return GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
+					-- upvalues: GuiService (upval), UseStateResult2_1 (upval)
+					if GuiService.SelectedCoreObject == nil then
+						UseStateResult2_1(nil)
+					else
+						UseStateResult2_1(GuiService.SelectedCoreObject.SelectionImageObject)
+					end
+				end)
+			else
+				return GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
+					-- upvalues: GuiService (upval), UseStateResult2_1 (upval)
+					if GuiService.SelectedObject == nil then
+						UseStateResult2_1(nil)
+					else
+						UseStateResult2_1(GuiService.SelectedObject.SelectionImageObject)
+					end
+				end)
+			end
 		end
 		
 		local SetUpSelectionImageObjectConnectionResult = setUpSelectionImageObjectConnection()

@@ -1,4 +1,7 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ImageModule = require(Foundation.Components.Image)
 local _ = require(Foundation.Components.Types)
@@ -6,11 +9,11 @@ local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = { testId = "--foundation-circular-progress-bar" }
+local Config = { testId = "--foundation-circular-progress-bar" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
 	local UseTokensModuleResult = UseTokensModule()
 	local NumberSequence1 = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, UseTokensModuleResult.Color.Content.Emphasis.Transparency),
@@ -39,8 +42,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = NumberSequence1,
 					Color = ColorSequence1,
-					Rotation = WithDefaultsModuleResult.progress:map(function(p2: number): number
-						return (math.clamp(p2 * 360, 180, 360))
+					Rotation = WithDefaultsModuleResult.progress:map(function(Scale: number): number
+						return (math.clamp(Scale * 360, 180, 360))
 					end)
 				})
 			})
@@ -59,8 +62,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = NumberSequence1,
 					Color = ColorSequence1,
-					Rotation = WithDefaultsModuleResult.progress:map(function(p2: number): number
-						return (math.clamp(p2 * 360, 0, 180))
+					Rotation = WithDefaultsModuleResult.progress:map(function(Scale: number): number
+						return (math.clamp(Scale * 360, 0, 180))
 					end)
 				})
 			})

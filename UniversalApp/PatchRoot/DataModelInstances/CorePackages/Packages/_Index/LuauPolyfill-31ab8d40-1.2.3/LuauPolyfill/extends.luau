@@ -1,4 +1,7 @@
-﻿return function(p1, p2, Callback)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+
+return function(p1, p2, Callback)
 	local Module = {}
 	Module.__index = Module
 	
@@ -7,30 +10,34 @@
 		return getmetatable(p1).__tostring(p3)
 	end
 	
-	local t = {}
+	local T = {}
 	
 	function Module.new(...)
 		-- upvalues: Callback (copy), Module (copy)
-		local t = {}
-		Callback(t, ...)
+		local T = {}
+		Callback(T, ...)
 		
-		return (setmetatable(t, Module))
+		return (setmetatable(T, Module))
 	end
 	
 	if typeof((getmetatable(p1))) == "table" and getmetatable(p1).__call then
-		function t:__call(...)
+		function T:__call(...)
 			-- upvalues: Module (copy)
 			return Module.new(...)
 		end
 	end
-	t.__index = p1
+	T.__index = p1
 	
-	function t.__tostring(p3)
+	function T.__tostring(p3)
 		-- upvalues: Module (copy), p2 (copy), p1 (copy)
-		return if p3 == Module then tostring(p2) else getmetatable(p1).__tostring(p3)
+		if p3 == Module then
+			return (tostring(p2))
+		else
+			return getmetatable(p1).__tostring(p3)
+		end
 	end
 	
-	setmetatable(Module, t)
+	setmetatable(Module, T)
 	
 	return Module
 end

@@ -1,4 +1,7 @@
-﻿local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
+
+local CommonMark = script:FindFirstAncestor("CommonMark")
 local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
 local AsciiMatcherModule = require(CommonMark.text.AsciiMatcher)
 local BlockContentModule = require(CommonMark.internal.BlockContent)
@@ -18,48 +21,48 @@ local GsubFunction = string.gsub
 local LowerFunction = string.lower
 local SubFunction = string.sub
 
-local function _(p1): boolean
+local function isWhitespace(p1): boolean --[[ Line: 50 | Recovered 2 calls inlined by the compiler ]]
 	return p1 == 32 or (p1 == 9 or (p1 == 10 or (p1 == 11 or (p1 == 12 or p1 == 13))))
 end
 
-local config = {
+local Set = {
 	["\n"] = true,
 	["\r"] = true,
 	["\r\n"] = true,
-	[""] = true,
-	[" "] = true,
-	[" "] = true
+	["\194\133"] = true,
+	["\226\128\168"] = true,
+	["\226\128\169"] = true
 }
 
-local _ = function(p1, Count: number): boolean
-	-- upvalues: ByteFunction (copy), config (copy), SubFunction (copy)
-	return Count == #p1 or (ByteFunction(p1, Count + 1) ~= 10 or Count <= 0 or ByteFunction(p1, Count - 1 + 1) ~= 13) and config[SubFunction(p1, Count + 1)] == true
+local function isDollar(Z, Index: number): boolean --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: ByteFunction (copy), Set (copy), SubFunction (copy)
+	return Index == #Z or not (ByteFunction(Z, Index + 1) == 10 and Index > 0 and ByteFunction(Z, Index - 1 + 1) == 13) and Set[SubFunction(Z, Index + 1)] == true
 end
 
-local _ = function(p1, p2: number)
+local function nameAt(p1, p2: number)
 	-- upvalues: FindFunction (copy), LowerFunction (copy), SubFunction (copy)
 	local _, AZaZ092 = FindFunction(p1, "^[A-Za-z0-9]*", p2 + 1)
 	
 	return LowerFunction((SubFunction(p1, p2 + 1, AZaZ092))), AZaZ092
 end
 
-local config1 = { script = true, pre = true, style = true, textarea = true }
+local Set1 = { script = true, pre = true, style = true, textarea = true }
 
 local function isType1Opener(p1): boolean
-	-- upvalues: ByteFunction (copy), FindFunction (copy), LowerFunction (copy), SubFunction (copy), config1 (copy), config (copy)
+	-- upvalues: ByteFunction (copy), FindFunction (copy), LowerFunction (copy), SubFunction (copy), Set1 (copy), Set (copy), isWhitespace (copy)
 	if ByteFunction(p1, 1) ~= 60 then
 		return false
 	end
 	local _, AZaZ092 = FindFunction(p1, "^[A-Za-z0-9]*", 2)
 	
-	if not config1[LowerFunction((SubFunction(p1, 2, AZaZ092)))] then
+	if not Set1[LowerFunction((SubFunction(p1, 2, AZaZ092)))] then
 		return false
 	end
 	local ByteResult = ByteFunction(p1, AZaZ092 + 1)
-	local IsByteResultMatch: boolean = ByteResult == 32 or (ByteResult == 9 or (ByteResult == 10 or (ByteResult == 11 or (ByteResult == 12 or ByteResult == 13))))
+	local IsWhitespace: boolean = isWhitespace(ByteResult)
 	
-	if not IsByteResultMatch then
-		IsByteResultMatch = true
+	if not IsWhitespace then
+		IsWhitespace = true
 		
 		if ByteResult ~= 62 then
 			if AZaZ092 == #p1 then
@@ -68,10 +71,10 @@ local function isType1Opener(p1): boolean
 			if ByteFunction(p1, AZaZ092 + 1) == 10 and AZaZ092 > 0 and ByteFunction(p1, AZaZ092 - 1 + 1) == 13 then
 				return false
 			end
-			IsByteResultMatch = config[SubFunction(p1, AZaZ092 + 1)] == true
+			IsWhitespace = Set[SubFunction(p1, AZaZ092 + 1)] == true
 		end
 	end
-	return IsByteResultMatch
+	return IsWhitespace
 end
 
 local function findType1Closer(p1): boolean
@@ -121,9 +124,9 @@ local function findType5Closer(p1): boolean
 	return FindFunction(p1, "]]>", 1, true) ~= nil
 end
 
-local t = {}
+local T = {}
 
-for _, value in {
+for _, Value in {
 	"address", "article", "aside", "base", "basefont", "blockquote", "body",
 	"caption", "center", "col", "colgroup", "dd", "details", "dialog", "dir",
 	"div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
@@ -133,11 +136,11 @@ for _, value in {
 	"section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "title",
 	"tr", "track", "ul"
 } do
-	t[value] = true
+	T[Value] = true
 end
 local BuildResult = AsciiMatcherModule.builder():range(65, 90):range(97, 122):build()
 local BuildResult1 = AsciiMatcherModule.builder():range(0, 32):anyOf("\"'=<>`"):build()
-local list = {
+local List = {
 	{ opener = isType1Opener, closer = findType1Closer },
 	{ opener = isType2Opener, closer = findType2Closer },
 	{ opener = isType3Opener, closer = findType3Closer },
@@ -146,43 +149,52 @@ local list = {
 	{
 		closer = nil,
 		opener = function(p1): boolean
-			-- upvalues: ByteFunction (copy), FindFunction (copy), LowerFunction (copy), SubFunction (copy), t (copy), config (copy)
+			-- upvalues: ByteFunction (copy), FindFunction (copy), LowerFunction (copy), SubFunction (copy), T (copy), Set (copy), isWhitespace (copy)
 			if ByteFunction(p1, 1) ~= 60 then
 				return false
 			end
-			local v1: number = if ByteFunction(p1, 2) == 47 then 2 else 1
-			local _, AZaZ092 = FindFunction(p1, "^[A-Za-z0-9]*", v1 + 1)
+			local A: number = if ByteFunction(p1, 2) == 47 then 2 else 1
+			local _, AZaZ092 = FindFunction(p1, "^[A-Za-z0-9]*", A + 1)
 			
-			if not t[LowerFunction((SubFunction(p1, v1 + 1, AZaZ092)))] then
+			if not T[LowerFunction((SubFunction(p1, A + 1, AZaZ092)))] then
 				return false
 			end
 			local ByteResult = ByteFunction(p1, AZaZ092 + 1)
-			local IsByteResultMatch: boolean = ByteResult == 32 or (ByteResult == 9 or (ByteResult == 10 or (ByteResult == 11 or (ByteResult == 12 or ByteResult == 13))))
-			repeat
-				if IsByteResultMatch then break end
-				IsByteResultMatch = true
+			local IsWhitespace: boolean = isWhitespace(ByteResult)
+			
+			if not IsWhitespace then
+				IsWhitespace = true
 				
-				if ByteResult == 62 then break end
-				if ByteResult == 47 then
-					IsByteResultMatch = true
+				if ByteResult ~= 62 then
+					local Flag = false
 					
-					if ByteFunction(p1, AZaZ092 + 1 + 1) == 62 then break end
+					if ByteResult == 47 then
+						IsWhitespace = true
+						
+						if ByteFunction(p1, AZaZ092 + 1 + 1) ~= 62 then
+							Flag = true
+						end
+					else
+						Flag = true
+					end
+					if Flag then
+						if AZaZ092 == #p1 then
+							return true
+						end
+						if ByteFunction(p1, AZaZ092 + 1) == 10 and AZaZ092 > 0 and ByteFunction(p1, AZaZ092 - 1 + 1) == 13 then
+							return false
+						end
+						IsWhitespace = Set[SubFunction(p1, AZaZ092 + 1)] == true
+					end
 				end
-				if AZaZ092 == #p1 then
-					return true
-				end
-				if ByteFunction(p1, AZaZ092 + 1) == 10 and AZaZ092 > 0 and ByteFunction(p1, AZaZ092 - 1 + 1) == 13 then
-					return false
-				end
-				IsByteResultMatch = config[SubFunction(p1, AZaZ092 + 1)] == true
-			until true
-			return IsByteResultMatch
+			end
+			return IsWhitespace
 		end
 	},
 	{
 		closer = nil,
 		opener = function(p1): boolean
-			-- upvalues: ByteFunction (copy), FindFunction (copy), GsubFunction (copy), ScannerModule (copy), SourceLineModule (copy), BuildResult (copy), HtmlInlineParserModule (copy), BuildResult1 (copy), config (copy), SubFunction (copy)
+			-- upvalues: ByteFunction (copy), FindFunction (copy), GsubFunction (copy), ScannerModule (copy), SourceLineModule (copy), BuildResult (copy), HtmlInlineParserModule (copy), BuildResult1 (copy), Set (copy), SubFunction (copy), isDollar (copy)
 			if ByteFunction(p1, 1) ~= 60 then
 				return false
 			end
@@ -194,36 +206,42 @@ local list = {
 				NewScanner:whitespace()
 				local Index: number = NewScanner:position().index
 				
-				return Index == #Z or (ByteFunction(Z, Index + 1) ~= 10 or Index <= 0 or ByteFunction(Z, Index - 1 + 1) ~= 13) and config[SubFunction(Z, Index + 1)] == true
+				return isDollar(Z, Index)
 			else
 				return false
 			end
 		end
 	}
 }
-local self = setmetatable({}, { __index = AbstractBlockParserModule })
-self.__index = self
+local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
+Meta.__index = Meta
 
-function self.new(_closingPattern)
-	-- upvalues: NodesModule (copy), BlockContentModule (copy), self (copy)
+function Meta.new(_closingPattern)
+	-- upvalues: NodesModule (copy), BlockContentModule (copy), Meta (copy)
 	return (setmetatable({
 		_finished = false,
 		_block = NodesModule.HtmlBlock(),
 		_closingPattern = _closingPattern,
 		_content = BlockContentModule.new()
-	}, self))
+	}, Meta))
 end
 
-function self:getBlock()
+function Meta:getBlock()
 	return self._block
 end
 
-function self.tryContinue(p1, p2)
+function Meta:tryContinue(p1)
 	-- upvalues: BlockContinueModule (copy)
-	return if p1._finished then BlockContinueModule.none() elseif p2:isBlank() and p1._closingPattern == nil then BlockContinueModule.none() else BlockContinueModule.atIndex(p2:getIndex())
+	if self._finished then
+		return BlockContinueModule.none()
+	elseif p1:isBlank() and self._closingPattern == nil then
+		return BlockContinueModule.none()
+	else
+		return BlockContinueModule.atIndex(p1:getIndex())
+	end
 end
 
-function self:addLine(p1)
+function Meta:addLine(p1)
 	self._content:add(p1:getContent())
 	local ClosingPatternFunction = self._closingPattern
 	
@@ -232,7 +250,7 @@ function self:addLine(p1)
 	end
 end
 
-function self:closeBlock()
+function Meta:closeBlock()
 	self._block.literal = self._content:getString()
 	self._content = nil
 end
@@ -246,7 +264,7 @@ function Module.new()
 end
 
 function Module:tryStart(p1, p2)
-	-- upvalues: ByteFunction (copy), list (copy), SubFunction (copy), BlockStartModule (copy), self (copy)
+	-- upvalues: ByteFunction (copy), List (copy), SubFunction (copy), BlockStartModule (copy), Meta (copy)
 	local NextNonSpaceIndex: number = p1:getNextNonSpaceIndex()
 	local Content = p1:getLine():getContent()
 	
@@ -254,10 +272,10 @@ function Module:tryStart(p1, p2)
 		local Closer = nil
 		for i = 1, 7 do
 			if i ~= 7 or p2:getMatchedBlockParser():getBlock().kind ~= "Paragraph" and not p1:getActiveBlockParser():canHaveLazyContinuationLines() then
-				Closer = list[i].closer
+				Closer = List[i].closer
 				
-				if list[i].opener((SubFunction(Content, NextNonSpaceIndex + 1))) then
-					return BlockStartModule.of(self.new(Closer)):atIndex(p1:getIndex())
+				if List[i].opener((SubFunction(Content, NextNonSpaceIndex + 1))) then
+					return BlockStartModule.of(Meta.new(Closer)):atIndex(p1:getIndex())
 				end
 			end
 		end
@@ -265,7 +283,7 @@ function Module:tryStart(p1, p2)
 	return BlockStartModule.none()
 end
 
-self.Factory = Module
-self._BLOCK_PATTERNS = list
+Meta.Factory = Module
+Meta._BLOCK_PATTERNS = List
 
-return self
+return Meta

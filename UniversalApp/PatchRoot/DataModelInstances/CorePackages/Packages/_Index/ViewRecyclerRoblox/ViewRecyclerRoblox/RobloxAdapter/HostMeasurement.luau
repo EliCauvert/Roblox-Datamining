@@ -1,4 +1,7 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.8ms ]]
+
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local _ = require(ViewRecyclerRoblox.Parent.ViewRecycler)
@@ -112,16 +115,14 @@ return {
 							scheduleRead(p1)
 						end
 					end)
-					
-					return
 				end
 			end
 			
 			disconnect = function(p1)
 				p1.sizeConnection:Disconnect()
 				
-				for _, pendingRead in p1.pendingReads do
-					pendingRead:Disconnect()
+				for _, PendingRead in p1.pendingReads do
+					PendingRead:Disconnect()
 				end
 				table.clear(p1.pendingReads)
 			end
@@ -221,16 +222,14 @@ return {
 								scheduleRead(p2)
 							end
 						end)
-						
-						return
 					end
 				end
 				
 				disconnect = function(p2)
 					p2.sizeConnection:Disconnect()
 					
-					for _, pendingRead in p2.pendingReads do
-						pendingRead:Disconnect()
+					for _, PendingRead in p2.pendingReads do
+						PendingRead:Disconnect()
 					end
 					table.clear(p2.pendingReads)
 				end
@@ -246,21 +245,21 @@ return {
 				if OnItemMeasurements.isUnchanged() and not Flag1 then break end
 				Flag1 = false
 				
-				for _, value in Tbl do
+				for _, Value in Tbl do
 					Count1 += 1
 					
 					if FFlagViewRecyclerReact084 then
-						measureNow(value)
+						measureNow(Value)
 					elseif FFlagViewRecyclerReact08 then
-						measureNow(value)
+						measureNow(Value)
 					else
-						value.measurer.measureNow()
+						Value.measurer.measureNow()
 					end
 				end
 				Flag2 = false
-				local v2 = (if FFlagViewRecyclerReact084 then deliver elseif FFlagViewRecyclerReact08 then deliver else NewResult.flush)() or {}
-				for _, value1 in v2 do
-					if value1.length ~= value1.state.itemLayout.length then
+				
+				for _, Value in (if FFlagViewRecyclerReact084 then deliver elseif FFlagViewRecyclerReact08 then deliver else NewResult.flush)() or {} do
+					if Value.length ~= Value.state.itemLayout.length then
 						Flag2 = true
 						break
 					end
@@ -274,17 +273,17 @@ return {
 			measureRounds()
 			
 			if Flag then return end
-			for _, value in Tbl do
-				local Assignment = value.state.assignment
+			for _, Value in Tbl do
+				local Assignment = Value.state.assignment
 				
-				if value.renderedAssignment ~= Assignment then
-					value.renderedAssignment = Assignment
+				if Value.renderedAssignment ~= Assignment then
+					Value.renderedAssignment = Assignment
 					Flag1 = true
 				end
 			end
 		end
 		
-		local function _()
+		local function syncConnection() --[[ Line: 340 | Recovered 3 calls inlined by the compiler ]]
 			-- upvalues: Flag (ref), Count (ref), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy)
 			local IsCountAbove: boolean = not Flag and Count > 0
 			
@@ -300,7 +299,7 @@ return {
 			end
 		end
 		
-		local _ = function(Key)
+		local function stop(Key)
 			-- upvalues: Tbl (copy), Count (ref), FFlagViewRecyclerReact084 (upval), disconnect (ref), FFlagViewRecyclerReact08 (upval), Flag (ref), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy)
 			local Entry = Tbl[Key]
 			
@@ -330,7 +329,7 @@ return {
 			end
 		end
 		
-		local _ = function(p2, State)
+		local function setState(p2, State)
 			-- upvalues: FFlagViewRecyclerReact084 (upval), scheduleRead (ref), FFlagViewRecyclerReact08 (upval)
 			p2.state = State
 			
@@ -341,15 +340,13 @@ return {
 			end
 			if FFlagViewRecyclerReact08 then
 				scheduleRead(p2)
-				
-				return
 			else
 				p2.measurer.scheduleSettle()
 			end
 		end
 		
 		local function measure(ItemView, Host, State)
-			-- upvalues: Flag (ref), Tbl (copy), Count (ref), FFlagViewRecyclerReact084 (upval), disconnect (ref), FFlagViewRecyclerReact08 (upval), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy), scheduleRead (ref), MeasurerModule (upval), Axis (ref), NewResult (ref)
+			-- upvalues: Flag (ref), Tbl (copy), Count (ref), FFlagViewRecyclerReact084 (upval), disconnect (ref), FFlagViewRecyclerReact08 (upval), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy), scheduleRead (ref), MeasurerModule (upval), Axis (ref), NewResult (ref), syncConnection (copy)
 			if Flag then return end
 			local Entry = Tbl[ItemView]
 			
@@ -367,21 +364,13 @@ return {
 					else
 						Entry1.measurer.disconnect()
 					end
-					local IsCountAbove: boolean = not Flag and Count > 0
-					
-					if IsCountAbove and PreRenderConnection == nil then
-						Flag1 = true
-						PreRenderConnection = RunService.PreRender:Connect(measureBeforePaint)
-					elseif not IsCountAbove and PreRenderConnection ~= nil then
-						PreRenderConnection:Disconnect()
-						PreRenderConnection = nil
-					end
+					syncConnection()
 				end
 				Entry = nil
 			end
 			if Host == nil or State == nil then return end
 			if Entry == nil then
-				local config = {
+				local Data = {
 					paused = false,
 					renderedAssignment = nil,
 					itemView = if FFlagViewRecyclerReact084 then ItemView elseif FFlagViewRecyclerReact08 then ItemView else nil,
@@ -395,26 +384,26 @@ return {
 				}
 				
 				if FFlagViewRecyclerReact084 then
-					config.sizeConnection = Host:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-						-- upvalues: scheduleRead (upval), config (copy)
-						scheduleRead(config)
+					Data.sizeConnection = Host:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+						-- upvalues: scheduleRead (upval), Data (copy)
+						scheduleRead(Data)
 					end)
 				elseif FFlagViewRecyclerReact08 then
-					config.sizeConnection = Host:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-						-- upvalues: scheduleRead (upval), config (copy)
-						scheduleRead(config)
+					Data.sizeConnection = Host:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+						-- upvalues: scheduleRead (upval), Data (copy)
+						scheduleRead(Data)
 					end)
 				else
-					config.measurer = MeasurerModule.attach({
+					Data.measurer = MeasurerModule.attach({
 						instance = Host,
 						axis = Axis,
 						getState = function()
-							-- upvalues: Tbl (upval), ItemView (copy), config (copy)
-							return if Tbl[ItemView] == config and not config.paused then config.state else nil
+							-- upvalues: Tbl (upval), ItemView (copy), Data (copy)
+							return if Tbl[ItemView] == Data and not Data.paused then Data.state else nil
 						end,
 						isRendered = function(): boolean
-							-- upvalues: config (copy)
-							return config.state.assignment == config.renderedAssignment
+							-- upvalues: Data (copy)
+							return Data.state.assignment == Data.renderedAssignment
 						end,
 						onItemMeasured = function(State, Length)
 							-- upvalues: NewResult (upval), ItemView (copy)
@@ -422,31 +411,19 @@ return {
 						end
 					})
 				end
-				Tbl[ItemView] = config
+				Tbl[ItemView] = Data
 				Count += 1
 				Flag1 = true
-				local IsCountAbove: boolean = not Flag and Count > 0
-				
-				if IsCountAbove and PreRenderConnection == nil then
-					Flag1 = true
-					PreRenderConnection = RunService.PreRender:Connect(measureBeforePaint)
-				elseif not IsCountAbove and PreRenderConnection ~= nil then
-					PreRenderConnection:Disconnect()
-					PreRenderConnection = nil
-				end
+				syncConnection()
 				if FFlagViewRecyclerReact084 then
-					scheduleRead(config)
+					scheduleRead(Data)
 					
 					return
 				end
 				if FFlagViewRecyclerReact08 then
-					scheduleRead(config)
-					
-					return
+					scheduleRead(Data)
 				else
-					config.measurer.scheduleSettle()
-					
-					return
+					Data.measurer.scheduleSettle()
 				end
 			elseif Entry.paused then
 				Entry.paused = false
@@ -460,12 +437,8 @@ return {
 				end
 				if FFlagViewRecyclerReact08 then
 					scheduleRead(Entry)
-					
-					return
 				else
 					Entry.measurer.scheduleSettle()
-					
-					return
 				end
 			elseif Entry.state ~= State then
 				Entry.state = State
@@ -492,14 +465,12 @@ return {
 				
 				if Flag or Entry == nil or Entry.host ~= Host then
 					measure(ItemView, Host, nil)
-					
-					return
 				else
 					Entry.paused = true
 				end
 			end,
 			setAxis = function(Value)
-				-- upvalues: Axis (ref), Tbl (copy), Count (ref), FFlagViewRecyclerReact084 (upval), disconnect (ref), FFlagViewRecyclerReact08 (upval), Flag (ref), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy)
+				-- upvalues: Axis (ref), Tbl (copy), Count (ref), FFlagViewRecyclerReact084 (upval), disconnect (ref), FFlagViewRecyclerReact08 (upval), Flag (ref), PreRenderConnection (ref), Flag1 (ref), RunService (upval), measureBeforePaint (copy), syncConnection (copy)
 				if Value == Axis then return end
 				Axis = Value
 				local List = {}
@@ -507,11 +478,11 @@ return {
 				for i in Tbl do
 					table.insert(List, i)
 				end
-				for _, value in List do
-					local Entry = Tbl[value]
+				for _, Value1 in List do
+					local Entry = Tbl[Value1]
 					
 					if Entry ~= nil then
-						Tbl[value] = nil
+						Tbl[Value1] = nil
 						Count -= 1
 						
 						if FFlagViewRecyclerReact084 then
@@ -521,15 +492,7 @@ return {
 						else
 							Entry.measurer.disconnect()
 						end
-						local IsCountAbove: boolean = not Flag and Count > 0
-						
-						if IsCountAbove and PreRenderConnection == nil then
-							Flag1 = true
-							PreRenderConnection = RunService.PreRender:Connect(measureBeforePaint)
-						elseif not IsCountAbove and PreRenderConnection ~= nil then
-							PreRenderConnection:Disconnect()
-							PreRenderConnection = nil
-						end
+						syncConnection()
 					end
 				end
 			end,
@@ -542,8 +505,6 @@ return {
 				end
 				if FFlagViewRecyclerReact08 then
 					v1 = nil
-					
-					return
 				else
 					NewResult.cancelPending()
 				end
@@ -560,8 +521,8 @@ return {
 				-- upvalues: Tbl (copy)
 				local Count = 0
 				
-				for _, value in Tbl do
-					for _ in value.pendingReads do
+				for _, Value in Tbl do
+					for _ in Value.pendingReads do
 						Count += 1
 					end
 				end
@@ -570,8 +531,8 @@ return {
 				-- upvalues: Tbl (copy)
 				local Count = 0
 				
-				for _, value in Tbl do
-					for _ in value.pendingReads do
+				for _, Value in Tbl do
+					for _ in Value.pendingReads do
 						Count += 1
 					end
 				end
@@ -589,13 +550,13 @@ return {
 				else
 					NewResult.destroy()
 				end
-				for _, value in Tbl do
+				for _, Value in Tbl do
 					if FFlagViewRecyclerReact084 then
-						disconnect(value)
+						disconnect(Value)
 					elseif FFlagViewRecyclerReact08 then
-						disconnect(value)
+						disconnect(Value)
 					else
-						value.measurer.disconnect()
+						Value.measurer.disconnect()
 					end
 				end
 				table.clear(Tbl)

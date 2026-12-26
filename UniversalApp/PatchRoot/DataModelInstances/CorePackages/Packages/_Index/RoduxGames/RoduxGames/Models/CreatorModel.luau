@@ -1,41 +1,44 @@
-﻿local RoduxGames = script:FindFirstAncestor("RoduxGames")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+
+local RoduxGames = script:FindFirstAncestor("RoduxGames")
 local TModule = require(RoduxGames.Parent.t)
 local CreatorType = require(RoduxGames.Enums).CreatorType
-local CreatorModelModule = {}
+local Module = {}
 
-function CreatorModelModule.new(p1)
-	-- upvalues: CreatorModelModule (copy)
-	assert(CreatorModelModule.isValid(p1))
-	CreatorModelModule.__index = CreatorModelModule
-	setmetatable(p1, CreatorModelModule)
+function Module.new(CreatorInfo)
+	-- upvalues: Module (copy)
+	assert(Module.isValid(CreatorInfo))
+	Module.__index = Module
+	setmetatable(CreatorInfo, Module)
 	
-	return p1
+	return CreatorInfo
 end
 
-function CreatorModelModule.mock(p1)
-	-- upvalues: CreatorModelModule (copy), CreatorType (copy)
-	local P1 = p1 or {}
+function Module.mock(p1)
+	-- upvalues: Module (copy), CreatorType (copy)
+	local p2 = p1 or {}
 	
-	return (CreatorModelModule.new({
-		creatorId = P1.creatorId or "creatorId",
-		creatorName = P1.creatorName or "creatorName",
-		creatorType = P1.creatorType or CreatorType.User
+	return (Module.new({
+		creatorId = p2.creatorId or "creatorId",
+		creatorName = p2.creatorName or "creatorName",
+		creatorType = p2.creatorType or CreatorType.User
 	}))
 end
 
-function CreatorModelModule.format(p1)
-	-- upvalues: CreatorModelModule (copy), CreatorType (copy)
-	return (CreatorModelModule.new({
+function Module.format(p1)
+	-- upvalues: Module (copy), CreatorType (copy)
+	return (Module.new({
 		creatorId = tostring(p1.id),
 		creatorName = p1.name,
 		creatorType = CreatorType.fromRawValue(p1.type)
 	}))
 end
 
-CreatorModelModule.isValid = TModule.strictInterface({
+Module.isValid = TModule.strictInterface({
 	creatorId = TModule.string,
 	creatorName = TModule.string,
 	creatorType = TModule.userdata
 })
 
-return CreatorModelModule
+return Module

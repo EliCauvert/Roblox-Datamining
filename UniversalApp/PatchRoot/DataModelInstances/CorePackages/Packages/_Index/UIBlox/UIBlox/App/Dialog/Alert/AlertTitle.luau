@@ -1,6 +1,10 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
+local Core = Parent1.Core
 local RoactModule = require(Parent2.Roact)
 local TModule = require(Parent2.t)
 local CryoModule = require(Parent2.Cryo)
@@ -8,7 +12,7 @@ local FitFrameOnAxis = require(Parent2.FitFrame).FitFrameOnAxis
 local GenericTextLabelModule = require(Parent1.Core.Text.GenericTextLabel.GenericTextLabel)
 local WithStyleModule = require(Parent1.Core.Style.withStyle)
 local ImagesModule = require(Parent.ImageSet.Images)
-local ImageSetComponentModule = require(Parent1.Core.ImageSet.ImageSetComponent)
+local ImageSetComponentModule = require(Core.ImageSet.ImageSetComponent)
 local UseCursorModule = require(Parent1.App.SelectionCursor.useCursor)
 local _UDim = UDim.new(0, 8)
 local AlertTitle = RoactModule.PureComponent:extend("AlertTitle")
@@ -33,10 +37,10 @@ AlertTitle.defaultProps = {
 
 function AlertTitle.render(p1)
 	-- upvalues: WithStyleModule (copy), RoactModule (copy), FitFrameOnAxis (copy), ImageSetComponentModule (copy), ImagesModule (copy), GenericTextLabelModule (copy)
-	local ClampedValueDelta = math.clamp(p1.props.screenSize.X - p1.props.margin.left - p1.props.margin.right, p1.props.minWidth, p1.props.maxWidth) - p1.props.margin.left - p1.props.margin.right
+	local ClampedXDelta = math.clamp(p1.props.screenSize.X - p1.props.margin.left - p1.props.margin.right, p1.props.minWidth, p1.props.maxWidth) - p1.props.margin.left - p1.props.margin.right
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: RoactModule (upval), FitFrameOnAxis (upval), p1 (copy), ImageSetComponentModule (upval), ImagesModule (upval), GenericTextLabelModule (upval), ClampedValueDelta (copy)
+		-- upvalues: RoactModule (upval), FitFrameOnAxis (upval), p1 (copy), ImageSetComponentModule (upval), ImagesModule (upval), GenericTextLabelModule (upval), ClampedXDelta (copy)
 		local Theme = p2.Theme
 		local HeadingSmall = p2.Tokens.Typography.HeadingSmall
 		local FontSize: number = HeadingSmall.FontSize
@@ -92,7 +96,7 @@ function AlertTitle.render(p1)
 					LayoutOrder = 1,
 					colorStyle = Theme.TextEmphasis,
 					fontStyle = HeadingSmall,
-					maxSize = Vector2.new(ClampedValueDelta, FontSize * 2),
+					maxSize = Vector2.new(ClampedXDelta, FontSize * 2),
 					Text = p1.props.title,
 					TextSize = FontSize,
 					TextTruncate = Enum.TextTruncate.AtEnd

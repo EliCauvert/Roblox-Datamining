@@ -1,9 +1,12 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local _ = require(Parent.LuauPolyfill)
 
-local function _(p1): boolean
+local function isCallable(p1): boolean
 	if typeof(p1) == "function" then
 		return true
 	end
@@ -37,16 +40,16 @@ return {
 		if ReactGlobalsModule.__REACT_DEVTOOLS_GLOBAL_HOOK__ == nil then
 			return false
 		end
-		local REACTDEVTOOLSGLOBALHOOK = ReactGlobalsModule.__REACT_DEVTOOLS_GLOBAL_HOOK__
+		local ReactDevtoolsGlobalHook = ReactGlobalsModule.__REACT_DEVTOOLS_GLOBAL_HOOK__
 		
-		if REACTDEVTOOLSGLOBALHOOK.isDisabled then
+		if ReactDevtoolsGlobalHook.isDisabled then
 			return true
 		end
-		if REACTDEVTOOLSGLOBALHOOK.supportsFiber then
+		if ReactDevtoolsGlobalHook.supportsFiber then
 			local Success, Result = pcall(function()
-				-- upvalues: InjectResult (upval), REACTDEVTOOLSGLOBALHOOK (copy), p1 (copy), v1 (upval)
-				InjectResult = REACTDEVTOOLSGLOBALHOOK.inject(p1)
-				v1 = REACTDEVTOOLSGLOBALHOOK
+				-- upvalues: InjectResult (upval), ReactDevtoolsGlobalHook (copy), p1 (copy), v1 (upval)
+				InjectResult = ReactDevtoolsGlobalHook.inject(p1)
+				v1 = ReactDevtoolsGlobalHook
 			end)
 			
 			if not Success and ReactGlobalsModule.__DEV__ then
@@ -65,25 +68,29 @@ return {
 		if ReactGlobalsModule.__DEV__ and v1 then
 			local OnScheduleFiberRoot = v1.onScheduleFiberRoot
 			local Flag1 = nil
-			repeat
-				if typeof(OnScheduleFiberRoot) == "function" then
-					Flag1 = true
-					break
-				end
+			
+			if typeof(OnScheduleFiberRoot) == "function" then
+				Flag1 = true
+			else
+				local Flag2 = false
+				
 				if typeof(OnScheduleFiberRoot) == "table" then
 					local Meta = getmetatable(OnScheduleFiberRoot)
 					
 					if Meta and rawget(Meta, "__call") then
 						Flag1 = true
-						break
-					end
-					if OnScheduleFiberRoot._isMockFunction then
+					elseif OnScheduleFiberRoot._isMockFunction then
 						Flag1 = true
-						break
+					else
+						Flag2 = true
 					end
+				else
+					Flag2 = true
 				end
-				Flag1 = false
-			until true
+				if Flag2 then
+					Flag1 = false
+				end
+			end
 			if Flag1 then
 				local Success, Result = pcall(v1.onScheduleFiberRoot, InjectResult, p1, p2)
 				
@@ -99,25 +106,29 @@ return {
 		if v1 then
 			local OnCommitFiberRoot = v1.onCommitFiberRoot
 			local Flag1 = nil
-			repeat
-				if typeof(OnCommitFiberRoot) == "function" then
-					Flag1 = true
-					break
-				end
+			
+			if typeof(OnCommitFiberRoot) == "function" then
+				Flag1 = true
+			else
+				local Flag2 = false
+				
 				if typeof(OnCommitFiberRoot) == "table" then
 					local Meta = getmetatable(OnCommitFiberRoot)
 					
 					if Meta and rawget(Meta, "__call") then
 						Flag1 = true
-						break
-					end
-					if OnCommitFiberRoot._isMockFunction then
+					elseif OnCommitFiberRoot._isMockFunction then
 						Flag1 = true
-						break
+					else
+						Flag2 = true
 					end
+				else
+					Flag2 = true
 				end
-				Flag1 = false
-			until true
+				if Flag2 then
+					Flag1 = false
+				end
+			end
 			if Flag1 then
 				local Success, Result = pcall(function()
 					-- upvalues: p1 (copy), DidCapture (upval), EnableProfilerTimer (upval), v1 (upval), InjectResult (upval), p2 (copy)
@@ -125,8 +136,6 @@ return {
 					
 					if EnableProfilerTimer then
 						v1.onCommitFiberRoot(InjectResult, p1, p2, IsBitsMatch)
-						
-						return
 					else
 						v1.onCommitFiberRoot(InjectResult, p1, nil, IsBitsMatch)
 					end
@@ -144,25 +153,29 @@ return {
 		if v1 then
 			local OnCommitFiberUnmount = v1.onCommitFiberUnmount
 			local Flag1 = nil
-			repeat
-				if typeof(OnCommitFiberUnmount) == "function" then
-					Flag1 = true
-					break
-				end
+			
+			if typeof(OnCommitFiberUnmount) == "function" then
+				Flag1 = true
+			else
+				local Flag2 = false
+				
 				if typeof(OnCommitFiberUnmount) == "table" then
 					local Meta = getmetatable(OnCommitFiberUnmount)
 					
 					if Meta and rawget(Meta, "__call") then
 						Flag1 = true
-						break
-					end
-					if OnCommitFiberUnmount._isMockFunction then
+					elseif OnCommitFiberUnmount._isMockFunction then
 						Flag1 = true
-						break
+					else
+						Flag2 = true
 					end
+				else
+					Flag2 = true
 				end
-				Flag1 = false
-			until true
+				if Flag2 then
+					Flag1 = false
+				end
+			end
 			if Flag1 then
 				local Success, Result = pcall(v1.onCommitFiberUnmount, InjectResult, p1)
 				

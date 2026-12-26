@@ -1,6 +1,9 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local t = {}
+local T = {}
 local Module = {}
 Module.__index = Module
 
@@ -43,41 +46,41 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.net_transfer_robux_amount, v17 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.net_transfer_robux_amount, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 3 then
-				NewModule.created_timestamp_ms, v17 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.created_timestamp_ms, A = ProtoModule.readVarIntI64(Buf, A)
 			else
 				local _
-				_, v17 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.transfer_request_id = buffer.tostring(Buffer1)
 			elseif Tag == 4 then
 				local Buffer2
-				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
-				NewModule.sender = t.BuyRobuxTransferSenderData.decode(Buffer2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				NewModule.sender = T.BuyRobuxTransferSenderData.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v17 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v17 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -86,25 +89,25 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.transfer_request_id ~= nil and self.transfer_request_id ~= "" then
-		t.transferRequestId = self.transfer_request_id
+		T.transferRequestId = self.transfer_request_id
 	end
 	if self.net_transfer_robux_amount ~= nil and self.net_transfer_robux_amount ~= 0 then
-		t.netTransferRobuxAmount = self.net_transfer_robux_amount
+		T.netTransferRobuxAmount = self.net_transfer_robux_amount
 	end
 	if self.created_timestamp_ms ~= nil and self.created_timestamp_ms ~= 0 then
-		t.createdTimestampMs = self.created_timestamp_ms
+		T.createdTimestampMs = self.created_timestamp_ms
 	end
 	if self.sender ~= nil then
-		t.sender = self.sender:jsonEncode()
+		T.sender = self.sender:jsonEncode()
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), t (copy)
+	-- upvalues: Module (copy), T (copy)
 	local NewModule = Module.new()
 	
 	if self.transfer_request_id ~= nil then
@@ -126,7 +129,7 @@ function Module:jsonDecode()
 		NewModule.created_timestamp_ms = self.createdTimestampMs
 	end
 	if self.sender ~= nil then
-		NewModule.sender = t.BuyRobuxTransferSenderData.jsonDecode(self.sender)
+		NewModule.sender = T.BuyRobuxTransferSenderData.jsonDecode(self.sender)
 	end
 	return NewModule
 end
@@ -135,8 +138,8 @@ Module.descriptor = {
 	name = "BuyRobuxPendingTransferData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxPendingTransferData"
 }
-t.BuyRobuxPendingTransferData = Module
-TypeRegistryModule.default:register(t.BuyRobuxPendingTransferData)
+T.BuyRobuxPendingTransferData = Module
+TypeRegistryModule.default:register(T.BuyRobuxPendingTransferData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -175,37 +178,37 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local v2 = 0
-	while v2 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v38 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v38 = ProtoModule.readVarInt(Buf, v2)
+			_, A = ProtoModule.readVarInt(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v38 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.user_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v38 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.display_name = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v38 = ProtoModule.readBuffer(Buf, v2)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.thumbnail_url = buffer.tostring(Buffer3)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
-				v2 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v38 = ProtoModule.readFixed32(Buf, v2)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v38 = ProtoModule.readFixed64(Buf, v2)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -214,18 +217,18 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.user_id ~= nil and self.user_id ~= "" then
-		t.userId = self.user_id
+		T.userId = self.user_id
 	end
 	if self.display_name ~= nil and self.display_name ~= "" then
-		t.displayName = self.display_name
+		T.displayName = self.display_name
 	end
 	if self.thumbnail_url ~= nil and self.thumbnail_url ~= "" then
-		t.thumbnailUrl = self.thumbnail_url
+		T.thumbnailUrl = self.thumbnail_url
 	end
-	return t
+	return T
 end
 
 function Module1:jsonDecode()
@@ -257,10 +260,10 @@ Module1.descriptor = {
 	name = "BuyRobuxTransferSenderData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxTransferSenderData"
 }
-t.BuyRobuxTransferSenderData = Module1
-TypeRegistryModule.default:register(t.BuyRobuxTransferSenderData)
+T.BuyRobuxTransferSenderData = Module1
+TypeRegistryModule.default:register(T.BuyRobuxTransferSenderData)
 
 return {
-	BuyRobuxPendingTransferData = t.BuyRobuxPendingTransferData,
-	BuyRobuxTransferSenderData = t.BuyRobuxTransferSenderData
+	BuyRobuxPendingTransferData = T.BuyRobuxPendingTransferData,
+	BuyRobuxTransferSenderData = T.BuyRobuxTransferSenderData
 }

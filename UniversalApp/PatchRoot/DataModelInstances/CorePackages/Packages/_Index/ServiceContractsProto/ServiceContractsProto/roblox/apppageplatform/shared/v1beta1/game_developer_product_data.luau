@@ -1,4 +1,7 @@
-﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
+
+local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -73,59 +76,59 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local v1 = 0
-	while v1 < buffer.len(Buf) do
+	local A = 0
+	while A < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v27 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 4 then
-				NewModule.image_asset_id, v27 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.image_asset_id, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 5 then
-				NewModule.price_in_robux, v27 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.price_in_robux, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 6 then
-				NewModule.pending_receipt_count, v27 = ProtoModule.readVarIntI32(Buf, v1)
+				NewModule.pending_receipt_count, A = ProtoModule.readVarIntI32(Buf, A)
 			elseif Tag == 8 then
-				NewModule.base_price_in_robux, v27 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.base_price_in_robux, A = ProtoModule.readVarIntI64(Buf, A)
 			elseif Tag == 9 then
 				local VarInt
-				VarInt, v27 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_discounted = VarInt ~= 0
 			elseif Tag == 10 then
 				local VarInt1
-				VarInt1, v27 = ProtoModule.readVarInt(Buf, v1)
+				VarInt1, A = ProtoModule.readVarInt(Buf, A)
 				NewModule.is_purchasable = VarInt1 ~= 0
 			else
 				local _
-				_, v27 = ProtoModule.readVarInt(Buf, v1)
+				_, A = ProtoModule.readVarInt(Buf, A)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v27 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v27 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.name = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v27 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.description = buffer.tostring(Buffer3)
 			elseif Tag == 7 then
 				local Buffer4
-				Buffer4, v27 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, A = ProtoModule.readBuffer(Buf, A)
 				NewModule.status_tooltip = buffer.tostring(Buffer4)
 			else
-				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
-				v1 = VarInt2_1 + VarInt2
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
+				A = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v27 = ProtoModule.readFixed32(Buf, v1)
+			_, A = ProtoModule.readFixed32(Buf, A)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v27 = ProtoModule.readFixed64(Buf, v1)
+			_, A = ProtoModule.readFixed64(Buf, A)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -134,39 +137,39 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local t = {}
+	local T = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		t.id = self.id
+		T.id = self.id
 	end
 	if self.name ~= nil and self.name ~= "" then
-		t.name = self.name
+		T.name = self.name
 	end
 	if self.description ~= nil and self.description ~= "" then
-		t.description = self.description
+		T.description = self.description
 	end
 	if self.image_asset_id ~= nil and self.image_asset_id ~= 0 then
-		t.imageAssetId = self.image_asset_id
+		T.imageAssetId = self.image_asset_id
 	end
 	if self.price_in_robux ~= nil and self.price_in_robux ~= 0 then
-		t.priceInRobux = self.price_in_robux
+		T.priceInRobux = self.price_in_robux
 	end
 	if self.pending_receipt_count ~= nil and self.pending_receipt_count ~= 0 then
-		t.pendingReceiptCount = self.pending_receipt_count
+		T.pendingReceiptCount = self.pending_receipt_count
 	end
 	if self.status_tooltip ~= nil and self.status_tooltip ~= "" then
-		t.statusTooltip = self.status_tooltip
+		T.statusTooltip = self.status_tooltip
 	end
 	if self.base_price_in_robux ~= nil and self.base_price_in_robux ~= 0 then
-		t.basePriceInRobux = self.base_price_in_robux
+		T.basePriceInRobux = self.base_price_in_robux
 	end
 	if self.is_discounted then
-		t.isDiscounted = self.is_discounted
+		T.isDiscounted = self.is_discounted
 	end
 	if self.is_purchasable ~= nil then
-		t.isPurchasable = self.is_purchasable
+		T.isPurchasable = self.is_purchasable
 	end
-	return t
+	return T
 end
 
 function Module:jsonDecode()
@@ -231,9 +234,7 @@ Module.descriptor = {
 	name = "GameDeveloperProductData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.GameDeveloperProductData"
 }
-local config = { GameDeveloperProductData = Module }
-TypeRegistryModule.default:register(config.GameDeveloperProductData)
+local Data = { GameDeveloperProductData = Module }
+TypeRegistryModule.default:register(Data.GameDeveloperProductData)
 
-return {
-	GameDeveloperProductData = config.GameDeveloperProductData
-}
+return { GameDeveloperProductData = Data.GameDeveloperProductData }

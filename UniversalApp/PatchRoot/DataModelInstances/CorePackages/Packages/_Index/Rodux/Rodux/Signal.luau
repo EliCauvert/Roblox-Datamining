@@ -1,4 +1,7 @@
-﻿local DEV = _G.__DEV__
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+
+local Dev = _G.__DEV__
 local _, Result = xpcall(function()
 	return game:DefineFastFlag("RoduxRemoveConnectTraceback", false)
 end, function(): boolean
@@ -6,16 +9,16 @@ end, function(): boolean
 end)
 
 local function immutableAppend(Listeners, ...)
-	local t = {}
+	local T = {}
 	local CountListeners = #Listeners
 	
 	for i = 1, CountListeners do
-		t[i] = Listeners[i]
+		T[i] = Listeners[i]
 	end
-	for i1 = 1, select("#", ...) do
-		t[CountListeners + i1] = select(i1, ...)
+	for i = 1, select("#", ...) do
+		T[CountListeners + i] = select(i, ...)
 	end
-	return t
+	return T
 end
 
 local function immutableRemoveValue(Listeners, p1)
@@ -29,61 +32,61 @@ local function immutableRemoveValue(Listeners, p1)
 	return List
 end
 
-local SignalModule = {}
-SignalModule.__index = SignalModule
+local Module = {}
+Module.__index = Module
 
-function SignalModule.new(_store)
-	-- upvalues: SignalModule (copy)
-	local config = { _listeners = {}, _store = _store }
-	setmetatable(config, SignalModule)
+function Module.new(_store)
+	-- upvalues: Module (copy)
+	local Data = { _listeners = {}, _store = _store }
+	setmetatable(Data, Module)
 	
-	return config
+	return Data
 end
 
-function SignalModule:connect(Callback)
-	-- upvalues: Result (copy), DEV (copy), immutableAppend (copy), immutableRemoveValue (copy)
+function Module:connect(Callback)
+	-- upvalues: Result (copy), Dev (copy), immutableAppend (copy), immutableRemoveValue (copy)
 	if typeof(Callback) ~= "function" then
 		error("Expected the listener to be a function.")
 	end
 	if self._store and self._store._isDispatching then
 		error("You may not call store.changed:connect() while the reducer is executing. If you would like to be notified after the store has been updated, subscribe from a component and invoke store:getState() in the callback to access the latest state. ")
 	end
-	local config = {
+	local Data = {
 		disconnected = false,
 		connectTraceback = nil,
 		disconnectTraceback = nil,
 		callback = Callback
 	}
 	
-	if not Result or DEV then
-		config.connectTraceback = debug.traceback()
+	if not Result or Dev then
+		Data.connectTraceback = debug.traceback()
 	end
-	self._listeners = immutableAppend(self._listeners, config)
+	self._listeners = immutableAppend(self._listeners, Data)
 	
 	return {
 		disconnect = function()
-			-- upvalues: config (copy), self (copy), Result (upval), DEV (upval), immutableRemoveValue (upval)
-			if config.disconnected then
-				error(("Listener connected at: \n%s\nwas already disconnected at: \n%s\n"):format(tostring(config.connectTraceback), (tostring(config.disconnectTraceback))))
+			-- upvalues: Data (copy), self (copy), Result (upval), Dev (upval), immutableRemoveValue (upval)
+			if Data.disconnected then
+				error(("Listener connected at: \n%s\nwas already disconnected at: \n%s\n"):format(tostring(Data.connectTraceback), (tostring(Data.disconnectTraceback))))
 			end
 			if self._store and self._store._isDispatching then
 				error("You may not unsubscribe from a store listener while the reducer is executing.")
 			end
-			if not Result or DEV then
-				config.disconnectTraceback = debug.traceback()
+			if not Result or Dev then
+				Data.disconnectTraceback = debug.traceback()
 			end
-			config.disconnected = true
-			self._listeners = immutableRemoveValue(self._listeners, config)
+			Data.disconnected = true
+			self._listeners = immutableRemoveValue(self._listeners, Data)
 		end
 	}
 end
 
-function SignalModule.fire(p2, ...)
-	for _, listener in ipairs(p2._listeners) do
-		if not listener.disconnected then
-			listener.callback(...)
+function Module.fire(p2, ...)
+	for _, Listener in ipairs(p2._listeners) do
+		if not Listener.disconnected then
+			Listener.callback(...)
 		end
 	end
 end
 
-return SignalModule
+return Module

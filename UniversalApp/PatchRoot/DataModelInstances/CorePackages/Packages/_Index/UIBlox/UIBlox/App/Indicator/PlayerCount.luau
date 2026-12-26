@@ -1,4 +1,7 @@
-﻿local App = script:FindFirstAncestor("App")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+
+local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local ReactModule = require(Parent.Parent.React)
 local _ = require(App.ImageSet.ImagesTypes)
@@ -13,30 +16,33 @@ local UIBloxConfigModule = require(Parent.UIBloxConfig)
 local _ = require(Parent.App.Style.StyleTypes)
 local IconSizeModule1 = GetIconSizeModule(IconSizeModule.Large)
 
-local function _(p1, p2, p3)
+local function getTextWidth(CountText, CaptionHeader, p1) --[[ Line: 33 | Recovered 6 calls inlined by the compiler ]]
 	-- upvalues: GetFontFromFontStyleModule (copy), GetTextSizeModule (copy)
-	return GetTextSizeModule(p1, p2.RelativeSize * p3.Font.BaseSize, GetFontFromFontStyleModule(p2), (Vector2.new(10000, 10000))).X
+	return GetTextSizeModule(CountText, CaptionHeader.RelativeSize * p1.Font.BaseSize, GetFontFromFontStyleModule(CaptionHeader), (Vector2.new(10000, 10000))).X
 end
 
-local _ = function(p1, p2): number
-	-- upvalues: UIBloxConfigModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), IconSizeModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy)
+local function getMeasuredSectionWidth(p1, p2): number
+	-- upvalues: UIBloxConfigModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), IconSizeModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy), getTextWidth (copy)
+	local IconSizeModule2 = if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, p2) else IconSizeModule1
 	local Title = p2.Font.Title
 	local CaptionHeader = p2.Font.CaptionHeader
 	
-	return math.max(GetTextSizeModule(p1.countText, Title.RelativeSize * p2.Font.BaseSize, GetFontFromFontStyleModule(Title), (Vector2.new(10000, 10000))).X, GetTextSizeModule(p1.labelText, CaptionHeader.RelativeSize * p2.Font.BaseSize, GetFontFromFontStyleModule(CaptionHeader), (Vector2.new(10000, 10000))).X) + (if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, p2) else IconSizeModule1) + 12
+	return math.max(getTextWidth(p1.countText, Title, p2), getTextWidth(p1.labelText, CaptionHeader, p2)) + IconSizeModule2 + 12
 end
 
 return function(p1)
-	-- upvalues: UseStyleModule (copy), UIBloxConfigModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), IconSizeModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy), ReactModule (copy), StatWidgetModule (copy)
+	-- upvalues: UseStyleModule (copy), UIBloxConfigModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), IconSizeModule1 (copy), GetFontFromFontStyleModule (copy), GetTextSizeModule (copy), ReactModule (copy), StatWidgetModule (copy), getTextWidth (copy)
 	local UseStyleModuleResult = UseStyleModule()
 	local CountLeft = p1.countLeft
+	local IconSizeModule2 = if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, UseStyleModuleResult) else IconSizeModule1
 	local Title = UseStyleModuleResult.Font.Title
 	local CaptionHeader = UseStyleModuleResult.Font.CaptionHeader
-	local NewLargest = math.max(GetTextSizeModule(CountLeft.countText, Title.RelativeSize * UseStyleModuleResult.Font.BaseSize, GetFontFromFontStyleModule(Title), (Vector2.new(10000, 10000))).X, GetTextSizeModule(CountLeft.labelText, CaptionHeader.RelativeSize * UseStyleModuleResult.Font.BaseSize, GetFontFromFontStyleModule(CaptionHeader), (Vector2.new(10000, 10000))).X) + (if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, UseStyleModuleResult) else IconSizeModule1) + 12
+	local NewLargest = math.max(getTextWidth(CountLeft.countText, Title, UseStyleModuleResult), getTextWidth(CountLeft.labelText, CaptionHeader, UseStyleModuleResult)) + IconSizeModule2 + 12
 	local CountRight = p1.countRight
+	local IconSizeModule3 = if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, UseStyleModuleResult) else IconSizeModule1
 	local Title1 = UseStyleModuleResult.Font.Title
 	local CaptionHeader1 = UseStyleModuleResult.Font.CaptionHeader
-	local XScale = NewLargest / (NewLargest + (math.max(GetTextSizeModule(CountRight.countText, Title1.RelativeSize * UseStyleModuleResult.Font.BaseSize, GetFontFromFontStyleModule(Title1), (Vector2.new(10000, 10000))).X, GetTextSizeModule(CountRight.labelText, CaptionHeader1.RelativeSize * UseStyleModuleResult.Font.BaseSize, GetFontFromFontStyleModule(CaptionHeader1), (Vector2.new(10000, 10000))).X) + (if UIBloxConfigModule.enableScalingForSomeEdpIcons then GetIconSizeModule(IconSizeModule.Large, UseStyleModuleResult) else IconSizeModule1) + 12))
+	local XScale = NewLargest / (NewLargest + (math.max(getTextWidth(CountRight.countText, Title1, UseStyleModuleResult), getTextWidth(CountRight.labelText, CaptionHeader1, UseStyleModuleResult)) + IconSizeModule3 + 12))
 	local CountLeft1 = p1.countLeft
 	local CountRight1 = p1.countRight
 	

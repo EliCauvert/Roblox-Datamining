@@ -1,4 +1,7 @@
-﻿local function _(Text)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 21.5ms ]]
+
+local function unimplemented(Text) --[[ Line: 11 | Recovered 7 calls inlined by the compiler ]]
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("UNIMPLEMENTED ERROR: " .. tostring(Text))
@@ -106,14 +109,14 @@ local IncludesSomeLaneFunction = ReactFiberLaneModule.includesSomeLane
 local MergeLanesFunction = ReactFiberLaneModule.mergeLanes
 local TransferActualDurationFunction = require(script.Parent["ReactProfilerTimer.new"]).transferActualDuration
 
-local _ = function(p1)
+local function markUpdate(Return) --[[ Line: 190 | Recovered 12 calls inlined by the compiler ]]
 	-- upvalues: Update (copy)
-	p1.flags = bit32.bor(p1.flags, Update)
+	Return.flags = bit32.bor(Return.flags, Update)
 end
 
-local _ = function(p1)
+local function markRef(Return) --[[ Line: 196 | Recovered 2 calls inlined by the compiler ]]
 	-- upvalues: Ref (copy)
-	p1.flags = bit32.bor(p1.flags, Ref)
+	Return.flags = bit32.bor(Return.flags, Ref)
 end
 
 local function hadNoMutationsEffects(p1, p2): boolean
@@ -166,7 +169,7 @@ if SupportsMutation then
 	UpdateHostContainer = function(_, _) end
 	
 	Callback1 = function(p3, Return, Type, PendingProps, p4)
-		-- upvalues: GetHostContextFunction (copy), PrepareUpdateFunction (copy), ReactFeatureFlags (copy), HostUpdate (copy), Update (copy)
+		-- upvalues: GetHostContextFunction (copy), PrepareUpdateFunction (copy), ReactFeatureFlags (copy), HostUpdate (copy), Update (copy), markUpdate (copy)
 		local MemoizedProps = p3.memoizedProps
 		
 		if MemoizedProps == PendingProps then return end
@@ -185,47 +188,38 @@ if SupportsMutation then
 				
 				return
 			end
-			Return.flags = bit32.bor(Return.flags, Update)
+			markUpdate(Return)
 		end
 	end
 	
 	Callback2 = function(_, Return, MemoizedProps, PendingProps)
-		-- upvalues: Update (copy)
+		-- upvalues: Update (copy), markUpdate (copy)
 		if MemoizedProps ~= PendingProps then
-			Return.flags = bit32.bor(Return.flags, Update)
+			markUpdate(Return)
 		end
 	end
 elseif SupportsPersistence then
 	Callback = function(_, _, _, _)
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("UNIMPLEMENTED ERROR: " .. tostring("appendAllChildren"))
-		error("FIXME (roblox): appendAllChildren is unimplemented", 2)
+		-- upvalues: unimplemented (copy)
+		unimplemented("appendAllChildren")
 	end
 	
-	local _ = function(_, _, _, _)
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-		print("UNIMPLEMENTED ERROR: " .. tostring("appendAllChildrenToContainer"))
-		error("FIXME (roblox): appendAllChildrenToContainer is unimplemented", 2)
+	local function appendAllChildrenToContainer(_, _, _, _)
+		-- upvalues: unimplemented (copy)
+		unimplemented("appendAllChildrenToContainer")
 	end
 	
 	UpdateHostContainer = function(p3, p4)
-		-- upvalues: hadNoMutationsEffects (copy), CreateContainerChildSetFunction (copy), Update (copy), FinalizeContainerChildrenFunction (copy)
+		-- upvalues: hadNoMutationsEffects (copy), CreateContainerChildSetFunction (copy), Update (copy), FinalizeContainerChildrenFunction (copy), unimplemented (copy), markUpdate (copy)
 		local StateNode = p4.stateNode
 		
 		if not hadNoMutationsEffects(p3, p4) then
 			local ContainerInfo = StateNode.containerInfo
 			local ContainerChildSet = CreateContainerChildSetFunction(ContainerInfo)
-			print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-			print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-			print("UNIMPLEMENTED ERROR: " .. tostring("appendAllChildrenToContainer"))
-			error("FIXME (roblox): appendAllChildrenToContainer is unimplemented", 2)
+			unimplemented("appendAllChildrenToContainer")
 			StateNode.pendingChildren = ContainerChildSet
-			p4.flags = bit32.bor(p4.flags, Update)
+			markUpdate(p4)
 			FinalizeContainerChildrenFunction(ContainerInfo, ContainerChildSet)
-			
-			return
 		end
 	end
 else
@@ -290,7 +284,7 @@ end
 
 return {
 	completeWork = function(p3, Return, Lanes)
-		-- upvalues: IndeterminateComponent (copy), LazyComponent (copy), SimpleMemoComponent (copy), FunctionComponent (copy), ForwardRef (copy), Fragment (copy), Mode (copy), ContextConsumer (copy), MemoComponent (copy), bubbleProperties (copy), ClassComponent (copy), IsContextProviderFunction (copy), PopContextFunction (copy), HostRoot (copy), PopHostContainerFunction (copy), PopTopLevelContextObjectFunction (copy), ResetWorkInProgressVersionsFunction (copy), PopHydrationStateFunction (copy), Update (copy), Snapshot (copy), UpdateHostContainer (ref), HostComponent (copy), PopHostContextFunction (copy), GetRootHostContainerFunction (copy), Callback1 (ref), Ref (copy), InvariantFunction (copy), GetHostContextFunction (copy), PrepareToHydrateHostInstanceFunction (copy), CreateInstanceFunction (copy), Callback (ref), FinalizeInitialChildrenFunction (copy), HostText (copy), Callback2 (ref), PrepareToHydrateHostTextInstanceFunction (copy), CreateTextInstanceFunction (copy), Profiler (copy), Callback3 (copy), Passive (copy), PerformedWork (copy), NoFlags (copy), ReactFeatureFlags (copy), LayoutMask (copy), Deletion (copy), HostUpdate (copy), PassiveMask (copy), SuspenseComponent (copy), PopSuspenseContextFunction (copy), EnableSuspenseServerRenderer (copy), PrepareToHydrateHostSuspenseInstanceFunction (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy), OffscreenLane (copy), EnableProfilerTimer (copy), ProfileMode (copy), NoMode (copy), ResetHydrationStateFunction (copy), DidCapture (copy), TransferActualDurationFunction (copy), BlockingMode (copy), HasSuspenseContextFunction (copy), SuspenseStackCursor (copy), InvisibleParentSuspenseContext (copy), RenderDidSuspendFunction (copy), RenderDidSuspendDelayIfPossibleFunction (copy), SupportsPersistence (copy), SupportsMutation (copy), EnableSuspenseCallback (copy), HostPortal (copy), PreparePortalMountFunction (copy), ContextProvider (copy), PopProviderFunction (copy), IncompleteClassComponent (copy), SuspenseListComponent (copy), FundamentalComponent (copy), ScopeComponent (copy), Block (copy), OffscreenComponent (copy), LegacyHiddenComponent (copy), PopRenderLanesFunction (copy), IncludesSomeLaneFunction (copy), ReactFiberWorkLoopNewModule (copy), ConcurrentMode (copy)
+		-- upvalues: IndeterminateComponent (copy), LazyComponent (copy), SimpleMemoComponent (copy), FunctionComponent (copy), ForwardRef (copy), Fragment (copy), Mode (copy), ContextConsumer (copy), MemoComponent (copy), bubbleProperties (copy), ClassComponent (copy), IsContextProviderFunction (copy), PopContextFunction (copy), HostRoot (copy), PopHostContainerFunction (copy), PopTopLevelContextObjectFunction (copy), ResetWorkInProgressVersionsFunction (copy), PopHydrationStateFunction (copy), Update (copy), Snapshot (copy), UpdateHostContainer (ref), HostComponent (copy), PopHostContextFunction (copy), GetRootHostContainerFunction (copy), Callback1 (ref), Ref (copy), InvariantFunction (copy), GetHostContextFunction (copy), PrepareToHydrateHostInstanceFunction (copy), CreateInstanceFunction (copy), Callback (ref), FinalizeInitialChildrenFunction (copy), HostText (copy), Callback2 (ref), PrepareToHydrateHostTextInstanceFunction (copy), CreateTextInstanceFunction (copy), Profiler (copy), Callback3 (copy), Passive (copy), PerformedWork (copy), NoFlags (copy), ReactFeatureFlags (copy), LayoutMask (copy), Deletion (copy), HostUpdate (copy), PassiveMask (copy), SuspenseComponent (copy), PopSuspenseContextFunction (copy), EnableSuspenseServerRenderer (copy), PrepareToHydrateHostSuspenseInstanceFunction (copy), EnableSchedulerTracing (copy), MarkSpawnedWorkFunction (copy), OffscreenLane (copy), EnableProfilerTimer (copy), ProfileMode (copy), NoMode (copy), ResetHydrationStateFunction (copy), DidCapture (copy), TransferActualDurationFunction (copy), BlockingMode (copy), HasSuspenseContextFunction (copy), SuspenseStackCursor (copy), InvisibleParentSuspenseContext (copy), RenderDidSuspendFunction (copy), RenderDidSuspendDelayIfPossibleFunction (copy), SupportsPersistence (copy), SupportsMutation (copy), EnableSuspenseCallback (copy), HostPortal (copy), PreparePortalMountFunction (copy), ContextProvider (copy), PopProviderFunction (copy), IncompleteClassComponent (copy), SuspenseListComponent (copy), FundamentalComponent (copy), ScopeComponent (copy), Block (copy), OffscreenComponent (copy), LegacyHiddenComponent (copy), PopRenderLanesFunction (copy), IncludesSomeLaneFunction (copy), ReactFiberWorkLoopNewModule (copy), ConcurrentMode (copy), markUpdate (copy), unimplemented (copy), markRef (copy)
 		local PendingProps = Return.pendingProps
 		
 		if Return.tag == IndeterminateComponent or Return.tag == LazyComponent or Return.tag == SimpleMemoComponent or Return.tag == FunctionComponent or Return.tag == ForwardRef or Return.tag == Fragment or Return.tag == Mode or Return.tag == ContextConsumer or Return.tag == MemoComponent then
@@ -317,7 +311,7 @@ return {
 			end
 			if p3 == nil or p3.child == nil then
 				if PopHydrationStateFunction(Return) then
-					Return.flags = bit32.bor(Return.flags, Update)
+					markUpdate(Return)
 				elseif not StateNode.hydrate then
 					Return.flags = bit32.bor(Return.flags, Snapshot)
 				end
@@ -342,7 +336,7 @@ return {
 				
 				if PopHydrationStateFunction(Return) then
 					if PrepareToHydrateHostInstanceFunction(Return, RootHostContainer, HostContext) then
-						Return.flags = bit32.bor(Return.flags, Update)
+						markUpdate(Return)
 					end
 				else
 					local CreateInstanceResult = CreateInstanceFunction(Type, PendingProps, RootHostContainer, HostContext, Return)
@@ -350,17 +344,17 @@ return {
 					Return.stateNode = CreateInstanceResult
 					
 					if FinalizeInitialChildrenFunction(CreateInstanceResult, Type, PendingProps, RootHostContainer, HostContext) then
-						Return.flags = bit32.bor(Return.flags, Update)
+						markUpdate(Return)
 					end
 				end
 				if Return.ref ~= nil then
-					Return.flags = bit32.bor(Return.flags, Ref)
+					markRef(Return)
 				end
 			else
 				Callback1(p3, Return, Type, PendingProps, RootHostContainer)
 				
 				if p3.ref ~= Return.ref then
-					Return.flags = bit32.bor(Return.flags, Ref)
+					markRef(Return)
 				end
 			end
 			bubbleProperties(Return)
@@ -378,7 +372,7 @@ return {
 				
 				if PopHydrationStateFunction(Return) then
 					if PrepareToHydrateHostTextInstanceFunction(Return) then
-						Return.flags = bit32.bor(Return.flags, Update)
+						markUpdate(Return)
 					end
 				else
 					Return.stateNode = CreateTextInstanceFunction(PendingProps, RootHostContainer, HostContext, Return)
@@ -437,7 +431,7 @@ return {
 					if bit32.band(Return.flags, DidCapture) == NoFlags then
 						Return.memoizedState = nil
 					end
-					Return.flags = bit32.bor(Return.flags, Update)
+					markUpdate(Return)
 					bubbleProperties(Return)
 					
 					if EnableProfilerTimer and bit32.band(Return.mode, ProfileMode) ~= NoMode and MemoizedState ~= nil then
@@ -468,13 +462,13 @@ return {
 					end
 				end
 				if SupportsPersistence and HasMemoizedState1 then
-					Return.flags = bit32.bor(Return.flags, Update)
+					markUpdate(Return)
 				end
 				if SupportsMutation and (HasMemoizedState1 or HasMemoizedState2) then
-					Return.flags = bit32.bor(Return.flags, Update)
+					markUpdate(Return)
 				end
 				if EnableSuspenseCallback and (Return.updateQueue ~= nil and Return.memoizedProps.suspenseCallback ~= nil) then
-					Return.flags = bit32.bor(Return.flags, Update)
+					markUpdate(Return)
 				end
 				bubbleProperties(Return)
 				
@@ -520,31 +514,19 @@ return {
 				return nil
 			else
 				if Return.tag == SuspenseListComponent then
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("UNIMPLEMENTED ERROR: " .. tostring("SuspenseListComponent"))
-					error("FIXME (roblox): SuspenseListComponent is unimplemented", 2)
+					unimplemented("SuspenseListComponent")
 				elseif Return.tag == FundamentalComponent then
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("UNIMPLEMENTED ERROR: " .. tostring("FundamentalComponent"))
-					error("FIXME (roblox): FundamentalComponent is unimplemented", 2)
+					unimplemented("FundamentalComponent")
 				elseif Return.tag == ScopeComponent then
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("UNIMPLEMENTED ERROR: " .. tostring("ScopeComponent"))
-					error("FIXME (roblox): ScopeComponent is unimplemented", 2)
+					unimplemented("ScopeComponent")
 				elseif Return.tag == Block then
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-					print("UNIMPLEMENTED ERROR: " .. tostring("Block"))
-					error("FIXME (roblox): Block is unimplemented", 2)
+					unimplemented("Block")
 				elseif Return.tag == OffscreenComponent or Return.tag == LegacyHiddenComponent then
 					PopRenderLanesFunction(Return)
 					local HasMemoizedState = Return.memoizedState ~= nil
 					
-					if p3 ~= nil and (p3.memoizedState ~= nil ~= HasMemoizedState and PendingProps.mode ~= "unstable-defer-without-hiding") then
-						Return.flags = bit32.bor(Return.flags, Update)
+					if p3 ~= nil and ((p3.memoizedState ~= nil) ~= HasMemoizedState and PendingProps.mode ~= "unstable-defer-without-hiding") then
+						markUpdate(Return)
 					end
 					if not HasMemoizedState or IncludesSomeLaneFunction(ReactFiberWorkLoopNewModule.subtreeRenderLanes, OffscreenLane) or bit32.band(Return.mode, ConcurrentMode) == NoMode then
 						bubbleProperties(Return)

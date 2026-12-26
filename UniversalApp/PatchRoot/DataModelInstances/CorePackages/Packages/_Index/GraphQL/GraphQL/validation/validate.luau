@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
+
+local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -20,7 +23,7 @@ local SpecifiedSDLRules = SpecifiedRulesModule.specifiedSDLRules
 local ValidationContextModule = require(Parent.ValidationContext)
 local SDLValidationContext = ValidationContextModule.SDLValidationContext
 local ValidationContext = ValidationContextModule.ValidationContext
-local ValidateModule = {
+local Module = {
 	validate = function(p1, p2, p3, p4, p5)
 		-- upvalues: SpecifiedRules (copy), TypeInfo (copy), DevAssertFunction (copy), AssertValidSchemaFunction (copy), ValidationContext (copy), GraphQLError (copy), VisitInParallelFunction (copy), Array (copy), VisitFunction (copy), VisitWithTypeInfoFunction (copy)
 		local SpecifiedRules1 = if p3 then p3 else SpecifiedRules
@@ -28,13 +31,13 @@ local ValidateModule = {
 		local NewTypeInfo = if p5 then p5 else TypeInfo.new(p1)
 		DevAssertFunction(p2, "Must provide document.")
 		AssertValidSchemaFunction(p1)
-		local t = {}
+		local T = {}
 		local List = {}
 		local NewValidationContext = ValidationContext.new(p1, p2, NewTypeInfo, function(p6)
-			-- upvalues: Config (copy), List (copy), GraphQLError (upval), t (copy)
+			-- upvalues: Config (copy), List (copy), GraphQLError (upval), T (copy)
 			if Config.maxErrors ~= nil and Config.maxErrors <= #List then
 				table.insert(List, GraphQLError.new("Too many validation errors, error limit reached. Validation aborted."))
-				error(t)
+				error(T)
 			end
 			table.insert(List, p6)
 		end)
@@ -47,7 +50,7 @@ local ValidateModule = {
 			VisitFunction(p2, VisitWithTypeInfoFunction(NewTypeInfo, VisitInParallelResult))
 		end)
 		
-		if not Success and Result ~= t then
+		if not Success and Result ~= T then
 			error(Result)
 		end
 		return List
@@ -68,9 +71,9 @@ local ValidateModule = {
 	end
 }
 
-function ValidateModule.assertValidSDL(p1)
-	-- upvalues: ValidateModule (copy), Error1 (copy), Array (copy)
-	local ValidateSDLResult = ValidateModule.validateSDL(p1)
+function Module.assertValidSDL(p1)
+	-- upvalues: Module (copy), Error1 (copy), Array (copy)
+	local ValidateSDLResult = Module.validateSDL(p1)
 	
 	if #ValidateSDLResult ~= 0 then
 		error(Error1.new(table.concat(Array.map(ValidateSDLResult, function(p2)
@@ -79,9 +82,9 @@ function ValidateModule.assertValidSDL(p1)
 	end
 end
 
-function ValidateModule.assertValidSDLExtension(p1, p2)
-	-- upvalues: ValidateModule (copy), Error1 (copy), Array (copy)
-	local ValidateSDLResult = ValidateModule.validateSDL(p1, p2)
+function Module.assertValidSDLExtension(p1, p2)
+	-- upvalues: Module (copy), Error1 (copy), Array (copy)
+	local ValidateSDLResult = Module.validateSDL(p1, p2)
 	
 	if #ValidateSDLResult ~= 0 then
 		error(Error1.new(table.concat(Array.map(ValidateSDLResult, function(p3)
@@ -90,4 +93,4 @@ function ValidateModule.assertValidSDLExtension(p1, p2)
 	end
 end
 
-return ValidateModule
+return Module

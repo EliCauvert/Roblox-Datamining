@@ -1,47 +1,50 @@
-﻿return function(p1: number)
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
+
+return function(Scale: number)
 	return {
 		Typography = {
 			Title = {
 				LineHeight = 1.2,
 				LetterSpacing = 0,
 				Font = Enum.Font.GothamBlack,
-				FontSize = 34 * p1
+				FontSize = 34 * Scale
 			},
 			Header = {
 				LineHeight = 1.4,
 				LetterSpacing = 0,
 				Font = Enum.Font.GothamBold,
-				FontSize = 20 * p1
+				FontSize = 20 * Scale
 			},
 			Subheader = {
 				LineHeight = 1.25,
 				LetterSpacing = 0,
 				Font = Enum.Font.GothamMedium,
-				FontSize = 16 * p1
+				FontSize = 16 * Scale
 			},
 			Body = {
 				LineHeight = 1.25,
 				LetterSpacing = 0,
 				Font = Enum.Font.Gotham,
-				FontSize = 16 * p1
+				FontSize = 16 * Scale
 			},
 			CaptionHeader = {
 				LineHeight = 1.15,
 				LetterSpacing = 0,
 				Font = Enum.Font.GothamMedium,
-				FontSize = 12 * p1
+				FontSize = 12 * Scale
 			},
 			CaptionBody = {
 				LineHeight = 1.15,
 				LetterSpacing = 0,
 				Font = Enum.Font.Gotham,
-				FontSize = 12 * p1
+				FontSize = 12 * Scale
 			},
 			Footer = {
 				LineHeight = 1.2,
 				LetterSpacing = 0,
 				Font = Enum.Font.GothamMedium,
-				FontSize = 10 * p1
+				FontSize = 10 * Scale
 			}
 		},
 		Color = {
@@ -204,22 +207,22 @@
 		Radius = {
 			None = 0,
 			Circle = 9999,
-			Small = 4 * p1,
-			Medium = 8 * p1,
-			Large = 12 * p1,
-			XLarge = 16 * p1
+			Small = 4 * Scale,
+			Medium = 8 * Scale,
+			Large = 12 * Scale,
+			XLarge = 16 * Scale
 		},
 		Icon = {
 			Size = {
-				Small = 16 * p1,
-				Medium = 36 * p1,
-				Large = 48 * p1,
-				XLarge = 96 * p1,
-				XxLarge = 192 * p1
+				Small = 16 * Scale,
+				Medium = 36 * Scale,
+				Large = 48 * Scale,
+				XLarge = 96 * Scale,
+				XxLarge = 192 * Scale
 			}
 		},
-		Stroke = { Input = 1 * p1, Focus = 2 * p1 },
-		Offset = { Focus = { Inset = 0, Standard = 6 * p1 } },
+		Stroke = { Input = 1 * Scale, Focus = 2 * Scale },
+		Offset = { Focus = { Inset = 0, Standard = 6 * Scale } },
 		Opacity = {
 			State = {
 				Lighten = { Hover = 0.88, Pressed = 0.8 },

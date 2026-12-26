@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 12.5ms ]]
+
+local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local _ = require(script.Parent.ReactInternalTypes)
 local Console = require(Parent.Shared).console
@@ -11,7 +14,7 @@ local NormalPriority = ReactFiberSchedulerPrioritiesRobloxModule.NormalPriority
 local LowPriority = ReactFiberSchedulerPrioritiesRobloxModule.LowPriority
 local IdlePriority = ReactFiberSchedulerPrioritiesRobloxModule.IdlePriority
 local NoPriority = ReactFiberSchedulerPrioritiesRobloxModule.NoPriority
-local ReactFiberLaneModule = {
+local Module = {
 	SyncLanePriority = 15,
 	SyncBatchedLanePriority = 14,
 	InputDiscreteLanePriority = 12,
@@ -33,19 +36,19 @@ local ReactFiberLaneModule = {
 	OffscreenLane = 1073741824,
 	NoTimestamp = -1
 }
-local NoLanePriority = ReactFiberLaneModule.NoLanePriority
+local NoLanePriority = Module.NoLanePriority
 
-function ReactFiberLaneModule.getCurrentUpdateLanePriority()
+function Module.getCurrentUpdateLanePriority()
 	-- upvalues: NoLanePriority (ref)
 	return NoLanePriority
 end
 
-function ReactFiberLaneModule.setCurrentUpdateLanePriority(Value)
+function Module.setCurrentUpdateLanePriority(Value)
 	-- upvalues: NoLanePriority (ref)
 	NoLanePriority = Value
 end
 
-local DefaultLanePriority = ReactFiberLaneModule.DefaultLanePriority
+local DefaultLanePriority = Module.DefaultLanePriority
 
 local function getHighestPriorityLanes(Mask: number): number
 	-- upvalues: DefaultLanePriority (ref), ReactGlobalsModule (copy), Console (copy)
@@ -144,12 +147,12 @@ local function getHighestPriorityLanes(Mask: number): number
 	return Mask
 end
 
-function ReactFiberLaneModule.schedulerPriorityToLanePriority(IdlePriority1): number
+function Module.schedulerPriorityToLanePriority(IdlePriority1): number
 	-- upvalues: ImmediatePriority (copy), UserBlockingPriority (copy), NormalPriority (copy), LowPriority (copy), IdlePriority (copy)
 	return if IdlePriority1 == ImmediatePriority then 15 elseif IdlePriority1 == UserBlockingPriority then 10 elseif IdlePriority1 == NormalPriority or IdlePriority1 == LowPriority then 8 elseif IdlePriority1 == IdlePriority then 2 else 0
 end
 
-function ReactFiberLaneModule.lanePriorityToSchedulerPriority(p1)
+function Module.lanePriorityToSchedulerPriority(p1)
 	-- upvalues: ImmediatePriority (copy), UserBlockingPriority (copy), NormalPriority (copy), IdlePriority (copy), NoPriority (copy), InvariantFunction (copy)
 	if p1 == 15 or p1 == 14 then
 		return ImmediatePriority
@@ -170,7 +173,7 @@ end
 local Callback2 = nil
 local Callback1 = nil
 
-function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
+function Module.getNextLanes(p1, Value: number): number
 	-- upvalues: DefaultLanePriority (ref), getHighestPriorityLanes (copy), Callback1 (ref), Callback2 (ref)
 	local PendingLanes: number = p1.pendingLanes
 	
@@ -180,7 +183,7 @@ function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
 		return 0
 	end
 	local v2 = 0
-	local v3 = 0
+	local A = 0
 	local ExpiredLanes = p1.expiredLanes
 	local SuspendedLanes: number = p1.suspendedLanes
 	local PingedLanes: number = p1.pingedLanes
@@ -194,11 +197,11 @@ function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
 			if Bits2 == 0 then
 				if PingedLanes ~= 0 then
 					v2 = getHighestPriorityLanes(PingedLanes)
-					v3 = DefaultLanePriority
+					A = DefaultLanePriority
 				end
 			else
 				v2 = getHighestPriorityLanes(Bits2)
-				v3 = DefaultLanePriority
+				A = DefaultLanePriority
 			end
 		else
 			local Bits1 = bit32.band(Bits, (bit32.bnot(SuspendedLanes)))
@@ -208,17 +211,17 @@ function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
 				
 				if Bits3 ~= 0 then
 					v2 = getHighestPriorityLanes(Bits3)
-					v3 = DefaultLanePriority
+					A = DefaultLanePriority
 				end
 			else
 				v2 = getHighestPriorityLanes(Bits1)
-				v3 = DefaultLanePriority
+				A = DefaultLanePriority
 			end
 		end
 	else
 		v2 = ExpiredLanes
 		DefaultLanePriority = 15
-		v3 = 15
+		A = 15
 	end
 	if v2 == 0 then
 		return 0
@@ -228,10 +231,10 @@ function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
 	if Value ~= 0 and Value ~= Bits and bit32.band(Value, SuspendedLanes) == 0 then
 		getHighestPriorityLanes(Value)
 		
-		if v3 <= DefaultLanePriority then
+		if A <= DefaultLanePriority then
 			return Value
 		end
-		DefaultLanePriority = v3
+		DefaultLanePriority = A
 	end
 	local EntangledLanes: number = p1.entangledLanes
 	
@@ -247,32 +250,32 @@ function ReactFiberLaneModule.getNextLanes(p1, Value: number): number
 	return Bits
 end
 
-function ReactFiberLaneModule.getMostRecentEventTime(p2, Value: number): number
+function Module.getMostRecentEventTime(p2, Value: number): number
 	-- upvalues: Callback2 (ref)
 	local EventTimes = p2.eventTimes
-	local v4 = -1
+	local A = -1
 	while Value > 0 do
 		local CallbackResult: number = Callback2(Value)
 		local Shifted = bit32.lshift(1, CallbackResult)
 		local EventTime = EventTimes[CallbackResult]
 		
-		if v4 < EventTime then
-			v4 = EventTime
+		if A < EventTime then
+			A = EventTime
 		end
 		Value = bit32.band(Value, (bit32.bnot(Shifted)))
 	end
-	return v4
+	return A
 end
 
-function ReactFiberLaneModule.computeExpirationTime(Mask, p3: number): number
+function Module.computeExpirationTime(Mask, A: number): number
 	-- upvalues: getHighestPriorityLanes (copy), DefaultLanePriority (ref)
 	getHighestPriorityLanes(Mask)
 	local DefaultLanePriority1: number = DefaultLanePriority
 	
-	return if DefaultLanePriority1 >= 10 then p3 + 250 elseif DefaultLanePriority1 >= 6 then p3 + 5000 else -1
+	return if DefaultLanePriority1 >= 10 then A + 250 elseif DefaultLanePriority1 >= 6 then A + 5000 else -1
 end
 
-function ReactFiberLaneModule.markStarvedLanesAsExpired(p3, p4: number)
+function Module.markStarvedLanesAsExpired(p3, p4: number)
 	-- upvalues: Callback2 (ref), getHighestPriorityLanes (copy), DefaultLanePriority (ref)
 	local SuspendedLanes: number = p3.suspendedLanes
 	local PingedLanes: number = p3.pingedLanes
@@ -296,31 +299,31 @@ function ReactFiberLaneModule.markStarvedLanesAsExpired(p3, p4: number)
 	end
 end
 
-function ReactFiberLaneModule.getHighestPriorityPendingLanes(p5)
+function Module.getHighestPriorityPendingLanes(p5)
 	-- upvalues: getHighestPriorityLanes (copy)
 	return (getHighestPriorityLanes(p5.pendingLanes))
 end
 
-function ReactFiberLaneModule.getLanesToRetrySynchronouslyOnError(p5): number
+function Module.getLanesToRetrySynchronouslyOnError(p5): number
 	local Bits = bit32.band(p5.pendingLanes, 3221225471)
 	
 	return if Bits == 0 then if bit32.band(Bits, 1073741824) == 0 then 0 else 1073741824 else Bits
 end
 
-function ReactFiberLaneModule.returnNextLanesPriority()
+function Module.returnNextLanesPriority()
 	-- upvalues: DefaultLanePriority (ref)
 	return DefaultLanePriority
 end
 
-function ReactFiberLaneModule.includesNonIdleWork(Value: number): boolean
+function Module.includesNonIdleWork(Value: number): boolean
 	return bit32.band(Value, 134217727) ~= 0
 end
 
-function ReactFiberLaneModule.includesOnlyRetries(Value: number): boolean
+function Module.includesOnlyRetries(Value: number): boolean
 	return bit32.band(Value, 62914560) == Value
 end
 
-function ReactFiberLaneModule.includesOnlyTransitions(Value: number): boolean
+function Module.includesOnlyTransitions(Value: number): boolean
 	return bit32.band(Value, 4186112) == Value
 end
 
@@ -338,14 +341,20 @@ local function findUpdateLane(p5, p6: number)
 		if p5 == 12 then
 			local CallbackResult = Callback((bit32.band(24, (bit32.bnot(p6)))))
 			
-			return if CallbackResult == 0 then findUpdateLane(10, p6) else CallbackResult
-		end
-		if p5 == 10 then
+			if CallbackResult == 0 then
+				return findUpdateLane(10, p6)
+			else
+				return CallbackResult
+			end
+		elseif p5 == 10 then
 			local CallbackResult = Callback((bit32.band(192, (bit32.bnot(p6)))))
 			
-			return if CallbackResult == 0 then findUpdateLane(8, p6) else CallbackResult
-		end
-		if p5 == 8 then
+			if CallbackResult == 0 then
+				return findUpdateLane(8, p6)
+			else
+				return CallbackResult
+			end
+		elseif p5 == 8 then
 			local CallbackResult = Callback((bit32.band(3584, (bit32.bnot(p6)))))
 			
 			if CallbackResult == 0 then
@@ -369,14 +378,14 @@ local function findUpdateLane(p5, p6: number)
 	error("unreachable")
 end
 
-ReactFiberLaneModule.findUpdateLane = findUpdateLane
+Module.findUpdateLane = findUpdateLane
 
-function ReactFiberLaneModule.findTransitionLane(p5: number, p6: number)
+function Module.findTransitionLane(A: number, B: number)
 	-- upvalues: Callback (ref)
-	local CallbackResult = Callback((bit32.band(4186112, (bit32.bnot(p6)))))
+	local CallbackResult = Callback((bit32.band(4186112, (bit32.bnot(B)))))
 	
 	if CallbackResult == 0 then
-		CallbackResult = Callback((bit32.band(4186112, (bit32.bnot(p5)))))
+		CallbackResult = Callback((bit32.band(4186112, (bit32.bnot(A)))))
 		
 		if CallbackResult == 0 then
 			CallbackResult = Callback(4186112)
@@ -385,9 +394,9 @@ function ReactFiberLaneModule.findTransitionLane(p5: number, p6: number)
 	return CallbackResult
 end
 
-function ReactFiberLaneModule.findRetryLane(p5: number)
+function Module.findRetryLane(A: number)
 	-- upvalues: Callback (ref)
-	local CallbackResult = Callback((bit32.band(62914560, (bit32.bnot(p5)))))
+	local CallbackResult = Callback((bit32.band(62914560, (bit32.bnot(A)))))
 	
 	if CallbackResult == 0 then
 		CallbackResult = Callback(62914560)
@@ -395,36 +404,37 @@ function ReactFiberLaneModule.findRetryLane(p5: number)
 	return CallbackResult
 end
 
-local function _(Value: number): number
+local function getHighestPriorityLane(Value: number): number --[[ Line: 644 | Recovered 1 call inlined by the compiler ]]
 	return (bit32.band(Value, -Value))
 end
 
-Callback1 = function(p5: number): number
-	local Shift = 31 - bit32.countlz(p5)
+Callback1 = function(A: number): number
+	local Shift = 31 - bit32.countlz(A)
 	
 	return if Shift < 0 then 0 else bit32.lshift(1, Shift)
 end
 
-local _ = function(p5): number
+local function getEqualOrHigherPriorityLanes(p5): number
 	-- upvalues: Callback1 (ref)
 	return bit32.lshift(Callback1(p5), 1) - 1
 end
 
-Callback = function(Value: number): number
-	return (bit32.band(Value, -Value))
+Callback = function(Bits: number): number
+	-- upvalues: getHighestPriorityLane (copy)
+	return getHighestPriorityLane(Bits)
 end
 
-ReactFiberLaneModule.pickArbitraryLane = Callback
+Module.pickArbitraryLane = Callback
 
 Callback2 = function(Bits: number): number
 	return 31 - bit32.countlz(Bits)
 end
 
-function ReactFiberLaneModule.includesSomeLane(Value: number, Mask: number): boolean
+function Module.includesSomeLane(Value: number, Mask: number): boolean
 	return bit32.band(Value, Mask) ~= 0
 end
 
-function ReactFiberLaneModule.isSubsetOfLanes(Value: number, Mask: number): boolean
+function Module.isSubsetOfLanes(Value: number, Mask: number): boolean
 	return bit32.band(Value, Mask) == Mask
 end
 
@@ -432,25 +442,25 @@ local function mergeLanes(Value: number, Mask: number): number
 	return (bit32.bor(Value, Mask))
 end
 
-ReactFiberLaneModule.mergeLanes = if v1 then bit32.bor else mergeLanes
+Module.mergeLanes = if v1 then bit32.bor else mergeLanes
 
-function ReactFiberLaneModule.removeLanes(Value: number, p5: number): number
-	return (bit32.band(Value, (bit32.bnot(p5))))
+function Module.removeLanes(Value: number, A: number): number
+	return (bit32.band(Value, (bit32.bnot(A))))
 end
 
-function ReactFiberLaneModule.laneToLanes(p5)
+function Module.laneToLanes(p5)
 	return p5
 end
 
-function ReactFiberLaneModule.higherPriorityLane(p5, p6)
+function Module.higherPriorityLane(p5, p6)
 	return if p5 == 0 or p6 == 0 then if p5 == 0 then p6 else p5 elseif p5 < p6 then p5 else p6
 end
 
-function ReactFiberLaneModule.higherLanePriority(p5, p6)
-	return if p5 == 0 or p6 >= p5 then p6 else p5
+function Module.higherLanePriority(p5, p6)
+	return if p5 == 0 or not (p6 < p5) then p6 else p5
 end
 
-function ReactFiberLaneModule.createLaneMap(p5)
+function Module.createLaneMap(p5)
 	return {
 		[0] = p5,
 		[1] = p5,
@@ -487,7 +497,7 @@ function ReactFiberLaneModule.createLaneMap(p5)
 	}
 end
 
-function ReactFiberLaneModule.markRootUpdated(p5, Mask: number, p6)
+function Module.markRootUpdated(p5, Mask: number, p6)
 	p5.pendingLanes = bit32.bor(p5.pendingLanes, Mask)
 	local MaskDelta = Mask - 1
 	p5.suspendedLanes = bit32.band(p5.suspendedLanes, MaskDelta)
@@ -495,7 +505,7 @@ function ReactFiberLaneModule.markRootUpdated(p5, Mask: number, p6)
 	p5.eventTimes[31 - bit32.countlz(Mask)] = p6
 end
 
-function ReactFiberLaneModule.markRootSuspended(p5, Mask: number)
+function Module.markRootSuspended(p5, Mask: number)
 	-- upvalues: Callback2 (ref)
 	p5.suspendedLanes = bit32.bor(p5.suspendedLanes, Mask)
 	p5.pingedLanes = bit32.band(p5.pingedLanes, (bit32.bnot(Mask)))
@@ -508,27 +518,27 @@ function ReactFiberLaneModule.markRootSuspended(p5, Mask: number)
 	end
 end
 
-function ReactFiberLaneModule.markRootPinged(p6, Mask: number, _)
+function Module.markRootPinged(p6, Mask: number, _)
 	p6.pingedLanes = bit32.bor(p6.pingedLanes, (bit32.band(p6.suspendedLanes, Mask)))
 end
 
-function ReactFiberLaneModule.markRootExpired(p6, Value: number)
+function Module.markRootExpired(p6, Value: number)
 	p6.expiredLanes = bit32.bor(p6.expiredLanes, (bit32.band(Value, p6.pendingLanes)))
 end
 
-function ReactFiberLaneModule.markDiscreteUpdatesExpired(p6)
+function Module.markDiscreteUpdatesExpired(p6)
 	p6.expiredLanes = bit32.bor(p6.expiredLanes, (bit32.band(24, p6.pendingLanes)))
 end
 
-function ReactFiberLaneModule.hasDiscreteLanes(Value: number): boolean
+function Module.hasDiscreteLanes(Value: number): boolean
 	return bit32.band(Value, 24) ~= 0
 end
 
-function ReactFiberLaneModule.markRootMutableRead(p6, Value: number)
+function Module.markRootMutableRead(p6, Value: number)
 	p6.mutableReadLanes = bit32.bor(p6.mutableReadLanes, (bit32.band(Value, p6.pendingLanes)))
 end
 
-function ReactFiberLaneModule.markRootFinished(p6, Mask: number)
+function Module.markRootFinished(p6, Mask: number)
 	-- upvalues: Callback2 (ref)
 	local Bits = bit32.band(p6.pendingLanes, (bit32.bnot(Mask)))
 	p6.pendingLanes = Mask
@@ -550,7 +560,7 @@ function ReactFiberLaneModule.markRootFinished(p6, Mask: number)
 	end
 end
 
-function ReactFiberLaneModule.markRootEntangled(p7, Mask: number)
+function Module.markRootEntangled(p7, Mask: number)
 	-- upvalues: Callback2 (ref)
 	p7.entangledLanes = bit32.bor(p7.entangledLanes, Mask)
 	local Entanglements = p7.entanglements
@@ -563,7 +573,7 @@ function ReactFiberLaneModule.markRootEntangled(p7, Mask: number)
 	end
 end
 
-function ReactFiberLaneModule.getBumpedLaneForHydration(p8, Mask: number): number
+function Module.getBumpedLaneForHydration(p8, Mask: number): number
 	-- upvalues: getHighestPriorityLanes (copy), DefaultLanePriority (ref), InvariantFunction (copy)
 	getHighestPriorityLanes(Mask)
 	local DefaultLanePriority1 = DefaultLanePriority
@@ -593,4 +603,4 @@ function ReactFiberLaneModule.getBumpedLaneForHydration(p8, Mask: number): numbe
 	return if bit32.band(Value, (bit32.bor(p8.suspendedLanes, Mask))) == 0 then Value else 0
 end
 
-return ReactFiberLaneModule
+return Module

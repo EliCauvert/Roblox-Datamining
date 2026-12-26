@@ -1,7 +1,10 @@
-﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local SlotGeometryModule = require(script:FindFirstAncestor("ViewRecyclerRoblox").RobloxAdapter.SlotGeometry)
 local GuiService = game:GetService("GuiService")
-local ReparentableHostModule = {
+local Module = {
 	clearSelection = function(Ancestor)
 		-- upvalues: GuiService (copy)
 		local SelectedObject = GuiService.SelectedObject
@@ -32,16 +35,16 @@ local ReparentableHostModule = {
 	end
 }
 
-function ReparentableHostModule.detach(p1)
-	-- upvalues: ReparentableHostModule (copy)
-	ReparentableHostModule.clearSelection(p1)
+function Module.detach(p1)
+	-- upvalues: Module (copy)
+	Module.clearSelection(p1)
 	p1.Parent = nil
 end
 
-function ReparentableHostModule.destroy(Object)
-	-- upvalues: ReparentableHostModule (copy)
-	ReparentableHostModule.detach(Object)
+function Module.destroy(Object)
+	-- upvalues: Module (copy)
+	Module.detach(Object)
 	Object:Destroy()
 end
 
-return ReparentableHostModule
+return Module

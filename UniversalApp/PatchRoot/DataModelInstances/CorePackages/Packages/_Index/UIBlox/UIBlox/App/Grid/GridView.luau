@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactGamepadModule = require(Parent1.RoactGamepad)
 local IsCallableModule = require(Parent.Utility.isCallable)
@@ -34,7 +37,7 @@ function GridView.itemsAreVisible(p1): boolean
 end
 
 GridView.defaultProps = {
-	maxHeight = 1e999,
+	maxHeight = math.huge,
 	restorePreviousChildFocus = true,
 	isRoactGamepadEnabled = true
 }
@@ -78,69 +81,71 @@ function GridView.render(p1)
 	local OnNumItemsPerRowChangedFunction: (any) -> () = p1.props.onNumItemsPerRowChanged
 	local Largest = 1
 	local Smallest: number = CountItems
-	local t = {}
+	local T = {}
 	local XOffset = 0
 	local YOffset = 0
-	local Floored = nil
-	Floored = math.floor((ContainerWidth + ItemPadding.X) / math.max(1, ItemSize.X + ItemPadding.X))
-	local Floored1 = math.floor((MaxHeight + ItemPadding.Y) / math.max(1, ItemSize.Y + ItemPadding.Y))
+	local FlooredContainerWidth = nil
+	local Largest1 = math.max(1, ItemSize.X + ItemPadding.X)
+	local Largest2 = math.max(1, ItemSize.Y + ItemPadding.Y)
+	FlooredContainerWidth = math.floor((ContainerWidth + ItemPadding.X) / Largest1)
+	local FlooredMaxHeight = math.floor((MaxHeight + ItemPadding.Y) / Largest2)
 	
-	if Floored ~= p1.currentItemsPerRow then
-		p1.currentItemsPerRow = Floored
+	if FlooredContainerWidth ~= p1.currentItemsPerRow then
+		p1.currentItemsPerRow = FlooredContainerWidth
 		
 		if OnNumItemsPerRowChangedFunction then
-			OnNumItemsPerRowChangedFunction(Floored)
+			OnNumItemsPerRowChangedFunction(FlooredContainerWidth)
 		end
 	end
-	local Smallest1 = math.min(Floored1, (math.ceil(CountItems / Floored)))
+	local Smallest1 = math.min(FlooredMaxHeight, (math.ceil(CountItems / FlooredContainerWidth)))
 	local NewSmallest = Smallest1 * ItemSize.Y + math.max(Smallest1 - 1, 0) * ItemPadding.Y
 	
 	if p1.props.windowHeight ~= nil then
-		local Floored2 = math.floor((ContainerYPosition + ItemPadding.Y) / (ItemSize.Y + ItemPadding.Y))
-		Largest = math.max(1, Floored2 * Floored + 1)
-		Smallest = math.min(CountItems, (math.min(Smallest1, Floored2 + (math.floor((p1.props.windowHeight + ItemPadding.Y) / (ItemSize.Y + ItemPadding.Y)) + 2)) + 1) * Floored)
-		YOffset = Floored2 * ItemSize.Y + Floored2 * ItemPadding.Y
+		local NewFlooredWindowHeight = math.floor((p1.props.windowHeight + ItemPadding.Y) / (ItemSize.Y + ItemPadding.Y)) + 2
+		local FlooredContainerYPosition = math.floor((ContainerYPosition + ItemPadding.Y) / (ItemSize.Y + ItemPadding.Y))
+		Largest = math.max(1, FlooredContainerYPosition * FlooredContainerWidth + 1)
+		Smallest = math.min(CountItems, (math.min(Smallest1, FlooredContainerYPosition + NewFlooredWindowHeight) + 1) * FlooredContainerWidth)
+		YOffset = FlooredContainerYPosition * ItemSize.Y + FlooredContainerYPosition * ItemPadding.Y
 	end
-	local function _(p2: number, p3: number)
-		-- upvalues: Floored (ref), Largest (ref), Smallest (ref), p1 (copy)
-		local NewFloored = 1 + ((p2 - 1) * Floored + (p3 - 1))
+	local function getItemIndexRef(NewFloored: number, Column: number) --[[ Line: 152 | Recovered 4 calls inlined by the compiler ]]
+		-- upvalues: FlooredContainerWidth (ref), Largest (ref), Smallest (ref), p1 (copy)
+		local NewNewFloored = 1 + ((NewFloored - 1) * FlooredContainerWidth + (Column - 1))
 		
-		return Largest <= NewFloored and NewFloored <= Smallest and (p2 > 0 and p3 > 0 and p3 <= Floored) and p1.focusableRefs[NewFloored] or nil
+		return Largest <= NewNewFloored and NewNewFloored <= Smallest and (NewFloored > 0 and Column > 0 and Column <= FlooredContainerWidth) and p1.focusableRefs[NewNewFloored] or nil
 	end
 	
 	local function renderItem(DefaultChildIndex: number)
-		-- upvalues: Floored (ref), p1 (copy), RoactModule (upval), RoactGamepadModule (upval), XOffset (ref), YOffset (ref), ItemSize (copy), Largest (ref), Smallest (ref), Items (copy), UIBloxConfigModule (upval)
-		local NewFloored = math.floor((DefaultChildIndex - 1) / Floored) + 1
-		local NewDefaultChildIndex = 1 + (DefaultChildIndex - 1) % Floored
+		-- upvalues: FlooredContainerWidth (ref), p1 (copy), RoactModule (upval), RoactGamepadModule (upval), XOffset (ref), YOffset (ref), ItemSize (copy), Largest (ref), Smallest (ref), Items (copy), UIBloxConfigModule (upval), getItemIndexRef (copy)
+		local NewFlooredDefaultChildIndex = math.floor((DefaultChildIndex - 1) / FlooredContainerWidth) + 1
+		local NewDefaultChildIndex = 1 + (DefaultChildIndex - 1) % FlooredContainerWidth
 		local ItemsAreVisibleResult = p1:itemsAreVisible()
 		
 		if not p1.props.isRoactGamepadEnabled then
 			p1.focusableRefs[DefaultChildIndex] = p1.focusableRefs[DefaultChildIndex] or RoactModule.createRef()
 		end
 		local NewDefaultChildIndexDelta = NewDefaultChildIndex - 1
-		local NewNewFloored = 1 + ((NewFloored - 1) * Floored + (NewDefaultChildIndexDelta - 1))
-		local FocusableRef = Largest <= NewNewFloored and NewNewFloored <= Smallest and (NewFloored > 0 and NewDefaultChildIndexDelta > 0 and NewDefaultChildIndexDelta <= Floored) and p1.focusableRefs[NewNewFloored] or nil
+		local ItemIndexRef = getItemIndexRef(NewFlooredDefaultChildIndex, NewDefaultChildIndexDelta)
 		local NewNewDefaultChildIndex = NewDefaultChildIndex + 1
-		local NewNewFloored1 = 1 + ((NewFloored - 1) * Floored + (NewNewDefaultChildIndex - 1))
-		local FocusableRef1 = Largest <= NewNewFloored1 and NewNewFloored1 <= Smallest and (NewFloored > 0 and NewNewDefaultChildIndex > 0 and NewNewDefaultChildIndex <= Floored) and p1.focusableRefs[NewNewFloored1] or nil
-		local NewFlooredDelta = NewFloored - 1
-		local NewNewFlooredDelta = 1 + ((NewFlooredDelta - 1) * Floored + (NewDefaultChildIndex - 1))
-		local FocusableRef2 = Largest <= NewNewFlooredDelta and NewNewFlooredDelta <= Smallest and (NewFlooredDelta > 0 and NewDefaultChildIndex > 0 and NewDefaultChildIndex <= Floored) and p1.focusableRefs[NewNewFlooredDelta] or nil
-		local NewNewFloored2 = NewFloored + 1
-		local NewNewNewFloored = 1 + ((NewNewFloored2 - 1) * Floored + (NewDefaultChildIndex - 1))
+		local ItemIndexRef1 = getItemIndexRef(NewFlooredDefaultChildIndex, NewNewDefaultChildIndex)
+		local NewFlooredDefaultChildIndexDelta = NewFlooredDefaultChildIndex - 1
+		local ItemIndexRef2 = getItemIndexRef(NewFlooredDefaultChildIndexDelta, NewDefaultChildIndex)
+		local NewNewFlooredDefaultChildIndex = NewFlooredDefaultChildIndex + 1
 		
 		return RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable.Frame else "Frame", {
 			BackgroundTransparency = 1,
 			Position = UDim2.new(0, XOffset, 0, YOffset),
 			Size = UDim2.new(0, ItemSize.X, 0, ItemSize.Y),
-			NextSelectionLeft = FocusableRef,
-			NextSelectionRight = FocusableRef1,
-			NextSelectionUp = FocusableRef2,
-			NextSelectionDown = Largest <= NewNewNewFloored and NewNewNewFloored <= Smallest and (NewNewFloored2 > 0 and NewDefaultChildIndex > 0 and NewDefaultChildIndex <= Floored) and p1.focusableRefs[NewNewNewFloored] or nil,
+			NextSelectionLeft = ItemIndexRef,
+			NextSelectionRight = ItemIndexRef1,
+			NextSelectionUp = ItemIndexRef2,
+			NextSelectionDown = getItemIndexRef(NewNewFlooredDefaultChildIndex, NewDefaultChildIndex),
 			[RoactModule.Ref] = p1.focusableRefs[DefaultChildIndex],
 			onFocusGained = if p1.props.isRoactGamepadEnabled then p1.props.onFocusGained else nil
 		}, {
-			Content = ItemsAreVisibleResult and p1.props.renderItem(Items[DefaultChildIndex], DefaultChildIndex, if UIBloxConfigModule.passRowAndColumnDataToItemInGridView then { row = NewFloored, column = NewDefaultChildIndex } else nil)
+			Content = ItemsAreVisibleResult and p1.props.renderItem(Items[DefaultChildIndex], DefaultChildIndex, if UIBloxConfigModule.passRowAndColumnDataToItemInGridView then {
+				row = NewFlooredDefaultChildIndex,
+				column = NewDefaultChildIndex
+			} else nil)
 		})
 	end
 	
@@ -151,7 +156,7 @@ function GridView.render(p1)
 			if i == DefaultChildIndex then
 				Flag = true
 			end
-			t[tostring(i)] = renderItem(i)
+			T[tostring(i)] = renderItem(i)
 			XOffset = math.floor(XOffset + ItemSize.X + ItemPadding.X)
 			
 			if ContainerWidth < XOffset + ItemSize.X and i < Smallest then
@@ -160,9 +165,9 @@ function GridView.render(p1)
 			end
 		end
 		if IsDefaultChildIndexBelow and not Flag then
-			XOffset = (DefaultChildIndex - 1) % Floored * (ItemSize.X + ItemPadding.X)
-			YOffset = math.floor((DefaultChildIndex - 1) / Floored) * (ItemPadding.Y + ItemSize.Y)
-			t[tostring(DefaultChildIndex)] = renderItem(DefaultChildIndex)
+			XOffset = (DefaultChildIndex - 1) % FlooredContainerWidth * (ItemSize.X + ItemPadding.X)
+			YOffset = math.floor((DefaultChildIndex - 1) / FlooredContainerWidth) * (ItemPadding.Y + ItemSize.Y)
+			T[tostring(DefaultChildIndex)] = renderItem(DefaultChildIndex)
 		end
 	end
 	return RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable.Frame else "Frame", {
@@ -196,7 +201,7 @@ function GridView.render(p1)
 		NextSelectionDown = p1.props.NextSelectionDown,
 		defaultChild = if p1.props.isRoactGamepadEnabled and DefaultChildIndex then p1.focusableRefs[DefaultChildIndex] else nil,
 		restorePreviousChildFocus = if p1.props.isRoactGamepadEnabled then p1.props.restorePreviousChildFocus else nil
-	}, t)
+	}, T)
 end
 
 function GridView.didMount(p2)

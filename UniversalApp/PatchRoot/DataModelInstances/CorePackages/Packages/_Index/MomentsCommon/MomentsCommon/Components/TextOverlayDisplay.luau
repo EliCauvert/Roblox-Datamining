@@ -1,4 +1,7 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -38,8 +41,6 @@ return function(p1)
 			p1.onTextOverlayDragEnd({
 				(DashModule.joinDeep(TextOverlayEdit, { position = UseRefResult1.current.Position }))
 			})
-			
-			return
 		end
 	end, { p1.onTextOverlayDragEnd, TextOverlayEdit })
 	local UseCallbackResult1 = UseCallbackFunction(function(TextOverlayEdit)
@@ -55,10 +56,14 @@ return function(p1)
 		})
 	end, { p1.draggable, p1.onTextOverlayActivated, UseMemoResult2 })
 	
-	return if p1.textOverlayEdits and #p1.textOverlayEdits ~= 0 then ReactModule.createElement(View, {
-		tag = "anchor-center-center position-center-center",
-		ref = UseRefResult,
-		Size = UseMemoResult,
-		ZIndex = p1.zIndex or 1
-	}, { TextOverlay = UseCallbackResult1(TextOverlayEdit) }) else nil
+	if p1.textOverlayEdits and #p1.textOverlayEdits ~= 0 then
+		return ReactModule.createElement(View, {
+			tag = "anchor-center-center position-center-center",
+			ref = UseRefResult,
+			Size = UseMemoResult,
+			ZIndex = p1.zIndex or 1
+		}, { TextOverlay = UseCallbackResult1(TextOverlayEdit) })
+	else
+		return nil
+	end
 end

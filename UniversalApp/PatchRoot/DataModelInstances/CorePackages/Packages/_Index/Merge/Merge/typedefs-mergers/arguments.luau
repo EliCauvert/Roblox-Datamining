@@ -1,4 +1,7 @@
-﻿local Parent = script.Parent.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+
+local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -8,7 +11,7 @@ local UtilsModule = require(Parent.Utils)
 local CompareNodes = UtilsModule.compareNodes
 local IsSome = UtilsModule.isSome
 local Callback = nil
-local ArgumentsModule = {
+local Module = {
 	mergeArguments = function(p1, p2, p3)
 		-- upvalues: Callback (ref), Array (copy), IsSome (copy), CompareNodes (copy)
 		local CallbackResult = Callback(Array.filter(Array.concat({}, p2, p1), IsSome))
@@ -24,11 +27,15 @@ Callback = function(FilterResult)
 	-- upvalues: Array (copy), Boolean (copy)
 	return Array.reduce(FilterResult, function(p1, p2)
 		-- upvalues: Array (upval), Boolean (upval)
-		return if Boolean.toJSBoolean((Array.find(p1, function(p3): boolean
+		if Boolean.toJSBoolean((Array.find(p1, function(p3): boolean
 			-- upvalues: p2 (copy)
 			return p3.name.value == p2.name.value
-		end))) then p1 else Array.concat(p1, { p2 })
+		end))) then
+			return p1
+		else
+			return Array.concat(p1, { p2 })
+		end
 	end, {})
 end
 
-return ArgumentsModule
+return Module

@@ -1,7 +1,11 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
+
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
-local Icon = require(Parent.BuilderIcons).Icon
+local Icon = BuilderIconsModule.Icon
 local DateTimePickerCalendarContentModule = require(script.Parent.DateTimePickerCalendarContent)
 local DateTimePickerPanelModule = require(script.Parent.DateTimePickerPanel)
 local _ = require(script.Parent.DateTimePickerProps)
@@ -16,14 +20,14 @@ local TranslatorModule = require(Foundation.Utility.Localization.Translator)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local config = {
+local Data = {
 	testId = "--foundation-date-time-picker",
 	variant = DateTimePickerVariantModule.Single
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), DateTimePickerVariantModule (copy), UseDateTimePickerStateModule (copy), ReactModule (copy), PopoverModule (copy), TextInputModule (copy), WithCommonPropsModule (copy), Icon (copy), TranslatorModule (copy), InputSizeModule (copy), PopoverAlignModule (copy), PopoverSideModule (copy), DateTimePickerPanelModule (copy), DateTimePickerCalendarContentModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), DateTimePickerVariantModule (copy), UseDateTimePickerStateModule (copy), ReactModule (copy), PopoverModule (copy), TextInputModule (copy), WithCommonPropsModule (copy), Icon (copy), TranslatorModule (copy), InputSizeModule (copy), PopoverAlignModule (copy), PopoverSideModule (copy), DateTimePickerPanelModule (copy), DateTimePickerCalendarContentModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
 	local UseTokensModuleResult = UseTokensModule()
 	local Variant = WithDefaultsModuleResult.variant or DateTimePickerVariantModule.Single
 	local IsVariantMatch = Variant == DateTimePickerVariantModule.DualWithPresets

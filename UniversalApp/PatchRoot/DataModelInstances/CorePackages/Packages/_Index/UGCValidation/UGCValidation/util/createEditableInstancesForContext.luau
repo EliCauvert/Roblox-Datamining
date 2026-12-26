@@ -1,11 +1,14 @@
-﻿local Parent = script.Parent.Parent
+﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
+-- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
+
+local Parent = script.Parent.Parent
 local AssetService = game:GetService("AssetService")
 local UGCValidationService = game:GetService("UGCValidationService")
 local _ = require(Parent.util.Types)
 local DestroyEditableInstancesModule = require(Parent.util.destroyEditableInstances)
 
-local function _(p1, Key, p2, p3, p4)
-	local EditableImages = if p4 == "EditableImage" then p1.editableImages else p1.editableMeshes
+local function addEditableInstance(p1, Key, p2, p3, ContentType) --[[ Line: 13 | Recovered 1 call inlined by the compiler ]]
+	local EditableImages = if ContentType == "EditableImage" then p1.editableImages else p1.editableMeshes
 	
 	if not EditableImages[Key] then
 		EditableImages[Key] = {}
@@ -17,7 +20,11 @@ local function createEditableInstanceFromId(Content1, p1, p2)
 	-- upvalues: AssetService (copy), UGCValidationService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy), AssetService (upval), Content1 (copy), UGCValidationService (upval)
-		return if p2 == "EditableMesh" then AssetService:CreateEditableMeshAsync(Content1) else UGCValidationService:CreateEditableImageOriginalSizeAsync(Content1.Uri)
+		if p2 == "EditableMesh" then
+			return AssetService:CreateEditableMeshAsync(Content1)
+		else
+			return UGCValidationService:CreateEditableImageOriginalSizeAsync(Content1.Uri)
+		end
 	end)
 	
 	if Success then
@@ -29,7 +36,7 @@ local function createEditableInstanceFromId(Content1, p1, p2)
 	end
 end
 
-local CreateEditableInstancesForContextModule = {
+local Module = {
 	getEditableInstanceInfo = function(Content1, p1, ContentType, p2)
 		-- upvalues: createEditableInstanceFromId (copy)
 		local Object = if p2 then Content1.Object else nil
@@ -49,7 +56,7 @@ local CreateEditableInstancesForContextModule = {
 	end
 }
 
-local _ = function(p1, Key, Content1, ContentType)
+local function addContent(p1, Key, Content1, ContentType)
 	p1[Key] = { content = Content1, contentType = ContentType }
 end
 
@@ -90,7 +97,7 @@ local function getTextureContentMap(Object, p1)
 	end
 end
 
-local _ = function(p1)
+local function getCageMeshContent(p1)
 	return p1.CageMeshContent
 end
 
@@ -139,53 +146,48 @@ local function getMeshContentMap(Object, p1)
 	end
 end
 
-function CreateEditableInstancesForContextModule.getOrCreateEditableInstances(Key, p1, p2, p3)
-	-- upvalues: getMeshContentMap (copy), getTextureContentMap (copy), CreateEditableInstancesForContextModule (copy)
-	local t = {}
-	getMeshContentMap(Key, t)
-	getTextureContentMap(Key, t)
+function Module.getOrCreateEditableInstances(p1, p2, p3, p4)
+	-- upvalues: getMeshContentMap (copy), getTextureContentMap (copy), Module (copy), addEditableInstance (copy)
+	local T = {}
+	getMeshContentMap(p1, T)
+	getTextureContentMap(p1, T)
 	local EditableInstanceInfo = nil
 	local EditableInstanceInfo2 = nil
 	
-	for i, TextureID in t do
+	for i, TextureID in T do
 		local ContentType = TextureID.contentType
-		EditableInstanceInfo, EditableInstanceInfo2 = CreateEditableInstancesForContextModule.getEditableInstanceInfo(TextureID.content, p1, ContentType, p3)
+		EditableInstanceInfo, EditableInstanceInfo2 = Module.getEditableInstanceInfo(TextureID.content, p2, ContentType, p4)
 		
 		if not EditableInstanceInfo then
 			return EditableInstanceInfo, EditableInstanceInfo2
 		end
-		local EditableImages = if ContentType == "EditableImage" then p2.editableImages else p2.editableMeshes
-		
-		if not EditableImages[Key] then
-			EditableImages[Key] = {}
-		end
-		EditableImages[Key][i] = EditableInstanceInfo2
+		addEditableInstance(p3, p1, i, EditableInstanceInfo2, ContentType)
 	end
 	return true
 end
 
-function CreateEditableInstancesForContextModule.processAll(List, p4)
-	-- upvalues: CreateEditableInstancesForContextModule (copy), DestroyEditableInstancesModule (copy)
-	local config = { editableMeshes = {}, editableImages = {} }
-	local t = {}
+function Module.processAll(List, p5)
+	-- upvalues: Module (copy), DestroyEditableInstancesModule (copy)
+	local Config = { editableMeshes = {}, editableImages = {} }
+	local T = {}
+	local OrCreateEditableInstances2 = nil
 	
-	for _, value in List do
-		local Descendants = value:GetDescendants()
-		table.insert(Descendants, value)
-		local OrCreateEditableInstances2 = nil
+	for _, Value in List do
+		local Descendants = Value:GetDescendants()
+		table.insert(Descendants, Value)
 		
-		for _, descendant in pairs(Descendants) do
+		for _, Descendant in pairs(Descendants) do
 			local OrCreateEditableInstances
-			OrCreateEditableInstances, OrCreateEditableInstances2 = CreateEditableInstancesForContextModule.getOrCreateEditableInstances(descendant, t, config, p4)
+			OrCreateEditableInstances, OrCreateEditableInstances2 = Module.getOrCreateEditableInstances(Descendant, T, Config, p5)
 			
 			if not OrCreateEditableInstances then
-				DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
+				DestroyEditableInstancesModule(Config.editableMeshes, Config.editableImages)
 				
 				return false, { OrCreateEditableInstances2 }
 			end
 		end
 	end
-	return true, config
+	return true, Config
 end
 
-return CreateEditableInstancesForContextModule
+return Module
