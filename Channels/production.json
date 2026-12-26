@@ -1,12 +1,12 @@
 {
-    "updatedAt":  "2026-12-19T10:16:43Z",
-    "channels":  {
-                     "zproduction":  {
-                                         "channelName":  "Zproduction",
-                                         "settingsApplication":  "PCDesktopClient",
-                                         "flagRepoGitHash":  "0822d7c9f598e6c1e0f7a019fdabbf6f1d3b9003",
-                                         "flipTimeStamp":  "2026-12-19T07:02:41.556Z",
-                                         "flagCount":  27760
-                                     }
-                 }
+  "updatedAt": "2026-12-26T15:39:03Z",
+  "channels": {
+    "zproduction": {
+      "channelName": "Zproduction",
+      "settingsApplication": "PCDesktopClient",
+      "flagRepoGitHash": "fe99f85151fba9b76925bef533daa0641cf0f4d0",
+      "flipTimeStamp": "12/25/2026 01:47:36",
+      "flagCount": 27761
+    }
+  }
 }

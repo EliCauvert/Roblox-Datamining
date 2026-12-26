@@ -1,14 +1,6 @@
-Production channels (6 flag change(s))
-Checked 2026-12-19T10:16:43Z
+Production channels - first snapshot
+Checked 2026-12-26T15:39:03Z
 
-  zproduction : Zproduction, 27760 flag(s), flipped 2026-12-19T07:02:41.556Z, flag repo 0822d7c9f598
+  zproduction : Zproduction, 27761 flag(s), flipped 12/25/2026 01:47:36, flag repo fe99f85151fb
 
-Flag changes
-  ~ zproduction DFStringFlagRepoGitHashDynamicString: 38965c6f19514eda8e31b93cb287588daa0d0317 -> 0822d7c9f598e6c1e0f7a019fdabbf6f1d3b9003
-  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-18T23:09:53.411Z -> 2026-12-19T07:02:41.556Z
-  ~ zproduction FFlagEnableConnectivityV2ForAndroid: True -> False
-  + zproduction FFlagVideoCaptureWindowsAvoidMJPEG = True
-  ~ zproduction FStringFlagRepoGitHashFastString: 38965c6f19514eda8e31b93cb287588daa0d0317 -> 0822d7c9f598e6c1e0f7a019fdabbf6f1d3b9003
-  ~ zproduction FStringFlipTimeStampFastString: 2026-12-18T23:09:53.411Z -> 2026-12-19T07:02:41.556Z
-
-Channel list: 234 channel(s), list in channel-list.json / channels.txt
+Channel list: 229 channel(s), list in channel-list.json / channels.txt
